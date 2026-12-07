@@ -1,0 +1,1271 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:cosmic-comedy-programme",
+      "runId": "run:cosmic-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "body": "{\"events\":[{\"id\":64819,\"title\":\"Comedy, Pizza and Shots – OPEN-MIC THURSDAY\",\"start_date\":\"2026-12-10 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-25/\"},{\"id\":64813,\"title\":\"NEW YEAR&#8217;S EVE SPECIAL\",\"start_date\":\"2026-12-31 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/new-years-eve-special/\"}],\"total\":3,\"total_pages\":2,\"next_rest_url\":\"https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2\"}",
+          "captureHash": "2e5b638c081e252ad71bc1e5ce2c6fe3dc6edd8506860e216d78dbb6d53627dd",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:30:00.000Z"
+        },
+        {
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2",
+          "body": "{\"events\":[{\"id\":65533,\"title\":\"Comedy, Pizza and Shots – SHOWCASE SATURDAY\",\"start_date\":\"2027-02-27 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-saturday-9/\"}],\"total\":3,\"total_pages\":2}",
+          "captureHash": "49a440ca71fdec780531c13391cb84333643fcc5167dd1efd121064ccc282f52",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:cosmic-comedy-programme",
+      "adapterVersion": "cosmic-comedy-programme-v1",
+      "runId": "run:cosmic-training",
+      "startedAt": "2026-12-06T23:30:00.000Z",
+      "finishedAt": "2026-12-06T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:cosmic-comedy-programme",
+          "runId": "run:cosmic-training",
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2",
+          "captureHash": "49a440ca71fdec780531c13391cb84333643fcc5167dd1efd121064ccc282f52",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:cosmic-comedy"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-training",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2",
+              "captureHash": "49a440ca71fdec780531c13391cb84333643fcc5167dd1efd121064ccc282f52",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+            "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:691a7e2ced8e48f5b075ed92cad5bec2d28c05e5eb4842bbb66d7c0436666a3d",
+          "eventUrl": "https://comedyclubberlin.com/event/new-years-eve-special/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "NEW YEAR’S EVE SPECIAL",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-31"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:64813",
+            "nativePerformanceId": "64813",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-training",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "2e5b638c081e252ad71bc1e5ce2c6fe3dc6edd8506860e216d78dbb6d53627dd",
+              "locator": "/events/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d0060e5ea006f9ddddcf407699a5042b4cee6ea9a99b131bba7fa62f2a59e5b9",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4193dc0986e820f5b93db5188617833ae05c13c6537bea09557c7eb3548dad06",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-25/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – OPEN-MIC THURSDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:64819",
+            "nativePerformanceId": "64819",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-training",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "2e5b638c081e252ad71bc1e5ce2c6fe3dc6edd8506860e216d78dbb6d53627dd",
+              "locator": "/events/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "75014dd1af1fa4a55d1c8164225f2ca880cbc0d055adb4c91fa1d9aad94f4e9e",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:13494a4b670ff733d0b8070aa5ac9375564e07881a461fbb455739abf87a5236",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-saturday-9/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – SHOWCASE SATURDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-27",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-27"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:65533",
+            "nativePerformanceId": "65533",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-training",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2",
+              "captureHash": "49a440ca71fdec780531c13391cb84333643fcc5167dd1efd121064ccc282f52",
+              "locator": "/events/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e4163eab68eb105f1e48aa12ba24e35ae1c52d6879ea079e92802a42798effef",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:cosmic-comedy-programme",
+      "runId": "run:cosmic-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-02-19",
+        "to": "2027-02-26"
+      },
+      "referenceTime": "2026-12-06T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "body": "{\"events\":[{\"id\":64819,\"title\":\"Comedy, Pizza and Shots – OPEN-MIC THURSDAY\",\"start_date\":\"2026-12-10 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-25/\"},{\"id\":65531,\"title\":\"Comedy, Pizza and Shots – SHOWCASE FRIDAY\",\"start_date\":\"2027-02-26 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-friday-8/\"},{\"id\":80001,\"title\":\"Comedy, Pizza and Shots – SHOWCASE SATURDAY\",\"start_date\":\"2027-02-27 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-saturday-9/\"},{\"id\":80002,\"title\":\"AUSVERKAUFT: Late guest showcase\",\"start_date\":\"2027-02-26 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":[]},{\"id\":80003,\"title\":\"Impossible February date\",\"start_date\":\"2027-02-30 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/invalid-date/\"},{\"id\":65525,\"title\":\"Comedy, Pizza and Shots – SHOWCASE FRIDAY\",\"start_date\":\"2027-02-19 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-friday-7/\"},{\"id\":65529,\"title\":\"Comedy, Pizza and Shots – OPEN-MIC THURSDAY\",\"start_date\":\"2027-02-25 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-10/\"}],\"total\":7,\"total_pages\":1}",
+          "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:cosmic-comedy-programme",
+      "adapterVersion": "cosmic-comedy-programme-v1",
+      "runId": "run:cosmic-held-out",
+      "startedAt": "2026-12-06T23:30:00.000Z",
+      "finishedAt": "2026-12-06T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-02-19",
+        "to": "2027-02-26"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:cosmic-comedy-programme",
+          "runId": "run:cosmic-held-out",
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-02-19",
+            "to": "2027-02-26"
+          },
+          "locationIds": [
+            "location:cosmic-comedy"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://comedyclubberlin.com/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:cosmic-comedy-programme",
+                  "runId": "run:cosmic-held-out",
+                  "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+                  "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+                  "locator": "/events/3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:cosmic-comedy-programme",
+                  "runId": "run:cosmic-held-out",
+                  "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+                  "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+                  "locator": "/events/3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:cosmic-comedy-programme",
+                  "runId": "run:cosmic-held-out",
+                  "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+                  "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+                  "locator": "row:3",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:5b1f47f917df2cdbe6021ca7e283182b95473edf1100d23c82230a23f2659cc5",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-friday-7/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – SHOWCASE FRIDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-19",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-19"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:65525",
+            "nativePerformanceId": "65525",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "/events/5",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d9088f73a524a4ed3f439a6021da789e31c8f3ed5dace40f75281a100c5c9546",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0444478870a854ce1a87b4d8417031bd74540d9d175ea46b4183f947788f92f3",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-10/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – OPEN-MIC THURSDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-25",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-25"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:65529",
+            "nativePerformanceId": "65529",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "/events/6",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0711fd5f58f92edc65848e65df45457db827cadecd7d19eb4cf2d713e4495daa",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a66612c5af3c9a6c734d6af1ac628123c5b71332b8f5beaf98b5e59803a9a83e",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-friday-8/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – SHOWCASE FRIDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-26",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-26"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:65531",
+            "nativePerformanceId": "65531",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "/events/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2d2c6aba5a17b29ebfc98d4462897523cef8d4638ea026c3f9eea44c7e1bb69a",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:66b0db2cb2dc181a6c4efa8f9ec3d435dce83d092f94c605ab733cc6c561640f",
+          "eventUrl": "https://comedyclubberlin.com/events/list/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "AUSVERKAUFT: Late guest showcase",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-26",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-26"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:80002",
+            "nativePerformanceId": "80002",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "/events/3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a5be11e4143ffaa7065bcbab8ea8119aeeb2e47edebcd854ea2310b7690c24d6",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "/events/3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "/events/3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-held-out",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "478a011a1776396aaeeda3711f8af1e8fe15230d8be6d547b63a0e0ba1baf68d",
+              "locator": "row:3",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:cosmic-comedy-programme",
+      "runId": "run:cosmic-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "body": "{\"events\":[{\"id\":64819,\"title\":\"Comedy, Pizza and Shots – OPEN-MIC THURSDAY\",\"start_date\":\"2026-12-10 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-25/\"},{\"id\":64813,\"title\":\"NEW YEAR&#8217;S EVE SPECIAL\",\"start_date\":\"2026-12-31 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/new-years-eve-special/\"}],\"total\":3,\"total_pages\":2,\"next_rest_url\":\"https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2\"}",
+          "captureHash": "2e5b638c081e252ad71bc1e5ce2c6fe3dc6edd8506860e216d78dbb6d53627dd",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:30:00.000Z"
+        },
+        {
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2",
+          "body": "{\"events\":[{\"id\":65533,\"title\":\"Comedy, Pizza and Shots – SHOWCASE SATURDAY\",\"start_date\":\"2027-02-27 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-saturday-9/\"}],\"total\":3,\"total_pages\":2,\"next_rest_url\":\"https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?page=3\"}",
+          "captureHash": "f9c6e757f1f114d13d53c8dad4c254068b6fa279227872a05d1fc561444c2c8c",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:cosmic-comedy-programme",
+      "adapterVersion": "cosmic-comedy-programme-v1",
+      "runId": "run:cosmic-changed-layout",
+      "startedAt": "2026-12-06T23:30:00.000Z",
+      "finishedAt": "2026-12-06T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:cosmic-comedy"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+            "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "cosmic-programme-continuation",
+              "message": "cosmic-programme-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:cosmic-comedy-programme",
+                  "runId": "run:cosmic-changed-layout",
+                  "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2",
+                  "captureHash": "f9c6e757f1f114d13d53c8dad4c254068b6fa279227872a05d1fc561444c2c8c",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:691a7e2ced8e48f5b075ed92cad5bec2d28c05e5eb4842bbb66d7c0436666a3d",
+          "eventUrl": "https://comedyclubberlin.com/event/new-years-eve-special/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "NEW YEAR’S EVE SPECIAL",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-31"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:64813",
+            "nativePerformanceId": "64813",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-changed-layout",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "2e5b638c081e252ad71bc1e5ce2c6fe3dc6edd8506860e216d78dbb6d53627dd",
+              "locator": "/events/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d0060e5ea006f9ddddcf407699a5042b4cee6ea9a99b131bba7fa62f2a59e5b9",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4193dc0986e820f5b93db5188617833ae05c13c6537bea09557c7eb3548dad06",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-25/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – OPEN-MIC THURSDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:64819",
+            "nativePerformanceId": "64819",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-changed-layout",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "2e5b638c081e252ad71bc1e5ce2c6fe3dc6edd8506860e216d78dbb6d53627dd",
+              "locator": "/events/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "75014dd1af1fa4a55d1c8164225f2ca880cbc0d055adb4c91fa1d9aad94f4e9e",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "cosmic-programme-continuation",
+          "message": "cosmic-programme-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-changed-layout",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events/?per_page=10&start_date=2026-12-07+00%3A00%3A00&end_date=2028-12-07+23%3A59%3A59&status=publish&page=2",
+              "captureHash": "f9c6e757f1f114d13d53c8dad4c254068b6fa279227872a05d1fc561444c2c8c",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:cosmic-comedy-programme",
+      "runId": "run:cosmic-previous-good",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2026-12-06T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "body": "{\"events\":[{\"id\":65533,\"title\":\"Comedy, Pizza and Shots – SHOWCASE SATURDAY\",\"start_date\":\"2027-02-27 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-saturday-9/\"},{\"id\":80005,\"title\":\"Yesterday in Berlin\",\"start_date\":\"2026-12-06 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/yesterday/\"},{\"id\":64813,\"title\":\"NEW YEAR&#8217;S EVE SPECIAL\",\"start_date\":\"2026-12-31 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/new-years-eve-special/\"},{\"id\":64819,\"title\":\"Comedy, Pizza and Shots – OPEN-MIC THURSDAY\",\"start_date\":\"2026-12-10 19:00:00\",\"timezone\":\"Europe/Berlin\",\"venue\":{\"id\":111},\"url\":\"https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-25/\"}],\"total\":4,\"total_pages\":1}",
+          "captureHash": "1cafee60685808fb01083020a3b281452c9f605536866685c16bdf75ad4e8971",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:cosmic-comedy-programme",
+      "adapterVersion": "cosmic-comedy-programme-v1",
+      "runId": "run:cosmic-previous-good",
+      "startedAt": "2026-12-06T23:30:00.000Z",
+      "finishedAt": "2026-12-06T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:cosmic-comedy-programme",
+          "runId": "run:cosmic-previous-good",
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "captureHash": "1cafee60685808fb01083020a3b281452c9f605536866685c16bdf75ad4e8971",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:cosmic-comedy"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-previous-good",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "1cafee60685808fb01083020a3b281452c9f605536866685c16bdf75ad4e8971",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://comedyclubberlin.com/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:691a7e2ced8e48f5b075ed92cad5bec2d28c05e5eb4842bbb66d7c0436666a3d",
+          "eventUrl": "https://comedyclubberlin.com/event/new-years-eve-special/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "NEW YEAR’S EVE SPECIAL",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-31"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:64813",
+            "nativePerformanceId": "64813",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-previous-good",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "1cafee60685808fb01083020a3b281452c9f605536866685c16bdf75ad4e8971",
+              "locator": "/events/2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d0060e5ea006f9ddddcf407699a5042b4cee6ea9a99b131bba7fa62f2a59e5b9",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4193dc0986e820f5b93db5188617833ae05c13c6537bea09557c7eb3548dad06",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-open-mic-thursday-25/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – OPEN-MIC THURSDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:64819",
+            "nativePerformanceId": "64819",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-previous-good",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "1cafee60685808fb01083020a3b281452c9f605536866685c16bdf75ad4e8971",
+              "locator": "/events/3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "75014dd1af1fa4a55d1c8164225f2ca880cbc0d055adb4c91fa1d9aad94f4e9e",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:13494a4b670ff733d0b8070aa5ac9375564e07881a461fbb455739abf87a5236",
+          "eventUrl": "https://comedyclubberlin.com/event/comedy-pizza-and-shots-showcase-saturday-9/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Comedy, Pizza and Shots – SHOWCASE SATURDAY",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-27",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-27"
+            },
+            "locationIds": [
+              "location:cosmic-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:cosmic-comedy-programme",
+            "occurrenceKey": "native:65533",
+            "nativePerformanceId": "65533",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-previous-good",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "1cafee60685808fb01083020a3b281452c9f605536866685c16bdf75ad4e8971",
+              "locator": "/events/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e4163eab68eb105f1e48aa12ba24e35ae1c52d6879ea079e92802a42798effef",
+          "firstSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastSeenAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:30:00.000Z",
+          "lastConfirmedRunId": "run:cosmic-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "explicit-empty",
+    "input": {
+      "sourceId": "source:cosmic-comedy-programme",
+      "runId": "run:cosmic-explicit-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "body": "{\"events\":[],\"total\":0,\"total_pages\":0}",
+          "captureHash": "542e9f7c516274a02ed4e26a1d293a2f619f7a20c9ebcddffa29cc2e225a41cf",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:cosmic-comedy-programme",
+      "adapterVersion": "cosmic-comedy-programme-v1",
+      "runId": "run:cosmic-explicit-empty",
+      "startedAt": "2026-12-06T23:30:00.000Z",
+      "finishedAt": "2026-12-06T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:cosmic-comedy-programme",
+          "runId": "run:cosmic-explicit-empty",
+          "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+          "captureHash": "542e9f7c516274a02ed4e26a1d293a2f619f7a20c9ebcddffa29cc2e225a41cf",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:cosmic-comedy"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-explicit-empty",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "542e9f7c516274a02ed4e26a1d293a2f619f7a20c9ebcddffa29cc2e225a41cf",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://comedyclubberlin.com/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:cosmic-comedy-programme",
+              "runId": "run:cosmic-explicit-empty",
+              "url": "https://comedyclubberlin.com/wp-json/tribe/events/v1/events",
+              "captureHash": "542e9f7c516274a02ed4e26a1d293a2f619f7a20c9ebcddffa29cc2e225a41cf",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
