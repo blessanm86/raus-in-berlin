@@ -1,0 +1,1650 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:brotfabrik-programme",
+      "runId": "run:brotfabrik-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "67243a19510bd11f674d510497588f60cf705fd909825b89996e0ee81caad929",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":10009944,\"title\":\"Frau Holle\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/frau-holle-2/2026-12-07/\",\"venue\":{\"id\":549},\"start_date\":\"2026-12-07 10:00:00\",\"end_date\":\"2026-12-07 12:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":10009850,\"title\":\"SOFT OPENING\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/soft-opening/2026-12-07/\",\"venue\":{\"id\":1641},\"start_date\":\"2026-12-07 11:00:00\",\"end_date\":\"2026-12-07 20:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":10010049,\"start_date\":\"2026-12-08 11:00:00\"},{\"id\":10009851,\"start_date\":\"2026-12-08 11:00:00\"},{\"id\":10003559,\"start_date\":\"2026-12-08 16:00:00\"},{\"id\":10009984,\"start_date\":\"2026-12-08 16:00:00\"},{\"id\":10009974,\"start_date\":\"2026-12-08 17:30:00\"},{\"id\":10010054,\"start_date\":\"2026-12-08 19:00:00\"},{\"id\":3492,\"start_date\":\"2026-12-08 20:30:00\"},{\"id\":10009852,\"start_date\":\"2026-12-09 11:00:00\"},{\"id\":10009963,\"start_date\":\"2026-12-09 17:00:00\"},{\"id\":10010059,\"start_date\":\"2026-12-09 18:00:00\"},{\"id\":10010031,\"start_date\":\"2026-12-09 18:45:00\"},{\"id\":10009975,\"start_date\":\"2026-12-09 20:30:00\"},{\"id\":10010050,\"start_date\":\"2026-12-10 11:00:00\"},{\"id\":10009853,\"start_date\":\"2026-12-10 11:00:00\"},{\"id\":10009988,\"start_date\":\"2026-12-10 17:00:00\"},{\"id\":10009952,\"start_date\":\"2026-12-10 19:15:00\"},{\"id\":4138,\"start_date\":\"2026-12-10 19:30:00\"},{\"id\":4187,\"start_date\":\"2026-12-10 20:00:00\"},{\"id\":10009958,\"start_date\":\"2026-12-10 21:00:00\"},{\"id\":2416,\"start_date\":\"2026-12-11 11:00:00\"},{\"id\":10009854,\"start_date\":\"2026-12-11 11:00:00\"},{\"id\":10009989,\"start_date\":\"2026-12-11 17:00:00\"},{\"id\":10009959,\"start_date\":\"2026-12-11 18:45:00\"},{\"id\":4189,\"start_date\":\"2026-12-11 20:00:00\"},{\"id\":10009976,\"start_date\":\"2026-12-11 21:00:00\"},{\"id\":10009855,\"start_date\":\"2026-12-12 11:00:00\"},{\"id\":10010075,\"start_date\":\"2026-12-12 14:00:00\"},{\"id\":10009977,\"start_date\":\"2026-12-12 15:00:00\"},{\"id\":4198,\"start_date\":\"2026-12-12 16:00:00\"},{\"id\":4158,\"start_date\":\"2026-12-12 18:00:00\"},{\"id\":4177,\"start_date\":\"2026-12-12 20:00:00\"},{\"id\":10009960,\"start_date\":\"2026-12-12 20:45:00\"},{\"id\":10009856,\"start_date\":\"2026-12-13 11:00:00\"},{\"id\":4244,\"start_date\":\"2026-12-13 15:00:00\"},{\"id\":10009946,\"start_date\":\"2026-12-13 16:00:00\"},{\"id\":10009953,\"start_date\":\"2026-12-13 17:00:00\"},{\"id\":10010044,\"start_date\":\"2026-12-13 18:45:00\"},{\"id\":4206,\"start_date\":\"2026-12-13 20:00:00\"},{\"id\":10009978,\"start_date\":\"2026-12-13 20:15:00\"},{\"id\":10009947,\"start_date\":\"2026-12-14 10:00:00\"},{\"id\":10009857,\"start_date\":\"2026-12-14 11:00:00\"},{\"id\":10009190,\"start_date\":\"2026-12-14 17:00:00\"},{\"id\":10009990,\"start_date\":\"2026-12-14 17:00:00\"},{\"id\":10009911,\"start_date\":\"2026-12-14 18:45:00\"},{\"id\":10009979,\"start_date\":\"2026-12-14 20:30:00\"},{\"id\":10010051,\"start_date\":\"2026-12-15 11:00:00\"},{\"id\":10009858,\"start_date\":\"2026-12-15 11:00:00\"},{\"id\":10003560,\"start_date\":\"2026-12-15 16:00:00\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"next_rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2\",\"total\":51,\"total_pages\":2}"
+        },
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+          "captureHash": "5766f72f7f9458e911970919380fa15175c708dcd08c398f161f66368db00f5e",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":10009189,\"title\":\"Inklusiver Musikalischer Salon\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/inklusiver-musikalischer-salon-2-2-2/2026-12-07/\",\"venue\":[],\"start_date\":\"2026-12-07 17:00:00\",\"end_date\":\"2026-12-07 19:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=2&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"total\":51,\"total_pages\":2}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:brotfabrik-programme",
+      "adapterVersion": "brotfabrik-programme-v1",
+      "runId": "run:brotfabrik-training",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:brotfabrik-programme",
+          "runId": "run:brotfabrik-training",
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+          "captureHash": "5766f72f7f9458e911970919380fa15175c708dcd08c398f161f66368db00f5e",
+          "locator": "$.events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-07"
+          },
+          "locationIds": [
+            "location:brotfabrik",
+            "location:brotfabrik-buehne",
+            "location:brotfabrik-kino",
+            "location:brotfabrik-galerie",
+            "location:brotfabrik-atelier"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-training",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+              "captureHash": "5766f72f7f9458e911970919380fa15175c708dcd08c398f161f66368db00f5e",
+              "locator": "$.events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:brotfabrik-programme",
+                  "runId": "run:brotfabrik-training",
+                  "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+                  "captureHash": "5766f72f7f9458e911970919380fa15175c708dcd08c398f161f66368db00f5e",
+                  "locator": "event:10009189",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:c467da00bded2b1f49b2b1b1f8a51ae1269f142bef209df6d987a78de277e46d",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10009189",
+            "nativePerformanceId": "10009189",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/inklusiver-musikalischer-salon-2-2-2/2026-12-07/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Inklusiver Musikalischer Salon",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "17:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T16:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-training",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+              "captureHash": "5766f72f7f9458e911970919380fa15175c708dcd08c398f161f66368db00f5e",
+              "locator": "event:10009189",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2998e7719a7819ac9bddc7405a367003f398a385f9c0bb5d2629c7ef34269443",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5a745b7dd5995d8e0bca5c6acc390c2c6b305cc2048c170cde53f69227debe2c",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10009850",
+            "nativePerformanceId": "10009850",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/soft-opening/2026-12-07/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SOFT OPENING",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "11:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-galerie"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-training",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "67243a19510bd11f674d510497588f60cf705fd909825b89996e0ee81caad929",
+              "locator": "event:10009850",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "84c16a461fd7c3b023bc797c0cbc0d52b4280ee21396ad1e38c9fd553526ac3b",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3e124a83b81fc8dea0ab1b08f5b571f59a43c8735143559e606a5183a4b2ea0e",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10009944",
+            "nativePerformanceId": "10009944",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/frau-holle-2/2026-12-07/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Frau Holle",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "10:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T09:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "12:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T11:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-buehne"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-training",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "67243a19510bd11f674d510497588f60cf705fd909825b89996e0ee81caad929",
+              "locator": "event:10009944",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "694ca34ce24a5eb26a7951d3df488e3bde7814be3edf4ecf193d6aeb65ba2108",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-training",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+              "captureHash": "5766f72f7f9458e911970919380fa15175c708dcd08c398f161f66368db00f5e",
+              "locator": "event:10009189",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:brotfabrik-programme",
+      "runId": "run:brotfabrik-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "172cece6e717f6444c4dce77ef2584cdde3bbb5da6543d14bac38e4d80eb7ed7",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":4141,\"title\":\"Anarchisch, queer &#038; tanzbar. Hörbuchpremiere mit Else Buschheuer &#038; Moritz Hering\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/anarchisch-queer-tanzbar-hoerbuchpremiere-mit-else-buschheuer-moritz-hering/\",\"venue\":{\"id\":1641},\"start_date\":\"2026-12-17 19:30:00\",\"end_date\":\"2026-12-17 21:30:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":4264,\"title\":\"Kurzfilmtag  Flip #001: Berlin Indie Animation Serie &#8211; Unabhängige Animationen aus aller Welt\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/kurzfilmtag-flip-001-berlin-indie-animation-serie-unabhaengige-animationen-aus-aller-welt/\",\"venue\":{\"id\":204},\"start_date\":\"2026-12-21 19:00:00\",\"end_date\":\"2026-12-21 21:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"total\":2,\"total_pages\":1}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:brotfabrik-programme",
+      "adapterVersion": "brotfabrik-programme-v1",
+      "runId": "run:brotfabrik-held-out",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:brotfabrik-programme",
+          "runId": "run:brotfabrik-held-out",
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "172cece6e717f6444c4dce77ef2584cdde3bbb5da6543d14bac38e4d80eb7ed7",
+          "locator": "$.events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:brotfabrik",
+            "location:brotfabrik-buehne",
+            "location:brotfabrik-kino",
+            "location:brotfabrik-galerie",
+            "location:brotfabrik-atelier"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-held-out",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "172cece6e717f6444c4dce77ef2584cdde3bbb5da6543d14bac38e4d80eb7ed7",
+              "locator": "$.events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:90210cf927c33b6f3595960820e454c8b462a7ea91bde99a88bf0f3ab01ac678",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:4141",
+            "nativePerformanceId": "4141",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/anarchisch-queer-tanzbar-hoerbuchpremiere-mit-else-buschheuer-moritz-hering/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Anarchisch, queer & tanzbar. Hörbuchpremiere mit Else Buschheuer & Moritz Hering",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "19:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T18:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-17",
+                "localTime": "21:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-galerie"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-held-out",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "172cece6e717f6444c4dce77ef2584cdde3bbb5da6543d14bac38e4d80eb7ed7",
+              "locator": "event:4141",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4c90ece38d9cdafcc66c48e12ada2302fe72c53363dec6b70cb60d5250545965",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a053083232c5076419a8fed6bcad16f23b6302ce79e9d0923a9061735cc74b47",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:4264",
+            "nativePerformanceId": "4264",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/kurzfilmtag-flip-001-berlin-indie-animation-serie-unabhaengige-animationen-aus-aller-welt/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Kurzfilmtag Flip #001: Berlin Indie Animation Serie – Unabhängige Animationen aus aller Welt",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-21",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-21T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-21",
+                "localTime": "21:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-21T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-kino"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-held-out",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "172cece6e717f6444c4dce77ef2584cdde3bbb5da6543d14bac38e4d80eb7ed7",
+              "locator": "event:4264",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f1872e2050b179ae2b8961331e375593877c3bde37b43319296a912e202bebb7",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:brotfabrik-programme",
+      "runId": "run:brotfabrik-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":10009189,\"title\":\"Inklusiver Musikalischer Salon\",\"venue\":[],\"start_date\":\"2026-12-07 17:00:00\",\"end_date\":\"2026-12-07 19:00:00\",\"all_day\":true,\"timezone\":\"Europe/Berlin\"},{\"id\":10009944,\"title\":\"Frau Holle\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/frau-holle-2/2026-12-07/\",\"venue\":{\"id\":549},\"start_date\":\"2026-02-30 10:00:00\",\"end_date\":\"2026-12-07 12:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":10009850,\"title\":\"SOFT OPENING\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/soft-opening/2026-12-07/\",\"venue\":{\"id\":1641},\"start_date\":\"2026-12-07 11:00:00\",\"end_date\":\"2026-12-07 20:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":10010049,\"title\":\"Offenes Atelier, Malen nach Sound\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/offenes-atelier-malen-nach-sound-2/2026-12-08/\",\"venue\":{\"id\":58},\"start_date\":\"2026-12-08 11:00:00\",\"end_date\":\"2026-12-08 14:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":10010086,\"title\":\"Laientheatergruppe der Brotfabrik Bürgerbühne\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/laientheatergruppe-der-brotfabrik-buergerbuehne/2027-04-29/\",\"venue\":{\"id\":549},\"start_date\":\"2027-04-29 17:30:00\",\"end_date\":\"2027-04-29 19:30:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"total\":5,\"total_pages\":1}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:brotfabrik-programme",
+      "adapterVersion": "brotfabrik-programme-v1",
+      "runId": "run:brotfabrik-changed-layout",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:brotfabrik-programme",
+          "runId": "run:brotfabrik-changed-layout",
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+          "locator": "$.events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:brotfabrik",
+            "location:brotfabrik-buehne",
+            "location:brotfabrik-kino",
+            "location:brotfabrik-galerie",
+            "location:brotfabrik-atelier"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "$.events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:brotfabrik-programme",
+                  "runId": "run:brotfabrik-changed-layout",
+                  "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+                  "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+                  "locator": "event:10009189",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:brotfabrik-programme",
+                  "runId": "run:brotfabrik-changed-layout",
+                  "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+                  "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+                  "locator": "event:10009189",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:brotfabrik-programme",
+                  "runId": "run:brotfabrik-changed-layout",
+                  "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+                  "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:c467da00bded2b1f49b2b1b1f8a51ae1269f142bef209df6d987a78de277e46d",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10009189",
+            "nativePerformanceId": "10009189",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltungen/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Inklusiver Musikalischer Salon",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "event:10009189",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "54b6681ab3012831e35b89981ef1ed82bddb421eff4ad63de426d7df730ac7f4",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5a745b7dd5995d8e0bca5c6acc390c2c6b305cc2048c170cde53f69227debe2c",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10009850",
+            "nativePerformanceId": "10009850",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/soft-opening/2026-12-07/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SOFT OPENING",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "11:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-galerie"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "event:10009850",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "84c16a461fd7c3b023bc797c0cbc0d52b4280ee21396ad1e38c9fd553526ac3b",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:95edcfc20b30917a5b739c4afbb82dcd502543c75f9cd4b8cfbaf6a721d480a0",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10010049",
+            "nativePerformanceId": "10010049",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/offenes-atelier-malen-nach-sound-2/2026-12-08/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Offenes Atelier, Malen nach Sound",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "11:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-08",
+                "localTime": "14:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T13:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-atelier"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "event:10010049",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f31cc4eaeeab006b36d24a8a399ca9d50e2957eeee1ec46a2400a8e7d85116a9",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:6a260ea1973f6458cc2a7af91e81185508744f0f221a48e35890369ce104a942",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10010086",
+            "nativePerformanceId": "10010086",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/laientheatergruppe-der-brotfabrik-buergerbuehne/2027-04-29/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Laientheatergruppe der Brotfabrik Bürgerbühne",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-29",
+                "localTime": "17:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-29T15:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-04-29",
+                "localTime": "19:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-29T17:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-buehne"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "event:10010086",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e172b61b01201b110fe7f18ea97ea39bc1bae5395b04322edb944f5f529bbb6e",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "event:10009189",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "event:10009189",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-changed-layout",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "c7b2e4518efae678d8f2fd49256d3d8d06aefe2a4f02e239ab85e16de36522ef",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:brotfabrik-programme",
+      "runId": "run:brotfabrik-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "e9335a69e037a751293c3352ef1ae76a05f76ce1245b9d3196466259e8ee57a6",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":10010086,\"title\":\"Laientheatergruppe der Brotfabrik Bürgerbühne\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/laientheatergruppe-der-brotfabrik-buergerbuehne/2027-04-29/\",\"venue\":{\"id\":549},\"start_date\":\"2027-04-29 17:30:00\",\"end_date\":\"2027-04-29 19:30:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"total\":1,\"total_pages\":1}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:brotfabrik-programme",
+      "adapterVersion": "brotfabrik-programme-v1",
+      "runId": "run:brotfabrik-previous-good",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:brotfabrik-programme",
+          "runId": "run:brotfabrik-previous-good",
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "e9335a69e037a751293c3352ef1ae76a05f76ce1245b9d3196466259e8ee57a6",
+          "locator": "$.events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:brotfabrik",
+            "location:brotfabrik-buehne",
+            "location:brotfabrik-kino",
+            "location:brotfabrik-galerie",
+            "location:brotfabrik-atelier"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-previous-good",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "e9335a69e037a751293c3352ef1ae76a05f76ce1245b9d3196466259e8ee57a6",
+              "locator": "$.events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:6a260ea1973f6458cc2a7af91e81185508744f0f221a48e35890369ce104a942",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10010086",
+            "nativePerformanceId": "10010086",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/laientheatergruppe-der-brotfabrik-buergerbuehne/2027-04-29/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Laientheatergruppe der Brotfabrik Bürgerbühne",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-29",
+                "localTime": "17:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-29T15:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-04-29",
+                "localTime": "19:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-29T17:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-buehne"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-previous-good",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "e9335a69e037a751293c3352ef1ae76a05f76ce1245b9d3196466259e8ee57a6",
+              "locator": "event:10010086",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e172b61b01201b110fe7f18ea97ea39bc1bae5395b04322edb944f5f529bbb6e",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "duplicate-page-row",
+    "input": {
+      "sourceId": "source:brotfabrik-programme",
+      "runId": "run:brotfabrik-duplicate-page-row",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "67243a19510bd11f674d510497588f60cf705fd909825b89996e0ee81caad929",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":10009944,\"title\":\"Frau Holle\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/frau-holle-2/2026-12-07/\",\"venue\":{\"id\":549},\"start_date\":\"2026-12-07 10:00:00\",\"end_date\":\"2026-12-07 12:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":10009850,\"title\":\"SOFT OPENING\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/soft-opening/2026-12-07/\",\"venue\":{\"id\":1641},\"start_date\":\"2026-12-07 11:00:00\",\"end_date\":\"2026-12-07 20:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"},{\"id\":10010049,\"start_date\":\"2026-12-08 11:00:00\"},{\"id\":10009851,\"start_date\":\"2026-12-08 11:00:00\"},{\"id\":10003559,\"start_date\":\"2026-12-08 16:00:00\"},{\"id\":10009984,\"start_date\":\"2026-12-08 16:00:00\"},{\"id\":10009974,\"start_date\":\"2026-12-08 17:30:00\"},{\"id\":10010054,\"start_date\":\"2026-12-08 19:00:00\"},{\"id\":3492,\"start_date\":\"2026-12-08 20:30:00\"},{\"id\":10009852,\"start_date\":\"2026-12-09 11:00:00\"},{\"id\":10009963,\"start_date\":\"2026-12-09 17:00:00\"},{\"id\":10010059,\"start_date\":\"2026-12-09 18:00:00\"},{\"id\":10010031,\"start_date\":\"2026-12-09 18:45:00\"},{\"id\":10009975,\"start_date\":\"2026-12-09 20:30:00\"},{\"id\":10010050,\"start_date\":\"2026-12-10 11:00:00\"},{\"id\":10009853,\"start_date\":\"2026-12-10 11:00:00\"},{\"id\":10009988,\"start_date\":\"2026-12-10 17:00:00\"},{\"id\":10009952,\"start_date\":\"2026-12-10 19:15:00\"},{\"id\":4138,\"start_date\":\"2026-12-10 19:30:00\"},{\"id\":4187,\"start_date\":\"2026-12-10 20:00:00\"},{\"id\":10009958,\"start_date\":\"2026-12-10 21:00:00\"},{\"id\":2416,\"start_date\":\"2026-12-11 11:00:00\"},{\"id\":10009854,\"start_date\":\"2026-12-11 11:00:00\"},{\"id\":10009989,\"start_date\":\"2026-12-11 17:00:00\"},{\"id\":10009959,\"start_date\":\"2026-12-11 18:45:00\"},{\"id\":4189,\"start_date\":\"2026-12-11 20:00:00\"},{\"id\":10009976,\"start_date\":\"2026-12-11 21:00:00\"},{\"id\":10009855,\"start_date\":\"2026-12-12 11:00:00\"},{\"id\":10010075,\"start_date\":\"2026-12-12 14:00:00\"},{\"id\":10009977,\"start_date\":\"2026-12-12 15:00:00\"},{\"id\":4198,\"start_date\":\"2026-12-12 16:00:00\"},{\"id\":4158,\"start_date\":\"2026-12-12 18:00:00\"},{\"id\":4177,\"start_date\":\"2026-12-12 20:00:00\"},{\"id\":10009960,\"start_date\":\"2026-12-12 20:45:00\"},{\"id\":10009856,\"start_date\":\"2026-12-13 11:00:00\"},{\"id\":4244,\"start_date\":\"2026-12-13 15:00:00\"},{\"id\":10009946,\"start_date\":\"2026-12-13 16:00:00\"},{\"id\":10009953,\"start_date\":\"2026-12-13 17:00:00\"},{\"id\":10010044,\"start_date\":\"2026-12-13 18:45:00\"},{\"id\":4206,\"start_date\":\"2026-12-13 20:00:00\"},{\"id\":10009978,\"start_date\":\"2026-12-13 20:15:00\"},{\"id\":10009947,\"start_date\":\"2026-12-14 10:00:00\"},{\"id\":10009857,\"start_date\":\"2026-12-14 11:00:00\"},{\"id\":10009190,\"start_date\":\"2026-12-14 17:00:00\"},{\"id\":10009990,\"start_date\":\"2026-12-14 17:00:00\"},{\"id\":10009911,\"start_date\":\"2026-12-14 18:45:00\"},{\"id\":10009979,\"start_date\":\"2026-12-14 20:30:00\"},{\"id\":10010051,\"start_date\":\"2026-12-15 11:00:00\"},{\"id\":10009858,\"start_date\":\"2026-12-15 11:00:00\"},{\"id\":10003560,\"start_date\":\"2026-12-15 16:00:00\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"next_rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2\",\"total\":51,\"total_pages\":2}"
+        },
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+          "captureHash": "eed2bba314c015d3c016a710616cb91226f8a8b67f05314a9ec538c22f14d5e5",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":10009944,\"title\":\"Frau Holle\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/frau-holle-2/2026-12-07/\",\"venue\":{\"id\":549},\"start_date\":\"2026-12-07 10:00:00\",\"end_date\":\"2026-12-07 12:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=2&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"total\":51,\"total_pages\":2}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:brotfabrik-programme",
+      "adapterVersion": "brotfabrik-programme-v1",
+      "runId": "run:brotfabrik-duplicate-page-row",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-07"
+          },
+          "locationIds": [
+            "location:brotfabrik",
+            "location:brotfabrik-buehne",
+            "location:brotfabrik-kino",
+            "location:brotfabrik-galerie",
+            "location:brotfabrik-atelier"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "brotfabrik-invalid-or-repeated-event-id",
+              "message": "brotfabrik-invalid-or-repeated-event-id",
+              "evidence": [
+                {
+                  "sourceId": "source:brotfabrik-programme",
+                  "runId": "run:brotfabrik-duplicate-page-row",
+                  "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+                  "captureHash": "eed2bba314c015d3c016a710616cb91226f8a8b67f05314a9ec538c22f14d5e5",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:5a745b7dd5995d8e0bca5c6acc390c2c6b305cc2048c170cde53f69227debe2c",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10009850",
+            "nativePerformanceId": "10009850",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/soft-opening/2026-12-07/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SOFT OPENING",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "11:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-galerie"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-duplicate-page-row",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "67243a19510bd11f674d510497588f60cf705fd909825b89996e0ee81caad929",
+              "locator": "event:10009850",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "84c16a461fd7c3b023bc797c0cbc0d52b4280ee21396ad1e38c9fd553526ac3b",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-duplicate-page-row"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3e124a83b81fc8dea0ab1b08f5b571f59a43c8735143559e606a5183a4b2ea0e",
+          "identity": {
+            "sourceId": "source:brotfabrik-programme",
+            "occurrenceKey": "native:10009944",
+            "nativePerformanceId": "10009944",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://brotfabrik-berlin.de/veranstaltung/frau-holle-2/2026-12-07/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Frau Holle",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "10:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T09:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "12:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T11:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:brotfabrik-buehne"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-duplicate-page-row",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "67243a19510bd11f674d510497588f60cf705fd909825b89996e0ee81caad929",
+              "locator": "event:10009944",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "694ca34ce24a5eb26a7951d3df488e3bde7814be3edf4ecf193d6aeb65ba2108",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:brotfabrik-duplicate-page-row"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "brotfabrik-invalid-or-repeated-event-id",
+          "message": "brotfabrik-invalid-or-repeated-event-id",
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-duplicate-page-row",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&start_date=2026-12-07+00%3A00%3A00&end_date=9999-12-31+23%3A59%3A59&status=publish&page=2",
+              "captureHash": "eed2bba314c015d3c016a710616cb91226f8a8b67f05314a9ec538c22f14d5e5",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "wrong-programme-day",
+    "input": {
+      "sourceId": "source:brotfabrik-programme",
+      "runId": "run:brotfabrik-wrong-programme-day",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "1a10fc7c7339dc81c9387c511b5f625130a88f83677e925315f34984c46c13da",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[{\"id\":10009944,\"title\":\"Frau Holle\",\"url\":\"https://brotfabrik-berlin.de/veranstaltung/frau-holle-2/2026-12-07/\",\"venue\":{\"id\":549},\"start_date\":\"2026-12-07 10:00:00\",\"end_date\":\"2026-12-07 12:00:00\",\"all_day\":false,\"timezone\":\"Europe/Berlin\"}],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-06 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"total\":1,\"total_pages\":1}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:brotfabrik-programme",
+      "adapterVersion": "brotfabrik-programme-v1",
+      "runId": "run:brotfabrik-wrong-programme-day",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "brotfabrik-programme-envelope",
+              "message": "brotfabrik-programme-envelope",
+              "evidence": [
+                {
+                  "sourceId": "source:brotfabrik-programme",
+                  "runId": "run:brotfabrik-wrong-programme-day",
+                  "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+                  "captureHash": "1a10fc7c7339dc81c9387c511b5f625130a88f83677e925315f34984c46c13da",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "brotfabrik-programme-envelope",
+          "message": "brotfabrik-programme-envelope",
+          "evidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-wrong-programme-day",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "1a10fc7c7339dc81c9387c511b5f625130a88f83677e925315f34984c46c13da",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "explicit-empty",
+    "input": {
+      "sourceId": "source:brotfabrik-programme",
+      "runId": "run:brotfabrik-explicit-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "626043ce3d7ff46fd8219e61bdefbaea4e32c652afb0777914f7af1d95a88216",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "{\"events\":[],\"rest_url\":\"https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?page=1&per_page=50&start_date=2026-12-07 00:00:00&end_date=9999-12-31 23:59:59&status=publish\",\"total\":0,\"total_pages\":0}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:brotfabrik-programme",
+      "adapterVersion": "brotfabrik-programme-v1",
+      "runId": "run:brotfabrik-explicit-empty",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:brotfabrik-programme",
+          "runId": "run:brotfabrik-explicit-empty",
+          "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+          "captureHash": "626043ce3d7ff46fd8219e61bdefbaea4e32c652afb0777914f7af1d95a88216",
+          "locator": "$.events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:brotfabrik",
+            "location:brotfabrik-buehne",
+            "location:brotfabrik-kino",
+            "location:brotfabrik-galerie",
+            "location:brotfabrik-atelier"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-explicit-empty",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "626043ce3d7ff46fd8219e61bdefbaea4e32c652afb0777914f7af1d95a88216",
+              "locator": "$.events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:brotfabrik-programme",
+              "runId": "run:brotfabrik-explicit-empty",
+              "url": "https://brotfabrik-berlin.de/wp-json/tribe/events/v1/events/?per_page=50&end_date=9999-12-31",
+              "captureHash": "626043ce3d7ff46fd8219e61bdefbaea4e32c652afb0777914f7af1d95a88216",
+              "locator": "$.events",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
