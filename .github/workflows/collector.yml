@@ -208,9 +208,9 @@ jobs:
           WGB_TELEMETRY_ENABLED: ${{ steps.dataset.outcome == 'success' && 'true' || 'false' }}
           OTEL_EXPORTER_OTLP_ENDPOINT: ${{ fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_ENDPOINT }}
           OTEL_EXPORTER_OTLP_HEADERS: ${{ steps.dataset.outcome == 'success' && format('Authorization=Bearer%20{0},Dash0-Dataset={1}', fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_INGEST_TOKEN, fromJSON(steps.dataset.outputs.values || '{}').DASH0_DATASET) || '' }}
-          # Remote backend from a hosted runner: 1.5 s per export; shutdown budget must be >= 4 * timeout + 100 ms.
+          # Leave room for the 1.6 s export callback deadline after reserving 3.05 s for socket drain.
           OTEL_EXPORTER_OTLP_TIMEOUT: '1500'
-          WGB_TELEMETRY_SHUTDOWN_TIMEOUT_MS: '8000'
+          WGB_TELEMETRY_SHUTDOWN_TIMEOUT_MS: '10000'
         run: node scripts/collection/run.mjs
       - name: Save a failed GC fence in private Blob storage only
         if: always() && steps.collect.outcome == 'failure'

@@ -20,7 +20,7 @@ on:
             registry-apply,
           ]
       authorize_transfer:
-        description: Authorize bounded transfer (migration 512 MiB / GC 64 MiB / registry 56 MiB / verification 32 MiB); no collection or publication
+        description: Authorize bounded transfer (migration 512 MiB / GC 96 MiB / registry 56 MiB / verification 32 MiB); no collection or publication
         type: boolean
         default: false
       reference_time:

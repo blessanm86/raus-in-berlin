@@ -167,7 +167,9 @@ export async function runCollection({
   if (!temp) throw Error('Expected isolated Actions runner');
   const root = join(resolve(temp), 'collector-state');
   const output = join(resolve(temp), 'publication');
-  const budget = new TransferBudget((mode === 'collect-and-publish' ? 64 : 32) * 1024 ** 2);
+  // Even a single-venue write restores shared state and collects garbage against
+  // up to five cold manifests. Read-only verification does neither GC nor writes.
+  const budget = new TransferBudget((mode === 'collect-and-publish' ? 128 : 32) * 1024 ** 2);
   // Loading services may stop at the pinned Docker image inspection before restore.
   failureContext = { output, mode, sourceCommit, budget, storageOrPublication: false };
   let services;
@@ -704,7 +706,11 @@ async function runCheckpointedCollection({
   const now = new Date().toISOString();
   const pointer = await readPublicationPointer(store);
   const baseline = pointer ? null : await committedPublication();
-  const priorBytes = pointer ? (await readBlobPublication(store, pointer)).bytes : baseline.bytes;
+  const prior = pointer ? await readBlobPublication(store, pointer) : baseline;
+  const priorBytes = prior.bytes;
+  summary.publicationBaselineBlobBytes = pointer
+    ? priorBytes.length + prior.provenanceBytes.length
+    : 0;
   const previous = PublicSnapshotSchema.parse(JSON.parse(priorBytes));
   let fresh, snapshot, retained;
   try {
@@ -775,6 +781,7 @@ if (import.meta.main)
     })
     .catch(async (error) => {
       if (failureContext) {
+        console.error('Checkpoint transfer:', JSON.stringify(failureContext.budget.summary()));
         try {
           await writeTransferFailure({
             ...failureContext,

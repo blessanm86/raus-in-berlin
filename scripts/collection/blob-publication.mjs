@@ -171,6 +171,7 @@ export async function stageBlobPublication(store, directory) {
   await mkdir(directory, { mode: 0o700 });
   await writeFile(join(directory, snapshotFile), current.bytes);
   await writeFile(join(directory, provenanceFile), current.provenanceBytes);
+  return current.bytes.length + current.provenanceBytes.length;
 }
 
 export async function committedPublication() {
@@ -186,7 +187,9 @@ if (import.meta.main) {
     process.env.VERCEL_BLOB_RETRIES = '0';
     const [operation, dir] = process.argv.slice(2);
     if (operation === 'stage' && dir)
-      await stageBlobPublication(withBlobReadRetries(privateBlobReader()), dir);
+      console.log(
+        `Staged publication bytes: ${await stageBlobPublication(withBlobReadRetries(privateBlobReader()), dir)}`,
+      );
     else if (operation === 'rollback' && validKey(dir))
       console.log(
         `Current publication key: ${await rollbackBlobPublication(withBlobReadRetries(privateBlobStore()), dir)}`,
