@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "runId": "run:downstairs-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-25",
+        "to": "2026-12-25"
+      },
+      "referenceTime": "2026-12-07T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><turbo-frame id=\"articles\"><div id=\"articles_listing\"><div id=\"articles_product_84356\">Totebag</div><div id=\"articles_ticket_104325\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/104325-tickets-1live-99-problems-mit-felix-lobrecht-downstairs-comedy-club-berlin-am-09-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Mi</span><span class=\"ds-datetile__day\">09</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">16:00 Uhr</span><span class=\"ds-event-row__title\">1Live - 99 Problems mit Felix Lobrecht</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/104325-tickets-1live-99-problems-mit-felix-lobrecht-downstairs-comedy-club-berlin-am-09-12-2026\">Tickets kaufen</a></div></div><div id=\"articles_ticket_99846\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Fr</span><span class=\"ds-datetile__day\">25</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">18:00 Uhr</span><span class=\"ds-event-row__title\">Downstairs Allstars - Stand Up Comedy Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\">Tickets kaufen</a></div></div></div><div id=\"articles_pagy\"><form method=\"get\" action=\"/catalog/articles.turbo_stream\"><input type=\"hidden\" name=\"page\" value=\"2\"></form></div></turbo-frame></body></html>",
+          "captureHash": "d518a9809755520c05b2d307ed82646a59b959e7419f84dd7234e7ecc4c63a78"
+        },
+        {
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><turbo-frame id=\"articles\"><div id=\"articles_listing\"><div id=\"articles_ticket_99858\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Fr</span><span class=\"ds-datetile__day\">25</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">20:30 Uhr</span><span class=\"ds-event-row__title\">Downstairs Allstars - Stand Up Comedy Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\">Tickets kaufen</a></div></div></div></turbo-frame></body></html>",
+          "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "adapterVersion": "downstairs-comedy-club-programme-v1",
+      "runId": "run:downstairs-training",
+      "startedAt": "2026-12-07T19:16:00.000Z",
+      "finishedAt": "2026-12-07T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-25",
+        "to": "2026-12-25"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:downstairs-comedy-club-programme",
+          "runId": "run:downstairs-training",
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+          "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+          "locator": "#articles_listing",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-25",
+            "to": "2026-12-25"
+          },
+          "locationIds": [
+            "location:downstairs-comedy-club"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-training",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+              "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+              "locator": "#articles_listing",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+            "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:29cafa1403b06838d1a7d94c9c124dfa322e9662f314bde4d93dd2672baea7d0",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:99846",
+            "nativePerformanceId": "99846",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Downstairs Allstars - Stand Up Comedy Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-25",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-25T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 25 Dez"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-training",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "d518a9809755520c05b2d307ed82646a59b959e7419f84dd7234e7ecc4c63a78",
+              "locator": "#articles_ticket_99846",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "686d77092f9e0ad5c7228bfcbca914a5580d356e8ffd0fef6f5bea9be63c1a61",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3ef45ffedfa457f97a46c94eabc03aa42839d218c4b4baacf1bf4a5a9c4dcfa4",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:99858",
+            "nativePerformanceId": "99858",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Downstairs Allstars - Stand Up Comedy Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-25",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-25T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 25 Dez"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-training",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+              "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+              "locator": "#articles_ticket_99858",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "95292276f427e5f4c10864a50c89c2c08ec9d007efb5662f7e75e745a7fd3415",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "runId": "run:downstairs-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-11",
+        "to": "2027-01-02"
+      },
+      "referenceTime": "2026-12-07T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><turbo-frame id=\"articles\"><div id=\"articles_listing\"><div id=\"articles_ticket_99842\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/99842-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-11-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Fr</span><span class=\"ds-datetile__day\">11</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">18:00 Uhr</span><span class=\"ds-event-row__title\">Downstairs Allstars - Stand Up Comedy Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Ausverkauft</span></div></div><div id=\"articles_ticket_102319\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/102319-tickets-downstairs-comedy-english-stand-up-show-downstairs-comedy-club-berlin-am-17-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Do</span><span class=\"ds-datetile__day\">17</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">18:00 Uhr</span><span class=\"ds-event-row__title\">🇬🇧 DOWNSTAIRS Comedy – English Stand Up Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/102319-tickets-downstairs-comedy-english-stand-up-show-downstairs-comedy-club-berlin-am-17-12-2026\">Tickets kaufen</a></div></div><div id=\"articles_ticket_99111\"><div class=\"ds-event-row\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Sa</span><span class=\"ds-datetile__day\">02</span><span class=\"ds-datetile__mon\">Jan</span></div><span class=\"ds-timechip\">21:00 Uhr</span><span class=\"ds-event-row__title\">New Year Open Mic</span><span class=\"ds-status\">Verfügbar</span></div></div></div></turbo-frame></body></html>",
+          "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "adapterVersion": "downstairs-comedy-club-programme-v1",
+      "runId": "run:downstairs-held-out",
+      "startedAt": "2026-12-07T19:16:00.000Z",
+      "finishedAt": "2026-12-07T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-11",
+        "to": "2027-01-02"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:downstairs-comedy-club-programme",
+          "runId": "run:downstairs-held-out",
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+          "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+          "locator": "#articles_listing",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-11",
+            "to": "2027-01-02"
+          },
+          "locationIds": [
+            "location:downstairs-comedy-club"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-held-out",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+              "locator": "#articles_listing",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:downstairs-comedy-club-programme",
+                  "runId": "run:downstairs-held-out",
+                  "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+                  "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+                  "locator": "#articles_ticket_99842",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:downstairs-comedy-club-programme",
+                  "runId": "run:downstairs-held-out",
+                  "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+                  "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+                  "locator": "#articles_ticket_99111",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:downstairs-comedy-club-programme",
+                  "runId": "run:downstairs-held-out",
+                  "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+                  "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+                  "locator": "#articles_ticket_99111",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:8f28cb2aa6bc90bb6c5945128f153b276f0cbb2cb0929f6615948f718adb59cb",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:102319",
+            "nativePerformanceId": "102319",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/102319-tickets-downstairs-comedy-english-stand-up-show-downstairs-comedy-club-berlin-am-17-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.downstairscomedy.shop/catalog/tickets/102319-tickets-downstairs-comedy-english-stand-up-show-downstairs-comedy-club-berlin-am-17-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "🇬🇧 DOWNSTAIRS Comedy – English Stand Up Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 17 Dez"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-held-out",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+              "locator": "#articles_ticket_102319",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7262bc1f1a061236b2254eb794d87f90e45086bcc4f5aa6796549c4de2c343c5",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:023e2beb98c279654a2f8dfd8646950188ced318a0a11e4514a7473a411f5a1e",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:99111",
+            "nativePerformanceId": "99111",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/tickets",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "New Year Open Mic",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-02",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-02T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 02 Jan"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-held-out",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+              "locator": "#articles_ticket_99111",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "da4709d600128098ad0a3bb4e93a74e0d4e2118ca77ba833b526ae2f2d99ea07",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a3dea1f87ceb7370896265ce0bcdb44cbdf96a679da94da9544128bed1b811e3",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:99842",
+            "nativePerformanceId": "99842",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99842-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-11-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Downstairs Allstars - Stand Up Comedy Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 11 Dez"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Ausverkauft",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:downstairs-comedy-club-programme",
+                    "runId": "run:downstairs-held-out",
+                    "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+                    "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+                    "locator": "#articles_ticket_99842",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-held-out",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+              "locator": "#articles_ticket_99842",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "05c97d619dad69648bd419e9703feae4645fe1b78fede98fc8767e5022252f34",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-held-out",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+              "locator": "#articles_ticket_99842",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-held-out",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+              "locator": "#articles_ticket_99111",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-held-out",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "8568c28d35dc62e4721fd81dfa815377a7c6af9865abbca5c5581e59a7dbcac5",
+              "locator": "#articles_ticket_99111",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "runId": "run:downstairs-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-25",
+        "to": "2026-12-25"
+      },
+      "referenceTime": "2026-12-07T19:16:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:downstairs-comedy-club-programme",
+        "adapterVersion": "downstairs-comedy-club-programme-v1",
+        "runId": "run:downstairs-training",
+        "startedAt": "2026-12-07T19:16:00.000Z",
+        "finishedAt": "2026-12-07T19:16:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-25",
+          "to": "2026-12-25"
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "runId": "run:downstairs-training",
+            "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+            "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+            "locator": "#articles_listing",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-25",
+              "to": "2026-12-25"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:downstairs-comedy-club-programme",
+                "runId": "run:downstairs-training",
+                "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+                "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+                "locator": "#articles_listing",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 2,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": []
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:29cafa1403b06838d1a7d94c9c124dfa322e9662f314bde4d93dd2672baea7d0",
+            "identity": {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "occurrenceKey": "native:99846",
+              "nativePerformanceId": "99846",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Downstairs Allstars - Stand Up Comedy Show",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-25",
+                  "localTime": "18:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-25T17:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "18:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Fr 25 Dez"
+              },
+              "locationIds": [
+                "location:downstairs-comedy-club"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:downstairs-comedy-club-programme",
+                "runId": "run:downstairs-training",
+                "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+                "captureHash": "d518a9809755520c05b2d307ed82646a59b959e7419f84dd7234e7ecc4c63a78",
+                "locator": "#articles_ticket_99846",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "686d77092f9e0ad5c7228bfcbca914a5580d356e8ffd0fef6f5bea9be63c1a61",
+            "firstSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedRunId": "run:downstairs-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:3ef45ffedfa457f97a46c94eabc03aa42839d218c4b4baacf1bf4a5a9c4dcfa4",
+            "identity": {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "occurrenceKey": "native:99858",
+              "nativePerformanceId": "99858",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Downstairs Allstars - Stand Up Comedy Show",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-25",
+                  "localTime": "20:30",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-25T19:30:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:30 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Fr 25 Dez"
+              },
+              "locationIds": [
+                "location:downstairs-comedy-club"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:downstairs-comedy-club-programme",
+                "runId": "run:downstairs-training",
+                "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+                "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+                "locator": "#articles_ticket_99858",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "95292276f427e5f4c10864a50c89c2c08ec9d007efb5662f7e75e745a7fd3415",
+            "firstSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedRunId": "run:downstairs-training"
+          }
+        ],
+        "diagnostics": []
+      },
+      "responses": [
+        {
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><turbo-frame id=\"articles\"><div id=\"articles_listing\"><div id=\"articles_ticket_99846\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Fr</span><span class=\"ds-datetile__day\">25</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">18:00 Uhr</span><span class=\"ds-event-row__title\">Downstairs Allstars - Stand Up Comedy Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\">Tickets kaufen</a></div></div><div id=\"articles_ticket_99112\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/99112-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Sa</span><span class=\"ds-datetile__day\">25</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">18:00 Uhr</span><span class=\"ds-event-row__title\">Downstairs Allstars - Stand Up Comedy Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/99112-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\">Tickets kaufen</a></div></div></div><div id=\"articles_pagy\"><form method=\"get\" action=\"/catalog/articles.turbo_stream\"><input type=\"hidden\" name=\"page\" value=\"2\"></form></div></turbo-frame></body></html>",
+          "captureHash": "29a406c7435d463e9fd551351eb9858008d87fb5dde09af549a44315554a7e79"
+        },
+        {
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><turbo-frame id=\"articles\"><div id=\"changed_listing\">Lädt ...</div></turbo-frame></body></html>",
+          "captureHash": "18907d0be4ff10f77e0d19733703557b2c2fe9505acc53723f55d63f85763bb9"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "adapterVersion": "downstairs-comedy-club-programme-v1",
+      "runId": "run:downstairs-changed-layout",
+      "startedAt": "2026-12-07T19:16:00.000Z",
+      "finishedAt": "2026-12-07T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-25",
+        "to": "2026-12-25"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-25",
+            "to": "2026-12-25"
+          },
+          "locationIds": [
+            "location:downstairs-comedy-club"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+            "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "downstairs-inventory-missing",
+              "message": "downstairs-inventory-missing",
+              "evidence": [
+                {
+                  "sourceId": "source:downstairs-comedy-club-programme",
+                  "runId": "run:downstairs-changed-layout",
+                  "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+                  "captureHash": "18907d0be4ff10f77e0d19733703557b2c2fe9505acc53723f55d63f85763bb9",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:downstairs-comedy-club-programme",
+                  "runId": "run:downstairs-changed-layout",
+                  "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+                  "captureHash": "29a406c7435d463e9fd551351eb9858008d87fb5dde09af549a44315554a7e79",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:29cafa1403b06838d1a7d94c9c124dfa322e9662f314bde4d93dd2672baea7d0",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:99846",
+            "nativePerformanceId": "99846",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Downstairs Allstars - Stand Up Comedy Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-25",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-25T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 25 Dez"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-changed-layout",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "29a406c7435d463e9fd551351eb9858008d87fb5dde09af549a44315554a7e79",
+              "locator": "#articles_ticket_99846",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "686d77092f9e0ad5c7228bfcbca914a5580d356e8ffd0fef6f5bea9be63c1a61",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "downstairs-inventory-missing",
+          "message": "downstairs-inventory-missing",
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-changed-layout",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+              "captureHash": "18907d0be4ff10f77e0d19733703557b2c2fe9505acc53723f55d63f85763bb9",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-changed-layout",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "29a406c7435d463e9fd551351eb9858008d87fb5dde09af549a44315554a7e79",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "runId": "run:downstairs-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-25",
+        "to": "2026-12-25"
+      },
+      "referenceTime": "2026-12-07T19:16:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:downstairs-comedy-club-programme",
+        "adapterVersion": "downstairs-comedy-club-programme-v1",
+        "runId": "run:downstairs-training",
+        "startedAt": "2026-12-07T19:16:00.000Z",
+        "finishedAt": "2026-12-07T19:16:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-25",
+          "to": "2026-12-25"
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "runId": "run:downstairs-training",
+            "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+            "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+            "locator": "#articles_listing",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-25",
+              "to": "2026-12-25"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:downstairs-comedy-club-programme",
+                "runId": "run:downstairs-training",
+                "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+                "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+                "locator": "#articles_listing",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 2,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": []
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:29cafa1403b06838d1a7d94c9c124dfa322e9662f314bde4d93dd2672baea7d0",
+            "identity": {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "occurrenceKey": "native:99846",
+              "nativePerformanceId": "99846",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Downstairs Allstars - Stand Up Comedy Show",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-25",
+                  "localTime": "18:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-25T17:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "18:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Fr 25 Dez"
+              },
+              "locationIds": [
+                "location:downstairs-comedy-club"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:downstairs-comedy-club-programme",
+                "runId": "run:downstairs-training",
+                "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+                "captureHash": "d518a9809755520c05b2d307ed82646a59b959e7419f84dd7234e7ecc4c63a78",
+                "locator": "#articles_ticket_99846",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "686d77092f9e0ad5c7228bfcbca914a5580d356e8ffd0fef6f5bea9be63c1a61",
+            "firstSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedRunId": "run:downstairs-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:3ef45ffedfa457f97a46c94eabc03aa42839d218c4b4baacf1bf4a5a9c4dcfa4",
+            "identity": {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "occurrenceKey": "native:99858",
+              "nativePerformanceId": "99858",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Downstairs Allstars - Stand Up Comedy Show",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-25",
+                  "localTime": "20:30",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-25T19:30:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:30 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Fr 25 Dez"
+              },
+              "locationIds": [
+                "location:downstairs-comedy-club"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:downstairs-comedy-club-programme",
+                "runId": "run:downstairs-training",
+                "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list&page=2",
+                "captureHash": "3826e76d146806bf2125d1b7f72bff159252aa0fbec0ef7b7f675f83cc61b7b5",
+                "locator": "#articles_ticket_99858",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "95292276f427e5f4c10864a50c89c2c08ec9d007efb5662f7e75e745a7fd3415",
+            "firstSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastSeenAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+            "lastConfirmedRunId": "run:downstairs-training"
+          }
+        ],
+        "diagnostics": []
+      },
+      "responses": [
+        {
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><turbo-frame id=\"articles\"><div id=\"articles_listing\"><div id=\"articles_ticket_99858\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Fr</span><span class=\"ds-datetile__day\">25</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">20:30 Uhr</span><span class=\"ds-event-row__title\">Downstairs Allstars - Stand Up Comedy Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\">Tickets kaufen</a></div></div><div id=\"articles_ticket_99846\"><div class=\"ds-event-row\" data-clickable-href-value=\"/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\"><div class=\"ds-datetile\"><span class=\"ds-datetile__dow\">Fr</span><span class=\"ds-datetile__day\">25</span><span class=\"ds-datetile__mon\">Dez</span></div><span class=\"ds-timechip\">18:00 Uhr</span><span class=\"ds-event-row__title\">Downstairs Allstars - Stand Up Comedy Show</span><div class=\"ds-event-row__meta\">Downstairs Comedy Club · Berlin</div><span class=\"ds-status\">Verfügbar</span><a href=\"/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026\">Tickets kaufen</a></div></div></div></turbo-frame></body></html>",
+          "captureHash": "0b14936c17ccf12785e25229ea84c57bdeec8a762854b6ee718e2c1cd72faea8"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:downstairs-comedy-club-programme",
+      "adapterVersion": "downstairs-comedy-club-programme-v1",
+      "runId": "run:downstairs-previous-good",
+      "startedAt": "2026-12-07T19:16:00.000Z",
+      "finishedAt": "2026-12-07T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-25",
+        "to": "2026-12-25"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:downstairs-comedy-club-programme",
+          "runId": "run:downstairs-previous-good",
+          "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+          "captureHash": "0b14936c17ccf12785e25229ea84c57bdeec8a762854b6ee718e2c1cd72faea8",
+          "locator": "#articles_listing",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-25",
+            "to": "2026-12-25"
+          },
+          "locationIds": [
+            "location:downstairs-comedy-club"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-previous-good",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "0b14936c17ccf12785e25229ea84c57bdeec8a762854b6ee718e2c1cd72faea8",
+              "locator": "#articles_listing",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:29cafa1403b06838d1a7d94c9c124dfa322e9662f314bde4d93dd2672baea7d0",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:99846",
+            "nativePerformanceId": "99846",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.downstairscomedy.shop/catalog/tickets/99846-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Downstairs Allstars - Stand Up Comedy Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-25",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-25T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 25 Dez"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-previous-good",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "0b14936c17ccf12785e25229ea84c57bdeec8a762854b6ee718e2c1cd72faea8",
+              "locator": "#articles_ticket_99846",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "686d77092f9e0ad5c7228bfcbca914a5580d356e8ffd0fef6f5bea9be63c1a61",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3ef45ffedfa457f97a46c94eabc03aa42839d218c4b4baacf1bf4a5a9c4dcfa4",
+          "identity": {
+            "sourceId": "source:downstairs-comedy-club-programme",
+            "occurrenceKey": "native:99858",
+            "nativePerformanceId": "99858",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.downstairscomedy.shop/catalog/tickets/99858-tickets-downstairs-allstars-stand-up-comedy-show-downstairs-comedy-club-berlin-am-25-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Downstairs Allstars - Stand Up Comedy Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-25",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-25T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 25 Dez"
+            },
+            "locationIds": [
+              "location:downstairs-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:downstairs-comedy-club-programme",
+              "runId": "run:downstairs-previous-good",
+              "url": "https://www.downstairscomedy.shop/catalog/articles?limit=32&use_sold=true&view_type=list",
+              "captureHash": "0b14936c17ccf12785e25229ea84c57bdeec8a762854b6ee718e2c1cd72faea8",
+              "locator": "#articles_ticket_99858",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "95292276f427e5f4c10864a50c89c2c08ec9d007efb5662f7e75e745a7fd3415",
+          "firstSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastSeenAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-07T19:16:00.000Z",
+          "lastConfirmedRunId": "run:downstairs-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  }
+]
