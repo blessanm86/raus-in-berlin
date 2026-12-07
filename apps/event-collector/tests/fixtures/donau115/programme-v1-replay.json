@@ -1,0 +1,2538 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T09:45:54.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-P3oPbnZpOir5QY2FmMV\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Leif Berger SOLO\",\"facebook\":\"leifberger.wordpress.com\"},\"-P3ylQzEXIQ4TXgXhTTE\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Kaster\",\"facebook\":\"www.Johannes-Schleiermacher.de\"}}",
+          "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T09:45:54.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-training",
+      "startedAt": "2026-12-07T09:45:54.000Z",
+      "finishedAt": "2026-12-07T09:45:54.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:donau115-programme",
+          "runId": "run:donau115-training",
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+          "locator": "/",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:donau115"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-training",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-training",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                  "locator": "/-P3oPbnZpOir5QY2FmMV",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-training",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                  "locator": "/-P3oPbnZpOir5QY2FmMV",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-training",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-training",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1c89a567c3afa6684cc70bb5477ee423405f172dc12db485907d3ab37afbbe6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Leif Berger SOLO",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3oPbnZpOir5QY2FmMV",
+            "nativePerformanceId": "-P3oPbnZpOir5QY2FmMV",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-training",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b23f5109ae97a0302a80d0f358b311291776182838e67e074cd295fa9bb2619b",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0e993f4ca5f76e3f5a29a987fd0fa7cd27fcdbfa68a030690350b5a9a0169b6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kaster",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3ylQzEXIQ4TXgXhTTE",
+            "nativePerformanceId": "-P3ylQzEXIQ4TXgXhTTE",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-training",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "57d45eb5fd05165a2e0e44aa0731dd241867222b2b665e52dc0a3ec7c53b17f9",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-training",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-training",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-training",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-training",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T09:45:54.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-P7Scid4L-cHqlUctJJe\":{\"live\":true,\"date\":\"2027-01-24\",\"bandName\":\"deer meadow\"},\"-P--mDT-_27dY5QTcQ7Z\":{\"live\":true,\"date\":\"2026-12-10\",\"bandName\":\"Thursday Jazz Jam\",\"facebook\":\"https://www.facebook.com/events/904352819000250\"}}",
+          "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T09:45:54.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-held-out",
+      "startedAt": "2026-12-07T09:45:54.000Z",
+      "finishedAt": "2026-12-07T09:45:54.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:donau115-programme",
+          "runId": "run:donau115-held-out",
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+          "locator": "/",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:donau115"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-held-out",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-held-out",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+                  "locator": "/-P--mDT-_27dY5QTcQ7Z",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-held-out",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+                  "locator": "/-P7Scid4L-cHqlUctJJe",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-held-out",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+                  "locator": "/-P7Scid4L-cHqlUctJJe",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a8d2acdd6f8387577e252e0b2bf58e077dee20198774a4a8a3819bb71ee4d681",
+          "eventUrl": "https://www.facebook.com/events/904352819000250/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Thursday Jazz Jam",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P--mDT-_27dY5QTcQ7Z",
+            "nativePerformanceId": "-P--mDT-_27dY5QTcQ7Z",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-held-out",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+              "locator": "/-P--mDT-_27dY5QTcQ7Z",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d778f733ae0c809071f74aa5ad01052742a18ba19bf52d0067203532ad36838b",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:65777aa4534419cdb2b3e7de34fc4d57cc475d6f5072db6b48448185c9dc2333",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "deer meadow",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-24",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-24"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P7Scid4L-cHqlUctJJe",
+            "nativePerformanceId": "-P7Scid4L-cHqlUctJJe",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-held-out",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+              "locator": "/-P7Scid4L-cHqlUctJJe",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d72c39d759e2127496e661fac2962a2b5d52c4d2c04d8cac43a76f2b8887ef73",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-held-out",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+              "locator": "/-P--mDT-_27dY5QTcQ7Z",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-held-out",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+              "locator": "/-P7Scid4L-cHqlUctJJe",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-held-out",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "3b125a30fe2b82ae054f2e1f862ea2046c7f0cdba5d63f653d12c205af2493b5",
+              "locator": "/-P7Scid4L-cHqlUctJJe",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T09:45:54.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "null",
+          "captureHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T09:45:54.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-changed-layout",
+      "startedAt": "2026-12-07T09:45:54.000Z",
+      "finishedAt": "2026-12-07T09:45:54.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "donau115-programme-inventory",
+              "message": "donau115-programme-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-changed-layout",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "donau115-programme-inventory",
+          "message": "donau115-programme-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-changed-layout",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T10:15:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:donau115-programme",
+        "adapterVersion": "donau115-programme-v1",
+        "runId": "run:donau115-training",
+        "startedAt": "2026-12-07T09:45:54.000Z",
+        "finishedAt": "2026-12-07T09:45:54.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-07",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:donau115-programme",
+            "runId": "run:donau115-training",
+            "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+            "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+            "locator": "/",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 1,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-07",
+              "to": null
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:donau115-programme",
+                "runId": "run:donau115-training",
+                "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                "locator": "/",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 2,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": [
+              {
+                "code": "event-url-fallback",
+                "message": "No event URL; using the official programme URL",
+                "evidence": [
+                  {
+                    "sourceId": "source:donau115-programme",
+                    "runId": "run:donau115-training",
+                    "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                    "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                    "locator": "/-P3oPbnZpOir5QY2FmMV",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:donau115-programme",
+                    "runId": "run:donau115-training",
+                    "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                    "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                    "locator": "/-P3oPbnZpOir5QY2FmMV",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "event-url-fallback",
+                "message": "No event URL; using the official programme URL",
+                "evidence": [
+                  {
+                    "sourceId": "source:donau115-programme",
+                    "runId": "run:donau115-training",
+                    "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                    "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                    "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:donau115-programme",
+                    "runId": "run:donau115-training",
+                    "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                    "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                    "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:1c89a567c3afa6684cc70bb5477ee423405f172dc12db485907d3ab37afbbe6f",
+            "eventUrl": "https://www.donau115.de/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "title": "Leif Berger SOLO",
+              "kind": "performance",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-09",
+                  "localTime": null,
+                  "timezone": "Europe/Berlin",
+                  "resolution": "date_only",
+                  "instant": null,
+                  "offset": null,
+                  "rawText": null,
+                  "interpretation": "source-date-only"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2026-12-09"
+              },
+              "locationIds": [
+                "location:donau115"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "identity": {
+              "sourceId": "source:donau115-programme",
+              "occurrenceKey": "native:-P3oPbnZpOir5QY2FmMV",
+              "nativePerformanceId": "-P3oPbnZpOir5QY2FmMV",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "evidence": [
+              {
+                "sourceId": "source:donau115-programme",
+                "runId": "run:donau115-training",
+                "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                "locator": "/-P3oPbnZpOir5QY2FmMV",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "b23f5109ae97a0302a80d0f358b311291776182838e67e074cd295fa9bb2619b",
+            "firstSeenAt": "2026-12-07T09:45:54.000Z",
+            "lastSeenAt": "2026-12-07T09:45:54.000Z",
+            "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+            "lastConfirmedRunId": "run:donau115-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:0e993f4ca5f76e3f5a29a987fd0fa7cd27fcdbfa68a030690350b5a9a0169b6f",
+            "eventUrl": "https://www.donau115.de/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "title": "Kaster",
+              "kind": "performance",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-09",
+                  "localTime": null,
+                  "timezone": "Europe/Berlin",
+                  "resolution": "date_only",
+                  "instant": null,
+                  "offset": null,
+                  "rawText": null,
+                  "interpretation": "source-date-only"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2026-12-09"
+              },
+              "locationIds": [
+                "location:donau115"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "identity": {
+              "sourceId": "source:donau115-programme",
+              "occurrenceKey": "native:-P3ylQzEXIQ4TXgXhTTE",
+              "nativePerformanceId": "-P3ylQzEXIQ4TXgXhTTE",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "evidence": [
+              {
+                "sourceId": "source:donau115-programme",
+                "runId": "run:donau115-training",
+                "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "57d45eb5fd05165a2e0e44aa0731dd241867222b2b665e52dc0a3ec7c53b17f9",
+            "firstSeenAt": "2026-12-07T09:45:54.000Z",
+            "lastSeenAt": "2026-12-07T09:45:54.000Z",
+            "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+            "lastConfirmedRunId": "run:donau115-training"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "event-url-fallback",
+            "message": "No event URL; using the official programme URL",
+            "evidence": [
+              {
+                "sourceId": "source:donau115-programme",
+                "runId": "run:donau115-training",
+                "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                "locator": "/-P3oPbnZpOir5QY2FmMV",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:donau115-programme",
+                "runId": "run:donau115-training",
+                "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                "locator": "/-P3oPbnZpOir5QY2FmMV",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "event-url-fallback",
+            "message": "No event URL; using the official programme URL",
+            "evidence": [
+              {
+                "sourceId": "source:donau115-programme",
+                "runId": "run:donau115-training",
+                "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:donau115-programme",
+                "runId": "run:donau115-training",
+                "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                "captureHash": "89def105b43288a574b462700c1e78601a399964b73e7457b4c3be03abdfeb78",
+                "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                "excerpt": null
+              }
+            ]
+          }
+        ]
+      },
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-P3ylQzEXIQ4TXgXhTTE\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Kaster\",\"facebook\":\"www.Johannes-Schleiermacher.de\"},\"-P3oPbnZpOir5QY2FmMV\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Leif Berger SOLO\",\"facebook\":\"leifberger.wordpress.com\"}}",
+          "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:15:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-previous-good",
+      "startedAt": "2026-12-07T10:15:00.000Z",
+      "finishedAt": "2026-12-07T10:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:donau115-programme",
+          "runId": "run:donau115-previous-good",
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+          "locator": "/",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:donau115"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-previous-good",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-previous-good",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+                  "locator": "/-P3oPbnZpOir5QY2FmMV",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-previous-good",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+                  "locator": "/-P3oPbnZpOir5QY2FmMV",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-previous-good",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-previous-good",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1c89a567c3afa6684cc70bb5477ee423405f172dc12db485907d3ab37afbbe6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Leif Berger SOLO",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3oPbnZpOir5QY2FmMV",
+            "nativePerformanceId": "-P3oPbnZpOir5QY2FmMV",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-previous-good",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b23f5109ae97a0302a80d0f358b311291776182838e67e074cd295fa9bb2619b",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T10:15:00.000Z",
+          "lastConfirmedAt": "2026-12-07T10:15:00.000Z",
+          "lastConfirmedRunId": "run:donau115-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0e993f4ca5f76e3f5a29a987fd0fa7cd27fcdbfa68a030690350b5a9a0169b6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kaster",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3ylQzEXIQ4TXgXhTTE",
+            "nativePerformanceId": "-P3ylQzEXIQ4TXgXhTTE",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-previous-good",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "57d45eb5fd05165a2e0e44aa0731dd241867222b2b665e52dc0a3ec7c53b17f9",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T10:15:00.000Z",
+          "lastConfirmedAt": "2026-12-07T10:15:00.000Z",
+          "lastConfirmedRunId": "run:donau115-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-previous-good",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-previous-good",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-previous-good",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-previous-good",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "5868314f93751dacb6b21fc3be69527de61161d465b430fe3017173698749bf9",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bounded",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-bounded",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-09"
+      },
+      "referenceTime": "2026-12-08T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-OuXAzHBl7_Tq_wGE-80\":{\"live\":true,\"date\":\"2026-12-05\",\"bandName\":\"Tenor Madness #11 feat. Otis Sandsjö\",\"facebook\":\"https://www.facebook.com/profile.php?id=100009563141475\"},\"-P3ylQzEXIQ4TXgXhTTE\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Kaster\",\"facebook\":\"www.Johannes-Schleiermacher.de\"},\"-P--mDT-_27dY5QTcQ7Z\":{\"live\":true,\"date\":\"2026-12-10\",\"bandName\":\"Thursday Jazz Jam\",\"facebook\":\"https://www.facebook.com/events/904352819000250\"},\"-aaaaaaaaaaaaaaaaaaa\":{\"live\":false,\"date\":\"2026-12-09\"}}",
+          "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-08T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-bounded",
+      "startedAt": "2026-12-08T23:30:00.000Z",
+      "finishedAt": "2026-12-08T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-09"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:donau115-programme",
+          "runId": "run:donau115-bounded",
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+          "locator": "/",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-09",
+            "to": "2026-12-09"
+          },
+          "locationIds": [
+            "location:donau115"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-bounded",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-bounded",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-bounded",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0e993f4ca5f76e3f5a29a987fd0fa7cd27fcdbfa68a030690350b5a9a0169b6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kaster",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3ylQzEXIQ4TXgXhTTE",
+            "nativePerformanceId": "-P3ylQzEXIQ4TXgXhTTE",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-bounded",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "57d45eb5fd05165a2e0e44aa0731dd241867222b2b665e52dc0a3ec7c53b17f9",
+          "firstSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedRunId": "run:donau115-bounded"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-bounded",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-bounded",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "73c7f2faf13d104c3aa81e78a052010e1e71209bb95e5bbf5ee2b7b60f5dbd46",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "berlin-rollover",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-berlin-rollover",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-P3ylQzEXIQ4TXgXhTTE\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Kaster\",\"facebook\":\"www.Johannes-Schleiermacher.de\"}}",
+          "captureHash": "f34d22f61648bf21f77df9804401a5d2801914416d158ae1c5e2cd8d89489584",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-08T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-berlin-rollover",
+      "startedAt": "2026-12-08T23:30:00.000Z",
+      "finishedAt": "2026-12-08T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "donau115-upcoming-scope-required",
+              "message": "donau115-upcoming-scope-required",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-berlin-rollover",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "f34d22f61648bf21f77df9804401a5d2801914416d158ae1c5e2cd8d89489584",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "donau115-upcoming-scope-required",
+          "message": "donau115-upcoming-scope-required",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-berlin-rollover",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "f34d22f61648bf21f77df9804401a5d2801914416d158ae1c5e2cd8d89489584",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "invalid-date",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-invalid-date",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T09:45:54.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-P3oPbnZpOir5QY2FmMV\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Leif Berger SOLO\",\"facebook\":\"leifberger.wordpress.com\"},\"-P3ylQzEXIQ4TXgXhTTE\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Kaster\",\"facebook\":\"www.Johannes-Schleiermacher.de\"},\"-P--mDT-_27dY5QTcQ7Z\":{\"live\":true,\"date\":\"2026-12-10\",\"bandName\":\"Thursday Jazz Jam\",\"facebook\":\"https://www.facebook.com/events/904352819000250\"},\"-P7Scid4L-cHqlUctJJe\":{\"live\":true,\"date\":\"2027-01-24\",\"bandName\":\"deer meadow\"},\"-bbbbbbbbbbbbbbbbbbb\":{\"live\":true,\"bandName\":\"Impossible date\",\"date\":\"2026-02-30\"}}",
+          "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T09:45:54.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-invalid-date",
+      "startedAt": "2026-12-07T09:45:54.000Z",
+      "finishedAt": "2026-12-07T09:45:54.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:donau115-programme",
+          "runId": "run:donau115-invalid-date",
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+          "locator": "/",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:donau115"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "/-P--mDT-_27dY5QTcQ7Z",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "/-P3oPbnZpOir5QY2FmMV",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "/-P3oPbnZpOir5QY2FmMV",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "/-P7Scid4L-cHqlUctJJe",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "/-P7Scid4L-cHqlUctJJe",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-invalid-date",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a8d2acdd6f8387577e252e0b2bf58e077dee20198774a4a8a3819bb71ee4d681",
+          "eventUrl": "https://www.facebook.com/events/904352819000250/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Thursday Jazz Jam",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P--mDT-_27dY5QTcQ7Z",
+            "nativePerformanceId": "-P--mDT-_27dY5QTcQ7Z",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P--mDT-_27dY5QTcQ7Z",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d778f733ae0c809071f74aa5ad01052742a18ba19bf52d0067203532ad36838b",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1c89a567c3afa6684cc70bb5477ee423405f172dc12db485907d3ab37afbbe6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Leif Berger SOLO",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3oPbnZpOir5QY2FmMV",
+            "nativePerformanceId": "-P3oPbnZpOir5QY2FmMV",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b23f5109ae97a0302a80d0f358b311291776182838e67e074cd295fa9bb2619b",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0e993f4ca5f76e3f5a29a987fd0fa7cd27fcdbfa68a030690350b5a9a0169b6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kaster",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3ylQzEXIQ4TXgXhTTE",
+            "nativePerformanceId": "-P3ylQzEXIQ4TXgXhTTE",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "57d45eb5fd05165a2e0e44aa0731dd241867222b2b665e52dc0a3ec7c53b17f9",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:65777aa4534419cdb2b3e7de34fc4d57cc475d6f5072db6b48448185c9dc2333",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "deer meadow",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-24",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-24"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P7Scid4L-cHqlUctJJe",
+            "nativePerformanceId": "-P7Scid4L-cHqlUctJJe",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P7Scid4L-cHqlUctJJe",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d72c39d759e2127496e661fac2962a2b5d52c4d2c04d8cac43a76f2b8887ef73",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-invalid-date"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P--mDT-_27dY5QTcQ7Z",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P3oPbnZpOir5QY2FmMV",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P7Scid4L-cHqlUctJJe",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "/-P7Scid4L-cHqlUctJJe",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-invalid-date",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "2a9e31c9e3e22bcc530ba9efd5e899d6591bca0718006df6becff01c692417d1",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "verified-empty",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-verified-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T09:45:54.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-OuXAzHBl7_Tq_wGE-80\":{\"live\":true,\"date\":\"2026-12-05\",\"bandName\":\"Tenor Madness #11 feat. Otis Sandsjö\",\"facebook\":\"https://www.facebook.com/profile.php?id=100009563141475\"},\"-aaaaaaaaaaaaaaaaaaa\":{\"live\":false,\"date\":\"2026-12-09\"}}",
+          "captureHash": "168e5348abc2137f0dc33e3e8ea8abd487f33a2d6235ab88adf06bd1355f37f6",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T09:45:54.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-verified-empty",
+      "startedAt": "2026-12-07T09:45:54.000Z",
+      "finishedAt": "2026-12-07T09:45:54.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:donau115-programme",
+          "runId": "run:donau115-verified-empty",
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "captureHash": "168e5348abc2137f0dc33e3e8ea8abd487f33a2d6235ab88adf06bd1355f37f6",
+          "locator": "/",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:donau115"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-verified-empty",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "168e5348abc2137f0dc33e3e8ea8abd487f33a2d6235ab88adf06bd1355f37f6",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-verified-empty",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "168e5348abc2137f0dc33e3e8ea8abd487f33a2d6235ab88adf06bd1355f37f6",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "notice",
+    "input": {
+      "sourceId": "source:donau115-programme",
+      "runId": "run:donau115-notice",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T09:45:54.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "body": "{\"-P3ylQzEXIQ4TXgXhTTE\":{\"live\":true,\"date\":\"2026-12-09\",\"bandName\":\"Kaster\",\"facebook\":\"www.Johannes-Schleiermacher.de\",\"description\":\"Cancelled: performer unwell\"}}",
+          "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+          "contentType": "application/json; charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-07T09:45:54.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:donau115-programme",
+      "adapterVersion": "donau115-programme-v1",
+      "runId": "run:donau115-notice",
+      "startedAt": "2026-12-07T09:45:54.000Z",
+      "finishedAt": "2026-12-07T09:45:54.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:donau115-programme",
+          "runId": "run:donau115-notice",
+          "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+          "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+          "locator": "/",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:donau115"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-notice",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+              "locator": "/",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-notice",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:donau115-programme",
+                  "runId": "run:donau115-notice",
+                  "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                  "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+                  "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0e993f4ca5f76e3f5a29a987fd0fa7cd27fcdbfa68a030690350b5a9a0169b6f",
+          "eventUrl": "https://www.donau115.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kaster",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:donau115"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Cancelled: performer unwell",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:donau115-programme",
+                    "runId": "run:donau115-notice",
+                    "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+                    "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+                    "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "identity": {
+            "sourceId": "source:donau115-programme",
+            "occurrenceKey": "native:-P3ylQzEXIQ4TXgXhTTE",
+            "nativePerformanceId": "-P3ylQzEXIQ4TXgXhTTE",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-notice",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0c77588b97162411a562f921ab7aa48ac05465036d1e03434561eb370f9af2c1",
+          "firstSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastSeenAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedAt": "2026-12-07T09:45:54.000Z",
+          "lastConfirmedRunId": "run:donau115-notice"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-notice",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:donau115-programme",
+              "runId": "run:donau115-notice",
+              "url": "https://shifts-a77a1-default-rtdb.europe-west1.firebasedatabase.app/events.json",
+              "captureHash": "69394503b9093d7bce414b9536398c35bca1d8d197a9db3e9a4744e0c63b9489",
+              "locator": "/-P3ylQzEXIQ4TXgXhTTE",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
