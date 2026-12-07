@@ -440,6 +440,7 @@ test('quota fails before writes and invalid immutable overwrite cannot be commit
 });
 
 test('an over-cap checkpoint reclaims only eligible orphans before writing, or fails closed', async (t) => {
+  const storeCap = 4 * 1024 ** 3;
   for (const scenario of [
     'eligible orphan',
     'young orphan',
@@ -457,8 +458,8 @@ test('an over-cap checkpoint reclaims only eligible orphans before writing, or f
         bytes: orphan,
         uploadedAt: young ? new Date().toISOString() : at(0),
       });
-      // Simulate other occupied storage without allocating a 750 MiB buffer.
-      let occupied = limits.store + 1 - (await store.usedBytes());
+      // Simulate occupied storage just beyond the R2 cap without allocating it.
+      let occupied = storeCap + 1 - (await store.usedBytes());
       store.inventory = async () => [
         ...listing(store),
         { key: 'public-programme/v1/preserved', size: occupied, uploadedAt: at(0) },
@@ -504,8 +505,8 @@ test('an over-cap checkpoint reclaims only eligible orphans before writing, or f
         assert(!store.blobs.has(key));
         assert(store.blobs.has(old.pointer.manifest.key));
         const used = await store.usedBytes();
-        assert(used < limits.store);
-        assert.equal(saved.addedBytes, used - (limits.store + 1 - orphan.length));
+        assert(used < storeCap);
+        assert.equal(saved.addedBytes, used - (storeCap + 1 - orphan.length));
       }
     });
   }
