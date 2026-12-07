@@ -146,11 +146,21 @@ async function writeIncidentSummary(temp, summary) {
 }
 
 let failureContext;
-function isolationStop(phase) {
+async function isolationStop(phase, reason, providerId) {
   failureContext.failureCode = isolationFailure;
-  failureContext.isolationFailure = { code: isolationFailure, phase };
+  failureContext.isolationFailure = {
+    code: isolationFailure,
+    phase,
+    reason,
+    ...(providerId ? { providerId } : {}),
+  };
   failureContext.storageOrPublication = false;
-  return Error(`${isolationFailure}: ${phase}`);
+  const message = `${isolationFailure}: ${phase} ${reason}${providerId ? ` (${providerId})` : ''}`;
+  if (process.env.GITHUB_STEP_SUMMARY)
+    await writeFile(process.env.GITHUB_STEP_SUMMARY, `\n### Collector stopped\n\n${message}\n`, {
+      flag: 'a',
+    }).catch(() => console.error('isolation-summary-write-failed'));
+  return Error(message);
 }
 
 export async function runCollection({
@@ -176,7 +186,8 @@ export async function runCollection({
   try {
     services = await loadServices();
   } catch (error) {
-    if (error instanceof GeneratedTransitionIsolationError) throw isolationStop(error.phase);
+    if (error instanceof GeneratedTransitionIsolationError)
+      throw await isolationStop(error.phase, error.reason);
     throw error;
   }
   const validateMaster = (bytes, options) =>
@@ -427,7 +438,12 @@ async function runCheckpointedCollection({
     if (result.diagnostics.some((diagnostic) => diagnostic.code === unknownMetadata))
       failureContext.failureCode = unknownMetadata;
     const isolationDiagnostic = result.diagnostics.find(({ code }) => code === isolationFailure);
-    if (isolationDiagnostic) throw isolationStop(isolationDiagnostic.isolationPhase);
+    if (isolationDiagnostic)
+      throw await isolationStop(
+        isolationDiagnostic.isolationPhase,
+        isolationDiagnostic.isolationReason,
+        isolationDiagnostic.providerId,
+      );
     const refusal = 'baseline-approval-not-applied';
     if (
       request.baselineApproval &&
@@ -616,6 +632,13 @@ async function runCheckpointedCollection({
           failedProviders: result.collection.results
             .filter((p) => p.disposition !== 'accepted')
             .map((p) => ({ providerId: p.providerId, codes: safeDiagnosticCodes(p.reasons) })),
+          isolationRejections: result.diagnostics
+            .filter(({ code }) => code.startsWith('generated-transition-venue-rejected-'))
+            .map(({ providerId, isolationPhase: phase, isolationReason: reason }) => ({
+              providerId,
+              phase,
+              reason,
+            })),
         }
       : {}),
   };
@@ -850,8 +873,9 @@ if (import.meta.main)
       // from the log. Anything else (SDK or network errors) prints only its class name.
       const message = typeof error?.message === 'string' ? error.message : '';
       const reason =
-        /^[A-Za-z][A-Za-z0-9 ;:,.'()_-]{0,159}$/.test(message) &&
-        !/https?:|token|bearer|secret/i.test(message)
+        failureContext?.failureCode === isolationFailure ||
+        (/^[A-Za-z][A-Za-z0-9 ;:,.'()_-]{0,159}$/.test(message) &&
+          !/https?:|token|bearer|secret/i.test(message))
           ? message
           : (error?.constructor?.name ?? 'UnknownError');
       console.error(`Stop reason: ${reason}`);
