@@ -3,14 +3,42 @@ import { createHash } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { test } from 'node:test';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
-import { copyVerifiedInventory } from './r2-cutover.mjs';
-import { privateR2Store } from './r2.mjs';
+import { copyVerifiedInventory, r2RequestFailure } from './r2-cutover.mjs';
+import { privateR2Store, r2Client } from './r2.mjs';
 
 const serviceError = (httpStatusCode) =>
   Object.assign(Error('raw details'), { $metadata: { httpStatusCode } });
 const json = (value) => Buffer.from(JSON.stringify(value) + '\n');
 const checkpoint = 'collector/v2/latest.json';
 const publication = 'public-programme/v1/latest.json';
+
+test('endpoint diagnostics choose the exact account hosts without emitting provider error text', async () => {
+  const account = 'a'.repeat(32);
+  const env = {
+    R2_ACCOUNT_ID: account,
+    R2_ACCESS_KEY_ID: 'synthetic-key',
+    R2_SECRET_ACCESS_KEY: 'synthetic-secret',
+    R2_BUCKET: 'synthetic-bucket',
+  };
+  const eu = r2Client(env);
+  const global = r2Client(env, 'default');
+  try {
+    assert.equal((await eu.config.endpoint()).hostname, `${account}.eu.r2.cloudflarestorage.com`);
+    assert.equal((await global.config.endpoint()).hostname, `${account}.r2.cloudflarestorage.com`);
+    const error = Object.assign(Error('Jurisdiction denied for synthetic-secret'), {
+      name: 'InvalidArgument',
+      $metadata: { httpStatusCode: 400 },
+    });
+    assert.deepEqual(r2RequestFailure(error), {
+      httpStatus: 400,
+      reason: 'InvalidArgument',
+      hint: 'jurisdiction',
+    });
+  } finally {
+    eu.destroy();
+    global.destroy();
+  }
+});
 
 test('content-derived ETags reject old writers after checkpoint fence release and publication rollback', async () => {
   const objects = new Map();
