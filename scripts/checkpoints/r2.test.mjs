@@ -117,6 +117,16 @@ test('copy cold-verifies every object, puts authority last and refuses same-size
       target.set(key, key === 'payload' ? Buffer.from('oops') : bytes);
     },
   };
+  assert.deepEqual(
+    await copyVerifiedInventory(reader(origin), destination, { preflightOnly: true }),
+    {
+      preflightOnly: true,
+      sourceObjects: 3,
+      sourceBytes: 37,
+      destinationObjects: 0,
+    },
+  );
+  assert.deepEqual(writes, []);
   await assert.rejects(copyVerifiedInventory(reader(origin), destination), /hash mismatch/);
   assert.deepEqual(writes, ['payload']);
   target.set('payload', origin.get('payload'));
