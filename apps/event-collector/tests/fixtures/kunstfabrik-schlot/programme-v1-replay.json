@@ -1,0 +1,2227 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "runId": "run:schlot-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T10:06:49.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"offbeat-event-list-holder\"><div class=\"offbeat-event-list-holder-inner\"><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">31</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 &#8211; 14:30 Uhr</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/geschlossen-closed-91/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">24</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">geschlossen &#8211; closed</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">31</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 &#8211; 19:00 Uhr</h4></div></div></div></body></html>",
+          "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        },
+        {
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"payment-tickets\"><div class=\"event-ticket\"><div class=\"event-ticket-name\">Combo Workshop 23.01.2027</div><div class=\"event-ticket-location\">Invalidenstraße 117, 10115, Berlin, Germany (Jazzclub Schlot)</div></div></div></body></html>",
+          "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "adapterVersion": "kunstfabrik-schlot-programme-v1",
+      "runId": "run:schlot-training",
+      "startedAt": "2026-12-07T10:06:49.000Z",
+      "finishedAt": "2026-12-07T10:06:49.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-training",
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+          "locator": "offbeat-event-list-holder-inner",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-training",
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+          "locator": "payment-tickets",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:kunstfabrik-schlot"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-training",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+              "locator": "offbeat-event-list-holder-inner",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-training",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+              "locator": "payment-tickets",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://kunstfabrik-schlot.de/programm/",
+            "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-training",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                  "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-training",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                  "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f98aa69087b1f0398332bbf67f7c778c46212059f8516add24716fce9908ab7c",
+          "eventUrl": "https://kunstfabrik-schlot.de/jazz-workshops-im-schlot/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Combo Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-23",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "23.01.2027"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "fallback:31792146dfc858293395d0ef6bc1dea9df02d24c9668bcc2f46faf08541d000d",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-training",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+              "locator": "workshop-2027-01-23",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b6fa9c47a50b53b8dc40d11ec670beb455bf86266e9d6298ed8e0f0def4c9af6",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d831e6b3e742e797d3d124019615a42227b7859f7b4efc6a2e0239df38ae05e5",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 14:30 Uhr",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 31 Dez"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-training",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "858b573858693943005ce6d801c0484f195db3d489f492481b431691f5e3320b",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0990e2df8f8f1aad6c3d9a09e06a74ed923f72d8f7f7ed5fbb2dea355b4d30a7",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 19:00 Uhr",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 31 Dez"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-training",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "43b5ea58a98698241bb51daf87f5dfdf2076d20d68d59cf02d3f58147a27e725",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-training",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-training",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "runId": "run:schlot-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T10:06:49.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"offbeat-event-list-holder\"><div class=\"offbeat-event-list-holder-inner\"><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-2000-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">01</span><span class=\"edgtf-el-item-month\">Jan</span><span class=\"edgtf-el-item-weekday\">Fr</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 20:00 Uhr</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/pippo-miller-record-release-concert-2-album-mauersegler/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">25</span><span class=\"edgtf-el-item-month\">Jan</span><span class=\"edgtf-el-item-weekday\">Mo</span></div><h4 class=\"edgtf-el-item-title\">Pippo Miller &#8211; Record Release Concert: 2. Album &#8222;Mauersegler&#8220;</h4></div></div></div></body></html>",
+          "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        },
+        {
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"payment-tickets\"><div class=\"event-ticket\"><div class=\"event-ticket-name\">Combo Workshop 20.02.2027</div><div class=\"event-ticket-location\">Invalidenstraße 117, 10115, Berlin, Germany (Jazzclub Schlot)</div></div><div class=\"event-ticket\"><div class=\"event-ticket-name\">Combo Workshop 20.03.2027</div><div class=\"event-ticket-location\">Invalidenstraße 117, 10115, Berlin, Germany (Jazzclub Schlot)</div></div></div></body></html>",
+          "captureHash": "f0fbaccc99b3e6f4b07abf0f011a7695185cfed344e6831bb399d6188dcd737f",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "adapterVersion": "kunstfabrik-schlot-programme-v1",
+      "runId": "run:schlot-held-out",
+      "startedAt": "2026-12-07T10:06:49.000Z",
+      "finishedAt": "2026-12-07T10:06:49.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-held-out",
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+          "locator": "offbeat-event-list-holder-inner",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-held-out",
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "captureHash": "f0fbaccc99b3e6f4b07abf0f011a7695185cfed344e6831bb399d6188dcd737f",
+          "locator": "payment-tickets",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:kunstfabrik-schlot"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+              "locator": "offbeat-event-list-holder-inner",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "f0fbaccc99b3e6f4b07abf0f011a7695185cfed344e6831bb399d6188dcd737f",
+              "locator": "payment-tickets",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://kunstfabrik-schlot.de/programm/",
+            "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-held-out",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+                  "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-2000-uhr/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-held-out",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+                  "locator": "/event/pippo-miller-record-release-concert-2-album-mauersegler/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:9d0e4abbdd5202ad72d22bad710a89c2d398839c3061333dad103f6e5fbd43fc",
+          "eventUrl": "https://kunstfabrik-schlot.de/jazz-workshops-im-schlot/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Combo Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-20",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "20.03.2027"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "fallback:3096963d22cf9635199f3be595a023ee2069a8dda618ab49e00344b3299a9be8",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "f0fbaccc99b3e6f4b07abf0f011a7695185cfed344e6831bb399d6188dcd737f",
+              "locator": "workshop-2027-03-20",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cdf1c7acf003faa7d39e5cf715df6c9d09639a753268324b77b91e85e1faf42d",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1fd45b0117685b84f20240087ee832ccf6d8e0eb425780c1634b5a2953665e52",
+          "eventUrl": "https://kunstfabrik-schlot.de/jazz-workshops-im-schlot/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Combo Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-20",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "20.02.2027"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "fallback:d7c3d20577c068d3c9d30ea9882847af6cb573f0aee39e63081eb6706cf76bcc",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "f0fbaccc99b3e6f4b07abf0f011a7695185cfed344e6831bb399d6188dcd737f",
+              "locator": "workshop-2027-02-20",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "712ea860ebe56396fb017d87ea0a841167a6ab61339a0a867266c40ed4b5ce3c",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:75099eadb9fe07de3c54dc315d9dd1f9342cc55ed684571f6bec251c2339d44c",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-2000-uhr/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 20:00 Uhr",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-01",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 01 Jan"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-2000-uhr/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-2000-uhr/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c2c9129765cd791938385f5a7ab7307d169edaf665d1748c976b31cf2af958a3",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:531c7813e626f81dc58c5d97a9919761bd28e60b8945574d688b382b2b97edb0",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/pippo-miller-record-release-concert-2-album-mauersegler/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Pippo Miller – Record Release Concert: 2. Album „Mauersegler“",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-25",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo 25 Jan"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/pippo-miller-record-release-concert-2-album-mauersegler/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+              "locator": "/event/pippo-miller-record-release-concert-2-album-mauersegler/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2d1f7496d46fd3e72232c7443ef762ff025d97a4225a15a23a49379859a7c607",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-2000-uhr/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-held-out",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "c269aa606d6fc1dc1cb28d27f5fe64eedff21fb40c092e096e6d4eb7552a31bb",
+              "locator": "/event/pippo-miller-record-release-concert-2-album-mauersegler/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "runId": "run:schlot-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T10:06:49.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"offbeat-event-list-holder\"><div class=\"offbeat-event-list-holder-inner\"><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">31</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 &#8211; 14:30 Uhr</h4></div></div></div></body></html>",
+          "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        },
+        {
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"checkout-placeholder\">Loading</div></body></html>",
+          "captureHash": "004be2f2ed47101c211f1fe281715e0263f2f57ea79762525eb4fbed9c29b3a7",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "adapterVersion": "kunstfabrik-schlot-programme-v1",
+      "runId": "run:schlot-changed-layout",
+      "startedAt": "2026-12-07T10:06:49.000Z",
+      "finishedAt": "2026-12-07T10:06:49.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:kunstfabrik-schlot"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-changed-layout",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+              "locator": "offbeat-event-list-holder-inner",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://kunstfabrik-schlot.de/programm/",
+            "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "schlot-inventory",
+              "message": "schlot-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-changed-layout",
+                  "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+                  "captureHash": "004be2f2ed47101c211f1fe281715e0263f2f57ea79762525eb4fbed9c29b3a7",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-changed-layout",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+                  "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:d831e6b3e742e797d3d124019615a42227b7859f7b4efc6a2e0239df38ae05e5",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 14:30 Uhr",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 31 Dez"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-changed-layout",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "858b573858693943005ce6d801c0484f195db3d489f492481b431691f5e3320b",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "schlot-inventory",
+          "message": "schlot-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-changed-layout",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "004be2f2ed47101c211f1fe281715e0263f2f57ea79762525eb4fbed9c29b3a7",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-changed-layout",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "runId": "run:schlot-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T11:06:49.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:kunstfabrik-schlot-programme",
+        "adapterVersion": "kunstfabrik-schlot-programme-v1",
+        "runId": "run:schlot-training",
+        "startedAt": "2026-12-07T10:06:49.000Z",
+        "finishedAt": "2026-12-07T10:06:49.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-07",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "runId": "run:schlot-training",
+            "url": "https://kunstfabrik-schlot.de/programm/",
+            "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+            "locator": "offbeat-event-list-holder-inner",
+            "excerpt": null
+          },
+          {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "runId": "run:schlot-training",
+            "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+            "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+            "locator": "payment-tickets",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-07",
+              "to": null
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:kunstfabrik-schlot-programme",
+                "runId": "run:schlot-training",
+                "url": "https://kunstfabrik-schlot.de/programm/",
+                "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                "locator": "offbeat-event-list-holder-inner",
+                "excerpt": null
+              },
+              {
+                "sourceId": "source:kunstfabrik-schlot-programme",
+                "runId": "run:schlot-training",
+                "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+                "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+                "locator": "payment-tickets",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://kunstfabrik-schlot.de/programm/",
+              "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 3,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": [
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:kunstfabrik-schlot-programme",
+                    "runId": "run:schlot-training",
+                    "url": "https://kunstfabrik-schlot.de/programm/",
+                    "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                    "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:kunstfabrik-schlot-programme",
+                    "runId": "run:schlot-training",
+                    "url": "https://kunstfabrik-schlot.de/programm/",
+                    "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                    "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:f98aa69087b1f0398332bbf67f7c778c46212059f8516add24716fce9908ab7c",
+            "eventUrl": "https://kunstfabrik-schlot.de/jazz-workshops-im-schlot/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "Combo Workshop",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-23",
+                  "localTime": null,
+                  "timezone": "Europe/Berlin",
+                  "resolution": "date_only",
+                  "instant": null,
+                  "offset": null,
+                  "rawText": null,
+                  "interpretation": "source-date-only"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "23.01.2027"
+              },
+              "locationIds": [
+                "location:kunstfabrik-schlot"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "identity": {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "occurrenceKey": "fallback:31792146dfc858293395d0ef6bc1dea9df02d24c9668bcc2f46faf08541d000d",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "fallback"
+            },
+            "evidence": [
+              {
+                "sourceId": "source:kunstfabrik-schlot-programme",
+                "runId": "run:schlot-training",
+                "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+                "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+                "locator": "workshop-2027-01-23",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "b6fa9c47a50b53b8dc40d11ec670beb455bf86266e9d6298ed8e0f0def4c9af6",
+            "firstSeenAt": "2026-12-07T10:06:49.000Z",
+            "lastSeenAt": "2026-12-07T10:06:49.000Z",
+            "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+            "lastConfirmedRunId": "run:schlot-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:d831e6b3e742e797d3d124019615a42227b7859f7b4efc6a2e0239df38ae05e5",
+            "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 14:30 Uhr",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-31",
+                  "localTime": null,
+                  "timezone": "Europe/Berlin",
+                  "resolution": "date_only",
+                  "instant": null,
+                  "offset": null,
+                  "rawText": null,
+                  "interpretation": "source-date-only"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Do 31 Dez"
+              },
+              "locationIds": [
+                "location:kunstfabrik-schlot"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "identity": {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "occurrence_url"
+            },
+            "evidence": [
+              {
+                "sourceId": "source:kunstfabrik-schlot-programme",
+                "runId": "run:schlot-training",
+                "url": "https://kunstfabrik-schlot.de/programm/",
+                "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "858b573858693943005ce6d801c0484f195db3d489f492481b431691f5e3320b",
+            "firstSeenAt": "2026-12-07T10:06:49.000Z",
+            "lastSeenAt": "2026-12-07T10:06:49.000Z",
+            "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+            "lastConfirmedRunId": "run:schlot-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:0990e2df8f8f1aad6c3d9a09e06a74ed923f72d8f7f7ed5fbb2dea355b4d30a7",
+            "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 19:00 Uhr",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-31",
+                  "localTime": null,
+                  "timezone": "Europe/Berlin",
+                  "resolution": "date_only",
+                  "instant": null,
+                  "offset": null,
+                  "rawText": null,
+                  "interpretation": "source-date-only"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Do 31 Dez"
+              },
+              "locationIds": [
+                "location:kunstfabrik-schlot"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "identity": {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "occurrence_url"
+            },
+            "evidence": [
+              {
+                "sourceId": "source:kunstfabrik-schlot-programme",
+                "runId": "run:schlot-training",
+                "url": "https://kunstfabrik-schlot.de/programm/",
+                "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "43b5ea58a98698241bb51daf87f5dfdf2076d20d68d59cf02d3f58147a27e725",
+            "firstSeenAt": "2026-12-07T10:06:49.000Z",
+            "lastSeenAt": "2026-12-07T10:06:49.000Z",
+            "lastConfirmedAt": "2026-12-07T10:06:49.000Z",
+            "lastConfirmedRunId": "run:schlot-training"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:kunstfabrik-schlot-programme",
+                "runId": "run:schlot-training",
+                "url": "https://kunstfabrik-schlot.de/programm/",
+                "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:kunstfabrik-schlot-programme",
+                "runId": "run:schlot-training",
+                "url": "https://kunstfabrik-schlot.de/programm/",
+                "captureHash": "bd4f9773df823ec9e54ee761b24d46b6063bbd05a8e15b98c85d04ed71dea264",
+                "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+                "excerpt": null
+              }
+            ]
+          }
+        ]
+      },
+      "responses": [
+        {
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"offbeat-event-list-holder\"><div class=\"offbeat-event-list-holder-inner\"><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">31</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 &#8211; 19:00 Uhr</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">31</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 &#8211; 14:30 Uhr</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/geschlossen-closed-91/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">24</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">geschlossen &#8211; closed</h4></div></div></div></body></html>",
+          "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T11:06:49.000Z"
+        },
+        {
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"payment-tickets\"><div class=\"event-ticket\"><div class=\"event-ticket-name\">Combo Workshop 23.01.2027</div><div class=\"event-ticket-location\">Invalidenstraße 117, 10115, Berlin, Germany (Jazzclub Schlot)</div></div></div></body></html>",
+          "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T11:06:49.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "adapterVersion": "kunstfabrik-schlot-programme-v1",
+      "runId": "run:schlot-previous-good",
+      "startedAt": "2026-12-07T11:06:49.000Z",
+      "finishedAt": "2026-12-07T11:06:49.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-previous-good",
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+          "locator": "offbeat-event-list-holder-inner",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-previous-good",
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+          "locator": "payment-tickets",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:kunstfabrik-schlot"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-previous-good",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+              "locator": "offbeat-event-list-holder-inner",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-previous-good",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+              "locator": "payment-tickets",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://kunstfabrik-schlot.de/programm/",
+            "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-previous-good",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+                  "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-previous-good",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+                  "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f98aa69087b1f0398332bbf67f7c778c46212059f8516add24716fce9908ab7c",
+          "eventUrl": "https://kunstfabrik-schlot.de/jazz-workshops-im-schlot/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Combo Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-23",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "23.01.2027"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "fallback:31792146dfc858293395d0ef6bc1dea9df02d24c9668bcc2f46faf08541d000d",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-previous-good",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+              "locator": "workshop-2027-01-23",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b6fa9c47a50b53b8dc40d11ec670beb455bf86266e9d6298ed8e0f0def4c9af6",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T11:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T11:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d831e6b3e742e797d3d124019615a42227b7859f7b4efc6a2e0239df38ae05e5",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 14:30 Uhr",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 31 Dez"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-previous-good",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "858b573858693943005ce6d801c0484f195db3d489f492481b431691f5e3320b",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T11:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T11:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0990e2df8f8f1aad6c3d9a09e06a74ed923f72d8f7f7ed5fbb2dea355b4d30a7",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 – 19:00 Uhr",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 31 Dez"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-previous-good",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "43b5ea58a98698241bb51daf87f5dfdf2076d20d68d59cf02d3f58147a27e725",
+          "firstSeenAt": "2026-12-07T10:06:49.000Z",
+          "lastSeenAt": "2026-12-07T11:06:49.000Z",
+          "lastConfirmedAt": "2026-12-07T11:06:49.000Z",
+          "lastConfirmedRunId": "run:schlot-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-previous-good",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1900-uhr/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-previous-good",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "9efce36875d2fc463fcfd35963b30bf5c9a3693af1dbbb78948d40f4b144e4e0",
+              "locator": "/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "berlin-bounds-and-field-drops",
+    "input": {
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "runId": "run:schlot-berlin-bounds-and-field-drops",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-01",
+        "to": "2027-01-01"
+      },
+      "referenceTime": "2026-12-31T23:10:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"offbeat-event-list-holder\"><div class=\"offbeat-event-list-holder-inner\"><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">31</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 &#8211; 14:30 Uhr</h4></div><div class=\"edgtf-el-item\"><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">01</span><span class=\"edgtf-el-item-month\">Jan</span><span class=\"edgtf-el-item-weekday\">Fr</span></div><h4 class=\"edgtf-el-item-title\">Open Jam</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/quartet/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">01</span><span class=\"edgtf-el-item-month\">Jan</span><span class=\"edgtf-el-item-weekday\">Fr</span></div><h4 class=\"edgtf-el-item-title\">Quartet</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/reading/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">01</span><span class=\"edgtf-el-item-month\">Jan</span><span class=\"edgtf-el-item-weekday\">Fr</span></div><h4 class=\"edgtf-el-item-title\">Reading</h4></div><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/pippo-miller-record-release-concert-2-album-mauersegler/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">25</span><span class=\"edgtf-el-item-month\">Jan</span><span class=\"edgtf-el-item-weekday\">Mo</span></div><h4 class=\"edgtf-el-item-title\">Pippo Miller</h4></div></div></div></body></html>",
+          "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T23:10:00.000Z"
+        },
+        {
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"payment-tickets\"><div class=\"event-ticket\"><div class=\"event-ticket-name\">Combo Workshop 01.01.2027</div><div class=\"event-ticket-location\">Invalidenstraße 117, 10115, Berlin, Germany (Jazzclub Schlot)</div></div><div class=\"event-ticket\"><div class=\"event-ticket-name\">Combo Workshop 02.01.2027</div><div class=\"event-ticket-location\">Invalidenstraße 117, 10115, Berlin, Germany (Jazzclub Schlot)</div></div></div></body></html>",
+          "captureHash": "e26d5268d940f2cc29e1f01cd49a3a6f07dfba45971d8e70e73f8d91dd41a7b2",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T23:10:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "adapterVersion": "kunstfabrik-schlot-programme-v1",
+      "runId": "run:schlot-berlin-bounds-and-field-drops",
+      "startedAt": "2026-12-31T23:10:00.000Z",
+      "finishedAt": "2026-12-31T23:10:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-01",
+        "to": "2027-01-01"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-berlin-bounds-and-field-drops",
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+          "locator": "offbeat-event-list-holder-inner",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-berlin-bounds-and-field-drops",
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "captureHash": "e26d5268d940f2cc29e1f01cd49a3a6f07dfba45971d8e70e73f8d91dd41a7b2",
+          "locator": "payment-tickets",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-01",
+            "to": "2027-01-01"
+          },
+          "locationIds": [
+            "location:kunstfabrik-schlot"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "offbeat-event-list-holder-inner",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "e26d5268d940f2cc29e1f01cd49a3a6f07dfba45971d8e70e73f8d91dd41a7b2",
+              "locator": "payment-tickets",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://kunstfabrik-schlot.de/programm/",
+            "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-berlin-bounds-and-field-drops",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+                  "locator": "row:1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-berlin-bounds-and-field-drops",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+                  "locator": "programme-card-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-berlin-bounds-and-field-drops",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+                  "locator": "programme-card-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-berlin-bounds-and-field-drops",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+                  "locator": "/event/quartet/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kunstfabrik-schlot-programme",
+                  "runId": "run:schlot-berlin-bounds-and-field-drops",
+                  "url": "https://kunstfabrik-schlot.de/programm/",
+                  "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+                  "locator": "/event/reading/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b24f077d4a0d0fc3239062919f4126abf4211b13b61968a35025fcd762e997fc",
+          "eventUrl": "https://kunstfabrik-schlot.de/programm/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Open Jam",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-01",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 01 Jan"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "fallback:07e418d04fb351fc6aed37f26dccff3a92124b16d7115b452c894543b6e10fd2",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "programme-card-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9d407097b1610aed194a5b9c79a937cd1771b0ed03573b8c2bca7452069b7a8e",
+          "firstSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedRunId": "run:schlot-berlin-bounds-and-field-drops"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f4398c24a81b7c90e211ce0eeb0c226f1eed8b6d9efce3711446cf0c9f66f199",
+          "eventUrl": "https://kunstfabrik-schlot.de/jazz-workshops-im-schlot/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Combo Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-01",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "01.01.2027"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "fallback:2b8baa68fab8ba7cc4491322f3c38efb61f278676537340f253710f6ab10e40d",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "e26d5268d940f2cc29e1f01cd49a3a6f07dfba45971d8e70e73f8d91dd41a7b2",
+              "locator": "workshop-2027-01-01",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "953e4d97cf2c7ee9d597087471e8f26c756311b0d0801aff7324d1b3896707cc",
+          "firstSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedRunId": "run:schlot-berlin-bounds-and-field-drops"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e111b69a9fd9cc46cf9334e8b11a709f4a78b6e4b087ed61715a0cb59fb00649",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/quartet/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Quartet",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-01",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 01 Jan"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/quartet/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "/event/quartet/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3ddd7611c952ce914315d7ac96706ef3265451ffa1635b5a3d9400b2411161bf",
+          "firstSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedRunId": "run:schlot-berlin-bounds-and-field-drops"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f41bdb134f1e75a64f341a0b7c0843d374dbff99911b75b85a6cdbae3a11cf6d",
+          "eventUrl": "https://kunstfabrik-schlot.de/event/reading/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Reading",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-01",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 01 Jan"
+            },
+            "locationIds": [
+              "location:kunstfabrik-schlot"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:kunstfabrik-schlot-programme",
+            "occurrenceKey": "https://kunstfabrik-schlot.de/event/reading/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "/event/reading/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "362315ea39ce2ab581aa8761ab7155ef7017cbf0341f513952653cdb82a3dff0",
+          "firstSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastSeenAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedAt": "2026-12-31T23:10:00.000Z",
+          "lastConfirmedRunId": "run:schlot-berlin-bounds-and-field-drops"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "row:1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "programme-card-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "programme-card-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "/event/quartet/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-berlin-bounds-and-field-drops",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "8541ebefb8670e7c0c0d8278039b77a00a5cfe2cf0a83654264ae378fb647224",
+              "locator": "/event/reading/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "verified-empty",
+    "input": {
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "runId": "run:schlot-verified-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-08"
+      },
+      "referenceTime": "2026-12-07T10:06:49.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"offbeat-event-list-holder\"><div class=\"offbeat-event-list-holder-inner\"><div class=\"edgtf-el-item\"><a class=\"edgtf-el-item-link-outer\" href=\"https://kunstfabrik-schlot.de/event/brauseboys-auf-nimmerwiedersehen-2026-1400-uhr/\"></a><div class=\"edgtf-el-item-date-holder\"><span class=\"edgtf-el-item-day\">31</span><span class=\"edgtf-el-item-month\">Dez</span><span class=\"edgtf-el-item-weekday\">Do</span></div><h4 class=\"edgtf-el-item-title\">BRAUSEBOYS: AUF NIMMERWIEDERSEHEN 2026 &#8211; 14:30 Uhr</h4></div></div></div></body></html>",
+          "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        },
+        {
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><div class=\"payment-tickets\"><div class=\"event-ticket\"><div class=\"event-ticket-name\">Combo Workshop 23.01.2027</div><div class=\"event-ticket-location\">Invalidenstraße 117, 10115, Berlin, Germany (Jazzclub Schlot)</div></div></div></body></html>",
+          "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T10:06:49.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kunstfabrik-schlot-programme",
+      "adapterVersion": "kunstfabrik-schlot-programme-v1",
+      "runId": "run:schlot-verified-empty",
+      "startedAt": "2026-12-07T10:06:49.000Z",
+      "finishedAt": "2026-12-07T10:06:49.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-08"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-verified-empty",
+          "url": "https://kunstfabrik-schlot.de/programm/",
+          "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+          "locator": "offbeat-event-list-holder-inner",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:kunstfabrik-schlot-programme",
+          "runId": "run:schlot-verified-empty",
+          "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+          "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+          "locator": "payment-tickets",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-08"
+          },
+          "locationIds": [
+            "location:kunstfabrik-schlot"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-verified-empty",
+              "url": "https://kunstfabrik-schlot.de/programm/",
+              "captureHash": "166e1b2a663f1b5a2fcefd88dde495abbb559f08d3cde4bd0e6a36f00134e734",
+              "locator": "offbeat-event-list-holder-inner",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-verified-empty",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+              "locator": "payment-tickets",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://kunstfabrik-schlot.de/programm/",
+            "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:kunstfabrik-schlot-programme",
+              "runId": "run:schlot-verified-empty",
+              "url": "https://global-jazz-academy.my-ablefy.com/s/global-jazz-academy/jazzband-workshop-01531a0a/payment",
+              "captureHash": "50d2055987406fc5b8aac9d3a89d6b94a33acb69a8c095551fc2e028d07cca89",
+              "locator": "payment-tickets",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
