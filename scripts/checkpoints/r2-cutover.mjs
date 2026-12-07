@@ -1,4 +1,5 @@
 import { isDeepStrictEqual } from 'node:util';
+import { HeadBucketCommand } from '@aws-sdk/client-s3';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 import { privateBlobStore } from './vercel.mjs';
 import { privateR2Store, r2Client } from './r2.mjs';
@@ -111,11 +112,53 @@ export async function copyVerifiedInventory(source, destination, { preflightOnly
   return { verifiedObjects: files.length, verifiedBytes: bytes };
 }
 
+export function r2RequestFailure(error) {
+  const httpStatus = error?.$metadata?.httpStatusCode;
+  const message = typeof error?.message === 'string' ? error.message : '';
+  return {
+    httpStatus: Number.isSafeInteger(httpStatus) ? httpStatus : null,
+    reason: [
+      'AccessDenied',
+      'NoSuchBucket',
+      'InvalidAccessKeyId',
+      'SignatureDoesNotMatch',
+      'AuthorizationHeaderMalformed',
+      'InvalidArgument',
+      'NotImplemented',
+      'TimeoutError',
+    ].includes(error?.name)
+      ? error.name
+      : 'unclassified',
+    hint: /jurisdiction|location constraint/i.test(message)
+      ? 'jurisdiction'
+      : /access key|secret key|credential|authoriz|signature|token/i.test(message)
+        ? 'authentication'
+        : /account/i.test(message)
+          ? 'account'
+          : /bucket/i.test(message)
+            ? 'bucket'
+            : /max-keys|list-type|continuation-token/i.test(message)
+              ? 'listing-parameter'
+              : 'unclassified',
+  };
+}
+
+async function probeR2Bucket(jurisdiction, client, bucket) {
+  try {
+    const result = await client.send(new HeadBucketCommand({ Bucket: bucket }), {
+      abortSignal: AbortSignal.timeout(10000),
+    });
+    return { jurisdiction, httpStatus: result.$metadata.httpStatusCode, reason: 'ok' };
+  } catch (error) {
+    return { jurisdiction, ...r2RequestFailure(error) };
+  }
+}
+
 if (import.meta.main) {
   let destination, client, requestFailure;
+  const preflightOnly = process.env.R2_PREFLIGHT_ONLY === 'true';
   try {
     client = r2Client();
-    const preflightOnly = process.env.R2_PREFLIGHT_ONLY === 'true';
     destination = privateR2Store({
       client: {
         async send(command, options) {
@@ -126,19 +169,7 @@ if (import.meta.main) {
             if (httpStatus !== 412)
               requestFailure = {
                 operation: command.constructor.name,
-                httpStatus: Number.isSafeInteger(httpStatus) ? httpStatus : null,
-                reason: [
-                  'AccessDenied',
-                  'NoSuchBucket',
-                  'InvalidAccessKeyId',
-                  'SignatureDoesNotMatch',
-                  'AuthorizationHeaderMalformed',
-                  'InvalidArgument',
-                  'NotImplemented',
-                  'TimeoutError',
-                ].includes(error?.name)
-                  ? error.name
-                  : 'unclassified',
+                ...r2RequestFailure(error),
               };
             throw error;
           }
@@ -158,6 +189,19 @@ if (import.meta.main) {
     console.error('R2 cutover qualification failed; live backend unchanged');
     if (error instanceof CutoverRefusal) console.error('Cutover stop:', error.message);
     if (requestFailure) console.error('R2 request failure:', JSON.stringify(requestFailure));
+    if (preflightOnly && requestFailure?.operation === 'ListObjectsV2Command') {
+      const defaultClient = r2Client(process.env, 'default');
+      try {
+        const bucket = process.env.R2_BUCKET;
+        const probes = await Promise.all([
+          probeR2Bucket('eu', client, bucket),
+          probeR2Bucket('default', defaultClient, bucket),
+        ]);
+        console.log('R2 read-only HeadBucket probes:', JSON.stringify(probes));
+      } finally {
+        defaultClient.destroy();
+      }
+    }
     process.exitCode = 1;
   } finally {
     if (destination) console.log('R2 copy usage:', JSON.stringify(destination.usage()));

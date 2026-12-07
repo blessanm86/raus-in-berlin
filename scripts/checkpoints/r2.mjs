@@ -20,7 +20,7 @@ const reviewedKey =
 const revisionField = '_r2Revision';
 const status = (error) => error?.$metadata?.httpStatusCode;
 
-export function r2Client(env = process.env) {
+export function r2Client(env = process.env, jurisdiction = 'eu') {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = env;
   if (
     !/^[a-f0-9]{32}$/.test(R2_ACCOUNT_ID ?? '') ||
@@ -30,7 +30,7 @@ export function r2Client(env = process.env) {
   )
     throw Error('Invalid private R2 configuration');
   return new S3Client({
-    endpoint: `https://${R2_ACCOUNT_ID}.eu.r2.cloudflarestorage.com`,
+    endpoint: `https://${R2_ACCOUNT_ID}${jurisdiction === 'default' ? '' : '.eu'}.r2.cloudflarestorage.com`,
     region: 'auto',
     forcePathStyle: true,
     maxAttempts: 1,
