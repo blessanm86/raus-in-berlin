@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:mad-monkey-room-programme",
+      "runId": "run:mad-monkey-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "referenceTime": "2026-12-07T16:58:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+          "body": "<html><body><div id=\"rg-calendar-app\"><div class=\"ui segment divided items\"><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180\">Der Mad Monkey Montag</a><div class=\"extra\"><span tabindex=\"0\">Mo, 07.12.2026 um 20:30 Uhr</span><br><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/gutschein-mad-monkey-room-1\">Gutschein Mad Monkey Room</a><div class=\"extra\"><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/der-mad-monkey-dienstag-185\">Der Mad Monkey Dienstag</a><div class=\"extra\"><span tabindex=\"0\">Di, 08.12.2026 um 20:30 Uhr</span><br><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div></div></div></body></html>",
+          "captureHash": "57e7f81692d1409f049dbfcee16c6703c0b1bc45cdeaa4a619ec5d5a9c2ace88",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "body": "{\"events\":[{\"id\":\"1977015684131\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Stand up Comedy ★ MAD MONDAY  EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-07\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015684131\"},{\"id\":\"1992721261937\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"STAND UP COMEDY SHOW - MONTAG 20:00 IM MAD MONKEY ROOM\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-07\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721261937\"}],\"has_more\":false,\"page\":1,\"page_size\":20}",
+          "captureHash": "3d6b617a436a4b71c23df5705366e67434edec5167a41d0d09ae3b569599195a",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mad-monkey-room-programme",
+      "adapterVersion": "mad-monkey-room-programme-v1",
+      "runId": "run:mad-monkey-training",
+      "startedAt": "2026-12-07T16:58:23.000Z",
+      "finishedAt": "2026-12-07T16:58:23.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mad-monkey-room-programme",
+          "runId": "run:mad-monkey-training",
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "3d6b617a436a4b71c23df5705366e67434edec5167a41d0d09ae3b569599195a",
+          "locator": "eventbrite.events.page-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-07"
+          },
+          "locationIds": [
+            "location:mad-monkey-room"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-training",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "3d6b617a436a4b71c23df5705366e67434edec5167a41d0d09ae3b569599195a",
+              "locator": "eventbrite.events.page-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:5860a5efff56740a679182e38281638bb6dd0f4d3b08e767e5442ca22fd3a7df",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Der Mad Monkey Montag",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:30:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo, 07.12.2026 um 20:30 Uhr"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-training",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "57e7f81692d1409f049dbfcee16c6703c0b1bc45cdeaa4a619ec5d5a9c2ace88",
+              "locator": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0a84045c25fdec0071f3287b63367ad1ecea509d983bcdff079b23fff819e1ea",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b9420ca001f87e345c3d07bedb9b912132fa3a7f38043eecc52f5a31de341611",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-1977015684131",
+            "nativePerformanceId": "eventbrite-1977015684131",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015684131",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015684131"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Stand up Comedy ★ MAD MONDAY EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-07T17:30:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-training",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "3d6b617a436a4b71c23df5705366e67434edec5167a41d0d09ae3b569599195a",
+              "locator": "eventbrite-session-1977015684131",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3565e12c72e7be91ac5756b4b3da3f16ca6e5bac264f2c045170d8a9b5a279cd",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3f8f826b3e4d2463171ff70c7ec66a02bc20df5ce7923a6b3b3bf2bacd466623",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-1992721261937",
+            "nativePerformanceId": "eventbrite-1992721261937",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721261937",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721261937"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "STAND UP COMEDY SHOW - MONTAG 20:00 IM MAD MONKEY ROOM",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:00:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-training",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "3d6b617a436a4b71c23df5705366e67434edec5167a41d0d09ae3b569599195a",
+              "locator": "eventbrite-session-1992721261937",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4fda03f4959a94dee90e30398528209c473587a916dd71cf5bdb829c061648f7",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:mad-monkey-room-programme",
+      "runId": "run:mad-monkey-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-10"
+      },
+      "referenceTime": "2026-12-07T16:58:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+          "body": "<html><body><div id=\"rg-calendar-app\"><div class=\"ui segment divided items\"><div class=\"item\"><div class=\"content\"><a class=\"header\">Veranstaltung ohne Link und Uhrzeit</a><div class=\"extra\"><span tabindex=\"0\">Mi, 09.12.2026</span></div></div></div><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/offsite\">Nicht im Club</a><div class=\"extra\"><span tabindex=\"0\">Mi, 09.12.2026 um 20:30 Uhr</span><br><span tabindex=\"0\">Anderer Veranstaltungsort</span></div></div></div><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/bad-date\">Kaputtes Datum</a><div class=\"extra\"><span tabindex=\"0\">Mo, 31.02.2027 um 20:30 Uhr</span><br><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/out-of-range\">Vor dem Suchfenster</a><div class=\"extra\"><span tabindex=\"0\">Di, 08.12.2026 um 20:30 Uhr</span><br><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div></div></div></body></html>",
+          "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "body": "{\"events\":[{\"id\":\"2001219232596\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | MITTWOCH 18:30 UHR im Mad Monkey Room!\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-09\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-1830-uhr-im-mad-monkey-room-tickets-2001219232596\"},{\"id\":\"2001220840405\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | MITTWOCH 20:00 UHR im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-09\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-2000-uhr-im-mad-monkey-room-tickets-2001220840405\"},{\"id\":\"2003446600714\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | DONNERSTAG 18:30 UHR im Mad Monkey Room!\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-10\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-1830-uhr-im-mad-monkey-room-tickets-2003446600714\"},{\"id\":\"2003446708035\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | DONNERSTAG 20:00 UHR im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-10\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-2000-uhr-im-mad-monkey-room-tickets-2003446708035\"}],\"has_more\":false,\"page\":1,\"page_size\":20}",
+          "captureHash": "b0f9b39e68d98e1c0a632c8b32eb72c6eacb857e39ad53e885e180fd24320990",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mad-monkey-room-programme",
+      "adapterVersion": "mad-monkey-room-programme-v1",
+      "runId": "run:mad-monkey-held-out",
+      "startedAt": "2026-12-07T16:58:23.000Z",
+      "finishedAt": "2026-12-07T16:58:23.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-10"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mad-monkey-room-programme",
+          "runId": "run:mad-monkey-held-out",
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "b0f9b39e68d98e1c0a632c8b32eb72c6eacb857e39ad53e885e180fd24320990",
+          "locator": "eventbrite.events.page-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-09",
+            "to": "2026-12-10"
+          },
+          "locationIds": [
+            "location:mad-monkey-room"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "b0f9b39e68d98e1c0a632c8b32eb72c6eacb857e39ad53e885e180fd24320990",
+              "locator": "eventbrite.events.page-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 5,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:mad-monkey-room-programme",
+                  "runId": "run:mad-monkey-held-out",
+                  "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+                  "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+                  "locator": "shop-card-1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mad-monkey-room-programme",
+                  "runId": "run:mad-monkey-held-out",
+                  "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+                  "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+                  "locator": "shop-card-1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:mad-monkey-room-programme",
+                  "runId": "run:mad-monkey-held-out",
+                  "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+                  "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:c2f195794eeb9e38bb6fea9438c8eb4e841a4499c3cfa825d7dde292a6638d07",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "fallback:5c6de4d84e08c3bd9d2b7c6ee9956528e59fff32bf4d3de56722e76ac88335ac",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://mad-monkey.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Veranstaltung ohne Link und Uhrzeit",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi, 09.12.2026"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+              "locator": "shop-card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "be0e12e07ad9fc85d1a79a2fa0945806711e1c5834ae544ec793c6d185812d14",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2cfd10d0556c5fb48caf45398b4cf4c7ae6348b1228d023a7cea65e06389b81c",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-2001219232596",
+            "nativePerformanceId": "eventbrite-2001219232596",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-1830-uhr-im-mad-monkey-room-tickets-2001219232596",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-1830-uhr-im-mad-monkey-room-tickets-2001219232596"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "MAD MONKEY - DAS OPEN MIC | MITTWOCH 18:30 UHR im Mad Monkey Room!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-09T17:30:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "b0f9b39e68d98e1c0a632c8b32eb72c6eacb857e39ad53e885e180fd24320990",
+              "locator": "eventbrite-session-2001219232596",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6ed43f2e8fd8f7d9ddc964c8e92ed69c2a24e4504da29920667529cc2347a3d5",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:8daf959dc6737299b0fdd94cd46deca57866a2749b18c608d407d7c6ec5fa45b",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-2001220840405",
+            "nativePerformanceId": "eventbrite-2001220840405",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-2000-uhr-im-mad-monkey-room-tickets-2001220840405",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-2000-uhr-im-mad-monkey-room-tickets-2001220840405"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "MAD MONKEY - DAS OPEN MIC | MITTWOCH 20:00 UHR im Mad Monkey Room",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "b0f9b39e68d98e1c0a632c8b32eb72c6eacb857e39ad53e885e180fd24320990",
+              "locator": "eventbrite-session-2001220840405",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3393b27b72c44003f3a76282472773eae41656f1f2100ebfabdec3a097b4db1f",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:afc51e71056d691ee486c95148a0db93c388007dbcd2c5189a927536818b2752",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-2003446600714",
+            "nativePerformanceId": "eventbrite-2003446600714",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-1830-uhr-im-mad-monkey-room-tickets-2003446600714",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-1830-uhr-im-mad-monkey-room-tickets-2003446600714"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "MAD MONKEY - DAS OPEN MIC | DONNERSTAG 18:30 UHR im Mad Monkey Room!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-10T17:30:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "b0f9b39e68d98e1c0a632c8b32eb72c6eacb857e39ad53e885e180fd24320990",
+              "locator": "eventbrite-session-2003446600714",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0ce9284c6a2e40c81ca1e1a3dcdbafe9f585faebb7459854381f892c452f1334",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0ef81830ee2224a71cf6c89295b28565f6f38d036893c545ba0aad9f29300a19",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-2003446708035",
+            "nativePerformanceId": "eventbrite-2003446708035",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-2000-uhr-im-mad-monkey-room-tickets-2003446708035",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-2000-uhr-im-mad-monkey-room-tickets-2003446708035"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "MAD MONKEY - DAS OPEN MIC | DONNERSTAG 20:00 UHR im Mad Monkey Room",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-09&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "b0f9b39e68d98e1c0a632c8b32eb72c6eacb857e39ad53e885e180fd24320990",
+              "locator": "eventbrite-session-2003446708035",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b50a4616cf02b08cd20e7b21d745f7e7fbfc8eb60d44d68d8a986f41dd9ba962",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+              "locator": "shop-card-1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+              "locator": "shop-card-1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-held-out",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "93378da0ee211492df781813c8a99bcae7aa2dc639437856a9e7ccd80547baa9",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:mad-monkey-room-programme",
+      "runId": "run:mad-monkey-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "referenceTime": "2026-12-07T16:58:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+          "body": "<html><body><div id=\"rg-calendar-app\"><div class=\"ui segment divided items\"><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180\">Der Mad Monkey Montag</a><div class=\"extra\"><span tabindex=\"0\">Mo, 07.12.2026 um 20:30 Uhr</span><br><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"javascript:invalid\">Kaputte URL</a><div class=\"extra\"><span tabindex=\"0\">Mo, 07.12.2026 um 21:30 Uhr</span><br><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div></div></div></body></html>",
+          "captureHash": "5c0de77925d4d0ac948b015de2042e7bd27ceb7baf56914cca79f64c4174330b",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "body": "{\"events\":[{\"id\":\"1977015684131\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Stand up Comedy ★ MAD MONDAY  EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-07\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015684131\"},{\"id\":\"1992721261937\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"STAND UP COMEDY SHOW - MONTAG 20:00 IM MAD MONKEY ROOM\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-07\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721261937\"}],\"has_more\":false,\"page\":2,\"page_size\":20}",
+          "captureHash": "782b64189422bed1b1e100b0caa408cbb56f9e3460f226bed997a9fdf9e91e1a",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mad-monkey-room-programme",
+      "adapterVersion": "mad-monkey-room-programme-v1",
+      "runId": "run:mad-monkey-changed-layout",
+      "startedAt": "2026-12-07T16:58:23.000Z",
+      "finishedAt": "2026-12-07T16:58:23.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-07"
+          },
+          "locationIds": [
+            "location:mad-monkey-room"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "mad-monkey-session-pagination",
+              "message": "mad-monkey-session-pagination",
+              "evidence": [
+                {
+                  "sourceId": "source:mad-monkey-room-programme",
+                  "runId": "run:mad-monkey-changed-layout",
+                  "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+                  "captureHash": "782b64189422bed1b1e100b0caa408cbb56f9e3460f226bed997a9fdf9e91e1a",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "row-dropped-missing-event-url",
+              "message": "missing event url",
+              "evidence": [
+                {
+                  "sourceId": "source:mad-monkey-room-programme",
+                  "runId": "run:mad-monkey-changed-layout",
+                  "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+                  "captureHash": "5c0de77925d4d0ac948b015de2042e7bd27ceb7baf56914cca79f64c4174330b",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:5860a5efff56740a679182e38281638bb6dd0f4d3b08e767e5442ca22fd3a7df",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Der Mad Monkey Montag",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:30:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo, 07.12.2026 um 20:30 Uhr"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-changed-layout",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "5c0de77925d4d0ac948b015de2042e7bd27ceb7baf56914cca79f64c4174330b",
+              "locator": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0a84045c25fdec0071f3287b63367ad1ecea509d983bcdff079b23fff819e1ea",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "mad-monkey-session-pagination",
+          "message": "mad-monkey-session-pagination",
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-changed-layout",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "782b64189422bed1b1e100b0caa408cbb56f9e3460f226bed997a9fdf9e91e1a",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "row-dropped-missing-event-url",
+          "message": "missing event url",
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-changed-layout",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "5c0de77925d4d0ac948b015de2042e7bd27ceb7baf56914cca79f64c4174330b",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:mad-monkey-room-programme",
+      "runId": "run:mad-monkey-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "referenceTime": "2026-12-07T16:58:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+          "body": "<html><body><div id=\"rg-calendar-app\"><div class=\"ui segment divided items\"><div class=\"item\"><div class=\"content\"><a class=\"header\" href=\"https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180\">Der Mad Monkey Montag</a><div class=\"extra\"><span tabindex=\"0\">Mo, 07.12.2026 um 20:30 Uhr</span><br><span tabindex=\"0\">Mad Monkey Room Comedy Club</span></div></div></div></div></div></body></html>",
+          "captureHash": "fd00f63a19ad7296110b5d082eee5ea69a50549dde4741bdb4f19abf4f171de7",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "body": "{\"events\":[{\"id\":\"1977015684131\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Stand up Comedy ★ MAD MONDAY  EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-07\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015684131\"},{\"id\":\"1992721261937\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"STAND UP COMEDY SHOW - MONTAG 20:00 IM MAD MONKEY ROOM\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-07\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721261937\"},{\"id\":\"1977015757350\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Stand up Comedy ★ MONSTER EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-08\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-monster-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015757350\"},{\"id\":\"1990084882455\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"STAND UP COMEDY SHOW - DIENSTAG 20:00 IM MAD MONKEY ROOM\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-08\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-show-dienstag-2000-im-mad-monkey-room-tickets-1990084882455\"},{\"id\":\"2001219232596\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | MITTWOCH 18:30 UHR im Mad Monkey Room!\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-09\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-1830-uhr-im-mad-monkey-room-tickets-2001219232596\"},{\"id\":\"2001220840405\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | MITTWOCH 20:00 UHR im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-09\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-2000-uhr-im-mad-monkey-room-tickets-2001220840405\"},{\"id\":\"2003446600714\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | DONNERSTAG 18:30 UHR im Mad Monkey Room!\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-10\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-1830-uhr-im-mad-monkey-room-tickets-2003446600714\"},{\"id\":\"2003446708035\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | DONNERSTAG 20:00 UHR im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-10\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-2000-uhr-im-mad-monkey-room-tickets-2003446708035\"},{\"id\":\"1977015496570\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"SHABBY COMEDY EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room ★\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-11\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/shabby-comedy-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015496570\"},{\"id\":\"2006053935322\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"SHABBY COMEDY MAINSHOW (20:00 Uhr) ★ im Mad Monkey Room ★\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-11\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/shabby-comedy-mainshow-2000-uhr-im-mad-monkey-room-tickets-2006053935322\"},{\"id\":\"1977015335087\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Stand up Comedy ★ SHABBY LATESHOW (22:30 Uhr) ★ im Mad Monkey Room ★\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-11\",\"start_time\":\"22:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-shabby-lateshow-2230-uhr-im-mad-monkey-room-tickets-1977015335087\"},{\"id\":\"1998550492322\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Weekend Monkeys Comedy | EARLY SHOW 18:30 UHR | Stand Up im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-12\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/weekend-monkeys-comedy-early-show-1830-uhr-stand-up-im-mad-monkey-room-tickets-1998550492322\"},{\"id\":\"1977015685134\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Stand up Comedy ★ MAD MONDAY  EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-14\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015685134\"},{\"id\":\"1992721262940\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"STAND UP COMEDY SHOW - MONTAG 20:00 IM MAD MONKEY ROOM\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-14\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721262940\"},{\"id\":\"1977015758353\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"Stand up Comedy ★ MONSTER EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-15\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-monster-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015758353\"},{\"id\":\"1990084883458\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"STAND UP COMEDY SHOW - DIENSTAG 20:00 IM MAD MONKEY ROOM\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-15\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/stand-up-comedy-show-dienstag-2000-im-mad-monkey-room-tickets-1990084883458\"},{\"id\":\"2001219238614\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | MITTWOCH 18:30 UHR im Mad Monkey Room!\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-16\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-1830-uhr-im-mad-monkey-room-tickets-2001219238614\"},{\"id\":\"2001220843414\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | MITTWOCH 20:00 UHR im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-16\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-mittwoch-2000-uhr-im-mad-monkey-room-tickets-2001220843414\"},{\"id\":\"2003446601717\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | DONNERSTAG 18:30 UHR im Mad Monkey Room!\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-17\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-1830-uhr-im-mad-monkey-room-tickets-2003446601717\"},{\"id\":\"2003446709038\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"MAD MONKEY - DAS OPEN MIC | DONNERSTAG 20:00 UHR im Mad Monkey Room\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-17\",\"start_time\":\"20:00:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/mad-monkey-das-open-mic-donnerstag-2000-uhr-im-mad-monkey-room-tickets-2003446709038\"}],\"has_more\":true,\"page\":1,\"page_size\":20}",
+          "captureHash": "4237277af82046e8bb9f2a0a25c4bdce3f6cc31c31acd8fc7e9bdde439e47373",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=2&page_size=20&order_by=start_asc&include_started=true",
+          "body": "{\"events\":[{\"id\":\"1977015497573\",\"is_cancelled\":false,\"is_online_event\":false,\"name\":\"SHABBY COMEDY EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room ★\",\"primary_organizer_id\":\"30421425692\",\"primary_venue\":{\"address\":{\"address_1\":\"Danziger Str. 1\"},\"name\":\"Mad Monkey Room\"},\"start_date\":\"2026-12-18\",\"start_time\":\"18:30:00\",\"timezone\":\"Europe/Berlin\",\"url\":\"https://www.eventbrite.de/e/shabby-comedy-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015497573\"}],\"has_more\":false,\"page\":2,\"page_size\":20}",
+          "captureHash": "729b325aa5cc9531ab1dd3ea558c5cff7f79a8a5901809263a32d0e2fbea5350",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mad-monkey-room-programme",
+      "adapterVersion": "mad-monkey-room-programme-v1",
+      "runId": "run:mad-monkey-previous-good",
+      "startedAt": "2026-12-07T16:58:23.000Z",
+      "finishedAt": "2026-12-07T16:58:23.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mad-monkey-room-programme",
+          "runId": "run:mad-monkey-previous-good",
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=2&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "729b325aa5cc9531ab1dd3ea558c5cff7f79a8a5901809263a32d0e2fbea5350",
+          "locator": "eventbrite.events.page-2",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-07"
+          },
+          "locationIds": [
+            "location:mad-monkey-room"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-previous-good",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=2&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "729b325aa5cc9531ab1dd3ea558c5cff7f79a8a5901809263a32d0e2fbea5350",
+              "locator": "eventbrite.events.page-2",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=2&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:5860a5efff56740a679182e38281638bb6dd0f4d3b08e767e5442ca22fd3a7df",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Der Mad Monkey Montag",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:30:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo, 07.12.2026 um 20:30 Uhr"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-previous-good",
+              "url": "https://t.rausgegangen.de/tickets/shop/mad-monkey-2",
+              "captureHash": "fd00f63a19ad7296110b5d082eee5ea69a50549dde4741bdb4f19abf4f171de7",
+              "locator": "https://t.rausgegangen.de/tickets/der-mad-monkey-montag-180",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0a84045c25fdec0071f3287b63367ad1ecea509d983bcdff079b23fff819e1ea",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b9420ca001f87e345c3d07bedb9b912132fa3a7f38043eecc52f5a31de341611",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-1977015684131",
+            "nativePerformanceId": "eventbrite-1977015684131",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015684131",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/stand-up-comedy-mad-monday-earlyshow-1830-uhr-im-mad-monkey-room-tickets-1977015684131"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Stand up Comedy ★ MAD MONDAY EARLYSHOW (18:30 Uhr) ★ im Mad Monkey Room",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-07T17:30:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-previous-good",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "4237277af82046e8bb9f2a0a25c4bdce3f6cc31c31acd8fc7e9bdde439e47373",
+              "locator": "eventbrite-session-1977015684131",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3565e12c72e7be91ac5756b4b3da3f16ca6e5bac264f2c045170d8a9b5a279cd",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3f8f826b3e4d2463171ff70c7ec66a02bc20df5ce7923a6b3b3bf2bacd466623",
+          "identity": {
+            "sourceId": "source:mad-monkey-room-programme",
+            "occurrenceKey": "native:eventbrite-1992721261937",
+            "nativePerformanceId": "eventbrite-1992721261937",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721261937",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/stand-up-comedy-show-montag-2000-im-mad-monkey-room-tickets-1992721261937"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "STAND UP COMEDY SHOW - MONTAG 20:00 IM MAD MONKEY ROOM",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-berlin-clock",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:00:00.000Z",
+                "offset": "+01:00"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07"
+            },
+            "locationIds": [
+              "location:mad-monkey-room"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mad-monkey-room-programme",
+              "runId": "run:mad-monkey-previous-good",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/30421425692/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "4237277af82046e8bb9f2a0a25c4bdce3f6cc31c31acd8fc7e9bdde439e47373",
+              "locator": "eventbrite-session-1992721261937",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4fda03f4959a94dee90e30398528209c473587a916dd71cf5bdb829c061648f7",
+          "firstSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastSeenAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedAt": "2026-12-07T16:58:23.000Z",
+          "lastConfirmedRunId": "run:mad-monkey-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  }
+]
