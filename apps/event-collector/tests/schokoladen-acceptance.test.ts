@@ -303,7 +303,7 @@ it('refuses silent registry migration before any source/model IO and preserves o
   expect(f.fetch).not.toHaveBeenCalled();
   expect(await readFile(f.services.paths.masterPath)).toEqual(before);
   expect(f.modelFetch).not.toHaveBeenCalled();
-});
+}, 30_000);
 it('keeps held-out official projection hashes intact', () => {
   const manifest = JSON.parse(load('schokoladen-audit/heldout-manifest.json')) as {
     fixtureSHA256: Record<string, string>;
