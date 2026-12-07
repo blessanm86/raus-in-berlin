@@ -65,6 +65,10 @@ on:
         description: Confirm all Blob writers are paused, no run is queued, and R2 is not yet live
         type: boolean
         default: false
+      r2_preflight_only:
+        description: R2 copy only; validate inventories and read Blob authority without writing either store
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: collector-private-state
@@ -106,6 +110,7 @@ jobs:
           required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
       - name: Copy and verify the frozen inventory
         env:
+          R2_PREFLIGHT_ONLY: ${{ inputs.r2_preflight_only }}
           R2_ACCOUNT_ID: ${{ fromJSON(steps.r2.outputs.values || '{}').R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ fromJSON(steps.r2.outputs.values || '{}').R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ fromJSON(steps.r2.outputs.values || '{}').R2_SECRET_ACCESS_KEY }}
