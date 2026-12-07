@@ -1,0 +1,1165 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:silent-green-programme",
+      "runId": "run:silent-green-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-14"
+      },
+      "referenceTime": "2026-12-06T23:25:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.silent-green.net/sitemap.xml",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://www.silent-green.net/sitemap.xml?sitemap=news_event&amp;cHash=cd</loc></sitemap></sitemapindex>",
+          "captureHash": "23fedaa041421d264b1c9e20ff3936771950dd5026755830d2daed0ada84648c"
+        },
+        {
+          "url": "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://www.silent-green.net/programm/detail/sintonia-2026-attunement-iii?tx_news_pi1%5Bday%5D=9&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=3a1769a8288037dc7e705fb94b457447</loc></url><url><loc>https://www.silent-green.net/programm/detail/kontext-pres-rezzett-ludwig-wandinger?tx_news_pi1%5Bday%5D=11&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=d06539c259f74b1f00b1ef4573987d39</loc></url><url><loc>https://www.silent-green.net/programm/detail/1996-30-jahre-domizil-records-evenings-with-friends?tx_news_pi1%5Bday%5D=12&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=889b4105140cca55ffad1cb0528f3769</loc></url><url><loc>https://www.silent-green.net/programm/detail/mink-pres-return-to-sender?tx_news_pi1%5Bday%5D=15&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=8db653e4b10b0952382a075f81b0638c</loc></url></urlset>",
+          "captureHash": "16358509c4d3835f7138eb359f50e8fd2d41e569465cd169e469a481b72ef68f"
+        },
+        {
+          "url": "https://www.silent-green.net/programm",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">Dezember 2026</li><li class=\"arrow-next\"><a href=\"/programm/2027/1#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><a href=\"#eventList-day-6\"><span class=\"day-int\">6</span></a></li><li><a href=\"#eventList-day-7\"><span class=\"day-int\">7</span></a></li><li><span class=\"day-int\">8</span></li><li><a href=\"#eventList-day-9\"><span class=\"day-int\">9</span></a></li><li><span class=\"day-int\">10</span></li><li><a href=\"#eventList-day-11\"><span class=\"day-int\">11</span></a></li><li><a href=\"#eventList-day-12\"><span class=\"day-int\">12</span></a></li><li><span class=\"day-int\">13</span></li><li><a href=\"#eventList-day-14\"><span class=\"day-int\">14</span></a></li><li><a href=\"#eventList-day-15\"><span class=\"day-int\">15</span></a></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li><li><span class=\"day-int\">31</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"><div class=\"eventList-day\" id=\"eventList-day-6\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">So 06.12.</div><div class=\"eventList-event-time\"></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Gesamtes Gelände</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/open-house-with-winterfest-2026?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=bf8ba26f9d51ef86bad6b5f1506efa59\"><h3>silent green Winterfest 2026</h3></a></div></div></div><div class=\"eventList-day\" id=\"eventList-day-7\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Mo 07.12.</div><div class=\"eventList-event-time\"></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\"></span></div><div class=\"eventList-event-title\"><h3>Unlinked date-only fixture</h3></div></div></div><div class=\"eventList-day\" id=\"eventList-day-9\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Mi 09.12.</div><div class=\"eventList-event-time\"><span class=\"eventList-event-starttime\">20:00</span></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Kuppelhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/sintonia-2026-attunement-iii?tx_news_pi1%5Bday%5D=9&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=3a1769a8288037dc7e705fb94b457447\"><h3>Sintonia 2026 Attunement III: Tuce Alba + Mo'ong &amp; Bilawa</h3></a></div><div class=\"eventList-event-ticket\"><a href=\"https://de.ra.co/events/2516830\" class=\"btn-tickets\">Ticket</a></div></div></div><div class=\"eventList-day\" id=\"eventList-day-11\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Fr 11.12.</div><div class=\"eventList-event-time\"><span class=\"eventList-event-starttime\">20:00</span></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Kuppelhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/kontext-pres-rezzett-ludwig-wandinger?tx_news_pi1%5Bday%5D=11&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=d06539c259f74b1f00b1ef4573987d39\"><h3>KONTEXT pres. Rezzett + Ludwig Wandinger</h3></a></div></div></div><div class=\"eventList-day\" id=\"eventList-day-12\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Sa 12.12.</div><div class=\"eventList-event-time\"><span class=\"eventList-event-starttime\">19:00</span></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Kuppelhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/1996-30-jahre-domizil-records-evenings-with-friends?tx_news_pi1%5Bday%5D=12&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=889b4105140cca55ffad1cb0528f3769\"><h3>30 years domizil records</h3></a></div></div></div><div class=\"eventList-day\" id=\"eventList-day-14\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Fr 14.12.</div><div class=\"eventList-event-time\"></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\"></span></div><div class=\"eventList-event-title\"><h3>Contradictory weekday fixture</h3></div></div></div><div class=\"eventList-day\" id=\"eventList-day-15\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Di 15.12.</div><div class=\"eventList-event-time\"><span class=\"eventList-event-starttime\">20:00</span></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Kuppelhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/mink-pres-return-to-sender?tx_news_pi1%5Bday%5D=15&amp;tx_news_pi1%5Bmonth%5D=12&amp;tx_news_pi1%5Byear%5D=2026&amp;cHash=8db653e4b10b0952382a075f81b0638c\"><h3>Mink pres. Return To Sender</h3></a></div></div></div></div></div><ul class=\"pager\"><li class=\"current-month\">Dezember 2026</li><li class=\"arrow-next\"><a href=\"/programm/2027/1#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:silent-green-programme",
+      "adapterVersion": "silent-green-programme-v1",
+      "runId": "run:silent-green-training",
+      "startedAt": "2026-12-06T23:25:00.000Z",
+      "finishedAt": "2026-12-06T23:25:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-14"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:silent-green-programme",
+          "runId": "run:silent-green-training",
+          "url": "https://www.silent-green.net/programm",
+          "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+          "locator": "calendar:2026-12",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": "2026-12-14"
+          },
+          "locationIds": [
+            "location:silent-green",
+            "location:silent-green-kuppelhalle",
+            "location:silent-green-betonhalle",
+            "location:silent-green-atelier-2"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "calendar:2026-12",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.silent-green.net/sitemap.xml",
+            "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+            "https://www.silent-green.net/programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:silent-green-programme",
+                  "runId": "run:silent-green-training",
+                  "url": "https://www.silent-green.net/programm",
+                  "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+                  "locator": "eventList-day-7:card-1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:silent-green-programme",
+                  "runId": "run:silent-green-training",
+                  "url": "https://www.silent-green.net/programm",
+                  "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+                  "locator": "eventList-day-7:card-1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:silent-green-programme",
+                  "runId": "run:silent-green-training",
+                  "url": "https://www.silent-green.net/programm",
+                  "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:2fc954289d21d4464f9ef1cfb18e471c5097ada9c1c05bd7232e8ee13a8f1ce1",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "fallback:00cbe460d97f41277749e0cf3c13cc643c80d74ecd3d8b6cfb97c196858bafe3",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.silent-green.net/programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Unlinked date-only fixture",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo 07.12."
+            },
+            "locationIds": [
+              "location:silent-green"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "eventList-day-7:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "74774c132d9192c126ef3082a62a1ecc84abe3f966e07ac6bbf21266b4063c05",
+          "firstSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:486e7292f20161d9996c4257fb51a0e16f3e9eccb87345738a69d4bedcee7c85",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:1996-30-jahre-domizil-records-evenings-with-friends:2026-12-12",
+            "nativePerformanceId": "1996-30-jahre-domizil-records-evenings-with-friends:2026-12-12",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/1996-30-jahre-domizil-records-evenings-with-friends?tx_news_pi1%5Bday%5D=12&tx_news_pi1%5Bmonth%5D=12&tx_news_pi1%5Byear%5D=2026&cHash=889b4105140cca55ffad1cb0528f3769",
+          "detailUrl": "https://www.silent-green.net/programm/detail/1996-30-jahre-domizil-records-evenings-with-friends?tx_news_pi1%5Bday%5D=12&tx_news_pi1%5Bmonth%5D=12&tx_news_pi1%5Byear%5D=2026&cHash=889b4105140cca55ffad1cb0528f3769",
+          "ticketUrls": [],
+          "facts": {
+            "title": "30 years domizil records",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 12.12."
+            },
+            "locationIds": [
+              "location:silent-green-kuppelhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "eventList-day-12:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "914f273d2bffce6e38f18ed5ec4a118fef3605c81982a30a99d408d53327d141",
+          "firstSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f849b21edc05ef91a62b65227baebeb2dd672a322602600c012b0dd02ed3cca5",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:kontext-pres-rezzett-ludwig-wandinger:2026-12-11",
+            "nativePerformanceId": "kontext-pres-rezzett-ludwig-wandinger:2026-12-11",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/kontext-pres-rezzett-ludwig-wandinger?tx_news_pi1%5Bday%5D=11&tx_news_pi1%5Bmonth%5D=12&tx_news_pi1%5Byear%5D=2026&cHash=d06539c259f74b1f00b1ef4573987d39",
+          "detailUrl": "https://www.silent-green.net/programm/detail/kontext-pres-rezzett-ludwig-wandinger?tx_news_pi1%5Bday%5D=11&tx_news_pi1%5Bmonth%5D=12&tx_news_pi1%5Byear%5D=2026&cHash=d06539c259f74b1f00b1ef4573987d39",
+          "ticketUrls": [],
+          "facts": {
+            "title": "KONTEXT pres. Rezzett + Ludwig Wandinger",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 11.12."
+            },
+            "locationIds": [
+              "location:silent-green-kuppelhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "eventList-day-11:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "5b243e46361e8d16841441a590efd8416128e199443ef544130aad9d808f6ba1",
+          "firstSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:360b9255857737b06dd6d67bf01b1bba83271a9ed86c5b2233f73226ca6e3e75",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:sintonia-2026-attunement-iii:2026-12-09",
+            "nativePerformanceId": "sintonia-2026-attunement-iii:2026-12-09",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/sintonia-2026-attunement-iii?tx_news_pi1%5Bday%5D=9&tx_news_pi1%5Bmonth%5D=12&tx_news_pi1%5Byear%5D=2026&cHash=3a1769a8288037dc7e705fb94b457447",
+          "detailUrl": "https://www.silent-green.net/programm/detail/sintonia-2026-attunement-iii?tx_news_pi1%5Bday%5D=9&tx_news_pi1%5Bmonth%5D=12&tx_news_pi1%5Byear%5D=2026&cHash=3a1769a8288037dc7e705fb94b457447",
+          "ticketUrls": [
+            "https://de.ra.co/events/2516830"
+          ],
+          "facts": {
+            "title": "Sintonia 2026 Attunement III: Tuce Alba + Mo'ong & Bilawa",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi 09.12."
+            },
+            "locationIds": [
+              "location:silent-green-kuppelhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "eventList-day-9:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a830aba51c183c2322bea2de2e126ac7a9e6334b607a56d2bd18c2207e0f2c8e",
+          "firstSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastSeenAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:25:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "eventList-day-7:card-1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "eventList-day-7:card-1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-training",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "1b6f741da4392c2dec0616940171b621bd79dea5458be065bafde5260cdcc40f",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:silent-green-programme",
+      "runId": "run:silent-green-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-03",
+        "to": null
+      },
+      "referenceTime": "2027-04-03T16:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.silent-green.net/sitemap.xml",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://www.silent-green.net/sitemap.xml?sitemap=news_event&amp;cHash=cd</loc></sitemap><sitemap><loc>https://www.silent-green.net/sitemap.xml?page=1&amp;sitemap=news_event&amp;cHash=ab</loc></sitemap></sitemapindex>",
+          "captureHash": "38110e3c8c79b31141ea731d5d80d491cac1dd9d4e140ad14eb10e796a260287"
+        },
+        {
+          "url": "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://www.silent-green.net/programm/detail/2023/3/29/piano-day-2023</loc></url><url><loc>https://www.silent-green.net/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=4&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=b9eaf911d8d7cfc22dea89762fc27dcc</loc></url></urlset>",
+          "captureHash": "69560d5455801a65a2f6ae37e3915b8f5f2ada68a79765b64673028d46f161eb"
+        },
+        {
+          "url": "https://www.silent-green.net/sitemap.xml?page=1&sitemap=news_event&cHash=ab",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://www.silent-green.net/programm/detail/untitled-halo?tx_news_pi1%5Bday%5D=14&amp;tx_news_pi1%5Bmonth%5D=7&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=09f2eafbfab2b0f03305987bf3bf9f1a</loc></url></urlset>",
+          "captureHash": "c9c8ae82fc680a17c4d207a2c5e139dcd75026fdd651a6dc81b417cefb5014d7"
+        },
+        {
+          "url": "https://www.silent-green.net/programm",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">April 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/5#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><a href=\"#eventList-day-5\"><span class=\"day-int\">5</span></a></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"><div class=\"eventList-day\" id=\"eventList-day-5\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Mo 05.04.</div><div class=\"eventList-event-time\"><span class=\"eventList-event-starttime\">20:00</span></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Kuppelhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=4&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=b9eaf911d8d7cfc22dea89762fc27dcc\"><h3>The Vernon Spring</h3></a></div><div class=\"eventList-event-ticket\"><a href=\"https://www.friendlyreminder.berlin/catalog/tickets/100062-tickets-the-vernon-spring-silent-green-kuppelhalle-berlin-am-05-04-2027\" class=\"btn-tickets\">Ticket</a></div></div></div></div></div><ul class=\"pager\"><li class=\"current-month\">April 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/5#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "cb3ff8d7c321a484e7f86973898375d717f9560f307b7c212c27a37269998ec6"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/5",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">Mai 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/6#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li><li><span class=\"day-int\">31</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"></div></div><ul class=\"pager\"><li class=\"current-month\">Mai 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/6#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "7ae6ef797822e95ac1ce79dbbfb2192fe33773789ca6d1236ebcf55554f02db4"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/6",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">Juni 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/7#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"></div></div><ul class=\"pager\"><li class=\"current-month\">Juni 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/7#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "7b1377a549786a38245907ee598e2e7b8c5cd1b8278443fb2a906f4acbe0100c"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/7",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">Juli 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/8#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><a href=\"#eventList-day-14\"><span class=\"day-int\">14</span></a></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li><li><span class=\"day-int\">31</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"><div class=\"eventList-day\" id=\"eventList-day-14\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Mi 14.07.</div><div class=\"eventList-event-time\"><span class=\"eventList-event-starttime\">20:00</span></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Kuppelhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/untitled-halo?tx_news_pi1%5Bday%5D=14&amp;tx_news_pi1%5Bmonth%5D=7&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=09f2eafbfab2b0f03305987bf3bf9f1a\"><h3>untitled (halo)</h3></a></div><div class=\"eventList-event-ticket\"><a href=\"https://tingeltangel.berlin/shows/untitled_halo\" class=\"btn-tickets\">Ticket</a></div></div></div></div></div><ul class=\"pager\"><li class=\"current-month\">Juli 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/8#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "e8b667d81655956b71079c9c2dca9a80592093ea0f0ce9f45e47cad4cfde9707"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/8",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">August 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/9#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li><li><span class=\"day-int\">31</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"></div></div><ul class=\"pager\"><li class=\"current-month\">August 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/9#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "7a73b3ce08cf40896fb48d0bc40e5c6932917050ce858b97f78b9ca9d61625f2"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/9",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">September 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/10#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"></div></div><ul class=\"pager\"><li class=\"current-month\">September 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/10#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "5c790f3c9ecc3c597df3cb524fdacff204a47edcd11262b06192a5027572a07f"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:silent-green-programme",
+      "adapterVersion": "silent-green-programme-v1",
+      "runId": "run:silent-green-held-out",
+      "startedAt": "2027-04-03T16:00:00.000Z",
+      "finishedAt": "2027-04-03T16:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-04-03",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:silent-green-programme",
+          "runId": "run:silent-green-held-out",
+          "url": "https://www.silent-green.net/programm/2027/9",
+          "captureHash": "5c790f3c9ecc3c597df3cb524fdacff204a47edcd11262b06192a5027572a07f",
+          "locator": "calendar:2027-09",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 9,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-04-03",
+            "to": null
+          },
+          "locationIds": [
+            "location:silent-green",
+            "location:silent-green-kuppelhalle",
+            "location:silent-green-betonhalle",
+            "location:silent-green-atelier-2"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-held-out",
+              "url": "https://www.silent-green.net/programm/2027/9",
+              "captureHash": "5c790f3c9ecc3c597df3cb524fdacff204a47edcd11262b06192a5027572a07f",
+              "locator": "calendar:2027-09",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.silent-green.net/sitemap.xml",
+            "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+            "https://www.silent-green.net/sitemap.xml?page=1&sitemap=news_event&cHash=ab",
+            "https://www.silent-green.net/programm",
+            "https://www.silent-green.net/programm/2027/5",
+            "https://www.silent-green.net/programm/2027/6",
+            "https://www.silent-green.net/programm/2027/7",
+            "https://www.silent-green.net/programm/2027/8",
+            "https://www.silent-green.net/programm/2027/9"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:35f15675d3882f913f8a5dd01d1f95f92c54fad5069c48f1156a88ffe408ae1e",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:the-vernon-spring:2027-04-05",
+            "nativePerformanceId": "the-vernon-spring:2027-04-05",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=4&tx_news_pi1%5Byear%5D=2027&cHash=b9eaf911d8d7cfc22dea89762fc27dcc",
+          "detailUrl": "https://www.silent-green.net/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=4&tx_news_pi1%5Byear%5D=2027&cHash=b9eaf911d8d7cfc22dea89762fc27dcc",
+          "ticketUrls": [
+            "https://www.friendlyreminder.berlin/catalog/tickets/100062-tickets-the-vernon-spring-silent-green-kuppelhalle-berlin-am-05-04-2027"
+          ],
+          "facts": {
+            "title": "The Vernon Spring",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-05",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-05T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo 05.04."
+            },
+            "locationIds": [
+              "location:silent-green-kuppelhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-held-out",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "cb3ff8d7c321a484e7f86973898375d717f9560f307b7c212c27a37269998ec6",
+              "locator": "eventList-day-5:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9a1abd900aa4cea79a8ea5bca4a67c159f5b14c46e624a4d281a72a0aae03fac",
+          "firstSeenAt": "2027-04-03T16:00:00.000Z",
+          "lastSeenAt": "2027-04-03T16:00:00.000Z",
+          "lastConfirmedAt": "2027-04-03T16:00:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1988b45ee9b7a6383508a5b6fe3c14531d045fb9518dcb83cd590f905343e323",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:untitled-halo:2027-07-14",
+            "nativePerformanceId": "untitled-halo:2027-07-14",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/untitled-halo?tx_news_pi1%5Bday%5D=14&tx_news_pi1%5Bmonth%5D=7&tx_news_pi1%5Byear%5D=2027&cHash=09f2eafbfab2b0f03305987bf3bf9f1a",
+          "detailUrl": "https://www.silent-green.net/programm/detail/untitled-halo?tx_news_pi1%5Bday%5D=14&tx_news_pi1%5Bmonth%5D=7&tx_news_pi1%5Byear%5D=2027&cHash=09f2eafbfab2b0f03305987bf3bf9f1a",
+          "ticketUrls": [
+            "https://tingeltangel.berlin/shows/untitled_halo"
+          ],
+          "facts": {
+            "title": "untitled (halo)",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-07-14",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-07-14T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi 14.07."
+            },
+            "locationIds": [
+              "location:silent-green-kuppelhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-held-out",
+              "url": "https://www.silent-green.net/programm/2027/7",
+              "captureHash": "e8b667d81655956b71079c9c2dca9a80592093ea0f0ce9f45e47cad4cfde9707",
+              "locator": "eventList-day-14:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c3ba8c45ada6d40349dfd7db09e4f065e0833a254e6eb2841cc125ebf98d6d47",
+          "firstSeenAt": "2027-04-03T16:00:00.000Z",
+          "lastSeenAt": "2027-04-03T16:00:00.000Z",
+          "lastConfirmedAt": "2027-04-03T16:00:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:silent-green-programme",
+      "runId": "run:silent-green-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-03",
+        "to": "2027-07-14"
+      },
+      "referenceTime": "2027-04-03T16:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.silent-green.net/sitemap.xml",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://www.silent-green.net/sitemap.xml?sitemap=news_event&amp;cHash=cd</loc></sitemap><sitemap><loc>https://www.silent-green.net/sitemap.xml?page=1&amp;sitemap=news_event&amp;cHash=ab</loc></sitemap></sitemapindex>",
+          "captureHash": "38110e3c8c79b31141ea731d5d80d491cac1dd9d4e140ad14eb10e796a260287"
+        },
+        {
+          "url": "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://www.silent-green.net/programm/detail/2023/3/29/piano-day-2023</loc></url><url><loc>https://www.silent-green.net/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=4&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=b9eaf911d8d7cfc22dea89762fc27dcc</loc></url></urlset>",
+          "captureHash": "69560d5455801a65a2f6ae37e3915b8f5f2ada68a79765b64673028d46f161eb"
+        },
+        {
+          "url": "https://www.silent-green.net/sitemap.xml?page=1&sitemap=news_event&cHash=ab",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://www.silent-green.net/programm/detail/untitled-halo?tx_news_pi1%5Bday%5D=14&amp;tx_news_pi1%5Bmonth%5D=7&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=09f2eafbfab2b0f03305987bf3bf9f1a</loc></url></urlset>",
+          "captureHash": "c9c8ae82fc680a17c4d207a2c5e139dcd75026fdd651a6dc81b417cefb5014d7"
+        },
+        {
+          "url": "https://www.silent-green.net/programm",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">April 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/5#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><a href=\"#eventList-day-5\"><span class=\"day-int\">5</span></a></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"><div class=\"eventList-day\" id=\"eventList-day-5\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Mo 05.04.</div><div class=\"eventList-event-time\"><span class=\"eventList-event-starttime\">20:00</span></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Konzert</span><span class=\"eventList-event-location\">Kuppelhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=4&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=b9eaf911d8d7cfc22dea89762fc27dcc\"><h3>The Vernon Spring</h3></a></div><div class=\"eventList-event-ticket\"><a href=\"https://www.friendlyreminder.berlin/catalog/tickets/100062-tickets-the-vernon-spring-silent-green-kuppelhalle-berlin-am-05-04-2027\" class=\"btn-tickets\">Ticket</a></div></div></div></div></div><ul class=\"pager\"><li class=\"current-month\">April 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/5#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "cb3ff8d7c321a484e7f86973898375d717f9560f307b7c212c27a37269998ec6"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/5",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">Mai 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/6#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li><li><span class=\"day-int\">31</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"></div></div><ul class=\"pager\"><li class=\"current-month\">Mai 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/6#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "7ae6ef797822e95ac1ce79dbbfb2192fe33773789ca6d1236ebcf55554f02db4"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/6",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">Juni 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/7#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"></div></div><ul class=\"pager\"><li class=\"current-month\">Juni 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/7#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "7b1377a549786a38245907ee598e2e7b8c5cd1b8278443fb2a906f4acbe0100c"
+        },
+        {
+          "url": "https://www.silent-green.net/programm/2027/7",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">Juli 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/8#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><span class=\"day-int\">5</span></li><li><span class=\"day-int\">6</span></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li><li><span class=\"day-int\">31</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"></div></div><ul class=\"pager\"><li class=\"current-month\">Juli 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/8#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "f491b9c497c9149774c92654d8fdbe19d9893a150db39fa8d6101c24a4dad94a"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:silent-green-programme",
+      "adapterVersion": "silent-green-programme-v1",
+      "runId": "run:silent-green-changed-layout",
+      "startedAt": "2027-04-03T16:00:00.000Z",
+      "finishedAt": "2027-04-03T16:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-04-03",
+        "to": "2027-07-14"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 7,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-04-03",
+            "to": "2027-07-14"
+          },
+          "locationIds": [
+            "location:silent-green",
+            "location:silent-green-kuppelhalle",
+            "location:silent-green-betonhalle",
+            "location:silent-green-atelier-2"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.silent-green.net/sitemap.xml",
+            "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+            "https://www.silent-green.net/sitemap.xml?page=1&sitemap=news_event&cHash=ab",
+            "https://www.silent-green.net/programm",
+            "https://www.silent-green.net/programm/2027/5",
+            "https://www.silent-green.net/programm/2027/6",
+            "https://www.silent-green.net/programm/2027/7"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "silent-green-sitemap-calendar-mismatch",
+              "message": "silent-green-sitemap-calendar-mismatch",
+              "evidence": [
+                {
+                  "sourceId": "source:silent-green-programme",
+                  "runId": "run:silent-green-changed-layout",
+                  "url": "https://www.silent-green.net/programm/2027/7",
+                  "captureHash": "f491b9c497c9149774c92654d8fdbe19d9893a150db39fa8d6101c24a4dad94a",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:35f15675d3882f913f8a5dd01d1f95f92c54fad5069c48f1156a88ffe408ae1e",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:the-vernon-spring:2027-04-05",
+            "nativePerformanceId": "the-vernon-spring:2027-04-05",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=4&tx_news_pi1%5Byear%5D=2027&cHash=b9eaf911d8d7cfc22dea89762fc27dcc",
+          "detailUrl": "https://www.silent-green.net/programm/detail/the-vernon-spring?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=4&tx_news_pi1%5Byear%5D=2027&cHash=b9eaf911d8d7cfc22dea89762fc27dcc",
+          "ticketUrls": [
+            "https://www.friendlyreminder.berlin/catalog/tickets/100062-tickets-the-vernon-spring-silent-green-kuppelhalle-berlin-am-05-04-2027"
+          ],
+          "facts": {
+            "title": "The Vernon Spring",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-05",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-05T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo 05.04."
+            },
+            "locationIds": [
+              "location:silent-green-kuppelhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-changed-layout",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "cb3ff8d7c321a484e7f86973898375d717f9560f307b7c212c27a37269998ec6",
+              "locator": "eventList-day-5:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9a1abd900aa4cea79a8ea5bca4a67c159f5b14c46e624a4d281a72a0aae03fac",
+          "firstSeenAt": "2027-04-03T16:00:00.000Z",
+          "lastSeenAt": "2027-04-03T16:00:00.000Z",
+          "lastConfirmedAt": "2027-04-03T16:00:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "silent-green-sitemap-calendar-mismatch",
+          "message": "silent-green-sitemap-calendar-mismatch",
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-changed-layout",
+              "url": "https://www.silent-green.net/programm/2027/7",
+              "captureHash": "f491b9c497c9149774c92654d8fdbe19d9893a150db39fa8d6101c24a4dad94a",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:silent-green-programme",
+      "runId": "run:silent-green-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-03-05",
+        "to": "2027-03-06"
+      },
+      "referenceTime": "2027-03-03T16:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.silent-green.net/sitemap.xml",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://www.silent-green.net/sitemap.xml?sitemap=news_event&amp;cHash=cd</loc></sitemap></sitemapindex>",
+          "captureHash": "23fedaa041421d264b1c9e20ff3936771950dd5026755830d2daed0ada84648c"
+        },
+        {
+          "url": "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+          "status": 200,
+          "contentType": "application/xml;charset=utf-8",
+          "representation": null,
+          "body": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://www.silent-green.net/programm/detail/suspense-of-spaces-nina-fischer-maroan-el-sani-1?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=3&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=b6e8712f5fdd18054555aceb3b7b26dd</loc></url></urlset>",
+          "captureHash": "7bb1a90d9f112197d14f1912a375473a0802d7d7b6d5372e01d1a9f57fa071ec"
+        },
+        {
+          "url": "https://www.silent-green.net/programm",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<div id=\"calendar-timeline\"><ul class=\"pager\"><li class=\"current-month\">März 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/4#timeline-anchor\">Folge</a></li></ul><ul class=\"calendar-horizontal\"><li><span class=\"day-int\">1</span></li><li><span class=\"day-int\">2</span></li><li><span class=\"day-int\">3</span></li><li><span class=\"day-int\">4</span></li><li><a href=\"#eventList-day-5\"><span class=\"day-int\">5</span></a></li><li><a href=\"#eventList-day-6\"><span class=\"day-int\">6</span></a></li><li><span class=\"day-int\">7</span></li><li><span class=\"day-int\">8</span></li><li><span class=\"day-int\">9</span></li><li><span class=\"day-int\">10</span></li><li><span class=\"day-int\">11</span></li><li><span class=\"day-int\">12</span></li><li><span class=\"day-int\">13</span></li><li><span class=\"day-int\">14</span></li><li><span class=\"day-int\">15</span></li><li><span class=\"day-int\">16</span></li><li><span class=\"day-int\">17</span></li><li><span class=\"day-int\">18</span></li><li><span class=\"day-int\">19</span></li><li><span class=\"day-int\">20</span></li><li><span class=\"day-int\">21</span></li><li><span class=\"day-int\">22</span></li><li><span class=\"day-int\">23</span></li><li><span class=\"day-int\">24</span></li><li><span class=\"day-int\">25</span></li><li><span class=\"day-int\">26</span></li><li><span class=\"day-int\">27</span></li><li><span class=\"day-int\">28</span></li><li><span class=\"day-int\">29</span></li><li><span class=\"day-int\">30</span></li><li><span class=\"day-int\">31</span></li></ul></div><div class=\"container-eventnews-list\"><div class=\"eventList-week\"><div class=\"eventList-day\" id=\"eventList-day-5\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Fr 05.03.</div><div class=\"eventList-event-time\"></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Ausstellung</span><span class=\"eventList-event-location\">Betonhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/suspense-of-spaces-nina-fischer-maroan-el-sani-1?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=3&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=b6e8712f5fdd18054555aceb3b7b26dd\"><h3>Suspense of Spaces – Nina Fischer &amp; Maroan el Sani</h3></a></div></div></div><div class=\"eventList-day\" id=\"eventList-day-6\"><div class=\"eventList-event event-1\"><div class=\"eventList-event-datetime\"><div class=\"eventList-event-date\">Sa 06.03.</div><div class=\"eventList-event-time\"></div></div><div class=\"eventList-event-catloc\"><span class=\"eventList-event-cat\">Ausstellung</span><span class=\"eventList-event-location\">Betonhalle</span></div><div class=\"eventList-event-title\"><a href=\"/programm/detail/suspense-of-spaces-nina-fischer-maroan-el-sani-1?tx_news_pi1%5Bday%5D=5&amp;tx_news_pi1%5Bmonth%5D=3&amp;tx_news_pi1%5Byear%5D=2027&amp;cHash=b6e8712f5fdd18054555aceb3b7b26dd\"><h3>Suspense of Spaces – Nina Fischer &amp; Maroan el Sani</h3></a></div></div></div></div></div><ul class=\"pager\"><li class=\"current-month\">März 2027</li><li class=\"arrow-next\"><a href=\"/programm/2027/4#timeline-anchor\">Folge</a></li></ul>",
+          "captureHash": "e094b9c70b10fe212472dde8ceee0e761bf1af16d4608f65b0271c2ae5940f3f"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:silent-green-programme",
+      "adapterVersion": "silent-green-programme-v1",
+      "runId": "run:silent-green-previous-good",
+      "startedAt": "2027-03-03T16:00:00.000Z",
+      "finishedAt": "2027-03-03T16:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-03-05",
+        "to": "2027-03-06"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:silent-green-programme",
+          "runId": "run:silent-green-previous-good",
+          "url": "https://www.silent-green.net/programm",
+          "captureHash": "e094b9c70b10fe212472dde8ceee0e761bf1af16d4608f65b0271c2ae5940f3f",
+          "locator": "calendar:2027-03",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-03-05",
+            "to": "2027-03-06"
+          },
+          "locationIds": [
+            "location:silent-green",
+            "location:silent-green-kuppelhalle",
+            "location:silent-green-betonhalle",
+            "location:silent-green-atelier-2"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-previous-good",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "e094b9c70b10fe212472dde8ceee0e761bf1af16d4608f65b0271c2ae5940f3f",
+              "locator": "calendar:2027-03",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.silent-green.net/sitemap.xml",
+            "https://www.silent-green.net/sitemap.xml?sitemap=news_event&cHash=cd",
+            "https://www.silent-green.net/programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:84e2d0f685135f4a570f0917a79cc5fe32b6f97475ea8f4348eb3044ed452b13",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:suspense-of-spaces-nina-fischer-maroan-el-sani-1:2027-03-05",
+            "nativePerformanceId": "suspense-of-spaces-nina-fischer-maroan-el-sani-1:2027-03-05",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/suspense-of-spaces-nina-fischer-maroan-el-sani-1?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=3&tx_news_pi1%5Byear%5D=2027&cHash=b6e8712f5fdd18054555aceb3b7b26dd",
+          "detailUrl": "https://www.silent-green.net/programm/detail/suspense-of-spaces-nina-fischer-maroan-el-sani-1?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=3&tx_news_pi1%5Byear%5D=2027&cHash=b6e8712f5fdd18054555aceb3b7b26dd",
+          "ticketUrls": [],
+          "facts": {
+            "title": "Suspense of Spaces – Nina Fischer & Maroan el Sani",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-05",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 05.03."
+            },
+            "locationIds": [
+              "location:silent-green-betonhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-previous-good",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "e094b9c70b10fe212472dde8ceee0e761bf1af16d4608f65b0271c2ae5940f3f",
+              "locator": "eventList-day-5:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ee555d8685ed7a98caa69564a8e5920e9cd3baa1ceeb55cd5c8bab8f3dfdec11",
+          "firstSeenAt": "2027-03-03T16:00:00.000Z",
+          "lastSeenAt": "2027-03-03T16:00:00.000Z",
+          "lastConfirmedAt": "2027-03-03T16:00:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5be9d1dc5dae42117d5afecf454dadf027cc8f777dccfe413161bcd34e77638c",
+          "identity": {
+            "sourceId": "source:silent-green-programme",
+            "occurrenceKey": "native:suspense-of-spaces-nina-fischer-maroan-el-sani-1:2027-03-06",
+            "nativePerformanceId": "suspense-of-spaces-nina-fischer-maroan-el-sani-1:2027-03-06",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.silent-green.net/programm/detail/suspense-of-spaces-nina-fischer-maroan-el-sani-1?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=3&tx_news_pi1%5Byear%5D=2027&cHash=b6e8712f5fdd18054555aceb3b7b26dd",
+          "detailUrl": "https://www.silent-green.net/programm/detail/suspense-of-spaces-nina-fischer-maroan-el-sani-1?tx_news_pi1%5Bday%5D=5&tx_news_pi1%5Bmonth%5D=3&tx_news_pi1%5Byear%5D=2027&cHash=b6e8712f5fdd18054555aceb3b7b26dd",
+          "ticketUrls": [],
+          "facts": {
+            "title": "Suspense of Spaces – Nina Fischer & Maroan el Sani",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 06.03."
+            },
+            "locationIds": [
+              "location:silent-green-betonhalle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:silent-green-programme",
+              "runId": "run:silent-green-previous-good",
+              "url": "https://www.silent-green.net/programm",
+              "captureHash": "e094b9c70b10fe212472dde8ceee0e761bf1af16d4608f65b0271c2ae5940f3f",
+              "locator": "eventList-day-6:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "79f57ed3b6385d1564f32ee27077c4fb57c3dc975d413190caff2203a919edb6",
+          "firstSeenAt": "2027-03-03T16:00:00.000Z",
+          "lastSeenAt": "2027-03-03T16:00:00.000Z",
+          "lastConfirmedAt": "2027-03-03T16:00:00.000Z",
+          "lastConfirmedRunId": "run:silent-green-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  }
+]
