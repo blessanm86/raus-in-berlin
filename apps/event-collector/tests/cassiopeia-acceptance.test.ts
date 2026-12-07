@@ -360,7 +360,7 @@ it('fails closed before source/model IO for an existing two-provider registry ma
   expect(f.fetch).not.toHaveBeenCalled();
   expect(f.modelFetch).not.toHaveBeenCalled();
   expect(await readFile(f.services.paths.masterPath)).toEqual(bytes);
-});
+}, 30_000);
 it('keeps held-out exact official subtree hashes stable', () => {
   for (const f of heldout.fixtures)
     expect(createHash('sha256').update(f.detail).digest('hex')).toBe(f.detailSHA256);

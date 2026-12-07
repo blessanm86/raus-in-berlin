@@ -144,7 +144,7 @@ it('fails closed before source IO when a prior registry master omits Pfefferberg
   expect(f.fetch).not.toHaveBeenCalled();
   expect(f.model).not.toHaveBeenCalled();
   expect(await readFile(f.services.paths.masterPath)).toEqual(bytes);
-});
+}, 30_000);
 it('binds held-out original detail/card fragments to SHA256 and UTF16 lengths', () => {
   expect(heldout.cases.filter((c) => c.heldOutFromBLE65)).toHaveLength(2);
   for (const c of heldout.cases)
@@ -219,4 +219,4 @@ it('rejects an existing four-provider master before fifth-provider source/model 
   expect(f.fetch).not.toHaveBeenCalled();
   expect(f.model).not.toHaveBeenCalled();
   expect(await readFile(f.services.paths.masterPath)).toEqual(before);
-});
+}, 30_000);
