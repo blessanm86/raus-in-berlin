@@ -1,4 +1,9 @@
+import { readdir, readFile } from 'node:fs/promises';
 import { stableJson } from '../../apps/event-collector/dist/storage/master.js';
+import { generatedVenueRegistry } from '../../apps/event-collector/dist/maintenance/venue-runtime.js';
+import { canonical, digest } from '../../apps/event-collector/dist/maintenance/venue-data.js';
+import { ProviderRegistrySchema } from '../../packages/events/dist/index.js';
+import { policyDirectory, readPolicy } from '../model-policy/layout.mjs';
 import { sha256 } from './store.mjs';
 const same = (a, b) => stableJson(a) === stableJson(b);
 const fail = (message) => {
@@ -87,5 +92,144 @@ export function additiveRegistryChange(before, after, activeProviderIds) {
     rowCounts,
     oldRegistrySha256: registryHash(before),
     newRegistrySha256: registryHash(after),
+  };
+}
+
+async function admittedPackages(root) {
+  const paths = await readdir(new URL(policyDirectory, root));
+  const { transitions } = await readPolicy(
+    new Set(paths.map((name) => policyDirectory + name)),
+    (path) => readFile(new URL(path, root), 'utf8'),
+  );
+  return transitions.flatMap((entry) => entry.packages ?? []);
+}
+
+async function installedGraph(root, row, pkg) {
+  const path = new URL(
+    `apps/event-collector/dist/generated-venues/${row.slug}/${row.version}/`,
+    root,
+  );
+  const [bundle, receipt] = await Promise.all(
+    ['bundle.json', 'installation.json'].map(async (name) =>
+      JSON.parse(await readFile(new URL(name, path), 'utf8')),
+    ),
+  );
+  if (
+    bundle.providerId !== row.providerId ||
+    bundle.slug !== row.slug ||
+    bundle.version !== row.version ||
+    receipt.promotionHash !== row.promotionHash ||
+    receipt.bundleHash !== pkg.bundleHash ||
+    digest(canonical(bundle)) !== pkg.bundleHash ||
+    !/^[a-f0-9]{64}$/.test(receipt.helperClosureHash)
+  )
+    fail('Generated successor installation integrity mismatch');
+  return ProviderRegistrySchema.parse(generatedVenueRegistry(bundle, receipt.helperClosureHash));
+}
+
+function ownGraph(registry, provider) {
+  const sources = registry.sources.filter((row) => provider.sourceIds.includes(row.id));
+  if (
+    provider.state !== 'enabled' ||
+    sources.some((row) => !same(row.servedVenueIds, [provider.venueId])) ||
+    registry.providers.some(
+      (row) =>
+        row.id !== provider.id && row.sourceIds.some((id) => provider.sourceIds.includes(id)),
+    )
+  )
+    return null;
+  return {
+    schemaVersion: registry.schemaVersion,
+    venues: registry.venues.filter((row) => row.id === provider.venueId),
+    locations: registry.locations.filter((row) => row.venueId === provider.venueId),
+    sources,
+    providers: [provider],
+  };
+}
+
+function withoutVersions(graph) {
+  return {
+    ...graph,
+    providers: graph.providers.map(({ coverageContractVersion: _version, ...row }) => row),
+    sources: graph.sources.map(({ adapterVersion: _version, ...row }) => row),
+  };
+}
+
+/** Successors can change only version markers on their own exact admitted incumbent graph. */
+export async function reviewedRegistryChange(
+  before,
+  after,
+  catalog,
+  root = new URL('../../', import.meta.url),
+) {
+  const active = catalog.filter((entry) => entry.active);
+  const activeIds = new Set(active.map((entry) => entry.providerId));
+  const additive = additiveRegistryChange(before, after, activeIds);
+  if (additive) return additive;
+
+  const normalized = { ...after };
+  const restore = { sources: new Map(), providers: new Map() };
+  const successors = [];
+  let packages;
+  for (const row of active) {
+    const previous = before.providers.find((provider) => provider.id === row.providerId);
+    const next = after.providers.find((provider) => provider.id === row.providerId);
+    if (!previous || !next) continue;
+    const from = ownGraph(before, previous);
+    const to = ownGraph(after, next);
+    if (!from || !to || same(from, to) || !same(withoutVersions(from), withoutVersions(to)))
+      continue;
+
+    packages ??= await admittedPackages(root);
+    let index = catalog.indexOf(row);
+    const admission = (entry) =>
+      packages.find(
+        (pkg) =>
+          pkg.slug === entry.slug &&
+          pkg.version === entry.version &&
+          pkg.promotionHash === entry.promotionHash,
+      );
+    let pkg = admission(row);
+    if (!pkg?.replacesPromotionHash || !same(await installedGraph(root, row, pkg), to)) continue;
+    // Walk only backwards in append-only catalog order; older queued writers cannot downgrade.
+    while (pkg.replacesPromotionHash) {
+      index = catalog.findIndex(
+        (entry, i) =>
+          i < index &&
+          !entry.active &&
+          entry.slug === row.slug &&
+          entry.providerId === row.providerId &&
+          entry.promotionHash === pkg.replacesPromotionHash,
+      );
+      if (index < 0) break;
+      const predecessor = catalog[index];
+      pkg = admission(predecessor);
+      if (!pkg) break;
+      const graph = await installedGraph(root, predecessor, pkg);
+      if (!same(withoutVersions(graph), withoutVersions(to))) break;
+      if (!same(graph, from)) continue;
+
+      successors.push({
+        providerId: row.providerId,
+        fromPromotionHash: predecessor.promotionHash,
+        toPromotionHash: row.promotionHash,
+      });
+      restore.providers.set(previous.id, previous);
+      for (const source of from.sources) restore.sources.set(source.id, source);
+      break;
+    }
+  }
+  if (!successors.length) return null;
+  for (const key of ['sources', 'providers'])
+    normalized[key] = after[key].map((row) => restore[key].get(row.id) ?? row);
+  // Reuse the additive proof to reject all unrelated changes, even in a mixed adoption.
+  const additions = additiveRegistryChange(before, normalized, activeIds);
+  if (!additions && !same(before, normalized)) return null;
+  return {
+    providerIds: [...(additions?.providerIds ?? []), ...successors.map((row) => row.providerId)],
+    rowCounts: additions?.rowCounts ?? Object.fromEntries(collections.map((key) => [key, 0])),
+    oldRegistrySha256: registryHash(before),
+    newRegistrySha256: registryHash(after),
+    successors,
   };
 }
