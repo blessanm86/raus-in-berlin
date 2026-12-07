@@ -75,6 +75,9 @@ export const SIGNAL_CODES = [
   'provider-reconciliation-rejected',
   'source-baseline-unavailable',
   'failure-dossier-write-failed',
+  'r2-put-budget-exceeded',
+  'r2-list-budget-exceeded',
+  'r2-delete-budget-exceeded',
   'contract-unapproved',
   'missing-api-key',
   'missing-budget-gate',
@@ -111,6 +114,13 @@ export interface SignalCounts {
   cacheHits?: number;
   cacheBytes?: number;
   blobBytes?: number;
+  r2ReadBytes?: number;
+  r2WrittenBytes?: number;
+  r2GetOperations?: number;
+  r2HeadOperations?: number;
+  r2PutOperations?: number;
+  r2ListOperations?: number;
+  r2DeleteOperations?: number;
   modelAttempts?: number;
   inputTokens?: number;
   outputTokens?: number;

@@ -84,6 +84,8 @@ Use raw exported observation totals initially. Short-lived collection may export
 
 For hosted checkpoint transfer, use `collector.blobBytes`, `collector.cacheBytes` and `collector.cacheHits` filtered to `collector_stage="checkpoint-transfer"`. The action records one observation per attempt; `collector.blobBytes` counts checkpoint GET bodies, not HEAD metadata, separate publication reads, uploads or unknown failed-read reservations.
 
+On R2, the same stage reports `collector.r2ReadBytes`, `collector.r2WrittenBytes`, and `collector.r2{Get,Head,Put,List,Delete}Operations`. R2 bytes include publication I/O inside collection. A budget stop records the allowlisted `r2-put-budget-exceeded`, `r2-list-budget-exceeded`, or `r2-delete-budget-exceeded` reason.
+
 | View | Configuration / interpretation |
 | --- | --- |
 | Latest run / outcome | Trace Explorer: service name + `collector.stage=run`, sort start time descending. Show run ID, outcome, duration and trace ID. The newest root span is the completion view. |

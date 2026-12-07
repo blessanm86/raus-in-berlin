@@ -23,7 +23,7 @@ export function privateBlobReader(token = process.env.BLOB_READ_WRITE_TOKEN) {
     async head(key) {
       try {
         const metadata = await head(key, { token, abortSignal: AbortSignal.timeout(30000) });
-        return { size: metadata.size };
+        return { size: metadata.size, etag: metadata.etag, uploadedAt: metadata.uploadedAt };
       } catch (e) {
         if (e instanceof BlobNotFoundError) return null;
         throw new Error('Private Blob read failed');

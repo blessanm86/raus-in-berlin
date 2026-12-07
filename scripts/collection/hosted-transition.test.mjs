@@ -66,8 +66,10 @@ test('isolated worker cannot see synthetic credentials, read/write files, connec
   const sentinelFile = join(root, 'host-only');
   await writeFile(sentinelFile, 'synthetic-fs-sentinel');
   process.env.BLOB_READ_WRITE_TOKEN = 'synthetic-env-sentinel';
+  process.env.PRIVATE_STORAGE_R2 = 'synthetic-r2-sentinel';
   t.after(async () => {
     delete process.env.BLOB_READ_WRITE_TOKEN;
+    delete process.env.PRIVATE_STORAGE_R2;
     await rm(root, { recursive: true, force: true });
   });
   const before = containers();
@@ -84,7 +86,7 @@ test('isolated worker cannot see synthetic credentials, read/write files, connec
         try { connect({host:'127.0.0.1',port:9}).on('error', e => resolve(e.code === 'ERR_ACCESS_DENIED')).on('connect', () => resolve(false)); }
         catch (e) { resolve(e.code === 'ERR_ACCESS_DENIED'); }
       });
-      return { credentialAbsent: !Object.hasOwn(process.env, 'BLOB_READ_WRITE_TOKEN'),
+      return { credentialAbsent: !Object.hasOwn(process.env, 'BLOB_READ_WRITE_TOKEN') && !Object.hasOwn(process.env, 'PRIVATE_STORAGE_R2'),
         sandboxReadDenied: denied(() => readFileSync('/input/worker.mjs')),
         hostReadDenied: denied(() => readFileSync(sentinelFile)),
         writeDenied: denied(() => writeFileSync('/tmp/probe', 'synthetic')),

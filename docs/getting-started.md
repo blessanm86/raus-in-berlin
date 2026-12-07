@@ -69,7 +69,7 @@ Builds, offline tests, scheduled collection and Vercel deployment do not need an
 
 ## Infisical for GitHub Actions
 
-Update GitHub Actions values in **Raus In Berlin — CI Prod**, environment `prod`. The main Vercel release, production watch, collector and rollback, Dash0 assets, and reviewed Blob operators read from there. Amp orbs and Mac development still use the existing Dev setup above; the CI identity cannot read the Dev or shared Prod projects.
+Update GitHub Actions values in **Raus In Berlin — CI Prod**, environment `prod`. The main Vercel release, production watch, collector and rollback, Dash0 assets, and reviewed storage operators read from there. Amp orbs and Mac development still use the existing Dev setup above; the CI identity cannot read the Dev or shared Prod projects.
 
 The [CI reader](../.github/actions/read-infisical/action.yml) uses GitHub OIDC: the runner exchanges a short-lived GitHub identity token for read-only access, with no stored Infisical client secret or fallback to GitHub values. Required credentials fail the job when unavailable. An absent, invalid, or unreadable retention switch is off; only lowercase `true` enables it. Telemetry uses both ingest values or neither, not a separate switch.
 
@@ -77,7 +77,8 @@ Name CI values `PROVIDER_PURPOSE_KIND` (for example, `VERCEL_DEPLOY_TOKEN`) or `
 
 | CI Prod folder | Store this key | Previous GitHub key or default |
 | --- | --- | --- |
-| `/ci/blob` | `VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN` | `BLOB_READ_WRITE_TOKEN` |
+| `/ci/storage` | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Required for private EU R2; no fallback |
+| `/ci/blob` | `VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN` | Temporary rollback and migration source only |
 | `/ci/vercel` | `VERCEL_DEPLOY_TOKEN` | `VERCEL_TOKEN` |
 | `/ci/dash0` | `DASH0_DATASET` | `DASH0_DATASET` |
 | `/ci/dash0/assets` | `DASH0_MANAGEMENT_API_TOKEN` | `DASH0_API_TOKEN` |

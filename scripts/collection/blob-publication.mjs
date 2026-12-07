@@ -3,7 +3,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { PublicSnapshotSchema } from '../../packages/events/dist/index.js';
-import { privateBlobReader, privateBlobStore } from '../checkpoints/vercel.mjs';
+import { privateStorage } from '../checkpoints/private-storage.mjs';
 
 const prefix = 'public-programme/v1';
 const pointerKey = `${prefix}/latest.json`;
@@ -183,20 +183,26 @@ export async function committedPublication() {
 
 if (import.meta.main) {
   // Never surface SDK exceptions, URL details, or invalid snapshot contents in Actions logs.
+  let store;
   try {
     process.env.VERCEL_BLOB_RETRIES = '0';
     const [operation, dir] = process.argv.slice(2);
-    if (operation === 'stage' && dir)
-      console.log(
-        `Staged publication bytes: ${await stageBlobPublication(withBlobReadRetries(privateBlobReader()), dir)}`,
-      );
-    else if (operation === 'rollback' && validKey(dir))
-      console.log(
-        `Current publication key: ${await rollbackBlobPublication(withBlobReadRetries(privateBlobStore()), dir)}`,
-      );
-    else throw Error('Invalid Blob publication operation');
+    if (operation === 'stage' && dir) {
+      store = withBlobReadRetries(privateStorage({ readOnly: true }));
+      console.log(`Staged publication bytes: ${await stageBlobPublication(store, dir)}`);
+    } else if (operation === 'rollback' && validKey(dir)) {
+      store = withBlobReadRetries(privateStorage());
+      console.log(`Current publication key: ${await rollbackBlobPublication(store, dir)}`);
+    } else throw Error('Invalid private publication operation');
   } catch {
-    console.error('Blob publication operation failed');
+    console.error('Private publication operation failed');
     process.exitCode = 1;
+  } finally {
+    if (store?.usage) {
+      const usage = `R2 publication usage: ${JSON.stringify(store.usage())}`;
+      console.log(usage);
+      if (process.env.GITHUB_STEP_SUMMARY)
+        await writeFile(process.env.GITHUB_STEP_SUMMARY, `\n${usage}\n`, { flag: 'a' });
+    }
   }
 }

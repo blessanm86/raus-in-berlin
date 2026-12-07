@@ -10,6 +10,7 @@ export async function writeTransferFailure({
   registryAdoption,
   isolationFailure,
   failedCheck,
+  r2,
 }) {
   await mkdir(output, { recursive: true, mode: 0o700 });
   const receipt = {
@@ -19,6 +20,7 @@ export async function writeTransferFailure({
     sourceCommit,
     paidModelCalls: 0,
     transfer: budget.summary(),
+    ...(r2 ? { r2 } : {}),
     ...(maintenanceFence ? { maintenanceFence } : {}),
     ...(registryAdoption ? { registryAdoption } : {}),
     ...(isolationFailure ? { isolationFailure } : {}),

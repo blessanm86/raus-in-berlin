@@ -8,6 +8,7 @@ export function resolveOperatorRevision({
   dispatchSha,
   ref,
   mode,
+  backend,
   cwd = process.cwd(),
 }) {
   if (ref !== 'refs/heads/main' || !sha(dispatchSha) || (requestedSha !== '' && !sha(requestedSha)))
@@ -24,6 +25,13 @@ export function resolveOperatorRevision({
   } catch {
     throw Error('Requested operator is outside reviewed main history');
   }
+  if (backend === 'r2' && operatorSha !== dispatchSha) {
+    try {
+      git('cat-file', '-e', `${operatorSha}:scripts/checkpoints/private-storage.mjs`);
+    } catch {
+      throw Error('Historical operator predates R2 support');
+    }
+  }
   return {
     schemaVersion: 1,
     dispatcherSha: dispatchSha,
@@ -38,6 +46,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       dispatchSha: process.env.DISPATCH_MAIN_SHA,
       ref: process.env.GITHUB_REF,
       mode: process.env.MAINTENANCE_MODE,
+      backend: process.env.PRIVATE_STORAGE_BACKEND,
     });
     if (process.env.GITHUB_OUTPUT)
       await appendFile(process.env.GITHUB_OUTPUT, `operator_sha=${selected.operatorSha}\n`);

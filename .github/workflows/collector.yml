@@ -24,7 +24,7 @@ on:
         default: collect-and-publish
         options: [collect-and-publish, verify-state, rollback-publication]
       expected_publication_key:
-        description: Current Blob content key from the last publication (rollback only)
+        description: Current content key from the last publication (rollback only)
         type: string
         default: ''
       venue:
@@ -40,7 +40,7 @@ on:
         type: string
         default: ''
       defer_publication:
-        description: Checkpoint only (do not publish to Blob)
+        description: Checkpoint only (do not stage a public snapshot)
         type: boolean
         default: false
       transient_retry_for:
@@ -63,7 +63,7 @@ env:
   CI: 'true'
   NX_DAEMON: 'false'
   NX_NO_CLOUD: 'true'
-  VERCEL_BLOB_RETRIES: '0'
+  PRIVATE_STORAGE_BACKEND: r2
 
 jobs:
   weekly-trigger:
@@ -157,12 +157,12 @@ jobs:
               --rm --pull=never --network none --platform linux/amd64 "$TRANSITION_IMAGE" node -e 0 || status=1
           done
           exit "$status"
-      - name: Read the Blob checkpoint credential
-        id: blob
+      - name: Read the private R2 credentials
+        id: storage
         uses: ./.github/actions/read-infisical
         with:
-          path: /ci/blob
-          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+          path: /ci/storage
+          required: R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET
       - name: Read the collector switches
         id: flags
         continue-on-error: true # Unavailable switches must not enable garbage collection.
@@ -195,7 +195,7 @@ jobs:
       - name: Restore, collect and checkpoint before public export
         id: collect
         env:
-          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
           COLLECTION_MODE: ${{ inputs.mode || 'collect-and-publish' }}
           COLLECTION_VENUE: ${{ inputs.venue || '' }}
           COLLECTION_DEFER_PUBLICATION: ${{ inputs.defer_publication }}
@@ -212,10 +212,10 @@ jobs:
           OTEL_EXPORTER_OTLP_TIMEOUT: '1500'
           WGB_TELEMETRY_SHUTDOWN_TIMEOUT_MS: '10000'
         run: node scripts/collection/run.mjs
-      - name: Save a failed GC fence in private Blob storage only
+      - name: Save a failed GC fence in private R2 only
         if: always() && steps.collect.outcome == 'failure'
         env:
-          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
         run: node scripts/checkpoints/workflow-receipts.mjs collection
       - name: Transfer sanitized incident summary
         id: incident-summary
@@ -245,15 +245,15 @@ jobs:
       - run: npm install --global pnpm@12.23.0
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec nx run @raus-in-berlin/events:build --skip-nx-cache
-      - name: Read the Blob checkpoint credential
-        id: blob
+      - name: Read the private R2 credentials
+        id: storage
         uses: ./.github/actions/read-infisical
         with:
-          path: /ci/blob
-          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
-      - name: Swap the reviewed current and previous Blob publications
+          path: /ci/storage
+          required: R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET
+      - name: Swap the reviewed current and previous R2 publications
         env:
-          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
           EXPECTED_PUBLICATION_KEY: ${{ inputs.expected_publication_key }}
         run: node scripts/collection/blob-publication.mjs rollback "$EXPECTED_PUBLICATION_KEY"
 

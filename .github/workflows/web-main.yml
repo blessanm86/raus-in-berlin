@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       data-only:
-        description: Rebuild the production site from Blob without rerunning validation lanes (main only)
+        description: Rebuild the production site from R2 without rerunning validation lanes (main only)
         type: boolean
         default: false
   schedule:
@@ -48,23 +48,23 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '26.13.1'
-      - name: Prepare the read-only Blob publication verifier
+      - name: Prepare the read-only publication verifier
         run: |
           npm install --global pnpm@12.23.0
           pnpm install --frozen-lockfile
           NX_DAEMON=false NX_NO_CLOUD=true pnpm exec nx run @raus-in-berlin/events:build --skip-nx-cache
-      - name: Read the Blob checkpoint credential
-        id: blob
+      - name: Read the private R2 credentials
+        id: storage
         uses: ./.github/actions/read-infisical
         with:
-          path: /ci/blob
-          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+          path: /ci/storage
+          required: R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET
       - name: Check public homepage and production release age
         id: check
         env:
           WATCH_BASE_SHA: ${{ github.sha }}
-          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
-          VERCEL_BLOB_RETRIES: '2'
+          PRIVATE_STORAGE_BACKEND: r2
+          PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
         run: node scripts/ci/public-release.mjs
       - name: Sync scheduled production release incident
         if: steps.check.outcome == 'success'

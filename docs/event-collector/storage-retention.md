@@ -10,9 +10,19 @@ This is a dated acceptance record, not an instruction to repeat the migration, p
 
 ## State and limits
 
-On 5 Dec 2026 the store moved from Vercel Hobby to Pro after quota exhaustion blocked access. The site serves the published snapshot; visitors do not read private Blob state. Review any maintenance pause separately. A code merge does not authorize manual migration, deletion or activation.
+The hosted workflows use a private Cloudflare R2 Standard bucket in the EU. The site still serves the published snapshot from Vercel; visitors do not read private storage. Review any maintenance pause separately. A code merge does not authorize manual migration, deletion or activation.
 
-The reported baseline was 300 MB current storage, 138 MB average, 676 simple and 71 advanced operations, and 7.58 GB transfer since 15 November. Average storage is not current occupied bytes. Saved checkpoint 16 requires 271,868,322 compressed archive bytes for a complete v1 restore. This is a restore estimate, not a reconciliation of the provider's meter.
+### BLE-475 cutover and rollback
+
+Pause collection (including the Vercel trigger and retry/recollect writers) and hold maintenance dispatches; let outstanding private-state runs drain. Dispatch `storage-maintenance.yml` on main with `mode=r2-copy`, `authorize_transfer=true` and `r2_copy_window=true` **before** the live workflow switch. It never writes to Blob, uploads each exact inventory object with no overwrite, reads it back and compares SHA-256, and writes authority last. A partial destination is resumable only when the copied content still matches. Never rerun it against live R2. R2 upload timestamps start a new orphan-grace clock; retention still uses authenticated checkpoint roots.
+
+After verification, switch the collector, reviewed maintenance, publication staging and release watch together and remove the copy dispatch. Run one full collection; it dispatches the data-only deploy on success, so do not dispatch another. Compare the live `data-generated-at` to the staged publication. Keep the frozen Blob store and its credential intact through a green Sunday 13 December R2 schedule.
+
+If a rollback is required, pause and drain R2 writers and deployments first. Check both backend heads and record the checkpoint/publication that would be lost: the old Blob is the frozen pre-cutover state, not a replica of later R2 writes. Restore the Blob workflow wiring with a reviewed revert of the live-switch PR, stage and validate the Blob publication, and verify its deployed timestamp before resuming writers. Do not copy R2 state back or release a maintenance fence as part of this rollback. Leave R2 intact for investigation. The owner alone downgrades Vercel and deletes Blob after the scheduled proof.
+
+Normal R2 operations retain the existing byte caps plus caps of 256 PUT, 100 LIST pages and 1,024 reviewed DELETE attempts per operation. The separate receipt transport writes at most five immutable receipts per maintenance attempt or one on collector failure. Attempts are counted before requests; the SDK has no automatic retries. Run summaries include R2 bytes and request counts, and collection emits the counts and budget-stop code to Dash0. These are application limits, not a Cloudflare hard spending cap; keep the $1 owner alert.
+
+Before the cutover, Vercel Hobby quota exhaustion forced a move to Pro on 5 December. The reported Blob baseline was 300 MB current storage, 138 MB average, 676 simple and 71 advanced operations, and 7.58 GB transfer since 15 November. Average storage is not current occupied bytes. Saved checkpoint 16 requires 271,868,322 compressed archive bytes for a complete v1 restore. This is a restore estimate, not a reconciliation of the provider's meter.
 
 V2 uses authenticated manifests with separately compressed masters/reports/ledgers. Small capture bodies and sidecars share packs of at most 4 MiB decoded bytes. Manifest offsets, file hashes, compressed hashes and sizes are verified before selected files materialize. A selected capture may download its pack, not every archive. Hash-addressed immutable objects may use cache; the mutable latest pointer always uses fresh reads and ETag/CAS.
 
