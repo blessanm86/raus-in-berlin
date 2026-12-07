@@ -18,6 +18,7 @@ on:
             verify-state,
             registry-plan,
             registry-apply,
+            r2-copy,
           ]
       authorize_transfer:
         description: Authorize bounded transfer (migration 512 MiB / GC 96 MiB / registry 56 MiB / verification 32 MiB); no collection or publication
@@ -60,6 +61,10 @@ on:
         description: Registry apply only; confirm separately approved pause and compatible activation window
         type: boolean
         default: false
+      r2_copy_window:
+        description: Confirm all Blob writers are paused, no run is queued, and R2 is not yet live
+        type: boolean
+        default: false
 permissions: {}
 concurrency:
   group: collector-private-state
@@ -70,8 +75,46 @@ env:
   NX_NO_CLOUD: 'true'
   VERCEL_BLOB_RETRIES: '0'
 jobs:
+  r2-cutover:
+    if: github.ref == 'refs/heads/main' && inputs.mode == 'r2-copy' && inputs.authorize_transfer && inputs.r2_copy_window
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - run: npm install --global pnpm@12.23.0
+      - run: pnpm install --frozen-lockfile
+      - name: Read the private R2 credentials
+        id: r2
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/storage
+          required: R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET
+      - name: Read the Blob source credential for copy only
+        id: source
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/blob
+          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+      - name: Copy and verify the frozen inventory
+        env:
+          R2_ACCOUNT_ID: ${{ fromJSON(steps.r2.outputs.values || '{}').R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ fromJSON(steps.r2.outputs.values || '{}').R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ fromJSON(steps.r2.outputs.values || '{}').R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ fromJSON(steps.r2.outputs.values || '{}').R2_BUCKET }}
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.source.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+        run: node scripts/checkpoints/r2-cutover.mjs
+
   maintenance:
-    if: github.ref == 'refs/heads/main' && inputs.authorize_transfer
+    if: github.ref == 'refs/heads/main' && inputs.authorize_transfer && inputs.mode != 'r2-copy'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
