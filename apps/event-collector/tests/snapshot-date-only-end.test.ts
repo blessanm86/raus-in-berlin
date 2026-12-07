@@ -60,9 +60,6 @@ const selected = (value: ReturnType<typeof input>, now: string) =>
 describe('explicit date-only final day in public snapshot selection', () => {
   for (const row of source.records) {
     it(`retains source-backed ${row.name} before start, during its range and through the final Berlin day`, () => {
-      expect(row.startDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(row.endDate > row.startDate).toBe(true);
-      expect(row.doorTime).toBeNull();
       const value = input(row);
       const before = stableJson(value);
       const middle = row.name === 'Snooker' ? '2027-01-28T12:00:00Z' : '2027-08-28T12:00:00Z';

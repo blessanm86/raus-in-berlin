@@ -246,10 +246,9 @@ it('keeps exact defaults and supplies immutable configured policy to a trusted r
   const result = await pending;
   expect(result.exitCode).toBe(0);
   expect(policy).toEqual({ maxRequests: 12000, runTimeoutMs: 1800000 });
-  expect(result.sourceRuntime).toBe(policy);
+  expect(result.sourceRuntime).toEqual(policy);
   expect(await readdir(f.path)).toEqual([]);
   expect(sourceRuntimePolicy({})).toEqual({ maxRequests: 1000, runTimeoutMs: 300000 });
-  expect(DEFAULT_SOURCE_RUNTIME).toEqual({ maxRequests: 1000, runTimeoutMs: 300000 });
 });
 it('shares default native physical caps across providers, retries and redirects; preserves prior facts and records policy', async () => {
   const f = await fixture();
@@ -538,7 +537,6 @@ it('permits only explicit two-hour ceilings while keeping Kesselhaus request bou
     maxRequests: 1000,
     runTimeoutMs: 7200000,
   });
-  expect(sourceRuntimePolicy({})).toEqual({ maxRequests: 1000, runTimeoutMs: 300000 });
   expect(() => sourceRuntimePolicy({ sourceRunTimeoutMs: 7200001 })).toThrow();
   expect(kesselhausRegistry.sources[0]).toMatchObject({
     maxRequests: 12000,

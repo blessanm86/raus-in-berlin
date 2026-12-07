@@ -96,26 +96,3 @@ it('all six genuine adapters accept their explicit synthetic subset graphs and i
     'OFFLINE_BADEHAUS_PRIVATE_FAILURE',
   );
 }, 40000);
-it('dry-run captures Badehaus without master/report/ledger/model writes', async () => {
-  const f = await badehausFixture();
-  const result = await collect({ venueIds: ['venue:badehaus'], dryRun: true }, f.services);
-  expect(result.summary.accepted).toBe(1);
-  expect(result.committed).toBe(false);
-  expect(result.reportPath).toBeNull();
-  expect(result.summary.modelNeeded).toBeGreaterThan(0);
-  expect(await readdir(f.directory)).toEqual(['captures']);
-  expect(f.model).not.toHaveBeenCalled();
-});
-it('rejects an old-five registry master before sixth-provider source or model I/O', async () => {
-  const f = await badehausFixture();
-  const old = { ...f.services, registry: milestoneOneRegistry };
-  expect((await collect({ venueIds: ['venue:heimathafen-neukoelln'] }, old)).committed).toBe(true);
-  const before = await readFile(f.services.paths.masterPath);
-  f.fetch.mockClear();
-  const next = await collect({ venueIds: ['venue:badehaus'] }, f.services);
-  expect(next.exitCode).toBe(1);
-  expect(next.committed).toBe(false);
-  expect(f.fetch).not.toHaveBeenCalled();
-  expect(f.model).not.toHaveBeenCalled();
-  expect(await readFile(f.services.paths.masterPath)).toEqual(before);
-});

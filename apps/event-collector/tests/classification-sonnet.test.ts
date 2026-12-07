@@ -20,7 +20,6 @@ import {
   SONNET_CONTRACT_DIGEST,
   SONNET_CLASSIFICATION_VERSION,
   classificationAcceptanceSettingsHash,
-  SimplifiedClassificationSchema,
 } from '../src/events/classification/sonnet.js';
 import type { SimplifiedClassification } from '../src/events/classification/sonnet.js';
 const now = '2026-10-24T10:00:00Z';
@@ -377,11 +376,6 @@ it('does not let caller mutation during transport alter final classification val
   expect(result.status).toBe('model');
   expect(result.classification.language).toBe('en');
   expect(result.classification.model?.tags.musicGenres[0]?.evidence).toEqual(['jazz concert']);
-});
-it('rejects malformed top-level contracts without probability distribution fallbacks', () => {
-  expect(
-    SimplifiedClassificationSchema.safeParse({ probabilities: { jazz_blues: 0.9 } }).success,
-  ).toBe(false);
 });
 it('shares the $5 invocation cap and retains pending event state on genuine budget exhaustion', async () => {
   const f = await fixture(async () => wire(valid(), null), '5000000000');

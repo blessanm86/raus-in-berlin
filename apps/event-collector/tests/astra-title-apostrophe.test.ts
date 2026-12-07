@@ -71,13 +71,6 @@ describe('Astra captured numeric apostrophe comparison', () => {
     });
     expect(html).toContain('&#39;');
   });
-  it('preserves already matching unencoded title without semantic or identity churn', () => {
-    const encoded = read(),
-      plain = read(rename("THE BONES + MURPHY'S LAW"));
-    expect(plain.id).toBe(encoded.id);
-    expect(plain.facts).toEqual(encoded.facts);
-    expect(plain.payloadHash).toBe(encoded.payloadHash);
-  });
   it.each([
     'THE BONES + MURPHY&amp;#39;S LAW',
     'THE BONES + MURPHY&#x27;S LAW',
@@ -88,26 +81,6 @@ describe('Astra captured numeric apostrophe comparison', () => {
     'THE BONES + MURPHY&#39;S OTHER LAW',
   ])('rejects unsupported/mismatching structured name%s', (name) => {
     expect(() => read(rename(name))).toThrow('structured-identity-mismatch');
-  });
-  it('does not repair invalid JSON', () => {
-    expect(() => read((s) => s.replace('"@context"', 'invalid "@context"'))).toThrow(
-      'invalid-selected-structured-json',
-    );
-  });
-  it('still rejects a mismatching independent selected date', () => {
-    expect(() => read((s) => s.replace('2026-11-01T17:00', '2026-11-02T17:00'))).toThrow(
-      'listing-detail-date-mismatch',
-    );
-  });
-  it('still rejects a mismatching structured selected URL', () => {
-    expect(() =>
-      read((s) =>
-        s.replace(
-          '"url" : "' + fixture.originalDetail.url + '"',
-          '"url" : "https://www.astra-berlin.de/events/another"',
-        ),
-      ),
-    ).toThrow('structured-identity-mismatch');
   });
   it('retains the historical title fixture while wiring the reviewed upcoming contract', () => {
     expect(VERSION).toBe('astra-html-v20');

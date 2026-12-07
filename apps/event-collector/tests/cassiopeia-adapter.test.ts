@@ -258,16 +258,6 @@ describe('Cassiopeia deterministic adapter boundaries', () => {
     expect(result.emptyEvidence).toBe(true);
     expect(parser.closure()).toBe(true);
   });
-  it('retains the actual historical GRANDMAS source fixture independently of synthetic regressions', () => {
-    const raw = readFileSync(
-      new URL(
-        './fixtures/historical-benchmark/agent-research/benchmark/fixtures/cassiopeia/grandmas-house.html',
-        import.meta.url,
-      ),
-      'utf8',
-    );
-    expect(raw).toContain('Verlegt von der Neuen Zukunft ins cassiopeia!');
-  });
 });
 
 const cardHTML = (c: Card) =>

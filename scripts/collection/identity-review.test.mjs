@@ -167,13 +167,13 @@ async function savedFixture(t) {
 
 test('pinned restored evidence is read-only; unrelated historical registries do not weaken current restore validation', async (t) => {
   const f = await savedFixture(t),
+    names = (await readdir(join(f.root, 'data'))).sort(),
     out = await reviewIdentity(f.root, f.committed, f.plan);
   assert.equal(out.reconstructedReviewCount, 1);
   assert.equal(out.durableReviewQueue, false);
-  const names = await readdir(join(f.root, 'data'));
   for (const name of names.filter((n) => n.startsWith('master.json.backup-')))
     assert.equal(sha256(await readFile(join(f.root, 'data', name))), name.slice(19, -5));
-  assert.deepEqual(await readdir(join(f.root, 'data')), names);
+  assert.deepEqual((await readdir(join(f.root, 'data'))).sort(), names);
   const alternate = structuredClone(f.before);
   alternate.registry.sources[0].adapterVersion = 'different';
   await f.saveMaster(Buffer.from(stableJson(alternate)));

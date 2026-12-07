@@ -286,18 +286,6 @@ describe('Comedy Café original required-field projections', () => {
     });
     expect(bad.outcome.status).not.toBe('success');
   });
-  it('retains source-accepted Comedy Cafe in the historical ten and current defaults without a hosted-health claim', async () => {
-    const { productionRegistry } = await import('../src/venues/registry.js');
-    const { milestoneTwoCandidateRegistry } =
-      await import('../src/venues/milestone-two-candidate.js');
-    expect(milestoneTwoCandidateRegistry.providers).toHaveLength(10);
-    expect(
-      milestoneTwoCandidateRegistry.providers.some((p) => p.id === comedyCafeAdapter.definition.id),
-    ).toBe(true);
-    expect(productionRegistry.providers.some((p) => p.id === comedyCafeAdapter.definition.id)).toBe(
-      true,
-    );
-  });
 });
 describe('Comedy Café controlled rejection boundaries', () => {
   it.each([

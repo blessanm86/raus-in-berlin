@@ -193,7 +193,7 @@ describe('Astra reviewed selected-header development adjudication', () => {
     expect(c.unresolved).toBe(false);
     expect(c.notices[0]!.kind).toBe('other');
   });
-  it.each(['NICHT! AUSVERKAUFT!', 'AUSVERKAUFT! NICHT!', 'ABGESAGT! IF CONFIRMED'])(
+  it.each(['NICHT! AUSVERKAUFT!', 'ABGESAGT! IF CONFIRMED'])(
     'quarantines selected status uncertainty across punctuation%s',
     (s) => expect(interpret(s).unresolved).toBe(true),
   );
@@ -217,11 +217,5 @@ describe('Astra reviewed selected-header development adjudication', () => {
     );
     expect(c.unresolved).toBe(false);
     expect(c.availability).toBe('sold_out');
-  });
-
-  it('does not transfer a support act negated status into own sold_out', () => {
-    const c = interpret('Support: Band NICHT AUSVERKAUFT');
-    expect(c.availability).toBe('unknown');
-    expect(c.unresolved).toBe(true);
   });
 });

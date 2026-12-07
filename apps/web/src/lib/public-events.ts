@@ -7,7 +7,6 @@ import {
 import type { EventCatalogue, EventPreview } from './events.ts';
 
 import { snapshotIsStale } from './freshness.ts';
-export { STALE_AFTER_MS } from './freshness.ts';
 export function berlinDate(instant: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Europe/Berlin',

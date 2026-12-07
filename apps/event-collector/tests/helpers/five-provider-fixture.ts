@@ -93,7 +93,7 @@ const fragments = [
   cassiopeiaRegistry,
   pfefferbergRegistry,
 ];
-export const registry = ProviderRegistrySchema.parse({
+const registry = ProviderRegistrySchema.parse({
   schemaVersion: 1,
   venues: fragments.flatMap((r) => r.venues),
   locations: fragments.flatMap((r) => r.locations),

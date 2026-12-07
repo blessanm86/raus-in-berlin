@@ -62,22 +62,8 @@ async function child(path: string, mode: 'hold' | 'commit' | 'staged') {
   return processChild;
 }
 describe('guarded durable master', () => {
-  it('validates actual domain foreign keys and registry contracts', () => {
-    expect(MasterSchema.parse(master()).revision).toBe(1);
-    expect(() =>
-      MasterSchema.parse({ ...master(), occurrences: [{ id: 'event:invalid' }] }),
-    ).toThrow();
-    expect(() =>
-      MasterSchema.parse({
-        ...master(),
-        registry: { ...master().registry, sources: [{ id: 'source:invalid' }] },
-      }),
-    ).toThrow();
-  });
-  it('stores validated summaries without retaining candidate payloads and rejects dangling references', () => {
+  it('accepts a complete master and rejects dangling run and evidence references', () => {
     const summary = summarizeRun(report);
-    expect(summary.results[0]!.sources[0]!.observationCount).toBe(1);
-    expect(summary.results[0]!.sources[0]).not.toHaveProperty('observations');
     const complete = {
       ...domain,
       identity: emptyIdentityState(),

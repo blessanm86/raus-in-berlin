@@ -19,6 +19,7 @@ test('failed and refused downloads retain budget telemetry in a sanitized failur
       'private',
       12,
     ),
+    /secret credentialed URL/,
   );
   await assert.rejects(
     budget.get(

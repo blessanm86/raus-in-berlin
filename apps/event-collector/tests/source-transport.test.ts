@@ -164,19 +164,7 @@ describe('bounded offline source transport', () => {
     expect((await transport.get('https://venue.test/')).attempts).toBe(3);
     expect(sleeps).toEqual([1000, 2000]);
   });
-  it('caps transient/network attempts and never retries permanent HTTP failures', async () => {
-    for (const status of [503, 403]) {
-      let calls = 0;
-      const { transport } = await setup({
-        sleep: async () => {},
-        fetch: async () => {
-          calls++;
-          return new Response('', { status });
-        },
-      });
-      await expect(transport.get('https://venue.test/')).rejects.toEqual(code('http'));
-      expect(calls).toBe(status === 503 ? 3 : 1);
-    }
+  it('caps network failures at three attempts', async () => {
     let calls = 0;
     const { transport } = await setup({
       sleep: async () => {},

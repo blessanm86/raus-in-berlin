@@ -35,7 +35,7 @@ const mobile = Object.entries(tokens.typography)
   .filter(([, role]) => role.mobile)
   .map(([name, role]) => typeRole(name, { ...role, ...role.mobile }))
   .join('\n');
-export const css = `/* Generated from src/design/tokens.json. Run node scripts/build-tokens.mjs. */
+const css = `/* Generated from src/design/tokens.json. Run node scripts/build-tokens.mjs. */
 .wg-programme {
 ${primitives}
 ${typography}

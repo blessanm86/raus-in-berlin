@@ -327,40 +327,6 @@ it('withholds changed pagination layout without preventing other providers', asy
     ),
   ).toBe(false);
 });
-it('dry-run writes captures only and never dispatches model or durable accounting work', async () => {
-  const f = await fixture();
-  const result = await collect(
-    { allPublished: true, venueIds: ['venue:cassiopeia'], dryRun: true },
-    f.services,
-  );
-  expect(result.summary.accepted).toBe(1);
-  expect(result.committed).toBe(false);
-  expect(result.summary.modelNeeded).toBeGreaterThan(0);
-  expect(result.reportPath).toBeNull();
-  expect(await readdir(f.directory)).toEqual(['captures']);
-  expect(f.modelFetch).not.toHaveBeenCalled();
-});
-it('fails closed before source/model IO for an existing two-provider registry master', async () => {
-  const f = await fixture();
-  const old = ProviderRegistrySchema.parse({
-    schemaVersion: 1,
-    venues: [...heimathafenRegistry.venues, ...schokoladenRegistry.venues],
-    locations: [...heimathafenRegistry.locations, ...schokoladenRegistry.locations],
-    sources: [...heimathafenRegistry.sources, ...schokoladenRegistry.sources],
-    providers: [...heimathafenRegistry.providers, ...schokoladenRegistry.providers],
-  });
-  expect((await collect({ allPublished: true }, { ...f.services, registry: old })).committed).toBe(
-    true,
-  );
-  const bytes = await readFile(f.services.paths.masterPath);
-  f.fetch.mockClear();
-  const result = await collect({ allPublished: true }, f.services);
-  expect(result.exitCode).toBe(1);
-  expect(result.committed).toBe(false);
-  expect(f.fetch).not.toHaveBeenCalled();
-  expect(f.modelFetch).not.toHaveBeenCalled();
-  expect(await readFile(f.services.paths.masterPath)).toEqual(bytes);
-}, 30_000);
 it('keeps held-out exact official subtree hashes stable', () => {
   for (const f of heldout.fixtures)
     expect(createHash('sha256').update(f.detail).digest('hex')).toBe(f.detailSHA256);

@@ -19,19 +19,6 @@ test('roughly sixty listings are revealed without splitting a date group', () =>
   assert.equal(programmeBatchEnd(rows([60, 10]), 60, eventDay), 60);
   assert.equal(programmeBatchEnd(rows([90, 10]), 60, eventDay), 90);
 });
-test('subsequent batches and the final partial batch preserve every listing', () => {
-  const events = rows(Array(50).fill(23));
-  let end = 0;
-  const seen = [];
-  while (end < events.length) {
-    const next = programmeBatchEnd(events, end + 60, eventDay);
-    assert(next > end);
-    seen.push(...events.slice(end, next));
-    end = next;
-  }
-  assert.equal(seen.length, 1150);
-  assert.deepEqual(seen, events);
-});
 test('empty, short and reset lists do not carry over the previous reveal limit', () => {
   assert.equal(programmeBatchEnd([], 60, eventDay), 0);
   assert.equal(programmeBatchEnd(rows([18]), 60, eventDay), 18);

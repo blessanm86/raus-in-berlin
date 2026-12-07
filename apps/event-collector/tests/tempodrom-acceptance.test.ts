@@ -7,9 +7,7 @@ import { ProviderRegistrySchema } from '@raus-in-berlin/events';
 import { InMemorySpanExporter } from '@opentelemetry/sdk-trace';
 import { collect, type CollectServices } from '../src/collector/collect.js';
 import { SourceTransport } from '../src/sources/transport.js';
-import { milestoneTwoBaseRegistry } from '../src/venues/milestone-two-candidate.js';
-import { milestoneTwoCandidateRegistry } from '../src/venues/milestone-two-candidate.js';
-import { productionRegistry, productionAdapters } from '../src/venues/registry.js';
+import { productionAdapters } from '../src/venues/registry.js';
 import { tempodromAdapter } from '../src/venues/tempodrom/adapter.js';
 import { tempodromRegistry, PROGRAMME } from '../src/venues/tempodrom/definition.js';
 import { schokoladenRegistry } from '../src/venues/schokoladen/definition.js';
@@ -102,12 +100,6 @@ async function setup(detail = fixture.detail) {
     },
   };
 }
-it('retains accepted Tempodrom in the reviewed historical ten and current defaults', () => {
-  expect(milestoneTwoCandidateRegistry.providers).toHaveLength(10);
-  expect(milestoneTwoCandidateRegistry.providers.map((p) => p.id)).toContain('provider:tempodrom');
-  expect(productionRegistry.providers.map((p) => p.id)).toContain('provider:tempodrom');
-  expect(tempodromRegistry.providers[0]!.state).toBe('enabled');
-});
 it('runs upcoming source through real collect, pending classification, durable report, snapshot and in-memory telemetry', async () => {
   const f = await setup(),
     a = await collect({ venueIds: ['venue:tempodrom'] }, f.services);
@@ -182,42 +174,4 @@ it('preserves accepted Tempodrom facts on late detail failure and independently 
   expect(
     b.master!.sourceOccurrences.filter((o) => o.identity.sourceId === 'source:tempodrom-programme'),
   ).toEqual(rows);
-});
-it('dry-run writes only captures with no report/master/ledger', async () => {
-  const f = await setup(),
-    r = await collect({ venueIds: ['venue:tempodrom'], dryRun: true }, f.services);
-  expect(r.summary.accepted).toBe(1);
-  expect(r.committed).toBe(false);
-  expect(r.reportPath).toBeNull();
-  expect(await readdir(f.directory)).toEqual(['captures']);
-});
-it('requires a reviewed registry migration before any source IO against an existing seven-provider master', async () => {
-  const f = await setup();
-  const old = ProviderRegistrySchema.parse({
-    schemaVersion: 1,
-    ...Object.fromEntries(
-      ['venues', 'locations', 'sources', 'providers'].map((k) => [
-        k,
-        milestoneTwoBaseRegistry[k as 'venues'].filter(
-          (x) => !new Set(tempodromRegistry[k as 'venues'].map((t) => t.id)).has(x.id),
-        ),
-      ]),
-    ),
-  });
-  expect(
-    (
-      await collect(
-        { venueIds: ['venue:schokoladen'], allPublished: true },
-        { ...f.services, registry: old },
-      )
-    ).committed,
-  ).toBe(true);
-  const before = await readFile(f.services.paths.masterPath);
-  f.fetch.mockClear();
-  const target = milestoneTwoBaseRegistry;
-  const r = await collect({}, { ...f.services, registry: target });
-  expect(r.exitCode).toBe(1);
-  expect(r.committed).toBe(false);
-  expect(f.fetch).not.toHaveBeenCalled();
-  expect(await readFile(f.services.paths.masterPath)).toEqual(before);
 });

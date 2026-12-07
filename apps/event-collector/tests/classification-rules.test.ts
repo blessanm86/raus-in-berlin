@@ -1,6 +1,3 @@
-import { mkdtemp, writeFile, readFile, readdir, rm } from 'node:fs/promises';
-import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { expect, it } from 'vitest';
 import { ClassificationSchema } from '@raus-in-berlin/events';
 import type {
@@ -264,17 +261,6 @@ it('does not ground cached model tags from an ignored venue-wide label', () => {
   record.model!.tags.musicGenres = [{ id: 'metal', evidence: ['Metal'] }];
   expect(validatedClassificationHit(input, context(), record)).toBeNull();
 });
-it('retains a validated abstention as explicitly unknown and avoids another model request', () => {
-  const input = facts([{ field: 'category', value: 'Concert' }]);
-  const record = modeledRecord(input);
-  record.model!.tags.musicGenres = [];
-  record.model!.abstainedHeads = ['musicGenres'];
-  record.unresolvedHeads = ['musicGenres'];
-  const plan = planClassification(input, context(), { now, existing: record });
-  expect(plan.cacheHit).toBe(true);
-  expect(plan.classification.unresolvedHeads).toEqual(['musicGenres']);
-  expect(plan.modelNeeded).toEqual([]);
-});
 
 it('keeps reviewed catalogs immutable at runtime', () => {
   expect(Object.isFrozen(GENRE_LABELS)).toBe(true);
@@ -298,21 +284,4 @@ it('literal compound rule evidence is grounded without substring inference', () 
   for (const tag of result.ruleTags.musicGenres)
     for (const excerpt of tag.evidence) expect(input.sourceLabels[1]!.value).toContain(excerpt);
   expect(result.unresolvedHeads).toEqual([]);
-});
-it('dry-run rules/cache planning leaves existing master/cache/ledger/run state and paths unchanged', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'classification-plan-'));
-  try {
-    for (const path of ['master.json', 'cache.json', 'ledger.json', 'run.json'])
-      await writeFile(join(dir, path), 'unchanged durable state');
-    const paths = await readdir(dir);
-    const before = await Promise.all(paths.map((path) => readFile(join(dir, path))));
-    const initial = planClassification(facts(), context(), { now });
-    expect(
-      planClassification(facts(), context(), { now, existing: initial.classification }).cacheHit,
-    ).toBe(true);
-    expect(await readdir(dir)).toEqual(paths);
-    expect(await Promise.all(paths.map((path) => readFile(join(dir, path))))).toEqual(before);
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
 });

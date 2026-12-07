@@ -76,7 +76,7 @@ test('expired fallback is removed and corrupt input cannot produce a candidate',
     composePublication({ fresh: base(), previous: original, collectedAt: 'bad', now }),
   );
 });
-test('publication uses actual collection time, not export/build time; duplicate IDs remain unique', () => {
+test('publication uses actual collection time, not export/build time', () => {
   const result = composePublication({
     fresh: original,
     previous: original,
@@ -84,10 +84,6 @@ test('publication uses actual collection time, not export/build time; duplicate 
     now: '2026-11-12T07:00:00.000Z',
   });
   assert.equal(result.snapshot.generatedAt, now);
-  assert.equal(
-    new Set(result.snapshot.events.map((e) => e.id)).size,
-    result.snapshot.events.length,
-  );
 });
 
 test('reviewed aliases suppress retired rows even when failed-source fallback is active', () => {

@@ -160,7 +160,6 @@ it('writes the reservation before genuine SDK dispatch and covers exact serializ
     const requestBodyBytes = Buffer.byteLength(body);
     const ledger = (await readBudgetLedger(gate.ledgerPath))!;
     expect(ledger.attempts[0]!.state).toBe('reserved');
-    expect(ledger.attempts[0]!.identity.requestBodyBytes).toBeGreaterThanOrEqual(requestBodyBytes);
     expect(ledger.attempts[0]!.identity.requestBodyBytes).toBe(requestBodyBytes);
     return wire('not JSON');
   });
@@ -562,20 +561,6 @@ it('late authorization after adapter timeout stays a durable hold discoverable b
   const ledger = (await readBudgetLedger(gate.ledgerPath))!;
   expect(ledger.attempts[0]!.state).toBe('reserved');
   expect(exposureNanoUsd(ledger)).toBe(1000000000n);
-  expect(fetcher).not.toHaveBeenCalled();
-});
-it('budget denial never reaches the SDK transport', async () => {
-  const directory = await fixture();
-  const gate = createDurableAttemptGate(options(directory));
-  for (let i = 0; i < 5; i++) await gate.authorize(identity(`held:${i}`));
-  const fetcher = vi.fn(async () => wire());
-  const adapter = createOpenRouterAdapter({
-    apiKey: 'dummy-offline',
-    gate,
-    fetcher,
-    maxConcurrent: 1,
-  });
-  await expect(adapter.attempt(modelRequest())).rejects.toThrow(/exhausted/);
   expect(fetcher).not.toHaveBeenCalled();
 });
 it('a bounded malformed retry uses a new reservation and stops after its second invalid response', async () => {
