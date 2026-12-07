@@ -8,8 +8,9 @@ import {
   BlobPreconditionFailedError,
 } from '@vercel/blob';
 import { blobObjectCache } from './object-cache.mjs';
+import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 
-export class PrivateBlobCompareAndSwapConflict extends Error {}
+export { PrivateStoreCompareAndSwapConflict as PrivateBlobCompareAndSwapConflict };
 // No raw SDK errors escape the adapter: response messages can contain credentialed URLs.
 export function privateBlobReader(token = process.env.BLOB_READ_WRITE_TOKEN) {
   if (!token || !token.startsWith('vercel_blob_rw_'))
@@ -83,7 +84,7 @@ export function privateBlobStore(token = process.env.BLOB_READ_WRITE_TOKEN) {
         });
       } catch (error) {
         if (error instanceof BlobPreconditionFailedError)
-          throw new PrivateBlobCompareAndSwapConflict('Private Blob writer conflict');
+          throw new PrivateStoreCompareAndSwapConflict('Private Blob writer conflict');
         throw new Error('Private Blob write failed or checkpoint writer conflict');
       }
     },
