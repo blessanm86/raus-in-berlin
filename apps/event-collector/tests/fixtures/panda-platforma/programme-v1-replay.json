@@ -1,0 +1,2465 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:panda-platforma-programme",
+      "runId": "run:panda-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:35:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "body": "<!doctype html><html><body><!-- disabled venue banner --!><div id=\"panda-exhibitions\"><!-- gallery header --><div class=\"panda-exhibition-item\"><div class=\"exhibition-title\"><h3><a href=\"https://panda-platforma.berlin/events/expats-by-marina-koldobskaya-exhibition-opening/\">Exhibition opening: “Expats” by Marina Koldobskaya</a></h3></div><div class=\"exhibition-dates\"><strong>12/11/26</strong></div></div></div></body></html>",
+          "captureHash": "32cd944a05de6b4a3fa1985acfc54662a9aaaed9f4487e2e7e13cdf22eb2aaa6",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">09/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/pandajazz-henkel-kalima-kummer/\">PANDAjazz: IKR / I Know Ruins</a></td></tr><tr><td class=\"event-date-time\">15/01/27<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/marenera-pizzica-italienische-volksmusik/\">Marenera: Pizzica &amp; italienische Volksmusik</a></td></tr></tbody></table><div class=\"em-pagination em-ajax\"><span class=\"page-numbers current\">1</span><a class=\"page-numbers\" href=\"/veranstaltungen-in-berlin/?pno=2\">2</a><a class=\"next page-numbers\" href=\"/veranstaltungen-in-berlin/?pno=2\">&gt;</a></div></div></div></body></html>",
+          "captureHash": "29ecb5bed2a7d55dabf8947a27397d76dd761958c81ea7249ae7f60d6f531bbe",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">06/03/27<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/der-senster-gob/\">Der Šenster Gob</a></td></tr></tbody></table><div class=\"em-pagination em-ajax\"><span class=\"page-numbers current\">2</span></div></div></div></body></html>",
+          "captureHash": "414ac29246b06264ab93154198a1c4b2887ede2ab801e9a39ac1837c86138243",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:panda-platforma-programme",
+      "adapterVersion": "panda-platforma-programme-v1",
+      "runId": "run:panda-training",
+      "startedAt": "2026-12-06T23:35:00.000Z",
+      "finishedAt": "2026-12-06T23:35:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-training",
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "captureHash": "32cd944a05de6b4a3fa1985acfc54662a9aaaed9f4487e2e7e13cdf22eb2aaa6",
+          "locator": "#panda-exhibitions",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-training",
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+          "captureHash": "414ac29246b06264ab93154198a1c4b2887ede2ab801e9a39ac1837c86138243",
+          "locator": "#em-wrapper [data-view=\"list\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:panda-platforma"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "32cd944a05de6b4a3fa1985acfc54662a9aaaed9f4487e2e7e13cdf22eb2aaa6",
+              "locator": "#panda-exhibitions",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+              "captureHash": "414ac29246b06264ab93154198a1c4b2887ede2ab801e9a39ac1837c86138243",
+              "locator": "#em-wrapper [data-view=\"list\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://panda-platforma.berlin/exhibitions/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-training",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "29ecb5bed2a7d55dabf8947a27397d76dd761958c81ea7249ae7f60d6f531bbe",
+                  "locator": "/events/pandajazz-henkel-kalima-kummer/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-training",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "29ecb5bed2a7d55dabf8947a27397d76dd761958c81ea7249ae7f60d6f531bbe",
+                  "locator": "/events/marenera-pizzica-italienische-volksmusik/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-training",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+                  "captureHash": "414ac29246b06264ab93154198a1c4b2887ede2ab801e9a39ac1837c86138243",
+                  "locator": "/events/der-senster-gob/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:080890b9253059e6a2add8d50a89b2c1b901c191301dbbbf8314433cad19a964",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/der-senster-gob/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/der-senster-gob/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Der Šenster Gob",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "06/03/27"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+              "captureHash": "414ac29246b06264ab93154198a1c4b2887ede2ab801e9a39ac1837c86138243",
+              "locator": "/events/der-senster-gob/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2199c279aa3b78aabb47d18c2770dfd7cddf690a20ebd1edad2c6af97cf259dc",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c6bcab13ce076addf0af086abfa2f140a07b8b21bac0b2aac72bbef2834e52e4",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/marenera-pizzica-italienische-volksmusik/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/marenera-pizzica-italienische-volksmusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Marenera: Pizzica & italienische Volksmusik",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-15",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "15/01/27"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "29ecb5bed2a7d55dabf8947a27397d76dd761958c81ea7249ae7f60d6f531bbe",
+              "locator": "/events/marenera-pizzica-italienische-volksmusik/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1429da9637203c0856d72e1eeae1d0d345308408970781a253d9768a74e845cb",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1b0b058ae4e706b797320cdf98ea8c5d5d3f8ecbd41066be95ce087262e473c8",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/pandajazz-henkel-kalima-kummer/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/pandajazz-henkel-kalima-kummer/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "PANDAjazz: IKR / I Know Ruins",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "09/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "29ecb5bed2a7d55dabf8947a27397d76dd761958c81ea7249ae7f60d6f531bbe",
+              "locator": "/events/pandajazz-henkel-kalima-kummer/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1e03e835f4afb7ca0b7ba7eab4eef30c9d6f0f45c7360569b0fd7e1dcb3af605",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "29ecb5bed2a7d55dabf8947a27397d76dd761958c81ea7249ae7f60d6f531bbe",
+              "locator": "/events/pandajazz-henkel-kalima-kummer/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "29ecb5bed2a7d55dabf8947a27397d76dd761958c81ea7249ae7f60d6f531bbe",
+              "locator": "/events/marenera-pizzica-italienische-volksmusik/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-training",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+              "captureHash": "414ac29246b06264ab93154198a1c4b2887ede2ab801e9a39ac1837c86138243",
+              "locator": "/events/der-senster-gob/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:panda-platforma-programme",
+      "runId": "run:panda-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:35:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "body": "<!doctype html><html><body><!-- disabled venue banner --!><div id=\"panda-exhibitions\"><!-- gallery header --><div class=\"panda-exhibition-item\"><div class=\"exhibition-title\"><h3><a href=\"https://panda-platforma.berlin/events/exhibition-opening-the-eye-of-the-beholder-by-ekaterina-sisfontes/\">Exhibition opening: The Eye of the Beholder</a></h3></div><div class=\"exhibition-dates\"><strong>15/10/26</strong></div></div></div></body></html>",
+          "captureHash": "f0af645027cdf722b563ab12e7e32bdcdfa9e1197bcc49aed4e515e697c745ba",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">08/12/26<br/>15:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/vorkshop-granty-rezidentsii-i-kulturnoe-finansirovanie-v-germanii/\">Воркшоп “Гранты, резиденции и культурное финансирование в Германии”</a></td></tr><tr><td class=\"event-date-time\">12/12/26<br/>19:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/panda-poetry-slam-grand-finale/\">PANDA poetry slam: Grand Finale</a></td></tr></tbody></table><div class=\"em-pagination em-ajax\"><span class=\"page-numbers current\">1</span><a class=\"page-numbers\" href=\"/veranstaltungen-in-berlin/?pno=2\">2</a><a class=\"next page-numbers\" href=\"https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2\">&gt;</a></div></div></div></body></html>",
+          "captureHash": "e9f6eb2f22185afb7ca38edb6dd2c2f02760ce6cdf2ae2040bc9e89bb8d4938c",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">27/02/27<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/yegor-zabelov-immersive-solo-accordion/\">Yegor Zabelov — Immersive Solo Accordion</a></td></tr></tbody></table><div class=\"em-pagination em-ajax\"><span class=\"page-numbers current\">2</span></div></div></div></body></html>",
+          "captureHash": "b0d7d5e35023fb01009dbf078e4581895ff14fd81ea4c537d5965f9b1a46a9a5",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:panda-platforma-programme",
+      "adapterVersion": "panda-platforma-programme-v1",
+      "runId": "run:panda-held-out",
+      "startedAt": "2026-12-06T23:35:00.000Z",
+      "finishedAt": "2026-12-06T23:35:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-held-out",
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "captureHash": "f0af645027cdf722b563ab12e7e32bdcdfa9e1197bcc49aed4e515e697c745ba",
+          "locator": "#panda-exhibitions",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-held-out",
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+          "captureHash": "b0d7d5e35023fb01009dbf078e4581895ff14fd81ea4c537d5965f9b1a46a9a5",
+          "locator": "#em-wrapper [data-view=\"list\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:panda-platforma"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "f0af645027cdf722b563ab12e7e32bdcdfa9e1197bcc49aed4e515e697c745ba",
+              "locator": "#panda-exhibitions",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+              "captureHash": "b0d7d5e35023fb01009dbf078e4581895ff14fd81ea4c537d5965f9b1a46a9a5",
+              "locator": "#em-wrapper [data-view=\"list\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://panda-platforma.berlin/exhibitions/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-held-out",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "e9f6eb2f22185afb7ca38edb6dd2c2f02760ce6cdf2ae2040bc9e89bb8d4938c",
+                  "locator": "/events/vorkshop-granty-rezidentsii-i-kulturnoe-finansirovanie-v-germanii/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-held-out",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "e9f6eb2f22185afb7ca38edb6dd2c2f02760ce6cdf2ae2040bc9e89bb8d4938c",
+                  "locator": "/events/panda-poetry-slam-grand-finale/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-held-out",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+                  "captureHash": "b0d7d5e35023fb01009dbf078e4581895ff14fd81ea4c537d5965f9b1a46a9a5",
+                  "locator": "/events/yegor-zabelov-immersive-solo-accordion/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:462ae8d6872302f571ed8775e1dc3773680307b7374ede0c337f425e27f01eb9",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/panda-poetry-slam-grand-finale/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/panda-poetry-slam-grand-finale/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "PANDA poetry slam: Grand Finale",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "12/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "e9f6eb2f22185afb7ca38edb6dd2c2f02760ce6cdf2ae2040bc9e89bb8d4938c",
+              "locator": "/events/panda-poetry-slam-grand-finale/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "18e8f8d2403bdc51a5f14bdeeeb8a1cb4a7fc79089e9db684b2e5fcec82d0437",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:6c669848b61eaa23e04599c81c7ceae5696041014d0e001c8ee5c7a106f9ff66",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/vorkshop-granty-rezidentsii-i-kulturnoe-finansirovanie-v-germanii/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/vorkshop-granty-rezidentsii-i-kulturnoe-finansirovanie-v-germanii/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Воркшоп “Гранты, резиденции и культурное финансирование в Германии”",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "08/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "e9f6eb2f22185afb7ca38edb6dd2c2f02760ce6cdf2ae2040bc9e89bb8d4938c",
+              "locator": "/events/vorkshop-granty-rezidentsii-i-kulturnoe-finansirovanie-v-germanii/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7c85864d644786d7368eea5fdce57c248765de15d2a5e6209972ebd22f652e8a",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:beb9f1df175b46ca8eed5604c6e8c822695b02bf6edb7feb4dbcf0ec677f3e34",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/yegor-zabelov-immersive-solo-accordion/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/yegor-zabelov-immersive-solo-accordion/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Yegor Zabelov — Immersive Solo Accordion",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-27",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "27/02/27"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+              "captureHash": "b0d7d5e35023fb01009dbf078e4581895ff14fd81ea4c537d5965f9b1a46a9a5",
+              "locator": "/events/yegor-zabelov-immersive-solo-accordion/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "41ce50af0b46cec07b6fdb0d07bb161146dd887da74cabb4d8b7b3cd2e9bbfac",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "e9f6eb2f22185afb7ca38edb6dd2c2f02760ce6cdf2ae2040bc9e89bb8d4938c",
+              "locator": "/events/vorkshop-granty-rezidentsii-i-kulturnoe-finansirovanie-v-germanii/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "e9f6eb2f22185afb7ca38edb6dd2c2f02760ce6cdf2ae2040bc9e89bb8d4938c",
+              "locator": "/events/panda-poetry-slam-grand-finale/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-held-out",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/?pno=2",
+              "captureHash": "b0d7d5e35023fb01009dbf078e4581895ff14fd81ea4c537d5965f9b1a46a9a5",
+              "locator": "/events/yegor-zabelov-immersive-solo-accordion/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:panda-platforma-programme",
+      "runId": "run:panda-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:35:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "body": "<!doctype html><html><body><!-- disabled venue banner --!><div id=\"panda-exhibitions\"><!-- gallery header --><div class=\"panda-exhibition-item\"><div class=\"exhibition-title\"><h3><a href=\"https://panda-platforma.berlin/events/a-long-visit/\">A long visit</a></h3></div><div class=\"exhibition-dates\"><strong>28/12/26 – 12/01/27</strong></div></div></div></body></html>",
+          "captureHash": "598ebc055e9aa634ba8d04a022845c712c7f49031c3873d254c7d7b721fe6165",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">10/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"/events/a-reading\"><strong>Abgesagt:</strong> A reading</a></td></tr><tr><td class=\"event-date-time\">11/12/26<br/>20:00</td><td class=\"event-details\">A staged workshop</td></tr><tr><td class=\"event-date-time\">12/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/open-rehearsal/\">Open rehearsal</a></td></tr><tr><td class=\"event-date-time\">28/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/a-long-visit/\">A long visit</a></td></tr><tr><td class=\"event-date-time\">29/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://example.invalid/offsite\">Invalid announced link</a></td></tr></tbody></table></div></div></body></html>",
+          "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:panda-platforma-programme",
+      "adapterVersion": "panda-platforma-programme-v1",
+      "runId": "run:panda-changed-layout",
+      "startedAt": "2026-12-06T23:35:00.000Z",
+      "finishedAt": "2026-12-06T23:35:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-changed-layout",
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "captureHash": "598ebc055e9aa634ba8d04a022845c712c7f49031c3873d254c7d7b721fe6165",
+          "locator": "#panda-exhibitions",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-changed-layout",
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+          "locator": "#em-wrapper [data-view=\"list\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:panda-platforma"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "598ebc055e9aa634ba8d04a022845c712c7f49031c3873d254c7d7b721fe6165",
+              "locator": "#panda-exhibitions",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "#em-wrapper [data-view=\"list\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://panda-platforma.berlin/exhibitions/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 1,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-changed-layout",
+                  "url": "https://panda-platforma.berlin/exhibitions/",
+                  "captureHash": "598ebc055e9aa634ba8d04a022845c712c7f49031c3873d254c7d7b721fe6165",
+                  "locator": "/events/a-long-visit/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-changed-layout",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+                  "locator": "/events/a-reading/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-changed-layout",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+                  "locator": "programme-row-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-changed-layout",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+                  "locator": "programme-row-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-changed-layout",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+                  "locator": "/events/open-rehearsal/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-changed-layout",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+                  "locator": "/events/a-long-visit/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-event-url",
+              "message": "missing event url",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-changed-layout",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:7f9b84a57a50ebe31c265a4b5cdcb0482c24745cc85fc5490728e85209367337",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "fallback:4660e43a583edbb91fa76f17e860bcd33cf372d01211cf715b60f5c5b56ff86f",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A staged workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "11/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "22ec61df7e179c102acbad3c7e34f05e78abd49d89d082050f647fb813df4c02",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:80f8b9f5e11bc2178f96c12b793d23baced63ca9233fb8d978f6a95d94268a15",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/a-long-visit/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/a-long-visit/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A long visit",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-28",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": {
+                "localDate": "2027-01-12",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "rawDateText": "28/12/26 - 12/01/27"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "598ebc055e9aa634ba8d04a022845c712c7f49031c3873d254c7d7b721fe6165",
+              "locator": "/events/a-long-visit/",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "/events/a-long-visit/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f579cf357146eda2970b3882736d2f68c236b628435ab4588626a34fbbfe0366",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:61bbd9bb86c4fec009467a99c31e7f4cd3063d3af68748e714d1a4bc9b9cde9f",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/a-reading/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/a-reading/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Abgesagt: A reading",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "10/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt: A reading",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:panda-platforma-programme",
+                    "runId": "run:panda-changed-layout",
+                    "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                    "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+                    "locator": "/events/a-reading/",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "/events/a-reading/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b96fbe909f4697679c72cf94194d31d422eb5d78c2564c8e8850d2e3ad247c53",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a22e855d11a9e93fe5925dfa467989d0da005c3f559d30dd3f4ba475a2340353",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/open-rehearsal/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/open-rehearsal/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Open rehearsal",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "12/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "/events/open-rehearsal/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "af761deb902ccdfc87e77cc0c3f55488795f6f085ed347f82e8d7681f2d5a91d",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "598ebc055e9aa634ba8d04a022845c712c7f49031c3873d254c7d7b721fe6165",
+              "locator": "/events/a-long-visit/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "/events/a-reading/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "/events/open-rehearsal/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "/events/a-long-visit/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-event-url",
+          "message": "missing event url",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-changed-layout",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "36633f9fb3c6b60e80741a10f11408cce2833497f651ed6d43be06413b9f7a06",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:panda-platforma-programme",
+      "runId": "run:panda-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:35:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "body": "<!doctype html><html><body><!-- disabled venue banner --!><div id=\"panda-exhibitions\"><!-- gallery header --><div class=\"panda-exhibition-item\"><div class=\"exhibition-title\"><h3><a href=\"https://panda-platforma.berlin/events/archive-exhibition/\">A former exhibition</a></h3></div><div class=\"exhibition-dates\"><strong>06/06/23 - 28/06/23</strong></div></div></div></body></html>",
+          "captureHash": "30d2a672c14f765113a77617a9dc4fd91c0c7c7e0f6bc2a7cc8540ece696a7c2",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">17/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/treffen-ohne-bersetzung-anne-in-a-box-by-maria-stepanova/\">Treffen ohne Übersetzung: “Anne in a Box” by Maria Stepanova</a></td></tr><tr><td class=\"event-date-time\">16/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/pandajazz-schlippenbach-walsdorff-quartett/\">PANDAjazz: Schlippenbach/Walsdorff Quartett</a></td></tr></tbody></table></div></div></body></html>",
+          "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:panda-platforma-programme",
+      "adapterVersion": "panda-platforma-programme-v1",
+      "runId": "run:panda-previous-good",
+      "startedAt": "2026-12-06T23:35:00.000Z",
+      "finishedAt": "2026-12-06T23:35:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-previous-good",
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "captureHash": "30d2a672c14f765113a77617a9dc4fd91c0c7c7e0f6bc2a7cc8540ece696a7c2",
+          "locator": "#panda-exhibitions",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-previous-good",
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+          "locator": "#em-wrapper [data-view=\"list\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:panda-platforma"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-previous-good",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "30d2a672c14f765113a77617a9dc4fd91c0c7c7e0f6bc2a7cc8540ece696a7c2",
+              "locator": "#panda-exhibitions",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-previous-good",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+              "locator": "#em-wrapper [data-view=\"list\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://panda-platforma.berlin/exhibitions/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-previous-good",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+                  "locator": "/events/treffen-ohne-bersetzung-anne-in-a-box-by-maria-stepanova/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-previous-good",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+                  "locator": "/events/pandajazz-schlippenbach-walsdorff-quartett/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:fa3255420def7873b7486dd578a94f0ca6788c356457138f93afc838979fe3fa",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/pandajazz-schlippenbach-walsdorff-quartett/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/pandajazz-schlippenbach-walsdorff-quartett/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "PANDAjazz: Schlippenbach/Walsdorff Quartett",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-16",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "16/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-previous-good",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+              "locator": "/events/pandajazz-schlippenbach-walsdorff-quartett/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "95018b162f7063ecf2699c23e5a6f16c2e19dfe4f7e3f1c241f6210199713579",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b7526d9058e2724888abc292f0be81117cac95bf21888fc1d2b4c7c0bbfb026d",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/treffen-ohne-bersetzung-anne-in-a-box-by-maria-stepanova/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/treffen-ohne-bersetzung-anne-in-a-box-by-maria-stepanova/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Treffen ohne Übersetzung: “Anne in a Box” by Maria Stepanova",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "17/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-previous-good",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+              "locator": "/events/treffen-ohne-bersetzung-anne-in-a-box-by-maria-stepanova/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "aa5e61b1a6bcc39728c7648428af6df276dd200fd94ea16fe778487ae9af0099",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-previous-good",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+              "locator": "/events/treffen-ohne-bersetzung-anne-in-a-box-by-maria-stepanova/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-previous-good",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "7df00fdc9b87e9af8fad7454045f8fe1c70d3bacded0c09e788f2ea82bdb994b",
+              "locator": "/events/pandajazz-schlippenbach-walsdorff-quartett/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "berlin-bounds-and-drops",
+    "input": {
+      "sourceId": "source:panda-platforma-programme",
+      "runId": "run:panda-berlin-bounds-and-drops",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-08"
+      },
+      "referenceTime": "2026-12-06T23:35:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "body": "<!doctype html><html><body><!-- disabled venue banner --!><div id=\"panda-exhibitions\"><!-- gallery header --><div class=\"panda-exhibition-item\"><div class=\"exhibition-title\"><h3><a href=\"https://panda-platforma.berlin/events/old-opening/\">Yesterday’s opening</a></h3></div><div class=\"exhibition-dates\"><strong>06/12/26</strong></div></div></div></body></html>",
+          "captureHash": "6d0a34c4c4941dcddd900490dd85fa6e06c490e1dcecb0eb477171283b5a2dbc",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">06/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/wrong-day/\">Before the Berlin day</a></td></tr><tr><td class=\"event-date-time\">31/11/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/invalid-date/\">Impossible date</a></td></tr><tr><td class=\"event-date-time\">07/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/lower/\">At the lower bound</a></td></tr><tr><td class=\"event-date-time\">07/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/print/\">Early print workshop</a></td></tr><tr><td class=\"event-date-time\">08/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/upper/\">At the upper bound</a></td></tr><tr><td class=\"event-date-time\">08/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/book-club/\">Book club</a></td></tr><tr><td class=\"event-date-time\">08/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/late/\">Late concert</a></td></tr><tr><td class=\"event-date-time\">09/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/too-late/\">Above scope</a></td></tr></tbody></table></div></div></body></html>",
+          "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:panda-platforma-programme",
+      "adapterVersion": "panda-platforma-programme-v1",
+      "runId": "run:panda-berlin-bounds-and-drops",
+      "startedAt": "2026-12-06T23:35:00.000Z",
+      "finishedAt": "2026-12-06T23:35:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-08"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-berlin-bounds-and-drops",
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "captureHash": "6d0a34c4c4941dcddd900490dd85fa6e06c490e1dcecb0eb477171283b5a2dbc",
+          "locator": "#panda-exhibitions",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-berlin-bounds-and-drops",
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+          "locator": "#em-wrapper [data-view=\"list\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-08"
+          },
+          "locationIds": [
+            "location:panda-platforma"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "6d0a34c4c4941dcddd900490dd85fa6e06c490e1dcecb0eb477171283b5a2dbc",
+              "locator": "#panda-exhibitions",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "#em-wrapper [data-view=\"list\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://panda-platforma.berlin/exhibitions/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 5,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-berlin-bounds-and-drops",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+                  "locator": "row:1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-berlin-bounds-and-drops",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+                  "locator": "/events/lower/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-berlin-bounds-and-drops",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+                  "locator": "/events/print/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-berlin-bounds-and-drops",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+                  "locator": "/events/upper/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-berlin-bounds-and-drops",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+                  "locator": "/events/book-club/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-berlin-bounds-and-drops",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+                  "locator": "/events/late/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:c939ba547b3914f8d5baccf93d0e8d1519365880d73d34b6968c39374b70fe58",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/book-club/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/book-club/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Book club",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "08/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/book-club/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "555cc1dd7b047ca08d21ff9433c4040279764116d29f1b74086dac797d48e31b",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-berlin-bounds-and-drops"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2dd11dcde4c55699398be7d58f7d6cb64863df4b0edbb24ab8d1a65f527dcf01",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/late/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/late/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Late concert",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "08/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/late/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "5c1d600b6b4b7496b09e5e66e967ecd2b7f19e7507732c0b137c19e1f1db8d21",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-berlin-bounds-and-drops"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9633756b066ccee63759944a6fe5819b00a7a6ffd732752e8193fcde22314eb5",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/lower/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/lower/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "At the lower bound",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "07/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/lower/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "dc50b2fb41f4f75542e56cb9de443b015119d37db6631913f0f0f0b9dc6e20ef",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-berlin-bounds-and-drops"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c4c0df100d26ab7546efd02724ef184736413c714717d842f64d101c1c791f1f",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/print/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/print/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Early print workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "07/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/print/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3e80628b555bd07747e6534ceba38142199fe827dd6fe1c207281efc2ddd5fe1",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-berlin-bounds-and-drops"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:aec28efd1b5f1a09478cfa1dfdbf444d2b89cae62d4c578f4e6fb621792caf33",
+          "identity": {
+            "sourceId": "source:panda-platforma-programme",
+            "occurrenceKey": "https://panda-platforma.berlin/events/upper/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://panda-platforma.berlin/events/upper/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "At the upper bound",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "end": null,
+              "doors": null,
+              "rawDateText": "08/12/26"
+            },
+            "locationIds": [
+              "location:panda-platforma"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/upper/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "93190e7d606199fc2dc6ca331b0b48cf91c8454bce6bd00ed40a28af9c986f2a",
+          "firstSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastSeenAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:35:00.000Z",
+          "lastConfirmedRunId": "run:panda-berlin-bounds-and-drops"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "row:1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/lower/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/print/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/upper/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/book-club/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-berlin-bounds-and-drops",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "b2a8ca26d6e7b38c097a05528ae9656836d6abf454961b2458585402fc2e71cb",
+              "locator": "/events/late/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "verified-empty",
+    "input": {
+      "sourceId": "source:panda-platforma-programme",
+      "runId": "run:panda-verified-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:35:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "body": "<!doctype html><html><body><!-- disabled venue banner --!><div id=\"panda-exhibitions\"><!-- gallery header --><div class=\"panda-exhibition-item\"><div class=\"exhibition-title\"><h3><a href=\"https://panda-platforma.berlin/events/anna-eve-viktoria-sorochinski/\">ANNA &amp; EVE</a></h3></div><div class=\"exhibition-dates\"><strong>14/03/19 - 02/05/19</strong></div></div></div></body></html>",
+          "captureHash": "bbbe3c0ce36e0bbdf3b7a1a8a955ecc97d01ffb3cba5ad7bc844973bd69be2d0",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\">Keine  Veranstaltungen</div></div></body></html>",
+          "captureHash": "1166450af7e92d9c4bfbf88476aa956268bc1c2c40535442d99b12976ea33de3",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:panda-platforma-programme",
+      "adapterVersion": "panda-platforma-programme-v1",
+      "runId": "run:panda-verified-empty",
+      "startedAt": "2026-12-06T23:35:00.000Z",
+      "finishedAt": "2026-12-06T23:35:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-verified-empty",
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "captureHash": "bbbe3c0ce36e0bbdf3b7a1a8a955ecc97d01ffb3cba5ad7bc844973bd69be2d0",
+          "locator": "#panda-exhibitions",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:panda-platforma-programme",
+          "runId": "run:panda-verified-empty",
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "captureHash": "1166450af7e92d9c4bfbf88476aa956268bc1c2c40535442d99b12976ea33de3",
+          "locator": "#em-wrapper [data-view=\"list\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:panda-platforma"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-verified-empty",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "bbbe3c0ce36e0bbdf3b7a1a8a955ecc97d01ffb3cba5ad7bc844973bd69be2d0",
+              "locator": "#panda-exhibitions",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-verified-empty",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "1166450af7e92d9c4bfbf88476aa956268bc1c2c40535442d99b12976ea33de3",
+              "locator": "#em-wrapper [data-view=\"list\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://panda-platforma.berlin/exhibitions/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-verified-empty",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "1166450af7e92d9c4bfbf88476aa956268bc1c2c40535442d99b12976ea33de3",
+              "locator": "#em-wrapper [data-view=\"list\"]",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "unresolved-continuation",
+    "input": {
+      "sourceId": "source:panda-platforma-programme",
+      "runId": "run:panda-unresolved-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:35:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://panda-platforma.berlin/exhibitions/",
+          "body": "<!doctype html><html><body><!-- disabled venue banner --!><div id=\"panda-exhibitions\"><!-- gallery header --><div class=\"panda-exhibition-item\"><div class=\"exhibition-title\"><h3><a href=\"https://panda-platforma.berlin/events/two-martians/\">Two Martians</a></h3></div><div class=\"exhibition-dates\"><strong>18/11/21 - 12/12/21</strong></div></div></div></body></html>",
+          "captureHash": "c9932bd107c7851efdcb37c79af80dc3f12a764407afc109f6e84b15ae741633",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        },
+        {
+          "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+          "body": "<!doctype html><html><body><div id=\"em-wrapper\"><div data-view=\"list\"><table class=\"events-table\"><tbody><tr><td class=\"event-date-time\">09/12/26<br/>20:00</td><td class=\"event-details\"><a href=\"https://panda-platforma.berlin/events/unresolved-prefix/\">Do not accept this prefix</a></td></tr></tbody></table><div class=\"em-pagination em-ajax\"><span class=\"page-numbers current\">1</span><a class=\"page-numbers\" href=\"/veranstaltungen-in-berlin/?pno=2\">2</a><a class=\"next page-numbers\" href=\"/veranstaltungen-in-berlin/?pno=3\">&gt;</a></div></div></div></body></html>",
+          "captureHash": "f2670e7786e6454acb047043c30952ce36ad3ef37a85f256875d4954c207617e",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:35:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:panda-platforma-programme",
+      "adapterVersion": "panda-platforma-programme-v1",
+      "runId": "run:panda-unresolved-continuation",
+      "startedAt": "2026-12-06T23:35:00.000Z",
+      "finishedAt": "2026-12-06T23:35:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:panda-platforma"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-unresolved-continuation",
+              "url": "https://panda-platforma.berlin/exhibitions/",
+              "captureHash": "c9932bd107c7851efdcb37c79af80dc3f12a764407afc109f6e84b15ae741633",
+              "locator": "#panda-exhibitions",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://panda-platforma.berlin/exhibitions/",
+            "https://panda-platforma.berlin/veranstaltungen-in-berlin/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "panda-next-page",
+              "message": "panda-next-page",
+              "evidence": [
+                {
+                  "sourceId": "source:panda-platforma-programme",
+                  "runId": "run:panda-unresolved-continuation",
+                  "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+                  "captureHash": "f2670e7786e6454acb047043c30952ce36ad3ef37a85f256875d4954c207617e",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "panda-next-page",
+          "message": "panda-next-page",
+          "evidence": [
+            {
+              "sourceId": "source:panda-platforma-programme",
+              "runId": "run:panda-unresolved-continuation",
+              "url": "https://panda-platforma.berlin/veranstaltungen-in-berlin/",
+              "captureHash": "f2670e7786e6454acb047043c30952ce36ad3ef37a85f256875d4954c207617e",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]
