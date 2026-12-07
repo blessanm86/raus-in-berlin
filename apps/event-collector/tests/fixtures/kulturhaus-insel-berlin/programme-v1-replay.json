@@ -1,0 +1,1530 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "runId": "run:insel-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:18:56.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.inselberlin.de/",
+          "representation": "html",
+          "contentType": "text/html",
+          "status": 200,
+          "body": "<link rel=\"preload\" as=\"fetch\" href=\"/page-data/sq/d/1778349581.json\"><link rel=\"preload\" as=\"fetch\" href=\"/page-data/sq/d/2908940782.json\"><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/10-12-2026-fliegende-haie\"></a><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/05-03-2027-fire-on-the-island-grateful-nights-with-barko-waltz-and\"></a><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/06-03-2027-fire-on-the-island-grateful-nights-with-barko-waltz-and\"></a><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/07-03-2027-fire-on-the-island-grateful-nights-with-barko-waltz-and\"></a>",
+          "captureHash": "b2a24397e09a697d2c80b77fc5068b81e1f41e4ed0d08f356d549e58dcb40fb6",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        },
+        {
+          "url": "https://www.inselberlin.de/page-data/sq/d/1778349581.json",
+          "representation": "json",
+          "contentType": "application/json",
+          "status": 200,
+          "body": "{\"data\":{\"datoCmsOpeningtime\":{\"specialOpening\":[]}}}",
+          "captureHash": "436e329bee74da10565c5a5f65922617dd805dfe97a0409e7713c167662d2677",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        },
+        {
+          "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+          "representation": "json",
+          "contentType": "application/json",
+          "status": 200,
+          "body": "{\"data\":{\"allDatoCmsEvent\":{\"edges\":[{\"node\":{\"originalId\":\"IMD_nGCCR4erUDFgaQhwPA\",\"name\":\"Fliegende Haie\",\"time\":\"2026-12-10T19:00:00+01:00\",\"slug\":\"fliegende-haie\"}},{\"node\":{\"originalId\":\"MZyoCNvjRqS53LrPiTeFgA\",\"name\":\"Fire On The Island - Grateful Nights with Barko Waltz and Blueroomess\",\"time\":\"2027-03-05T19:00:00+01:00\",\"slug\":\"fire-on-the-island-grateful-nights-with-barko-waltz-and-blueroomess\"}},{\"node\":{\"originalId\":\"L1uM1WvIQ5y5B9drhBDoUQ\",\"name\":\"Fire On The Island - Grateful Nights with Barko Waltz and Blueroomess\",\"time\":\"2027-03-06T19:00:00+01:00\",\"slug\":\"fire-on-the-island-grateful-nights-with-barko-waltz-and-blueroomess\"}},{\"node\":{\"originalId\":\"d7V9nA_sTLCzNr4eqZAOlw\",\"name\":\"Fire On The Island - Grateful Nights with Barko Waltz and Blueroomess\",\"time\":\"2027-03-07T19:00:00+01:00\",\"slug\":\"fire-on-the-island-grateful-nights-with-barko-waltz-and-blueroomess\"}}]}}}",
+          "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "adapterVersion": "kulturhaus-insel-berlin-programme-v1",
+      "runId": "run:insel-training",
+      "startedAt": "2026-12-07T15:18:56.000Z",
+      "finishedAt": "2026-12-07T15:18:56.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kulturhaus-insel-berlin-programme",
+          "runId": "run:insel-training",
+          "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+          "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+          "locator": "$.data.allDatoCmsEvent.edges",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:kulturhaus-insel-berlin"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.inselberlin.de/",
+            "https://www.inselberlin.de/page-data/sq/d/1778349581.json",
+            "https://www.inselberlin.de/page-data/sq/d/2908940782.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-training",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+                  "locator": "$.data.allDatoCmsEvent.edges[0]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-training",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+                  "locator": "$.data.allDatoCmsEvent.edges[1]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-training",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+                  "locator": "$.data.allDatoCmsEvent.edges[2]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-training",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+                  "locator": "$.data.allDatoCmsEvent.edges[3]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:5d9761bc8c5146bfe39663e948a2cbcf4d8a9499ee4eb8907a76a5e5f170fe30",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:IMD_nGCCR4erUDFgaQhwPA",
+            "nativePerformanceId": "IMD_nGCCR4erUDFgaQhwPA",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/10-12-2026-fliegende-haie",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Fliegende Haie",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10T19:00:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[0]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "79419cd360a13b87822f1b6349a20d69d1e816fd9b2e41f7d6ea35112903cda2",
+          "firstSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedRunId": "run:insel-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b24174fb9b07959b2ba3c4d646a6390091f76b096bff55b632f8f003ee1f8543",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:L1uM1WvIQ5y5B9drhBDoUQ",
+            "nativePerformanceId": "L1uM1WvIQ5y5B9drhBDoUQ",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/06-03-2027-fire-on-the-island-grateful-nights-with-barko-waltz-and",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Fire On The Island - Grateful Nights with Barko Waltz and Blueroomess",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-03-06T19:00:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[2]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fe7c6148674082674c12c08ee1f8a3414737e340f5cf10571ea2e508c4f23853",
+          "firstSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedRunId": "run:insel-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:82479fa1a59b4136526f157e3b4f7f5eb2865b250c07bea33872fb60fac2198f",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:MZyoCNvjRqS53LrPiTeFgA",
+            "nativePerformanceId": "MZyoCNvjRqS53LrPiTeFgA",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/05-03-2027-fire-on-the-island-grateful-nights-with-barko-waltz-and",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Fire On The Island - Grateful Nights with Barko Waltz and Blueroomess",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-05",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-03-05T19:00:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8438cc9c39d67310450eabfdd9689d651c7903525456d60600b02778e940aa8b",
+          "firstSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedRunId": "run:insel-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b419028433898119470e150a4f1f8fd1401b7faec045e504762e63867a74c22d",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:d7V9nA_sTLCzNr4eqZAOlw",
+            "nativePerformanceId": "d7V9nA_sTLCzNr4eqZAOlw",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/07-03-2027-fire-on-the-island-grateful-nights-with-barko-waltz-and",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Fire On The Island - Grateful Nights with Barko Waltz and Blueroomess",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-03-07T19:00:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[3]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7cbd71bd6b297a6659964278b3eebf1732bb735e73a575c7318cfe0f6f232401",
+          "firstSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedRunId": "run:insel-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[0]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[1]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[2]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-training",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "15c980a261148951816d4315a3663ce5714a1e13199dd7001263ff5b77595529",
+              "locator": "$.data.allDatoCmsEvent.edges[3]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "runId": "run:insel-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-03",
+        "to": "2027-04-03"
+      },
+      "referenceTime": "2026-12-07T15:18:56.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.inselberlin.de/",
+          "representation": "html",
+          "contentType": "text/html",
+          "status": 200,
+          "body": "<link rel=\"preload\" as=\"fetch\" href=\"/page-data/sq/d/352308887.json\"><link rel=\"preload\" as=\"fetch\" href=\"/page-data/sq/d/9999999999.json\"><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/03-04-2027-my-first-groove-schlagzeug-workshop-fur-kinder-englisch\"></a><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/03-04-2027-ben-felipe\"></a><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/04-04-2027-my-first-groove-schlagzeug-workshop-fur-kinder-englisch\"></a>",
+          "captureHash": "6c2aa150426e7a1a6fe495c1f058fb7b082f2c0c61e8748b6ccf85381a98fded",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        },
+        {
+          "url": "https://www.inselberlin.de/page-data/sq/d/352308887.json",
+          "representation": "json",
+          "contentType": "application/json",
+          "status": 200,
+          "body": "{\"data\":{\"allDatoCmsEvent\":{\"edges\":[{\"node\":{\"name\":\"My First Groove - Schlagzeug Workshop für Kinder (Englisch)\",\"time\":\"2027-04-03T13:00:00+02:00\"}}]}}}",
+          "captureHash": "5506b600d9b8e772eb68897ab62e4ed187c8040d953bbb5ec48d3dff24bff01b",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        },
+        {
+          "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+          "representation": "json",
+          "contentType": "application/json",
+          "status": 200,
+          "body": "{\"data\":{\"allDatoCmsEvent\":{\"edges\":[{\"node\":{\"originalId\":\"UIEbNe9sTf2kAIYuHpnm6w\",\"name\":\"My First Groove - Schlagzeug Workshop für Kinder (Englisch)\",\"time\":\"2027-04-03T13:00:00+02:00\",\"slug\":\"my-first-groove-schlagzeug-workshop-fur-kinder-englisch\"}},{\"node\":{\"originalId\":\"f61MFF-lQh2uFNhLoihbPQ\",\"name\":\"Ben Felipe\",\"time\":\"2027-04-03T19:00:00+02:00\",\"slug\":\"ben-felipe\"}},{\"node\":{\"originalId\":\"O_LITMrwRv-MXB9_MMVcDQ\",\"name\":\"My First Groove: Schlagzeug Workshop für Kinder (Englisch)\",\"time\":\"2027-04-04T13:00:00+02:00\",\"slug\":\"my-first-groove-schlagzeug-workshop-fur-kinder-englisch\"}}]}}}",
+          "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "adapterVersion": "kulturhaus-insel-berlin-programme-v1",
+      "runId": "run:insel-held-out",
+      "startedAt": "2026-12-07T15:18:56.000Z",
+      "finishedAt": "2026-12-07T15:18:56.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-04-03",
+        "to": "2027-04-03"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kulturhaus-insel-berlin-programme",
+          "runId": "run:insel-held-out",
+          "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+          "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+          "locator": "$.data.allDatoCmsEvent.edges",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-04-03",
+            "to": "2027-04-03"
+          },
+          "locationIds": [
+            "location:kulturhaus-insel-berlin"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-held-out",
+              "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+              "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+              "locator": "$.data.allDatoCmsEvent.edges",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.inselberlin.de/",
+            "https://www.inselberlin.de/page-data/sq/d/352308887.json",
+            "https://www.inselberlin.de/page-data/sq/d/9999999999.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-held-out",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+                  "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+                  "locator": "$.data.allDatoCmsEvent.edges[0]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-held-out",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+                  "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+                  "locator": "$.data.allDatoCmsEvent.edges[1]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:fcc9df92d0c3532a61ac258751cc106d5097c59b2c3ab33c48243eb4e4488fb7",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:UIEbNe9sTf2kAIYuHpnm6w",
+            "nativePerformanceId": "UIEbNe9sTf2kAIYuHpnm6w",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/03-04-2027-my-first-groove-schlagzeug-workshop-fur-kinder-englisch",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "My First Groove - Schlagzeug Workshop für Kinder (Englisch)",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-03",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-04-03T13:00:00+02:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-held-out",
+              "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+              "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+              "locator": "$.data.allDatoCmsEvent.edges[0]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d986764e5e2a428426237635087e99da5e62f3303fe4953da5cf541a7504f240",
+          "firstSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedRunId": "run:insel-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:dd8ff8e9e4b13657c9a62914b50a5ee96ea17806b92c00619d8297019a3aa127",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:f61MFF-lQh2uFNhLoihbPQ",
+            "nativePerformanceId": "f61MFF-lQh2uFNhLoihbPQ",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/03-04-2027-ben-felipe",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ben Felipe",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-03",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-04-03T19:00:00+02:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-held-out",
+              "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+              "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+              "locator": "$.data.allDatoCmsEvent.edges[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9a6841fafa0da4f6a8f25ce412bbe5d3b5ef6f27d43db16526cd350203fdab8f",
+          "firstSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastSeenAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedAt": "2026-12-07T15:18:56.000Z",
+          "lastConfirmedRunId": "run:insel-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-held-out",
+              "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+              "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+              "locator": "$.data.allDatoCmsEvent.edges[0]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-held-out",
+              "url": "https://www.inselberlin.de/page-data/sq/d/9999999999.json",
+              "captureHash": "b93cdf572f629ef664f00d29da36757e4994884381e24261a23d7fbb17fb5f4d",
+              "locator": "$.data.allDatoCmsEvent.edges[1]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "runId": "run:insel-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-01-24",
+        "to": null
+      },
+      "referenceTime": "2026-01-24T11:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.inselberlin.de/",
+          "representation": "html",
+          "contentType": "text/html",
+          "status": 200,
+          "body": "<link rel=\"preload\" as=\"fetch\" href=\"/page-data/sq/d/2908940782.json\"><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/02-01-2027-abendkonzert\"></a><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/03-01-2027-lesung\"></a><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/24-01-2026-later-frgolden-bay-tour\"></a>",
+          "captureHash": "f60f4d5bf332a0750a3004f61f265163bb0e2bdd17ad9bcb9447bf14c41bbc6e",
+          "fetchedAt": "2026-01-24T11:00:00.000Z"
+        },
+        {
+          "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+          "representation": "json",
+          "contentType": "application/json",
+          "status": 200,
+          "body": "{\"data\":{\"allDatoCmsEvent\":{\"edges\":[{\"node\":{\"originalId\":\"synthetic-fallt-aus\",\"name\":\"Fällt aus: Abendkonzert\",\"time\":\"2027-01-02T00:15:00+01:00\",\"slug\":\"fallt-aus-abendkonzert\"}},{\"node\":{\"originalId\":\"synthetic-abgesagt\",\"name\":\"!!ABGESAGT!! Lesung\",\"time\":\"2027-01-03T18:45:00+01:00\",\"slug\":\"abgesagt-lesung\"}},{\"node\":{\"originalId\":\"synthetic-fallback\",\"name\":\"Matinée ohne Link\",\"time\":\"2027-01-04T11:00:00+01:00\",\"slug\":null}},{\"node\":{\"originalId\":\"dNJOYMeMRwi7boL7XCxdXg\",\"name\":\"!!ABGESAGT!! Later. (FR)・Golden Bay Tour \",\"time\":\"2026-01-24T19:00:00+01:00\",\"slug\":\"abgesagt-later-frgolden-bay-tour\"}},{\"node\":{\"originalId\":\"synthetic-bad-date\",\"name\":\"Kaputtes Datum\",\"time\":\"2027-02-30T19:00:00+01:00\",\"slug\":null}}]}}}",
+          "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+          "fetchedAt": "2026-01-24T11:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "adapterVersion": "kulturhaus-insel-berlin-programme-v1",
+      "runId": "run:insel-previous-good",
+      "startedAt": "2026-01-24T11:00:00.000Z",
+      "finishedAt": "2026-01-24T11:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-01-24",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kulturhaus-insel-berlin-programme",
+          "runId": "run:insel-previous-good",
+          "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+          "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+          "locator": "$.data.allDatoCmsEvent.edges",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-01-24",
+            "to": null
+          },
+          "locationIds": [
+            "location:kulturhaus-insel-berlin"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.inselberlin.de/",
+            "https://www.inselberlin.de/page-data/sq/d/2908940782.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-previous-good",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                  "locator": "$.data.allDatoCmsEvent.edges[0]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-previous-good",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                  "locator": "$.data.allDatoCmsEvent.edges[1]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-previous-good",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                  "locator": "$.data.allDatoCmsEvent.edges[2]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-previous-good",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                  "locator": "$.data.allDatoCmsEvent.edges[2]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-previous-good",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                  "locator": "$.data.allDatoCmsEvent.edges[3]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-previous-good",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:6b7f4f9bbdc7825c2bc7187e653bdd8e32f65fa31ed810ede4f1b88de8a106fe",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:dNJOYMeMRwi7boL7XCxdXg",
+            "nativePerformanceId": "dNJOYMeMRwi7boL7XCxdXg",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/24-01-2026-later-frgolden-bay-tour",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Later. (FR)・Golden Bay Tour",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-01-24",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-01-24T19:00:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt: !!ABGESAGT!! Later. (FR)・Golden Bay Tour",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:kulturhaus-insel-berlin-programme",
+                    "runId": "run:insel-previous-good",
+                    "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                    "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                    "locator": "$.data.allDatoCmsEvent.edges[3]",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[3]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "16a56b1810b7e3ea06043e4e119884c7a65d55499a8a27a73fe7b6c0ad1398f2",
+          "firstSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedRunId": "run:insel-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:83615313e878e212af4396d653fb970a21d723faff63ecac6a1b41a5341b1535",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:synthetic-abgesagt",
+            "nativePerformanceId": "synthetic-abgesagt",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/03-01-2027-lesung",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Lesung",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-03",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-03T18:45:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt: !!ABGESAGT!! Lesung",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:kulturhaus-insel-berlin-programme",
+                    "runId": "run:insel-previous-good",
+                    "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                    "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                    "locator": "$.data.allDatoCmsEvent.edges[1]",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3cb13468db5062b862c35cb658eecb5b0ba1dbd3c4bb7783d1c3b0f52115b636",
+          "firstSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedRunId": "run:insel-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e0bb33ebb46777a9d856af3bcd99b81f7f2814cbd3378d757e02ce2b1bd2ad25",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:synthetic-fallback",
+            "nativePerformanceId": "synthetic-fallback",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Matinée ohne Link",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-04",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-04T11:00:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[2]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8338df88d346f98dd9af1b31af15bc2473101901d949b381c85ab2d41603cb0e",
+          "firstSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedRunId": "run:insel-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4c3a9090e3c965cbc222c04812f943c6e48311d0f936844560a1e89f1701998a",
+          "identity": {
+            "sourceId": "source:kulturhaus-insel-berlin-programme",
+            "occurrenceKey": "native:synthetic-fallt-aus",
+            "nativePerformanceId": "synthetic-fallt-aus",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.inselberlin.de/kultur/02-01-2027-abendkonzert",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Abendkonzert",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-02",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-02T00:15:00+01:00"
+            },
+            "locationIds": [
+              "location:kulturhaus-insel-berlin"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt: Fällt aus: Abendkonzert",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:kulturhaus-insel-berlin-programme",
+                    "runId": "run:insel-previous-good",
+                    "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                    "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+                    "locator": "$.data.allDatoCmsEvent.edges[0]",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[0]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8e96962d173fcb48939446b7b838d417b6b2cc339f801bd843ea28fa2815cd1a",
+          "firstSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastSeenAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedAt": "2026-01-24T11:00:00.000Z",
+          "lastConfirmedRunId": "run:insel-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[0]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[1]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[2]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[2]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "$.data.allDatoCmsEvent.edges[3]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-previous-good",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "ed703eeab78d3d72107401e2391c909e85c75f963b3b21ed49d294d56aa189d5",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "runId": "run:insel-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:18:56.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.inselberlin.de/",
+          "representation": "html",
+          "contentType": "text/html",
+          "status": 200,
+          "body": "<link rel=\"preload\" as=\"fetch\" href=\"/page-data/sq/d/2908940782.json\"><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/10-12-2026-fliegende-haie\"></a>",
+          "captureHash": "d852f26d06cd6c4a74aadcc91cc61154f4879d991e50f3c68567515e630db0da",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        },
+        {
+          "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+          "representation": "json",
+          "contentType": "application/json",
+          "status": 200,
+          "body": "{\"data\":{\"allDatoCmsEvent\":{\"edges\":[{\"node\":{\"originalId\":\"IMD_nGCCR4erUDFgaQhwPA\",\"name\":\"Fliegende Haie\",\"time\":\"2026-12-10T19:00:00+01:00\",\"slug\":\"fliegende-haie\"}}],\"pageInfo\":{\"hasNextPage\":true}}}}",
+          "captureHash": "76b7858d7cbc8d46cb4bfe90ac581dffd85ab8d524a4abe74687b3d1cb9ec2a7",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "adapterVersion": "kulturhaus-insel-berlin-programme-v1",
+      "runId": "run:insel-changed-layout",
+      "startedAt": "2026-12-07T15:18:56.000Z",
+      "finishedAt": "2026-12-07T15:18:56.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.inselberlin.de/",
+            "https://www.inselberlin.de/page-data/sq/d/2908940782.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "insel-unexpected-continuation",
+              "message": "insel-unexpected-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:kulturhaus-insel-berlin-programme",
+                  "runId": "run:insel-changed-layout",
+                  "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+                  "captureHash": "76b7858d7cbc8d46cb4bfe90ac581dffd85ab8d524a4abe74687b3d1cb9ec2a7",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "insel-unexpected-continuation",
+          "message": "insel-unexpected-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-changed-layout",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "76b7858d7cbc8d46cb4bfe90ac581dffd85ab8d524a4abe74687b3d1cb9ec2a7",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "verified-empty-scope",
+    "input": {
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "runId": "run:insel-verified-empty-scope",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "referenceTime": "2026-12-07T15:18:56.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.inselberlin.de/",
+          "representation": "html",
+          "contentType": "text/html",
+          "status": 200,
+          "body": "<link rel=\"preload\" as=\"fetch\" href=\"/page-data/sq/d/2908940782.json\"><a class=\"EventCard__Container-sc-2ob5a1-1\" href=\"/kultur/10-12-2026-fliegende-haie\"></a>",
+          "captureHash": "d852f26d06cd6c4a74aadcc91cc61154f4879d991e50f3c68567515e630db0da",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        },
+        {
+          "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+          "representation": "json",
+          "contentType": "application/json",
+          "status": 200,
+          "body": "{\"data\":{\"allDatoCmsEvent\":{\"edges\":[{\"node\":{\"originalId\":\"IMD_nGCCR4erUDFgaQhwPA\",\"name\":\"Fliegende Haie\",\"time\":\"2026-12-10T19:00:00+01:00\",\"slug\":\"fliegende-haie\"}}]}}}",
+          "captureHash": "da8c02b08a4df9e54fb202fe94be72154d3007101af3e129c0b984c9856f75b9",
+          "fetchedAt": "2026-12-07T15:18:56.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:kulturhaus-insel-berlin-programme",
+      "adapterVersion": "kulturhaus-insel-berlin-programme-v1",
+      "runId": "run:insel-verified-empty-scope",
+      "startedAt": "2026-12-07T15:18:56.000Z",
+      "finishedAt": "2026-12-07T15:18:56.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-11",
+        "to": "2026-12-11"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:kulturhaus-insel-berlin-programme",
+          "runId": "run:insel-verified-empty-scope",
+          "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+          "captureHash": "da8c02b08a4df9e54fb202fe94be72154d3007101af3e129c0b984c9856f75b9",
+          "locator": "$.data.allDatoCmsEvent.edges",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-11",
+            "to": "2026-12-11"
+          },
+          "locationIds": [
+            "location:kulturhaus-insel-berlin"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-verified-empty-scope",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "da8c02b08a4df9e54fb202fe94be72154d3007101af3e129c0b984c9856f75b9",
+              "locator": "$.data.allDatoCmsEvent.edges",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.inselberlin.de/",
+            "https://www.inselberlin.de/page-data/sq/d/2908940782.json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:kulturhaus-insel-berlin-programme",
+              "runId": "run:insel-verified-empty-scope",
+              "url": "https://www.inselberlin.de/page-data/sq/d/2908940782.json",
+              "captureHash": "da8c02b08a4df9e54fb202fe94be72154d3007101af3e129c0b984c9856f75b9",
+              "locator": "$.data.allDatoCmsEvent.edges",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
