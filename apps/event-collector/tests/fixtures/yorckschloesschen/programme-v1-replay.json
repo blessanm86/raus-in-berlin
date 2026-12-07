@@ -1,0 +1,1545 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:yorckschloesschen-programme",
+      "runId": "run:yorckschloesschen-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:15:00.000Z",
+          "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+          "body": "<main id=\"content_area\"><div id=\"cc-matrix-2955009199\"><div class=\"j-header\"><h1>Live Music Dates im Yorckschlösschen</h1></div><div class=\"j-htmlCode\"><a name=\"termine\" id=\"termine\"></a></div>\n<div id=\"cc-m-13595333699\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Mi. 9.12.</strong></p><p><strong>The Boogie Shakers<br>RnB Swing&nbsp; Boogie</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13595334899\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Fr. 11.12.</strong></p><p><strong>Geschlossene Gesellschaft<br><br></strong></p></div></div><div class=\"cc-m-hgrid-column\"><p></p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13595337199\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Do. 17.12.</strong></p><p><strong>Boogie Royale mit<br>Viveca Lindhe<br>Blues'n Boogie</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13595340199\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Fr. 1.1.</strong></p><p><strong>Katarina Holmberg Band<br>feat. Rolan Satterwhite<br>Soul Blues RnB Party</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div class=\"j-hr\"><hr></div></div></main>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:yorckschloesschen-programme",
+      "adapterVersion": "yorckschloesschen-programme-v1",
+      "runId": "run:yorckschloesschen-training",
+      "startedAt": "2026-12-06T23:15:00.000Z",
+      "finishedAt": "2026-12-06T23:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:yorckschloesschen-programme",
+          "runId": "run:yorckschloesschen-training",
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+          "locator": "#termine",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:yorckschloesschen"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#termine",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yorckschloesschen.de/livemusik/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-training",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+                  "locator": "#cc-m-13595333699",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-training",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+                  "locator": "#cc-m-13595333699",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-training",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+                  "locator": "#cc-m-13595337199",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-training",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+                  "locator": "#cc-m-13595337199",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-training",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+                  "locator": "#cc-m-13595340199",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-training",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+                  "locator": "#cc-m-13595340199",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:15e17ce9e3fe27ae594e8322f3077edfdbd8760405b7b112de17e2cba298b458",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13595333699",
+            "nativePerformanceId": "cc-m-13595333699",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "The Boogie Shakers",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi. 9.12."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595333699",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ce6badbf8fb278641ad6c0bf754ddba06a46e85c2c3421e52d5e4bae6f6e4e1d",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f08752b9d702d63dbaec236da2b068058e77688232cfdf3a99413cc678ec65e8",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13595337199",
+            "nativePerformanceId": "cc-m-13595337199",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Boogie Royale mit Viveca Lindhe",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-17T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do. 17.12."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595337199",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0ff19b3e1d1f37bc05d378e7b05dae69bd27f72f19231673d63534237da07b67",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:8704a2bdae6adec0016cd1654fc50192c1c6fb28868de3a5e717e03344258aa5",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13595340199",
+            "nativePerformanceId": "cc-m-13595340199",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Katarina Holmberg Band feat. Rolan Satterwhite",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-01",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2027-01-01T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr. 1.1."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595340199",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "04dd0bab144a5e65b8c936c802b881f2ed350bd2b8fc300b0a984eeb6c166cc2",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595333699",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595333699",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595337199",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595337199",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595340199",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-training",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "75d91824efb2dc680ceefa3d107b2c1e219aa448fcd7521228622da52be332c1",
+              "locator": "#cc-m-13595340199",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:yorckschloesschen-programme",
+      "runId": "run:yorckschloesschen-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-06",
+        "to": "2027-01-19"
+      },
+      "referenceTime": "2026-12-06T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:15:00.000Z",
+          "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+          "body": "<main id=\"content_area\"><div id=\"cc-matrix-2955009199\"><div class=\"j-header\"><h1>Live Music Dates im Yorckschlösschen</h1></div><div class=\"j-htmlCode\"><a name=\"termine\" id=\"termine\"></a></div>\n<div id=\"cc-m-13595332999\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Sa. 5.12.2026</strong></p><p><strong>Lenard Streicher Band<br>RnB Swing RnR</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13595337799\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Fr. 18.12.</strong></p><p><strong>The Time Rag Department<br>Swing Jazz</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13598912899\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Mi. 6.1.</strong></p><p><strong>Stef Rosen &amp; The Lonesome Millionaires<br>Blues</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Einlass: 18 Uhr</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13598913499\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Mi. 7.1.</strong></p><p><strong>Adam Sikora &amp; The Juke Joint Somokers<br>Blues</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13598913999\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Fr. 8.1.</strong></p><p><strong>Woman in Blues and Boogie<br>Blues'n Boogie</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13598916499\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Fr. 15.1.</strong></p><p><strong>The Time Rag Department<br>Swing Jazz</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13601131799\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Die 19.1.</strong></p><p><strong>Jazzschule Berlin<br>Semesterabschlusskonzert<br>Teil 1</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13601137699\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Sa. 30.1.</strong></p><p><strong>LaVida<br>Salsa Latin Cubano</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div class=\"j-hr\"><hr></div></div></main>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:yorckschloesschen-programme",
+      "adapterVersion": "yorckschloesschen-programme-v1",
+      "runId": "run:yorckschloesschen-held-out",
+      "startedAt": "2026-12-06T23:15:00.000Z",
+      "finishedAt": "2026-12-06T23:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-06",
+        "to": "2027-01-19"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:yorckschloesschen-programme",
+          "runId": "run:yorckschloesschen-held-out",
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+          "locator": "#termine",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-06",
+            "to": "2027-01-19"
+          },
+          "locationIds": [
+            "location:yorckschloesschen"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#termine",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yorckschloesschen.de/livemusik/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13598912899",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13598912899",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13598913999",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13598913999",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13598916499",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13598916499",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13601131799",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-held-out",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+                  "locator": "#cc-m-13601131799",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:934f8bf8ca9533e4b576952be7ef394777820d4ecfa7688e986a726a4d9c1909",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13598912899",
+            "nativePerformanceId": "cc-m-13598912899",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Stef Rosen & The Lonesome Millionaires",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi. 6.1."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598912899",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ae21dec9e353635d6e812e5ab4b3305af478d6318105585217bb5082d6a5515d",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:595855c16cd9b898043b7c7f62668ea94d89bd8f93c86669fbe2fd2ffa931df8",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13598913999",
+            "nativePerformanceId": "cc-m-13598913999",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Woman in Blues and Boogie",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2027-01-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr. 8.1."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598913999",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "808d32cd4819cc972fbf4959762a825814b5b880e8c565cf4cc5d3bdd3e39caf",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4474654e4c427ef7bb7c60de14e897ef29cd653dd42d05705cab5eaede1d7c7c",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13598916499",
+            "nativePerformanceId": "cc-m-13598916499",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "The Time Rag Department",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-15",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2027-01-15T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr. 15.1."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598916499",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cb703628284d6740fd896480dbd9fa5e17b8465b7a834ab0a7f7cb874596a6e7",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3b9ed6ad4a5d77035e3c5e28edb6a9fb0317b992e260ece7695a15748807ba4d",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13601131799",
+            "nativePerformanceId": "cc-m-13601131799",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazzschule Berlin Semesterabschlusskonzert Teil 1",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-19",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2027-01-19T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Die 19.1."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13601131799",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9c64d77d0d0bd4383bea411997ea4942f869c3b4feea3712af6a812c1c9f6d36",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598912899",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598912899",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598913999",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598913999",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598916499",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13598916499",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13601131799",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-held-out",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "5195e2a638e64178649a34847cf90415e921fed2fc37fcca8f8de247863b501f",
+              "locator": "#cc-m-13601131799",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:yorckschloesschen-programme",
+      "runId": "run:yorckschloesschen-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:15:00.000Z",
+          "captureHash": "112066db8c38e5279c4c5ad257da819a109014589452170c0c0a14cda2ee7f16",
+          "body": "<main id=\"content_area\"><div id=\"cc-matrix-2955009199\"><div class=\"j-header\"><h1>Live Music Dates im Yorckschlösschen</h1></div><div class=\"j-htmlCode\"><a name=\"termine\" id=\"termine\"></a></div>\n<div id=\"cc-m-13595333699\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Mi. 9.12.</strong></p><p><strong>The Boogie Shakers<br>RnB Swing&nbsp; Boogie</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div class=\"j-text\"><a href=\"?page=2\">Weitere Termine</a></div></div></main>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:yorckschloesschen-programme",
+      "adapterVersion": "yorckschloesschen-programme-v1",
+      "runId": "run:yorckschloesschen-changed-layout",
+      "startedAt": "2026-12-06T23:15:00.000Z",
+      "finishedAt": "2026-12-06T23:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.yorckschloesschen.de/livemusik/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "yorckschloesschen-inventory-boundary",
+              "message": "yorckschloesschen-inventory-boundary",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-changed-layout",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "112066db8c38e5279c4c5ad257da819a109014589452170c0c0a14cda2ee7f16",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "yorckschloesschen-inventory-boundary",
+          "message": "yorckschloesschen-inventory-boundary",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-changed-layout",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "112066db8c38e5279c4c5ad257da819a109014589452170c0c0a14cda2ee7f16",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:yorckschloesschen-programme",
+      "runId": "run:yorckschloesschen-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:15:00.000Z",
+          "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+          "body": "<main id=\"content_area\"><div id=\"cc-matrix-2955009199\"><div class=\"j-header\"><h1>Live Music Dates im Yorckschlösschen</h1></div><div class=\"j-htmlCode\"><a name=\"termine\" id=\"termine\"></a></div>\n<div id=\"cc-m-13598916499\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Fr. 15.1.</strong></p><p><strong>The Time Rag Department<br>Swing Jazz</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div id=\"cc-m-13595337799\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Fr. 18.12.</strong></p><p><strong>The Time Rag Department<br>Swing Jazz</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div class=\"j-hr\"><hr></div></div></main>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:yorckschloesschen-programme",
+      "adapterVersion": "yorckschloesschen-programme-v1",
+      "runId": "run:yorckschloesschen-previous-good",
+      "startedAt": "2026-12-06T23:15:00.000Z",
+      "finishedAt": "2026-12-06T23:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:yorckschloesschen-programme",
+          "runId": "run:yorckschloesschen-previous-good",
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+          "locator": "#termine",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:yorckschloesschen"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-previous-good",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+              "locator": "#termine",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yorckschloesschen.de/livemusik/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-previous-good",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+                  "locator": "#cc-m-13598916499",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-previous-good",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+                  "locator": "#cc-m-13598916499",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-previous-good",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+                  "locator": "#cc-m-13595337799",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:yorckschloesschen-programme",
+                  "runId": "run:yorckschloesschen-previous-good",
+                  "url": "https://www.yorckschloesschen.de/livemusik/",
+                  "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+                  "locator": "#cc-m-13595337799",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:33f1cb8e494fc98f36329b3d938dd945b391c9d598c9d3e052429d60ebc9c2ac",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13595337799",
+            "nativePerformanceId": "cc-m-13595337799",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "The Time Rag Department",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-18T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr. 18.12."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-previous-good",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+              "locator": "#cc-m-13595337799",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "5353f960e8a402f7c45f5e928136697293b0ecf7c5f25b521a28cd4ad1bb4f23",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4474654e4c427ef7bb7c60de14e897ef29cd653dd42d05705cab5eaede1d7c7c",
+          "identity": {
+            "sourceId": "source:yorckschloesschen-programme",
+            "occurrenceKey": "native:cc-m-13598916499",
+            "nativePerformanceId": "cc-m-13598916499",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yorckschloesschen.de/livemusik/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "The Time Rag Department",
+            "description": null,
+            "locationIds": [
+              "location:yorckschloesschen"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-15",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2027-01-15T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr. 15.1."
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-previous-good",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+              "locator": "#cc-m-13598916499",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cb703628284d6740fd896480dbd9fa5e17b8465b7a834ab0a7f7cb874596a6e7",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:yorckschloesschen-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-previous-good",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+              "locator": "#cc-m-13598916499",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-previous-good",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+              "locator": "#cc-m-13598916499",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-previous-good",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+              "locator": "#cc-m-13595337799",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-previous-good",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "b608716c3cde99d3b8c5403d88b53edd3f1aca0ff5349d0e57884d913f0b52e7",
+              "locator": "#cc-m-13595337799",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "scoped-empty",
+    "input": {
+      "sourceId": "source:yorckschloesschen-programme",
+      "runId": "run:yorckschloesschen-scoped-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-20",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T23:15:00.000Z",
+          "captureHash": "d56169df3eb94b7034557ba773e0ba8e71662df1ef7fad98d9bad1cce8a2749d",
+          "body": "<main id=\"content_area\"><div id=\"cc-matrix-2955009199\"><div class=\"j-header\"><h1>Live Music Dates im Yorckschlösschen</h1></div><div class=\"j-htmlCode\"><a name=\"termine\" id=\"termine\"></a></div>\n<div id=\"cc-m-13601131799\" class=\"j-module n j-hgrid\"><div class=\"cc-m-hgrid-column\"><div class=\"j-text\"><p><strong>Die 19.1.</strong></p><p><strong>Jazzschule Berlin<br>Semesterabschlusskonzert<br>Teil 1</strong></p></div></div><div class=\"cc-m-hgrid-column\"><p>Beginn: 20 Uhr<br>Die Band sammelt</p></div><div class=\"cc-m-hgrid-column last\"></div></div>\n<div class=\"j-hr\"><hr></div></div></main>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:yorckschloesschen-programme",
+      "adapterVersion": "yorckschloesschen-programme-v1",
+      "runId": "run:yorckschloesschen-scoped-empty",
+      "startedAt": "2026-12-06T23:15:00.000Z",
+      "finishedAt": "2026-12-06T23:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-20",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:yorckschloesschen-programme",
+          "runId": "run:yorckschloesschen-scoped-empty",
+          "url": "https://www.yorckschloesschen.de/livemusik/",
+          "captureHash": "d56169df3eb94b7034557ba773e0ba8e71662df1ef7fad98d9bad1cce8a2749d",
+          "locator": "#termine",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-20",
+            "to": null
+          },
+          "locationIds": [
+            "location:yorckschloesschen"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-scoped-empty",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "d56169df3eb94b7034557ba773e0ba8e71662df1ef7fad98d9bad1cce8a2749d",
+              "locator": "#termine",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yorckschloesschen.de/livemusik/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:yorckschloesschen-programme",
+              "runId": "run:yorckschloesschen-scoped-empty",
+              "url": "https://www.yorckschloesschen.de/livemusik/",
+              "captureHash": "d56169df3eb94b7034557ba773e0ba8e71662df1ef7fad98d9bad1cce8a2749d",
+              "locator": "#termine",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
