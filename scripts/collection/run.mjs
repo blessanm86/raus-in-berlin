@@ -22,7 +22,7 @@ import {
   parseCheckpointMaster,
   validateMaster as validateCheckpointMaster,
 } from '../checkpoints/cli.mjs';
-import { additiveRegistryChange } from '../checkpoints/registry-delta.mjs';
+import { reviewedRegistryChange } from '../checkpoints/registry-delta.mjs';
 import { privateStorage } from '../checkpoints/private-storage.mjs';
 import {
   CheckpointUnknownMetadata,
@@ -311,12 +311,10 @@ async function runCheckpointedCollection({
       if (mode === 'collect-and-publish') {
         // Hosted code comes from admitted main. defaultServices authenticates the
         // installed graph against this same catalog before opening the store.
-        registryAdoption = additiveRegistryChange(
+        registryAdoption = await reviewedRegistryChange(
           master.registry,
           services.registry,
-          new Set(
-            catalog.filter((entry) => entry.active === true).map((entry) => entry.providerId),
-          ),
+          catalog,
         );
       }
       if (!registryAdoption) return validateMaster(bytes); // Existing registry mismatch error.

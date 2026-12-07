@@ -5,10 +5,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MasterSchema, stableJson } from '../../apps/event-collector/dist/storage/master.js';
+import { report } from '../../apps/event-collector/tests/fixtures/storage-domain.ts';
 import { reportPath } from '../collection/object-paths.mjs';
-import { registryDelta, registryHash } from './registry-delta.mjs';
+import { registryDelta, registryHash, reviewedRegistryChange } from './registry-delta.mjs';
 import { migrateRegistryV2 } from './registry-migration-v2.mjs';
 import { blobObjectCache } from './object-cache.mjs';
 import {
@@ -33,6 +34,95 @@ const git = (cwd, ...args) =>
   execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
     .toString()
     .trim();
+
+test('automatic registry adoption requires a forward chain and an exact owned predecessor', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'reviewed-successor-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const root = pathToFileURL(directory + '/');
+  const policy = new URL('scripts/model-policy/venues/', root);
+  await mkdir(policy, { recursive: true });
+  const transitions = [];
+  const catalog = [];
+  const graphs = [];
+  const helperClosureHash = 'a'.repeat(64);
+  const providerId = 'provider:fixture';
+  for (const n of [1, 2, 3]) {
+    const version = `fixture-v${n}`;
+    const promotionHash = String(n).repeat(64);
+    const registry = structuredClone(report.registry);
+    registry.providers[0].coverageContractVersion = version;
+    registry.sources[0].adapterVersion = version;
+    const bundle = { providerId, registry, slug: 'fixture', version };
+    const bundleHash = sha256(JSON.stringify(JSON.parse(stableJson(bundle))));
+    const replacesPromotionHash = catalog.at(-1)?.promotionHash;
+    transitions.push({
+      origin: 'agent',
+      packages: [{ slug: 'fixture', version, bundleHash, promotionHash, replacesPromotionHash }],
+    });
+    catalog.push({ slug: 'fixture', version, providerId, promotionHash, active: n === 3 });
+    const path = new URL(`apps/event-collector/dist/generated-venues/fixture/${version}/`, root);
+    await mkdir(path, { recursive: true });
+    await writeFile(new URL('bundle.json', path), JSON.stringify(bundle));
+    await writeFile(
+      new URL('installation.json', path),
+      JSON.stringify({ bundleHash, promotionHash, helperClosureHash }),
+    );
+    const projected = structuredClone(registry);
+    projected.sources[0].adapterVersion = sha256(
+      `["provider:fixture","${version}","${helperClosureHash}"]`,
+    );
+    graphs.push(projected);
+  }
+  const policyFile = new URL('fixture.json', policy);
+  const writePolicy = () =>
+    writeFile(policyFile, JSON.stringify({ schemaVersion: 2, transitions }));
+  await writePolicy();
+
+  const [first, middle, latest] = graphs;
+  for (const [fromIndex, before] of [first, middle].entries()) {
+    const result = await reviewedRegistryChange(before, latest, catalog, root);
+    assert.deepEqual(result, {
+      providerIds: [providerId],
+      rowCounts: { venues: 0, locations: 0, sources: 0, providers: 0 },
+      oldRegistrySha256: registryHash(before),
+      newRegistrySha256: registryHash(latest),
+      successors: [
+        {
+          providerId,
+          fromPromotionHash: catalog[fromIndex].promotionHash,
+          toPromotionHash: catalog[2].promotionHash,
+        },
+      ],
+    });
+  }
+  const staleCatalog = [catalog[0], { ...catalog[1], active: true }];
+  assert.equal(await reviewedRegistryChange(latest, middle, staleCatalog, root), null);
+  const mismatched = structuredClone(first);
+  mismatched.sources[0].adapterVersion = middle.sources[0].adapterVersion;
+  assert.equal(await reviewedRegistryChange(mismatched, latest, catalog, root), null);
+  const altered = structuredClone(latest);
+  altered.sources[0].maxRequests++;
+  assert.equal(await reviewedRegistryChange(first, altered, catalog, root), null);
+
+  const addition = JSON.parse(
+    JSON.stringify(report.registry).replace(
+      /(venue|location|provider|source):([\w-]+)/g,
+      '$1:new-$2',
+    ),
+  );
+  const mixed = { ...latest };
+  for (const key of ['venues', 'locations', 'sources', 'providers'])
+    mixed[key] = [...latest[key], ...addition[key]];
+  const mixedCatalog = [...catalog, { active: true, providerId: 'provider:new-fixture' }];
+  const combined = await reviewedRegistryChange(first, mixed, mixedCatalog, root);
+  assert.deepEqual(combined?.providerIds, ['provider:new-fixture', providerId]);
+  assert.deepEqual(combined.rowCounts, { venues: 1, locations: 2, sources: 1, providers: 1 });
+  assert.equal(await reviewedRegistryChange(first, mixed, catalog, root), null);
+
+  delete transitions[2].packages[0].replacesPromotionHash;
+  await writePolicy();
+  assert.equal(await reviewedRegistryChange(first, latest, catalog, root), null);
+});
 
 function memoryStore() {
   let version = 0;
