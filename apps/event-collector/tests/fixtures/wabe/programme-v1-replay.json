@@ -1,0 +1,1435 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:wabe-programme",
+      "runId": "run:wabe-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T14:56:04.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "body": "<main id=\"layout-grid__area--maincontent\">\n<section class=\"modul-text_bild\"><p>Die aktuelle Spielstätte befindet sich in der Schönfließer Straße 7.</p></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1826\" >Veranstaltung des Theaters unterm Dach</h4><div class=\"textile\"><p>\n    <strong>Berlin-Premiere:</strong> Freitag, <strong>18.12.2026</strong>, 20.00 Uhr / Weitere Termine: Samstag. <strong>19.12.</strong> und Sonntag, <strong>20.12.2026</strong>, 20.00 Uhr | Eintritt: 15,00 / 10,00 / 5,00 €<br>\n    <sup><a href=\"https://theateruntermdach-berlin.de/spielplan/\" class=\"extern\" target=\"_blank\" title=\"Link zur Freundeskreisseite des Theaters unterm Dach (Öffnet in neuem Fenster)\" rel=\"noreferrer\">Online-Reservierung</a></sup>\n  </p>\n<p>\n    <a href=\"/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1723589.php\"><strong>Das Labyrinth der Träume</strong></a> – von <a href=\"https://www.theater-aggregate.de/\" class=\"extern\" target=\"_blank\" title=\"(Öffnet in neuem Fenster)\" rel=\"noreferrer\">Theater AGGREGATE</a> in Kooperation mit dem <a href=\"https://www.wuk-theater.de/\" class=\"extern\" target=\"_blank\" title=\"(Öffnet in neuem Fenster)\" rel=\"noreferrer\">WUK Theater</a> Quartier Halle (Saale)\n  </p></div></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1814\" >Veranstaltung der WABE</h4><div class=\"textile\"><p>\n    Mittwoch, <strong>06.01.2027</strong>, 20.00 Uhr | Eintritt: 5,00 €<br>\n    <sup>Für diese Veranstaltung bieten wir keinen Vorverkauf an.</sup>\n  </p>\n<p>\n    <strong>Arno Zillmers Open Mic</strong><br>\n    <strong>ARNO ZILLMER &amp; GÄSTE</strong>\n  </p></div></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1836\" >Veranstaltung des Theaters unterm Dach</h4><div class=\"textile\"><p>\n    <strong>Premiere:</strong> Freitag <strong>15.01.2027</strong>, 20.00 Uhr<br>\n    Weitere Vorstellungen: Samstag, <strong>16.01.2027</strong> und Sonntag, <strong>17.01.2027</strong>, 20.00 Uhr | Eintritt: 15,00 / 10,00 / 5,00 €<br>\n    <sup><a href=\"https://theateruntermdach-berlin.de/spielplan/\" class=\"extern\" target=\"_blank\" title=\"Link zur Freundeskreisseite des Theaters unterm Dach (Öffnet in neuem Fenster)\" rel=\"noreferrer\">Online-Reservierung</a></sup>\n  </p>\n<p>\n    Uraufführung<br>\n    <a href=\"/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1734024.php\" title=\"Link zur Inszenierung\"><strong>Das große NEIN</strong></a><br>\n    Ein dokumentarischer Theaterabend über die Berliner Widerstandsgruppe „Onkel Emil“ von Katja Lehmann\n  </p></div></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1840\" >Veranstaltung der WABE</h4><div class=\"textile\"><p>\n    Samstag, <strong>30.01.2026</strong>, 20.00 Uhr | Eintritt 34,00 €<br>\n    <sup><a href=\"https://eventfrog.de/de/p/theater-buehne/buehnenveranstaltung/sebo-sam-ein-star-zum-anbeten-live-in-berlin-berlin-7343648158365265907.html\" class=\"extern\" target=\"_blank\" title=\"Link zum Vorverkauf (Öffnet in neuem Fenster)\" rel=\"noreferrer\">Online-Vorverkauf</a> inkl.Gebühren</sup>\n  </p>\n<p>\n    Musik-Show / Comedy<br>\n    <strong>Ein Star zum Anbeten</strong><br>\n    <strong>Sebo Sams</strong>\n  </p></div></section>\n<div class=\"modul-text_wichtig\">Ergänzungen und Änderungen vorbehalten.</div>\n<div class=\"modul-headline\"><h4 id=\"kontakt\">Kontakt</h4></div>\n</main>",
+          "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T14:56:04.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:wabe-programme",
+      "adapterVersion": "wabe-programme-v1",
+      "runId": "run:wabe-training",
+      "startedAt": "2026-12-07T14:56:04.000Z",
+      "finishedAt": "2026-12-07T14:56:04.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:wabe-programme",
+          "runId": "run:wabe-training",
+          "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+          "locator": "#layout-grid__area--maincontent",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:wabe",
+            "location:wabe-theater-unterm-dach",
+            "location:wabe-kesselhaus"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#layout-grid__area--maincontent",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 7,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-training",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+                  "locator": "#headline_1_1814",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-training",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+                  "locator": "#headline_1_1814",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-training",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+                  "locator": "row:8",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:64d55c6c10d3c588322be5b603f50ab6f984f21a602c10ac78ea4261f3759586",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Arno Zillmers Open Mic",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-06",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-06T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mittwoch, 06.01.2027"
+            },
+            "locationIds": [
+              "location:wabe"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1814:2027-01-06",
+            "nativePerformanceId": "headline_1_1814:2027-01-06",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1814",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b0b33a539696ef0a2ea2c590e5cebfcd3d67c7b8e3ea70afac02df129d4fbcd8",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5ee6fc523475169ada077cd5d23d2b105cdd35d6835a611561b2ca31a376b21a",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1723589.php",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://theateruntermdach-berlin.de/spielplan/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Das Labyrinth der Träume",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Freitag, 18.12.2026"
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1826:2026-12-18",
+            "nativePerformanceId": "headline_1_1826:2026-12-18",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1826",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3aa08eb2342cbe762198f8cb09bd0886e53c4141c8638f8d4e6079bf3d24c6d2",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:fa639b6d942acd5958f97f69bc9f3a229ed4970b5c54e7853ef0546ad0728b16",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1723589.php",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://theateruntermdach-berlin.de/spielplan/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Das Labyrinth der Träume",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Samstag. 19.12."
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1826:2026-12-19",
+            "nativePerformanceId": "headline_1_1826:2026-12-19",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1826",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "31ca1f4f5bab532cdf7f04a0ec39d929f6b5c01dca589e75500a35ca3ca1f2e3",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3160b36ba49cfc2396625d500666a5c9ccf5b885d7178520547087673c101cc8",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1723589.php",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://theateruntermdach-berlin.de/spielplan/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Das Labyrinth der Träume",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-20",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sonntag, 20.12.2026"
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1826:2026-12-20",
+            "nativePerformanceId": "headline_1_1826:2026-12-20",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1826",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6d098ee46075536b3fecd01e398ad815ca83efe4c2383d44dd9ed4217d1a2c99",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7ee9079bf4c1ced0f92cb1bced3b0a6c9270f460ece667d5e90ff4a7692cf47d",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1734024.php",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://theateruntermdach-berlin.de/spielplan/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Das große NEIN",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-15",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-15T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Freitag 15.01.2027"
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1836:2027-01-15",
+            "nativePerformanceId": "headline_1_1836:2027-01-15",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1836",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a2a91ba8ddcf7398e3bc4357128f3590112a87f35a0b72ace4d4d330c2703bf5",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:dfd737c7dd7802b65faa079c0255e34e22a35f4496801bc6d33aedf58ac27873",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1734024.php",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://theateruntermdach-berlin.de/spielplan/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Das große NEIN",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Samstag, 16.01.2027"
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1836:2027-01-16",
+            "nativePerformanceId": "headline_1_1836:2027-01-16",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1836",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "58b28ffb3d3441f2b3ddc93add95c36dce00796f924c19f140b147a770e497d9",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d233f06c1d82b65744476d62ca84f5a7e60614e31d60163901efc2fb5d392247",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1734024.php",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://theateruntermdach-berlin.de/spielplan/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Das große NEIN",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-17",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-17T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sonntag, 17.01.2027"
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1836:2027-01-17",
+            "nativePerformanceId": "headline_1_1836:2027-01-17",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1836",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cf67a393a29c39738252ecbdffe9e90ae615a1560bbe8a4246c2f89a7aa9dfc9",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1814",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "#headline_1_1814",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-training",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "688f15887750064f6d6520b5916f01c61ece37928b05e06a9e83053e6e5b5159",
+              "locator": "row:8",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:wabe-programme",
+      "runId": "run:wabe-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-21",
+        "to": "2027-02-06"
+      },
+      "referenceTime": "2026-12-07T14:56:04.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "body": "<main id=\"layout-grid__area--maincontent\">\n<section class=\"modul-text_bild\"><p>Die aktuelle Spielstätte befindet sich in der Schönfließer Straße 7.</p></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1841\" >Veranstaltung des Theaters unterm Dach</h4><div class=\"textile\"><p>\n    Mittwoch, <strong>20.01.</strong> und Donnerstag, <strong>21.01.2027</strong>, 11.00 Uhr; Freitag, <strong>22.01.</strong> und Samstag, <strong>23.01.2027</strong>, 20.00 Uhr | Eintritt: 15,00 / 10,00 / 5,00 €\n  </p>\n<p>\n    Stückentwicklung<br>\n    <a href=\"/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2025/artikel.1588811.php\" title=\"Link zur Inszenierung\"><strong>RADIKAL JUNG – Rechtsextremismus unter Jugendlichen</strong></a><br>\n    Dokumentarisches Theater – von <a href=\"https://www.polyformers.de/\" class=\"extern\" target=\"_blank\" title=\"(Öffnet in neuem Fenster)\" rel=\"noreferrer\">Polyformers</a>\n  </p></div></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1842\" >Veranstaltung des Theaters unterm Dach</h4><div class=\"textile\"><p>\n    Samstag, <strong>06.02.</strong> und Sonntag, <strong>07.02.2027</strong>, 20.00 Uhr | Eintritt: 15,00 / 10,00 / 5,00 €\n  </p>\n<p>\n    Stückentwicklung<br>\n    <a href=\"/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1712568.php\"><strong>I:RAN</strong></a> – Eine persönliche Stückentwicklung von Patrick Khatami und Salome Dastmalchi\n  </p></div></section>\n<div class=\"modul-text_wichtig\">Ergänzungen und Änderungen vorbehalten.</div>\n<div class=\"modul-headline\"><h4 id=\"kontakt\">Kontakt</h4></div>\n</main>",
+          "captureHash": "86cb3e7153fa4254fcc6751d7145bc06eca1c3575b65ebe7901f9a249c3a601a",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T14:56:04.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:wabe-programme",
+      "adapterVersion": "wabe-programme-v1",
+      "runId": "run:wabe-held-out",
+      "startedAt": "2026-12-07T14:56:04.000Z",
+      "finishedAt": "2026-12-07T14:56:04.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-21",
+        "to": "2027-02-06"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:wabe-programme",
+          "runId": "run:wabe-held-out",
+          "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "captureHash": "86cb3e7153fa4254fcc6751d7145bc06eca1c3575b65ebe7901f9a249c3a601a",
+          "locator": "#layout-grid__area--maincontent",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-21",
+            "to": "2027-02-06"
+          },
+          "locationIds": [
+            "location:wabe",
+            "location:wabe-theater-unterm-dach",
+            "location:wabe-kesselhaus"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-held-out",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "86cb3e7153fa4254fcc6751d7145bc06eca1c3575b65ebe7901f9a249c3a601a",
+              "locator": "#layout-grid__area--maincontent",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:fc965d759c73ea8231e82bedf2690be7b2c7f9d09d6846a75aa675e1eaecab5c",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2025/artikel.1588811.php",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "RADIKAL JUNG – Rechtsextremismus unter Jugendlichen",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-21",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-21T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "11.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Donnerstag, 21.01.2027"
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1841:2027-01-21",
+            "nativePerformanceId": "headline_1_1841:2027-01-21",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-held-out",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "86cb3e7153fa4254fcc6751d7145bc06eca1c3575b65ebe7901f9a249c3a601a",
+              "locator": "#headline_1_1841",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "51bdf0b70f8ea43a63a8e409f5135cfb4983e694ff9a31aa495598cf632955e3",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f225b055594b05c5268460e8558ca9223a94e546a753c9f8f481f774c1d9fbf6",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2025/artikel.1588811.php",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "RADIKAL JUNG – Rechtsextremismus unter Jugendlichen",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-22",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-22T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Freitag, 22.01."
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1841:2027-01-22",
+            "nativePerformanceId": "headline_1_1841:2027-01-22",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-held-out",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "86cb3e7153fa4254fcc6751d7145bc06eca1c3575b65ebe7901f9a249c3a601a",
+              "locator": "#headline_1_1841",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b5c6d3202b6ae3c194c4ddc230eed1da6851a1472545f71def3db8e9b2e22fc4",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0404406dbb6046e9e810a313d3b3d76ff959a421e1fb6ec5b17a011ef53809df",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2025/artikel.1588811.php",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "RADIKAL JUNG – Rechtsextremismus unter Jugendlichen",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-23",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-23T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Samstag, 23.01.2027"
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1841:2027-01-23",
+            "nativePerformanceId": "headline_1_1841:2027-01-23",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-held-out",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "86cb3e7153fa4254fcc6751d7145bc06eca1c3575b65ebe7901f9a249c3a601a",
+              "locator": "#headline_1_1841",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "da0d6f5dc9f954d93a833a5654b58f7283b9864aadc1afc9a21df0c9c13cfc68",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:ba96f6bdd7a54dd9cd89d09a386ce6dd822e580b95d0db7f979d884b8cfa5ce0",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1712568.php",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "I:RAN",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-06",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-06T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Samstag, 06.02."
+            },
+            "locationIds": [
+              "location:wabe-theater-unterm-dach"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1842:2027-02-06",
+            "nativePerformanceId": "headline_1_1842:2027-02-06",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-held-out",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "86cb3e7153fa4254fcc6751d7145bc06eca1c3575b65ebe7901f9a249c3a601a",
+              "locator": "#headline_1_1842",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "5406ba06bcdc8de7559e7cc1a3255b174e697de6be3791a417d8d436885cb947",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:wabe-programme",
+      "runId": "run:wabe-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T14:56:04.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "body": "<main id=\"layout-grid__area--maincontent\">\n<section class=\"modul-text_bild\"><p>Die aktuelle Spielstätte befindet sich in der Schönfließer Straße 7.</p></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1843\" >Veranstaltung des Theaters unterm Dach</h4><div class=\"textile\"><p>\n    Freitag, <strong>19.02.</strong> und Samstag, <strong>20.02.2027</strong>, 20.00 Uhr | Eintritt: 15,00 / 10,00 / 5,00 €\n  </p>\n<p>\n    Stückentwicklung<br>\n    <a href=\"/kunst-und-kultur-pankow/einrichtungen/theater-unterm-dach/archiv/2026/artikel.1659314.php\"><strong>Erster Pankower Friedensgipfel</strong></a><br>\n    von <a href=\"https://www.mareile-metzner.de/mareile/metzner%26schuchner.html\" class=\"extern\" target=\"_blank\" title=\"(Öffnet in neuem Fenster)\" rel=\"noreferrer\">metzner&amp;schüchner</a> und Stephan Thiel\n  </p></div></section>\n<div class=\"event-loading\">Termine werden geladen.</div>\n<div class=\"modul-text_wichtig\">Ergänzungen und Änderungen vorbehalten.</div>\n<div class=\"modul-headline\"><h4 id=\"kontakt\">Kontakt</h4></div>\n</main>",
+          "captureHash": "84bfe66f93917ce1b84af7e287531d6f84522cda7f40d2413b9ac87a7dbe3df0",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T14:56:04.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:wabe-programme",
+      "adapterVersion": "wabe-programme-v1",
+      "runId": "run:wabe-changed-layout",
+      "startedAt": "2026-12-07T14:56:04.000Z",
+      "finishedAt": "2026-12-07T14:56:04.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "wabe-programme-card",
+              "message": "wabe-programme-card",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-changed-layout",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "84bfe66f93917ce1b84af7e287531d6f84522cda7f40d2413b9ac87a7dbe3df0",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "wabe-programme-card",
+          "message": "wabe-programme-card",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-changed-layout",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "84bfe66f93917ce1b84af7e287531d6f84522cda7f40d2413b9ac87a7dbe3df0",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:wabe-programme",
+      "runId": "run:wabe-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T14:56:04.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "body": "<main id=\"layout-grid__area--maincontent\">\n<section class=\"modul-text_bild\"><p>Die aktuelle Spielstätte befindet sich in der Schönfließer Straße 7.</p></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1839\" >Veranstaltung der WABE</h4><div class=\"textile\"><p>\n    Freitag, <strong>29.01.2027</strong>, 20.00 Uhr | Eintritt: 20,00 / 15,00 €<br>\n    <sup><a href=\"https://shop.entrello.app/de/wabe/events/ev_3MEoq8favBhJPCXuM5KmWgc3NFK/tickets\" class=\"extern\" target=\"_blank\" title=\"Link zum Vorverkauf (Öffnet in neuem Fenster)\" rel=\"noreferrer\">Reservierung / Online-Vorverkauf</a> 18,00 € zzgl. Gebühren</sup>\n  </p>\n<p>\n    <strong>Bonsoir la Musique!</strong><br>\n    <strong>Frank Brunet</strong> mit <strong>Andreas Peschel</strong> am Klavier\n  </p></div></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1837\" >Veranstaltung der WABE im Kesselhaus (Kulturbrauerei)</h4><div class=\"textile\"><p>\n    Sonnabend, <strong>09.01.2027</strong>, 20.00 Uhr | Eintritt: 35,00 € (Abendkasse)<br>\n    <sup><a href=\"https://www.kesselhaus.net/de/calendar/-P22yyv5JQ0NnDVyhnGC\" class=\"extern\" target=\"_blank\" title=\"Link zum Vorverkauf (Öffnet in neuem Fenster)\" rel=\"noreferrer\">Online-Vorverkauf</a> 30,00 € zzgl. Gebühren</sup>\n  </p>\n<p>\n    <strong>30. Traditioneller Neujahrsblues</strong><br>\n    <strong>Jonathan Blues Band &amp; Gäste</strong>\n  </p>\n<p>Aufgrund der Sanierung der WABE findet das Jubiläum diesmal im <a href=\"https://www.kesselhaus.net/de\" class=\"extern\" target=\"_blank\" title=\"(Öffnet in neuem Fenster)\" rel=\"noreferrer\">Kessel&shy;haus der Kultur&shy;brauerei</a> statt.</p></div></section>\n<section class=\"modul-text_bild\"><h4 class=\"title\" id=\"headline_1_1838\" >Veranstaltung der WABE</h4><div class=\"textile\"><p>\n    Freitag, <strong>08.01.2027</strong>, 20.00 Uhr | Eintritt: 20,00 / 15,00 €<br>\n    <sup><a href=\"https://shop.entrello.app/de/wabe/events/ev_3MCCFWgNV8E5WUtxS18N5EHgejq/tickets\" class=\"extern\" target=\"_blank\" title=\"Link zum Vorverkauf (Öffnet in neuem Fenster)\" rel=\"noreferrer\">Reservierung / Online-Vorverkauf</a> 18,00 € zzgl. Gebühren</sup>\n  </p>\n<p>\n    <strong>Ben Zimmermann</strong> mit <strong>Mark McNeill</strong> am Klavier<br>\n    <strong>Salto Mortale</strong> – Chansons auf dem Drahtseil\n  </p></div></section>\n<div class=\"modul-text_wichtig\">Ergänzungen und Änderungen vorbehalten.</div>\n<div class=\"modul-headline\"><h4 id=\"kontakt\">Kontakt</h4></div>\n</main>",
+          "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T14:56:04.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:wabe-programme",
+      "adapterVersion": "wabe-programme-v1",
+      "runId": "run:wabe-previous-good",
+      "startedAt": "2026-12-07T14:56:04.000Z",
+      "finishedAt": "2026-12-07T14:56:04.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:wabe-programme",
+          "runId": "run:wabe-previous-good",
+          "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+          "locator": "#layout-grid__area--maincontent",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:wabe",
+            "location:wabe-theater-unterm-dach",
+            "location:wabe-kesselhaus"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#layout-grid__area--maincontent",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-previous-good",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+                  "locator": "#headline_1_1839",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-previous-good",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+                  "locator": "#headline_1_1839",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-previous-good",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+                  "locator": "#headline_1_1838",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:wabe-programme",
+                  "runId": "run:wabe-previous-good",
+                  "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                  "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+                  "locator": "#headline_1_1838",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b4cb6548a48ce1b6d4c7cfd183002213f51745474752436cefa39cbe62ab3832",
+          "eventUrl": "https://www.kesselhaus.net/de/calendar/-P22yyv5JQ0NnDVyhnGC",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.kesselhaus.net/de/calendar/-P22yyv5JQ0NnDVyhnGC"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "30. Traditioneller Neujahrsblues",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sonnabend, 09.01.2027"
+            },
+            "locationIds": [
+              "location:wabe-kesselhaus"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "relocation",
+                "text": "Verlegt: Aufgrund der Sanierung der WABE findet das Jubiläum diesmal im Kesselhaus der Kulturbrauerei statt.",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:wabe-programme",
+                    "runId": "run:wabe-previous-good",
+                    "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+                    "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+                    "locator": "#headline_1_1837",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1837:2027-01-09",
+            "nativePerformanceId": "headline_1_1837:2027-01-09",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#headline_1_1837",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "19d0c4a5aaa8c70504cda1dadca62c4864765f1a92b1f6fbb7e738359edb4204",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:41c293440fd20e1826d5bea46f6135fe49f281c655e42b8cfdb9e726dff2a9f5",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://shop.entrello.app/de/wabe/events/ev_3MCCFWgNV8E5WUtxS18N5EHgejq/tickets"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Ben Zimmermann mit Mark McNeill am Klavier",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Freitag, 08.01.2027"
+            },
+            "locationIds": [
+              "location:wabe"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1838:2027-01-08",
+            "nativePerformanceId": "headline_1_1838:2027-01-08",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#headline_1_1838",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "65ff174d026ffe03c9b9d94424f3c97d3fc57c190a12df16a406992a9fe5a5fc",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:fb326393845d2bbfcaf5b89eece3e689598bd2172c0f80e0dd32435503077c7a",
+          "eventUrl": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://shop.entrello.app/de/wabe/events/ev_3MEoq8favBhJPCXuM5KmWgc3NFK/tickets"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Bonsoir la Musique!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-29",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-29T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20.00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Freitag, 29.01.2027"
+            },
+            "locationIds": [
+              "location:wabe"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:wabe-programme",
+            "occurrenceKey": "native:headline_1_1839:2027-01-29",
+            "nativePerformanceId": "headline_1_1839:2027-01-29",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#headline_1_1839",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a12614ddd9ed30a3c0d051452f3d48dd565f137b18ba6c4f4780c2e86c936fe1",
+          "firstSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastSeenAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedAt": "2026-12-07T14:56:04.000Z",
+          "lastConfirmedRunId": "run:wabe-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#headline_1_1839",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#headline_1_1839",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#headline_1_1838",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:wabe-programme",
+              "runId": "run:wabe-previous-good",
+              "url": "https://www.berlin.de/kunst-und-kultur-pankow/einrichtungen/wabe/programm/",
+              "captureHash": "467e4c05fb146c6c53e4b07d824f66fe70c6fa905c9eb5b901b15bfc90fc1ebe",
+              "locator": "#headline_1_1838",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
