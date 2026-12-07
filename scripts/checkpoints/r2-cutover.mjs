@@ -9,11 +9,24 @@ const maxTotalBytes = 750 * 1024 ** 2;
 const maxObjectBytes = 128 * 1024 ** 2;
 const authority = (key) =>
   /^(?:collector\/(?:v[12]\/)?|public-programme\/v1\/)latest\.json$/.test(key);
+class CutoverRefusal extends Error {}
+const stop = (message) => {
+  throw new CutoverRefusal(message);
+};
+
+async function checked(reason, action) {
+  try {
+    return await action();
+  } catch {
+    stop(reason);
+  }
+}
 
 // Never modify Blob. Install authority last, only after all payloads were read
 // back from R2. A partial copy can resume only on exact matching bytes.
-export async function copyVerifiedInventory(source, destination) {
-  const files = (await source.inventory()).sort((a, b) => a.key.localeCompare(b.key));
+export async function copyVerifiedInventory(source, destination, { preflightOnly = false } = {}) {
+  const listing = await checked('Blob inventory request failed', source.inventory);
+  const files = listing.sort((a, b) => a.key.localeCompare(b.key));
   const expected = new Map(files.map(({ key, size }) => [key, size]));
   const bytes = files.reduce((sum, file) => sum + file.size, 0);
   if (
@@ -24,46 +37,65 @@ export async function copyVerifiedInventory(source, destination) {
     !expected.has('collector/v2/latest.json') ||
     !expected.has('public-programme/v1/latest.json')
   )
-    throw Error('Blob inventory failed R2 copy preflight');
+    stop('Blob inventory failed R2 copy preflight');
 
   async function inventory(exact) {
     const existing = new Map();
-    for (const { key, size } of await destination.inventory()) {
-      if (existing.has(key) || size !== expected.get(key)) throw Error('Unexpected R2 inventory');
+    for (const { key, size } of await checked(
+      'R2 inventory request or response failed',
+      destination.inventory,
+    )) {
+      if (existing.has(key) || size !== expected.get(key)) stop('Unexpected R2 inventory');
       existing.set(key, size);
     }
-    if (exact && existing.size !== expected.size) throw Error('Incomplete R2 inventory');
+    if (exact && existing.size !== expected.size) stop('Incomplete R2 inventory');
     return existing;
   }
   const existing = await inventory(false);
   const authorities = new Map();
   for (const { key, size } of files.filter(({ key }) => authority(key))) {
-    const value = await source.get(key, size);
-    if (!value || !value.etag || value.bytes.length !== size || JSON.parse(value.bytes).maintenance)
-      throw Error('Blob authority absent or fenced');
+    const value = await checked('Blob authority read failed', () => source.get(key, size));
+    if (!value || !value.etag || value.bytes.length !== size)
+      stop('Blob authority absent or changed size');
+    const pointer = await checked('Blob authority is not JSON', () => JSON.parse(value.bytes));
+    if (!pointer || typeof pointer !== 'object' || pointer.maintenance)
+      stop('Blob authority invalid or fenced');
     authorities.set(key, value);
   }
   async function verifySource() {
-    const fresh = (await source.inventory()).sort((a, b) => a.key.localeCompare(b.key));
-    if (!isDeepStrictEqual(fresh, files)) throw Error('Blob inventory changed during R2 copy');
+    const fresh = (await checked('Blob inventory recheck failed', source.inventory)).sort((a, b) =>
+      a.key.localeCompare(b.key),
+    );
+    if (!isDeepStrictEqual(fresh, files)) stop('Blob inventory changed during R2 copy');
     for (const [key, { bytes, etag }] of authorities) {
       const current = await source.get(key, bytes.length);
       if (current?.etag !== etag || !current.bytes.equals(bytes))
-        throw Error('Blob authority changed during R2 copy');
+        stop('Blob authority changed during R2 copy');
     }
   }
+  if (preflightOnly) {
+    await verifySource();
+    return {
+      preflightOnly,
+      sourceObjects: files.length,
+      sourceBytes: bytes,
+      destinationObjects: existing.size,
+    };
+  }
   async function copy({ key, size }) {
-    const from = authorities.get(key) ?? (await source.get(key, size));
-    if (!from || from.bytes.length !== size) throw Error('Blob object changed during R2 copy');
+    const from =
+      authorities.get(key) ??
+      (await checked('Blob object read failed', () => source.get(key, size)));
+    if (!from || from.bytes.length !== size) stop('Blob object changed during R2 copy');
     if (!existing.has(key)) {
       try {
         await destination.put(key, from.bytes, null);
       } catch (error) {
-        if (!(error instanceof PrivateStoreCompareAndSwapConflict)) throw error;
+        if (!(error instanceof PrivateStoreCompareAndSwapConflict)) stop('R2 object write failed');
       }
     }
-    const to = await destination.get(key, size);
-    if (!to || sha256(to.bytes) !== sha256(from.bytes)) throw Error('R2 copy hash mismatch');
+    const to = await checked('R2 object readback failed', () => destination.get(key, size));
+    if (!to || sha256(to.bytes) !== sha256(from.bytes)) stop('R2 copy hash mismatch');
   }
   // Small bounded batches leave plenty of memory for large archive objects.
   const payloads = files.filter(({ key }) => !authority(key));
@@ -80,22 +112,52 @@ export async function copyVerifiedInventory(source, destination) {
 }
 
 if (import.meta.main) {
-  let destination, client;
+  let destination, client, requestFailure;
   try {
     client = r2Client();
+    const preflightOnly = process.env.R2_PREFLIGHT_ONLY === 'true';
     destination = privateR2Store({
-      client,
+      client: {
+        async send(command, options) {
+          try {
+            return await client.send(command, options);
+          } catch (error) {
+            const httpStatus = error?.$metadata?.httpStatusCode;
+            if (httpStatus !== 412)
+              requestFailure = {
+                operation: command.constructor.name,
+                httpStatus: Number.isSafeInteger(httpStatus) ? httpStatus : null,
+                reason: [
+                  'AccessDenied',
+                  'NoSuchBucket',
+                  'InvalidAccessKeyId',
+                  'SignatureDoesNotMatch',
+                  'AuthorizationHeaderMalformed',
+                  'InvalidArgument',
+                  'NotImplemented',
+                  'TimeoutError',
+                ].includes(error?.name)
+                  ? error.name
+                  : 'unclassified',
+              };
+            throw error;
+          }
+        },
+      },
       rawCopy: true,
-      limits: { put: maxObjects, list: 25, delete: 0 },
+      limits: { put: preflightOnly ? 0 : maxObjects, list: 25, delete: 0 },
     });
     const source = privateBlobStore();
     const verified = await copyVerifiedInventory(
       { get: source.get, inventory: source.inventory },
       destination,
+      { preflightOnly },
     );
     console.log(JSON.stringify(verified));
-  } catch {
+  } catch (error) {
     console.error('R2 cutover qualification failed; live backend unchanged');
+    if (error instanceof CutoverRefusal) console.error('Cutover stop:', error.message);
+    if (requestFailure) console.error('R2 request failure:', JSON.stringify(requestFailure));
     process.exitCode = 1;
   } finally {
     if (destination) console.log('R2 copy usage:', JSON.stringify(destination.usage()));
