@@ -84,7 +84,7 @@ describe('Astra source-derived field boundaries', () => {
         expect(f.endUTF16 - f.startUTF16).toBe(f.html.length);
       }
   });
-  it.each(examples.map((e) => e.captureId))('schema-validates selected original case%s', (id) => {
+  it.each(['0019', '0025', '0026'])('schema-validates selected original case%s', (id) => {
     expect(SourceOccurrenceSchema.safeParse(parse(id)).success).toBe(true);
   });
   it('uses Berlin walltime rather than wrong UTC metadata in winter/summer', () => {

@@ -78,13 +78,6 @@ describe('Astra exact source-encoded title break comparison', () => {
     expect(o.facts.description).toContain('23 Bands aus Berlin');
     expect(o.ticketUrls).toHaveLength(2);
   });
-  it('keeps already matching visible-title metadata semantically identical', () => {
-    const a = read(),
-      b = read(rename('EMERGENZA FESTIVAL OST & DEUTSCHLAND - FINALE'));
-    expect(a.facts).toEqual(b.facts);
-    expect(a.id).toBe(b.id);
-    expect(a.payloadHash).toBe(b.payloadHash);
-  });
   it('compares all three proven tokens simultaneously in a labelled synthetic case', () => {
     const replace = (s: string) =>
       s
@@ -108,25 +101,4 @@ describe('Astra exact source-encoded title break comparison', () => {
       'structured-identity-mismatch',
     ),
   );
-  it('does not accept an unrelated whole title merely because a break matches', () =>
-    expect(() => read(rename(encoded.replace('EMERGENZA', 'OTHER')))).toThrow(
-      'structured-identity-mismatch',
-    ));
-  it('retains structured date disagreement rejection', () =>
-    expect(() => read(html.replace('2009-07-10T19:00', '2009-07-11T19:00'))).toThrow(
-      'listing-detail-date-mismatch',
-    ));
-  it('retains selected URL disagreement rejection', () =>
-    expect(() =>
-      read(
-        html.replace(
-          '"url" : "' + f.originalDetail.url + '"',
-          '"url" : "https://www.astra-berlin.de/events/other"',
-        ),
-      ),
-    ).toThrow('structured-identity-mismatch'));
-  it('never repairs invalid strict JSON', () =>
-    expect(() => read(html.replace('"@context"', 'invalid "@context"'))).toThrow(
-      'invalid-selected-structured-json',
-    ));
 });

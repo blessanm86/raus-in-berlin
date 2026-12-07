@@ -2,17 +2,10 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { expect, it } from 'vitest';
-import { ProviderRegistrySchema } from '@raus-in-berlin/events';
 import { collect } from '../src/collector/collect.js';
 import { productionRegistry } from '../src/venues/registry.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';
-import {
-  fixture,
-  semantic,
-  heldout,
-  registry,
-  milestoneOneRegistry,
-} from './helpers/five-provider-fixture.js';
+import { fixture, semantic, heldout } from './helpers/five-provider-fixture.js';
 it('accepts exact held-out source rows through collect/master/rules/snapshot and genuine in-memory telemetry, with stable repeated identities', async () => {
   expect(productionRegistry.providers.map((p) => p.id)).toEqual(
     expect.arrayContaining([
@@ -104,47 +97,6 @@ it('preserves prior provider rows on a late required-calendar failure while unre
     'sensitive source failure',
   );
 });
-it('dry-run fetches captures without master/report/ledger/model work', async () => {
-  const f = await fixture();
-  const r = await collect(
-    { allPublished: true, venueIds: ['venue:pfefferberg-theater'], dryRun: true },
-    f.services,
-  );
-  expect(r.summary.accepted).toBe(1);
-  expect(r.committed).toBe(false);
-  expect(r.summary.modelNeeded).toBeGreaterThan(0);
-  expect(r.reportPath).toBeNull();
-  expect(await readdir(f.directory)).toEqual(['captures']);
-  expect(f.model).not.toHaveBeenCalled();
-});
-it('fails closed before source IO when a prior registry master omits Pfefferberg', async () => {
-  const f = await fixture();
-  const old = ProviderRegistrySchema.parse({
-    schemaVersion: 1,
-    venues: registry.venues.filter((v) => v.id !== 'venue:pfefferberg-theater'),
-    locations: registry.locations.filter((v) => v.venueId !== 'venue:pfefferberg-theater'),
-    sources: registry.sources.filter((v) => !v.id.startsWith('source:pfefferberg')),
-    providers: registry.providers.filter((v) => v.id !== 'provider:pfefferberg-theater'),
-  });
-  expect(
-    (
-      await collect(
-        { allPublished: true, venueIds: ['venue:heimathafen-neukoelln'] },
-        { ...f.services, registry: old },
-      )
-    ).committed,
-  ).toBe(true);
-  const bytes = await readFile(f.services.paths.masterPath);
-  f.fetch.mockClear();
-  const r = await collect(
-    { allPublished: true, venueIds: ['venue:pfefferberg-theater'] },
-    f.services,
-  );
-  expect(r.exitCode).toBe(1);
-  expect(f.fetch).not.toHaveBeenCalled();
-  expect(f.model).not.toHaveBeenCalled();
-  expect(await readFile(f.services.paths.masterPath)).toEqual(bytes);
-}, 30_000);
 it('binds held-out original detail/card fragments to SHA256 and UTF16 lengths', () => {
   expect(heldout.cases.filter((c) => c.heldOutFromBLE65)).toHaveLength(2);
   for (const c of heldout.cases)
@@ -153,70 +105,3 @@ it('binds held-out original detail/card fragments to SHA256 and UTF16 lengths', 
       expect(f.html.length).toBe(f.endUTF16 - f.startUTF16);
     }
 });
-
-it('mixes all five genuine adapters with independent fixture scopes and preserves other providers when Kesselhaus fails', async () => {
-  const f = await fixture(true);
-  const first = await collect({ allPublished: true }, f.services);
-  expect(
-    first.summary.accepted,
-    JSON.stringify(
-      first.collection?.results.map((p) => ({
-        id: p.providerId,
-        reasons: p.reasons,
-        sources: p.sources.map((s) => ({
-          id: s.sourceId,
-          diagnostics: s.diagnostics.map((d) => d.code),
-        })),
-      })),
-    ),
-  ).toBe(5);
-  expect(
-    first.master!.sourceOccurrences.some(
-      (o) => o.identity.sourceId === 'source:kesselhaus-programme',
-    ),
-  ).toBe(true);
-  const previous = first.master!.sourceOccurrences.filter(
-    (o) => o.identity.sourceId === 'source:kesselhaus-programme',
-  );
-  const original = f.services.createRuntime!;
-  f.services.createRuntime = async (c) => {
-    const r = await original(c);
-    const get = r.transport!.get.bind(r.transport);
-    return {
-      ...r,
-      transport: {
-        get: (url, ...args) =>
-          String(url).includes('kesselhaus.net')
-            ? Promise.reject(Error('synthetic Kesselhaus failure'))
-            : get(url, ...args),
-      },
-    };
-  };
-  const failed = await collect({ allPublished: true }, f.services);
-  expect(failed.summary.accepted).toBe(4);
-  expect(failed.summary.rejected).toBe(1);
-  expect(
-    failed.master!.sourceOccurrences.filter(
-      (o) => o.identity.sourceId === 'source:kesselhaus-programme',
-    ),
-  ).toEqual(previous);
-  expect(f.model).not.toHaveBeenCalled();
-}, 30000);
-it('rejects an existing four-provider master before fifth-provider source/model IO', async () => {
-  const f = await fixture();
-  expect(
-    (await collect({ allPublished: true, venueIds: ['venue:heimathafen-neukoelln'] }, f.services))
-      .committed,
-  ).toBe(true);
-  const before = await readFile(f.services.paths.masterPath);
-  f.fetch.mockClear();
-  const result = await collect(
-    { allPublished: true, venueIds: ['venue:kesselhaus'] },
-    { ...f.services, registry: milestoneOneRegistry },
-  );
-  expect(result.exitCode).toBe(1);
-  expect(result.committed).toBe(false);
-  expect(f.fetch).not.toHaveBeenCalled();
-  expect(f.model).not.toHaveBeenCalled();
-  expect(await readFile(f.services.paths.masterPath)).toEqual(before);
-}, 30_000);

@@ -402,27 +402,7 @@ test('budget preflight refuses a multi-object restore before downloads or filesy
   assert.equal(f.store.reads.length, 0);
   await assert.rejects(readFile(join(dest, 'data/master.json')), /ENOENT/);
 });
-test('failed reads consume reservations; retries cannot escape budget and actual bytes stay distinct', async () => {
-  const b = new TransferBudget(10),
-    store = {
-      async get() {
-        throw Error('transport');
-      },
-    };
-  await assert.rejects(b.get(store, 'x', 6), /transport/);
-  await assert.rejects(b.get(store, 'x', 6), /budget/);
-  assert.deepEqual(b.summary(), {
-    maxBytes: 10,
-    reservedBytes: 6,
-    receivedBytes: 0,
-    attempts: 1,
-    failedAttempts: 1,
-    unknownBytesUpperBound: 6,
-    manifestCacheHits: 0,
-    cacheHits: 0,
-    cacheBytes: 0,
-    blobBytes: 0,
-  });
+test('a successful short read releases the unused byte reservation', async () => {
   const short = new TransferBudget(10);
   await short.get({ get: async () => ({ bytes: Buffer.from('ab') }) }, 'metadata', 10);
   assert.equal(short.summary().reservedBytes, 2);

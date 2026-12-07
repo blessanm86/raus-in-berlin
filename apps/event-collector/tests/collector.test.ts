@@ -1175,8 +1175,6 @@ it.each([
   { change: 'sparse' },
   { change: 'offsetting gains' },
   { change: 'below threshold' },
-  { change: 'scope mismatch' },
-  { change: 'missing latest report' },
 ])(
   'reviews first-run cross-version evidence without a count drop: $change',
   async ({ change, review, warning }) => {
@@ -1215,28 +1213,14 @@ it.each([
           ];
         } else {
           if (change === 'tickets' && i < 3) row.ticketUrls = [];
-          if (
-            i < 3 &&
-            [
-              'description',
-              'sparse',
-              'offsetting gains',
-              'scope mismatch',
-              'missing latest report',
-            ].includes(change)
-          )
+          if (i < 3 && ['description', 'sparse', 'offsetting gains'].includes(change))
             row.facts.description = null;
           if (change === 'below threshold' && i < 2) row.facts.description = null;
         }
       }
       return p;
     });
-    if (change === 'missing latest report')
-      expect((await collect({}, f.services)).summary.accepted).toBe(1);
-    const previous = await collect(
-      change === 'scope mismatch' ? { allPublished: true } : {},
-      f.services,
-    );
+    const previous = await collect({}, f.services);
     expect(previous.summary.accepted).toBe(1);
     f.at('2026-11-01T22:59:00Z');
     const target = ProviderRegistrySchema.parse({
@@ -1252,7 +1236,6 @@ it.each([
       });
     });
     f.services.registry = target;
-    if (change === 'missing latest report') await rm(previous.reportPath!);
     const next = await collect({}, f.services);
     const result = next.collection!.results[0]!;
     expect(result.sources[0]).toMatchObject({ adapterVersion: 'helper-change', status: 'success' });

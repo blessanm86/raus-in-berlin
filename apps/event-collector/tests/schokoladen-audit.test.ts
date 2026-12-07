@@ -64,27 +64,4 @@ describe('Schokoladen audited source contract (offline evidence, not adapter)', 
     for (const [index, page] of inventory.programmePages.entries())
       expect(page.next).toEqual(index < 7 ? [`?page=${index + 2}`] : []);
   });
-  it('keeps generic API time distinct from explicit doors/show/DJ evidence', () => {
-    expect(example(8019).detail.time).toBe('19:00');
-    expect(example(8019).html.fragments.join('')).toContain(
-      'doors 19:00 - show 20:00 - DJs after 22:00',
-    );
-    expect(example(8046).detail.subtitle).toBeNull();
-    for (const file of ['historical-time.html', 'wrapped-time.synthetic.html'])
-      expect(bytes(file).toString()).toContain('doors 19:00 - show 20:00 - DJs after 22:00');
-    expect(bytes('wrapped-time.synthetic.html').toString()).toContain(
-      '<div class="time-wrapper"><span>',
-    );
-  });
-  it('retains cancellation/pub context, move and postponed-unknown-date notes', () => {
-    expect(example(7942).feed.title).toContain('CANCELLED (Melanie Baker)');
-    expect(example(7942).feed.body).toContain('Die Kneipe ist ab 20:00');
-    expect(example(7882).feed.body).toContain('Verlegt vom 26.03. auf den 12.11.26');
-    expect(example(7622).feed.body).toContain('Wird wegen Krankheit verschoben - Infos folgen!');
-  });
-  it('distinguishes current sold-out title evidence from unrelated biography history', () => {
-    expect(example(8046).feed.title).toContain('(ausverkauft)');
-    expect(example(8036).feed.body).toContain('sold out headlines');
-    expect(example(8036).feed.title).not.toMatch(/sold.out|ausverkauft/i);
-  });
 });

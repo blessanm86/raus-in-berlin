@@ -2,19 +2,6 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { berlinToday, rangeBounds, rangeError, inRange, validDay } from '../src/lib/date-range.ts';
 
-test('six calendar months are inclusive and clamp end-of-month, including leap years', () => {
-  for (const [today, max] of [
-    ['2026-11-08', '2027-05-08'],
-    ['2026-08-31', '2027-02-28'],
-    ['2027-08-31', '2028-02-29'],
-    ['2028-02-29', '2028-08-29'],
-    ['2026-10-31', '2027-04-30'],
-  ]) {
-    assert.deepEqual(rangeBounds(today), { min: today, max });
-    assert.equal(rangeError({ from: today, to: max }, today), '');
-    assert.equal(rangeError({ from: max, to: max }, today), '');
-  }
-});
 test('range validation rejects missing, impossible, past, reversed and over-limit dates', () => {
   for (const [from, to] of [
     ['', '2026-11-08'],
@@ -24,7 +11,7 @@ test('range validation rejects missing, impossible, past, reversed and over-limi
     ['2026-11-10', '2026-11-09'],
     ['2026-11-08', '2027-05-09'],
   ])
-    assert(rangeError({ from, to }, '2026-11-08'));
+    assert(rangeError({ from, to }, '2026-11-08', '2027-05-08'));
   assert.equal(validDay('2026-02-29'), false);
   assert.equal(validDay('2028-02-29'), true);
 });
@@ -39,11 +26,6 @@ test('today is the actual Berlin calendar day across UTC midnight and DST', () =
   assert.equal(berlinToday(new Date('2026-07-01T22:30:00Z')), '2026-07-02');
   assert.equal(berlinToday(new Date('2026-10-25T00:30:00Z')), '2026-10-25');
   assert.equal(berlinToday(new Date('2026-10-25T01:30:00Z')), '2026-10-25');
-});
-test('a stale draft is rejected after the current day advances', () => {
-  const range = { from: '2026-11-08', to: '2026-11-09' };
-  assert.equal(rangeError(range, '2026-11-08'), '');
-  assert(rangeError(range, '2026-11-09'));
 });
 
 test('quick dates never include the past and retain inclusive 7/30-day periods', async () => {
@@ -61,7 +43,7 @@ test('quick dates never include the past and retain inclusive 7/30-day periods',
   assert.deepEqual(shortcutRange('month', '2026-10-18'), { from: '2026-10-18', to: '2026-11-16' });
 });
 
-test('an explicit published horizon replaces the prototype default without changing it', () => {
+test('the published horizon is inclusive, even beyond the reference year', () => {
   assert.deepEqual(rangeBounds('2026-11-17', '2030-12-28'), {
     min: '2026-11-17',
     max: '2030-12-28',
@@ -72,7 +54,6 @@ test('an explicit published horizon replaces the prototype default without chang
   );
   assert(rangeError({ from: '2030-12-29', to: '2030-12-29' }, '2026-11-17', '2030-12-28'));
   assert.throws(() => rangeBounds('2026-11-17', '2026-11-16'));
-  assert.equal(rangeBounds('2026-11-17').max, '2027-05-17');
 });
 
 test('tomorrow is a Berlin calendar-day shortcut across year and leap boundaries', async () => {

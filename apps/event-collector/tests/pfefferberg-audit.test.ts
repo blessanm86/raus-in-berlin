@@ -1,8 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
-import { parseDocument } from 'htmlparser2';
-import { textContent } from 'domutils';
 const base = new URL('./fixtures/pfefferberg-audit/', import.meta.url);
 const bytes = (name: string) => readFileSync(new URL(name, base));
 const hash = (body: Uint8Array) => createHash('sha256').update(body).digest('hex');
@@ -75,12 +73,6 @@ const context = JSON.parse(bytes('context.json').toString()) as {
   contexts: (Fragment & { kind: string })[];
 };
 const cards = inventory.calendars.flatMap((c) => c.cards);
-const detail = (id: string) => examples.details.find((d) => d.expected.occurrenceId === id)!;
-const script = (id: string) =>
-  textContent(
-    parseDocument(detail(id).fragments.find((f) => f.html.startsWith('<script'))!.html)
-      .children[0]!,
-  );
 describe('Pfefferberg official source audit evidence, not provider implementation', () => {
   it('pins all small fixtures and exact original fragments to retained provenance', () => {
     for (const [file, sha] of Object.entries(manifest.fixtureSHA256))
@@ -127,63 +119,6 @@ describe('Pfefferberg official source audit evidence, not provider implementatio
       expect(new URL(c.url).searchParams.getAll('eventdate_id')).toEqual([c.occurrenceId]);
       expect(c.id.split('-').slice(-2)).toEqual([c.productionId, c.occurrenceId]);
     }
-  });
-  it('does not use the final advertised month as an occurrence cutoff', () => {
-    for (const c of inventory.calendars) {
-      expect(c.monthSections).toHaveLength(8);
-      expect(c.monthSections.at(-1)!.id).toBe('month-switch-2027-5');
-      expect(
-        c.monthSections.at(-1)!.triggers.every((t) => t.href === null && Number(t.month) <= 5),
-      ).toBe(true);
-    }
-    const late = cards.find((c) => c.occurrenceId === '32252')!;
-    expect(late.localDate).toBe('2027-11-23');
-    expect(detail('32252').expected.selectedDateTexts).toEqual([
-      'Di, 23.11.2027 20:00 Uhr',
-      'Di, 23.11.2027 20:00 Uhr',
-    ]);
-  });
-  it('preserves distinct query-bearing performances despite identical canonical production URLs', () => {
-    const a = detail('27910'),
-      b = detail('31353');
-    expect(a.expected.productionId).toBe(b.expected.productionId);
-    expect(a.expected.canonicalProductionURL).toBe(b.expected.canonicalProductionURL);
-    expect(a.expected.localDate).toBe('2026-10-29');
-    expect(b.expected.localDate).toBe('2026-10-30');
-    expect(JSON.parse(script('27910')).startDate).toBe('2026-10-29T20:00:00+01:00');
-    expect(JSON.parse(script('31353')).startDate).toBe('2026-10-30T20:00:00+01:00');
-  });
-  it('keeps same-day Dinner performances separate by source occurrence ID and selected time', () => {
-    const a = detail('31343').expected,
-      b = detail('31344').expected;
-    expect(a.canonicalProductionURL).toBe(b.canonicalProductionURL);
-    expect(a.localDate).toBe(b.localDate);
-    expect(a.localTime).toBe('15:30');
-    expect(b.localTime).toBe('17:00');
-    expect(a.selectedDateTexts.every((t) => t.includes('15:30'))).toBe(true);
-    expect(b.selectedDateTexts.every((t) => t.includes('17:00'))).toBe(true);
-  });
-  it('retains strict malformed JSON diagnostics rather than applying string repair', () => {
-    expect(examples.details.filter((d) => d.expected.jsonValid)).toHaveLength(2);
-    expect(examples.details.filter((d) => !d.expected.jsonValid)).toHaveLength(9);
-    for (const d of examples.details) {
-      if (d.expected.jsonValid)
-        expect(() => JSON.parse(script(d.expected.occurrenceId))).not.toThrow();
-      else {
-        expect(d.expected.jsonError).toContain('Bad control character');
-        expect(() => JSON.parse(script(d.expected.occurrenceId))).toThrow();
-        expect(d.expected.selectedDateTexts).toHaveLength(2);
-      }
-    }
-  });
-  it('preserves current cancellation and sold-out labels over generic raw metadata tokens', () => {
-    expect(detail('32536').expected.statusLabels).toEqual(['+++ Abgesagt +++']);
-    expect(script('32536')).toContain('https://schema.org/EventScheduled');
-    expect(script('32536')).toContain('https://schema.org/InStock');
-    expect(cards.find((c) => c.occurrenceId === '32536')!.title).toContain('Abgesagt');
-    expect(detail('29935').expected.statusLabels).toEqual(['+++ Ausverkauft +++']);
-    expect(script('29935')).toContain('https://schema.org/InStock');
-    expect(cards.filter((c) => /Abgesagt/i.test(c.title))).toHaveLength(2);
   });
   it('matches all27 printed November performances and seven dated adverts to existing HTML rows', () => {
     expect(pdf.novemberTableRows).toHaveLength(27);

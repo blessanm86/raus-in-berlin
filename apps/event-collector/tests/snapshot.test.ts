@@ -262,9 +262,6 @@ describe('public snapshot boundary', () => {
   it('CLI uses explicit paths/clock, sanitized failure output and exits with input errors', async () => {
     const { input, output } = await fixture();
     await writeFile(input, stableJson(master()));
-    expect(
-      await snapshotMain(['--master', input, '--output', output, '--now', '2026-10-25T12:00:00Z']),
-    ).toBe(0);
     const processResult = spawnSync(
       process.execPath,
       [

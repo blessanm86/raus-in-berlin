@@ -159,23 +159,6 @@ it('preserves the reviewed Heimathafen provider and replays real collect/master/
     'private source outage',
   );
 });
-it('dry-run leaves master/runs/cache/ledger untouched while ignored capture evidence remains retained', async () => {
-  const f = await fixture();
-  const result = await collect({ allPublished: true, dryRun: true }, f.services);
-  expect(result.committed).toBe(false);
-  expect(
-    result.summary.accepted,
-    JSON.stringify(
-      result.collection?.results.map((p) => ({
-        reasons: p.reasons.map((d) => d.code),
-        sources: p.sources.map((s) => s.diagnostics.map((d) => d.code)),
-      })),
-    ),
-  ).toBe(1);
-  expect(result.reportPath).toBeNull();
-  expect(await readdir(f.directory)).toEqual(['captures']);
-  expect(result.summary.modelNeeded).toBeGreaterThan(0);
-});
 it('source failure preserves accepted facts/identities and cannot become silent empty coverage', async () => {
   let fail = false;
   const f = await fixture({ fail: () => fail });

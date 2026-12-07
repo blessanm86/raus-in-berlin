@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { snapshotToCatalogue, berlinDate, STALE_AFTER_MS } from '../src/lib/public-events.ts';
+import { snapshotToCatalogue, berlinDate } from '../src/lib/public-events.ts';
 import { emptyFilters, matchesFilters } from '../src/lib/filter-state.ts';
 import { filterRow, programmeRecords } from '../src/lib/programme-delivery.ts';
 const retained = JSON.parse(
@@ -222,7 +222,7 @@ test('undated notices remain separate from dated events and retain literal sourc
   assert(m.notices[0].text[0].includes('<script>test</script>'));
 });
 
-test('genuine empty, degraded, stale and future-dated snapshots are distinct from parse failure', () => {
+test('genuine empty, degraded and future-dated snapshots are distinct from parse failure', () => {
   const d = withEvents([]);
   const m = snapshotToCatalogue(d, now);
   assert.equal(m.events.length, 0);
@@ -230,8 +230,6 @@ test('genuine empty, degraded, stale and future-dated snapshots are distinct fro
   d.coverage[0].health = 'degraded';
   d.coverage[0].sources[0].scopeComplete = false;
   assert.equal(snapshotToCatalogue(d, now).publication.covered, 0);
-  const later = new Date(Date.parse(d.generatedAt) + STALE_AFTER_MS + 1).toISOString();
-  assert(snapshotToCatalogue(d, later).publication.stale);
   assert(snapshotToCatalogue(d, '2026-11-08T12:00:00.000Z').publication.futureDated);
   assert.throws(() => snapshotToCatalogue({}, now), /Invalid public event snapshot/);
 });

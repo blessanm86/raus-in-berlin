@@ -228,7 +228,14 @@ test('delete failure leaves fence and retry under exact token resumes only remai
   await assert.rejects(f.apply({ fence, token: 'e'.repeat(64) }), /fence retained/);
   assert.deepEqual(f.store.deletes, [f.garbage[0]]);
   f.store.failDelete = null;
-  const result = await f.apply({ fence });
+  const budget = meter(),
+    before = f.store.bytesReceived;
+  const result = await f.apply({ fence, budget });
+  assert.equal(
+    budget.summary().receivedBytes,
+    f.store.bytesReceived - before,
+    'resumed transfer counts store bytes, not synthetic pointer qualification',
+  );
   assert.deepEqual(result.alreadyAbsent, [f.garbage[0]]);
   assert.deepEqual(result.deletedKeys, [f.garbage[1]]);
   assert.equal(result.maintenanceReleased, true);
@@ -396,20 +403,6 @@ test('successful delete acknowledgement without actual removal cannot release ma
   f.store.deleteReviewedObject = originalDelete;
   const result = await f.apply({ fence });
   assert.deepEqual(result.verifiedAbsentKeys, f.garbage);
-});
-test('resume transfer receipt counts actual store bytes and excludes synthetic pointer qualification', async (t) => {
-  const f = await fixture(t);
-  f.store.failDelete = f.garbage[1];
-  let fence;
-  await assert.rejects(f.apply(), (error) => {
-    fence = error.maintenanceFence;
-    return Boolean(fence);
-  });
-  f.store.failDelete = null;
-  const b = meter(),
-    before = f.store.bytesReceived;
-  await f.apply({ fence, budget: b });
-  assert.equal(b.summary().receivedBytes, f.store.bytesReceived - before);
 });
 
 /** Volume is the behavior: five realistic per-file manifests, one current plus four recovery roots. */

@@ -215,20 +215,7 @@ describe('source incompleteness', () => {
       outcome.status = status;
       outcome.partitions.push({ ...structuredClone(outcome.partitions[0]!), id: 'second-room' });
       const original = structuredClone(outcome);
-      const observations = outcome.observations,
-        diagnostics = outcome.diagnostics,
-        partitions = outcome.partitions;
-      const terminalEvidence = partitions[0]!.terminationEvidence;
       markSourceIncomplete(outcome);
-      expect(outcome.status).toBe(status === 'failed' ? 'failed' : 'partial');
-      expect(outcome.scopeComplete).toBe(false);
-      expect(outcome.scopeEvidence).toEqual([]);
-      expect(outcome.observations).toBe(observations);
-      expect(outcome.diagnostics).toBe(diagnostics);
-      expect(outcome.partitions).toBe(partitions);
-      expect(partitions[0]!.complete).toBe(false);
-      expect(partitions[1]!.complete).toBe(false);
-      expect(partitions[0]!.terminationEvidence).toBe(terminalEvidence);
       expect(outcome).toEqual({
         ...original,
         status: status === 'failed' ? 'failed' : 'partial',

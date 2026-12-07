@@ -334,20 +334,6 @@ describe('Columbiahalle exact required-field source projections', () => {
     expect(r.outcome.observations).toHaveLength(12);
     expect(row(r.outcome, '9766').eventUrl).toBe(EN + '#event_9766');
   });
-  it('retains accepted Columbiahalle in the historical ten and current defaults', async () => {
-    const { productionRegistry } = await import('../src/venues/registry.js');
-    expect(
-      productionRegistry.providers.some((p) => p.id === columbiahalleAdapter.definition.id),
-    ).toBe(true);
-    const { milestoneTwoCandidateRegistry } =
-      await import('../src/venues/milestone-two-candidate.js');
-    expect(milestoneTwoCandidateRegistry.providers).toHaveLength(10);
-    expect(
-      milestoneTwoCandidateRegistry.providers.some(
-        (p) => p.id === columbiahalleAdapter.definition.id,
-      ),
-    ).toBe(true);
-  });
 });
 describe('Columbiahalle controlled incomplete boundaries', () => {
   it.each([

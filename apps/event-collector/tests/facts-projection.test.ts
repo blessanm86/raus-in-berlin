@@ -8,10 +8,6 @@ import {
   type EventFacts,
 } from '@raus-in-berlin/events';
 import { factsWithoutNoticeEvidence } from '../src/events/facts-projection.js';
-import { semanticFacts as badehaus } from '../src/venues/badehaus/normalize.js';
-import { semanticFacts as cassiopeia } from '../src/venues/cassiopeia/normalize.js';
-import { semanticFacts as pfefferberg } from '../src/venues/pfefferberg-theater/normalize.js';
-import { semanticFacts as tempodrom } from '../src/venues/tempodrom/normalize.js';
 
 const facts: EventFacts = {
   kind: 'notice',
@@ -50,26 +46,11 @@ const fingerprint = (value: EventFacts) =>
     .digest('hex');
 
 describe('provenance-free facts projection', () => {
-  it.each([
-    ['shared', factsWithoutNoticeEvidence],
-    ['Badehaus', badehaus],
-    ['Cassiopeia', cassiopeia],
-    ['Pfefferberg', pfefferberg],
-    ['Tempodrom', tempodrom],
-  ] as const)(
-    '%s preserves literal serialization shape/order and leaves source evidence intact',
-    (_name, project) => {
-      const before = JSON.stringify(facts),
-        result = project(facts);
-      expect(JSON.stringify(result)).toBe(expected);
-      expect(JSON.stringify(facts)).toBe(before);
-      expect(result).not.toBe(facts);
-      expect(result.notices).not.toBe(facts.notices);
-      expect(result.notices[0]).not.toBe(facts.notices[0]);
-      expect(result.notices[0]).not.toHaveProperty('evidence');
-      expect(facts.notices[0]!.evidence[0]!.runId).toBe('run:first');
-    },
-  );
+  it('preserves the serialized facts and leaves source evidence intact', () => {
+    const before = JSON.stringify(facts);
+    expect(JSON.stringify(factsWithoutNoticeEvidence(facts))).toBe(expected);
+    expect(JSON.stringify(facts)).toBe(before);
+  });
   it('ignores only notice provenance while retaining semantic text/identity/schedule context', () => {
     const next = structuredClone(facts);
     Object.assign(next.notices[0]!.evidence[0]!, {

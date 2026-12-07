@@ -182,7 +182,7 @@ it('triages every non-parser cause away before credentials/isolation', async () 
   expect(fetcher).not.toHaveBeenCalled();
 });
 it('blocks missing credentials, expired authorization, cancellation and unavailable isolation', async () => {
-  const { options, fetcher, request } = await fixture();
+  const { options, fetcher } = await fixture();
   expect((await orchestrateGeneration({ ...options, apiKey: '' })).report.code).toBe(
     'credentials-required',
   );
@@ -195,7 +195,6 @@ it('blocks missing credentials, expired authorization, cancellation and unavaila
   ).toBe('cancelled');
   expect((await orchestrateGeneration(options)).report.code).toBe('isolation-unavailable');
   expect(fetcher).not.toHaveBeenCalled();
-  expect(request.operation).toBe('parser-repair');
 });
 it('requires simulation fetcher and refuses custom live transport or other model/provider', async () => {
   const { options, request, fetcher } = await fixture();

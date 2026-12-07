@@ -447,34 +447,6 @@ describe('Crawlee graph and acceptance gates (offline)', () => {
     expect(codes(boundary)).toContain('field-regression-description');
     expect(codes(boundary)).not.toContain('count-drop-review');
   });
-  it('reviews required status/notice loss even when optional ticket URLs also disappear', async () => {
-    const old = observation(1, 'old');
-    old.facts.lifecycle = 'cancelled';
-    old.facts.availability = 'sold_out';
-    old.ticketUrls = ['https://tickets.invalid/1'];
-    old.facts.notices = [
-      {
-        kind: 'cancellation',
-        text: 'Cancelled',
-        priorSchedule: null,
-        priorLocationIds: [],
-        replacementOccurrenceId: null,
-        evidence: old.evidence,
-      },
-    ];
-    const previous = (
-      await run({ '/programme?month=1': { body: 'old', parsed: page({ observations: [old] }) } })
-    ).outcome;
-    const current = observation(1, 'new');
-    const changed = (
-      await run(
-        { '/programme?month=1': { body: 'new', parsed: page({ observations: [current] }) } },
-        { previous },
-      )
-    ).outcome;
-    expect(codes(changed)).toContain('critical-field-loss-review');
-    expect(changed.status).not.toBe('success');
-  });
   it('accepts optional ticket-only loss with unchanged occurrence identity and required event facts', async () => {
     const old = observation(1, 'ticket-before');
     old.ticketUrls = ['https://tickets.invalid/optional'];

@@ -36,7 +36,7 @@ export const SONNET_PROVIDER = 'Anthropic';
 const heads: ClassificationHead[] = ['eventTypes', 'musicGenres'];
 const head = z.enum(heads);
 const excerpt = NonEmptyTextSchema;
-export const SimplifiedClassificationSchema = z
+const SimplifiedClassificationSchema = z
   .strictObject({
     schemaVersion: z.literal(1),
     eventTypes: z.array(z.strictObject({ id: EventTypeSchema, evidence: z.array(excerpt).min(1) })),

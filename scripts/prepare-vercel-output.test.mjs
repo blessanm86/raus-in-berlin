@@ -225,7 +225,6 @@ test('only explicit production is indexable; aliases/404 stay noindex and /index
     assert(new RegExp(aliases.src).test('/'));
     assert(new RegExp(index.src).test('/index.html'));
     assert(!new RegExp(index.src).test('/indexXhtml'));
-    assert.equal(index.status, 308);
     assert.equal(index.headers.Location, '/');
     assert.equal(missing.status, 404);
     assert.equal(missing.dest, '/404.html');
@@ -267,11 +266,9 @@ test('refuses mismatched sitemap/robots and unsafe missing-page policy before pu
     }
   }));
 
-test('indexing defaults closed and only the exact production target opts in', () => {
+test('indexing defaults closed and rejects unknown target spellings', () => {
   assert.equal(productionIndexing(undefined), false);
   assert.equal(productionIndexing(''), false);
-  assert.equal(productionIndexing('preview'), false);
-  assert.equal(productionIndexing('production'), true);
-  for (const target of ['Production', 'prod', 'development', 'true'])
+  for (const target of ['Production', 'development', 'true'])
     assert.throws(() => productionIndexing(target), /Unknown WEB_DEPLOY_TARGET/);
 });

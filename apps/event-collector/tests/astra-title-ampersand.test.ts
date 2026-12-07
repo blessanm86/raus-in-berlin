@@ -71,13 +71,6 @@ describe('Astra source-encoded ampersand comparison', () => {
     });
     expect(o.facts.schedule.doors?.localTime).toBe('19:00');
   });
-  it('keeps already matching plain metadata semantically identical', () => {
-    const a = read(),
-      b = read(rename('BRIAN FALLON & THE PAINKILLERS'));
-    expect(a.id).toBe(b.id);
-    expect(a.facts).toEqual(b.facts);
-    expect(a.payloadHash).toBe(b.payloadHash);
-  });
   it('maps both proven forms simultaneously in a controlled synthetic title', () => {
     const body = html.replaceAll('BRIAN FALLON &amp; THE PAINKILLERS', 'A&#39; &amp; B'),
       card = f.card.html.replaceAll('BRIAN FALLON &amp; THE PAINKILLERS', 'A&#39; &amp; B');
@@ -99,21 +92,4 @@ describe('Astra source-encoded ampersand comparison', () => {
   ])('rejects unsupported/mismatching name%s', (name) =>
     expect(() => read(rename(name))).toThrow('structured-identity-mismatch'),
   );
-  it('retains date disagreement rejection', () =>
-    expect(() => read(html.replace('2026-11-04T20:00', '2026-11-05T20:00'))).toThrow(
-      'listing-detail-date-mismatch',
-    ));
-  it('retains selected URL disagreement rejection', () =>
-    expect(() =>
-      read(
-        html.replace(
-          '"url" : "' + f.originalDetail.url + '"',
-          '"url" : "https://www.astra-berlin.de/events/other"',
-        ),
-      ),
-    ).toThrow('structured-identity-mismatch'));
-  it('never repairs invalid JSON', () =>
-    expect(() => read(html.replace('"@context"', 'invalid "@context"'))).toThrow(
-      'invalid-selected-structured-json',
-    ));
 });

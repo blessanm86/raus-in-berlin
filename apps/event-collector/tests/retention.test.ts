@@ -320,7 +320,6 @@ describe('upcoming production retention', () => {
     const original = base();
     const plan = pruneMaster(original, '2026-11-19T12:00:00Z');
     expect(plan.master.occurrences).toEqual([]);
-    expect(pruneMaster(original, '2026-11-19T12:00:00Z').master.occurrences).toEqual([]);
     expect(stableJson(pruneMaster(plan.master, '2026-11-19T12:00:00Z').master)).toBe(
       stableJson(plan.master),
     );

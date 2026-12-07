@@ -178,10 +178,6 @@ const reused = (runs, jobs = fullJobs, t = tree) => {
   return lanes(r);
 };
 
-test('an identical tree that passed every lane in a PR reuses browser, node and tooling', () => {
-  assert.deepEqual(reused([run()]), ['browser', 'node', 'tooling']);
-});
-
 test('only lanes that actually ran and passed in that PR run are reused', () => {
   const collectorOnly = [
     job('Browser checks', 'skipped'),

@@ -2,29 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { attr, cls, createHtmlReaders, parseHtmlBytes, tag } from '../src/parsing/html.js';
 import * as columbia from '../src/venues/columbiahalle/html.js';
 import * as tempodrom from '../src/venues/tempodrom/html.js';
-import * as comedy from '../src/venues/comedy-cafe-berlin/html.js';
 import * as pfefferberg from '../src/venues/pfefferberg-theater/html.js';
 import { structured } from '../src/venues/tempodrom/normalize.js';
 
 const bytes = (html: string) => new TextEncoder().encode(html);
 
 describe('shared DOM mechanics with explicit provider policy', () => {
-  it.each([
-    ['Columbiahalle', columbia],
-    ['Tempodrom', tempodrom],
-    ['Comedy Café', comedy],
-  ] as const)(
-    '%s keeps table/block boundaries, entities and inline strong text',
-    (_name, reader) => {
-      const doc = reader.document(
-        bytes(
-          '<article>A<strong>B</strong>C<br>D<table><tr><td>E</td><td>F &amp; G</td></tr></table><p>H</p></article>',
-        ),
-      );
-      expect(reader.clean(doc)).toBe('ABC D E F & G H');
-      expect(reader.find(doc, (n) => tag(n, 'td')).map(reader.clean)).toEqual(['E', 'F & G']);
-    },
-  );
+  it('keeps table/block boundaries, entities and inline strong text', () => {
+    const doc = columbia.document(
+      bytes(
+        '<article>A<strong>B</strong>C<br>D<table><tr><td>E</td><td>F &amp; G</td></tr></table><p>H</p></article>',
+      ),
+    );
+    expect(columbia.clean(doc)).toBe('ABC D E F & G H');
+    expect(columbia.find(doc, (n) => tag(n, 'td')).map(columbia.clean)).toEqual(['E', 'F & G']);
+  });
   it('honors hidden ancestors, mixed-case ARIA, templates and class tokens', () => {
     const doc = columbia.document(
       bytes(

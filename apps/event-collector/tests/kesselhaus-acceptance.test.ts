@@ -169,11 +169,3 @@ it('source outage, malformed target query and a shared cap preserve previously a
     expect(JSON.parse(await readFile(result.reportPath!, 'utf8')).attempts).toEqual([]);
   }
 }, 15000);
-it('dry-run proposes scoped held-out facts while writing only ignored-style capture evidence', async () => {
-  const f = await fixture(),
-    result = await collect({ ...request, dryRun: true }, f.services);
-  expect(result.summary.accepted).toBe(1);
-  expect(result.committed).toBe(false);
-  expect(result.reportPath).toBeNull();
-  expect(await readdir(f.directory)).toEqual(['captures']);
-});

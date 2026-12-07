@@ -1584,7 +1584,7 @@ test('hosted stale approval can refresh only a proven aggregate fingerprint with
 });
 
 test('full runs open one issue per condition, comment on repeats and close at affirmative clearance', async () => {
-  const { records, sync } = harness();
+  const { reads, records, sync } = harness();
   const failure = {
     summary: null,
     collect: 'failure',
@@ -1622,7 +1622,18 @@ test('full runs open one issue per condition, comment on repeats and close at af
     ['open', 'closed', 'open'],
   );
   assert.match(records[0].comments[1].body, /Failed job: `deploy-blob`/);
-  assert.deepEqual(await sync({ runId: 104, summary: recovered }), []);
+  const siteReads = reads.site;
+  assert.deepEqual(
+    await sync({
+      runId: 104,
+      summary: recovered,
+      publish: 'true',
+      publishedAt: failure.publishedAt,
+    }),
+    [],
+  );
+  assert.equal(reads.site, siteReads, 'a successful dispatch does not read the old homepage');
+  assert.equal(records.length, 3);
   assert.equal(records[0].state, 'closed');
   assert.match(records[0].comments[2].body, /Collection and deployment dispatch both succeeded/);
   assert.deepEqual(await sync({ ...failure, runId: 105 }), []);
@@ -2063,20 +2074,6 @@ test('interruption before adoption pointer CAS preserves the prior recoverable c
   assert.deepEqual(f.calls, []);
   assert.equal(f.fetch.mock.callCount(), 0);
   assert.equal(f.log.mock.callCount(), 0);
-});
-
-test('a dispatched Blob publication never checks the previous homepage for stale data', async () => {
-  const { records, reads, sync } = harness();
-  assert.deepEqual(
-    await sync({
-      summary: summaryOf(),
-      publish: 'true',
-      publishedAt: '2026-11-25T12:00:00Z',
-    }),
-    [],
-  );
-  assert.equal(reads.site, 0);
-  assert.deepEqual(records, []);
 });
 
 test('a single Blob HTTP 503 recovers, while 404 and persistent failures are bounded', async (t) => {

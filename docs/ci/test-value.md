@@ -323,3 +323,20 @@ Main run 47530903809 reproduced the empty output from a skipped Vercel credentia
 ## BLE-455: per-venue admission metadata
 
 The admission suite checks an exact metadata migration and a split-layout install. Dropped evidence, an edited parser, changed activation during migration, an incorrect file owner, and missing replay each fail at the admission boundary. The legacy entry writer and registry activation fixtures exercise the new paths without changing their expected outcomes. The recollect suite verifies that catalog-only moves do not schedule collection and retains a passing package-change dispatch control. No CI lane or required replay is removed.
+
+## Offline unit-test pruning audit
+
+Audited against `35d312bfb3d2f5e273997226c7fc1ec1843576d4`. Removed 76 of 2,637 cases (2.9%) across the four affected suites: collector 2,154 → 2,088, web 48 → 45, events 108 → 104, and Node scripts/evals 327 → 324. The collector cuts remove repeated acceptance setup, shared Astra parser and schema probes, fixture-only audits, and duplicated core contracts. Other cuts remove import and broad fixture smoke tests already covered through those entry points, assertions masked by another invalid input or by setup, unused prototype coverage, and repeated checkpoint, incident and lane-selection setup. Distinct assertions travel with the retained behavior, not the removed fixture. Test/support code lost 792 lines and gained 61; four lines of implementation-facing test seams were removed or made private, with no runtime or public API change.
+
+The 20% target was not a deletion quota. Similar-looking cases at venue replay, storage, provider transport and policy boundaries frequently differ in the failure they detect. Retained controls include real venue payloads and negative layouts, source provenance and lost-change-notice vetoes, exact admission/replay, checkpoint CAS and interrupted GC, runtime isolation, and browser focus/layout and axe checks. No fixture, required replay file or CI gate was removed. Eight retained assertions passed before and after temporary fault injection and failed with the intended fault: dry-run reporting, registry mismatch, parser date agreement, notice-loss veto, baseline scope, resumed GC byte accounting, lane reuse, and staleness at the exact boundary.
+
+| Suite | Line coverage | Branch coverage | Function coverage |
+| --- | ---: | ---: | ---: |
+| Collector (V8) | 83.82% → 83.80% | 77.69% → 77.68% | 87.79% → 87.79% |
+| Web unit (Node) | 82.96% → 81.58% | 92.63% → 91.91% | 90.53% → 90.53% |
+| Events (V8, remapped from compiled JavaScript) | 82.61% → 82.61% | 76.25% → 76.25% | 76.00% → 76.00% |
+| Node scripts/evals (Node, Docker suite excluded) | 88.50% → 88.50% | 88.14% → 88.17% | 91.72% → 91.72% |
+
+Only two source files dropped more than two percentage points in any reported metric. Web `date-range.ts` lost coverage of the obsolete six-month fallback (lines 95.19% → 84.62%, branches 98.00% → 93.62%); every UI caller supplies a maximum, and the explicit cap and Berlin-date behavior remain covered. Collector `snapshot/cli.ts` lost one source-instrumented line (75.00% → 66.66%) and one statement (69.23% → 61.53%): the compiled CLI is now solely responsible for writing the successful output. Calling the source entry point first could mask a compiled command that exits successfully without writing anything. Exit code, clock, actual output, and sanitized failure remain checked. Aggregate coverage does not prove equivalent protection.
+
+The collector's matched coverage runs each had one unchanged skip and one timeout (the 4,097-date commit case, which passed in isolation on each tree). Nine timeouts in the initial default-concurrency baseline also passed on focused baseline reruns. The events, web units and Node script/eval runs passed on both trees, as did the 20 production browser journeys, 12 isolated Docker cases and 66 pinned-toolchain Python tests. After pruning, all 252 Storybook accessibility checks, the production web build and HTML verification, and all three package typechecks passed. These are local results; hosted timing and exact-head CI were not measured.
