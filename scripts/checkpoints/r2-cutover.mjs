@@ -112,6 +112,31 @@ export async function copyVerifiedInventory(source, destination, { preflightOnly
   return { verifiedObjects: files.length, verifiedBytes: bytes };
 }
 
+function r2CredentialShapes(env) {
+  const expected = {
+    R2_ACCOUNT_ID: '4ff4613caf042a30f39c723e45e82709',
+    R2_BUCKET: 'raus-in-berlin-collector',
+    R2_ACCESS_KEY_ID: null,
+    R2_SECRET_ACCESS_KEY: null,
+  };
+  return Object.fromEntries(
+    Object.entries(expected).map(([name, confirmed]) => {
+      const value = env[name] ?? '';
+      return [
+        name,
+        {
+          length: value.length,
+          lowercaseHex: value.length > 0 && !/[^a-f0-9]/.test(value),
+          hasWhitespace: /\s/.test(value),
+          hasQuotes: /['"]/.test(value),
+          hasHttps: value.includes('https://'),
+          ...(confirmed === null ? {} : { matchesConfirmed: value === confirmed }),
+        },
+      ];
+    }),
+  );
+}
+
 export function r2RequestFailure(error) {
   const httpStatus = error?.$metadata?.httpStatusCode;
   const message = typeof error?.message === 'string' ? error.message : '';
@@ -158,6 +183,8 @@ if (import.meta.main) {
   let destination, client, requestFailure;
   const preflightOnly = process.env.R2_PREFLIGHT_ONLY === 'true';
   try {
+    if (preflightOnly)
+      console.log('R2 credential shapes:', JSON.stringify(r2CredentialShapes(process.env)));
     client = r2Client();
     destination = privateR2Store({
       client: {

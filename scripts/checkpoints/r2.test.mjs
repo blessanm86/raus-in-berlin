@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 import { copyVerifiedInventory, r2RequestFailure } from './r2-cutover.mjs';
 import { privateR2Store, r2Client } from './r2.mjs';
@@ -11,6 +13,59 @@ const serviceError = (httpStatusCode) =>
 const json = (value) => Buffer.from(JSON.stringify(value) + '\n');
 const checkpoint = 'collector/v2/latest.json';
 const publication = 'public-programme/v1/latest.json';
+
+test('read-only preflight reports shape before validation without logging credential values', () => {
+  const result = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL('./r2-cutover.mjs', import.meta.url))],
+    {
+      encoding: 'utf8',
+      env: {
+        R2_PREFLIGHT_ONLY: 'true',
+        R2_ACCOUNT_ID: 'aabbcc\n',
+        R2_BUCKET: 'raus-in-berlin-collector',
+        R2_ACCESS_KEY_ID: '0123abcdef',
+        R2_SECRET_ACCESS_KEY: '"https://fake.example"',
+      },
+    },
+  );
+  assert.equal(result.status, 1);
+  const prefix = 'R2 credential shapes: ';
+  assert.ok(result.stdout.startsWith(prefix));
+  assert.deepEqual(JSON.parse(result.stdout.slice(prefix.length)), {
+    R2_ACCOUNT_ID: {
+      length: 7,
+      lowercaseHex: false,
+      hasWhitespace: true,
+      hasQuotes: false,
+      hasHttps: false,
+      matchesConfirmed: false,
+    },
+    R2_BUCKET: {
+      length: 24,
+      lowercaseHex: false,
+      hasWhitespace: false,
+      hasQuotes: false,
+      hasHttps: false,
+      matchesConfirmed: true,
+    },
+    R2_ACCESS_KEY_ID: {
+      length: 10,
+      lowercaseHex: true,
+      hasWhitespace: false,
+      hasQuotes: false,
+      hasHttps: false,
+    },
+    R2_SECRET_ACCESS_KEY: {
+      length: 22,
+      lowercaseHex: false,
+      hasWhitespace: false,
+      hasQuotes: true,
+      hasHttps: true,
+    },
+  });
+  assert.equal(result.stderr, 'R2 cutover qualification failed; live backend unchanged\n');
+});
 
 test('endpoint diagnostics choose the exact account hosts without emitting provider error text', async () => {
   const account = 'a'.repeat(32);
