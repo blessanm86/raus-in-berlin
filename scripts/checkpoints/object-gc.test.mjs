@@ -413,7 +413,7 @@ test('resume transfer receipt counts actual store bytes and excludes synthetic p
 });
 
 /** Volume is the behavior: five realistic per-file manifests, one current plus four recovery roots. */
-function largeManifestStore() {
+function largeManifestStore(captureCount = 6000) {
   const blobs = new Map(),
     reads = [],
     puts = [],
@@ -428,7 +428,7 @@ function largeManifestStore() {
     blobs.set(key, { bytes: zipped, etag: String(++etag), uploadedAt: old });
     return { key, sha256: hash, size: zipped.length, decodedSize: bytes.length };
   };
-  const captures = Array.from({ length: 6000 }, (_, i) =>
+  const captures = Array.from({ length: captureCount }, (_, i) =>
       Buffer.from(`case-${String(i).padStart(6, '0')}`),
     ),
     pack = object(Buffer.concat(captures));
@@ -587,9 +587,9 @@ test('manual GC qualifies five ~2.5MB manifests under 16MiB; no-cache control fa
     }),
   );
 });
-test('collection-shaped save, cold checks, measured-weight payload accounting and GC qualify under 64MiB', async (t) => {
-  const store = largeManifestStore(),
-    b = new TransferBudget(64 * 1024 ** 2),
+test('cold collection save and GC can exceed the old 64 MiB cap even with manifest reuse', async (t) => {
+  const store = largeManifestStore(24000),
+    b = new TransferBudget(128 * 1024 ** 2),
     latest = await readLatestObjects(store, { budget: b });
   const parent = await mkdtemp(join(tmpdir(), 'large-collection-budget-'));
   t.after(() => rm(parent, { recursive: true, force: true }));
@@ -677,7 +677,7 @@ test('collection-shaped save, cold checks, measured-weight payload accounting an
   assert.equal(b.summary().receivedBytes, store.receivedBytes);
   assert.equal(b.summary().attempts, store.reads.length);
   assert(b.summary().manifestCacheHits >= 10);
-  assert(b.summary().receivedBytes < 64 * 1024 ** 2);
+  assert(b.summary().receivedBytes > 64 * 1024 ** 2);
   for (const descriptor of [...store.descriptors, saved.pointer.manifest])
     assert(
       store.reads.filter((r) => r.key === descriptor.key).length <= 1,

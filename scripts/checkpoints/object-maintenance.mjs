@@ -24,8 +24,9 @@ export async function runMaintenance(env = process.env) {
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const output = join(resolve(env.RUNNER_TEMP), 'storage-maintenance');
   await mkdir(output, { mode: 0o700 });
+  // Cold GC can read five manifests at up to 16 MiB each, plus fencing reads.
   const budget = new TransferBudget(
-    (mode.startsWith('migration-') ? 512 : mode === 'evidence-export' ? 32 : 64) * 1024 ** 2,
+    (mode.startsWith('migration-') ? 512 : mode === 'evidence-export' ? 32 : 96) * 1024 ** 2,
   );
   // The pinned SDK performs one GET per call. Disable SDK control-API retries too.
   process.env.VERCEL_BLOB_RETRIES = '0';
