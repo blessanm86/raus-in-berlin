@@ -1,0 +1,1762 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "runId": "run:festsaal-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "[{\"date\":\"01.2027\"},{\"date\":\"12.2026\"}]",
+          "captureHash": "fbebbabc423e7f04d09596d5bbc2384adb982a85815c470100f0f96b2cd61850",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":1},\"items\":[{\"id\":659,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Herrenmagazin\",\"date\":\"2026-12-09\",\"url\":\"/de/programm/herrenmagazin-26/\",\"start\":\"20:00:00\",\"doors\":\"19:00:00\",\"location\":{\"title\":\"Festsaal\"}}]}",
+          "captureHash": "1482ffda159afaefe0b5110655b41a612516aa2fed5f95851f9cbf07453c05b4",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":2},\"items\":[{\"id\":904,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"DARK NIGHTS\",\"date\":\"2027-01-29\",\"url\":\"/de/programm/dark-nights-29-01-2027/\",\"location\":{\"title\":\"Festsaal\"},\"changed_text\":\"Aufgrund von Krankheit musste das Konzert leider abgesagt werden.\"},{\"id\":905,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"DARK NIGHTS\",\"date\":\"2027-01-30\",\"location\":{\"title\":\"Festsaal\"}}]}",
+          "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "adapterVersion": "festsaal-kreuzberg-programme-v1",
+      "runId": "run:festsaal-training",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:festsaal-kreuzberg-programme",
+          "runId": "run:festsaal-training",
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+          "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+          "locator": "items:2027-01",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:festsaal-kreuzberg"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-training",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+              "locator": "items:2027-01",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:festsaal-kreuzberg-programme",
+                  "runId": "run:festsaal-training",
+                  "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                  "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+                  "locator": "event:905",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b9677e5ca63512f7eec92fa010f852283e1cacfc790712ab052b00a253f9b287",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:659",
+            "nativePerformanceId": "659",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/herrenmagazin-26/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Herrenmagazin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-training",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "captureHash": "1482ffda159afaefe0b5110655b41a612516aa2fed5f95851f9cbf07453c05b4",
+              "locator": "event:659",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "bfe629695a3d617ee40baad54e1627388248cb0d165ab41d0451c1453b2145c8",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:33e2dca25231adab1cc4403b4f0c1a7f0e50541a8512cdae42286a32ba45bfc1",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:904",
+            "nativePerformanceId": "904",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/dark-nights-29-01-2027/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "DARK NIGHTS",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-29",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-29"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-training",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+              "locator": "event:904",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8616e8f173e38f568e1aa88d16ae2c12b8411a93626aa5382e2d088a80e8d016",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:02655ff3977d708a33f893361680fb353209d1ae3254ab92499b5a42cf4b73fb",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:905",
+            "nativePerformanceId": "905",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "DARK NIGHTS",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-30",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-30"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-training",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+              "locator": "event:905",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "55ef615b4c3b4742b3b5cf8e5c4165e02dbebaf957154985d2d70fcd86528d91",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-training",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+              "locator": "event:905",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "runId": "run:festsaal-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-03-05",
+        "to": "2027-09-06"
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "[{\"date\":\"12.2026\"},{\"date\":\"03.2027\"},{\"date\":\"06.2027\"},{\"date\":\"09.2027\"},{\"date\":\"10.2027\"}]",
+          "captureHash": "143d56cc260a3183ab9700219febfbb97b528002a3ef12eb25ed65182e80f32b",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":5},\"items\":[{\"id\":501,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Earlier than scope\",\"date\":\"2027-03-04\",\"location\":{\"title\":\"Festsaal\"}},{\"id\":733,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Karate Andi\",\"date\":\"2026-04-10\",\"url\":\"/de/programm/karate-andi/\",\"moved\":true,\"status\":\"moved_date\",\"changed_date\":\"2027-03-05\",\"start\":\"21:00:00\",\"changed_start\":\"20:15:00\",\"doors\":\"19:00:00\",\"changed_doors\":\"18:30:00\",\"location\":{\"title\":\"Festsaal\"}},{\"id\":502,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Impossible date\",\"date\":\"2027-03-00\"},{\"id\":740,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Hinterlandgang\",\"date\":\"2027-03-06\",\"url\":\"/de/programm/hinterlandgang-27/\",\"status\":\"sold_out\",\"changed_text\":\"Diese Veranstaltung findet im SO36 statt!\"},{\"id\":800,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Matinee\",\"date\":\"2027-03-07\",\"url\":\"/de/programm/matinee/\",\"location\":{\"title\":\"Festsaal\"}}]}",
+          "captureHash": "9c771bfc507f52fcc5b2486ae249c4acfad77794a9bb1b27e17793c1508f1b3a",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=6&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":0},\"items\":[]}",
+          "captureHash": "a9db095f715079d9d04688dcc721291ee7a94e4de1e2bda82aadc1e07c87b6c1",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=9&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":1},\"items\":[{\"id\":890,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Late programme\",\"date\":\"2027-09-06\",\"url\":\"/de/programm/late/\",\"start\":\"20:30:00\"}]}",
+          "captureHash": "67d90de59e25fb48794123d3d7a411c131f79dbecd1340b1322af8197894b29a",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "adapterVersion": "festsaal-kreuzberg-programme-v1",
+      "runId": "run:festsaal-held-out",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-03-05",
+        "to": "2027-09-06"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:festsaal-kreuzberg-programme",
+          "runId": "run:festsaal-held-out",
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=9&year=2027",
+          "captureHash": "67d90de59e25fb48794123d3d7a411c131f79dbecd1340b1322af8197894b29a",
+          "locator": "items:2027-09",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-03-05",
+            "to": "2027-09-06"
+          },
+          "locationIds": [
+            "location:festsaal-kreuzberg"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-held-out",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=9&year=2027",
+              "captureHash": "67d90de59e25fb48794123d3d7a411c131f79dbecd1340b1322af8197894b29a",
+              "locator": "items:2027-09",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=6&year=2027",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=9&year=2027"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:festsaal-kreuzberg-programme",
+                  "runId": "run:festsaal-held-out",
+                  "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+                  "captureHash": "9c771bfc507f52fcc5b2486ae249c4acfad77794a9bb1b27e17793c1508f1b3a",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:festsaal-kreuzberg-programme",
+                  "runId": "run:festsaal-held-out",
+                  "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=9&year=2027",
+                  "captureHash": "67d90de59e25fb48794123d3d7a411c131f79dbecd1340b1322af8197894b29a",
+                  "locator": "event:890",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:43de237cb8ccf78393984ed329ddbd741d2f3ecc952918fe1cf45b53253b3651",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:733",
+            "nativePerformanceId": "733",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/karate-andi/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Karate Andi",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-05",
+                "localTime": "20:15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-05T19:15:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-05",
+                "localTime": "18:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-05T17:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2027-03-05"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-held-out",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+              "captureHash": "9c771bfc507f52fcc5b2486ae249c4acfad77794a9bb1b27e17793c1508f1b3a",
+              "locator": "event:733",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "17d8a8a1c1f4f0ed193bdc73263049ed16ce1e4f4761fb41587dc3715abcc550",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:002c0b3e89cab2ec62bcd9fa5d24e68159057bb9f5148af896af4d569fec524e",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:740",
+            "nativePerformanceId": "740",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/hinterlandgang-27/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Hinterlandgang",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-03-06"
+            },
+            "locationIds": [],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "relocation",
+                "text": "Verlegt: SO36 — Diese Veranstaltung findet im SO36 statt! — Ausverkauft",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:festsaal-kreuzberg-programme",
+                    "runId": "run:festsaal-held-out",
+                    "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+                    "captureHash": "9c771bfc507f52fcc5b2486ae249c4acfad77794a9bb1b27e17793c1508f1b3a",
+                    "locator": "event:740",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-held-out",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+              "captureHash": "9c771bfc507f52fcc5b2486ae249c4acfad77794a9bb1b27e17793c1508f1b3a",
+              "locator": "event:740",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c47663d6e25c7a20461404e82de539871e3a996931601c4152fc0d69201379a2",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2547fa6e00efac5850738990f71e25ac36a4787846193758b729a9865790c392",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:800",
+            "nativePerformanceId": "800",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/matinee/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Matinee",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-03-07"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-held-out",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+              "captureHash": "9c771bfc507f52fcc5b2486ae249c4acfad77794a9bb1b27e17793c1508f1b3a",
+              "locator": "event:800",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d6e38810798c5ba6665e3d1a5734a0f6e13ed452e382e53b73c6f5000f051854",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1f93f93301b607f4aff3b92b162a4c040e063fb30ca3b814186fbe0022936e7f",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:890",
+            "nativePerformanceId": "890",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/late/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Late programme",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-09-06",
+                "localTime": "20:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-09-06T18:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-09-06"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-held-out",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=9&year=2027",
+              "captureHash": "67d90de59e25fb48794123d3d7a411c131f79dbecd1340b1322af8197894b29a",
+              "locator": "event:890",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "39d5edee334ffa220561a7ee6566c73848a0600c679bc7acf3193345e23d60c6",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-held-out",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=3&year=2027",
+              "captureHash": "9c771bfc507f52fcc5b2486ae249c4acfad77794a9bb1b27e17793c1508f1b3a",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-held-out",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=9&year=2027",
+              "captureHash": "67d90de59e25fb48794123d3d7a411c131f79dbecd1340b1322af8197894b29a",
+              "locator": "event:890",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "runId": "run:festsaal-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "[{\"date\":\"01.2027\"},{\"date\":\"12.2026\"}]",
+          "captureHash": "fbebbabc423e7f04d09596d5bbc2384adb982a85815c470100f0f96b2cd61850",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":3},\"items\":[{\"id\":659,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Herrenmagazin\",\"date\":\"2026-12-09\",\"url\":\"/de/programm/herrenmagazin-26/\",\"start\":\"20:00:00\",\"doors\":\"19:00:00\",\"location\":{\"title\":\"Festsaal\"}},{\"id\":739,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"MOLA\",\"date\":\"2026-12-22\",\"url\":\"/de/programm/mola/\",\"status\":\"transferred\",\"new_location\":\"Lido\",\"location\":{\"title\":\"Festsaal\"}},{\"id\":503,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Invalid claimed URL\",\"date\":\"2026-12-25\",\"url\":\"https://unrelated.example/event/\"}]}",
+          "captureHash": "30c3f44c0fb013c02003d6a7fab7f00a33fd138633d66f47ff3dd5329e80cc17",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":2},\"items\":[{\"id\":904,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"DARK NIGHTS\",\"date\":\"2027-01-29\",\"url\":\"/de/programm/dark-nights-29-01-2027/\",\"location\":{\"title\":\"Festsaal\"},\"changed_text\":\"Aufgrund von Krankheit musste das Konzert leider abgesagt werden.\"}]}",
+          "captureHash": "0ccf7381b39eeeab24ebab7cb95240b6b7f1f7c5d2b64d439b381b1e02877acd",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "adapterVersion": "festsaal-kreuzberg-programme-v1",
+      "runId": "run:festsaal-changed-layout",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:festsaal-kreuzberg"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "festsaal-month-inventory",
+              "message": "festsaal-month-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:festsaal-kreuzberg-programme",
+                  "runId": "run:festsaal-changed-layout",
+                  "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                  "captureHash": "0ccf7381b39eeeab24ebab7cb95240b6b7f1f7c5d2b64d439b381b1e02877acd",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "row-dropped-missing-event-url",
+              "message": "missing event url",
+              "evidence": [
+                {
+                  "sourceId": "source:festsaal-kreuzberg-programme",
+                  "runId": "run:festsaal-changed-layout",
+                  "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+                  "captureHash": "30c3f44c0fb013c02003d6a7fab7f00a33fd138633d66f47ff3dd5329e80cc17",
+                  "locator": "row:3",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b9677e5ca63512f7eec92fa010f852283e1cacfc790712ab052b00a253f9b287",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:659",
+            "nativePerformanceId": "659",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/herrenmagazin-26/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Herrenmagazin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-changed-layout",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "captureHash": "30c3f44c0fb013c02003d6a7fab7f00a33fd138633d66f47ff3dd5329e80cc17",
+              "locator": "event:659",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "bfe629695a3d617ee40baad54e1627388248cb0d165ab41d0451c1453b2145c8",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2a0727009b57ee552bdd9b584d310f5863cc3b06437e60c7627da311658e326f",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:739",
+            "nativePerformanceId": "739",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/mola/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "MOLA",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-22",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-22"
+            },
+            "locationIds": [],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "relocation",
+                "text": "Verlegt: Lido",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:festsaal-kreuzberg-programme",
+                    "runId": "run:festsaal-changed-layout",
+                    "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+                    "captureHash": "30c3f44c0fb013c02003d6a7fab7f00a33fd138633d66f47ff3dd5329e80cc17",
+                    "locator": "event:739",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-changed-layout",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "captureHash": "30c3f44c0fb013c02003d6a7fab7f00a33fd138633d66f47ff3dd5329e80cc17",
+              "locator": "event:739",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "dfe0468ea2ded66b9c244a4a8520790a5cb4c975453358ca241eb9d2fdc0b41e",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "festsaal-month-inventory",
+          "message": "festsaal-month-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-changed-layout",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "0ccf7381b39eeeab24ebab7cb95240b6b7f1f7c5d2b64d439b381b1e02877acd",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "row-dropped-missing-event-url",
+          "message": "missing event url",
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-changed-layout",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "captureHash": "30c3f44c0fb013c02003d6a7fab7f00a33fd138633d66f47ff3dd5329e80cc17",
+              "locator": "row:3",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "runId": "run:festsaal-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:festsaal-kreuzberg-programme",
+        "adapterVersion": "festsaal-kreuzberg-programme-v1",
+        "runId": "run:festsaal-training",
+        "startedAt": "2026-12-06T23:20:00.000Z",
+        "finishedAt": "2026-12-06T23:20:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-07",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "runId": "run:festsaal-training",
+            "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+            "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+            "locator": "items:2027-01",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 3,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-07",
+              "to": null
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:festsaal-kreuzberg-programme",
+                "runId": "run:festsaal-training",
+                "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+                "locator": "items:2027-01",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+              "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 3,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": [
+              {
+                "code": "event-url-fallback",
+                "message": "No event URL; using the official programme URL",
+                "evidence": [
+                  {
+                    "sourceId": "source:festsaal-kreuzberg-programme",
+                    "runId": "run:festsaal-training",
+                    "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                    "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+                    "locator": "event:905",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:b9677e5ca63512f7eec92fa010f852283e1cacfc790712ab052b00a253f9b287",
+            "identity": {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "occurrenceKey": "native:659",
+              "nativePerformanceId": "659",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://festsaal-kreuzberg.de/de/programm/herrenmagazin-26/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "Herrenmagazin",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-09",
+                  "localTime": "20:00:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-09T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": null,
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2026-12-09",
+                  "localTime": "19:00:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-09T18:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": null,
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": null,
+                "rawDateText": "2026-12-09"
+              },
+              "locationIds": [
+                "location:festsaal-kreuzberg"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:festsaal-kreuzberg-programme",
+                "runId": "run:festsaal-training",
+                "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+                "captureHash": "1482ffda159afaefe0b5110655b41a612516aa2fed5f95851f9cbf07453c05b4",
+                "locator": "event:659",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "bfe629695a3d617ee40baad54e1627388248cb0d165ab41d0451c1453b2145c8",
+            "firstSeenAt": "2026-12-06T23:20:00.000Z",
+            "lastSeenAt": "2026-12-06T23:20:00.000Z",
+            "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+            "lastConfirmedRunId": "run:festsaal-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:33e2dca25231adab1cc4403b4f0c1a7f0e50541a8512cdae42286a32ba45bfc1",
+            "identity": {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "occurrenceKey": "native:904",
+              "nativePerformanceId": "904",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://festsaal-kreuzberg.de/de/programm/dark-nights-29-01-2027/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "DARK NIGHTS",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-29",
+                  "localTime": null,
+                  "timezone": "Europe/Berlin",
+                  "resolution": "date_only",
+                  "instant": null,
+                  "offset": null,
+                  "rawText": null,
+                  "interpretation": "source-date-only"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2027-01-29"
+              },
+              "locationIds": [
+                "location:festsaal-kreuzberg"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:festsaal-kreuzberg-programme",
+                "runId": "run:festsaal-training",
+                "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+                "locator": "event:904",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "8616e8f173e38f568e1aa88d16ae2c12b8411a93626aa5382e2d088a80e8d016",
+            "firstSeenAt": "2026-12-06T23:20:00.000Z",
+            "lastSeenAt": "2026-12-06T23:20:00.000Z",
+            "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+            "lastConfirmedRunId": "run:festsaal-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:02655ff3977d708a33f893361680fb353209d1ae3254ab92499b5a42cf4b73fb",
+            "identity": {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "occurrenceKey": "native:905",
+              "nativePerformanceId": "905",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://festsaal-kreuzberg.de/de/",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "DARK NIGHTS",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-30",
+                  "localTime": null,
+                  "timezone": "Europe/Berlin",
+                  "resolution": "date_only",
+                  "instant": null,
+                  "offset": null,
+                  "rawText": null,
+                  "interpretation": "source-date-only"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2027-01-30"
+              },
+              "locationIds": [
+                "location:festsaal-kreuzberg"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:festsaal-kreuzberg-programme",
+                "runId": "run:festsaal-training",
+                "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+                "locator": "event:905",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "55ef615b4c3b4742b3b5cf8e5c4165e02dbebaf957154985d2d70fcd86528d91",
+            "firstSeenAt": "2026-12-06T23:20:00.000Z",
+            "lastSeenAt": "2026-12-06T23:20:00.000Z",
+            "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+            "lastConfirmedRunId": "run:festsaal-training"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "event-url-fallback",
+            "message": "No event URL; using the official programme URL",
+            "evidence": [
+              {
+                "sourceId": "source:festsaal-kreuzberg-programme",
+                "runId": "run:festsaal-training",
+                "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                "captureHash": "90ee8003ce9c3f697bd242e40371b33207bceccfd25ddbf71e1f07b5c7ab46e3",
+                "locator": "event:905",
+                "excerpt": null
+              }
+            ]
+          }
+        ]
+      },
+      "responses": [
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "[{\"date\":\"12.2026\"},{\"date\":\"01.2027\"}]",
+          "captureHash": "5b524ccf4c9d3c05badb7df120283f0ca0c9c0a3c8cbcd03c026553b8f98a294",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":1},\"items\":[{\"id\":659,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Herrenmagazin\",\"date\":\"2026-12-09\",\"url\":\"/de/programm/herrenmagazin-26/\",\"start\":\"20:00:00\",\"doors\":\"19:00:00\",\"location\":{\"title\":\"Festsaal\"}}]}",
+          "captureHash": "1482ffda159afaefe0b5110655b41a612516aa2fed5f95851f9cbf07453c05b4",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":2},\"items\":[{\"id\":905,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"DARK NIGHTS\",\"date\":\"2027-01-30\",\"location\":{\"title\":\"Festsaal\"}},{\"id\":904,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"DARK NIGHTS\",\"date\":\"2027-01-29\",\"url\":\"/de/programm/dark-nights-29-01-2027/\",\"location\":{\"title\":\"Festsaal\"},\"changed_text\":\"Aufgrund von Krankheit musste das Konzert leider abgesagt werden.\"}]}",
+          "captureHash": "1eb11fb84920e47944e1535c6d1bf3ea352afce23b9c397ba42c6aaf5d2003c9",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "adapterVersion": "festsaal-kreuzberg-programme-v1",
+      "runId": "run:festsaal-previous-good",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:festsaal-kreuzberg-programme",
+          "runId": "run:festsaal-previous-good",
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+          "captureHash": "1eb11fb84920e47944e1535c6d1bf3ea352afce23b9c397ba42c6aaf5d2003c9",
+          "locator": "items:2027-01",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:festsaal-kreuzberg"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-previous-good",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "1eb11fb84920e47944e1535c6d1bf3ea352afce23b9c397ba42c6aaf5d2003c9",
+              "locator": "items:2027-01",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:festsaal-kreuzberg-programme",
+                  "runId": "run:festsaal-previous-good",
+                  "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+                  "captureHash": "1eb11fb84920e47944e1535c6d1bf3ea352afce23b9c397ba42c6aaf5d2003c9",
+                  "locator": "event:905",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b9677e5ca63512f7eec92fa010f852283e1cacfc790712ab052b00a253f9b287",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:659",
+            "nativePerformanceId": "659",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/herrenmagazin-26/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Herrenmagazin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-previous-good",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "captureHash": "1482ffda159afaefe0b5110655b41a612516aa2fed5f95851f9cbf07453c05b4",
+              "locator": "event:659",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "bfe629695a3d617ee40baad54e1627388248cb0d165ab41d0451c1453b2145c8",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:33e2dca25231adab1cc4403b4f0c1a7f0e50541a8512cdae42286a32ba45bfc1",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:904",
+            "nativePerformanceId": "904",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/dark-nights-29-01-2027/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "DARK NIGHTS",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-29",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-29"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-previous-good",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "1eb11fb84920e47944e1535c6d1bf3ea352afce23b9c397ba42c6aaf5d2003c9",
+              "locator": "event:904",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8616e8f173e38f568e1aa88d16ae2c12b8411a93626aa5382e2d088a80e8d016",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:02655ff3977d708a33f893361680fb353209d1ae3254ab92499b5a42cf4b73fb",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:905",
+            "nativePerformanceId": "905",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "DARK NIGHTS",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-30",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-30"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-previous-good",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "1eb11fb84920e47944e1535c6d1bf3ea352afce23b9c397ba42c6aaf5d2003c9",
+              "locator": "event:905",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "55ef615b4c3b4742b3b5cf8e5c4165e02dbebaf957154985d2d70fcd86528d91",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-previous-good",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=1&year=2027",
+              "captureHash": "1eb11fb84920e47944e1535c6d1bf3ea352afce23b9c397ba42c6aaf5d2003c9",
+              "locator": "event:905",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "verified-empty",
+    "input": {
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "runId": "run:festsaal-verified-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": "2026-12-31"
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "[{\"date\":\"12.2026\"}]",
+          "captureHash": "a4571acaa6691984f9cea6576b6db07f15f79403757b3dd7a39ec21ba9467915",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":1},\"items\":[{\"id\":739,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"MOLA\",\"date\":\"2026-12-22\",\"url\":\"/de/programm/mola/\",\"status\":\"transferred\",\"new_location\":\"Lido\",\"location\":{\"title\":\"Festsaal\"}}]}",
+          "captureHash": "f15b80e55ff1d641132416856faf24ea707c601be3590e4591a40b8fcef073b3",
+          "fetchedAt": "2026-12-06T23:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "adapterVersion": "festsaal-kreuzberg-programme-v1",
+      "runId": "run:festsaal-verified-empty",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": "2026-12-31"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:festsaal-kreuzberg-programme",
+          "runId": "run:festsaal-verified-empty",
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+          "captureHash": "f15b80e55ff1d641132416856faf24ea707c601be3590e4591a40b8fcef073b3",
+          "locator": "items:2026-12",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-23",
+            "to": "2026-12-31"
+          },
+          "locationIds": [
+            "location:festsaal-kreuzberg"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-verified-empty",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "captureHash": "f15b80e55ff1d641132416856faf24ea707c601be3590e4591a40b8fcef073b3",
+              "locator": "items:2026-12",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-verified-empty",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=12&year=2026",
+              "captureHash": "f15b80e55ff1d641132416856faf24ea707c601be3590e4591a40b8fcef073b3",
+              "locator": "items:2026-12",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
