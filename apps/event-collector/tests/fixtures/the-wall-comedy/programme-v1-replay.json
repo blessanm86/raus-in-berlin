@@ -1,0 +1,972 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:the-wall-comedy-programme",
+      "runId": "run:the-wall-comedy-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "captureHash": "1b1ed0e74792a1bcd9fb160127f31fe3f931c33c28ad5394ec095e9e86a2e042",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "<!DOCTYPE html><html><body><section id=\"showtimes\"><h3>Coming up</h3><div class=\"row\"><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/2026-12-12-the-wall-comedy-saturday-night-live-standup-early-comedy-showcase/\"></a><h5 class=\"card-title\">SATURDAY NIGHT LIVE STANDUP (Early Comedy Showcase)</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-12T18:00:00\",\"url\":\"https://spotagig.eu/events/2026-12-12-the-wall-comedy-saturday-night-live-standup-early-comedy-showcase/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}},\"description\":\"Time: 6:30 PM (doors open 6pm)\"}</script></div></div><div class=\"col-12 infinite-scroll-trigger\" hx-get=\"/venues/a6448e5e-ee32-46be-afaa-a47895adc48a/partials/events/?page=2\" hx-trigger=\"revealed\" hx-target=\"this\" hx-swap=\"outerHTML\"><div><span>Loading more events...</span></div></div></div></section></body></html>"
+        },
+        {
+          "url": "https://www.thewallcomedy.com/venues/a6448e5e-ee32-46be-afaa-a47895adc48a/partials/events/?page=2",
+          "captureHash": "ce6340aafc5481e62dd508d4335c445388a65e83ebc3d6b6d7e52c9e19302ef3",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "<div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/2026-12-19-the-wall-comedy-meanwhile-in-berlin/\"></a><h5 class=\"card-title\">Meanwhile in Berlin..</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-19T20:45:00\",\"url\":\"https://spotagig.eu/events/2026-12-19-the-wall-comedy-meanwhile-in-berlin/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}},\"description\":\"\"}</script></div></div>"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:the-wall-comedy-programme",
+      "adapterVersion": "the-wall-comedy-programme-v1",
+      "runId": "run:the-wall-comedy-training",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:the-wall-comedy-programme",
+          "runId": "run:the-wall-comedy-training",
+          "url": "https://www.thewallcomedy.com/venues/a6448e5e-ee32-46be-afaa-a47895adc48a/partials/events/?page=2",
+          "captureHash": "ce6340aafc5481e62dd508d4335c445388a65e83ebc3d6b6d7e52c9e19302ef3",
+          "locator": ".event-card:page-2",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:the-wall-comedy"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-training",
+              "url": "https://www.thewallcomedy.com/venues/a6448e5e-ee32-46be-afaa-a47895adc48a/partials/events/?page=2",
+              "captureHash": "ce6340aafc5481e62dd508d4335c445388a65e83ebc3d6b6d7e52c9e19302ef3",
+              "locator": ".event-card:page-2",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+            "https://www.thewallcomedy.com/venues/a6448e5e-ee32-46be-afaa-a47895adc48a/partials/events/?page=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:65c83d1df31d01d9504450c48e414226d9a80b08517b7124a07ac5f5897736b3",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "https://www.thewallcomedy.com/events/2026-12-12-the-wall-comedy-saturday-night-live-standup-early-comedy-showcase/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/events/2026-12-12-the-wall-comedy-saturday-night-live-standup-early-comedy-showcase/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SATURDAY NIGHT LIVE STANDUP (Early Comedy Showcase)",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T17:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-12",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-12T18:00:00"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-training",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "1b1ed0e74792a1bcd9fb160127f31fe3f931c33c28ad5394ec095e9e86a2e042",
+              "locator": "/events/2026-12-12-the-wall-comedy-saturday-night-live-standup-early-comedy-showcase/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b4385271f41e86c05857d83854c7cd1fa2690e581e25a0b9e56221a2afd089be",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1066680b9a2130f0cc0ffb6b8910f7ab7f65f8b68f42b924de6dc759c9be9193",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "https://www.thewallcomedy.com/events/2026-12-19-the-wall-comedy-meanwhile-in-berlin/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/events/2026-12-19-the-wall-comedy-meanwhile-in-berlin/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Meanwhile in Berlin..",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-19T20:45:00"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-training",
+              "url": "https://www.thewallcomedy.com/venues/a6448e5e-ee32-46be-afaa-a47895adc48a/partials/events/?page=2",
+              "captureHash": "ce6340aafc5481e62dd508d4335c445388a65e83ebc3d6b6d7e52c9e19302ef3",
+              "locator": "/events/2026-12-19-the-wall-comedy-meanwhile-in-berlin/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "39922fc03ae260e8c4297bbdd6015b4bebf58af23c172264f45ebf734e9178c7",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:the-wall-comedy-programme",
+      "runId": "run:the-wall-comedy-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "captureHash": "e8ae26e15edb5832793d7ea846a7dc0ec31df9b2c49977f977f124e9641b709c",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "<!DOCTYPE html><html><body><section id=\"showtimes\"><h3>Coming up</h3><div class=\"row\"><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/2026-12-09-200000-the-wall-comedy-saying-the-wrong-thing-english-stand-up-comedy-in-berlin/\"></a><h5 class=\"card-title\">Saying the Wrong Thing – English Stand-Up Comedy in Berlin</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-09T20:00:00\",\"url\":\"https://spotagig.eu/events/2026-12-09-200000-the-wall-comedy-saying-the-wrong-thing-english-stand-up-comedy-in-berlin/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}},\"description\":\"DOORS 19:30 | SHOW 20:30\"}</script></div></div></div></section></body></html>"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:the-wall-comedy-programme",
+      "adapterVersion": "the-wall-comedy-programme-v1",
+      "runId": "run:the-wall-comedy-held-out",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:the-wall-comedy-programme",
+          "runId": "run:the-wall-comedy-held-out",
+          "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "captureHash": "e8ae26e15edb5832793d7ea846a7dc0ec31df9b2c49977f977f124e9641b709c",
+          "locator": "#showtimes",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:the-wall-comedy"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-held-out",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e8ae26e15edb5832793d7ea846a7dc0ec31df9b2c49977f977f124e9641b709c",
+              "locator": "#showtimes",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.thewallcomedy.com/venues/thewallcomedy/events/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:de94602360424591def7838d3d11f06c95079eff64ab84204084b85d08ed9e84",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "https://www.thewallcomedy.com/events/2026-12-09-200000-the-wall-comedy-saying-the-wrong-thing-english-stand-up-comedy-in-berlin/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/events/2026-12-09-200000-the-wall-comedy-saying-the-wrong-thing-english-stand-up-comedy-in-berlin/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Saying the Wrong Thing – English Stand-Up Comedy in Berlin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T18:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-09T20:00:00"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-held-out",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e8ae26e15edb5832793d7ea846a7dc0ec31df9b2c49977f977f124e9641b709c",
+              "locator": "/events/2026-12-09-200000-the-wall-comedy-saying-the-wrong-thing-english-stand-up-comedy-in-berlin/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "99910f526fa52c4e82b834b4b32b234007989eed97eff8dee0ea02ec7a74abe8",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:the-wall-comedy-programme",
+      "runId": "run:the-wall-comedy-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-09"
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "<!DOCTYPE html><html><body><section id=\"showtimes\"><h3>Coming up</h3><div class=\"row\"><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/impro/\"></a><h5 class=\"card-title\">Improvisation – Fällt aus</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-08T23:40:00Z\",\"url\":\"https://spotagig.eu/events/impro/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}}}</script></div></div><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><h5 class=\"card-title\">Comedy Workshop</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-09\"}</script></div></div><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/broken-date/\"></a><h5 class=\"card-title\">Invalid Date</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-02-30\",\"url\":\"https://spotagig.eu/events/broken-date/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}}}</script></div></div><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/english-showcase/\"></a><h5 class=\"card-title\">English Showcase</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-09\",\"url\":\"https://spotagig.eu/events/english-showcase/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}},\"eventStatus\":\"https://schema.org/EventCancelled\"}</script></div></div><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/cancelled-plans/\"></a><h5 class=\"card-title\">Cancelled Plans: An Improv Show</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-09\",\"url\":\"https://spotagig.eu/events/cancelled-plans/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}}}</script></div></div><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/past/\"></a><h5 class=\"card-title\">Past</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-06\",\"url\":\"https://spotagig.eu/events/past/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}}}</script></div></div><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/later/\"></a><h5 class=\"card-title\">Outside Window</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2026-12-10\",\"url\":\"https://spotagig.eu/events/later/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}}}</script></div></div></div></section></body></html>"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:the-wall-comedy-programme",
+      "adapterVersion": "the-wall-comedy-programme-v1",
+      "runId": "run:the-wall-comedy-changed-layout",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-09"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:the-wall-comedy-programme",
+          "runId": "run:the-wall-comedy-changed-layout",
+          "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+          "locator": "#showtimes",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-09"
+          },
+          "locationIds": [
+            "location:the-wall-comedy"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "#showtimes",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.thewallcomedy.com/venues/thewallcomedy/events/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:the-wall-comedy-programme",
+                  "runId": "run:the-wall-comedy-changed-layout",
+                  "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+                  "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+                  "locator": "page-1-card-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:the-wall-comedy-programme",
+                  "runId": "run:the-wall-comedy-changed-layout",
+                  "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+                  "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+                  "locator": "page-1-card-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:the-wall-comedy-programme",
+                  "runId": "run:the-wall-comedy-changed-layout",
+                  "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+                  "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+                  "locator": "row:3",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:15649db2457c386c2c7e547b6ddfe0153c11b08d762b6740fa8362f1706ab169",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "fallback:f3bac3bc6c0847c667cacfa07f7d8f60aa8f25abeefd48f6de0c93ff55e49675",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Comedy Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "page-1-card-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ff2da7a762fe489bd1bfcd45a7366c85f49b0da6ee9de1f979c33e5871ac24e6",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:deb9bf1bdad8008c9d05a69953392d971cde1262651d595068c9636867112299",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "https://www.thewallcomedy.com/events/cancelled-plans/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/events/cancelled-plans/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Cancelled Plans: An Improv Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "/events/cancelled-plans/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3f53dff341a13cc26fb28d061a2fb9273f211e12c138820fb00e9daa1ecd76b5",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:24c08e1471f6efebf03a2e42646b0bdda1f06203a22219f59eb7706d05f0830a",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "https://www.thewallcomedy.com/events/english-showcase/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/events/english-showcase/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "English Showcase",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Cancelled",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:the-wall-comedy-programme",
+                    "runId": "run:the-wall-comedy-changed-layout",
+                    "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+                    "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+                    "locator": "/events/english-showcase/",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "/events/english-showcase/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c06913ba47b261349e037c8040c0c4ca00a8d79e94c4adaec85683e3c25830e2",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a0ac7dafd8445bac0616bab884e7e5d85ce22bed0658c48e4d0c524834be4a69",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "https://www.thewallcomedy.com/events/impro/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/events/impro/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Improvisation",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-08T23:40:00Z"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Cancelled — Fällt aus",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:the-wall-comedy-programme",
+                    "runId": "run:the-wall-comedy-changed-layout",
+                    "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+                    "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+                    "locator": "/events/impro/",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "/events/impro/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b888ebf1a4dec55627da47d39dbda1826d7cb6031438e14a7d98200bdc3fa4c1",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "page-1-card-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "page-1-card-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-changed-layout",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "e6661d5c5c9a3c45ab803d2653981faea5f83880afd29499fd8c49d2d6ba5b01",
+              "locator": "row:3",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:the-wall-comedy-programme",
+      "runId": "run:the-wall-comedy-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "captureHash": "8fd7004d3c9754f73aa795c423628c7848d3ee08c11dcac5d7f03f3f95c45f9f",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z",
+          "body": "<!DOCTYPE html><html><body><section id=\"showtimes\"><h3>Coming up</h3><div class=\"row\"><div class=\"col-12 col-lg-6 col-xl-3\"><div class=\"card event-card\"><a class=\"event-date-col\" href=\"/events/2027-04-03-the-kee-comedy-the-kee-news-news-based-comedy-show/\"></a><h5 class=\"card-title\">The Kee News — News-Based Comedy Show</h5><script type=\"application/ld+json\">{\"@type\":\"Event\",\"startDate\":\"2027-04-03T17:30:00\",\"url\":\"https://spotagig.eu/events/2027-04-03-the-kee-comedy-the-kee-news-news-based-comedy-show/\",\"location\":{\"@type\":\"Place\",\"name\":\"The Wall Comedy\",\"address\":{\"streetAddress\":\"Grünberger Str. 84\"}},\"description\":\"\"}</script></div></div></div></section></body></html>"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:the-wall-comedy-programme",
+      "adapterVersion": "the-wall-comedy-programme-v1",
+      "runId": "run:the-wall-comedy-previous-good",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:the-wall-comedy-programme",
+          "runId": "run:the-wall-comedy-previous-good",
+          "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+          "captureHash": "8fd7004d3c9754f73aa795c423628c7848d3ee08c11dcac5d7f03f3f95c45f9f",
+          "locator": "#showtimes",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:the-wall-comedy"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-previous-good",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "8fd7004d3c9754f73aa795c423628c7848d3ee08c11dcac5d7f03f3f95c45f9f",
+              "locator": "#showtimes",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.thewallcomedy.com/venues/thewallcomedy/events/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:e912b3a59af5ded05705c9f95017623905780d93487169a22921b10e0bc4f7dc",
+          "identity": {
+            "sourceId": "source:the-wall-comedy-programme",
+            "occurrenceKey": "https://www.thewallcomedy.com/events/2027-04-03-the-kee-comedy-the-kee-news-news-based-comedy-show/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.thewallcomedy.com/events/2027-04-03-the-kee-comedy-the-kee-news-news-based-comedy-show/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "The Kee News — News-Based Comedy Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-03",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-04-03T17:30:00"
+            },
+            "locationIds": [
+              "location:the-wall-comedy"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:the-wall-comedy-programme",
+              "runId": "run:the-wall-comedy-previous-good",
+              "url": "https://www.thewallcomedy.com/venues/thewallcomedy/events/",
+              "captureHash": "8fd7004d3c9754f73aa795c423628c7848d3ee08c11dcac5d7f03f3f95c45f9f",
+              "locator": "/events/2027-04-03-the-kee-comedy-the-kee-news-news-based-comedy-show/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f31a805398a68805165a5c63ee635fb443f78e3a1b8cdfb9c7166a52876814f6",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:the-wall-comedy-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  }
+]
