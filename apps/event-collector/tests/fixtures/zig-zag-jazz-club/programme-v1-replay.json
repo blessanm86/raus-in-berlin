@@ -26,7 +26,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-training",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -320,7 +320,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-held-out",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -596,7 +596,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-changed-layout",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -716,7 +716,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-previous-good",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -940,7 +940,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-past-cursor-not-covered",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -1060,7 +1060,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-unresolved-hall-destination",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -1069,35 +1069,135 @@
         "from": "2026-12-07",
         "to": null
       },
-      "status": "partial",
-      "scopeComplete": false,
-      "scopeEvidence": [],
-      "requestCount": 1,
-      "observations": [],
-      "diagnostics": [
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
         {
-          "code": "zig-zag-unresolved-room",
-          "message": "zig-zag-unresolved-room",
+          "sourceId": "source:zig-zag-jazz-club-programme",
+          "runId": "run:zig-zag-unresolved-hall-destination",
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+          "locator": "/upcoming + same-day /past",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:9d340a320eccde54ed365e44c070f265759f18e41422558b8fd7bbdce318dd23",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6aaa3a9508fde223ade22a06",
+            "nativePerformanceId": "6aaa3a9508fde223ade22a06",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/stellcole-pe2zd",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6acfdd07a47cb7abb7b26252"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "ZIG ZAG HALL: Stella Cole",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-19",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-19T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-19",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-19T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass ab 19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2027-03-19T18:00:00.183Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "WICHTIGE INFORMATION ZUM VERANSTALTUNGSORT Liebe Gäste, bitte beachten Sie, dass dieses Konzert an folgendem Veranstaltungsort stattfindet:",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:zig-zag-jazz-club-programme",
+                    "runId": "run:zig-zag-unresolved-hall-destination",
+                    "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                    "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+                    "locator": "/upcoming/0",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
           "evidence": [
             {
               "sourceId": "source:zig-zag-jazz-club-programme",
               "runId": "run:zig-zag-unresolved-hall-destination",
               "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
               "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
-              "locator": "response",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a96685781be0ee6d4894a69597199750b2d0c01f898db1ac66501a08a1adca2b",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-unresolved-hall-destination"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-unresolved-hall-destination",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+              "locator": "/upcoming/0",
               "excerpt": null
             }
           ]
         },
         {
-          "code": "termination-proof-required",
-          "message": "termination-proof-required",
-          "evidence": []
-        },
-        {
-          "code": "unexplained-empty",
-          "message": "unexplained-empty",
-          "evidence": []
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-unresolved-hall-destination",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ]
         }
       ],
       "partitions": [
@@ -1108,10 +1208,22 @@
             "from": "2026-12-07",
             "to": null
           },
-          "locationIds": [],
-          "complete": false,
-          "termination": "failed",
-          "terminationEvidence": [],
+          "locationIds": [
+            "location:zig-zag-jazz-club",
+            "location:zig-zag-hall"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-unresolved-hall-destination",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+              "locator": "/upcoming + same-day /past",
+              "excerpt": null
+            }
+          ],
           "visitedUrls": [
             "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
           ],
@@ -1119,34 +1231,38 @@
             "from": null,
             "to": null
           },
-          "recordCount": 0,
+          "recordCount": 1,
           "duplicateCount": 0,
           "detailFailureCount": 0,
           "emptyEvidence": [],
           "warnings": [
             {
-              "code": "zig-zag-unresolved-room",
-              "message": "zig-zag-unresolved-room",
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
               "evidence": [
                 {
                   "sourceId": "source:zig-zag-jazz-club-programme",
                   "runId": "run:zig-zag-unresolved-hall-destination",
                   "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
                   "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
-                  "locator": "response",
+                  "locator": "/upcoming/0",
                   "excerpt": null
                 }
               ]
             },
             {
-              "code": "termination-proof-required",
-              "message": "termination-proof-required",
-              "evidence": []
-            },
-            {
-              "code": "unexplained-empty",
-              "message": "unexplained-empty",
-              "evidence": []
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-unresolved-hall-destination",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+                  "locator": "/upcoming/0",
+                  "excerpt": null
+                }
+              ]
             }
           ]
         }
@@ -1180,7 +1296,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-verified-empty-scope",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -1280,7 +1396,7 @@
     "expected": {
       "schemaVersion": 1,
       "sourceId": "source:zig-zag-jazz-club-programme",
-      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
       "runId": "run:zig-zag-midnight-fallback",
       "startedAt": "2026-12-06T23:20:00.000Z",
       "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -1684,6 +1800,126 @@
                   "excerpt": null
                 }
               ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "explicit-unresolved-relocation",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-unresolved-hall-destination",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "00cadcf5be7782e575e78882968115672771261799596017fa77fa8bfad19639",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"6aaa3a9508fde223ade22a06\",\"title\":\"ZIG ZAG HALL: Stella Cole\",\"startDate\":1805479200183,\"publishOn\":1792007464594,\"fullUrl\":\"/program-mai/stellcole-pe2zd\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>Beginn: 20:00 Uhr (Einlass ab 19:00 Uhr)</p><p>WICHTIGE INFORMATION ZUM VERANSTALTUNGSORT Liebe Gäste, bitte beachten Sie, dass dieses Konzert an folgendem Veranstaltungsort stattfindet:</p><a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6acfdd07a47cb7abb7b26252\\\">Tickets</a><p>Location: Gasometer, EUREF-Campus 17</p><p>Relocated: Gasometer, EUREF-Campus 17</p>\"}],\"past\":[],\"pagination\":{}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v3",
+      "runId": "run:zig-zag-unresolved-hall-destination",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zig-zag-unresolved-room",
+          "message": "zig-zag-unresolved-room",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-unresolved-hall-destination",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "00cadcf5be7782e575e78882968115672771261799596017fa77fa8bfad19639",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zig-zag-unresolved-room",
+              "message": "zig-zag-unresolved-room",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-unresolved-hall-destination",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "00cadcf5be7782e575e78882968115672771261799596017fa77fa8bfad19639",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
             }
           ]
         }
