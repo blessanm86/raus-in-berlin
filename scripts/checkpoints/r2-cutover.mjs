@@ -3,10 +3,9 @@ import { HeadBucketCommand } from '@aws-sdk/client-s3';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 import { privateBlobStore } from './vercel.mjs';
 import { privateR2Store, r2Client } from './r2.mjs';
-import { sha256 } from './store.mjs';
+import { limits, sha256 } from './store.mjs';
 
 const maxObjects = 10_000;
-const maxTotalBytes = 750 * 1024 ** 2;
 const maxObjectBytes = 128 * 1024 ** 2;
 const authority = (key) =>
   /^(?:collector\/(?:v[12]\/)?|public-programme\/v1\/)latest\.json$/.test(key);
@@ -33,7 +32,7 @@ export async function copyVerifiedInventory(source, destination, { preflightOnly
   if (
     files.length > maxObjects ||
     expected.size !== files.length ||
-    bytes > maxTotalBytes ||
+    bytes > limits.store ||
     files.some(({ size }) => !Number.isSafeInteger(size) || size < 0 || size > maxObjectBytes) ||
     !expected.has('collector/v2/latest.json') ||
     !expected.has('public-programme/v1/latest.json')

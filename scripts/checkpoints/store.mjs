@@ -8,7 +8,7 @@ const hashPattern = /^[a-f0-9]{64}$/;
 const prefix = 'collector/v1/';
 const latestKey = `${prefix}latest.json`;
 export const limits = {
-  store: 750 * 1024 ** 2, // Keep margin below the provider's 1 GB Hobby quota.
+  store: 4 * 1024 ** 3, // Leave margin within R2 Standard's 10 GB-month free tier.
   archive: 64 * 1024 ** 2,
   decoded: 512 * 1024 ** 2,
   file: 128 * 1024 ** 2,

@@ -102,9 +102,10 @@ never restore over an active collector or automatically overwrite a budget ledge
 ## Cost, failure and credential policy
 
 The application checks **all** store blobs including orphans and refuses checkpoint
-writes that would exceed 750 MiB. The cap was temporarily raised to 2 GiB after the
-store moved to Pro on 5 Dec 2026. BLE-444 restored the 750 MiB cap after reviewed GC
-verified 271.3 MiB occupied. Archives batch writes. Hobby blocks access
+writes that would exceed the [4 GiB private R2 cap](storage-retention.md#state-and-limits).
+Archives batch writes. Before the R2 cutover, the Blob cap was temporarily raised
+to 2 GiB after the store moved to Pro on 5 Dec 2026. BLE-444 restored the then-current
+750 MiB cap after reviewed GC verified 271.3 MiB occupied. Vercel Hobby blocks access
 when free quotas are exhausted instead of applying paid overages; quota exhaustion
 can still prevent restoration/publication. Keep the existing deployment unchanged,
 inspect storage/operation/transfer usage in Vercel, and review capacity or an
