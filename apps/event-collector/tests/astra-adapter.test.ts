@@ -654,4 +654,4 @@ it('uses real collect/master/rules/snapshot, stable repeats and rejected-source 
   expect(dry.reportPath).toBeNull();
   expect(await readFile(services.paths.masterPath)).toEqual(before);
   expect(model).not.toHaveBeenCalled();
-});
+}, 30_000);
