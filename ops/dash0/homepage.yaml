@@ -1,0 +1,38 @@
+kind: Dash0SyntheticCheck
+metadata:
+  name: Raus in Berlin — public homepage
+  labels:
+    dash0.com/id: f00ab0d7-e190-4251-b058-afab05491501
+spec:
+  enabled: true
+  plugin:
+    kind: http
+    spec:
+      request:
+        method: get
+        url: https://rausinberlin.de
+        redirects: follow
+        tls:
+          allowInsecure: false
+        tracing:
+          addTracingHeaders: false
+      assertions:
+        criticalAssertions:
+          - kind: status_code
+            spec:
+              operator: is
+              value: '200'
+          - kind: text_body
+            spec:
+              operator: matches
+              value: '\sdata-generated-at="[^"]+"'
+        degradedAssertions: []
+  schedule:
+    strategy: all_locations
+    interval: 15m
+    locations: [de-frankfurt]
+  retries:
+    kind: 'off'
+    spec: {}
+  notifications:
+    channels: [__CHANNEL_ID__]

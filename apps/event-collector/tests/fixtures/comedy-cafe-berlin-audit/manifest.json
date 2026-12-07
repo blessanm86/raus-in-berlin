@@ -1,0 +1,108 @@
+{
+  "kind": "controlled-subset-envelope-around-exact-native-fields",
+  "scope": "Eight source-backed API field projections and exact HTML article/JSON-LD projections in synthetic subset envelope; API optional biographies/images omitted. Not full programme coverage or description equivalence.",
+  "referenceTime": "2026-11-16T07:12:27.496Z",
+  "sourceInputs": [
+    {
+      "url": "https://www.comedycafeberlin.com/",
+      "sha256": "ee151ab7e707ff49717158e039b4e23a174c74692738354da765959d30776581",
+      "bytes": 193910,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:02:57.399Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/",
+      "sha256": "bdb04cccb4c1f0875c75fb86d7631f9b2374492443dd6a1920c5699e2eccdeb4",
+      "bytes": 29777,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:03:47.389Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/?ical=1",
+      "sha256": "d2a2d8d275b8d30858d38fff543deec3d09376651fd06b6b825b4493afd94d60",
+      "bytes": 41407,
+      "contentType": "text/calendar; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:03:48.185Z",
+      "requestAccept": "application/json,text/html,text/plain;q=0.9"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/events?per_page=25&starts_after=2026-11-15+00%3A00%3A00&strict_dates=true",
+      "sha256": "67558903f7a9db2a6e8f75b087793832e37c94a69e61ed761a0995cc022b5677",
+      "bytes": 140418,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:12:28.610Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/events?per_page=25&starts_after=2026-11-15+00%3A00%3A00&strict_dates=true&page=2",
+      "sha256": "021c1bc3d084b2806b4eb9bead966a9a57abc15f6706df59850319ea0ebabece",
+      "bytes": 144453,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:12:29.621Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/events?per_page=25&starts_after=2026-11-15+00%3A00%3A00&strict_dates=true&page=3",
+      "sha256": "bda765b56a3f0a0005535dc228e5fdc3c148969af1c78b8a084fc8fe3fa54881",
+      "bytes": 6668,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:13:21.256Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/",
+      "sha256": "e0536464f069398462459242ea7ac8dcb0e883a1bacb1fb89a408dab122d66d4",
+      "bytes": 190821,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:03:46.719Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/2/",
+      "sha256": "89dbc1fadd5d5f5cbd8e6e02c466166291fa46df54f614d97f8a79e6c3e1317b",
+      "bytes": 192071,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:48.021Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/3/",
+      "sha256": "1e3ce090e8c56a2c1d1bab5d1a77eb9389811d85561a716a9fdda9b16ab78cee",
+      "bytes": 191915,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:49.353Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/4/",
+      "sha256": "defbb5d6e0bdc9a68af81016481cbb674653f5d1fb87ac0088c45ab09179319b",
+      "bytes": 191957,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:50.661Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/5/",
+      "sha256": "dc80585e5585663769ced3fa717fc7b6624f2f946a928044358a1b6b09a5153f",
+      "bytes": 147443,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:51.869Z",
+      "requestAccept": "text/html"
+    }
+  ],
+  "path": "apps/event-collector/tests/fixtures/comedy-cafe-berlin-audit/source-projections.json",
+  "sha256": "a69ba736b28f4d4a198fb31f517849206c89a3086b7d25363ea54f80c1d6d3d6",
+  "bytes": 70737,
+  "selectedNativeIds": [
+    "153293",
+    "153287",
+    "153316",
+    "153338",
+    "153344",
+    "153253",
+    "153427",
+    "153392"
+  ]
+}

@@ -1,0 +1,179 @@
+name: Reviewed private storage maintenance
+on:
+  workflow_dispatch:
+    inputs:
+      operator_sha:
+        description: Migration apply only; optional full reviewed main-history commit SHA (default current main)
+        type: string
+      mode:
+        description: Bounded operation; apply requires an exact reviewed plan
+        type: choice
+        required: true
+        options:
+          [
+            migration-plan,
+            migration-apply,
+            gc-plan,
+            gc-apply,
+            verify-state,
+            registry-plan,
+            registry-apply,
+          ]
+      authorize_transfer:
+        description: Authorize bounded transfer (migration 512 MiB / GC 64 MiB / registry 56 MiB / verification 32 MiB); no collection or publication
+        type: boolean
+        default: false
+      reference_time:
+        description: Migration-plan or registry frozen UTC instant (YYYY-MM-DDTHH:mm:ss.sssZ; reuse the registry plan's value for registry-apply)
+        type: string
+      legacy_manifest_sha256:
+        description: Migration-plan exact legacy authority manifest hash
+        type: string
+      legacy_master_sha256:
+        description: Migration-plan exact legacy master hash
+        type: string
+      plan_receipt:
+        description: Apply only; exact private receipt run ID/attempt from the reviewed plan
+        type: string
+      manifest_sha256:
+        description: Registry only; exact current v2 manifest hash
+        type: string
+      fence_receipt:
+        description: GC resume only; exact private receipt run ID/attempt from the failed run
+        type: string
+      reviewed_plan_sha256:
+        description: Apply only; exact reviewed plan hash from that run
+        type: string
+      review_ticket:
+        description: Registry only; ticket identifier for the merged V2 registry contract
+        type: string
+      review_sha256:
+        description: Registry only; SHA-256 of the exact committed registry contract bytes
+        type: string
+      master_sha256:
+        description: Registry only; current V2 master SHA-256
+        type: string
+      master_revision:
+        description: Registry only; current V2 master revision
+        type: string
+      rollout_window:
+        description: Registry apply only; confirm separately approved pause and compatible activation window
+        type: boolean
+        default: false
+permissions: {}
+concurrency:
+  group: collector-private-state
+  cancel-in-progress: false
+env:
+  CI: 'true'
+  NX_DAEMON: 'false'
+  NX_NO_CLOUD: 'true'
+  VERCEL_BLOB_RETRIES: '0'
+jobs:
+  maintenance:
+    if: github.ref == 'refs/heads/main' && inputs.authorize_transfer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - name: Select a reviewed operator revision before dependency setup
+        id: operator
+        env:
+          REQUESTED_OPERATOR_SHA: ${{ inputs.operator_sha }}
+          MAINTENANCE_MODE: ${{ inputs.mode }}
+          DISPATCH_MAIN_SHA: ${{ github.sha }}
+        run: node scripts/checkpoints/operator-revision.mjs
+      # Use the dispatcher's reader; an approved historical operator may predate it.
+      - name: Read the Blob checkpoint credential
+        id: blob
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/blob
+          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+      - name: Check out the exact reviewed operator
+        if: steps.operator.outputs.operator_sha != github.sha
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ steps.operator.outputs.operator_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify actual operator checkout and record both revisions
+        env:
+          SELECTED_OPERATOR_SHA: ${{ steps.operator.outputs.operator_sha }}
+          DISPATCH_MAIN_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module -e '
+            import {execFileSync} from "node:child_process";
+            import {writeFileSync} from "node:fs";
+            import {join} from "node:path";
+            const actual=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+            if(actual!==process.env.SELECTED_OPERATOR_SHA)throw Error("Operator checkout differs");
+            const receipt={schemaVersion:1,dispatcherSha:process.env.DISPATCH_MAIN_SHA,operatorSha:actual};
+            writeFileSync(join(process.env.RUNNER_TEMP,"storage-operator.json"),JSON.stringify(receipt)+"\n",{mode:0o600});
+            console.log(JSON.stringify(receipt));'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: steps.operator.outputs.operator_sha != github.sha
+        with:
+          node-version-file: package.json
+      - run: npm install --global "$(node -p 'require("./package.json").packageManager')"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
+      - name: Verify offline storage safeguards
+        run: node --test scripts/checkpoints/store.test.mjs scripts/checkpoints/registry-migration.test.mjs scripts/checkpoints/registry-migration-v2.test.mjs scripts/checkpoints/objects.test.mjs scripts/checkpoints/object-evidence.test.mjs scripts/checkpoints/object-gc.test.mjs scripts/checkpoints/object-migration.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs
+      - name: Select the dispatcher receipt transport independently of the operator
+        env:
+          DISPATCH_MAIN_SHA: ${{ github.sha }}
+        run: git show "$DISPATCH_MAIN_SHA:scripts/checkpoints/workflow-receipts.mjs" > scripts/checkpoints/.workflow-receipts.mjs
+      # Registry apply recomputes its plan from the reviewed hash; it never downloads one.
+      - name: Fetch exact private plan and optional fence for apply
+        if: endsWith(inputs.mode, '-apply') && !startsWith(inputs.mode, 'registry-')
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          PLAN_RECEIPT: ${{ inputs.plan_receipt }}
+          FENCE_RECEIPT: ${{ inputs.mode == 'gc-apply' && inputs.fence_receipt || '' }}
+        run: node scripts/checkpoints/.workflow-receipts.mjs restore
+      - name: Execute explicitly selected bounded operation
+        id: operation
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          STORAGE_ALLOW_LIVE: 'true'
+          STORAGE_MODE: ${{ inputs.mode }}
+          COLLECTION_MODE: verify-state
+          STORAGE_REFERENCE_TIME: ${{ inputs.reference_time }}
+          LEGACY_MANIFEST_SHA256: ${{ inputs.legacy_manifest_sha256 }}
+          LEGACY_MASTER_SHA256: ${{ inputs.legacy_master_sha256 }}
+          REVIEWED_PLAN_SHA256: ${{ inputs.reviewed_plan_sha256 }}
+          STORAGE_FENCE_PATH: ${{ inputs.mode == 'gc-apply' && inputs.fence_receipt != '' && format('{0}/reviewed-storage-fence.json', runner.temp) || '' }}
+          STORAGE_PLAN_PATH: ${{ runner.temp }}/reviewed-storage-plan.json
+          REGISTRY_ALLOW_LIVE: ${{ inputs.authorize_transfer }}
+          REGISTRY_ROLLOUT_WINDOW: ${{ inputs.rollout_window }}
+          REGISTRY_TICKET: ${{ inputs.review_ticket }}
+          REGISTRY_REVIEW_SHA256: ${{ inputs.review_sha256 }}
+          REGISTRY_MANIFEST_SHA256: ${{ inputs.manifest_sha256 }}
+          REGISTRY_MASTER_SHA256: ${{ inputs.master_sha256 }}
+          REGISTRY_MASTER_REVISION: ${{ inputs.master_revision }}
+          REGISTRY_REFERENCE_TIME: ${{ inputs.reference_time }}
+          REGISTRY_PLAN_SHA256: ${{ inputs.reviewed_plan_sha256 }}
+        run: |
+          if [[ "$STORAGE_MODE" == "verify-state" ]]; then
+            node scripts/collection/run.mjs
+          elif [[ "$STORAGE_MODE" == registry-* ]]; then
+            REGISTRY_MODE="${STORAGE_MODE#registry-}" node scripts/checkpoints/registry-migration-v2.mjs
+          else
+            node scripts/checkpoints/object-maintenance.mjs
+          fi
+      - name: Save maintenance receipts in private Blob storage only
+        if: always() && (steps.operation.outcome == 'success' || steps.operation.outcome == 'failure')
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+        run: node scripts/checkpoints/.workflow-receipts.mjs save

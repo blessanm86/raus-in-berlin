@@ -1,0 +1,2173 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<table class=\"progtab\"><tr><td class=\"progtop\"></td></tr><tr><td class=\"mon firstmon\">Dezember 2026</td></tr>\n<tr class=\"event evold\" id=\"202612052130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">05.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612052130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612052130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://sheef.de\" alt=\"https://sheef.de\" target=_blank><div class=\"tit\"><b>Sheef<div class=\"progln\" alt=\"https://sheef.de\"> </div></b></div><div class=\"beschr \">Garagen Punk<div class=\"lin\"><div>https://sheef.de</div></div></div></a></div><div class=\"even\"><a href=\"https://nottheones.bandcamp.com\" alt=\"https://nottheones.bandcamp.com\" target=_blank><div class=\"tit\"><b>Not the Ones<div class=\"progln\" alt=\"https://nottheones.bandcamp.com\"> </div></b></div><div class=\"beschr \">Punk Rock<div class=\"lin\"><div>https://nottheones.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event woch evnew\" id=\"202612061530\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_0.png\" alt=\"So\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">06.12.</span></div>\n       <div class=\"uhr\">15:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><div class=\"tit\"><b>Kuchen &amp; Kaffee<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr \">Kaffee und Kuchen ab 15:30&nbsp;<br/>ab 19:00 Pizza (alles auch vegan)<div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612112130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">11.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612112130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612112130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://downtownsteppas.bandcamp.com/album/just-cause\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\" target=_blank><div class=\"tit\"><b>Downtown Steppas<div class=\"progln\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\"> </div></b></div><div class=\"beschr \">mit Bouba Diakite, Ever Melody, Davi Rubin &amp; Julian Asher<div class=\"lin\"><div>https://downtownsteppas.bandcamp.com/album/just-cause</div></div></div></a></div><div class=\"even\"><div class=\"tit\"><b>Vorprogram: Wolara Drums<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div><div class=\"even\"><div class=\"tit\"><b>Aftershow Djs Antamauna (Soullab) und Bass-T<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr><td class=\"progfo first\"></td></tr><tr><td class=\"progfo tex\"></td></tr></table>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:supamolly-programme",
+      "adapterVersion": "supamolly-programme-v1",
+      "runId": "run:supamolly-training",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:supamolly-programme",
+          "runId": "run:supamolly-training",
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+          "locator": "table.progtab > programme footer",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:supamolly"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-training",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+              "locator": "table.progtab > programme footer",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-training",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+                  "locator": "table.progtab tr[id=\"202612061530\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-training",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+                  "locator": "table.progtab tr[id=\"202612061530\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-training",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+                  "locator": "table.progtab tr[id=\"202612112130\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:46cf71f52f7349e85c4511dfe64f37cb0627b540d003a10c5f957a49382a941a",
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kuchen & Kaffee",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-06T14:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "06.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612061530",
+            "nativePerformanceId": "202612061530",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-training",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "486a146de9ae6cee142ff8e7f68b73088c0ef609cbcf2a6f95af30a1edcf5192",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e8d7918db2535fcc3d38031faf8d0c585bd39da71fbc410c429e33ce4ba2b8d7",
+          "eventUrl": "https://supamolly.de/index.php?programm=202612112130",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Downtown Steppas / Vorprogram: Wolara Drums / Aftershow Djs Antamauna (Soullab) und Bass-T",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "11.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612112130",
+            "nativePerformanceId": "202612112130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-training",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+              "locator": "table.progtab tr[id=\"202612112130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "141f21c7c2a6ddf25a938f7a642eb965d8b5b2d52f0080077017baebc91f24a6",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-training",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-training",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-training",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "8071f9677df51b65d17d105fc5f2f34fe72b6962ad3e03d87bcca8bb7cfb6736",
+              "locator": "table.progtab tr[id=\"202612112130\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<table class=\"progtab\"><tr><td class=\"progtop\"></td></tr><tr><td class=\"mon firstmon\">Dezember 2026</td></tr>\n<tr class=\"event\" id=\"202612312130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">30.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612312130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612312130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://ofertaespecial.bandcamp.com\" alt=\"https://ofertaespecial.bandcamp.com\" target=_blank><div class=\"tit\"><b>Oferta Especial<div class=\"progln\" alt=\"https://ofertaespecial.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://ofertaespecial.bandcamp.com</div></div></div></a></div><div class=\"even\"><a href=\"https://knattertones.de\" alt=\"https://knattertones.de\" target=_blank><div class=\"tit\"><b>Knattertones<div class=\"progln\" alt=\"https://knattertones.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://knattertones.de</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612192130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">19.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612192130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612192130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://ofertaespecial.bandcamp.com\" alt=\"https://ofertaespecial.bandcamp.com\" target=_blank><div class=\"tit\"><b>Oferta Especial<div class=\"progln\" alt=\"https://ofertaespecial.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://ofertaespecial.bandcamp.com</div></div></div></a></div><div class=\"even\"><a href=\"https://knattertones.de\" alt=\"https://knattertones.de\" target=_blank><div class=\"tit\"><b>Knattertones<div class=\"progln\" alt=\"https://knattertones.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://knattertones.de</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612182130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">18.12.</span></div>\n       <div class=\"uhr\">21:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://necromorph.de\" alt=\"https://necromorph.de\" target=_blank><div class=\"tit\"><b>Necromorph<div class=\"progln\" alt=\"https://necromorph.de\"> </div></b></div><div class=\"beschr \">Grindcore<div class=\"lin\"><div>https://necromorph.de</div></div></div></a></div><div class=\"even\"><a href=\"https://stmincer.bandcamp.com\" alt=\"https://stmincer.bandcamp.com\" target=_blank><div class=\"tit\"><b>St. Mincer aus Prag<div class=\"progln\" alt=\"https://stmincer.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://stmincer.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202701222230\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">22.01.</span></div>\n       <div class=\"uhr\">22:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://necromorph.de\" alt=\"https://necromorph.de\" target=_blank><div class=\"tit\"><b>Necromorph<div class=\"progln\" alt=\"https://necromorph.de\"> </div></b></div><div class=\"beschr \">Grindcore<div class=\"lin\"><div>https://necromorph.de</div></div></div></a></div><div class=\"even\"><a href=\"https://stmincer.bandcamp.com\" alt=\"https://stmincer.bandcamp.com\" target=_blank><div class=\"tit\"><b>St. Mincer aus Prag<div class=\"progln\" alt=\"https://stmincer.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://stmincer.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event woch evnew\" id=\"202612202130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_0.png\" alt=\"So\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">20.12.</span></div>\n        </td>\n     <td class=\"evcont\"><div class=\"even\"><div class=\"tit\"><b>Kuchen &amp; Kaffee<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr \">Abgesagt: Team krank<div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr><td class=\"progfo first\"></td></tr><tr><td class=\"progfo tex\"></td></tr></table>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:supamolly-programme",
+      "adapterVersion": "supamolly-programme-v1",
+      "runId": "run:supamolly-held-out",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:supamolly-programme",
+          "runId": "run:supamolly-held-out",
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+          "locator": "table.progtab > programme footer",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:supamolly"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab > programme footer",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "row:1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "table.progtab tr[id=\"202612192130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "table.progtab tr[id=\"202612182130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "table.progtab tr[id=\"202612182130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "table.progtab tr[id=\"202701222230\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "table.progtab tr[id=\"202701222230\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "table.progtab tr[id=\"202612202130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-held-out",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                  "locator": "table.progtab tr[id=\"202612202130\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:e94605094a0939835e4e00fcbe1601ae550e725c58bd20593d1f02b2a0c16ae1",
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Necromorph / St. Mincer aus Prag",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "18.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612182130",
+            "nativePerformanceId": "202612182130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2c5bfd01ac22eb578494a4999ae7b1e55493ba6891cd0aba77665eb4d04d6d2b",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:600151dd6de640ac45be4a796a6ed13e8737fe5cc39bb92e4c925db405467feb",
+          "eventUrl": "https://supamolly.de/index.php?programm=202612192130",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Oferta Especial / Knattertones",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "19.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612192130",
+            "nativePerformanceId": "202612192130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612192130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f327f6fa802d384695a95425489856a655eef70026f1d220ade17d6b9819377a",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7997b2467d452c343b9c60ea0fa96615eb8069c292811e5e2b8a049ad8138005",
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kuchen & Kaffee",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-20",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "20.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt: Team krank",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:supamolly-programme",
+                    "runId": "run:supamolly-held-out",
+                    "url": "https://supamolly.de/index.php?l=de&p=programm",
+                    "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+                    "locator": "table.progtab tr[id=\"202612202130\"]",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612202130",
+            "nativePerformanceId": "202612202130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612202130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4e84585216800a17da8e1cf1df3bd7c02d5761abece0e883a831d460f8760930",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b3c45ac212f418b2afc26f097d917591d5c19469420015eda6eed5e23925960b",
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Necromorph / St. Mincer aus Prag",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-22",
+                "localTime": "22:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-22T21:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "22.01."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202701222230",
+            "nativePerformanceId": "202701222230",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202701222230\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9c4637e9a7fd2c99c54d7783a07975a292f5442a45f6a3e15c314165942b9230",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "row:1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612192130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202701222230\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202701222230\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612202130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-held-out",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "09d5e4e5747853625672b8cad0cffcda1cd595e018967802113339d5efde4bf8",
+              "locator": "table.progtab tr[id=\"202612202130\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "d436e7c6501e1b5c58693db9be74a68ab8a6ef29fb8b48bc0f0aa734e7ef5cf5",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<table class=\"progtab\"><tr><td class=\"progtop\"></td></tr><tr><td class=\"mon firstmon\">Dezember 2026</td></tr>\n<tr class=\"event evold\" id=\"202612052130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">05.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612052130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612052130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://sheef.de\" alt=\"https://sheef.de\" target=_blank><div class=\"tit\"><b>Sheef<div class=\"progln\" alt=\"https://sheef.de\"> </div></b></div><div class=\"beschr \">Garagen Punk<div class=\"lin\"><div>https://sheef.de</div></div></div></a></div><div class=\"even\"><a href=\"https://nottheones.bandcamp.com\" alt=\"https://nottheones.bandcamp.com\" target=_blank><div class=\"tit\"><b>Not the Ones<div class=\"progln\" alt=\"https://nottheones.bandcamp.com\"> </div></b></div><div class=\"beschr \">Punk Rock<div class=\"lin\"><div>https://nottheones.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event woch evnew\" id=\"202612061530\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_0.png\" alt=\"So\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">06.12.</span></div>\n       <div class=\"uhr\">15:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><div class=\"tit\"><b>Kuchen &amp; Kaffee<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr \">Kaffee und Kuchen ab 15:30&nbsp;<br/>ab 19:00 Pizza (alles auch vegan)<div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612112130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">11.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612112130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612112130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://downtownsteppas.bandcamp.com/album/just-cause\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\" target=_blank><div class=\"tit\"><b>Downtown Steppas<div class=\"progln\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\"> </div></b></div><div class=\"beschr \">mit Bouba Diakite, Ever Melody, Davi Rubin &amp; Julian Asher<div class=\"lin\"><div>https://downtownsteppas.bandcamp.com/album/just-cause</div></div></div></a></div><div class=\"even\"><div class=\"tit\"><b>Vorprogram: Wolara Drums<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div><div class=\"even\"><div class=\"tit\"><b>Aftershow Djs Antamauna (Soullab) und Bass-T<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event woch\" id=\"202612122100\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">12.12.</span></div>\n       <div class=\"uhr\">21:00</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612122100\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612122100.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" target=_blank><div class=\"tit\"><b>Skanta Klaus mi Les Calcatoggios<div class=\"progln\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong</div></div></div></a></div><div class=\"even\"><a href=\"https://portroyal-music.de\" alt=\"https://portroyal-music.de\" target=_blank><div class=\"tit\"><b>Port Royal<div class=\"progln\" alt=\"https://portroyal-music.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://portroyal-music.de</div></div></div></a></div><div class=\"even\"><a href=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" target=_blank><div class=\"tit\"><b>Modbirds<div class=\"progln\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://www.youtube.com/watch?v=5JKo0mG1wa0</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612182130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">18.12.</span></div>\n       <div class=\"uhr\">21:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://necromorph.de\" alt=\"https://necromorph.de\" target=_blank><div class=\"tit\"><b>Necromorph<div class=\"progln\" alt=\"https://necromorph.de\"> </div></b></div><div class=\"beschr \">Grindcore<div class=\"lin\"><div>https://necromorph.de</div></div></div></a></div><div class=\"even\"><a href=\"https://stmincer.bandcamp.com\" alt=\"https://stmincer.bandcamp.com\" target=_blank><div class=\"tit\"><b>St. Mincer aus Prag<div class=\"progln\" alt=\"https://stmincer.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://stmincer.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612192130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">19.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612192130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612192130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://ofertaespecial.bandcamp.com\" alt=\"https://ofertaespecial.bandcamp.com\" target=_blank><div class=\"tit\"><b>Oferta Especial<div class=\"progln\" alt=\"https://ofertaespecial.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://ofertaespecial.bandcamp.com</div></div></div></a></div><div class=\"even\"><a href=\"https://knattertones.de\" alt=\"https://knattertones.de\" target=_blank><div class=\"tit\"><b>Knattertones<div class=\"progln\" alt=\"https://knattertones.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://knattertones.de</div></div></div></a></div>\n    </td></tr>\n<tr><td class=\"progfo first\"></td></tr><tr><td class=\"footer-new\"></td></tr></table>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:supamolly-programme",
+      "adapterVersion": "supamolly-programme-v1",
+      "runId": "run:supamolly-changed-layout",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "supamolly-programme-layout",
+              "message": "supamolly-programme-layout",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-changed-layout",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "d436e7c6501e1b5c58693db9be74a68ab8a6ef29fb8b48bc0f0aa734e7ef5cf5",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "supamolly-programme-layout",
+          "message": "supamolly-programme-layout",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-changed-layout",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "d436e7c6501e1b5c58693db9be74a68ab8a6ef29fb8b48bc0f0aa734e7ef5cf5",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<table class=\"progtab\"><tr><td class=\"progtop\"></td></tr><tr><td class=\"mon firstmon\">Dezember 2026</td></tr>\n<tr class=\"event evold\" id=\"202612052130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">05.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612052130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612052130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://sheef.de\" alt=\"https://sheef.de\" target=_blank><div class=\"tit\"><b>Sheef<div class=\"progln\" alt=\"https://sheef.de\"> </div></b></div><div class=\"beschr \">Garagen Punk<div class=\"lin\"><div>https://sheef.de</div></div></div></a></div><div class=\"even\"><a href=\"https://nottheones.bandcamp.com\" alt=\"https://nottheones.bandcamp.com\" target=_blank><div class=\"tit\"><b>Not the Ones<div class=\"progln\" alt=\"https://nottheones.bandcamp.com\"> </div></b></div><div class=\"beschr \">Punk Rock<div class=\"lin\"><div>https://nottheones.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event woch evnew\" id=\"202612061530\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_0.png\" alt=\"So\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">06.12.</span></div>\n       <div class=\"uhr\">15:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><div class=\"tit\"><b>Kuchen &amp; Kaffee<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr \">Kaffee und Kuchen ab 15:30&nbsp;<br/>ab 19:00 Pizza (alles auch vegan)<div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612112130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">11.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612112130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612112130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://downtownsteppas.bandcamp.com/album/just-cause\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\" target=_blank><div class=\"tit\"><b>Downtown Steppas<div class=\"progln\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\"> </div></b></div><div class=\"beschr \">mit Bouba Diakite, Ever Melody, Davi Rubin &amp; Julian Asher<div class=\"lin\"><div>https://downtownsteppas.bandcamp.com/album/just-cause</div></div></div></a></div><div class=\"even\"><div class=\"tit\"><b>Vorprogram: Wolara Drums<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div><div class=\"even\"><div class=\"tit\"><b>Aftershow Djs Antamauna (Soullab) und Bass-T<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event woch\" id=\"202612122100\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">12.12.</span></div>\n       <div class=\"uhr\">21:00</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612122100\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612122100.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" target=_blank><div class=\"tit\"><b>Skanta Klaus mi Les Calcatoggios<div class=\"progln\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong</div></div></div></a></div><div class=\"even\"><a href=\"https://portroyal-music.de\" alt=\"https://portroyal-music.de\" target=_blank><div class=\"tit\"><b>Port Royal<div class=\"progln\" alt=\"https://portroyal-music.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://portroyal-music.de</div></div></div></a></div><div class=\"even\"><a href=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" target=_blank><div class=\"tit\"><b>Modbirds<div class=\"progln\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://www.youtube.com/watch?v=5JKo0mG1wa0</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612182130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">18.12.</span></div>\n       <div class=\"uhr\">21:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://necromorph.de\" alt=\"https://necromorph.de\" target=_blank><div class=\"tit\"><b>Necromorph<div class=\"progln\" alt=\"https://necromorph.de\"> </div></b></div><div class=\"beschr \">Grindcore<div class=\"lin\"><div>https://necromorph.de</div></div></div></a></div><div class=\"even\"><a href=\"https://stmincer.bandcamp.com\" alt=\"https://stmincer.bandcamp.com\" target=_blank><div class=\"tit\"><b>St. Mincer aus Prag<div class=\"progln\" alt=\"https://stmincer.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://stmincer.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612192130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">19.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612192130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612192130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://ofertaespecial.bandcamp.com\" alt=\"https://ofertaespecial.bandcamp.com\" target=_blank><div class=\"tit\"><b>Oferta Especial<div class=\"progln\" alt=\"https://ofertaespecial.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://ofertaespecial.bandcamp.com</div></div></div></a></div><div class=\"even\"><a href=\"https://knattertones.de\" alt=\"https://knattertones.de\" target=_blank><div class=\"tit\"><b>Knattertones<div class=\"progln\" alt=\"https://knattertones.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://knattertones.de</div></div></div></a></div>\n    </td></tr>\n<tr><td class=\"progfo first\"></td></tr><tr><td class=\"progfo tex\"></td></tr></table>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:supamolly-programme",
+      "adapterVersion": "supamolly-programme-v1",
+      "runId": "run:supamolly-previous-good",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:supamolly-programme",
+          "runId": "run:supamolly-previous-good",
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+          "locator": "table.progtab > programme footer",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:supamolly"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab > programme footer",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 5,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-previous-good",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+                  "locator": "table.progtab tr[id=\"202612061530\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-previous-good",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+                  "locator": "table.progtab tr[id=\"202612061530\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-previous-good",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+                  "locator": "table.progtab tr[id=\"202612112130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-previous-good",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+                  "locator": "table.progtab tr[id=\"202612122100\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-previous-good",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+                  "locator": "table.progtab tr[id=\"202612182130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-previous-good",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+                  "locator": "table.progtab tr[id=\"202612182130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-previous-good",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+                  "locator": "table.progtab tr[id=\"202612192130\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:46cf71f52f7349e85c4511dfe64f37cb0627b540d003a10c5f957a49382a941a",
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kuchen & Kaffee",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-06T14:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "06.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612061530",
+            "nativePerformanceId": "202612061530",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "486a146de9ae6cee142ff8e7f68b73088c0ef609cbcf2a6f95af30a1edcf5192",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e8d7918db2535fcc3d38031faf8d0c585bd39da71fbc410c429e33ce4ba2b8d7",
+          "eventUrl": "https://supamolly.de/index.php?programm=202612112130",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Downtown Steppas / Vorprogram: Wolara Drums / Aftershow Djs Antamauna (Soullab) und Bass-T",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "11.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612112130",
+            "nativePerformanceId": "202612112130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612112130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "141f21c7c2a6ddf25a938f7a642eb965d8b5b2d52f0080077017baebc91f24a6",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:00241fd8f1a1a84a43b0bdedd51951cbe61f6839986945d7ce63c9b87021e982",
+          "eventUrl": "https://supamolly.de/index.php?programm=202612122100",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Skanta Klaus mi Les Calcatoggios / Port Royal / Modbirds",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612122100",
+            "nativePerformanceId": "202612122100",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612122100\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "15580e41fb63bc7cfd7ff26b20dc3a5d4cf31bc9b01db6254a0fb164f5d74411",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e94605094a0939835e4e00fcbe1601ae550e725c58bd20593d1f02b2a0c16ae1",
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Necromorph / St. Mincer aus Prag",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "18.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612182130",
+            "nativePerformanceId": "202612182130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2c5bfd01ac22eb578494a4999ae7b1e55493ba6891cd0aba77665eb4d04d6d2b",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:600151dd6de640ac45be4a796a6ed13e8737fe5cc39bb92e4c925db405467feb",
+          "eventUrl": "https://supamolly.de/index.php?programm=202612192130",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Oferta Especial / Knattertones",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "19.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612192130",
+            "nativePerformanceId": "202612192130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612192130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f327f6fa802d384695a95425489856a655eef70026f1d220ade17d6b9819377a",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612112130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612122100\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-previous-good",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab tr[id=\"202612192130\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reordered-bounded",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-reordered-bounded",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-12"
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<table class=\"progtab\"><tr><td class=\"progtop\"></td></tr><tr><td class=\"mon firstmon\">Dezember 2026</td></tr>\n<tr class=\"event woch\" id=\"202612122100\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">12.12.</span></div>\n       <div class=\"uhr\">21:00</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612122100\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612122100.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" target=_blank><div class=\"tit\"><b>Skanta Klaus mi Les Calcatoggios<div class=\"progln\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong</div></div></div></a></div><div class=\"even\"><a href=\"https://portroyal-music.de\" alt=\"https://portroyal-music.de\" target=_blank><div class=\"tit\"><b>Port Royal<div class=\"progln\" alt=\"https://portroyal-music.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://portroyal-music.de</div></div></div></a></div><div class=\"even\"><a href=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" target=_blank><div class=\"tit\"><b>Modbirds<div class=\"progln\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://www.youtube.com/watch?v=5JKo0mG1wa0</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612192130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">19.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612192130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612192130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://ofertaespecial.bandcamp.com\" alt=\"https://ofertaespecial.bandcamp.com\" target=_blank><div class=\"tit\"><b>Oferta Especial<div class=\"progln\" alt=\"https://ofertaespecial.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://ofertaespecial.bandcamp.com</div></div></div></a></div><div class=\"even\"><a href=\"https://knattertones.de\" alt=\"https://knattertones.de\" target=_blank><div class=\"tit\"><b>Knattertones<div class=\"progln\" alt=\"https://knattertones.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://knattertones.de</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612112130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">11.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612112130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612112130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://downtownsteppas.bandcamp.com/album/just-cause\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\" target=_blank><div class=\"tit\"><b>Downtown Steppas<div class=\"progln\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\"> </div></b></div><div class=\"beschr \">mit Bouba Diakite, Ever Melody, Davi Rubin &amp; Julian Asher<div class=\"lin\"><div>https://downtownsteppas.bandcamp.com/album/just-cause</div></div></div></a></div><div class=\"even\"><div class=\"tit\"><b>Vorprogram: Wolara Drums<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div><div class=\"even\"><div class=\"tit\"><b>Aftershow Djs Antamauna (Soullab) und Bass-T<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612182130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">18.12.</span></div>\n       <div class=\"uhr\">21:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://necromorph.de\" alt=\"https://necromorph.de\" target=_blank><div class=\"tit\"><b>Necromorph<div class=\"progln\" alt=\"https://necromorph.de\"> </div></b></div><div class=\"beschr \">Grindcore<div class=\"lin\"><div>https://necromorph.de</div></div></div></a></div><div class=\"even\"><a href=\"https://stmincer.bandcamp.com\" alt=\"https://stmincer.bandcamp.com\" target=_blank><div class=\"tit\"><b>St. Mincer aus Prag<div class=\"progln\" alt=\"https://stmincer.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://stmincer.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event evold\" id=\"202612052130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">05.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612052130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612052130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://sheef.de\" alt=\"https://sheef.de\" target=_blank><div class=\"tit\"><b>Sheef<div class=\"progln\" alt=\"https://sheef.de\"> </div></b></div><div class=\"beschr \">Garagen Punk<div class=\"lin\"><div>https://sheef.de</div></div></div></a></div><div class=\"even\"><a href=\"https://nottheones.bandcamp.com\" alt=\"https://nottheones.bandcamp.com\" target=_blank><div class=\"tit\"><b>Not the Ones<div class=\"progln\" alt=\"https://nottheones.bandcamp.com\"> </div></b></div><div class=\"beschr \">Punk Rock<div class=\"lin\"><div>https://nottheones.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event woch evnew\" id=\"202612061530\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_0.png\" alt=\"So\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">06.12.</span></div>\n       <div class=\"uhr\">15:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><div class=\"tit\"><b>Kuchen &amp; Kaffee<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr \">Kaffee und Kuchen ab 15:30&nbsp;<br/>ab 19:00 Pizza (alles auch vegan)<div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612112130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">11.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612112130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612112130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://downtownsteppas.bandcamp.com/album/just-cause\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\" target=_blank><div class=\"tit\"><b>Downtown Steppas<div class=\"progln\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\"> </div></b></div><div class=\"beschr \">mit Bouba Diakite, Ever Melody, Davi Rubin &amp; Julian Asher<div class=\"lin\"><div>https://downtownsteppas.bandcamp.com/album/just-cause</div></div></div></a></div><div class=\"even\"><div class=\"tit\"><b>Vorprogram: Wolara Drums<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div><div class=\"even\"><div class=\"tit\"><b>Aftershow Djs Antamauna (Soullab) und Bass-T<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr><td class=\"progfo first\"></td></tr><tr><td class=\"progfo tex\"></td></tr></table>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:supamolly-programme",
+      "adapterVersion": "supamolly-programme-v1",
+      "runId": "run:supamolly-reordered-bounded",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-12"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:supamolly-programme",
+          "runId": "run:supamolly-reordered-bounded",
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+          "locator": "table.progtab > programme footer",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": "2026-12-12"
+          },
+          "locationIds": [
+            "location:supamolly"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab > programme footer",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 1,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-reordered-bounded",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+                  "locator": "table.progtab tr[id=\"202612122100\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-reordered-bounded",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+                  "locator": "table.progtab tr[id=\"202612112130\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-reordered-bounded",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+                  "locator": "table.progtab tr[id=\"202612061530\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-reordered-bounded",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+                  "locator": "table.progtab tr[id=\"202612061530\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-reordered-bounded",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+                  "locator": "table.progtab tr[id=\"202612112130\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:46cf71f52f7349e85c4511dfe64f37cb0627b540d003a10c5f957a49382a941a",
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kuchen & Kaffee",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-06T14:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "06.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612061530",
+            "nativePerformanceId": "202612061530",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "486a146de9ae6cee142ff8e7f68b73088c0ef609cbcf2a6f95af30a1edcf5192",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-reordered-bounded"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e8d7918db2535fcc3d38031faf8d0c585bd39da71fbc410c429e33ce4ba2b8d7",
+          "eventUrl": "https://supamolly.de/index.php?programm=202612112130",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Downtown Steppas / Vorprogram: Wolara Drums / Aftershow Djs Antamauna (Soullab) und Bass-T",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "11.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612112130",
+            "nativePerformanceId": "202612112130",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612112130\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "141f21c7c2a6ddf25a938f7a642eb965d8b5b2d52f0080077017baebc91f24a6",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-reordered-bounded"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:00241fd8f1a1a84a43b0bdedd51951cbe61f6839986945d7ce63c9b87021e982",
+          "eventUrl": "https://supamolly.de/index.php?programm=202612122100",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Skanta Klaus mi Les Calcatoggios / Port Royal / Modbirds",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12."
+            },
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:supamolly-programme",
+            "occurrenceKey": "native:202612122100",
+            "nativePerformanceId": "202612122100",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612122100\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "15580e41fb63bc7cfd7ff26b20dc3a5d4cf31bc9b01db6254a0fb164f5d74411",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-reordered-bounded"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612122100\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612112130\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612061530\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-reordered-bounded",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "f448b611ae9d823e2d1e9b7f496dbcdbea3d41c0edc9764d473a098ae853459f",
+              "locator": "table.progtab tr[id=\"202612112130\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "proven-empty",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-proven-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-02-01",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<table class=\"progtab\"><tr><td class=\"progtop\"></td></tr><tr><td class=\"mon firstmon\">Dezember 2026</td></tr>\n<tr class=\"event evold\" id=\"202612052130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">05.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612052130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612052130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://sheef.de\" alt=\"https://sheef.de\" target=_blank><div class=\"tit\"><b>Sheef<div class=\"progln\" alt=\"https://sheef.de\"> </div></b></div><div class=\"beschr \">Garagen Punk<div class=\"lin\"><div>https://sheef.de</div></div></div></a></div><div class=\"even\"><a href=\"https://nottheones.bandcamp.com\" alt=\"https://nottheones.bandcamp.com\" target=_blank><div class=\"tit\"><b>Not the Ones<div class=\"progln\" alt=\"https://nottheones.bandcamp.com\"> </div></b></div><div class=\"beschr \">Punk Rock<div class=\"lin\"><div>https://nottheones.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event woch evnew\" id=\"202612061530\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_0.png\" alt=\"So\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">06.12.</span></div>\n       <div class=\"uhr\">15:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><div class=\"tit\"><b>Kuchen &amp; Kaffee<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr \">Kaffee und Kuchen ab 15:30&nbsp;<br/>ab 19:00 Pizza (alles auch vegan)<div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612112130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">11.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612112130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612112130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://downtownsteppas.bandcamp.com/album/just-cause\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\" target=_blank><div class=\"tit\"><b>Downtown Steppas<div class=\"progln\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\"> </div></b></div><div class=\"beschr \">mit Bouba Diakite, Ever Melody, Davi Rubin &amp; Julian Asher<div class=\"lin\"><div>https://downtownsteppas.bandcamp.com/album/just-cause</div></div></div></a></div><div class=\"even\"><div class=\"tit\"><b>Vorprogram: Wolara Drums<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div><div class=\"even\"><div class=\"tit\"><b>Aftershow Djs Antamauna (Soullab) und Bass-T<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event woch\" id=\"202612122100\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">12.12.</span></div>\n       <div class=\"uhr\">21:00</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612122100\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612122100.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" target=_blank><div class=\"tit\"><b>Skanta Klaus mi Les Calcatoggios<div class=\"progln\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong</div></div></div></a></div><div class=\"even\"><a href=\"https://portroyal-music.de\" alt=\"https://portroyal-music.de\" target=_blank><div class=\"tit\"><b>Port Royal<div class=\"progln\" alt=\"https://portroyal-music.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://portroyal-music.de</div></div></div></a></div><div class=\"even\"><a href=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" target=_blank><div class=\"tit\"><b>Modbirds<div class=\"progln\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://www.youtube.com/watch?v=5JKo0mG1wa0</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612182130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">18.12.</span></div>\n       <div class=\"uhr\">21:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://necromorph.de\" alt=\"https://necromorph.de\" target=_blank><div class=\"tit\"><b>Necromorph<div class=\"progln\" alt=\"https://necromorph.de\"> </div></b></div><div class=\"beschr \">Grindcore<div class=\"lin\"><div>https://necromorph.de</div></div></div></a></div><div class=\"even\"><a href=\"https://stmincer.bandcamp.com\" alt=\"https://stmincer.bandcamp.com\" target=_blank><div class=\"tit\"><b>St. Mincer aus Prag<div class=\"progln\" alt=\"https://stmincer.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://stmincer.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612192130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">19.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612192130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612192130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://ofertaespecial.bandcamp.com\" alt=\"https://ofertaespecial.bandcamp.com\" target=_blank><div class=\"tit\"><b>Oferta Especial<div class=\"progln\" alt=\"https://ofertaespecial.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://ofertaespecial.bandcamp.com</div></div></div></a></div><div class=\"even\"><a href=\"https://knattertones.de\" alt=\"https://knattertones.de\" target=_blank><div class=\"tit\"><b>Knattertones<div class=\"progln\" alt=\"https://knattertones.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://knattertones.de</div></div></div></a></div>\n    </td></tr>\n<tr><td class=\"progfo first\"></td></tr><tr><td class=\"progfo tex\"></td></tr></table>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:supamolly-programme",
+      "adapterVersion": "supamolly-programme-v1",
+      "runId": "run:supamolly-proven-empty",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-02-01",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:supamolly-programme",
+          "runId": "run:supamolly-proven-empty",
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+          "locator": "table.progtab > programme footer",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-02-01",
+            "to": null
+          },
+          "locationIds": [
+            "location:supamolly"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-proven-empty",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab > programme footer",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-proven-empty",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "180026d7008eb6dcbbfa2de6d568dad10d189630ae02966fad730a5383bc6d10",
+              "locator": "table.progtab > programme footer",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "continuation",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "dcb71279581f40cba9f838b261faa370b86d81cb2d6f0fdf4206e7b5c8f51a4d",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<table class=\"progtab\"><tr><td class=\"progtop\"></td></tr><tr><td class=\"mon firstmon\">Dezember 2026</td></tr>\n<tr class=\"event evold\" id=\"202612052130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">05.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612052130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612052130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://sheef.de\" alt=\"https://sheef.de\" target=_blank><div class=\"tit\"><b>Sheef<div class=\"progln\" alt=\"https://sheef.de\"> </div></b></div><div class=\"beschr \">Garagen Punk<div class=\"lin\"><div>https://sheef.de</div></div></div></a></div><div class=\"even\"><a href=\"https://nottheones.bandcamp.com\" alt=\"https://nottheones.bandcamp.com\" target=_blank><div class=\"tit\"><b>Not the Ones<div class=\"progln\" alt=\"https://nottheones.bandcamp.com\"> </div></b></div><div class=\"beschr \">Punk Rock<div class=\"lin\"><div>https://nottheones.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event woch evnew\" id=\"202612061530\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_0.png\" alt=\"So\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">06.12.</span></div>\n       <div class=\"uhr\">15:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><div class=\"tit\"><b>Kuchen &amp; Kaffee<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr \">Kaffee und Kuchen ab 15:30&nbsp;<br/>ab 19:00 Pizza (alles auch vegan)<div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612112130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">11.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612112130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612112130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://downtownsteppas.bandcamp.com/album/just-cause\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\" target=_blank><div class=\"tit\"><b>Downtown Steppas<div class=\"progln\" alt=\"https://downtownsteppas.bandcamp.com/album/just-cause\"> </div></b></div><div class=\"beschr \">mit Bouba Diakite, Ever Melody, Davi Rubin &amp; Julian Asher<div class=\"lin\"><div>https://downtownsteppas.bandcamp.com/album/just-cause</div></div></div></a></div><div class=\"even\"><div class=\"tit\"><b>Vorprogram: Wolara Drums<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div><div class=\"even\"><div class=\"tit\"><b>Aftershow Djs Antamauna (Soullab) und Bass-T<div class=\"progln\" alt=\"\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div></div></div></div></div>\n    </td></tr>\n<tr class=\"event woch\" id=\"202612122100\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">12.12.</span></div>\n       <div class=\"uhr\">21:00</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612122100\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612122100.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\" target=_blank><div class=\"tit\"><b>Skanta Klaus mi Les Calcatoggios<div class=\"progln\" alt=\"https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://lovemusichelppeople.bandcamp.com/track/les-calcatoggios-lovesong</div></div></div></a></div><div class=\"even\"><a href=\"https://portroyal-music.de\" alt=\"https://portroyal-music.de\" target=_blank><div class=\"tit\"><b>Port Royal<div class=\"progln\" alt=\"https://portroyal-music.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://portroyal-music.de</div></div></div></a></div><div class=\"even\"><a href=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\" target=_blank><div class=\"tit\"><b>Modbirds<div class=\"progln\" alt=\"https://www.youtube.com/watch?v=5JKo0mG1wa0\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://www.youtube.com/watch?v=5JKo0mG1wa0</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612182130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_5.png\" alt=\"Fr\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">18.12.</span></div>\n       <div class=\"uhr\">21:30</div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://necromorph.de\" alt=\"https://necromorph.de\" target=_blank><div class=\"tit\"><b>Necromorph<div class=\"progln\" alt=\"https://necromorph.de\"> </div></b></div><div class=\"beschr \">Grindcore<div class=\"lin\"><div>https://necromorph.de</div></div></div></a></div><div class=\"even\"><a href=\"https://stmincer.bandcamp.com\" alt=\"https://stmincer.bandcamp.com\" target=_blank><div class=\"tit\"><b>St. Mincer aus Prag<div class=\"progln\" alt=\"https://stmincer.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://stmincer.bandcamp.com</div></div></div></a></div>\n    </td></tr>\n<tr class=\"event\" id=\"202612192130\">\n       <td class=\"date\" valign=\"top\"><div class=\"tag\"><div class=\"prog_wt\"><img src=\"img/prog_wt_6.png\" alt=\"Sa\"></div></div>\n       <div class=\"datum\"><span lang=\"de\">19.12.</span></div>\n       <div class=\"uhr\">21:30</div><div class=\"flyer_small_frame\">\n       <a href=\"index.php?programm=202612192130\" target=\"_blank\"><img class=\"flyer_small\" src=\"flyer/small/202612192130.jpg\" alt=\"Flyer\" /></a>       </div> </td>\n     <td class=\"evcont\"><div class=\"even\"><a href=\"https://ofertaespecial.bandcamp.com\" alt=\"https://ofertaespecial.bandcamp.com\" target=_blank><div class=\"tit\"><b>Oferta Especial<div class=\"progln\" alt=\"https://ofertaespecial.bandcamp.com\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://ofertaespecial.bandcamp.com</div></div></div></a></div><div class=\"even\"><a href=\"https://knattertones.de\" alt=\"https://knattertones.de\" target=_blank><div class=\"tit\"><b>Knattertones<div class=\"progln\" alt=\"https://knattertones.de\"> </div></b></div><div class=\"beschr  empty\"><div class=\"lin\"><div>https://knattertones.de</div></div></div></a></div>\n    </td></tr>\n<tr><td class=\"progfo first\"></td></tr><tr><td class=\"progfo tex\"></td></tr></table><a rel=\"next\" href=\"?page=2\">Weiter</a>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:supamolly-programme",
+      "adapterVersion": "supamolly-programme-v1",
+      "runId": "run:supamolly-continuation",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "supamolly-unresolved-continuation",
+              "message": "supamolly-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:supamolly-programme",
+                  "runId": "run:supamolly-continuation",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm",
+                  "captureHash": "dcb71279581f40cba9f838b261faa370b86d81cb2d6f0fdf4206e7b5c8f51a4d",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "supamolly-unresolved-continuation",
+          "message": "supamolly-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:supamolly-programme",
+              "runId": "run:supamolly-continuation",
+              "url": "https://supamolly.de/index.php?l=de&p=programm",
+              "captureHash": "dcb71279581f40cba9f838b261faa370b86d81cb2d6f0fdf4206e7b5c8f51a4d",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]

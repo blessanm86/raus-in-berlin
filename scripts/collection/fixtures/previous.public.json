@@ -1,0 +1,652 @@
+{
+  "coverage": [
+    {
+      "health": "degraded",
+      "lastAcceptedAt": "2026-11-09T17:07:50.845Z",
+      "lastAttemptAt": "2026-11-11T07:14:08.690Z",
+      "providerId": "provider:astra-kulturhaus",
+      "selected": true,
+      "sources": [
+        {
+          "lastAttemptAt": "2026-11-11T07:14:08.690Z",
+          "partitions": [],
+          "scopeComplete": false,
+          "sourceId": "source:astra-kulturhaus-programme",
+          "status": "partial"
+        }
+      ],
+      "state": "enabled",
+      "venueId": "venue:astra-kulturhaus"
+    },
+    {
+      "health": "degraded",
+      "lastAcceptedAt": null,
+      "lastAttemptAt": "2026-11-11T07:14:08.276Z",
+      "providerId": "provider:badehaus",
+      "selected": true,
+      "sources": [
+        {
+          "lastAttemptAt": "2026-11-11T07:14:08.276Z",
+          "partitions": [
+            {
+              "complete": false,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:badehaus"
+              ],
+              "recordCount": 0,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "failed"
+            }
+          ],
+          "scopeComplete": false,
+          "sourceId": "source:badehaus-programme",
+          "status": "partial"
+        }
+      ],
+      "state": "enabled",
+      "venueId": "venue:badehaus"
+    },
+    {
+      "health": "healthy",
+      "lastAcceptedAt": "2026-11-11T07:11:37.083Z",
+      "lastAttemptAt": "2026-11-11T07:11:37.083Z",
+      "providerId": "provider:cassiopeia",
+      "selected": true,
+      "sources": [
+        {
+          "lastAttemptAt": "2026-11-11T07:11:36.939Z",
+          "partitions": [
+            {
+              "complete": true,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:cassiopeia"
+              ],
+              "recordCount": 46,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "source-end"
+            }
+          ],
+          "scopeComplete": true,
+          "sourceId": "source:cassiopeia-club",
+          "status": "success"
+        },
+        {
+          "lastAttemptAt": "2026-11-11T07:11:37.083Z",
+          "partitions": [
+            {
+              "complete": true,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:cassiopeia-sommergarten"
+              ],
+              "recordCount": 0,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "explicit-empty"
+            }
+          ],
+          "scopeComplete": true,
+          "sourceId": "source:cassiopeia-sommergarten",
+          "status": "success"
+        }
+      ],
+      "state": "enabled",
+      "venueId": "venue:cassiopeia"
+    },
+    {
+      "health": "healthy",
+      "lastAcceptedAt": "2026-11-11T07:11:31.599Z",
+      "lastAttemptAt": "2026-11-11T07:11:31.599Z",
+      "providerId": "provider:heimathafen-neukoelln",
+      "selected": true,
+      "sources": [
+        {
+          "lastAttemptAt": "2026-11-11T07:11:31.599Z",
+          "partitions": [
+            {
+              "complete": true,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:heimathafen-building",
+                "location:heimathafen-foyer",
+                "location:heimathafen-foyer-lower",
+                "location:heimathafen-foyer-upper",
+                "location:heimathafen-hinterhof",
+                "location:heimathafen-hof",
+                "location:heimathafen-rix",
+                "location:heimathafen-saal",
+                "location:heimathafen-studio"
+              ],
+              "recordCount": 897,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "source-end"
+            }
+          ],
+          "scopeComplete": true,
+          "sourceId": "source:heimathafen-programme",
+          "status": "success"
+        }
+      ],
+      "state": "enabled",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "health": "degraded",
+      "lastAcceptedAt": null,
+      "lastAttemptAt": "2026-11-11T07:14:06.261Z",
+      "providerId": "provider:kesselhaus",
+      "selected": true,
+      "sources": [
+        {
+          "lastAttemptAt": "2026-11-11T07:14:06.261Z",
+          "partitions": [
+            {
+              "complete": false,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:kesselhaus"
+              ],
+              "recordCount": 118,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "source-end"
+            }
+          ],
+          "scopeComplete": false,
+          "sourceId": "source:kesselhaus-programme",
+          "status": "partial"
+        }
+      ],
+      "state": "enabled",
+      "venueId": "venue:kesselhaus"
+    },
+    {
+      "health": "healthy",
+      "lastAcceptedAt": "2026-11-11T07:13:49.283Z",
+      "lastAttemptAt": "2026-11-11T07:13:49.283Z",
+      "providerId": "provider:pfefferberg-theater",
+      "selected": true,
+      "sources": [
+        {
+          "lastAttemptAt": "2026-11-11T07:13:48.031Z",
+          "partitions": [
+            {
+              "complete": true,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:pfefferberg-glaspalast"
+              ],
+              "recordCount": 94,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "source-end"
+            }
+          ],
+          "scopeComplete": true,
+          "sourceId": "source:pfefferberg-glaspalast",
+          "status": "success"
+        },
+        {
+          "lastAttemptAt": "2026-11-11T07:13:49.283Z",
+          "partitions": [
+            {
+              "complete": true,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:pfefferberg-theater"
+              ],
+              "recordCount": 1,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "source-end"
+            }
+          ],
+          "scopeComplete": true,
+          "sourceId": "source:pfefferberg-special",
+          "status": "success"
+        },
+        {
+          "lastAttemptAt": "2026-11-11T07:12:53.931Z",
+          "partitions": [
+            {
+              "complete": true,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:pfefferberg-theatersaal"
+              ],
+              "recordCount": 114,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "source-end"
+            }
+          ],
+          "scopeComplete": true,
+          "sourceId": "source:pfefferberg-theatersaal",
+          "status": "success"
+        }
+      ],
+      "state": "enabled",
+      "venueId": "venue:pfefferberg-theater"
+    },
+    {
+      "health": "healthy",
+      "lastAcceptedAt": "2026-11-11T07:11:33.711Z",
+      "lastAttemptAt": "2026-11-11T07:11:33.711Z",
+      "providerId": "provider:schokoladen",
+      "selected": true,
+      "sources": [
+        {
+          "lastAttemptAt": "2026-11-11T07:11:33.711Z",
+          "partitions": [
+            {
+              "complete": true,
+              "detailFailureCount": 0,
+              "locationIds": [
+                "location:schokoladen"
+              ],
+              "recordCount": 69,
+              "scope": {
+                "from": "2026-11-11",
+                "kind": "date-bounded",
+                "to": null
+              },
+              "termination": "source-end"
+            }
+          ],
+          "scopeComplete": true,
+          "sourceId": "source:schokoladen-programme",
+          "status": "success"
+        }
+      ],
+      "state": "enabled",
+      "venueId": "venue:schokoladen"
+    }
+  ],
+  "events": [
+    {
+      "aliases": [],
+      "availability": "unknown",
+      "classification": {
+        "eventTypes": [
+          "concert"
+        ],
+        "musicGenres": [],
+        "state": "pending",
+        "unresolvedHeads": [
+          "musicGenres"
+        ]
+      },
+      "description": null,
+      "freshness": {
+        "lastAttemptAt": "2026-11-11T07:14:08.690Z",
+        "lastCheckedAt": "2026-11-09T17:07:50.845Z",
+        "lastConfirmedAt": "2026-11-09T17:07:50.845Z",
+        "missingSince": null,
+        "state": "stale",
+        "warnings": [
+          "classification-pending",
+          "stale",
+          "source-degraded"
+        ]
+      },
+      "id": "event:d95b5b20-ff93-48f0-adf2-9510da71f949",
+      "kind": "performance",
+      "lifecycle": "unknown",
+      "locationIds": [
+        "location:astra-kulturhaus"
+      ],
+      "notices": [],
+      "provenance": [
+        {
+          "field": "availability",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "description",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "kind",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "lifecycle",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "locationIds",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "notices",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "schedule",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "sourceLabels",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        },
+        {
+          "field": "title",
+          "sources": [
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/"
+            },
+            {
+              "sourceId": "source:astra-kulturhaus-programme",
+              "url": "https://www.astra-berlin.de/?month=11&year=2026"
+            }
+          ]
+        }
+      ],
+      "schedule": {
+        "doors": {
+          "instant": "2026-11-13T18:00:00.000Z",
+          "localDate": "2026-11-13",
+          "localTime": "19:00",
+          "offset": "+01:00",
+          "rawText": "Doors 19:00",
+          "resolution": "resolved",
+          "timezone": "Europe/Berlin"
+        },
+        "end": null,
+        "rawDateText": "13.11.26",
+        "show": {
+          "instant": "2026-11-13T19:00:00.000Z",
+          "localDate": "2026-11-13",
+          "localTime": "20:00",
+          "offset": "+01:00",
+          "rawText": "Start 20:00",
+          "resolution": "resolved",
+          "timezone": "Europe/Berlin"
+        }
+      },
+      "sourceLabels": [
+        {
+          "field": "category",
+          "value": "Concert"
+        }
+      ],
+      "sourceLinks": [
+        {
+          "sourceId": "source:astra-kulturhaus-programme",
+          "url": "https://www.astra-berlin.de/events/2026-11-13-alceu-valen-a"
+        }
+      ],
+      "ticketUrls": [],
+      "title": "ALCEU VALEN\u00c7A"
+    }
+  ],
+  "generatedAt": "2026-11-11T07:16:05.445Z",
+  "localDate": "2026-11-11",
+  "locations": [
+    {
+      "address": "Revaler Stra\u00dfe 99, 10245 Berlin",
+      "id": "location:astra-kulturhaus",
+      "name": "Astra Kulturhaus",
+      "venueId": "venue:astra-kulturhaus"
+    },
+    {
+      "address": "Revaler Stra\u00dfe 99, Berlin",
+      "id": "location:badehaus",
+      "name": "Badehaus Berlin",
+      "venueId": "venue:badehaus"
+    },
+    {
+      "address": "Revaler Stra\u00dfe 99, 10245 Berlin",
+      "id": "location:cassiopeia",
+      "name": "Cassiopeia Berlin",
+      "venueId": "venue:cassiopeia"
+    },
+    {
+      "address": "Revaler Stra\u00dfe 99, 10245 Berlin",
+      "id": "location:cassiopeia-sommergarten",
+      "name": "Cassiopeia Sommergarten",
+      "venueId": "venue:cassiopeia"
+    },
+    {
+      "address": "Karl-Marx-Stra\u00dfe 141, 12043 Berlin",
+      "id": "location:heimathafen-building",
+      "name": "Heimathafen Neuk\u00f6lln (gesamtes Haus)",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": null,
+      "id": "location:heimathafen-foyer",
+      "name": "Foyer",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": null,
+      "id": "location:heimathafen-foyer-lower",
+      "name": "Unteres Foyer",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": null,
+      "id": "location:heimathafen-foyer-upper",
+      "name": "Oberes Foyer",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": null,
+      "id": "location:heimathafen-hinterhof",
+      "name": "Hinterhof",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": null,
+      "id": "location:heimathafen-hof",
+      "name": "Hof",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": null,
+      "id": "location:heimathafen-rix",
+      "name": "RIX",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": "Karl-Marx-Stra\u00dfe 141, 12043 Berlin",
+      "id": "location:heimathafen-saal",
+      "name": "Saal",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": "Karl-Marx-Stra\u00dfe 141, 12043 Berlin",
+      "id": "location:heimathafen-studio",
+      "name": "Studio",
+      "venueId": "venue:heimathafen-neukoelln"
+    },
+    {
+      "address": null,
+      "id": "location:kesselhaus",
+      "name": "Kesselhaus",
+      "venueId": "venue:kesselhaus"
+    },
+    {
+      "address": "Sch\u00f6nhauser Allee 176, 10119 Berlin",
+      "id": "location:pfefferberg-glaspalast",
+      "name": "Pfefferberg Theater \u2014 Glaspalast",
+      "venueId": "venue:pfefferberg-theater"
+    },
+    {
+      "address": "Sch\u00f6nhauser Allee 176, 10119 Berlin",
+      "id": "location:pfefferberg-theater",
+      "name": "Pfefferberg Theater",
+      "venueId": "venue:pfefferberg-theater"
+    },
+    {
+      "address": "Sch\u00f6nhauser Allee 176, 10119 Berlin",
+      "id": "location:pfefferberg-theatersaal",
+      "name": "Pfefferberg Theater \u2014 Theatersaal",
+      "venueId": "venue:pfefferberg-theater"
+    },
+    {
+      "address": "Ackerstra\u00dfe 169, 10115 Berlin",
+      "id": "location:schokoladen",
+      "name": "Schokoladen",
+      "venueId": "venue:schokoladen"
+    }
+  ],
+  "notices": [],
+  "schemaVersion": 1,
+  "scope": {
+    "locationIds": [
+      "location:astra-kulturhaus",
+      "location:badehaus",
+      "location:cassiopeia",
+      "location:cassiopeia-sommergarten",
+      "location:heimathafen-building",
+      "location:heimathafen-foyer",
+      "location:heimathafen-foyer-lower",
+      "location:heimathafen-foyer-upper",
+      "location:heimathafen-hinterhof",
+      "location:heimathafen-hof",
+      "location:heimathafen-rix",
+      "location:heimathafen-saal",
+      "location:heimathafen-studio",
+      "location:kesselhaus",
+      "location:pfefferberg-glaspalast",
+      "location:pfefferberg-theater",
+      "location:pfefferberg-theatersaal",
+      "location:schokoladen"
+    ]
+  },
+  "timezone": "Europe/Berlin",
+  "venues": [
+    {
+      "id": "venue:astra-kulturhaus",
+      "name": "Astra Kulturhaus"
+    },
+    {
+      "id": "venue:badehaus",
+      "name": "Badehaus"
+    },
+    {
+      "id": "venue:cassiopeia",
+      "name": "Cassiopeia"
+    },
+    {
+      "id": "venue:heimathafen-neukoelln",
+      "name": "Heimathafen Neuk\u00f6lln"
+    },
+    {
+      "id": "venue:kesselhaus",
+      "name": "Kesselhaus"
+    },
+    {
+      "id": "venue:pfefferberg-theater",
+      "name": "Pfefferberg Theater"
+    },
+    {
+      "id": "venue:schokoladen",
+      "name": "Schokoladen"
+    }
+  ]
+}

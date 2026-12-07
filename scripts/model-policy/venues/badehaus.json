@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["badehaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
+          "sourceHash": "baa5a617402c7c555e8924f7c9617330ca81448b6c3311b30e9e9574e11ff994"
+        },
+        {
+          "path": "apps/event-collector/src/venues/badehaus/normalize.ts",
+          "sourceHash": "25fc51a8bf08fd2caca7f6c4293e1b035d14bfde7d889454aad919c573d7998c"
+        }
+      ],
+      "replayTest": "tests/badehaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/badehaus/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["badehaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
+          "sourceHash": "73e74943144d2bd9ddf93573e638f1899c483fed6c4eb81d83c62f34619748e7"
+        },
+        {
+          "path": "apps/event-collector/src/venues/badehaus/normalize.ts",
+          "sourceHash": "2df1f17d939037fdca79ebaeee617e8550eaf5e7e4393469a423bc98aad0f201"
+        }
+      ],
+      "replayTest": "tests/badehaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/badehaus/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["badehaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
+          "sourceHash": "e4cc5c9b28dec47c6ebdaa45ffb2496dbd473add7b0267742971886f8052e925"
+        }
+      ],
+      "replayTest": "tests/badehaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/badehaus/concert-page-overlap.html"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["badehaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
+          "sourceHash": "9e73fe879492503ebfb283ba10d707da65e05e0c1119b56f72d64a5cef73a953"
+        },
+        {
+          "path": "apps/event-collector/src/venues/badehaus/normalize.ts",
+          "sourceHash": "8de3a128e3e45a9466489056cb6a69be77072efd61f0d2c18ea487aaedb41724"
+        }
+      ],
+      "replayTest": "tests/badehaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/badehaus/detail-crawl-replay.json"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+kind: CheckRule
+id: e3940f43-53c7-4a70-9d6b-8f262268222f
+name: Raus in Berlin — no scheduled collector telemetry for eight days
+interval: 1h
+expression: last_over_time(raus_collector:run_missing_8d{service_name="raus-event-collector"}[2h]) > 0
+annotations:
+  summary: No scheduled Sunday collection start telemetry in eight days
+  description: Check the Sunday 08:00 Europe/Berlin collector workflow and its OTLP delivery. A missing sample does not prove the collection never started. Expect this signal to be missing until the first natural run after rollout.
+  dash0.com/notification-channel-ids: __CHANNEL_ID__
+---
+kind: CheckRule
+id: 9eef7360-6bdf-4dbf-ae92-ab5581795761
+name: Raus in Berlin — consecutive provider rejections
+interval: 1h
+expression: >-
+  max by (service_name, collector_provider_id) (
+    last_over_time({otel_metric_name="collector.provider.run.rejectionStreak",service_name="raus-event-collector",deployment_environment_name="production"}[7d])
+  ) >= 2
+annotations:
+  summary: '{{ $labels.collector_provider_id }} was rejected on its two latest checkpointed attempts'
+  description: Review the final dispositions in the collector health dashboard and the retained collection report. A scoped run for a different provider does not break this streak.
+  dash0.com/notification-channel-ids: __CHANNEL_ID__
+---
+kind: CheckRule
+id: e661b2b8-936e-437e-bd63-b21894bb4fca
+name: Raus in Berlin — failed collector run
+interval: 5m
+expression: >-
+  max by (service_name) (
+    max_over_time({otel_metric_name="collector.stage.outcomes",service_name="raus-event-collector",deployment_environment_name="production",collector_stage="run",collector_outcome="failed"}[30m])
+  ) > 0
+annotations:
+  summary: A production collector run failed in the last 30 minutes
+  description: Open the collector run timeline and check the corresponding Actions run. A partial provider outcome is not a failed root run.
+  dash0.com/notification-channel-ids: __CHANNEL_ID__
+---
+kind: CheckRule
+id: 8bccea98-db5f-41e6-9c40-fddd344bafcb
+name: Raus in Berlin — dossier write failed
+interval: 5m
+expression: >-
+  max by (service_name) (
+    max_over_time({otel_metric_name="collector.failureDossierWriteFailures",service_name="raus-event-collector",deployment_environment_name="production"}[30m])
+  ) > 0
+annotations:
+  summary: The collector could not write a failure dossier batch
+  description: Look for failure-dossier-write-failed in the collector workflow. The preceding checkpoint may still be valid.
+  dash0.com/notification-channel-ids: __CHANNEL_ID__
+---
+kind: CheckRule
+id: a8cf61ca-84bc-464c-8b8b-e9a6574cc5dc
+name: Raus in Berlin — published programme older than eight days
+interval: 1h
+expression: >-
+  (time() - max by (service_name) (
+    last_over_time({otel_metric_name="publication.data.generatedAt",service_name="raus-publication-watch",deployment_environment_name="production"}[18h])
+  )) > 691200
+annotations:
+  summary: The latest observed public programme is older than eight days
+  description: Check the scheduled production release watch and publication history. This measures public data age, not private Blob parity or release SHA.
+  dash0.com/notification-channel-ids: __CHANNEL_ID__
+---
+kind: CheckRule
+id: 5d541ee7-63b1-4660-ac5c-d7b44f3eacd7
+name: Raus in Berlin — no public programme age observation for 18 hours
+interval: 1h
+expression: >-
+  sum by (service_name) (
+    absent_over_time({otel_metric_name="publication.data.generatedAt",service_name="raus-publication-watch",deployment_environment_name="production"}[18h])
+  ) > 0
+annotations:
+  summary: No valid public programme timestamp was observed in 18 hours
+  description: Check the scheduled production release watch, public marker and its OTLP delivery. No observation is unknown age, not evidence that the programme is fresh or stale.
+  dash0.com/notification-channel-ids: __CHANNEL_ID__

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "kind": "derived-audit-expectations",
+  "referenceTime": "2026-10-25T05:42:11.388Z",
+  "publishedNavigation": {
+    "first": "2002-10",
+    "last": "2027-12",
+    "monthCount": 303,
+    "basis": "Current official year/month navigation; not the routing whitelist or preload years"
+  },
+  "defaultResponse": {
+    "queryReferenceCount": 220,
+    "baseMetadataCount": 193,
+    "preloadOnlyIds": [
+      "-Ou1fKrmF1CPyw70Y_54",
+      "-Ou1jcduxeS0FeOhsJHO",
+      "-Ot8le1JQDwgsQHc5tXl",
+      "-Ou2P9k34hLN37nmN7KH",
+      "-Ou2eIsoZuTvf6EE7r_s",
+      "-OnujvW78pIHubm0SEgk",
+      "-Ou2eX-yMSbMEh0F7J44",
+      "-Ou2efUXrA-BlwTKVcXL",
+      "-Ou1iAEPL9HGlbhTybjG",
+      "-Ou2epkpB0_DC-4O2vL-",
+      "-OqzK936zOPLxTbNgCri",
+      "-Ou2eywHYYTcsvqOLENZ",
+      "-OsMSWFwZ8wreqS8SeIA",
+      "-Ou2f7wwX5uNX3IZG_bX",
+      "-Ou2fJYi-nFT3Fkky3Gt",
+      "-Ou2g5fSh03j0P4MSoYs",
+      "-Ou1its5stdwsZ8eiCaE",
+      "-Ou1jCi5hEGFwzAtNSvN",
+      "-OwrYgUQm5Xa1fxwi71i",
+      "-Oti4WKXJrCreZhOCN4T",
+      "-OxQ0hi0DEUlSaWNOsKE",
+      "-OxQ-enCmgvjyb1QBPaZ",
+      "-Ou2FaxDchPmkdMJmFGa",
+      "-Ou2G7lSZ34-LnucmtaL",
+      "-Ou2HynsYejL6e5iTznj",
+      "-OxQ14A7j5aiYetF8M8i",
+      "-OxQ1qEjAODcqtkqcIAZ"
+    ],
+    "fullyHydratedCount": 193
+  },
+  "representativeCount": 21,
+  "fullArchiveEnumerated": false,
+  "sourceCap": 500,
+  "requiredGates": [
+    "every enabled published month terminates with complete required metadata",
+    "all types retained before exact room routing",
+    "limit-sized month or missing metadata is partial, never empty",
+    "detail notices retained; no missing doors/end invention"
+  ]
+}

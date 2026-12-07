@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "maschinenhaus",
+          "version": "maschinenhaus-programme-v1",
+          "bundleHash": "45080720413b30d902df584cdbe3dcfa6e3113bf9777535dfcdb19929c24b8d0",
+          "promotionHash": "c5261398943e2664143eb57757c05d97dd45c2b7b1dc003ec36191dc3e30f376",
+          "replayEvidenceHash": "2e186c0fc32932fa0e82377fc42dc2e5c9a6f4ce15c4da14cda07595c4b5be80"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "maschinenhaus",
+          "version": "maschinenhaus-programme-v2",
+          "bundleHash": "57cfb74e74db04681bd9dec350352b6774e5a5698353d6c2d3bcc0a32a531a5e",
+          "promotionHash": "c6eb944436c1fb8484d8aa9ff8a1086fe137add5aea7387dbfaa233bda7b9cc8",
+          "replayEvidenceHash": "b812a32b766db5c4c93b74e43ec9af083778d0b980f40da139b681f0e3fb4ac8",
+          "replacesPromotionHash": "c5261398943e2664143eb57757c05d97dd45c2b7b1dc003ec36191dc3e30f376"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "maschinenhaus",
+          "version": "maschinenhaus-programme-v3",
+          "bundleHash": "cd6308a59bace4d95a268ddf3c9f605dc046291046f0aa2e787c5ce9284b812c",
+          "promotionHash": "289bcb1a1e705fd5f769d7ccefc115a924c8f8984a5dd3edd8ef394a5cd358e2",
+          "replayEvidenceHash": "4896d89cba17c547a610a4bf0104299dfbbcde06e8ee71f45500dc8f76cb6cf8",
+          "replacesPromotionHash": "c6eb944436c1fb8484d8aa9ff8a1086fe137add5aea7387dbfaa233bda7b9cc8"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "maschinenhaus",
+          "version": "maschinenhaus-programme-v4",
+          "bundleHash": "77db5b6dfdbc583ea373bc10ce61fab2775c52b3be9099efaedcb65cbcabbc05",
+          "promotionHash": "496209d96ffe4f1ea3bb8bc55019f4405de1c8802f6ba91fe6fe017ba317a1b3",
+          "replayEvidenceHash": "ea84c3c2e0ffcf725b9a7754b6a9f6e22ad12fdc37817129a664056cf260b7a9",
+          "replacesPromotionHash": "289bcb1a1e705fd5f769d7ccefc115a924c8f8984a5dd3edd8ef394a5cd358e2"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "maschinenhaus",
+          "version": "maschinenhaus-programme-v5",
+          "bundleHash": "1a8264cc67e9131666b97d1034c62d14dc73c8cc9140d989467d5bdddb482ba6",
+          "promotionHash": "64490deb948c860ceecfa6b41e7ddab5d1bf271f12cab00014a9283aa0c6089a",
+          "replayEvidenceHash": "d6dad19366f87523f66d0ea328be45595bf888090505bb072f830ccbccc8a6c6",
+          "replacesPromotionHash": "496209d96ffe4f1ea3bb8bc55019f4405de1c8802f6ba91fe6fe017ba317a1b3"
+        }
+      ]
+    }
+  ]
+}

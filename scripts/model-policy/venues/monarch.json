@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "model-output",
+      "packages": [
+        {
+          "slug": "monarch",
+          "version": "monarch-programme-v1",
+          "planHash": "f741ec4a88a8fe03b40af394f35023c41f869ba7d2f4c9705f88db9316031840",
+          "promotionHash": "2448469c38441a32c1279cfaf1dab8e57950f40e988097032e499630c4f5f77b",
+          "bundleHash": "cdf8cd8d9fc90067d0adea0e7f6164a31f5ffa0eb71862aec304e22fd511f489"
+        }
+      ]
+    },
+    {
+      "origin": "model-output",
+      "packages": [
+        {
+          "slug": "monarch",
+          "version": "monarch-programme-v2",
+          "promotionHash": "08d6d3d2122425aecd78332b7b98292112a1389adf16542edb456d2afa69f79f",
+          "bundleHash": "2a75c12640ce1c91ba19a4438abc9fd9f8725d29011576b9a7d163633577aae8",
+          "workerReportHash": "f3c471570d434b40a290e521823d2e2b725697c73a652416db8ed5da88189f34",
+          "replayEvidenceHash": "555b44e37ef6d4993c47962db2afe8be15c7daf32698aabedd365e09ce3647af"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "monarch",
+          "version": "monarch-programme-v3",
+          "bundleHash": "8928674b8be16ef55c06533b744b4b2e2a7c7849b3549ec756078eed692e5dca",
+          "promotionHash": "f30626d89efc6a1ed92c693f0658a1cdb6a847c9a3134b21c46c02b07392fe25",
+          "replayEvidenceHash": "278ba35c7ba7b9b0e32e45d6d3eb654172496b26c997b65e3997aa0060b374d0",
+          "replacesPromotionHash": "08d6d3d2122425aecd78332b7b98292112a1389adf16542edb456d2afa69f79f"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "monarch",
+          "version": "monarch-programme-v4",
+          "bundleHash": "a2de653193b124bbfa3932a066fef1426734e2e944d7cecadde959700fe764e4",
+          "promotionHash": "3287bb565761ee8277331f12f5b1c479b8dbecece7badc382f99ff3815a1ff6a",
+          "replayEvidenceHash": "b4f9a4a2d39cb5ac2fc41da01beea1a978e4348214d384bddbd50233f268c0cc",
+          "replacesPromotionHash": "f30626d89efc6a1ed92c693f0658a1cdb6a847c9a3134b21c46c02b07392fe25"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "monarch",
+          "version": "monarch-programme-v5",
+          "bundleHash": "ffe9e0cec5629f09dd993f1a5e27e85a4fc6687fea5c91ba7a147db0bf4cb999",
+          "promotionHash": "07342d71abc312e70ef9ab8c556664b3801cbe1ace7e7feef1ee98ee9d528caf",
+          "replayEvidenceHash": "297ad2be7e77713fded6b2b759ef75c88fc24223ce56934f96eb5c9a42a3fb32",
+          "replacesPromotionHash": "3287bb565761ee8277331f12f5b1c479b8dbecece7badc382f99ff3815a1ff6a"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "monarch",
+          "version": "monarch-programme-v6",
+          "bundleHash": "b987be6a0c2455fdcddb3540201b0def1fd35a501dee3b3045e6b94e1f751387",
+          "promotionHash": "4c0f9661518c40464e42d6e05f9476fc51b48c61e31690dce38b9669b39c599e",
+          "replayEvidenceHash": "b93fb04b2e5fc8592bdc6f60a268e07273b93b8ce7fba8cef218a8dafbe3e56d",
+          "replacesPromotionHash": "07342d71abc312e70ef9ab8c556664b3801cbe1ace7e7feef1ee98ee9d528caf"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "monarch",
+          "version": "monarch-programme-v7",
+          "bundleHash": "1544a1e1dcd8cd0833583a51634c2f16d412f6bade76675fde7d26c62e913a93",
+          "promotionHash": "c0c7757827b43d0cf4b5898860b628140899504bb9621269805ed2a3737e4945",
+          "replayEvidenceHash": "ffc6abeebfcf568af06575380ae5275e3631aa60e1cbe4d12c03f10e52bccef8",
+          "replacesPromotionHash": "4c0f9661518c40464e42d6e05f9476fc51b48c61e31690dce38b9669b39c599e"
+        }
+      ]
+    }
+  ]
+}

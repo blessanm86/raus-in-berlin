@@ -1,0 +1,302 @@
+/* shadcn/Base UI compositions mapped to the adopted After Dark semantic roles. */
+.fp-proposal {
+  padding-bottom: 32px;
+}
+.fp-controls {
+  padding: 0;
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+.fp-search {
+  flex: 1 1 18rem;
+  display: grid;
+  gap: 8px;
+  font: var(--type-label);
+}
+.fp-controls input[type='search'],
+.fp-popup input[type='search'] {
+  width: 100%;
+  min-width: 0;
+  font: var(--type-body-small);
+  background: var(--color-surface-control);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-control);
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 10px 12px;
+}
+.fp-controls input::placeholder,
+.fp-popup input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+.fp-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.fp-trigger,
+.fp-icon,
+.fp-apply,
+.fp-active button {
+  font: var(--type-label);
+  color: var(--color-text-primary);
+  background: var(--color-surface-control);
+  border: 1px solid var(--color-border-control);
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 10px 12px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.fp-trigger:hover,
+.fp-icon:hover,
+.fp-active button:hover {
+  background: var(--color-surface-control-hover);
+}
+.fp-trigger[data-popup-open] {
+  border-color: var(--color-border-date-control);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fp-count {
+  font-weight: var(--weight-emphasis);
+  color: var(--color-text-accent);
+}
+.fp-positioner {
+  z-index: 10;
+}
+.fp-popup {
+  width: min(23rem, calc(100vw - 40px));
+  max-height: min(38rem, var(--available-height));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface-filters);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-control);
+  border-radius: 3px;
+  padding: 16px;
+}
+.fp-popup-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.fp-title {
+  font: var(--type-event-title);
+  margin: 0;
+}
+.fp-icon {
+  padding: 10px;
+  flex-shrink: 0;
+}
+.fp-help {
+  font: var(--type-body-small);
+  color: var(--color-text-secondary);
+  margin: 10px 0 12px;
+  max-width: 70ch;
+}
+.fp-popup > .fp-help {
+  flex-shrink: 0;
+}
+.fp-popup-body {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 4px;
+}
+.fp-option-search {
+  font: var(--type-label);
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.fp-options {
+  display: grid;
+}
+.fp-options label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font: var(--type-body-small);
+  cursor: pointer;
+  padding: 6px 0;
+}
+.fp-options label:hover {
+  background: var(--color-surface-control-hover);
+}
+.fp-options [data-slot='checkbox'] {
+  height: 18px;
+  width: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-control);
+  border-radius: 3px;
+  background: var(--color-surface-control);
+}
+.fp-options [data-slot='checkbox'][data-checked] {
+  background: var(--color-surface-genre-selected);
+  border-color: var(--color-text-date);
+  color: var(--color-text-selected);
+}
+.fp-options [data-slot='checkbox-indicator'] {
+  display: flex;
+}
+.fp-popup-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-border-subtle);
+  margin-top: 12px;
+  padding-top: 12px;
+  flex-shrink: 0;
+}
+.fp-apply {
+  flex: 1 1 100%;
+  background: var(--color-surface-period-selected);
+  color: var(--color-text-selected);
+  border-color: transparent;
+  font-weight: var(--weight-emphasis);
+}
+.fp-apply:hover {
+  background: var(--color-surface-period-selected-hover);
+}
+.fp-link {
+  font: var(--type-label);
+  color: inherit;
+  background: transparent;
+  border: 0;
+  min-height: 44px;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fp-active {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.fp-active button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.fp-active svg {
+  flex-shrink: 0;
+}
+.fp-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 20px 0 12px;
+}
+.fp-result p {
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-tracking);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+.fp-toolbar .cd-trigger {
+  min-height: 44px;
+}
+@media (max-width: 650px) {
+  .fp-search {
+    flex-basis: 100%;
+  }
+  .fp-toolbar {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fp-toolbar > * {
+    min-width: 0;
+  }
+  .fp-toolbar .cd-trigger {
+    width: 100%;
+  }
+  .fp-toolbar > .fp-trigger {
+    width: 100%;
+  }
+  .fp-toolbar .cd-pill .cd-trigger {
+    width: auto;
+  }
+}
+@media (forced-colors: active) {
+  .fp-options [data-checked] {
+    outline: 2px solid Highlight;
+  }
+}
+
+/* Bleed option rows into the popup gutter while keeping their contents aligned with search. */
+.fp-popup--facet .fp-popup-body {
+  margin-top: 12px;
+  margin-inline: -12px;
+  padding: 4px 12px;
+}
+.fp-popup--facet .fp-options {
+  margin-inline: -12px;
+}
+.fp-popup--facet .fp-options label {
+  padding: 6px 12px;
+  border-radius: 3px;
+}
+.fp-popup--facet .fp-options label:has(:focus-visible) {
+  background: var(--color-surface-control-hover);
+}
+
+.fp-popup-actions--inline {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+.fp-popup-actions--inline .fp-link {
+  min-width: 44px;
+  text-align: left;
+}
+.fp-popup-actions--inline .fp-apply {
+  grid-column: 2;
+  min-width: 0;
+}
+.fp-popup-actions--inline .fp-apply:only-child {
+  grid-column: 1 / -1;
+}
+
+.fp-trigger-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fp-trigger > svg,
+.fp-count {
+  flex-shrink: 0;
+}
+
+@media (max-height: 30rem) {
+  .fp-popup {
+    overflow-y: auto;
+  }
+  .fp-popup-body {
+    overflow: visible;
+    flex-shrink: 0;
+  }
+}
+
+/* Pointer-focused text fields keep their border/caret; keyboard focus stays native. */
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  .fp-search input[data-pointer-focus]:focus-visible,
+  .fp-option-search input[data-pointer-focus]:focus-visible {
+    outline: none;
+  }
+}

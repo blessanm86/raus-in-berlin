@@ -1,0 +1,215 @@
+:root {
+  --tw-paper: #f0e9df;
+  --tw-ink: #402239;
+  --tw-coral: #e95448;
+  --tw-butter: #f7cf6a;
+  --tw-rose: #dfadae;
+  --tw-lavender: #c9c0dd;
+  --tw-ticket-coral: #e85b4e;
+  --tw-logo-accent: #e85043;
+  --tw-focus: #268cff;
+  --tw-body-font: Arial, Helvetica, sans-serif;
+  --tw-display-font: Impact, 'Arial Narrow', Arial, sans-serif;
+  --tw-art-font: Impact, sans-serif;
+  --tw-code-font: monospace;
+}
+
+@layer components {
+  .ticket-wall {
+    font-family: var(--tw-body-font);
+  }
+  .ticket-wall a:focus-visible {
+    outline: 3px solid var(--tw-focus);
+    outline-offset: 4px;
+  }
+  .tw-skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 10;
+    padding: 12px;
+    background: var(--tw-ink);
+    color: var(--tw-paper);
+    transform: translateY(-200%);
+  }
+  .tw-skip-link:focus {
+    transform: translateY(0);
+  }
+  .tw-site-header {
+    height: 114px;
+  }
+  .tw-logo {
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 0.78;
+    letter-spacing: -1.8px;
+    text-decoration: none;
+  }
+  .tw-logo span {
+    color: var(--tw-logo-accent);
+  }
+  .tw-header-tagline {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  .tw-hero {
+    grid-template-columns: 1.5fr 1fr;
+    min-height: 360px;
+    padding: 30px 0;
+    gap: 30px;
+  }
+  .tw-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 25px;
+  }
+  .tw-eyebrow span {
+    font-size: 24px;
+  }
+  .tw-hero-title {
+    font-weight: 900;
+    font-stretch: condensed;
+    font-size: clamp(60px, 6.6vw, 105px);
+    letter-spacing: -3px;
+    line-height: 0.92;
+    margin: 0 0 24px;
+  }
+  .tw-hero-description {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 340px;
+  }
+  .tw-hero-art {
+    min-height: 280px;
+  }
+  .tw-ticket-art {
+    background: var(--tw-coral);
+    color: var(--tw-ink);
+    padding: 20px 25px;
+    transform: rotate(9deg);
+    width: 220px;
+    border: 2px solid;
+    box-shadow: 12px 12px 0 var(--tw-ink);
+  }
+  .tw-ticket-art > span,
+  .tw-ticket-art small {
+    font: 10px var(--tw-code-font);
+    letter-spacing: 1px;
+    display: block;
+  }
+  .tw-ticket-art b {
+    font-family: var(--tw-art-font);
+    display: block;
+    font-size: 70px;
+    line-height: 0.85;
+    margin: 20px 0;
+  }
+  .tw-ticket-art small {
+    border-top: 2px dashed;
+    padding-top: 18px;
+  }
+  .tw-browse {
+    padding: 38px 0 64px;
+  }
+  .tw-event {
+    background: var(--tw-butter);
+    border: 1px solid var(--tw-ink);
+    min-height: 315px;
+    padding: 22px;
+    box-shadow: 4px 4px 0 var(--tw-ink);
+  }
+  .tw-event-1 {
+    background: var(--tw-rose);
+  }
+  .tw-event-2 {
+    background: var(--tw-lavender);
+  }
+  .tw-event-3 {
+    background: var(--tw-ticket-coral);
+  }
+  .tw-event::before,
+  .tw-event::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--tw-ink);
+    background: var(--tw-paper);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 54px;
+    left: -11px;
+  }
+  .tw-event::after {
+    left: auto;
+    right: -11px;
+  }
+  .tw-event-title {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.02;
+    padding: 24px 0 12px;
+    overflow-wrap: anywhere;
+  }
+  .tw-venue {
+    font-size: 12px;
+    margin-bottom: 27px;
+  }
+  .tw-event-bottom {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 2px dashed;
+    font-size: 11px;
+    margin-bottom: 15px;
+  }
+  .tw-event-bottom b {
+    font-weight: 800;
+  }
+  .tw-serial {
+    display: block;
+    position: absolute;
+    bottom: 9px;
+    left: 22px;
+    font: 8px var(--tw-code-font);
+    letter-spacing: 2px;
+  }
+  .tw-footer {
+    line-height: 1.5;
+  }
+  @media (max-width: 700px) {
+    .tw-site-header {
+      height: 88px;
+    }
+    .tw-logo {
+      font-size: 25px;
+    }
+    .tw-hero {
+      grid-template-columns: 1fr;
+      gap: 0;
+      min-height: 0;
+    }
+    .tw-eyebrow {
+      font-size: 8px;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+    .tw-hero-title {
+      font-size: clamp(52px, 13vw, 84px);
+      letter-spacing: -2.5px;
+    }
+    .tw-hero-description {
+      font-size: 12px;
+      max-width: 260px;
+    }
+    .tw-browse {
+      padding: 26px 0 40px;
+    }
+    .tw-event {
+      min-height: 260px;
+    }
+    .tw-event-title {
+      font-size: 40px;
+    }
+  }
+}

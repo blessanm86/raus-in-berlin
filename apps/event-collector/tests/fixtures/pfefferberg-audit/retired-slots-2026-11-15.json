@@ -1,0 +1,65 @@
+{
+  "boundary": "Exact original selected HTML fields only; synthetic wrapper envelope in tests. No full-page or full-calendar coverage claim. Card identity/time independently retained in prior master; current changed programme/title context comes from source reproduction.",
+  "cases": [
+    {
+      "url": "https://pfefferberg-theater.de/spielplan/kalender/tridiculous-abc/?eventdate_id=31244",
+      "sourceId": "source:pfefferberg-theatersaal",
+      "captureHash": "e54ad29f17a8bb0c12cba10a76e6ec2ac705d176c0212ff6582d78602643d426",
+      "card": {
+        "id": "31244",
+        "productionId": "27486",
+        "url": "https://pfefferberg-theater.de/spielplan/kalender/tridiculous-abc/?eventdate_id=31244",
+        "date": "2026-11-15",
+        "time": "16:00",
+        "title": "Das Tridiculous ABC",
+        "labels": [],
+        "evidence": []
+      },
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://pfefferberg-theater.de/spielplan/kalender/tridiculous-abc/\" />"
+      ],
+      "wrappers": [
+        [
+          "<h4 style=\"margin:0 0 1rem 0;\">Das Tridiculous ABC</h4>",
+          "<p style=\"color:#e5213a;\"></p>",
+          "<p><strong>Gerade keine Termine</strong></p>"
+        ],
+        [
+          "<h4 style=\"margin:0 0 3rem 0;\">Das Tridiculous ABC</h4>",
+          "<p style=\"color:#e5213a;\"></p>",
+          "<p><strong>Gerade keine Termine</strong></p>"
+        ]
+      ]
+    },
+    {
+      "url": "https://pfefferberg-theater.de/spielplan/maerchenimglaspalast26_27/tannenbaum-dornroeschen/?eventdate_id=33704",
+      "sourceId": "source:pfefferberg-glaspalast",
+      "captureHash": "22ee09bdcb7814344fd50857d59658e058c474ba3d30e5a01c6ba0e9c2e308b7",
+      "card": {
+        "id": "33704",
+        "productionId": "33703",
+        "url": "https://pfefferberg-theater.de/spielplan/maerchenimglaspalast26_27/tannenbaum-dornroeschen/?eventdate_id=33704",
+        "date": "2026-11-15",
+        "time": "16:30",
+        "title": "Der Tannenbaum | Dornröschen",
+        "labels": [],
+        "evidence": []
+      },
+      "canonical": [
+        "<link rel=\"canonical\" href=\"https://pfefferberg-theater.de/spielplan/maerchenimglaspalast26_27/tannenbaum-dornroeschen/\" />"
+      ],
+      "wrappers": [
+        [
+          "<h4 style=\"margin:0 0 1rem 0;\">Der Tannenbaum | Dornröschen</h4>",
+          "<p style=\"color:#e5213a;\"></p>",
+          "<p><strong>Gerade keine Termine</strong></p>"
+        ],
+        [
+          "<h4 style=\"margin:0 0 3rem 0;\">Der Tannenbaum | Dornröschen</h4>",
+          "<p style=\"color:#e5213a;\"></p>",
+          "<p><strong>Gerade keine Termine</strong></p>"
+        ]
+      ]
+    }
+  ]
+}

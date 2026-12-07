@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "model-output",
+      "providerId": "provider:columbia-theater",
+      "baselineCommit": "ff0327bc6ae54aca0847140969da562415922320",
+      "baselineHash": "e4843579dae3985b3b10b43643acafa46fd2bfe566bbd4688533a809338b4270",
+      "artifactHash": "72e99d5d29214029e192dcf194eb1a93ab09aee3ba236c5608194af54835c664",
+      "attemptReceiptHash": "268c2f9559f2c2eca36b1c5f333a9c818c73cdcbefd19cbaeeea58fd02f52eeb",
+      "replayEvidenceHash": "258520184747c54eae48ab6d105506bf0a7def2b39fd25563aab9ae35225ee2c",
+      "reviewHash": "372ba6a08da02fbc9c9017bbb2d484ab11b5fd631b871dafabae4e5808d59314",
+      "providerDirectories": ["columbia-theater"]
+    },
+    {
+      "origin": "model-output",
+      "providerId": "provider:columbia-theater",
+      "baselineCommit": "4aaece532cefd9e4fa995704b7604383df1abb7f",
+      "baselineHash": "b0ec749ad17395e180b1207151fa2a3facd30b20445a6cbf53bcae3aed4a8441",
+      "artifactHash": "a45541d41d1c72735f9624e9d4cbd5914a70147f179b6840059a91907dfbf944",
+      "attemptReceiptHash": "b48f52a17608bda419225743b3ea634e4e034cb4ee2a6157d4712e4ee41490ce",
+      "replayEvidenceHash": "6f45f60059e23e5bf72adc506f001940272d923a6f0f397207b802804f017e11",
+      "reviewHash": "87595c773284e3b0b496dc049c49f6ee776cf2a5e855355cac18bbf88fb797e1",
+      "registryChange": {
+        "beforeRegistrySha256": "7b2ce33f278fefd42b8522f930dfa02579f1dbe0935a315138dfd60112f2cf2c",
+        "afterRegistrySha256": "78d8ab1879ef2df38653324377799e2a08aa666ef32ac29181330da68022d744",
+        "deltaSha256": "06dd15feca7ff1ffb92d62a04ded07c9e08d85eff707694c54d7c2c0e264fa52"
+      },
+      "providerDirectories": ["columbia-theater"]
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbia-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "4663575b35b84a0ee2e995658b92af00061d01a985ba015f682d8946f9b5270d"
+        }
+      ],
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/combined-notice.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbia-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
+          "sourceHash": "d842624fbc4d2a9432e36f79351768357e0111bcb8125f94b28efcb8b34e1026"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "1de62d5d2cddb8147b141f34ba8e1c62932922795ba3892a14ed7a62efdf74cb"
+        }
+      ],
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/unknown-badge.html"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbia-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
+          "sourceHash": "86455ab91765a8d37b10f0d35fe65a37878e494eadea7b4cbd3be4f634b6a711"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "cdb3b85828ee04eb1533524192d4e758128c239c0e88a5dd6def500c5ecde2ec"
+        }
+      ],
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbia-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "3e0142b8f635b51ffe6d69d8d0c86eec5763e95ded1625a53f0314a4d469fc7a"
+        }
+      ],
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbia-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
+          "sourceHash": "ec95fe6fc4f0b854622b48b6ae92f7a7b692b3a50154c9b0a42b49afd495cb1a"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "7ebfde6927209c30778389d46ee842b8342778650bd313e50787835bae1de290"
+        }
+      ],
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/missing-title.json"
+    }
+  ]
+}

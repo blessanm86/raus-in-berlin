@@ -1,0 +1,1744 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_95557_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_95557_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS:&lt;br&gt;NILS WOGRAM ROOT 70&lt;br&gt;FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT\",\"startDate\":\"2026-12-8T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS:<br>NILS WOGRAM ROOT 70<br>FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_98807_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98807_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"HEUTE GESCHLOSSEN - TODAY CLOSED\",\"startDate\":\"2026-12-13T20:31+1:00\",\"url\":\"https://a-trane.de/Events-Directory/heute-geschlossen-today-closed-248/\"}</script></div><span class=\"evcal_event_title\">HEUTE GESCHLOSSEN - TODAY CLOSED</span><em class=\"evcal_time evo_tz_time\">20:31</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_99054_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_99054_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:&lt;br&gt;FUASI ABDUL KHALIQ&lt;br&gt;Journey To The Source&lt;br&gt;FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin\",\"startDate\":\"2027-1-2T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-the-first-new-year-concert-2027fuasi-abdul-khaliqjourney-to-the-sourcefeat-fuasi-abdul-khaliq-rolf-zielke-maximilian-hughes-kenny-martin/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:<br>FUASI ABDUL KHALIQ<br>Journey To The Source<br>FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-training",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:a-trane-programme",
+          "runId": "run:a-trane-training",
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+          "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:a-trane"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-training",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+              "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:198d3b2547cb3cfad5a120ae2a299eeec9d8c845ed11cc76e87c66af6875b846",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_95557_0",
+            "nativePerformanceId": "event_95557_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRESENTS: NILS WOGRAM ROOT 70 FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-8"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-training",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+              "locator": "#event_95557_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "43470783cec1cf0e67a6545a34431637ffb007219c4657a335573327c3548118",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e0f045f8f8166ecfe45040e9b6010fa742d9f0c0f43d8717959a8ee38ab742aa",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_99054_0",
+            "nativePerformanceId": "event_99054_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-praesentiert-the-first-new-year-concert-2027fuasi-abdul-khaliqjourney-to-the-sourcefeat-fuasi-abdul-khaliq-rolf-zielke-maximilian-hughes-kenny-martin/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027: FUASI ABDUL KHALIQ Journey To The Source FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-02",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-02T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-1-2"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-training",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+              "locator": "#event_99054_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2276c6ead34afee1bcbc2a34bca8c54be473cac34836e47ba6f5692e6c433e35",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_98792_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98792_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"AUSVERKAUFT-SOLD OUT&lt;br&gt;A-TRANE PRÄSENTIERT WEIHNACHTSZEIT TAG1:&lt;br&gt;Atrin Madani &amp; Band&lt;br&gt;Annual Christmas Special&lt;br&gt;Feat: Hila Kulik-Olaf Casimir-Marc Michel\",\"startDate\":\"2026-12-11T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-weihnachtszeit-tag1atrin-madani-bandannual-christmas-specialfeat-hila-kulik-olaf-casimir-marc-michel/\"}</script></div><span class=\"evcal_event_title\">AUSVERKAUFT-SOLD OUT<br>A-TRANE PRÄSENTIERT WEIHNACHTSZEIT TAG1:<br>Atrin Madani & Band<br>Annual Christmas Special<br>Feat: Hila Kulik-Olaf Casimir-Marc Michel</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"2\",\"fixed_year\":\"2027\",\"month_incre\":\"+2\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_102078_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_102078_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"ZUSATZKONZERT OSTERSONNTAG NACHMITTAG-EXTRA CONCERT EASTER SUNDAY AFTERNOON&lt;br&gt;A-TRANE PRÄSENTIERT AM OSTERSONNTAG:&lt;br&gt;DOMINIC MILLER ON TOUR 2027&lt;br&gt;«Diana»&lt;br&gt;ECM RECORDS NEW ALBUM PRESENTATION&lt;br&gt;FEAT: Thomas Stieger-Nicolas Viccaro-Santiago Arias\",\"startDate\":\"2027-3-28T17:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/ostersonntag-nachmittag-zusatzkonzert-easter-sunday-afternoon-extra-concerta-trane-praesentiert-am-ostermontagdominic-miller-on-tour-2027dianaecm-records-new-album-presentationfeat-thoma/\"}</script></div><span class=\"evcal_event_title\">ZUSATZKONZERT OSTERSONNTAG NACHMITTAG-EXTRA CONCERT EASTER SUNDAY AFTERNOON<br>A-TRANE PRÄSENTIERT AM OSTERSONNTAG:<br>DOMINIC MILLER ON TOUR 2027<br>«Diana»<br>ECM RECORDS NEW ALBUM PRESENTATION<br>FEAT: Thomas Stieger-Nicolas Viccaro-Santiago Arias</span><em class=\"evcal_time evo_tz_time\">17:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"3\",\"fixed_year\":\"2027\",\"month_incre\":\"+3\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-held-out",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:a-trane-programme",
+          "runId": "run:a-trane-held-out",
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+          "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:a-trane"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-held-out",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+              "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:a-trane-programme",
+                  "runId": "run:a-trane-held-out",
+                  "url": "https://a-trane.de/programm/",
+                  "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+                  "locator": "#event_98792_0",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0dbaa2000a5d5662cff5b5beeee7f70e0c5525125a3d18eda6c8159217b8a04f",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_102078_0",
+            "nativePerformanceId": "event_102078_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/ostersonntag-nachmittag-zusatzkonzert-easter-sunday-afternoon-extra-concerta-trane-praesentiert-am-ostermontagdominic-miller-on-tour-2027dianaecm-records-new-album-presentationfeat-thoma/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "ZUSATZKONZERT OSTERSONNTAG NACHMITTAG-EXTRA CONCERT EASTER SUNDAY AFTERNOON A-TRANE PRÄSENTIERT AM OSTERSONNTAG: DOMINIC MILLER ON TOUR 2027 «Diana» ECM RECORDS NEW ALBUM PRESENTATION FEAT: Thomas Stieger-Nicolas Viccaro-Santiago Arias",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-28",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-28T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "17:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-3-28"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-held-out",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+              "locator": "#event_102078_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ab824b9d7eedc8c58e607bbf85307c88682a717993c59bebd7167bd92bc2ba23",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9d719349c110003820e95e100e4c6341bf859bbe0a3b8586c848e3081b3c4be6",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_98792_0",
+            "nativePerformanceId": "event_98792_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-praesentiert-weihnachtszeit-tag1atrin-madani-bandannual-christmas-specialfeat-hila-kulik-olaf-casimir-marc-michel/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "AUSVERKAUFT-SOLD OUT A-TRANE PRÄSENTIERT WEIHNACHTSZEIT TAG1: Atrin Madani & Band Annual Christmas Special Feat: Hila Kulik-Olaf Casimir-Marc Michel",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "AUSVERKAUFT-SOLD OUT A-TRANE PRÄSENTIERT WEIHNACHTSZEIT TAG1: Atrin Madani & Band Annual Christmas Special Feat: Hila Kulik-Olaf Casimir-Marc Michel",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:a-trane-programme",
+                    "runId": "run:a-trane-held-out",
+                    "url": "https://a-trane.de/programm/",
+                    "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+                    "locator": "#event_98792_0",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-11"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-held-out",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+              "locator": "#event_98792_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ebcfa05f993d57c54090d2cd3088191086125c1944158cf96239e3158d5dfdae",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-held-out",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+              "locator": "#event_98792_0",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "ad13271029fab553012ecba89fb158ccee15adab345c88490cfb47bf97e0d06a",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_95557_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_95557_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS:&lt;br&gt;NILS WOGRAM ROOT 70&lt;br&gt;FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT\",\"startDate\":\"2026-12-8T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS:<br>NILS WOGRAM ROOT 70<br>FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><p>Loading</p></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-changed-layout",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "a-trane-programme-inventory",
+              "message": "a-trane-programme-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:a-trane-programme",
+                  "runId": "run:a-trane-changed-layout",
+                  "url": "https://a-trane.de/programm/",
+                  "captureHash": "ad13271029fab553012ecba89fb158ccee15adab345c88490cfb47bf97e0d06a",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "a-trane-programme-inventory",
+          "message": "a-trane-programme-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-changed-layout",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "ad13271029fab553012ecba89fb158ccee15adab345c88490cfb47bf97e0d06a",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "21908cb6ac3dae90bf49281d5d85c021779bd222962d99a012af8be5e19309ba",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_100664_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_100664_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT DAY1:&lt;br&gt;Stephanie Lottermoser&lt;br&gt;«Ubuntu – Balance of Souls»&lt;br&gt;NEW ALBUM RELEASE PRESENTATION&lt;br&gt;Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann\",\"startDate\":\"2027-3-6T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-day1stephanie-lottermoserubuntu-balance-of-soulsnew-album-release-presentationfeat-maik-schott-robert-schulenbuirg-felix-lehrmann/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT DAY1:<br>Stephanie Lottermoser<br>«Ubuntu – Balance of Souls»<br>NEW ALBUM RELEASE PRESENTATION<br>Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_100658_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_100658_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT DAY1:&lt;br&gt;Stephanie Lottermoser&lt;br&gt;«Ubuntu – Balance of Souls»&lt;br&gt;NEW ALBUM RELEASE PRESENTATION&lt;br&gt;Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann\",\"startDate\":\"2027-3-5T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-day1stephanie-lottermoserubuntu-balance-of-soulsnew-album-release-presentationfeat-maik-schott-robert-schulenbuirg-felix-lehrmann/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT DAY1:<br>Stephanie Lottermoser<br>«Ubuntu – Balance of Souls»<br>NEW ALBUM RELEASE PRESENTATION<br>Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_100658_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_100658_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT DAY1:&lt;br&gt;Stephanie Lottermoser&lt;br&gt;«Ubuntu – Balance of Souls»&lt;br&gt;NEW ALBUM RELEASE PRESENTATION&lt;br&gt;Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann\",\"startDate\":\"2027-3-5T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-day1stephanie-lottermoserubuntu-balance-of-soulsnew-album-release-presentationfeat-maik-schott-robert-schulenbuirg-felix-lehrmann/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT DAY1:<br>Stephanie Lottermoser<br>«Ubuntu – Balance of Souls»<br>NEW ALBUM RELEASE PRESENTATION<br>Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"3\",\"fixed_year\":\"2027\",\"month_incre\":\"+3\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"2\",\"fixed_year\":\"2027\",\"month_incre\":\"+2\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-previous-good",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:a-trane-programme",
+          "runId": "run:a-trane-previous-good",
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "21908cb6ac3dae90bf49281d5d85c021779bd222962d99a012af8be5e19309ba",
+          "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:a-trane"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-previous-good",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "21908cb6ac3dae90bf49281d5d85c021779bd222962d99a012af8be5e19309ba",
+              "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 1,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1e86ef13c5b6fc2391ea36351baf8e54d059d74955abe95f48634cc9ba5cc112",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_100658_0",
+            "nativePerformanceId": "event_100658_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-praesentiert-day1stephanie-lottermoserubuntu-balance-of-soulsnew-album-release-presentationfeat-maik-schott-robert-schulenbuirg-felix-lehrmann/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRÄSENTIERT DAY1: Stephanie Lottermoser «Ubuntu – Balance of Souls» NEW ALBUM RELEASE PRESENTATION Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-05",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-05T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-3-5"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-previous-good",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "21908cb6ac3dae90bf49281d5d85c021779bd222962d99a012af8be5e19309ba",
+              "locator": "#event_100658_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4b69db141d74c87ecd1098e196e028dcdbae3eba8a682064545d5c7362aecec5",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:fb54ef213ba7067dd066f757e637c87c9887ba327e91e57b16928d7584fe4882",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_100664_0",
+            "nativePerformanceId": "event_100664_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-praesentiert-day1stephanie-lottermoserubuntu-balance-of-soulsnew-album-release-presentationfeat-maik-schott-robert-schulenbuirg-felix-lehrmann/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRÄSENTIERT DAY1: Stephanie Lottermoser «Ubuntu – Balance of Souls» NEW ALBUM RELEASE PRESENTATION Feat: Maik Schott-Robert Schulenbuirg-Felix Lehrmann",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-06",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-06T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-3-6"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-previous-good",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "21908cb6ac3dae90bf49281d5d85c021779bd222962d99a012af8be5e19309ba",
+              "locator": "#event_100664_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b2319c8287a03dbfc9fdfd9cb50bb6a020ac9c7035cddeedfb7dd401077ed0bb",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "bounds",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-bounds",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-03-28",
+        "to": "2027-03-28"
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_98792_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98792_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"AUSVERKAUFT-SOLD OUT&lt;br&gt;A-TRANE PRÄSENTIERT WEIHNACHTSZEIT TAG1:&lt;br&gt;Atrin Madani &amp; Band&lt;br&gt;Annual Christmas Special&lt;br&gt;Feat: Hila Kulik-Olaf Casimir-Marc Michel\",\"startDate\":\"2026-12-11T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-weihnachtszeit-tag1atrin-madani-bandannual-christmas-specialfeat-hila-kulik-olaf-casimir-marc-michel/\"}</script></div><span class=\"evcal_event_title\">AUSVERKAUFT-SOLD OUT<br>A-TRANE PRÄSENTIERT WEIHNACHTSZEIT TAG1:<br>Atrin Madani & Band<br>Annual Christmas Special<br>Feat: Hila Kulik-Olaf Casimir-Marc Michel</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"2\",\"fixed_year\":\"2027\",\"month_incre\":\"+2\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_102078_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_102078_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"ZUSATZKONZERT OSTERSONNTAG NACHMITTAG-EXTRA CONCERT EASTER SUNDAY AFTERNOON&lt;br&gt;A-TRANE PRÄSENTIERT AM OSTERSONNTAG:&lt;br&gt;DOMINIC MILLER ON TOUR 2027&lt;br&gt;«Diana»&lt;br&gt;ECM RECORDS NEW ALBUM PRESENTATION&lt;br&gt;FEAT: Thomas Stieger-Nicolas Viccaro-Santiago Arias\",\"startDate\":\"2027-3-28T17:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/ostersonntag-nachmittag-zusatzkonzert-easter-sunday-afternoon-extra-concerta-trane-praesentiert-am-ostermontagdominic-miller-on-tour-2027dianaecm-records-new-album-presentationfeat-thoma/\"}</script></div><span class=\"evcal_event_title\">ZUSATZKONZERT OSTERSONNTAG NACHMITTAG-EXTRA CONCERT EASTER SUNDAY AFTERNOON<br>A-TRANE PRÄSENTIERT AM OSTERSONNTAG:<br>DOMINIC MILLER ON TOUR 2027<br>«Diana»<br>ECM RECORDS NEW ALBUM PRESENTATION<br>FEAT: Thomas Stieger-Nicolas Viccaro-Santiago Arias</span><em class=\"evcal_time evo_tz_time\">17:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"3\",\"fixed_year\":\"2027\",\"month_incre\":\"+3\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-bounds",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-03-28",
+        "to": "2027-03-28"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:a-trane-programme",
+          "runId": "run:a-trane-bounds",
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+          "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-03-28",
+            "to": "2027-03-28"
+          },
+          "locationIds": [
+            "location:a-trane"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-bounds",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+              "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0dbaa2000a5d5662cff5b5beeee7f70e0c5525125a3d18eda6c8159217b8a04f",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_102078_0",
+            "nativePerformanceId": "event_102078_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/ostersonntag-nachmittag-zusatzkonzert-easter-sunday-afternoon-extra-concerta-trane-praesentiert-am-ostermontagdominic-miller-on-tour-2027dianaecm-records-new-album-presentationfeat-thoma/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "ZUSATZKONZERT OSTERSONNTAG NACHMITTAG-EXTRA CONCERT EASTER SUNDAY AFTERNOON A-TRANE PRÄSENTIERT AM OSTERSONNTAG: DOMINIC MILLER ON TOUR 2027 «Diana» ECM RECORDS NEW ALBUM PRESENTATION FEAT: Thomas Stieger-Nicolas Viccaro-Santiago Arias",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-28",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-28T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "17:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-3-28"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-bounds",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "bacdfe267f0ce92000ea9227993ebf9af2a300542ee78751d0c41341e0ab2c34",
+              "locator": "#event_102078_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ab824b9d7eedc8c58e607bbf85307c88682a717993c59bebd7167bd92bc2ba23",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-bounds"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "empty",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-13",
+        "to": "2026-12-13"
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_95557_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_95557_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS:&lt;br&gt;NILS WOGRAM ROOT 70&lt;br&gt;FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT\",\"startDate\":\"2026-12-8T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS:<br>NILS WOGRAM ROOT 70<br>FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_98807_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98807_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"HEUTE GESCHLOSSEN - TODAY CLOSED\",\"startDate\":\"2026-12-13T20:31+1:00\",\"url\":\"https://a-trane.de/Events-Directory/heute-geschlossen-today-closed-248/\"}</script></div><span class=\"evcal_event_title\">HEUTE GESCHLOSSEN - TODAY CLOSED</span><em class=\"evcal_time evo_tz_time\">20:31</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_99054_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_99054_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:&lt;br&gt;FUASI ABDUL KHALIQ&lt;br&gt;Journey To The Source&lt;br&gt;FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin\",\"startDate\":\"2027-1-2T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-the-first-new-year-concert-2027fuasi-abdul-khaliqjourney-to-the-sourcefeat-fuasi-abdul-khaliq-rolf-zielke-maximilian-hughes-kenny-martin/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:<br>FUASI ABDUL KHALIQ<br>Journey To The Source<br>FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-empty",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-13",
+        "to": "2026-12-13"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:a-trane-programme",
+          "runId": "run:a-trane-empty",
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+          "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-13",
+            "to": "2026-12-13"
+          },
+          "locationIds": [
+            "location:a-trane"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-empty",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+              "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-empty",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+              "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "missing-month",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-missing-month",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "56c8db998a2ce87050a05f5e9d52eb58054eb83acd90ee9b5de1cfcd4383a298",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_95557_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_95557_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS:&lt;br&gt;NILS WOGRAM ROOT 70&lt;br&gt;FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT\",\"startDate\":\"2026-12-8T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS:<br>NILS WOGRAM ROOT 70<br>FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"2\",\"fixed_year\":\"2027\",\"month_incre\":\"+2\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-missing-month",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "a-trane-programme-month",
+              "message": "a-trane-programme-month",
+              "evidence": [
+                {
+                  "sourceId": "source:a-trane-programme",
+                  "runId": "run:a-trane-missing-month",
+                  "url": "https://a-trane.de/programm/",
+                  "captureHash": "56c8db998a2ce87050a05f5e9d52eb58054eb83acd90ee9b5de1cfcd4383a298",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "a-trane-programme-month",
+          "message": "a-trane-programme-month",
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-missing-month",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "56c8db998a2ce87050a05f5e9d52eb58054eb83acd90ee9b5de1cfcd4383a298",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "continuation",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_95557_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_95557_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS:&lt;br&gt;NILS WOGRAM ROOT 70&lt;br&gt;FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT\",\"startDate\":\"2026-12-8T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS:<br>NILS WOGRAM ROOT 70<br>FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_98807_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98807_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"HEUTE GESCHLOSSEN - TODAY CLOSED\",\"startDate\":\"2026-12-13T20:31+1:00\",\"url\":\"https://a-trane.de/Events-Directory/heute-geschlossen-today-closed-248/\"}</script></div><span class=\"evcal_event_title\">HEUTE GESCHLOSSEN - TODAY CLOSED</span><em class=\"evcal_time evo_tz_time\">20:31</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_99054_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_99054_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:&lt;br&gt;FUASI ABDUL KHALIQ&lt;br&gt;Journey To The Source&lt;br&gt;FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin\",\"startDate\":\"2027-1-2T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-the-first-new-year-concert-2027fuasi-abdul-khaliqjourney-to-the-sourcefeat-fuasi-abdul-khaliq-rolf-zielke-maximilian-hughes-kenny-martin/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:<br>FUASI ABDUL KHALIQ<br>Journey To The Source<br>FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->",
+          "safePaginationHeaders": {
+            "link": "<https://a-trane.de/programm/?page=2>; rel=\"next\""
+          }
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-continuation",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "a-trane-unresolved-continuation",
+              "message": "a-trane-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:a-trane-programme",
+                  "runId": "run:a-trane-continuation",
+                  "url": "https://a-trane.de/programm/",
+                  "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "a-trane-unresolved-continuation",
+          "message": "a-trane-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-continuation",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "7e5da9d11dc857f18932ca6f99fc67ae4df952b6f2f01c9a4fabd16ec7b0a863",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "saturated-month",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-saturated-month",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "8948181d891f4fae6d5cbd80e6c13a6cdf85eff5bfc2e6d1082227a29eb6bcf1",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_95557_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_95557_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS:&lt;br&gt;NILS WOGRAM ROOT 70&lt;br&gt;FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT\",\"startDate\":\"2026-12-8T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS:<br>NILS WOGRAM ROOT 70<br>FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"1\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div class=\"eventon_list_event no_events\"><p class=\"no_events\">Heute leider kein Konzert</p></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-saturated-month",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "a-trane-unresolved-continuation",
+              "message": "a-trane-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:a-trane-programme",
+                  "runId": "run:a-trane-saturated-month",
+                  "url": "https://a-trane.de/programm/",
+                  "captureHash": "8948181d891f4fae6d5cbd80e6c13a6cdf85eff5bfc2e6d1082227a29eb6bcf1",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "a-trane-unresolved-continuation",
+          "message": "a-trane-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-saturated-month",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "8948181d891f4fae6d5cbd80e6c13a6cdf85eff5bfc2e6d1082227a29eb6bcf1",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "invalid-date",
+    "input": {
+      "sourceId": "source:a-trane-programme",
+      "runId": "run:a-trane-invalid-date",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:55:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:55:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list\"><div id=\"event_97046_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_97046_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS SUNDAY CONCERT:&lt;br&gt;Mia Knop Jacobsen&lt;br&gt;ALBUM RELEASE CONCERT «CLOSER»&lt;br&gt;FEAT: Jeppe Holst - Raphael Jesus Braga\",\"startDate\":\"2026-12-6T18:00+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presents-sunday-concertmia-knop-jacobsenalbum-release-concert-closerfeat-jeppe-holst-raphael-jesus-braga/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS SUNDAY CONCERT:<br>Mia Knop Jacobsen<br>ALBUM RELEASE CONCERT «CLOSER»<br>FEAT: Jeppe Holst - Raphael Jesus Braga</span><em class=\"evcal_time evo_tz_time\">18:00</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"today\":\"yes\",\"sep_month\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_95557_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_95557_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRESENTS:&lt;br&gt;NILS WOGRAM ROOT 70&lt;br&gt;FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT\",\"startDate\":\"2026-12-8T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRESENTS:<br>NILS WOGRAM ROOT 70<br>FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_98261_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98261_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT:&lt;br&gt;Aki Takase &amp; Daniel Erdmann&lt;br&gt;«Timeless»&lt;br&gt;CD Release ENJA RECORDS&lt;br&gt;Feat: Fabiana Striffler-Paul Erdmann-Yuma Kruse-Valeryia Dele\",\"startDate\":\"2026-12-9T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiertaki-takase-daniel-erdmanntimelesscd-release-enja-recordsfeat-fabiana-striffler-paul-erdmann-yuma-kruse-valeryia-dele/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT:<br>Aki Takase & Daniel Erdmann<br>«Timeless»<br>CD Release ENJA RECORDS<br>Feat: Fabiana Striffler-Paul Erdmann-Yuma Kruse-Valeryia Dele</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_98644_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98644_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT:&lt;br&gt;Hinrich Franck&lt;br&gt;30 Jahre «immerich»&lt;br&gt;Feat: Werner Neumann-Claus Fischer-Hardy Fischötter\",\"startDate\":\"2026-12-10T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentierthinrich-franck30-jahre-immerichfeat-werner-neumann-claus-fischer-hardy-fischoetter/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT:<br>Hinrich Franck<br>30 Jahre «immerich»<br>Feat: Werner Neumann-Claus Fischer-Hardy Fischötter</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div><div id=\"event_98806_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_98806_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT:&lt;br&gt;ANDREAS SCHMIDT &amp; FRIENDS&lt;br&gt;HEUTE MIT: JONAS WESTERGAARD-ROLAND SCHNEIDER-JOHN SCHRÖDER-BILL PETRY\",\"startDate\":\"2026-12-7T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiertandreas-schmidt-friendsheute-mit-174/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT:<br>ANDREAS SCHMIDT & FRIENDS<br>HEUTE MIT: JONAS WESTERGAARD-ROLAND SCHNEIDER-JOHN SCHRÖDER-BILL PETRY</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"12\",\"fixed_year\":\"2026\",\"month_incre\":\"0\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div><div class=\"ajde_evcal_calendar\"><div class=\"eventon_events_list sep_months\"><div id=\"event_99054_0\" class=\"eventon_list_event evo_eventtop\"><div class=\"evo_event_schema\" style=\"display:none\"><script type=\"application/ld+json\">{\"@id\":\"event_99054_0\",\"@type\":\"Event\",\"location\":[{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Bleibtreustrasse 1 10623 \"},\"name\":\"A-Trane Berlin\"}],\"name\":\"A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:&lt;br&gt;FUASI ABDUL KHALIQ&lt;br&gt;Journey To The Source&lt;br&gt;FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin\",\"startDate\":\"2027-1-42T20:30+1:00\",\"url\":\"https://a-trane.de/Events-Directory/a-trane-praesentiert-the-first-new-year-concert-2027fuasi-abdul-khaliqjourney-to-the-sourcefeat-fuasi-abdul-khaliq-rolf-zielke-maximilian-hughes-kenny-martin/\"}</script></div><span class=\"evcal_event_title\">A-TRANE PRÄSENTIERT THE FIRST NEW YEAR CONCERT 2027:<br>FUASI ABDUL KHALIQ<br>Journey To The Source<br>FEAT: Fuasi Abdul-Khaliq-Rolf Zielke-Maximilian Hughes-Kenny Martin</span><em class=\"evcal_time evo_tz_time\">20:30</em><span class='event_location_attrs'  data-location_address=\"Bleibtreustrasse 1 10623 \" data-location_type=\"lonlat\" data-location_name=\"A-Trane Berlin\" data-location_url=\"https://a-trane.de/event-location/a-trane-berlin/\" data-location_status=\"true\" data-latlng=\"52.5073146,13.3198677\"></span></div></div><div class=\"evo_cal_data\" data-sc='{\"event_count\":\"35\",\"event_past_future\":\"future\",\"event_type\":\"all\",\"fixed_month\":\"1\",\"fixed_year\":\"2027\",\"month_incre\":\"+1\",\"number_of_months\":\"1\",\"sep_month\":\"yes\",\"show_limit\":\"no\",\"show_limit_ajax\":\"no\",\"today\":\"no\"}'></div></div></body></html>\n<!-- super cache -->"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:a-trane-programme",
+      "adapterVersion": "a-trane-programme-v1",
+      "runId": "run:a-trane-invalid-date",
+      "startedAt": "2026-12-06T20:55:00.000Z",
+      "finishedAt": "2026-12-06T20:55:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:a-trane-programme",
+          "runId": "run:a-trane-invalid-date",
+          "url": "https://a-trane.de/programm/",
+          "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+          "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:a-trane"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-invalid-date",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+              "locator": ".ajde_evcal_calendar .eventon_events_list.sep_months",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://a-trane.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:a-trane-programme",
+                  "runId": "run:a-trane-invalid-date",
+                  "url": "https://a-trane.de/programm/",
+                  "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:198d3b2547cb3cfad5a120ae2a299eeec9d8c845ed11cc76e87c66af6875b846",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_95557_0",
+            "nativePerformanceId": "event_95557_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-presentsnils-wogram-root-70feat-hayden-chisholm-matt-penman-jochen-rueckert/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRESENTS: NILS WOGRAM ROOT 70 FEAT: HAYDEN CHISHOLM-MATT PENMAN-JOCHEN RÜCKERT",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-8"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-invalid-date",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+              "locator": "#event_95557_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "43470783cec1cf0e67a6545a34431637ffb007219c4657a335573327c3548118",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:686cb32f426942b33dbcaf833565ea198a2126a02c6c1752063f8b236ca13b83",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_98261_0",
+            "nativePerformanceId": "event_98261_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-praesentiertaki-takase-daniel-erdmanntimelesscd-release-enja-recordsfeat-fabiana-striffler-paul-erdmann-yuma-kruse-valeryia-dele/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRÄSENTIERT: Aki Takase & Daniel Erdmann «Timeless» CD Release ENJA RECORDS Feat: Fabiana Striffler-Paul Erdmann-Yuma Kruse-Valeryia Dele",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-9"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-invalid-date",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+              "locator": "#event_98261_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "31da8a13f4e64427053ed62948e2d6d7f5a6ca599da80e8f80031e7e4a8a255f",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:96c29917fe4f5e336684bf3651ff76dd1cea6903eddea869f53700cc6abe2711",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_98644_0",
+            "nativePerformanceId": "event_98644_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-praesentierthinrich-franck30-jahre-immerichfeat-werner-neumann-claus-fischer-hardy-fischoetter/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRÄSENTIERT: Hinrich Franck 30 Jahre «immerich» Feat: Werner Neumann-Claus Fischer-Hardy Fischötter",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-10"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-invalid-date",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+              "locator": "#event_98644_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "aec5a0963362995eb606d37fa861497d7be3ff2bed1be1de42ff970c0940da19",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:72ef1befae91f2500989ab524129a3b2bb20138e99393cfddf8e7b8737e729df",
+          "identity": {
+            "sourceId": "source:a-trane-programme",
+            "occurrenceKey": "native:event_98806_0",
+            "nativePerformanceId": "event_98806_0",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://a-trane.de/Events-Directory/a-trane-praesentiertandreas-schmidt-friendsheute-mit-174/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "A-TRANE PRÄSENTIERT: ANDREAS SCHMIDT & FRIENDS HEUTE MIT: JONAS WESTERGAARD-ROLAND SCHNEIDER-JOHN SCHRÖDER-BILL PETRY",
+            "description": null,
+            "locationIds": [
+              "location:a-trane"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-7"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-invalid-date",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+              "locator": "#event_98806_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "18682e9a09b632c9ae52044921712673b3f1571568e2d32b844aacd72368c49e",
+          "firstSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastSeenAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:55:00.000Z",
+          "lastConfirmedRunId": "run:a-trane-invalid-date"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:a-trane-programme",
+              "runId": "run:a-trane-invalid-date",
+              "url": "https://a-trane.de/programm/",
+              "captureHash": "e3b09bd13ecad1182f020554cb4be97ca8b3bc8f0c4fd80b4f637a5b93c5ef3e",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

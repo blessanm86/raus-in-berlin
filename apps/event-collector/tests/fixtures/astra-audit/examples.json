@@ -1,0 +1,963 @@
+{
+  "kind": "exact-original-subtree-projections-not-complete-graph",
+  "captureRoot": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/astra-kulturhaus-2026-10-30",
+  "sourceAudit": "agent-research/provider-audits/astra-kulturhaus-2026-10-30.json",
+  "cases": [
+    {
+      "captureId": "0014",
+      "url": "https://www.astra-berlin.de/events/2026-10-30-die-sterne",
+      "bodySha256": "0476277ced90d934c2e67cca65ea994158f36682643342086832d9dcdc0874aa",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 15395,
+        "endUTF16": 16576,
+        "sha256": "c7fc10aca0464c677e75398a0bb24a0d117128a19f55b330366fac030e99b32a",
+        "html": "<article class=\"event event--2  event--preview\" data-realdate=\"2026-10-30 18:30:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">30.10.26</div><div class=\"event__date event__date--short\">30.10.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:30</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">19:30</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-10-30-die-sterne\">DIE STERNE</a></h1><div class=\"event__subtitle\">\"Wenn es Liebe ist\" Tour 2026\r<br>+ Support: JOACHIM FRANZ BÜCHNER\r<br>+ SPECIAL GUEST: HACKEDEPICCIOTTO</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9933,
+          "endUTF16": 10375,
+          "sha256": "f0b6b96a7d49e4f5f70085aed285295a04ab706345fc930a3cd6727d4d572beb",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"DIE STERNE\",\n    \"startDate\" : \"2026-10-30T19:30:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-10-30-die-sterne\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10376,
+          "endUTF16": 10854,
+          "sha256": "5780002b2a7c0937ce95256b48d315f2dc64ebffb4bb08dd470326ec8f546a3c",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-29-dendemann\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-10-31-alle-farben\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11026,
+          "endUTF16": 14089,
+          "sha256": "49f074e17a5a5727570474ef9219170fb7214b0380e4205d13156e41220d90da",
+          "html": "<header class=\"event event--3  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">30.10.26</div><div class=\"event__date event__date--short\">30.10.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:30</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">19:30</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-10-30-die-sterne\">DIE STERNE</a></h1><div class=\"event__subtitle\">\"Wenn es Liebe ist\" Tour 2026\r<br>+ Support: JOACHIM FRANZ BÜCHNER\r<br>+ SPECIAL GUEST: HACKEDEPICCIOTTO</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/12984/medium_Die_Sterne_Tour.jpg\" alt=\"Medium die sterne tour\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-10-30-die-sterne\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-10-30-die-sterne\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=DIE STERNE&amp;body=https://www.astra-berlin.de/events/2026-10-30-die-sterne\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=DIE STERNE https://www.astra-berlin.de/events/2026-10-30-die-sterne\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14314,
+          "endUTF16": 14794,
+          "sha256": "773455f339616ddd51cd0fdefcce3cd51f9b3d0b82e002bca8f4557ca071a41f",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.greyzone-tickets.de/produkte/1263\">greyzone-tickets.de</a></div></div></div>"
+        },
+        {
+          "role": "detail__description",
+          "startUTF16": 15015,
+          "endUTF16": 15326,
+          "sha256": "98a69d6b843d8746fb99bc81f05c6b9cded45f25e662b67a45d02c743a3d5f09",
+          "html": "<div class=\"detail__description detail__description--no-description\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/12984/medium_Die_Sterne_Tour.jpg\" alt=\"Medium die sterne tour\" /><div class=\"image__overlay\"></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 16056,
+          "endUTF16": 17763,
+          "sha256": "577c69eacce307905da59bd4e6fac4f8884677ded66a13cdadda4ba0d31acca5",
+          "html": "<div class=\"gig__description fitvids\"><p>Das neue Album „Wenn es Liebe ist“ von Die Sterne versammelt vertraute Indiepop-Momente im typischen Sterne-Sound, aber auch unerwartete Neuerfindungen. Neben deutschen Texten gibt es englischsprachige Songs, Post-Punk-Einflüsse, und auf zwei Stücken übernimmt Dyan Valdés den Leadgesang. Statt wie die hundertste Wiederholung klingt das Album wie ein Neuanfang – frisch, pointiert, humorvoll und kompromisslos.</p><p>Die Single „Ich nehme das Amt nicht an“ setzt auf ein gewaltiges Riff, einen treibenden Beat und eine Energie, die von Größen wie Jack White oder T. Rex inspiriert ist. Sänger und Frontmann Frank Spilker beschreibt den Song als „Riff-Rock“ – ein Ventil für die Irrationalität und die Diskursverweigerung, die unsere Zeit prägt. Inhaltlich nimmt der Song die Renaissance des Irrationalen ins Visier: den Verlust argumentgetriebener Debatten, die Abkehr von Fakten, die Zuspitzungen, die längst in Gewalt umschlagen. Spilker formuliert scharf, ironisch und zugleich erschreckend aktuell – und zeigt damit einmal mehr, wie präzise Die Sterne gesellschaftliche Entwicklungen in Musik übersetzen.</p><p>Seit den frühen 1990er-Jahren sind Die Sterne eine der wichtigsten Stimmen im deutschsprachigen Pop. Mit ihrem feinen Gespür für gesellschaftliche Beobachtungen, politischen Witz und poetische Schärfe haben sie Maßstäbe gesetzt, an denen sich bis heute viele messen. „Wenn es Liebe ist“ beweist, dass Die Sterne auch über 30 Jahre nach ihren ersten Platten kompromisslos relevant geblieben sind.<br><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/Gw2JaKEME5Q\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 18204,
+          "endUTF16": 18682,
+          "sha256": "5780002b2a7c0937ce95256b48d315f2dc64ebffb4bb08dd470326ec8f546a3c",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-29-dendemann\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-10-31-alle-farben\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0015",
+      "url": "https://www.astra-berlin.de/events/2026-10-31-alle-farben",
+      "bodySha256": "a8dc7b3fa31edc62e30e7acc669e612d497501ab529a0af42df666d1c946a81f",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 16576,
+        "endUTF16": 17480,
+        "sha256": "06b1f89d1eb76eec945711a616cf3fae463ef51d14bab3fa94b4aa38875b02d6",
+        "html": "<article class=\"event event--2 event--has-status  event--preview\" data-realdate=\"2026-10-31 22:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__status\">cancelled</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">31.10.26</div><div class=\"event__date event__date--short\">31.10.</div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-10-31-alle-farben\">ALLE FARBEN</a></h1><div class=\"event__subtitle\">Clubtour 2026 – Halloween Edition</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9936,
+          "endUTF16": 10380,
+          "sha256": "cbd0f2fd83940e6226665f44ef3b3c35a32713881a940bdf47f96ae46b04e6d6",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"ALLE FARBEN\",\n    \"startDate\" : \"2026-10-31T22:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-10-31-alle-farben\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10381,
+          "endUTF16": 10872,
+          "sha256": "97339246be644e150d5e1e2815b5f59d1f399e8919a09b3c7d87b34f46a25013",
+          "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-30-die-sterne\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-01-the-bones-murphy-s-law\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11030,
+          "endUTF16": 13827,
+          "sha256": "e4e7b928cf3aecf41aa232fce66ec6668906c3898b3899b52dc9ece4887da32e",
+          "html": "<header class=\"event event--10 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">cancelled</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">31.10.26</div><div class=\"event__date event__date--short\">31.10.</div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-10-31-alle-farben\">ALLE FARBEN</a></h1><div class=\"event__subtitle\">Clubtour 2026 – Halloween Edition</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/8258/medium_AF_HALLOWEEN_FEED.jpg\" alt=\"Medium af halloween feed\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-10-31-alle-farben\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-10-31-alle-farben\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=ALLE FARBEN&amp;body=https://www.astra-berlin.de/events/2026-10-31-alle-farben\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=ALLE FARBEN https://www.astra-berlin.de/events/2026-10-31-alle-farben\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14052,
+          "endUTF16": 14526,
+          "sha256": "d039419eecbc4f3ba34bc00677089b1f8479b504c9185896a058c3ded97f9dae",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://allefarben.ticket.io/aMq2RvBy/\">allefarben.ticket.io</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15809,
+          "endUTF16": 16666,
+          "sha256": "b262664e1bd9efbf4c48238bfc1cab501fa5fe9d7b6765967a28436005e691fe",
+          "html": "<div class=\"gig__description fitvids\"><p>Halloween in Berlin bekommt 2026 ein ganz besonderes Highlight: Am 31. Oktober verwandelt Alle Farben das legendäre Astra Kulturhaus in einen Ort voller treibender Beats, magischer Club-Vibes und echter Gänsehaut-Momente – bei der exklusiven Halloween Edition seiner Club Tour!</p><p>Freut euch auf eine Nacht voller Farben, Kostüme und unvergesslicher Musik. Mit seinem unverwechselbaren Sound sorgt Alle Farben für pure Energie.<br><br>Ob verkleidet oder nicht – diese Halloween-Nacht wird außergewöhnlich. Feiert mit uns eine schaurig-schöne Partynacht voller Farben, Musik und Emotionen im Astra Kulturhaus Berlin!<br><br>Line-Up:<br>Alle Farben<br>Lahos</p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/SfC_Ib-HWEE\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 17054,
+          "endUTF16": 17545,
+          "sha256": "97339246be644e150d5e1e2815b5f59d1f399e8919a09b3c7d87b34f46a25013",
+          "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-30-die-sterne\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-01-the-bones-murphy-s-law\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0016",
+      "url": "https://www.astra-berlin.de/events/2026-10-29-dendemann",
+      "bodySha256": "bee9fd3194b3ef1018350b76b7c3cefe487b9028c613b483ae42337972325428",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 9934,
+        "endUTF16": 12995,
+        "sha256": "fbef157308692051f4bf3cecc63b6fcaca3807a3067620ff880d7a081eb8db22",
+        "html": "<article class=\"event event--2 event--has-status  event--teaser\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Thu</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Thursday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--today\">Today</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-10-29-dendemann\">DENDEMANN</a></h1><div class=\"event__subtitle\">DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEIN TICKETS AN DER ABENDKASSE GEBEN!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13028/medium_Socials_Dendemann_Tour2026_Astra.jpg\" alt=\"Medium socials dendemann tour2026 astra\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=DENDEMANN&amp;body=https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=DENDEMANN https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9931,
+          "endUTF16": 10371,
+          "sha256": "5c60c17974215fd1231cfd45fbeeead87ad463969c440f52c28951281b41170d",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"DENDEMANN\",\n    \"startDate\" : \"2026-10-29T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-10-29-dendemann\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10372,
+          "endUTF16": 10858,
+          "sha256": "e39aa2e58239451e94a1e49abc0ab00ab0dc9949978b388071150cce95b21352",
+          "html": "<div class=\"show-navigation show-navigation--4\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-27-angine-de-poitrine\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-10-30-die-sterne\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 10909,
+          "endUTF16": 13982,
+          "sha256": "ca7c1f001be9db6b2ddf89c320c8e94366564ab4097d0fddc2ee19f4b8b2ed9a",
+          "html": "<header class=\"event event--4 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Thu</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Thursday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--today\">Today</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-10-29-dendemann\">DENDEMANN</a></h1><div class=\"event__subtitle\">DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEIN TICKETS AN DER ABENDKASSE GEBEN!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13028/medium_Socials_Dendemann_Tour2026_Astra.jpg\" alt=\"Medium socials dendemann tour2026 astra\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=DENDEMANN&amp;body=https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=DENDEMANN https://www.astra-berlin.de/events/2026-10-29-dendemann\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14061,
+          "endUTF16": 14518,
+          "sha256": "40a9565e96b7d76a3bcde1ee7e8eb70c8232545e940bdaa3ae837eb244ea601b",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://dendemann.de/tickets/\">dendemann.de</a></div></div></div>"
+        },
+        {
+          "role": "detail__description",
+          "startUTF16": 14589,
+          "endUTF16": 14934,
+          "sha256": "1c4f343ef6540db409cbe41180e7ab980529584b2f97994d966575003a6aa422",
+          "html": "<div class=\"detail__description detail__description--no-description\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13028/medium_Socials_Dendemann_Tour2026_Astra.jpg\" alt=\"Medium socials dendemann tour2026 astra\" /><div class=\"image__overlay\"></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15799,
+          "endUTF16": 18084,
+          "sha256": "b64edc483539e7dbf5959a19ce8e5d65416cdf3dfd173bc18e48f5de5bf854c4",
+          "html": "<div class=\"gig__description fitvids\"><p>Dendemann DOCH!</p><p>Dendemann ist zurück: Nach einer intensiven Kreativphase kommt die Deutschrap- Legende im Herbst 2026 auf exklusive Club-Tour durch die Republik. <br>Was genau hat eigentlich Dendemann zuletzt gemacht?<br>Der vielleicht wortgewaltigste und beste deutsche MC, der mit Arme Ritter, Eins Zwo und solo zur HipHop-Ikone geworden ist?</p><p>Nun ja, 2026 rät unser Lieblingsrapper in Zeiten wie diesen – so laut, unüberschaubar und schnell sie auch sein mögen – zur Besonnenheit: »Ich mache weiterhin das, was ich für schön und richtig halte«, sagt Dendemann, »Wenn man eigen ist, sind auch die Wege eigen.«</p><p>Die Zeit nach der Single »Gedanken, gut« und der restlos ausverkauften Tour im Frühling 2025 hat Dendemann zur kreativen Kontemplation genutzt. Ideen ausgeheckt, Songs geschrieben, allein und mit anderen an neuer Musik gearbeitet. <br>Bevor die aber nun fertig ist und also veröffentlicht wird, will Dendemann diese Musik dorthin bringen, wohin sie gehört: In kleine Räume mit Bühnen und echten Menschen. »Clubs sind ehrlich, da merkt man sofort, was trägt«, sagt er.</p><p>Und weil also nichts unmittelbarer wirkt als ein Konzert, begibt sich Dendemann im Herbst 2026 auf eine gediegne Clubtour. Kein Hype, kein Like, einfach nur 10 Abende lang für jeweils zwei Stunden mit den Fans im selben Raum.</p><p>Wir dürfen uns an diesen Abenden auf den unmittelbarsten Dendemann seit Langem freuen. So ist die Tour, die bei Dendemann unter dem Arbeitstitel DOCH läuft, eine Art freundschaftliche Flucht nach vorn. Nicht aus Trotz, sondern aus Haltung hat Dendemann sich entschieden, auf den ganzen Irrsinn, der uns da draußen umgibt, mit einer Deklaration des Schönen, Wahrhaftigen, des Unmittelbaren zu reagieren.</p><p>An diesen Abenden wird Dendemann prägende deutsche Hip-Hop-Geschichte ebenso live auf die Bühne bringen, wie neue Ideen und eine Ahnung von der unmittelbaren Dendemann-Zukunft.</p><p><br>Tickets für die einzige Möglichkeit Dendemann 2026 live zu erleben<br>gibt es hier: <a href=\"https://dendemann.de/tickets\">https://dendemann.de/tickets</a></p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/lYNf6oq92ic\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 18110,
+          "endUTF16": 18596,
+          "sha256": "e39aa2e58239451e94a1e49abc0ab00ab0dc9949978b388071150cce95b21352",
+          "html": "<div class=\"show-navigation show-navigation--4\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-27-angine-de-poitrine\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-10-30-die-sterne\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0017",
+      "url": "https://www.astra-berlin.de/events/2026-05-18-green-lung",
+      "bodySha256": "8b6e27d7715367ac8e31c50177c301777043439ec8741f3563c52dd92d2ba401",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 47459,
+        "endUTF16": 48576,
+        "sha256": "7618fdd4c53273ac63dd36209a2b072bb5403c788d9fd3f147d26651fce0d891",
+        "html": "<article class=\"event event--4  event--preview\" data-realdate=\"2026-12-11 18:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">11.12.26</div><div class=\"event__date event__date--short\">11.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">19:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-05-18-green-lung\">GREEN LUNG</a></h1><div class=\"event__subtitle\">„Dance To The Grave Tour MMXXVI - 2026\"\r<br>+ Support: HIGH ON FIRE &amp; GNOME</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9933,
+          "endUTF16": 10365,
+          "sha256": "7db73238e023fa2759bbf4e18896435c611f583701476d16efce5e13bee65252",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"GREEN LUNG\",\n    \"startDate\" : \"2026-12-11T19:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-05-18-green-lung\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10366,
+          "endUTF16": 10854,
+          "sha256": "c517f2de5bb77cb46d07e8a69aedfe3c3c490bff497f413cfdd4936e4b1caf24",
+          "html": "<div class=\"show-navigation show-navigation--5\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-12-09-chapo102\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-12-16-maeckes---katastrophen\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11036,
+          "endUTF16": 14035,
+          "sha256": "0c449e2866c4effd32eb98c71dc567f0508e3b66ca5fc969cad9ec3c9454a2e5",
+          "html": "<header class=\"event event--5  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">11.12.26</div><div class=\"event__date event__date--short\">11.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">19:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-05-18-green-lung\">GREEN LUNG</a></h1><div class=\"event__subtitle\">„Dance To The Grave Tour MMXXVI - 2026\"\r<br>+ Support: HIGH ON FIRE &amp; GNOME</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13053/medium_Green_Lung_Tour.jpg\" alt=\"Medium green lung tour\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-05-18-green-lung\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-05-18-green-lung\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=GREEN LUNG&amp;body=https://www.astra-berlin.de/events/2026-05-18-green-lung\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=GREEN LUNG https://www.astra-berlin.de/events/2026-05-18-green-lung\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14226,
+          "endUTF16": 14755,
+          "sha256": "0e4762123d0529a757054a69169f6306bad3bbd34a2a1257d7e2be203b090ef9",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.eventim.de/noapp/event/green-lung-dance-to-the-grave-tour-mmxxvi-astra-kulturhaus-21663483/\">eventim.de</a></div></div></div>"
+        },
+        {
+          "role": "detail__description",
+          "startUTF16": 14826,
+          "endUTF16": 15137,
+          "sha256": "6e25b4ad6ad6cff0b804d89b314e31d2eb30f37f9616c830afe0be7366353941",
+          "html": "<div class=\"detail__description detail__description--no-description\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13053/medium_Green_Lung_Tour.jpg\" alt=\"Medium green lung tour\" /><div class=\"image__overlay\"></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15743,
+          "endUTF16": 17084,
+          "sha256": "ff6fbddbee3df9163abee316bcd6746e702e440b296482115a0bc3efd17063ad",
+          "html": "<div class=\"gig__description fitvids\"><p>A cult band in every sense of the word, Green Lung emerged from London’s heavy rock scene with self-released debut EP Free the Witch (2018). Drawing on a host of peculiarly British musical influences, from doomy hard rock to pastoral prog and psych to the Hammer Horror theatrics of the NWOBHM, the band have swiftly risen to the forefront of the UK metal scene. Lyrically celebrating the folklore, myths and legends of Britain, they conjure the wild and witchy spirit of their forebears for a new generation.</p><p>Signed to Nuclear Blast, Green Lung have released three critically acclaimed albums, Woodland Rites (2019), Black Harvest (2021) and This Heathen Land (2023). They have toured internationally with Clutch, Opeth, Unto Others and Castle Rat, and performed on festival stages from Roadburn to Download. They will headline Desertfest London in May 2026. This Heathen Land landed at #1 on the UK’s Official Rock and Metal Album Chart.</p><p>‘This is heavy metal how it should be done' The Guardian GREEN LUNG are:<br>Tom Templar – Vocals<br>Scott Black – Guitar<br>Joseph Ghast – Bass<br>Matt Wiseman – Drums<br>John Wright – Organ</p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/start_radio\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 17840,
+          "endUTF16": 18328,
+          "sha256": "c517f2de5bb77cb46d07e8a69aedfe3c3c490bff497f413cfdd4936e4b1caf24",
+          "html": "<div class=\"show-navigation show-navigation--5\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-12-09-chapo102\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-12-16-maeckes---katastrophen\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0018",
+      "url": "https://www.astra-berlin.de/events/2026-04-17-spider-murphy-gang",
+      "bodySha256": "87aab9c96cbcedac3d212f7b5ec5665e7424eef5898b5610645e0e8e50f67bd0",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 67553,
+        "endUTF16": 68648,
+        "sha256": "56d60bb8126a56e524ecc00f25d5fc9d166776870911cfa429665bdb775dab9a",
+        "html": "<article class=\"event event--8  event--preview\" data-realdate=\"2027-04-17 19:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">17.04.27</div><div class=\"event__date event__date--short\">17.04.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-04-17-spider-murphy-gang\">SPIDER MURPHY GANG</a></h1><div class=\"event__subtitle\"></div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9949,
+          "endUTF16": 10407,
+          "sha256": "16e935079ee8757ce2b18ce838c4b31d7f20fbe53b845699125add440ae4af26",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"SPIDER MURPHY GANG\",\n    \"startDate\" : \"2027-04-17T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-04-17-spider-murphy-gang\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10408,
+          "endUTF16": 10914,
+          "sha256": "32b73546d45a8d9f9d552c2875ec302a3c422daef0a316a54846ee87a0360f34",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-04-10-dubioza-kolektiv\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-05-dead-by-april-x-memphis-may-fire\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11084,
+          "endUTF16": 14181,
+          "sha256": "1053b2bf8cbb545d8cb2d6297a5f207a7bd88187357e0a9588ddb5085a7a52fd",
+          "html": "<header class=\"event event--7  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">17.04.27</div><div class=\"event__date event__date--short\">17.04.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-04-17-spider-murphy-gang\">SPIDER MURPHY GANG</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/8142/medium_SPIDER_MURPHY_GANG_-_RocknRoll_pic_by_Sandra_Vittig.jpg\" alt=\"Medium spider murphy gang   rocknroll pic by sandra vittig\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-04-17-spider-murphy-gang\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-04-17-spider-murphy-gang\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=SPIDER MURPHY GANG&amp;body=https://www.astra-berlin.de/events/2026-04-17-spider-murphy-gang\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=SPIDER MURPHY GANG https://www.astra-berlin.de/events/2026-04-17-spider-murphy-gang\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14490,
+          "endUTF16": 15028,
+          "sha256": "8346bbb94f24cba3401707a42017c42a5e1e87468f7db1d3ebaf8e82847e0a73",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.lb-events.de/de/veranstaltungen/spider-murphy-gang.html?event=1bf3baa9-c44d-4db3-b84f-21d619af2d92\">lb-events.de</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15898,
+          "endUTF16": 18073,
+          "sha256": "42a5adb78d967fe3a973d5b61a7f5b833fa15d76631898e8f7e4ddbeb991b3bf",
+          "html": "<div class=\"gig__description fitvids\"><p>Seit 1977 steht die Spider Murphy Gang auf den Bühnen der Republik – und hat sich dort einen ungebrochenen Kultstatus erspielt. Wenn Frontmann Günther Sigl, Barney Murphy und ihre Bandkollegen loslegen, verwandelt sich jeder Saal in einen pulsierenden Rock’n’Roll- Club. Mit treibenden Gitarren, rollendem Boogie-Piano und ansteckender Spielfreude sorgt die Band für mitreißende Live-Erlebnisse.</p><p>Aus der Münchner Musikszene heraus startete die Spider Murphy Gang ihren beeindruckenden Siegeszug. Mit Hits wie „Sommer in der Stadt“, „Schickeria“ und „Skandal im Sperrbezirk“ schufen sie Songs, die längst zu festen Bestandteilen der deutschsprachigen Musikgeschichte geworden sind und bei Konzerten generationsübergreifend gefeiert werden.</p><p> <br>Trotz zahlreicher Auszeichnungen, Gold- und Platinplatten sowie ausverkaufter Hallen ist sich die Band stets treu geblieben: Die Spider Murphy Gang versteht sich bis heute als leidenschaftliche Live-Band. Ob unplugged oder in voller Rockbesetzung – ihre Shows überzeugen mit Authentizität, Energie und musikalischer Qualität. Günther Sigl begeistert dabei nicht nur als charismatischer Frontmann, sondern auch mit humorvollen Anekdoten. Ein besonderes Highlight sind zudem die kultigen Wortgefechte zwischen Sigl und Barney Murphy, die mit ihrem Bühnenhumor für beste Unterhaltung sorgen.</p><p> <br>Fünf Jahrzehnte gradliniger Rock’n’Roll stehen für eine Band, die sich nie verbiegen ließ. Im Jahr 2027 feiert die Spider Murphy Gang ihr 50-jähriges Jubiläum. Höhepunkt der Feierlichkeiten ist ein großes Konzert am 30. Oktober 2027 in der Olympiahalle, bei dem die Band gemeinsam mit Freunden und Weggefährten auf ihre außergewöhnliche Karriere zurückblickt.</p><p> <br>Auch rund um dieses Jubiläum bleibt eines sicher: Die Spider Murphy Gang ist weiterhin ungebremst auf Tour – ans Aufhören denkt hier niemand. Rock’n’Roll im Blut, Rock’n’Roll in den Fingern – diese Leidenschaft kennt kein Ende.</p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/36Iy43ldEXc\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p><p><br></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 18341,
+          "endUTF16": 18847,
+          "sha256": "32b73546d45a8d9f9d552c2875ec302a3c422daef0a316a54846ee87a0360f34",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-04-10-dubioza-kolektiv\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-05-dead-by-april-x-memphis-may-fire\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0019",
+      "url": "https://www.astra-berlin.de/events/2026-12-09-unreleased-berlin",
+      "bodySha256": "af394b0fe875816e38687c25fb38cf5b2e7c6da2f11cf220b6bf63756206d0c5",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 45044,
+        "endUTF16": 46247,
+        "sha256": "1e0939415fb39d2ad405dd203ce39485ad182b8b6db24747dd1b56a7667938e5",
+        "html": "<article class=\"event event--4  event--preview\" data-realdate=\"2026-12-09 19:30:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">09.12.26</div><div class=\"event__date event__date--short\">09.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:30</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">21:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-12-09-unreleased-berlin\">UNRELEASED BERLIN – XMAS SPECIAL</a></h1><div class=\"event__subtitle\">No Phone + Secret Lineup + unveröffentlichte Tracks (live)\r<br>„Support Real Artists Tour '26\"</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9962,
+          "endUTF16": 10433,
+          "sha256": "99dc5577ad960ed5678c9a637be1834015fafe86a0e67949e0f947f5fe14ad3a",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"UNRELEASED BERLIN – XMAS SPECIAL\",\n    \"startDate\" : \"2026-12-09T21:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-12-09-unreleased-berlin\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10434,
+          "endUTF16": 10912,
+          "sha256": "d4d8cadf25551ffad667ce88f11020887c5a0d9f2e13070ba512d56ccffe7eb0",
+          "html": "<div class=\"show-navigation show-navigation--9\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-12-08-paris-paloma\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-12-09-chapo102\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11090,
+          "endUTF16": 14236,
+          "sha256": "cf36687c2defe57a771bffbc15e6907fef787982ef66971ddd320cf38f1e981f",
+          "html": "<header class=\"event event--9  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">09.12.26</div><div class=\"event__date event__date--short\">09.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:30</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">21:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-12-09-unreleased-berlin\">UNRELEASED BERLIN – XMAS SPECIAL</a></h1><div class=\"event__subtitle\">No Phone + Secret Lineup + unveröffentlichte Tracks (live)\r<br>„Support Real Artists Tour '26\"</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/2018/medium_Unreleased.png\" alt=\"Medium unreleased\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-12-09-unreleased-berlin\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-12-09-unreleased-berlin\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=UNRELEASED BERLIN – XMAS SPECIAL&amp;body=https://www.astra-berlin.de/events/2026-12-09-unreleased-berlin\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=UNRELEASED BERLIN – XMAS SPECIAL https://www.astra-berlin.de/events/2026-12-09-unreleased-berlin\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14461,
+          "endUTF16": 14968,
+          "sha256": "0cc5b260aea2f63c7916034d260edc9f4627bbc6d1601d80c9da3e78d7513f15",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://unreleased.berlin/tickets#/de/event/unreleased-xmas-special/224938\">unreleased.berlin</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15660,
+          "endUTF16": 16788,
+          "sha256": "31e40d4ca86c46ddf06dcdadf5e7d7b54af40ed269def404216a3ff55b802fcf",
+          "html": "<div class=\"gig__description fitvids\"><p>Unreleased ist der exklusive Hotspot für neue Musik in Deutschland. Jeden Monat präsentieren zehn Secret Acts unveröffentlichte Songs vor einem Live-Publikum. Um besondere Showmomente zu kreieren, setzen wir auf ein geheimes Lineup und verbotene Handykameras.</p><p>Immernoch gibt es zu wenig Bühnen, auf denen aufstrebende und etablierte Artists glänzen und neue Tracks testen können. Wir wollen einen Safe Space für Artists schaffen, wo genau das möglich wird. Und ziehen damit ein Publikum an, das offen für neue Musik ist.</p><p>Seit Juni 2023 hat sich unreleased rasant zum wichtigsten Live-Format für neue Musik entwickelt. Gegründet in Berlin, bringen wir jetzt in wechselnden Städten die vielversprechendsten Talente hervor. Gleichzeitig standen bereits prämierte Musiker*innen, wie Nina Chuba, Bausa oder Trettmann auf der Bühne.</p><p>Wir freuen uns auf euch!</p><p>*Mit dem Kauf eines Tickets erklärst du dich bereit auf unserem Event gefilmt und fotografiert zu werden. Die Inhalte werden für unser Social Media genutzt und gegebenenfalls auch von unseren Partnern.</p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 17199,
+          "endUTF16": 17677,
+          "sha256": "d4d8cadf25551ffad667ce88f11020887c5a0d9f2e13070ba512d56ccffe7eb0",
+          "html": "<div class=\"show-navigation show-navigation--9\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-12-08-paris-paloma\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-12-09-chapo102\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0020",
+      "url": "https://www.astra-berlin.de/events/2026-12-09-chapo102",
+      "bodySha256": "1b3498c6dc750f376d390f274728cacb0d08e3c16645a9d95e41773d3285cd97",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 46247,
+        "endUTF16": 47459,
+        "sha256": "1d2f036bbab1515739c9d8c4824665f4f457843d022403f82caae2487fabab41",
+        "html": "<article class=\"event event--4 event--has-status  event--preview\" data-realdate=\"2026-12-10 19:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Thu</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Thursday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">10.12.26</div><div class=\"event__date event__date--short\">10.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-12-09-chapo102\">CHAPO102</a></h1><div class=\"event__subtitle\">„Tour ins Blaue 2026\"\r<br>\r<br>DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9929,
+          "endUTF16": 10357,
+          "sha256": "e584d69c0795c5915867fcee35c860b1cdf26a3225f6c0caeba93f38ec2fad56",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"CHAPO102\",\n    \"startDate\" : \"2026-12-10T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-12-09-chapo102\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10358,
+          "endUTF16": 10843,
+          "sha256": "cf5928a01ab1ae3d2d058ba7de4d35e9fc894bbf71bdee74da7761a95cdfc1cc",
+          "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-12-09-unreleased-berlin\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-05-18-green-lung\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11006,
+          "endUTF16": 14132,
+          "sha256": "e05586b5af184096553669f500a16bd0ef8802be5a12d1e3117092f48300db5f",
+          "html": "<header class=\"event event--6 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Thu</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Thursday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">10.12.26</div><div class=\"event__date event__date--short\">10.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-12-09-chapo102\">CHAPO102</a></h1><div class=\"event__subtitle\">„Tour ins Blaue 2026\"\r<br>\r<br>DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/8076/medium_chapo102-berlin-500x500_JulieRoubinet.jpg\" alt=\"Medium chapo102 berlin 500x500 julieroubinet\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-12-09-chapo102\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-12-09-chapo102\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=CHAPO102&amp;body=https://www.astra-berlin.de/events/2026-12-09-chapo102\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=CHAPO102 https://www.astra-berlin.de/events/2026-12-09-chapo102\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14435,
+          "endUTF16": 14945,
+          "sha256": "ab44921676c1cc5eff1147f5474c9a7051a35abf05a1c5c682ea608e76a66b0b",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.eventim.de/event/chapo102-tour-ins-blaue-2026-astra-kulturhaus-21271887/\">eventim.de</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15650,
+          "endUTF16": 16881,
+          "sha256": "a26747ec57cf6c0b7be08149d20160c63ff3d6de54cb36fab9dac8a42769f248",
+          "html": "<div class=\"gig__description fitvids\"><p>Chapo102 steht für Gänsehautmomente, ehrlichen Zeilen und Songs, die im Kopf bleiben. Nach seiner ausverkauften Solo-Tour 2025 meldet sich der Hamburger zurück und wird im November und Dezember 2026 mit neuen Songs im Gepäck auf Reise durch Deutschland und die Schweiz gehen.</p><p>Mehr Gesang, mehr Melodie, Pop- und Indie-Einflüsse. Chapo102 zeigt sich musikalisch offener und persönlicher, denn je und das spiegelt sich auch in seinen Texten wider. Sie lenken den Blick gezielt ins Innere und das, ohne dabei an Energie zu verlieren. Spätestens mit gefeierten Hits wie „Ich hass dich“ zusammen mit Nina Chuba wurde deutlich, dass Chapo Geschichten erzählt, die berühren und mitreißen zugleich. Mit seinem dritten Soloalbum „Fahrt ins Blaue“, das Ende März erscheint, setzt er diesen Weg konsequent fort.</p><p>Wer Chapo102 schonmal live erlebt hat, weiß, dass ist nicht bloß ein Konzert. Das sind geteilte Momente zwischen Euphorie und Intimität. Jetzt Tickets sichern und Ende des Jahres gemeinsam mit Chapo102 ins Blaue fahren.</p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/start_radio\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 17873,
+          "endUTF16": 18358,
+          "sha256": "cf5928a01ab1ae3d2d058ba7de4d35e9fc894bbf71bdee74da7761a95cdfc1cc",
+          "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-12-09-unreleased-berlin\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-05-18-green-lung\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0021",
+      "url": "https://www.astra-berlin.de/events/2027-05-06-out-of-line-weekender",
+      "bodySha256": "b1e80c15a53bb0e438e334f126d625b087c1e7f2d9482cb0cb0ffd3cf8d95223",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 69772,
+        "endUTF16": 70884,
+        "sha256": "096128ca289d9f6bd399ce5019bca3f2f683d43c97f0a6f2a7f55eed6997b73d",
+        "html": "<article class=\"event event--9  event--preview\" data-realdate=\"2027-05-06 18:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Thu</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Thursday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">06.05.27</div><div class=\"event__date event__date--short\">06.05.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">18:45</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Festival</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-05-06-out-of-line-weekender\">OUT OF LINE WEEKENDER 2027</a></h1><div class=\"event__subtitle\">Day 1</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9960,
+          "endUTF16": 10419,
+          "sha256": "83feee6ee4a3634e02807696e77557a14ad68491c47593b8da255c4ea6b27852",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"OUT OF LINE WEEKENDER 2027\",\n    \"startDate\" : \"2027-05-06T18:45:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2027-05-06-out-of-line-weekender\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10420,
+          "endUTF16": 10936,
+          "sha256": "0a13dc4594d37fd14b9424a59d466865d2090dcb361ccf5b16a4fcc0878a54d1",
+          "html": "<div class=\"show-navigation show-navigation--5\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-05-dead-by-april-x-memphis-may-fire\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-07-out-of-line-weekender-2027\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11090,
+          "endUTF16": 14207,
+          "sha256": "975562391d9085dcef00daf6fe1c61f6ee821484424d381baf1f4a68647df91b",
+          "html": "<header class=\"event event--5  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Thu</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Thursday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">06.05.27</div><div class=\"event__date event__date--short\">06.05.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">18:45</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Festival</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-05-06-out-of-line-weekender\">OUT OF LINE WEEKENDER 2027</a></h1><div class=\"event__subtitle\">Day 1</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/1990/medium_Weekender_2027_-_IMG_-_4-5_-_2026-05-04.jpg\" alt=\"Medium weekender 2027   img   4 5   2026 05 04\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2027-05-06-out-of-line-weekender\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2027-05-06-out-of-line-weekender\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=OUT OF LINE WEEKENDER 2027&amp;body=https://www.astra-berlin.de/events/2027-05-06-out-of-line-weekender\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=OUT OF LINE WEEKENDER 2027 https://www.astra-berlin.de/events/2027-05-06-out-of-line-weekender\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14286,
+          "endUTF16": 14977,
+          "sha256": "74d8757f1c0f2d42f9607315b4d5fcec999bb304acc25502c4cdbe0d438a41e9",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.outoflineshop.de/back-catalogue/s/out-of-line-weekender-2027-06-05-08-05-2027-berlin-weekend-ticket.html\">outoflineshop.de</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://link.dice.fm/hf1770f5a0ba\">link.dice.fm</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15471,
+          "endUTF16": 15515,
+          "sha256": "e405c06d7ec69f7d3dc03dd1948bb6973ca52f24999d1aa5745c0badecdd4b34",
+          "html": "<div class=\"gig__description fitvids\"></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 15932,
+          "endUTF16": 16448,
+          "sha256": "0a13dc4594d37fd14b9424a59d466865d2090dcb361ccf5b16a4fcc0878a54d1",
+          "html": "<div class=\"show-navigation show-navigation--5\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-05-dead-by-april-x-memphis-may-fire\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-07-out-of-line-weekender-2027\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0022",
+      "url": "https://www.astra-berlin.de/events/2027-05-07-out-of-line-weekender-2027",
+      "bodySha256": "32d6e8dfbeb464bf52f44d8a59273dc12f5ac8caa52b779f6dd657857afbcf94",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 70884,
+        "endUTF16": 71999,
+        "sha256": "8c72a80fb0a76f5e528656652733ed86dc47858e0593f4e50bedf74f38fbe456",
+        "html": "<article class=\"event event--9  event--preview\" data-realdate=\"2027-05-07 18:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">07.05.27</div><div class=\"event__date event__date--short\">07.05.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">18:45</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Festival</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-05-07-out-of-line-weekender-2027\">OUT OF LINE WEEKENDER 2027</a></h1><div class=\"event__subtitle\">Day 2</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9965,
+          "endUTF16": 10429,
+          "sha256": "f7b3c2ad4abecc51e91e7895ffbbcf0892d643e825de46760c2ed091920a4317",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"OUT OF LINE WEEKENDER 2027\",\n    \"startDate\" : \"2027-05-07T18:45:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2027-05-07-out-of-line-weekender-2027\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10430,
+          "endUTF16": 10935,
+          "sha256": "2ab25456f7ebdbe2da9f2a755f74e2e3c785419350270668bb419c7ae663189d",
+          "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-06-out-of-line-weekender\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-08-out-of-line-weekender-2027\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11089,
+          "endUTF16": 14229,
+          "sha256": "8112c4e4882ae888cbfb9d17e592a7723cad25f96f598c3d1530e3bf8577af24",
+          "html": "<header class=\"event event--6  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">07.05.27</div><div class=\"event__date event__date--short\">07.05.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">18:45</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Festival</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-05-07-out-of-line-weekender-2027\">OUT OF LINE WEEKENDER 2027</a></h1><div class=\"event__subtitle\">Day 2</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/1990/medium_Weekender_2027_-_IMG_-_4-5_-_2026-05-04.jpg\" alt=\"Medium weekender 2027   img   4 5   2026 05 04\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2027-05-07-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2027-05-07-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=OUT OF LINE WEEKENDER 2027&amp;body=https://www.astra-berlin.de/events/2027-05-07-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=OUT OF LINE WEEKENDER 2027 https://www.astra-berlin.de/events/2027-05-07-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14308,
+          "endUTF16": 14999,
+          "sha256": "74d8757f1c0f2d42f9607315b4d5fcec999bb304acc25502c4cdbe0d438a41e9",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.outoflineshop.de/back-catalogue/s/out-of-line-weekender-2027-06-05-08-05-2027-berlin-weekend-ticket.html\">outoflineshop.de</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://link.dice.fm/hf1770f5a0ba\">link.dice.fm</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15493,
+          "endUTF16": 15537,
+          "sha256": "e405c06d7ec69f7d3dc03dd1948bb6973ca52f24999d1aa5745c0badecdd4b34",
+          "html": "<div class=\"gig__description fitvids\"></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 15954,
+          "endUTF16": 16459,
+          "sha256": "2ab25456f7ebdbe2da9f2a755f74e2e3c785419350270668bb419c7ae663189d",
+          "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-06-out-of-line-weekender\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-08-out-of-line-weekender-2027\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0023",
+      "url": "https://www.astra-berlin.de/events/2027-05-08-out-of-line-weekender-2027",
+      "bodySha256": "8cc8bdb0de3ff5a271c4b49ac923e3058c09cc20ab38c5770930147aa44ae827",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 71999,
+        "endUTF16": 73115,
+        "sha256": "2db3dd8473a86e534a622553ec678559cd2e41c6dc9b8abf57e0acd9c8929ba5",
+        "html": "<article class=\"event event--9  event--preview\" data-realdate=\"2027-05-08 17:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">08.05.27</div><div class=\"event__date event__date--short\">08.05.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">17:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">17:45</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-05-08-out-of-line-weekender-2027\">OUT OF LINE WEEKENDER 2027</a></h1><div class=\"event__subtitle\">Day 3</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9965,
+          "endUTF16": 10439,
+          "sha256": "277b8262bb099b00b807c9cc1124e3aeb847752d7ddf5dd720477b5af1e90f10",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"OUT OF LINE WEEKENDER 2027\",\n    \"startDate\" : \"2027-05-08T17:45:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2027-05-08-out-of-line-weekender-2027\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10440,
+          "endUTF16": 10938,
+          "sha256": "b210bf0c9237d65892dfcd9aef9a020969ecc106b160930aeeef5c01d31c41c8",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-07-out-of-line-weekender-2027\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-14-lambrini-girls\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11092,
+          "endUTF16": 14233,
+          "sha256": "d1f545d4454759fa2080b8178ba077fb6d313a620851cc25f0a8515c6db96cf1",
+          "html": "<header class=\"event event--3  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">08.05.27</div><div class=\"event__date event__date--short\">08.05.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">17:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">17:45</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-05-08-out-of-line-weekender-2027\">OUT OF LINE WEEKENDER 2027</a></h1><div class=\"event__subtitle\">Day 3</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/1990/medium_Weekender_2027_-_IMG_-_4-5_-_2026-05-04.jpg\" alt=\"Medium weekender 2027   img   4 5   2026 05 04\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2027-05-08-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2027-05-08-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=OUT OF LINE WEEKENDER 2027&amp;body=https://www.astra-berlin.de/events/2027-05-08-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=OUT OF LINE WEEKENDER 2027 https://www.astra-berlin.de/events/2027-05-08-out-of-line-weekender-2027\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14312,
+          "endUTF16": 15003,
+          "sha256": "74d8757f1c0f2d42f9607315b4d5fcec999bb304acc25502c4cdbe0d438a41e9",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.outoflineshop.de/back-catalogue/s/out-of-line-weekender-2027-06-05-08-05-2027-berlin-weekend-ticket.html\">outoflineshop.de</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://link.dice.fm/hf1770f5a0ba\">link.dice.fm</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15497,
+          "endUTF16": 15541,
+          "sha256": "e405c06d7ec69f7d3dc03dd1948bb6973ca52f24999d1aa5745c0badecdd4b34",
+          "html": "<div class=\"gig__description fitvids\"></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 15958,
+          "endUTF16": 16456,
+          "sha256": "b210bf0c9237d65892dfcd9aef9a020969ecc106b160930aeeef5c01d31c41c8",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-07-out-of-line-weekender-2027\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-05-14-lambrini-girls\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0024",
+      "url": "https://www.astra-berlin.de/events/0021-04-23-fun-lovin--criminals",
+      "bodySha256": "9d6e32e0f41c3cfac6ab3928272f0736175c3143d3aa2af682e836c59799ecb9",
+      "card": {
+        "captureId": "0009",
+        "bodySha256": "2b496fca2c76226f071720b9cb261cd9817a62039fc959cac09193bc091434fb",
+        "role": "event",
+        "startUTF16": 10102,
+        "endUTF16": 11202,
+        "sha256": "c21688a30a95c7e77e1fafd35d32848d1ea2f066422b13a5b7f4196ad1dbf64a",
+        "html": "<article class=\"event event--6  event--preview\" data-realdate=\"0021-04-23 19:00:00 +0053\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">23.04.21</div><div class=\"event__date event__date--short\">23.04.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/0021-04-23-fun-lovin--criminals\">FUN LOVIN’ CRIMINALS</a></h1><div class=\"event__subtitle\"></div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9953,
+          "endUTF16": 10415,
+          "sha256": "7031b53bb0872e707a496eea283b737491ad2bf108473072cae6dac37c514f1b",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"FUN LOVIN’ CRIMINALS\",\n    \"startDate\" : \"0021-04-23T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/0021-04-23-fun-lovin--criminals\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10416,
+          "endUTF16": 10823,
+          "sha256": "e525ff6e92cea04c36bb9e34cc92b1a35e36a9fb5f781307b46e329540b05b5e",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2009-04-21-the-whitest-boy-alive\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 10994,
+          "endUTF16": 14009,
+          "sha256": "75421ba176521fa5c2d9ffc8c1184074175b1e025fd5ca0953caf4f641e7393f",
+          "html": "<header class=\"event event--7  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">23.04.21</div><div class=\"event__date event__date--short\">23.04.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/0021-04-23-fun-lovin--criminals\">FUN LOVIN’ CRIMINALS</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/6788/medium_p.jpeg\" alt=\"Medium p\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/0021-04-23-fun-lovin--criminals\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/0021-04-23-fun-lovin--criminals\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=FUN LOVIN’ CRIMINALS&amp;body=https://www.astra-berlin.de/events/0021-04-23-fun-lovin--criminals\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=FUN LOVIN’ CRIMINALS https://www.astra-berlin.de/events/0021-04-23-fun-lovin--criminals\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "detail__description",
+          "startUTF16": 14411,
+          "endUTF16": 15554,
+          "sha256": "69924548be0be7c96c7ab8b5d6e101edd873ce1edbd322bad29202b7460b17a5",
+          "html": "<div class=\"detail__description\"><p>Gefördert von <a href=\"https://soziokultur.neustartkultur.de\">Neustart Kultur</a>, der <a href=\"https://www.initiative-musik.de\">Initiative Musik</a> und der <a href=\"https://www.bundesregierung.de/breg-de/bundesregierung/bundeskanzleramt/staatsministerin-fuer-kultur-und-medien\">Beauftragten der Bundesregierung für Kultur und Medien</a>.</p><p><img src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/redactor_assets/pictures/373/BKM_Neustart_Kultur_Wortmarke_pos_RGB_RZ.jpg\" rel=\"width: 113px; height: 109.986667px;\" style=\"width: 113px; height: 109.986667px;\">    <img src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/redactor_assets/pictures/374/IniMusik_logo_kurz_72dpi_color.jpg\" rel=\"letter-spacing: 0em; width: 171px; height: 100.135135px;\" style=\"letter-spacing: 0em; width: 171px; height: 100.135135px;\">   <img src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/redactor_assets/pictures/375/BKM_2017_Office_Farbe_de_1.jpg\" rel=\"width: 255px; height: 108.932039px;\" style=\"width: 255px; height: 108.932039px;\"></p></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 16246,
+          "endUTF16": 17889,
+          "sha256": "18bef12272bea4f7119337be55eae96ebf710253746d97daba2c5a0b88992edb",
+          "html": "<div class=\"gig__description fitvids\"><p>Fun Lovin’ Criminals’ infectious blend of cinematic hip-hop, rock ‘n’roll, blues-jazz , latin-soul burst onto the New York music scene in 1996 with the release of the worldwide multi-platinum debut album ‘Come Find Yourself’ on EMI Records. Their debut single ‘Scooby Snacks’, famed for sampling Tarantino movies such as Reservoir Dogs and Pulp Fiction, spent 17 weeks on the Billboard chart, quickly achieving gold status in the US.</p><p> The band became an international hit, settling down in the UK, where their multi-platinum debut album ‘Come Find Yourself’ spent an incredible two years in the UK album chart. FLC performed an infamously raucous set on the famous Pyramid main stage at Glastonbury ’99 and the rest - as they say - is history.</p><p>Fun Lovin’ Criminals have released  6 studio albums, 2 cover albums, 1 triple live album and various best of’s. They are putting the finishing touches on their 7th studio album to be released early 2023 to coincide with a world tour.<br>FLC are Europe’s best-loved “cousins from New York”, whip-smart story-tellers in smarter Saville Row suits who, through comically tall tales of living large in the neon metropolis via music, drugs, crime and existential ennui, launched a career in music. <br> </p><p>The bands current lid vocals, bass, keys, horns, harp and programming. <br>Frank Benbini on drums, percussion and vocals. <br>Naim Cortazzi on guitar and vocals.neup -<br>Brian Fast Leiser on lea</p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/hTJ10Smz8pE\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 18531,
+          "endUTF16": 18938,
+          "sha256": "e525ff6e92cea04c36bb9e34cc92b1a35e36a9fb5f781307b46e329540b05b5e",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2009-04-21-the-whitest-boy-alive\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0025",
+      "url": "https://www.astra-berlin.de/events/2009-04-21-the-whitest-boy-alive",
+      "bodySha256": "96f9399ef6c4be6587a8b3321d5a63a29bccc3acbb86789c801ba65f10a78823",
+      "card": {
+        "captureId": "0009",
+        "bodySha256": "2b496fca2c76226f071720b9cb261cd9817a62039fc959cac09193bc091434fb",
+        "role": "event",
+        "startUTF16": 11202,
+        "endUTF16": 12386,
+        "sha256": "e106099ef972f02bc192b2b05c9917483b5c972574973a76a0120403990afc6d",
+        "html": "<article class=\"event event--6 event--has-status  event--preview\" data-realdate=\"2009-04-21 19:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">21.04.09</div><div class=\"event__date event__date--short\">21.04.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2009-04-21-the-whitest-boy-alive\">THE WHITEST BOY ALIVE</a></h1><div class=\"event__subtitle\">Support: THE NEW WINE (N)</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9955,
+          "endUTF16": 10419,
+          "sha256": "0e4a77e4ae4549648600a3081bd520acff1f6a625a01f0a2fd95dbc2597ed90e",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"THE WHITEST BOY ALIVE\",\n    \"startDate\" : \"2009-04-21T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2009-04-21-the-whitest-boy-alive\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10420,
+          "endUTF16": 10919,
+          "sha256": "0ef395f77f696a2b9e2b5d1e982a75fb5e102abbbf00ca03d00c12a1fe3ecbc9",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/0021-04-23-fun-lovin--criminals\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2009-04-22-the-whitest-boy-alive\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11074,
+          "endUTF16": 14240,
+          "sha256": "5183487e0e81cfdba0321a1d61e4941daa0b78196ca34b39033711eb87699bd6",
+          "html": "<header class=\"event event--3 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">21.04.09</div><div class=\"event__date event__date--short\">21.04.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2009-04-21-the-whitest-boy-alive\">THE WHITEST BOY ALIVE</a></h1><div class=\"event__subtitle\">Support: THE NEW WINE (N)</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/3849/medium_5e823a130e2d382123f6088a6736775f.jpg\" alt=\"Medium 5e823a130e2d382123f6088a6736775f\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2009-04-21-the-whitest-boy-alive\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2009-04-21-the-whitest-boy-alive\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=THE WHITEST BOY ALIVE&amp;body=https://www.astra-berlin.de/events/2009-04-21-the-whitest-boy-alive\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=THE WHITEST BOY ALIVE https://www.astra-berlin.de/events/2009-04-21-the-whitest-boy-alive\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14319,
+          "endUTF16": 14777,
+          "sha256": "62561b01b11550857bca67f63b3815aacb093432224d3659a7a4ebcfd49f70dc",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"http://www.astra-berlin.de/\">astra-berlin.de</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15493,
+          "endUTF16": 16648,
+          "sha256": "4daed79d2845e39b16bbca59f605cde322dcfc0a6ec4832aea72c9f3e9a4001d",
+          "html": "<div class=\"gig__description fitvids\">Nachdem das letzte Berlin Konzert im Mai nach wenigen Wochen ausverkauft war, kommen The Whitest Boy Alive am 26.08.2012 zurück nach Berlin!\r\n<br><br>\r\nSeit ihrem Debut mit Dreams (2006) geht der Weg für Erlend Øye, Marcin Oz, Sebastian Maschat und Daniel Nentwig steil nach oben. Mit so leichtfüßigen wie melancholischen, von elektronischer Tanzmusik stark geprägten Popsongs haben The Whitest Boy Alive Clubs und Festivals im Sturm erobert. Auf sehr sympathische Weise - sie lehnen Marken-Branding konsequent ab, gaben zur ersten Platte bis auf eine Ausnahme kein einziges Interview und betreiben seit Anfang an ihre eigene Plattenfirma - schaffte es die Band, ohne große Marketingbudgets die Herzen hunderttausender junger Leute von Europa bis Amerika über Mexico und Australien zu erobern. Ihr Konzept, elektronische Tanzmusik ohne Backups oder Samples in der klassischen Bandbesetzung zu spielen, machte sie zur Band der Stunde und lockt seitdem oft tausende Fans zu den Konzerten (die Releasetour ihres letzten Albums Rules war komplett vorab ausverkauft). Und wer sie jemals live erlebt, der weiß warum. </div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 17331,
+          "endUTF16": 17830,
+          "sha256": "0ef395f77f696a2b9e2b5d1e982a75fb5e102abbbf00ca03d00c12a1fe3ecbc9",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/0021-04-23-fun-lovin--criminals\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2009-04-22-the-whitest-boy-alive\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0026",
+      "url": "https://www.astra-berlin.de/events/2027-09-17-the-chats",
+      "bodySha256": "2d427f40d37fee07e30f0c6a4f65626cf3b992a8b94691610098118070d71082",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 77262,
+        "endUTF16": 78385,
+        "sha256": "c90ae3ad04904ce809e8ee9963903ffc875de62fbae833c62292cd8e09d18245",
+        "html": "<article class=\"event event--1 event--has-new  event--preview\" data-realdate=\"2027-09-17 19:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__new\">New</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">17.09.27</div><div class=\"event__date event__date--short\">17.09.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-09-17-the-chats\">THE CHATS</a></h1><div class=\"event__subtitle\"></div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9931,
+          "endUTF16": 10371,
+          "sha256": "cf601c828ce86dd8bb2e1dec17c4eb854742cabd46ee565c76496a59fc0855fc",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"THE CHATS\",\n    \"startDate\" : \"2027-09-17T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2027-09-17-the-chats\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10372,
+          "endUTF16": 10783,
+          "sha256": "ce1cb8d1d001873948240091e95794b136aedbc50770025a8f359d7c13e5dff0",
+          "html": "<div class=\"show-navigation show-navigation--5\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-07-03-berlin-breakout--2027\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 10965,
+          "endUTF16": 13960,
+          "sha256": "1b373cb2348f91f2de5fc5d0e581f9a5a5ab16f4882fdc77270ab01bebef1fa0",
+          "html": "<header class=\"event event--5 event--has-new  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__new\">New</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Fri</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Friday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">17.09.27</div><div class=\"event__date event__date--short\">17.09.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-09-17-the-chats\">THE CHATS</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13273/medium_TheChats_Feed.png\" alt=\"Medium thechats feed\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2027-09-17-the-chats\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2027-09-17-the-chats\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=THE CHATS&amp;body=https://www.astra-berlin.de/events/2027-09-17-the-chats\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=THE CHATS https://www.astra-berlin.de/events/2027-09-17-the-chats\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14151,
+          "endUTF16": 14649,
+          "sha256": "1871aa94cf108909b309b9cf08af6f9c613bfba728d32c1bedcae733cde9c617",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://landstreicher-konzerte.de/konzerte/the-chats-b-27\">landstreicher-konzerte.de</a></div></div></div>"
+        },
+        {
+          "role": "detail__description",
+          "startUTF16": 14720,
+          "endUTF16": 15027,
+          "sha256": "e8f425e9ada8b7b89a130c9d1eadf2243fc256db7e7f89b6b845d6153c9dca6f",
+          "html": "<div class=\"detail__description detail__description--no-description\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13273/medium_TheChats_Feed.png\" alt=\"Medium thechats feed\" /><div class=\"image__overlay\"></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 16022,
+          "endUTF16": 16214,
+          "sha256": "14b26976797f6e28bdd6ffbcd2a9d5ab698ea5e7854cc096e8f506b1b907dc1b",
+          "html": "<div class=\"gig__description fitvids\"><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/wTNQgiglQEM\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 16684,
+          "endUTF16": 17095,
+          "sha256": "ce1cb8d1d001873948240091e95794b136aedbc50770025a8f359d7c13e5dff0",
+          "html": "<div class=\"show-navigation show-navigation--5\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-07-03-berlin-breakout--2027\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0027",
+      "url": "https://www.astra-berlin.de/events/2026-11-02-40-years-of-fuckin--up---movie-screening",
+      "bodySha256": "2989c09beb8a23176cf0651839943efd246ea73ccc54121b6bda3f2eb69b1c41",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 18694,
+        "endUTF16": 19807,
+        "sha256": "f9b1994aca68cc89e2255515269f433627b48e095bef4ef83ae4aee7fc33f049",
+        "html": "<article class=\"event event--highlighted event--3  event--preview\" data-realdate=\"2026-11-02 18:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Mon</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Monday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">02.11.26</div><div class=\"event__date event__date--short\">02.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Movie event</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-02-40-years-of-fuckin--up---movie-screening\">40 YEARS OF FUCKIN’ UP - Movie Screening</a></h1><div class=\"event__subtitle\">a Film by NOFX\r<br>+ Q&amp;A w/ El Hefe, Uli Sailor Punkrock Piano live, DJ Chris Kotze</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9994,
+          "endUTF16": 10476,
+          "sha256": "d69ae4ded7a37f184967840a520397e2ccb7c10416ac3b9fc20d719645e147a0",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"VisualArtsEvent\",\n    \"name\": \"40 YEARS OF FUCKIN’ UP - Movie Screening\",\n    \"startDate\" : \"\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-11-02-40-years-of-fuckin--up---movie-screening\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10477,
+          "endUTF16": 10988,
+          "sha256": "0766283594d1e3ea840a948bfdc7b83fb545277ee32ffdcb22f7d9cd0c1413e7",
+          "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-01-the-bones-murphy-s-law\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-04-brian-fallon---the-painkillers\">Next</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11160,
+          "endUTF16": 14300,
+          "sha256": "17575c29905e6495503f240b1fdad58fd9d34e32069427021c9426a924d3f2bd",
+          "html": "<header class=\"event event--11  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Mon</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Monday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">02.11.26</div><div class=\"event__date event__date--short\">02.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Movie event</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-02-40-years-of-fuckin--up---movie-screening\">40 YEARS OF FUCKIN’ UP - Movie Screening</a></h1><div class=\"event__subtitle\">a Film by NOFX\r<br>+ Q&amp;A w/ El Hefe, Uli Sailor Punkrock Piano live, DJ Chris Kotze</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/2019/medium_NOFX-IG.jpg\" alt=\"Medium nofx ig\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-11-02-40-years-of-fuckin--up---movie-screening\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-11-02-40-years-of-fuckin--up---movie-screening\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=40 YEARS OF FUCKIN’ UP - Movie Screening&amp;body=https://www.astra-berlin.de/events/2026-11-02-40-years-of-fuckin--up---movie-screening\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=40 YEARS OF FUCKIN’ UP - Movie Screening https://www.astra-berlin.de/events/2026-11-02-40-years-of-fuckin--up---movie-screening\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14525,
+          "endUTF16": 15605,
+          "sha256": "4c3b39fc4148919436a373b5dd7014346566f91e335ca246a77d5a85e0d9402d",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.36-tickets.de/produkte/1090-tickets-40-years-of-fuckin-up-movie-screening-astra-kulturhaus-berlin-am-02-11-2026\">36-tickets.de</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://link.dice.fm/Redc2bf38332\">link.dice.fm</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.eventim.de/event/40-years-of-fuckin-up-movie-screening-astra-kulturhaus-22147746/\">eventim.de</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://coretexrecords.com/NOFX-Movie-40-Years-Of-Fuckin-Up-02112026\">coretexrecords.com</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 16032,
+          "endUTF16": 16466,
+          "sha256": "9c499dec9282e7cf6de10e479eaa396565c0bef82bb4207fce71ca579d0e6b6f",
+          "html": "<div class=\"gig__description fitvids\"><p>This is gonna be a very special screening of the infamous NOFX documentary. Guitarist EL HEFE will answer questions before and after the movie. ULI SAILOR PUNKROCK PIANO is gonna play live, this time with an extra dose NOFX songs. CHRIS KOTZE will deejay around that and we offer seat service for drinks during the movie. There might be popcorn too. Don’t sleep, tickets are limited!</p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 16870,
+          "endUTF16": 17381,
+          "sha256": "0766283594d1e3ea840a948bfdc7b83fb545277ee32ffdcb22f7d9cd0c1413e7",
+          "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-01-the-bones-murphy-s-law\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-04-brian-fallon---the-painkillers\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0028",
+      "url": "https://www.astra-berlin.de/events/2026-11-25-wasia-project",
+      "bodySha256": "fd4e3c863e83243d69956175efb07842851eb301c540752cd39e838b22365c51",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 33702,
+        "endUTF16": 34959,
+        "sha256": "b08133e5a610dea8fec29e464d914f3a58542b641eae3d2944c3e861d86af729",
+        "html": "<article class=\"event event--3 event--has-status  event--preview\" data-realdate=\"2026-11-25 19:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__status\">new venue</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">25.11.26</div><div class=\"event__date event__date--short\">25.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-25-wasia-project\">WASIA PROJECT</a></h1><div class=\"event__subtitle\">+ Support: LUMI\r<br>\r<br>RUNTERVERLEGT INS COLUMBIA THEATER. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!</div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9940,
+          "endUTF16": 10388,
+          "sha256": "1b6b5fcc1552132fb74a8524b11b588fc3b212a26fa5eebf0ef847a77ea35219",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"WASIA PROJECT\",\n    \"startDate\" : \"2026-11-25T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-11-25-wasia-project\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10389,
+          "endUTF16": 10873,
+          "sha256": "7b46cbfadc809cf6d7af3ac4985996c3e48e4d47766822074a18e79a061e0d2d",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-24-erra---currents\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-27-muna\">Nächstes</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11036,
+          "endUTF16": 14202,
+          "sha256": "d4c2b2fe7cb2f87eab242365a8ba3ca1b158926f56b344a95377d38f50a3ceb5",
+          "html": "<header class=\"event event--7 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">Verlegt</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Mi</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Mittwoch</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">25.11.26</div><div class=\"event__date event__date--short\">25.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Einlass</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Konzert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-25-wasia-project\">WASIA PROJECT</a></h1><div class=\"event__subtitle\">+ Support: LUMI\r<br>\r<br>RUNTERVERLEGT INS COLUMBIA THEATER. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/8195/medium_wasia-project-berlin.jpg\" alt=\"Medium wasia project berlin\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Teilen</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-11-25-wasia-project\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-11-25-wasia-project\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=WASIA PROJECT&amp;body=https://www.astra-berlin.de/events/2026-11-25-wasia-project\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=WASIA PROJECT https://www.astra-berlin.de/events/2026-11-25-wasia-project\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 14526,
+          "endUTF16": 15026,
+          "sha256": "7dde7ebbf0082b324aa3eabdfafb11700a3d8bfb02cbf769c5549c48cff60292",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.eventim.de/noapp/event/wasia-project-astra-kulturhaus-21761723\">eventim.de</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15975,
+          "endUTF16": 17603,
+          "sha256": "7befa50fdd92364441e9e346385b2fff4995f9370ecbca56ed2ede82ba97cfd2",
+          "html": "<div class=\"gig__description fitvids\"><p>Wasia Project chart a new hinterland on debut album, ‘Nocturne’, out this summer via AWAL. Sibling duo – Olivia Hardy and Will Gao – turn coming-of-age angst into catharsis, fashioning a kinetic journey steeped in the lore of the night; the heady introspection of twilight hours, and the euphoric embrace of the dancefloor where bodies commune and coexist. Across 12 tracks, Wasia Project alchemize their classical training with the friction and frisson of club-adjacent dance music, cinematic piano-pop balladry, modern soul and shades of electronica. If one stock image of the auditory journey is evoked, it’s that of a white lily blooming in a moonlit urban space surrounded by silhouettes captured through slow shutter speed.</p><p><br>‘Nocturne’ is the voice of youth, the voice of now. An album that is intrinsically fresh and relevant, a presentation of Wasia Project’s experiences, both unique and universal, for audiences of all ages to relate to and reflect on. An eerily prescient take on the lost years during and after COVID, the album examines the residual effects of distance and isolation on a perennially-online generation of young adults suspended in time. In keeping with the interior and exterior night-time spaces Will and Olivia were occupying as they entered their twenties, the pair lower the pH of their sound, eschewing the lightness of their early inventions for a darker, grittier, more narcotic brew.</p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/bR2ChjJeZ8s\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 19179,
+          "endUTF16": 19663,
+          "sha256": "7b46cbfadc809cf6d7af3ac4985996c3e48e4d47766822074a18e79a061e0d2d",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-24-erra---currents\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-27-muna\">Nächstes</a></div></div>"
+        }
+      ]
+    },
+    {
+      "captureId": "0029",
+      "url": "https://www.astra-berlin.de/events/2027-07-03-berlin-breakout--2027",
+      "bodySha256": "c89614acd5337f9b52c669b4ddd5d54c09acc270a8aadcf7cfd0f5cca75dfb13",
+      "card": {
+        "captureId": "0001",
+        "bodySha256": "a6525d2439824292f517f77200025fda5adfcd28ef792111f18498034ddc79b2",
+        "role": "event",
+        "startUTF16": 76427,
+        "endUTF16": 77262,
+        "sha256": "c57cdf89e8803fb2ccba9827286652e2f2b22603746c5f4952c11ca8f540e476",
+        "html": "<article class=\"event event--11  event--preview\" data-realdate=\"2027-07-03 06:01:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">03.07.27</div><div class=\"event__date event__date--short\">03.07.</div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Festival</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-07-03-berlin-breakout--2027\">BERLIN BREAKOUT! 2027</a></h1><div class=\"event__subtitle\"></div></div></article>"
+      },
+      "fragments": [
+        {
+          "role": "jsonLd",
+          "startUTF16": 9957,
+          "endUTF16": 10386,
+          "sha256": "b39d353e50a775d84a143eb52104994d33b87d5659d19b22d3ba6d4a85aedf4b",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"BERLIN BREAKOUT! 2027\",\n    \"startDate\" : \"\",\n    \"url\" : \"https://www.astra-berlin.de/events/2027-07-03-berlin-breakout--2027\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 10387,
+          "endUTF16": 10870,
+          "sha256": "78e1dbac159ba8340094f32eb8cb75f27257f95cdc0a58e1b02edbf186d86595",
+          "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-28-brakence\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-09-17-the-chats\">Nächstes</a></div></div>"
+        },
+        {
+          "role": "event",
+          "startUTF16": 11026,
+          "endUTF16": 13787,
+          "sha256": "a3870bf7130c4cf3779ae6cc6a3f61c7e0e088ce282eaf9acdea17a9668f3b7c",
+          "html": "<header class=\"event event--11  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sa</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Samstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">03.07.27</div><div class=\"event__date event__date--short\">03.07.</div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Festival</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2027-07-03-berlin-breakout--2027\">BERLIN BREAKOUT! 2027</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/2009/medium_image.jpg\" alt=\"Medium image\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Teilen</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2027-07-03-berlin-breakout--2027\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2027-07-03-berlin-breakout--2027\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=BERLIN BREAKOUT! 2027&amp;body=https://www.astra-berlin.de/events/2027-07-03-berlin-breakout--2027\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=BERLIN BREAKOUT! 2027 https://www.astra-berlin.de/events/2027-07-03-berlin-breakout--2027\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "purchase-options",
+          "startUTF16": 13978,
+          "endUTF16": 14461,
+          "sha256": "6463f738098b72944b336acfc5c034e6112f64fe9f1148197f57216d754ed203",
+          "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://tickets.loft.de/event/berlin-breakout-o8508z\">tickets.loft.de</a></div></div></div>"
+        },
+        {
+          "role": "gig__description",
+          "startUTF16": 15124,
+          "endUTF16": 15168,
+          "sha256": "e405c06d7ec69f7d3dc03dd1948bb6973ca52f24999d1aa5745c0badecdd4b34",
+          "html": "<div class=\"gig__description fitvids\"></div>"
+        },
+        {
+          "role": "show-navigation",
+          "startUTF16": 15561,
+          "endUTF16": 16044,
+          "sha256": "78e1dbac159ba8340094f32eb8cb75f27257f95cdc0a58e1b02edbf186d86595",
+          "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2027-05-28-brakence\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2027-09-17-the-chats\">Nächstes</a></div></div>"
+        }
+      ]
+    }
+  ]
+}

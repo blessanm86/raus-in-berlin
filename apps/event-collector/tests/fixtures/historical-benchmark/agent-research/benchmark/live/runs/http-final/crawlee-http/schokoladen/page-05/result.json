@@ -1,0 +1,33 @@
+{
+  "status_code": 200,
+  "final_url": "https://www.schokoladen-mitte.de/?page=5",
+  "success": true,
+  "html_mode": "original server HTTP response; no JavaScript execution or browser rendering",
+  "seconds": 0.662,
+  "engine": "crawlee-http",
+  "requested_url": "https://www.schokoladen-mitte.de/?page=5",
+  "link_count": 61,
+  "rendered_html_bytes": 61364,
+  "session_scope": "this CLI process only; no persisted browser profile",
+  "navigation_js_supplied": false,
+  "wait_for": null,
+  "network": {
+    "request_count": 1,
+    "response_count": 1,
+    "failed_requests": [],
+    "http_failures": [],
+    "main_document_responses": [
+      {
+        "url": "https://www.schokoladen-mitte.de/?page=5",
+        "status": 200
+      }
+    ],
+    "same_site_json_responses": [],
+    "capture_limits": {
+      "json_count": 50,
+      "body_bytes": 2000000,
+      "total_json_bytes": 10000000
+    },
+    "request_count_scope": "logical HTTP strategy requests; redirect hops are not individually observed"
+  }
+}

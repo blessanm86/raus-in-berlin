@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T05:47:00.144535+00:00",
+  "title": "Design System: Was geht Berlin \u2014 Programme experiment",
+  "extensions": {
+    "colorMeta": {
+      "cold-cloud": {
+        "role": "neutral",
+        "displayName": "Cold Cloud",
+        "canonical": "#edf2f6",
+        "tonalRamp": [
+          "oklch(15% 0.0054 240)",
+          "oklch(26% 0.0117 240)",
+          "oklch(38% 0.0162 240)",
+          "oklch(50% 0.018 240)",
+          "oklch(62% 0.018 240)",
+          "oklch(74% 0.0162 240)",
+          "oklch(86% 0.0117 240)",
+          "oklch(95% 0.0045 240)"
+        ]
+      },
+      "dusty-blue": {
+        "role": "secondary",
+        "displayName": "Dusty Blue",
+        "canonical": "#cfdfec",
+        "tonalRamp": [
+          "oklch(15% 0.012 240)",
+          "oklch(26% 0.026 240)",
+          "oklch(38% 0.036 240)",
+          "oklch(50% 0.04 240)",
+          "oklch(62% 0.04 240)",
+          "oklch(74% 0.036 240)",
+          "oklch(86% 0.026 240)",
+          "oklch(95% 0.01 240)"
+        ]
+      },
+      "navy-ink": {
+        "role": "primary",
+        "displayName": "Navy Ink",
+        "canonical": "#213b53",
+        "tonalRamp": [
+          "oklch(15% 0.021 245)",
+          "oklch(26% 0.0455 245)",
+          "oklch(38% 0.063 245)",
+          "oklch(50% 0.07 245)",
+          "oklch(62% 0.07 245)",
+          "oklch(74% 0.063 245)",
+          "oklch(86% 0.0455 245)",
+          "oklch(95% 0.0175 245)"
+        ]
+      },
+      "muted-navy": {
+        "role": "neutral",
+        "displayName": "Muted Navy",
+        "canonical": "#496176",
+        "tonalRamp": [
+          "oklch(15% 0.012 245)",
+          "oklch(26% 0.026 245)",
+          "oklch(38% 0.036 245)",
+          "oklch(50% 0.04 245)",
+          "oklch(62% 0.04 245)",
+          "oklch(74% 0.036 245)",
+          "oklch(86% 0.026 245)",
+          "oklch(95% 0.01 245)"
+        ]
+      },
+      "divider-blue": {
+        "role": "neutral",
+        "displayName": "Divider Blue",
+        "canonical": "#b7cad9",
+        "tonalRamp": [
+          "oklch(15% 0.0105 240)",
+          "oklch(26% 0.0228 240)",
+          "oklch(38% 0.0315 240)",
+          "oklch(50% 0.035 240)",
+          "oklch(62% 0.035 240)",
+          "oklch(74% 0.0315 240)",
+          "oklch(86% 0.0228 240)",
+          "oklch(95% 0.0088 240)"
+        ]
+      },
+      "selected-lime": {
+        "role": "primary",
+        "displayName": "Selected Lime",
+        "canonical": "#e2f99a",
+        "tonalRamp": [
+          "oklch(15% 0.036 120)",
+          "oklch(26% 0.078 120)",
+          "oklch(38% 0.108 120)",
+          "oklch(50% 0.12 120)",
+          "oklch(62% 0.12 120)",
+          "oklch(74% 0.108 120)",
+          "oklch(86% 0.078 120)",
+          "oklch(95% 0.03 120)"
+        ]
+      },
+      "control-cloud": {
+        "role": "neutral",
+        "displayName": "Control Cloud",
+        "canonical": "#f7fafc",
+        "tonalRamp": [
+          "oklch(15% 0.003 240)",
+          "oklch(26% 0.0065 240)",
+          "oklch(38% 0.009 240)",
+          "oklch(50% 0.01 240)",
+          "oklch(62% 0.01 240)",
+          "oklch(74% 0.009 240)",
+          "oklch(86% 0.0065 240)",
+          "oklch(95% 0.0025 240)"
+        ]
+      },
+      "hover-cloud": {
+        "role": "neutral",
+        "displayName": "Hover Cloud",
+        "canonical": "#e7eff5",
+        "tonalRamp": [
+          "oklch(15% 0.0066 240)",
+          "oklch(26% 0.0143 240)",
+          "oklch(38% 0.0198 240)",
+          "oklch(50% 0.022 240)",
+          "oklch(62% 0.022 240)",
+          "oklch(74% 0.0198 240)",
+          "oklch(86% 0.0143 240)",
+          "oklch(95% 0.0055 240)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Fluid task heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Event names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Programme base text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Period choices."
+      },
+      "calendar": {
+        "displayName": "Calendar",
+        "purpose": "Desktop shared day number."
+      }
+    },
+    "shadows": [
+      {
+        "name": "selected-inset",
+        "value": "inset 0 0 0 1px #213b53",
+        "purpose": "Checked-radio state stroke; no elevation."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "950px"
+      },
+      {
+        "name": "mobile",
+        "value": "650px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Period choice",
+      "kind": "chip",
+      "description": "Native period radio with lime checked state.",
+      "html": "<label class=\"ds-choice\"><input type=\"radio\" name=\"ds-period\" checked><span>All dates</span></label>",
+      "css": ".ds-choice{display:inline-flex;position:relative;cursor:pointer;font-family:'Figtree Variable',sans-serif;color:#213b53;}.ds-choice input{position:absolute;opacity:0;width:1px;height:1px}.ds-choice span{display:block;background:#f7fafc;font-size:14px;font-weight:600;padding:10px 14px;border-radius:7px;min-height:42px;box-sizing:border-box}.ds-choice input:checked+span{background:#e2f99a;box-shadow:inset 0 0 0 1px #213b53}.ds-choice:hover span{background:#e7eff5}.ds-choice:hover input:checked+span{background:#e2f99a}.ds-choice input:focus-visible+span{outline:3px solid #213b53;outline-offset:3px}",
+      "refersTo": "period-choice"
+    },
+    {
+      "name": "Genre choice",
+      "kind": "chip",
+      "description": "Compact native genre radio.",
+      "html": "<label class=\"ds-choice ds-genre\"><input type=\"radio\" name=\"ds-genre\"><span>Comedy</span></label>",
+      "css": ".ds-choice{display:inline-flex;position:relative;cursor:pointer;font-family:'Figtree Variable',sans-serif;color:#213b53;}.ds-choice input{position:absolute;opacity:0;width:1px;height:1px}.ds-choice span{display:block;background:#f7fafc;font-size:14px;font-weight:600;padding:10px 14px;border-radius:7px;min-height:42px;box-sizing:border-box}.ds-choice input:checked+span{background:#e2f99a;box-shadow:inset 0 0 0 1px #213b53}.ds-choice:hover span{background:#e7eff5}.ds-choice:hover input:checked+span{background:#e2f99a}.ds-choice input:focus-visible+span{outline:3px solid #213b53;outline-offset:3px}.ds-genre span{background:transparent;padding:8px 10px;min-height:38px;font-size:13px}"
+    },
+    {
+      "name": "Choose date",
+      "kind": "button",
+      "description": "The explicit unchosen-date action.",
+      "html": "<button class=\"ds-date-action\" type=\"button\">Choose date</button>",
+      "css": ".ds-date-action{font-family:'Figtree Variable',sans-serif;color:#213b53;min-height:42px;padding:8px 14px;background:transparent;border:1px solid #496176;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer}.ds-date-action:hover{background:#e7eff5}.ds-date-action:focus-visible{outline:3px solid #213b53;outline-offset:4px;}",
+      "refersTo": "choose-date"
+    },
+    {
+      "name": "Specific date",
+      "kind": "input",
+      "description": "Populated native date field after intentional activation.",
+      "html": "<label class=\"ds-date\">Specific date<input type=\"date\" value=\"2026-10-30\" aria-label=\"Specific date\"></label>",
+      "css": ".ds-date{font-family:'Figtree Variable',sans-serif;color:#213b53;display:flex;align-items:center;gap:10px;font-size:13px}.ds-date input{width:152px;min-height:42px;padding:7px;border:1px solid #496176;border-radius:6px;background:transparent;color:#213b53;font:inherit;color-scheme:light;box-sizing:border-box}.ds-date input:focus-visible{outline:3px solid #213b53;outline-offset:4px;}",
+      "refersTo": "date-input"
+    },
+    {
+      "name": "Recovery action",
+      "kind": "button",
+      "description": "Reset action within the empty state.",
+      "html": "<button type=\"button\" class=\"ds-recover\">Show all events</button>",
+      "css": ".ds-recover{font-family:'Figtree Variable',sans-serif;color:#213b53;background:#213b53;color:#edf2f6;border:0;padding:12px 18px;border-radius:6px;font-size:16px;font-weight:600;cursor:pointer}.ds-recover:focus-visible{outline:3px solid #213b53;outline-offset:4px;}",
+      "refersTo": "recovery-button"
+    },
+    {
+      "name": "Wordmark navigation",
+      "kind": "nav",
+      "description": "Two-line experimental route identity.",
+      "html": "<a class=\"ds-wordmark\" href=\"/experiments/impeccable/\" aria-label=\"Was geht, Berlin? Home\">was geht,<br>berlin<span>?</span></a>",
+      "css": ".ds-wordmark{font-family:'Figtree Variable',sans-serif;color:#213b53;display:inline-block;font-size:32px;font-weight:850;line-height:.88;letter-spacing:-.04em;text-decoration:none}.ds-wordmark span{color:#496176}.ds-wordmark:focus-visible{outline:3px solid #213b53;outline-offset:4px;}"
+    },
+    {
+      "name": "Shared calendar rows",
+      "kind": "custom",
+      "description": "One date block introduces aligned event rows. Sample words illustrate structure only.",
+      "html": "<section class=\"ds-day\"><h2 class=\"ds-calendar\"><span>Friday</span><b>30</b><small>October 2026</small></h2><ul class=\"ds-list\"><li class=\"ds-event\"><div><span class=\"ds-genre-label\">Comedy</span><h3>Sample event</h3></div><p>Sample venue</p><time>20:00</time></li></ul></section>",
+      "css": ".ds-day{font-family:'Figtree Variable',sans-serif;color:#213b53;display:grid;grid-template-columns:148px minmax(0,1fr);gap:24px;border-top:1px solid #b7cad9;padding:22px 0}.ds-calendar{margin:0;display:flex;flex-direction:column;font-size:14px;font-weight:700}.ds-calendar b{font-size:64px;font-weight:550;line-height:1.12;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.ds-calendar small{font-size:12px;color:#496176;font-weight:500}.ds-list{margin:0;padding:0;list-style:none}.ds-event{display:grid;grid-template-columns:minmax(0,1fr) 145px 54px;gap:20px;align-items:center}.ds-genre-label{font-size:11px;color:#496176}.ds-event h3{font-size:21px;font-weight:650;line-height:1.25;letter-spacing:-.02em;margin:3px 0 0;overflow-wrap:anywhere}.ds-event p{font-size:14px;color:#496176;margin:0;overflow-wrap:anywhere}.ds-event time{font-size:16px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums}@media(max-width:650px){.ds-day{display:block;padding:18px 0 12px}.ds-calendar{flex-direction:row;gap:7px;align-items:baseline;margin-bottom:18px}.ds-calendar b{font-size:20px;line-height:1;letter-spacing:-.02em}.ds-event{grid-template-columns:minmax(0,1fr) 48px;gap:4px 16px}.ds-event h3{font-size:19px}.ds-event p{grid-column:1;grid-row:2;font-size:13px}.ds-event time{grid-column:2;grid-row:1/3;font-size:15px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The neighbourhood cultural-centre programme",
+    "overview": "This is a disposable visual experiment scoped to `/experiments/impeccable/`, not the adopted identity of the application. Its cold cloud ground, dusty blue controls and navy typography make a shared local programme easy to scan. Pale lime communicates selection rather than promotion.\n\nA single signature, the shared calendar block, introduces each date\u2019s aligned event rows. The surface supports operating a list: choose a period or date, choose a genre, compare names, venues and showtimes. The grounded direction is candidate 4, recorded as `seed:57b7fa1e77b833cd`; its visual authority is the brief and implemented source, not an image comp.",
+    "keyCharacteristics": [
+      "Date-grouped rows with aligned showtimes.",
+      "Flat colour fields and fine dividers.",
+      "Local Figtree Variable and clear native controls.",
+      "Initial HTML and small progressive filtering."
+    ],
+    "rules": [
+      {
+        "name": "The Selection Rule",
+        "body": "Reserve pale lime for checked choices and text selection; maintain navy text on it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shared Date Rule",
+        "body": "Give each day one calendar heading; retain a visible right-hand time when venue text moves beneath the name.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Programme Rule",
+        "body": "Use colour fields and fine rules for grouping; the selected inset stroke denotes state rather than elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** preserve date grouping and tabular date/time numerals.",
+      "**Do** keep navy keyboard outlines visible on controls.",
+      "**Do** keep the unchosen date state explicit and restore it on period changes and reset.",
+      "**Do** keep this experimental system within its route and documentation boundary."
+    ],
+    "donts": [
+      "**Don't** treat a browser\u2019s empty native-date presentation as an applied date.",
+      "**Don't** hide the initial event catalogue behind client hydration.",
+      "**Don't** turn this experiment into the application-wide brand without a separate decision."
+    ]
+  }
+}

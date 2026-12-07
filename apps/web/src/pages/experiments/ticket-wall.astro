@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EventPage } from '../../components/EventPage';
+import { loadMockEvents } from '../../lib/load-mock-events';
+
+const catalogue = loadMockEvents();
+---
+
+<BaseLayout
+  title="Raus in Berlin — Ticket Wall preview"
+  description="An image-free Berlin event listing preview, rendered from illustrative mock data."
+>
+  <EventPage catalogue={catalogue} />
+</BaseLayout>

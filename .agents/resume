@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+# Setup-time profile contents are not retained when Amp activates a snapshot.
+# Scope mise activation to this clone and its linked ticket worktrees.
+profile="$HOME/.bash_profile"
+marker='# Raus in Berlin orb toolchain'
+if ! grep -Fqx "$marker" "$profile" 2>/dev/null; then
+  common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
+  {
+    printf '\n%s\n' "$marker"
+    printf 'if [[ $(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) == %q ]]; then\n' "$common_dir"
+    printf '  export PATH=%q:$PATH\n' "$HOME/.local/bin"
+    cat <<'EOF'
+  if [[ -z ${RAUS_ORB_MISE_ACTIVATING:-} ]] && mise_env=$(RAUS_ORB_MISE_ACTIVATING=1 mise env --shell bash); then
+    eval "$mise_env"
+  fi
+  unset mise_env
+fi
+EOF
+  } >> "$profile"
+fi
+
+sudo systemctl start docker.socket
+# Repair an already-listening socket created before the setup override was installed.
+if [[ ! -O /var/run/docker.sock ]]; then
+  sudo chown "$(id -u)" /var/run/docker.sock
+fi
+sudo systemctl start docker.service

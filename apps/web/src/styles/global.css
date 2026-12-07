@@ -1,0 +1,13 @@
+@import 'tailwindcss';
+
+/* Retained utility aliases for archived Ticket Wall stories. */
+@theme inline {
+  --color-paper: var(--tw-paper);
+  --color-ink: var(--tw-ink);
+  --color-coral: var(--tw-coral);
+  --color-butter: var(--tw-butter);
+  --color-rose: var(--tw-rose);
+  --color-lavender: var(--tw-lavender);
+  --font-display: var(--tw-display-font);
+  --font-body: var(--tw-body-font);
+}

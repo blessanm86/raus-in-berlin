@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerId": "provider:kantine-am-berghain",
+      "packages": [
+        {
+          "slug": "kantine-am-berghain",
+          "version": "kantine-am-berghain-programme-v1",
+          "bundleHash": "04426c80260f40c44c58ba2a43591e52a1fdc54a1569de5dd2f4373ea36a3b2c",
+          "promotionHash": "ac7396152202b860a123664250b4e89df0809a06696153cb3360da2273fbab04",
+          "replayEvidenceHash": "38133c4b10698bcc03dd7c5d26fa525d87cf0dc54a7b0025d8896839d5273ae4"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "kantine-am-berghain",
+          "version": "kantine-am-berghain-programme-v2",
+          "bundleHash": "45e9c60b643dd04804332c729d0d70ae044bb8eb505c3a4b3710fccb4b2aef56",
+          "promotionHash": "6b1cd74660df995e18f4853e8944de8ac1076568b57bc6e4f7649c4f73c47668",
+          "replayEvidenceHash": "768208d478e85262aaca2cdb0a9f9f7b4db42571da3d23053d65d2b9143c5b51",
+          "replacesPromotionHash": "ac7396152202b860a123664250b4e89df0809a06696153cb3360da2273fbab04"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "kantine-am-berghain",
+          "version": "kantine-am-berghain-programme-v3",
+          "bundleHash": "092a47e38133c719c2d2adcbdae62dd58e0c9da578241949b10695891de27854",
+          "promotionHash": "b879ff02a24dd5554c687a998fad41dcdfde53a6ee5a7e6f9e9dbdaee28e34fa",
+          "replayEvidenceHash": "0912c9db0dd0f75bb8a17a2b682a96f983b3e4ee49704fa7c4da19caa2dd8528",
+          "replacesPromotionHash": "6b1cd74660df995e18f4853e8944de8ac1076568b57bc6e4f7649c4f73c47668"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "kantine-am-berghain",
+          "version": "kantine-am-berghain-programme-v4",
+          "bundleHash": "fe8f531e4c97938dee35633165a526e638688ab601496fed9d1bfec23517c904",
+          "promotionHash": "5f494555f3369ae490048905e05741d3bd88819b60a9a1295894467dd16d5dae",
+          "replayEvidenceHash": "33c47c9e64f05271ed8d57f44780b9dce02ca7cee796742b7f132970d6d855b6",
+          "replacesPromotionHash": "b879ff02a24dd5554c687a998fad41dcdfde53a6ee5a7e6f9e9dbdaee28e34fa"
+        }
+      ]
+    }
+  ]
+}

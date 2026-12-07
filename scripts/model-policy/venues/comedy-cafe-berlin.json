@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["comedy-cafe-berlin"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/comedy-cafe-berlin/adapter.ts",
+          "sourceHash": "4a6e71b05a72473fccdd7373e26d70ac8e6df2f055b87a4028a1cd8285dd3a51"
+        },
+        {
+          "path": "apps/event-collector/src/venues/comedy-cafe-berlin/normalize.ts",
+          "sourceHash": "19d44085d8ff89649da31995bf9b864bd374d5e52567ec759339a24ed5c9c76f"
+        }
+      ],
+      "replayTest": "tests/comedy-cafe-berlin-adapter.test.ts",
+      "replayFixture": "tests/fixtures/comedy-cafe-berlin-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["comedy-cafe-berlin"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/comedy-cafe-berlin/adapter.ts",
+          "sourceHash": "e002abc970482a056b4bdf217258bf6fc7eb93b2ba0daa7f9cfdb9022ee57622"
+        },
+        {
+          "path": "apps/event-collector/src/venues/comedy-cafe-berlin/normalize.ts",
+          "sourceHash": "7ff424a8e1dac3865997c8a39a973898c33da35677dbe5516291595f4184ae87"
+        }
+      ],
+      "replayTest": "tests/comedy-cafe-berlin-adapter.test.ts",
+      "replayFixture": "tests/fixtures/comedy-cafe-berlin-audit/missing-title.json"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  themeColor?: string;
+  lightThemeColor?: string;
+  canonicalUrl?: URL;
+  indexable?: boolean;
+  socialImage?: URL;
+  releaseSha?: string;
+}
+const {
+  title,
+  description,
+  themeColor = '#f0e9df',
+  lightThemeColor,
+  canonicalUrl,
+  indexable = false,
+  socialImage,
+  releaseSha,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {releaseSha && <meta name="release-sha" content={releaseSha} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && (
+      <>
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:url" content={canonicalUrl} />
+      </>
+    )}
+    <meta property="og:site_name" content="Raus in Berlin" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && (
+      <>
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Raus in Berlin. Make plans. Go out." />
+        <meta name="twitter:image" content={socialImage} />
+        <meta name="twitter:image:alt" content="Raus in Berlin. Make plans. Go out." />
+      </>
+    )}
+    <meta
+      name="robots"
+      content={indexable ? 'index,follow,max-image-preview:large' : 'noindex,follow'}
+    />
+    {lightThemeColor ? (
+      <>
+        <meta name="color-scheme" content="dark light" />
+        <meta name="theme-color" content={themeColor} media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content={lightThemeColor} media="(prefers-color-scheme: light)" />
+      </>
+    ) : (
+      <meta name="theme-color" content={themeColor} />
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

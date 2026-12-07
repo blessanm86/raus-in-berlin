@@ -1,0 +1,58 @@
+{
+  "kind": "notice",
+  "title": "Mixed programme",
+  "description": null,
+  "schedule": {
+    "show": null,
+    "doors": null,
+    "end": null,
+    "rawDateText": "Termin folgt"
+  },
+  "locationIds": [
+    "location:hall",
+    "location:studio"
+  ],
+  "lifecycle": "postponed",
+  "availability": "unknown",
+  "sourceLabels": [
+    {
+      "field": "category",
+      "value": "Workshop"
+    }
+  ],
+  "notices": [
+    {
+      "kind": "postponement",
+      "text": "New date to be announced",
+      "priorSchedule": {
+        "show": {
+          "localDate": "2026-10-25",
+          "localTime": null,
+          "timezone": "Europe/Berlin",
+          "resolution": "date_only",
+          "instant": null,
+          "offset": null,
+          "rawText": "25.10.2026",
+          "interpretation": "Explicit date; no show time published"
+        },
+        "doors": null,
+        "end": null,
+        "rawDateText": "25.10.2026"
+      },
+      "priorLocationIds": [
+        "location:hall"
+      ],
+      "replacementOccurrenceId": null,
+      "evidence": [
+        {
+          "sourceId": "source:programme",
+          "runId": "run:fixture",
+          "url": "https://example.invalid/programme?eventdate_id=42",
+          "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "$.events[0]",
+          "excerpt": "Workshop \u2014 Termin folgt"
+        }
+      ]
+    }
+  ]
+}

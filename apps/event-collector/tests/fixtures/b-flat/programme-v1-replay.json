@@ -1,0 +1,2133 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:b-flat-programme",
+      "runId": "run:b-flat-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-09"
+      },
+      "referenceTime": "2026-12-06T21:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T21:15:00.000Z",
+          "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+          "body": "{\"calendarView\":false,\"collection\":{\"fullUrl\":\"/events\",\"id\":\"65ad16a1faeae1144c96f95a\",\"pageSize\":30,\"typeName\":\"events-stacked\"},\"empty\":false,\"emptyFolder\":false,\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1791922002591,\"nextPageUrl\":\"/events?offset=1791922002591\",\"pageSize\":30},\"past\":[{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg\",\"id\":\"6aef8ffdd94eb12ad9acbad5\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085051181,\"recordTypeLabel\":\"event\",\"startDate\":1796587200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"MY SPANISH HEART – Drei Jahre Flamenco-Jazz\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/5xxaa8thhyalb2r-ccpst-c4lzr-jdm2x-xcp6k-gm8fb-me6ew-flc42-tz36r-bteff-geh48-2bzt3-883yz-rxyax-a7zmk-tnypb-py8ts-ezypj-5mzps-6k6hp-xh2s6-h6lzr-d5p2y-dlmke-a4rt2-ss3p5-j74lr-5cl5s\",\"id\":\"6ace8ae4c43ba9241e876f1c\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1791922002591,\"recordTypeLabel\":\"event\",\"startDate\":1793563200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Fischbacher/Schiewer/Frohnhöfer\"}],\"upcoming\":[{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/fm8nhbrs2fm45tx-zxf8x-rr9nj-dmt8r-7mnpr\",\"id\":\"6aef91e3e698f9751c9e4ec9\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"Unknown room\"},\"publishOn\":1794085386813,\"recordTypeLabel\":\"event\",\"startDate\":1796803200936,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Robins Nest - Jamsession \"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4\",\"id\":\"6aef92119e07d1569cd94651\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085633247,\"recordTypeLabel\":\"event\",\"startDate\":1796932800506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Veda Bartringer Quartett\"}],\"website\":{\"timeZone\":\"Europe/Berlin\"}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:b-flat-programme",
+      "adapterVersion": "b-flat-programme-v1",
+      "runId": "run:b-flat-training",
+      "startedAt": "2026-12-06T21:15:00.000Z",
+      "finishedAt": "2026-12-06T21:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-09"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:b-flat-programme",
+          "runId": "run:b-flat-training",
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+          "excerpt": null,
+          "locator": "/upcoming + same-day /past"
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:7c847b12b067f7ca5cb501eaed315f8a74a98e31cae2fff1a8405b0e34f9b364",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef8ffdd94eb12ad9acbad5",
+            "nativePerformanceId": "6aef8ffdd94eb12ad9acbad5",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "MY SPANISH HEART – Drei Jahre Flamenco-Jazz",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-06T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-06",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-06T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-06T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-training",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+              "excerpt": null,
+              "locator": "/past/0"
+            }
+          ],
+          "payloadHash": "f8a21ad12567baaeff171b3290f83b0a756c0a4bcc2bfb239e1e9e96c471324b",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:533f2dc798c7d53010aff40a8a87ca521026d995df318dcd7006a16fbe6f39f9",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef91e3e698f9751c9e4ec9",
+            "nativePerformanceId": "6aef91e3e698f9751c9e4ec9",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/fm8nhbrs2fm45tx-zxf8x-rr9nj-dmt8r-7mnpr",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Robins Nest - Jamsession",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-09T08:00:00.936Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-training",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ],
+          "payloadHash": "b931ad0d617eda17c3bdae4b9aac3c7b8d927bfdf9a94122cfac990a35abaa67",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-training",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-training",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+              "excerpt": null,
+              "locator": "/past/0"
+            }
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": "2026-12-09"
+          },
+          "locationIds": [
+            "location:b-flat"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-training",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+              "excerpt": null,
+              "locator": "/upcoming + same-day /past"
+            }
+          ],
+          "visitedUrls": [
+            "https://b-flat-berlin.de/events?format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-training",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+                  "excerpt": null,
+                  "locator": "/upcoming/0"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-training",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "aed95323a5dd272262421fedb1f9aff570967435e3fc9645d4bc57233ae4b778",
+                  "excerpt": null,
+                  "locator": "/past/0"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:b-flat-programme",
+      "runId": "run:b-flat-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T21:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T21:15:00.000Z",
+          "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+          "body": "{\"calendarView\":false,\"collection\":{\"fullUrl\":\"/events\",\"id\":\"65ad16a1faeae1144c96f95a\",\"pageSize\":30,\"typeName\":\"events-stacked\"},\"empty\":false,\"emptyFolder\":false,\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1791922002591,\"nextPageUrl\":\"/events?offset=1791922002591\",\"pageSize\":30},\"past\":[{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/5xxaa8thhyalb2r-ccpst-c4lzr-jdm2x-xcp6k-gm8fb-me6ew-flc42-tz36r-bteff-geh48-2bzt3-883yz-rxyax-a7zmk-tnypb-py8ts-ezypj-5mzps-6k6hp-xh2s6-h6lzr-d5p2y-dlmke-a4rt2-ss3p5-j74lr-5cl5s\",\"id\":\"6ace8ae4c43ba9241e876f1c\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1791922002591,\"recordTypeLabel\":\"event\",\"startDate\":1793563200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Fischbacher/Schiewer/Frohnhöfer\"}],\"upcoming\":[{\"body\":\"<div><p><span>Doors open: 21:00 – Concert: 22:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/gyb4lhmmebe89bd-5m6z2-wedje-4dnbg\",\"id\":\"6af04cf9075a890b954933d8\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794133294223,\"recordTypeLabel\":\"event\",\"startDate\":1798750800506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Emily Intsiful Band DENIM \"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/gyb4lhmmebe89bd-5m6z2-wedje-4dnbg-mxp3y-bey4e-refyh\",\"id\":\"6af0deb7202a7d14885372e3\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794170777661,\"recordTypeLabel\":\"event\",\"startDate\":1799006400506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Ilona Damięcka Quartet /PL, F, BR &nbsp;\"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-e6jps\",\"id\":\"6aef90d65720040df9d2e76b\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085335694,\"recordTypeLabel\":\"event\",\"startDate\":1796760000506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Canceld!!! New Schlippenbach Trio\"}],\"website\":{\"timeZone\":\"Europe/Berlin\"}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:b-flat-programme",
+      "adapterVersion": "b-flat-programme-v1",
+      "runId": "run:b-flat-held-out",
+      "startedAt": "2026-12-06T21:15:00.000Z",
+      "finishedAt": "2026-12-06T21:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:b-flat-programme",
+          "runId": "run:b-flat-held-out",
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+          "excerpt": null,
+          "locator": "/upcoming + same-day /past"
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:bb8365584bcbc95b853ade62c29425dffcc33f653812d3394c23f513b6d3b1b5",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef90d65720040df9d2e76b",
+            "nativePerformanceId": "6aef90d65720040df9d2e76b",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-e6jps",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Canceld!!! New Schlippenbach Trio",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-08T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Canceld!!! New Schlippenbach Trio",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:b-flat-programme",
+                    "runId": "run:b-flat-held-out",
+                    "url": "https://b-flat-berlin.de/events?format=json",
+                    "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+                    "excerpt": null,
+                    "locator": "/upcoming/2"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming/2"
+            }
+          ],
+          "payloadHash": "a44322d825d92b70d1f8e115dd988ad2088ff1d94605426f05898185a431295a",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c705e57fc9515ac0ddbf87413119b38e3eea82b70e23483ac3a73aa3fa86c305",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6af04cf9075a890b954933d8",
+            "nativePerformanceId": "6af04cf9075a890b954933d8",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/gyb4lhmmebe89bd-5m6z2-wedje-4dnbg",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Emily Intsiful Band DENIM",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-31",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-31T21:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ],
+          "payloadHash": "121a5c14e4ada6a7a85fc5f35fdcc284b4cd2ed7265278fa7d602cbdbc38e4e6",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4b95d52d8b1890e01452590e16929d1afbf5501b672fe8f87013ccd27d8febef",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6af0deb7202a7d14885372e3",
+            "nativePerformanceId": "6af0deb7202a7d14885372e3",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/gyb4lhmmebe89bd-5m6z2-wedje-4dnbg-mxp3y-bey4e-refyh",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ilona Damięcka Quartet /PL, F, BR",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-03",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-03T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-01-03",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-03T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2027-01-03T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming/1"
+            }
+          ],
+          "payloadHash": "633db2fd56819478886ad8a9d3a2b1d3885ae25fcd5ebf338444b96538f851d9",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming/1"
+            }
+          ]
+        },
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming/2"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming/2"
+            }
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:b-flat"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-held-out",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming + same-day /past"
+            }
+          ],
+          "visitedUrls": [
+            "https://b-flat-berlin.de/events?format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-held-out",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+                  "excerpt": null,
+                  "locator": "/upcoming/0"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-held-out",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+                  "excerpt": null,
+                  "locator": "/upcoming/1"
+                }
+              ]
+            },
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-held-out",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+                  "excerpt": null,
+                  "locator": "/upcoming/2"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-held-out",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+                  "excerpt": null,
+                  "locator": "/upcoming/2"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:b-flat-programme",
+      "runId": "run:b-flat-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T21:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T21:15:00.000Z",
+          "captureHash": "e1c206061bb21d17318547369508401ec8b75f20b4aa9f7458e9bc42d76340a0",
+          "body": "{\"calendarView\":false,\"collection\":{\"fullUrl\":\"/events\",\"id\":\"65ad16a1faeae1144c96f95a\",\"pageSize\":30,\"typeName\":\"events-stacked\"},\"empty\":false,\"emptyFolder\":false,\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1791922002591,\"nextPageUrl\":\"/events?cursor=upcoming\",\"pageSize\":30},\"past\":[{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg\",\"id\":\"6aef8ffdd94eb12ad9acbad5\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085051181,\"recordTypeLabel\":\"event\",\"startDate\":1796587200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"MY SPANISH HEART – Drei Jahre Flamenco-Jazz\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/5xxaa8thhyalb2r-ccpst-c4lzr-jdm2x-xcp6k-gm8fb-me6ew-flc42-tz36r-bteff-geh48-2bzt3-883yz-rxyax-a7zmk-tnypb-py8ts-ezypj-5mzps-6k6hp-xh2s6-h6lzr-d5p2y-dlmke-a4rt2-ss3p5-j74lr-5cl5s\",\"id\":\"6ace8ae4c43ba9241e876f1c\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1791922002591,\"recordTypeLabel\":\"event\",\"startDate\":1793563200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Fischbacher/Schiewer/Frohnhöfer\"}],\"upcoming\":[{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/fm8nhbrs2fm45tx-zxf8x-rr9nj-dmt8r-7mnpr\",\"id\":\"6aef91e3e698f9751c9e4ec9\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"Unknown room\"},\"publishOn\":1794085386813,\"recordTypeLabel\":\"event\",\"startDate\":1796803200936,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Robins Nest - Jamsession \"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4\",\"id\":\"6aef92119e07d1569cd94651\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085633247,\"recordTypeLabel\":\"event\",\"startDate\":1796932800506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Veda Bartringer Quartett\"}],\"website\":{\"timeZone\":\"Europe/Berlin\"}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:b-flat-programme",
+      "adapterVersion": "b-flat-programme-v1",
+      "runId": "run:b-flat-changed-layout",
+      "startedAt": "2026-12-06T21:15:00.000Z",
+      "finishedAt": "2026-12-06T21:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "b-flat-unresolved-continuation",
+          "message": "b-flat-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-changed-layout",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "e1c206061bb21d17318547369508401ec8b75f20b4aa9f7458e9bc42d76340a0",
+              "excerpt": null,
+              "locator": "response"
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://b-flat-berlin.de/events?format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "b-flat-unresolved-continuation",
+              "message": "b-flat-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-changed-layout",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "e1c206061bb21d17318547369508401ec8b75f20b4aa9f7458e9bc42d76340a0",
+                  "excerpt": null,
+                  "locator": "response"
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:b-flat-programme",
+      "runId": "run:b-flat-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T21:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T21:15:00.000Z",
+          "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+          "body": "{\"calendarView\":false,\"collection\":{\"fullUrl\":\"/events\",\"id\":\"65ad16a1faeae1144c96f95a\",\"pageSize\":30,\"typeName\":\"events-stacked\"},\"empty\":false,\"emptyFolder\":false,\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1791922002591,\"nextPageUrl\":\"/events?offset=1791922002591\",\"pageSize\":30},\"past\":[{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/5xxaa8thhyalb2r-ccpst-c4lzr-jdm2x-xcp6k-gm8fb-me6ew-flc42-tz36r-bteff-geh48-2bzt3-883yz-rxyax-a7zmk-tnypb-py8ts-ezypj-5mzps-6k6hp-xh2s6-h6lzr-d5p2y-dlmke-a4rt2-ss3p5-j74lr-5cl5s\",\"id\":\"6ace8ae4c43ba9241e876f1c\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1791922002591,\"recordTypeLabel\":\"event\",\"startDate\":1793563200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Fischbacher/Schiewer/Frohnhöfer\"}],\"upcoming\":[{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487-nj42x-dhj6f-mwhz5-h94kw-ndws5-r2lzf\",\"id\":\"6af0475855f8ec05fbca0f85\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794132507529,\"recordTypeLabel\":\"event\",\"startDate\":1798401600506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Jacqueline Boulanger &amp; Band - “Reach out”\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/gyb4lhmmebe89bd\",\"id\":\"6af04a20202a7d148847369d\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794132548232,\"recordTypeLabel\":\"event\",\"startDate\":1798488000506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Jacqueline Boulanger &amp; Band - “Reach out” \"}],\"website\":{\"timeZone\":\"Europe/Berlin\"}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:b-flat-programme",
+      "adapterVersion": "b-flat-programme-v1",
+      "runId": "run:b-flat-previous-good",
+      "startedAt": "2026-12-06T21:15:00.000Z",
+      "finishedAt": "2026-12-06T21:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:b-flat-programme",
+          "runId": "run:b-flat-previous-good",
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+          "excerpt": null,
+          "locator": "/upcoming + same-day /past"
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:ddc6df5888ca6357f2453a1439fa245ffb766de52fda14f9e69580c2c78cdf00",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6af0475855f8ec05fbca0f85",
+            "nativePerformanceId": "6af0475855f8ec05fbca0f85",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487-nj42x-dhj6f-mwhz5-h94kw-ndws5-r2lzf",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jacqueline Boulanger & Band - “Reach out”",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-27",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-27T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-27",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-27T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-27T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-previous-good",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ],
+          "payloadHash": "2df549748303fc5af891e01deb57aeb4600df0e5f9f519524b351a3e3f4b48a4",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:85928110e5cd35b69c46a9edeee096599a40ced3f0b68784692965d564f348f0",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6af04a20202a7d148847369d",
+            "nativePerformanceId": "6af04a20202a7d148847369d",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/gyb4lhmmebe89bd",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jacqueline Boulanger & Band - “Reach out”",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-28",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-28T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-28",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-28T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-28T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-previous-good",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+              "excerpt": null,
+              "locator": "/upcoming/1"
+            }
+          ],
+          "payloadHash": "097c11ca5f93a4df0584b5eff84019e516d2b760781d71b7ba76560a95b433db",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-previous-good",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-previous-good",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+              "excerpt": null,
+              "locator": "/upcoming/1"
+            }
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:b-flat"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-previous-good",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+              "excerpt": null,
+              "locator": "/upcoming + same-day /past"
+            }
+          ],
+          "visitedUrls": [
+            "https://b-flat-berlin.de/events?format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-previous-good",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+                  "excerpt": null,
+                  "locator": "/upcoming/0"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-previous-good",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "3bd7084c826711c1f678e80fa9cc6992bafd7c1eec02eeb686c92fd3c6b4824e",
+                  "excerpt": null,
+                  "locator": "/upcoming/1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "empty-bounded-scope",
+    "input": {
+      "sourceId": "source:b-flat-programme",
+      "runId": "run:b-flat-empty-bounded-scope",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "referenceTime": "2026-12-07T21:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-07T21:15:00.000Z",
+          "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+          "body": "{\"calendarView\":false,\"collection\":{\"fullUrl\":\"/events\",\"id\":\"65ad16a1faeae1144c96f95a\",\"pageSize\":30,\"typeName\":\"events-stacked\"},\"empty\":false,\"emptyFolder\":false,\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1791922002591,\"nextPageUrl\":\"/events?offset=1791922002591\",\"pageSize\":30},\"past\":[{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/5xxaa8thhyalb2r-ccpst-c4lzr-jdm2x-xcp6k-gm8fb-me6ew-flc42-tz36r-bteff-geh48-2bzt3-883yz-rxyax-a7zmk-tnypb-py8ts-ezypj-5mzps-6k6hp-xh2s6-h6lzr-d5p2y-dlmke-a4rt2-ss3p5-j74lr-5cl5s\",\"id\":\"6ace8ae4c43ba9241e876f1c\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1791922002591,\"recordTypeLabel\":\"event\",\"startDate\":1793563200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Fischbacher/Schiewer/Frohnhöfer\"}],\"upcoming\":[{\"body\":\"<div><p><span>Doors open: 21:00 – Concert: 22:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/gyb4lhmmebe89bd-5m6z2-wedje-4dnbg\",\"id\":\"6af04cf9075a890b954933d8\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794133294223,\"recordTypeLabel\":\"event\",\"startDate\":1798750800506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Emily Intsiful Band DENIM \"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/gyb4lhmmebe89bd-5m6z2-wedje-4dnbg-mxp3y-bey4e-refyh\",\"id\":\"6af0deb7202a7d14885372e3\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794170777661,\"recordTypeLabel\":\"event\",\"startDate\":1799006400506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Ilona Damięcka Quartet /PL, F, BR &nbsp;\"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-e6jps\",\"id\":\"6aef90d65720040df9d2e76b\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085335694,\"recordTypeLabel\":\"event\",\"startDate\":1796760000506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Canceld!!! New Schlippenbach Trio\"}],\"website\":{\"timeZone\":\"Europe/Berlin\"}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:b-flat-programme",
+      "adapterVersion": "b-flat-programme-v1",
+      "runId": "run:b-flat-empty-bounded-scope",
+      "startedAt": "2026-12-07T21:15:00.000Z",
+      "finishedAt": "2026-12-07T21:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:b-flat-programme",
+          "runId": "run:b-flat-empty-bounded-scope",
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+          "excerpt": null,
+          "locator": "/upcoming + same-day /past"
+        }
+      ],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-07"
+          },
+          "locationIds": [
+            "location:b-flat"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-empty-bounded-scope",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming + same-day /past"
+            }
+          ],
+          "visitedUrls": [
+            "https://b-flat-berlin.de/events?format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-empty-bounded-scope",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "edd1550584fd3ae750eefd257350f2640f716a0e875e4f67e0183712b24cac01",
+              "excerpt": null,
+              "locator": "/upcoming + same-day /past"
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "wrong-date-and-url",
+    "input": {
+      "sourceId": "source:b-flat-programme",
+      "runId": "run:b-flat-wrong-date-and-url",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T21:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T21:15:00.000Z",
+          "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+          "body": "{\"calendarView\":false,\"collection\":{\"fullUrl\":\"/events\",\"id\":\"65ad16a1faeae1144c96f95a\",\"pageSize\":30,\"typeName\":\"events-stacked\"},\"empty\":false,\"emptyFolder\":false,\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1791922002591,\"nextPageUrl\":\"/events?offset=1791922002591\",\"pageSize\":30},\"past\":[{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/5xxaa8thhyalb2r-ccpst-c4lzr-jdm2x-xcp6k-gm8fb-me6ew-flc42-tz36r-bteff-geh48-2bzt3-883yz-rxyax-a7zmk-tnypb-py8ts-ezypj-5mzps-6k6hp-xh2s6-h6lzr-d5p2y-dlmke-a4rt2-ss3p5-j74lr-5cl5s\",\"id\":\"6ace8ae4c43ba9241e876f1c\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1791922002591,\"recordTypeLabel\":\"event\",\"startDate\":1793563200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Fischbacher/Schiewer/Frohnhöfer\"}],\"upcoming\":[{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":null,\"id\":\"6aef92119e07d1569cd94651\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085633247,\"recordTypeLabel\":\"event\",\"startDate\":1796932800506,\"tags\":[],\"title\":\"Veda Bartringer Quartett\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc\",\"id\":\"6aef9344f70b335d95d88e60\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794086066452,\"recordTypeLabel\":\"event\",\"startDate\":1797019200506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Ginzburg Dynastie\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f\",\"id\":\"6aef94b8dd29691c2e3f7f06\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794086266889,\"recordTypeLabel\":\"event\",\"startDate\":1797105600506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"KIND OF BLUE - A TRIBUTE TO MILES DAVIS\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z\",\"id\":\"6aef95873c4eef11114cf5ea\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794086495578,\"recordTypeLabel\":\"event\",\"startDate\":1797192000506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Denecke/ Köhler/ Draganic/ Marcelli Quartett\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg\",\"id\":\"6aef96698bce604ef2b1f718\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794086725932,\"recordTypeLabel\":\"event\",\"startDate\":1797364800506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"BARABÁS LŐRINC QUARTET / Hungary\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487\",\"id\":\"6aef97c35720040df9d3682a\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794087047907,\"recordTypeLabel\":\"event\",\"startDate\":1797537600506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Ania Paz Trio\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487-nj42x\",\"id\":\"6aef98a4dd29691c2e3fb9c1\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794087329116,\"recordTypeLabel\":\"event\",\"startDate\":1797624000506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"THE TOUGHEST TENORS\"},{\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487-nj42x-dhj6f\",\"id\":\"6aef99a80da68c53cfd6f469\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794087920475,\"recordTypeLabel\":\"event\",\"startDate\":1797710400506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Fuasi's Organ Ensemble\"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4\",\"id\":\"6aef92119e07d1569cd94651\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085633247,\"recordTypeLabel\":\"event\",\"startDate\":\"2026-02-30\",\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Veda Bartringer Quartett\"},{\"body\":\"<div><p><span>Doors open: 20:00 – Concert: 21:00</span></p></div>\",\"collectionId\":\"65ad16a1faeae1144c96f95a\",\"fullUrl\":\"https://example.invalid/unverified\",\"id\":\"6aef92119e07d1569cd94651\",\"location\":{\"addressLine1\":\"\",\"addressTitle\":\"\"},\"publishOn\":1794085633247,\"recordTypeLabel\":\"event\",\"startDate\":1796932800506,\"tags\":[\"Doors open: 20:00 – Concert: 21:00\"],\"title\":\"Veda Bartringer Quartett\"}],\"website\":{\"timeZone\":\"Europe/Berlin\"}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:b-flat-programme",
+      "adapterVersion": "b-flat-programme-v1",
+      "runId": "run:b-flat-wrong-date-and-url",
+      "startedAt": "2026-12-06T21:15:00.000Z",
+      "finishedAt": "2026-12-06T21:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:b-flat-programme",
+          "runId": "run:b-flat-wrong-date-and-url",
+          "url": "https://b-flat-berlin.de/events?format=json",
+          "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+          "excerpt": null,
+          "locator": "/upcoming + same-day /past"
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:8f80e63b1c47795af3915248f4e55a18423e356fd2f2c69134df4ee88e199385",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef92119e07d1569cd94651",
+            "nativePerformanceId": "6aef92119e07d1569cd94651",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/programm",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Veda Bartringer Quartett",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-10T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ],
+          "payloadHash": "3bdb57e5de9f3e254b9a512c1e20d9c581e992bf6c01b9c94ab6768d5f35b736",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:6c2a253cbe009bf69065c2cac17304ea691d37b588a7788f8397fdbf8cc49ccb",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef9344f70b335d95d88e60",
+            "nativePerformanceId": "6aef9344f70b335d95d88e60",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ginzburg Dynastie",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-11",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-11T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/1"
+            }
+          ],
+          "payloadHash": "839e997003f472486a3568888881941304cd7bafdc38d499626ed0ffb6e2b34f",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:fcfcf5772957e8ba5d81b6dc4dc9b8d65c4129624e881d123b02eda10f5ab26c",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef94b8dd29691c2e3f7f06",
+            "nativePerformanceId": "6aef94b8dd29691c2e3f7f06",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "KIND OF BLUE - A TRIBUTE TO MILES DAVIS",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-12",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-12T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/2"
+            }
+          ],
+          "payloadHash": "d28e35019017335e4b9371da45d3eb0ced99b76d443e45fc933f47015b0c7117",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:267b429229d8aa9a8a32e44183957d7a47e7bbf1ae04db76aa2b01465937ddbb",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef95873c4eef11114cf5ea",
+            "nativePerformanceId": "6aef95873c4eef11114cf5ea",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Denecke/ Köhler/ Draganic/ Marcelli Quartett",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-13",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-13T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-13",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-13T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-13T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/3"
+            }
+          ],
+          "payloadHash": "6d80ad8959621cc36ad894c839176faf770a2f23c1c8607142cc0971d7beb3ac",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7002f900808f8c518af5e2bb69860354327f082d8a3ef2f00688d6136fc3ca6e",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef96698bce604ef2b1f718",
+            "nativePerformanceId": "6aef96698bce604ef2b1f718",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "BARABÁS LŐRINC QUARTET / Hungary",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-15",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-15T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-15",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-15T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-15T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/4"
+            }
+          ],
+          "payloadHash": "1b68c1bddb3f664626975ec25b923638dcea9c894fb28c1ec863d7a12cf8bbc7",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f8029e9b19787a41480fe3b92e0331b8df6998f57ca7876cb514e78b03179ef9",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef97c35720040df9d3682a",
+            "nativePerformanceId": "6aef97c35720040df9d3682a",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ania Paz Trio",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-17",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-17T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/5"
+            }
+          ],
+          "payloadHash": "4bedd0a6b4842c2138c6e9bbc91f91717d297a2428d802b91e9fb251bb5d48d8",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:78c64925e76b4184fa8326ca59c609d76ba0de1591966f3c610ec454f68dbe5b",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef98a4dd29691c2e3fb9c1",
+            "nativePerformanceId": "6aef98a4dd29691c2e3fb9c1",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487-nj42x",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "THE TOUGHEST TENORS",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-18T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/6"
+            }
+          ],
+          "payloadHash": "e8f8618826660d5a1f7020b0b987eb079d3404164b73c5e51240dbf4a9234dd8",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d12a4b17522883a7654c9095a96a4ebdcc014a7654adaca8268a5c4745b1be9e",
+          "identity": {
+            "sourceId": "source:b-flat-programme",
+            "occurrenceKey": "native:6aef99a80da68c53cfd6f469",
+            "nativePerformanceId": "6aef99a80da68c53cfd6f469",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://b-flat-berlin.de/events/ne35ay77g83mlx6-8bg3d-4n42l-kxswh-sdd4h-94ksb-dzstr-3cytd-td6mz-mz8yy-kkx6e-7pzye-l43l6-9lzn2-zxfyt-3gyk6-f3wlh-ktyc4-jlbtg-mb7w4-fx6sc-cxa2f-whh6z-c33fg-m4487-nj42x-dhj6f",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Fuasi's Organ Ensemble",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-19",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors open: 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-19T20:00:00.506Z"
+            },
+            "locationIds": [
+              "location:b-flat"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/7"
+            }
+          ],
+          "payloadHash": "2ee98665ed8b251641c66d8c8708f171a0b70ddba980a6c914a87df151a5be57",
+          "firstSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastSeenAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T21:15:00.000Z",
+          "lastConfirmedRunId": "run:b-flat-wrong-date-and-url"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/0"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/1"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/2"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/3"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/4"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/5"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/6"
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming/7"
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "row:9"
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-event-url",
+          "message": "missing event url",
+          "evidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "row:10"
+            }
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:b-flat"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:b-flat-programme",
+              "runId": "run:b-flat-wrong-date-and-url",
+              "url": "https://b-flat-berlin.de/events?format=json",
+              "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+              "excerpt": null,
+              "locator": "/upcoming + same-day /past"
+            }
+          ],
+          "visitedUrls": [
+            "https://b-flat-berlin.de/events?format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 8,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/0"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/0"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/1"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/2"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/3"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/4"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/5"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/6"
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "/upcoming/7"
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "row:9"
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-event-url",
+              "message": "missing event url",
+              "evidence": [
+                {
+                  "sourceId": "source:b-flat-programme",
+                  "runId": "run:b-flat-wrong-date-and-url",
+                  "url": "https://b-flat-berlin.de/events?format=json",
+                  "captureHash": "ecc5dd3cb2f8bfc2052b15c4985808d0b5654b349289ab310a242277d33c42d7",
+                  "excerpt": null,
+                  "locator": "row:10"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

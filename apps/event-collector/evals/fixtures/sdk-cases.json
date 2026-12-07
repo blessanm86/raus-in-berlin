@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "datasetId": "offline-sdk-compatibility-v1",
+  "split": "compatibility",
+  "seed": 40,
+  "cases": [
+    {"id":"valid","content":"{\"tag\":\"concert\",\"evidence\":\"published concert\"}","costUsd":0.01,"expectedError":null,"expectedCharge":"known"},
+    {"id":"invalid-json","content":"not JSON","costUsd":0.01,"expectedError":"invalid-json","expectedCharge":"known"},
+    {"id":"invalid-output","content":"{\"tag\":\"invented-tag\",\"evidence\":\"published concert\"}","costUsd":0.01,"expectedError":"invalid-output","expectedCharge":"known"},
+    {"id":"unknown-cost","content":"not JSON","costUsd":null,"expectedError":"invalid-json","expectedCharge":"unknown"}
+  ]
+}

@@ -1,0 +1,2972 @@
+{
+  "schemaVersion": 1,
+  "ticket": "BLE-433",
+  "targetCodeCommit": "1429b5723f955c4c04afcde64ee315da16147053",
+  "target": {
+    "schemaVersion": 1,
+    "venues": [
+      {
+        "schemaVersion": 1,
+        "id": "venue:heimathafen-neukoelln",
+        "aliases": [],
+        "name": "Heimathafen Neukölln",
+        "locationIds": [
+          "location:heimathafen-building",
+          "location:heimathafen-saal",
+          "location:heimathafen-studio",
+          "location:heimathafen-rix",
+          "location:heimathafen-hof",
+          "location:heimathafen-hinterhof",
+          "location:heimathafen-foyer",
+          "location:heimathafen-foyer-upper",
+          "location:heimathafen-foyer-lower"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:schokoladen",
+        "aliases": [],
+        "name": "Schokoladen",
+        "locationIds": [
+          "location:schokoladen"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.schokoladen-mitte.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:cassiopeia",
+        "aliases": [],
+        "name": "Cassiopeia",
+        "locationIds": [
+          "location:cassiopeia",
+          "location:cassiopeia-sommergarten"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.cassiopeia-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:pfefferberg-theater",
+        "aliases": [],
+        "name": "Pfefferberg Theater",
+        "locationIds": [
+          "location:pfefferberg-theater",
+          "location:pfefferberg-theatersaal",
+          "location:pfefferberg-glaspalast"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://pfefferberg-theater.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:kesselhaus",
+        "aliases": [],
+        "name": "Kesselhaus",
+        "locationIds": [
+          "location:kesselhaus"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:badehaus",
+        "aliases": [],
+        "name": "Badehaus",
+        "locationIds": [
+          "location:badehaus"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://badehaus-berlin.com/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:astra-kulturhaus",
+        "aliases": [],
+        "name": "Astra Kulturhaus",
+        "locationIds": [
+          "location:astra-kulturhaus"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:tempodrom",
+        "aliases": [],
+        "name": "Tempodrom",
+        "locationIds": [
+          "location:tempodrom-grosse-arena",
+          "location:tempodrom-kleine-arena",
+          "location:tempodrom-building"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.tempodrom.de/programm-und-tickets/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:columbiahalle",
+        "aliases": [],
+        "name": "Columbiahalle",
+        "locationIds": [
+          "location:columbiahalle"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.columbiahalle.berlin/veranstaltungen.html",
+          "https://www.columbiahalle.berlin/events.html"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:comedy-cafe-berlin",
+        "aliases": [],
+        "name": "Comedy Café Berlin",
+        "locationIds": [
+          "location:comedy-cafe-berlin",
+          "location:comedy-cafe-berlin-studios"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.comedycafeberlin.com/schedule/photo/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:lido",
+        "aliases": [],
+        "name": "Lido",
+        "locationIds": [
+          "location:lido"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:privatclub",
+        "aliases": [],
+        "name": "Privatclub",
+        "locationIds": [
+          "location:privatclub"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://privatclub-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:columbia-theater",
+        "aliases": [],
+        "name": "Columbia Theater",
+        "locationIds": [
+          "location:columbia-theater"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:bi-nuu",
+        "aliases": [],
+        "name": "Bi Nuu",
+        "locationIds": [
+          "location:bi-nuu"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://binuu.de/en/events",
+          "https://binuu.de/de/events"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:gretchen",
+        "aliases": [],
+        "name": "Gretchen",
+        "locationIds": [
+          "location:gretchen",
+          "location:gretchen-box1",
+          "location:gretchen-box2"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:monarch",
+        "aliases": [],
+        "name": "Monarch",
+        "locationIds": [
+          "location:monarch"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://kottimonarch.de/programm.php"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:mikropol",
+        "aliases": [],
+        "name": "Mikropol",
+        "locationIds": [
+          "location:mikropol"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://mikropol-berlin.de/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:metropol",
+        "aliases": [],
+        "name": "Metropol",
+        "locationIds": [
+          "location:metropol"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://metropol-berlin.de/",
+          "https://metropol-berlin.de/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:huxleys-neue-welt",
+        "aliases": [],
+        "name": "Huxleys Neue Welt",
+        "locationIds": [
+          "location:huxleys-neue-welt"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://huxleysneuewelt.de/events"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:prachtwerk",
+        "aliases": [],
+        "name": "Prachtwerk",
+        "locationIds": [
+          "location:prachtwerk"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.prachtwerkberlin.com/live-music-events"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:saalchen",
+        "aliases": [],
+        "name": "Säälchen",
+        "locationIds": [
+          "location:saalchen"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.holzmarkt.com/haus-2?no3d=1#saalchen",
+          "https://www.holzmarkt.com/kalender?no3d=1"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:maschinenhaus",
+        "aliases": [],
+        "name": "Maschinenhaus",
+        "locationIds": [
+          "location:maschinenhaus-kulturbrauerei"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:kantine-am-berghain",
+        "aliases": [],
+        "name": "Kantine am Berghain",
+        "locationIds": [
+          "location:kantine-am-berghain"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://berghain.berlin/en/program/kantine-am-berghain/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:hole44",
+        "aliases": [],
+        "name": "HOLE44",
+        "locationIds": [
+          "location:hole44"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://hole-berlin.de/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:so36",
+        "aliases": [],
+        "name": "SO36",
+        "locationIds": [
+          "location:so36"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.so36.com/tickets"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:frannz-club",
+        "aliases": [],
+        "name": "Frannz Club",
+        "locationIds": [
+          "location:frannz-club",
+          "location:frannz-club-lounge"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://frannz.eu/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "venue:urban-spree",
+        "aliases": [],
+        "name": "Urban Spree",
+        "locationIds": [
+          "location:urban-spree"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.urbanspree.com/program/",
+          "https://www.urbanspree.com/galerie/current-exhibitions/"
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-building",
+        "aliases": [],
+        "name": "Heimathafen Neukölln (gesamtes Haus)",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": null,
+        "address": "Karl-Marx-Straße 141, 12043 Berlin",
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-saal",
+        "aliases": [],
+        "name": "Saal",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": "location:heimathafen-building",
+        "address": "Karl-Marx-Straße 141, 12043 Berlin",
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-studio",
+        "aliases": [],
+        "name": "Studio",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": "location:heimathafen-building",
+        "address": "Karl-Marx-Straße 141, 12043 Berlin",
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-rix",
+        "aliases": [],
+        "name": "RIX",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-hof",
+        "aliases": [],
+        "name": "Hof",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-hinterhof",
+        "aliases": [],
+        "name": "Hinterhof",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-foyer",
+        "aliases": [],
+        "name": "Foyer",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-foyer-upper",
+        "aliases": [],
+        "name": "Oberes Foyer",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-foyer-lower",
+        "aliases": [],
+        "name": "Unteres Foyer",
+        "venueId": "venue:heimathafen-neukoelln",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-rbb",
+        "aliases": [],
+        "name": "rbb Sendesaal",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-lido",
+        "aliases": [],
+        "name": "Lido",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-pfefferberg",
+        "aliases": [],
+        "name": "Pfefferberg Theater",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-astra",
+        "aliases": [],
+        "name": "Astra",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-privatclub",
+        "aliases": [],
+        "name": "Privatclub",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-gretchen",
+        "aliases": [],
+        "name": "Gretchen",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-festsaal",
+        "aliases": [],
+        "name": "Festsaal Kreuzberg",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-huxleys",
+        "aliases": [],
+        "name": "Huxleys",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-hair-sweet-hair",
+        "aliases": [],
+        "name": "Hair Sweet Hair",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:heimathafen-m-chantal",
+        "aliases": [],
+        "name": "Afro-Friseursalon M-Chantal",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://heimathafen-neukoelln.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:schokoladen",
+        "aliases": [],
+        "name": "Schokoladen",
+        "venueId": "venue:schokoladen",
+        "parentLocationId": null,
+        "address": "Ackerstraße 169, 10115 Berlin",
+        "sourceUrls": [
+          "https://www.schokoladen-mitte.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:cassiopeia",
+        "aliases": [],
+        "name": "Cassiopeia Berlin",
+        "venueId": "venue:cassiopeia",
+        "parentLocationId": null,
+        "address": "Revaler Straße 99, 10245 Berlin",
+        "sourceUrls": [
+          "https://www.cassiopeia-berlin.de/eventlocation"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:cassiopeia-sommergarten",
+        "aliases": [],
+        "name": "Cassiopeia Sommergarten",
+        "venueId": "venue:cassiopeia",
+        "parentLocationId": "location:cassiopeia",
+        "address": "Revaler Straße 99, 10245 Berlin",
+        "sourceUrls": [
+          "https://www.cassiopeia-berlin.de/sommergarten"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:pfefferberg-theater",
+        "aliases": [],
+        "name": "Pfefferberg Theater",
+        "venueId": "venue:pfefferberg-theater",
+        "parentLocationId": null,
+        "address": "Schönhauser Allee 176, 10119 Berlin",
+        "sourceUrls": [
+          "https://pfefferberg-theater.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:pfefferberg-theatersaal",
+        "aliases": [],
+        "name": "Pfefferberg Theater — Theatersaal",
+        "venueId": "venue:pfefferberg-theater",
+        "parentLocationId": "location:pfefferberg-theater",
+        "address": "Schönhauser Allee 176, 10119 Berlin",
+        "sourceUrls": [
+          "https://pfefferberg-theater.de/spielplan/kalender/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:pfefferberg-glaspalast",
+        "aliases": [],
+        "name": "Pfefferberg Theater — Glaspalast",
+        "venueId": "venue:pfefferberg-theater",
+        "parentLocationId": "location:pfefferberg-theater",
+        "address": "Schönhauser Allee 176, 10119 Berlin",
+        "sourceUrls": [
+          "https://pfefferberg-theater.de/maerchenimglaspalast/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus",
+        "aliases": [],
+        "name": "Kesselhaus",
+        "venueId": "venue:kesselhaus",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:maschinenhaus",
+        "aliases": [],
+        "name": "Maschinenhaus",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-soda-biergarten",
+        "aliases": [],
+        "name": "Soda Biergarten",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-soda-beach-garden",
+        "aliases": [],
+        "name": "Soda Beach Garden",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-kulturbrauerei",
+        "aliases": [],
+        "name": "Kulturbrauerei",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-club23",
+        "aliases": [],
+        "name": "Club23",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-hole44",
+        "aliases": [],
+        "name": "Hole 44",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-huxleys",
+        "aliases": [],
+        "name": "Huxleys",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-modus",
+        "aliases": [],
+        "name": "MODUS",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kesselhaus-astra",
+        "aliases": [],
+        "name": "Astra",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:badehaus",
+        "aliases": [],
+        "name": "Badehaus Berlin",
+        "venueId": "venue:badehaus",
+        "parentLocationId": null,
+        "address": "Revaler Straße 99, Berlin",
+        "sourceUrls": [
+          "https://badehaus-berlin.com/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:badehaus-offsite-binuu",
+        "aliases": [],
+        "name": "BiNuu",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://badehaus-berlin.com/events/jugo-uergens/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-tempodrom",
+        "aliases": [],
+        "name": "Tempodrom",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2013-04-08--s-eels-s-"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-bi-nuu",
+        "aliases": [],
+        "name": "Bi Nuu",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2015-04-18-astra--astra--party--hits----verlegt-ins-bi-nuu-"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-frannz-club",
+        "aliases": [],
+        "name": "Frannz Club",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2013-04-18--s-karl-hyde-s-"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-schwuz",
+        "aliases": [],
+        "name": "Schwuz",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2014-10-27-sebastien-tellier-"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-c-club-crystal",
+        "aliases": [],
+        "name": "C-Club + Crystal",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2015-05-07-pirate-satellite-festival"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-gretchen",
+        "aliases": [],
+        "name": "Gretchen",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2015-07-01-the-gaslamp-killer-experience-with-the-heliocentrics"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-badehaus",
+        "aliases": [],
+        "name": "Badehaus",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2016-07-01-the-electro-swing-revolution"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-heimathafen-neuk-lln",
+        "aliases": [],
+        "name": "Heimathafen Neukölln",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2013-12-16-tosca"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-c-club",
+        "aliases": [],
+        "name": "C-Club",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2014-04-28-k-ci---jojo---band"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-kesselhaus",
+        "aliases": [],
+        "name": "Kesselhaus",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2020-03-11-eno"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-festsaal-kreuzberg",
+        "aliases": [],
+        "name": "Festsaal Kreuzberg",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2017-08-24-ty-segall"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-metropol",
+        "aliases": [],
+        "name": "Metropol",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2019-09-27-kate-nash-1"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-hole44",
+        "aliases": [],
+        "name": "HOLE44",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2022-07-01-converge--bloodmoon"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-uber-eats-music-hall",
+        "aliases": [],
+        "name": "Uber Eats Music Hall",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2024-11-07-the-last-dinner"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-colombiahalle",
+        "aliases": [],
+        "name": "Colombiahalle",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2017-09-22-portugal--the-man"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-cassoiopeia",
+        "aliases": [],
+        "name": "Cassoiopeia",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2022-10-17-cordae"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-columbiahalle",
+        "aliases": [],
+        "name": "Columbiahalle",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2009-12-18-k-i-z-"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-c-halle",
+        "aliases": [],
+        "name": "C-Halle",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2010-02-05-milow"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-so36",
+        "aliases": [],
+        "name": "SO36",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2010-05-21-dinosaur-jr-"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-postbahnhof",
+        "aliases": [],
+        "name": "Postbahnhof",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2010-09-16-jason-derulo"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-k17",
+        "aliases": [],
+        "name": "K17",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2011-10-06-the-rock-n-roll-wrestling-bash"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-huxleys",
+        "aliases": [],
+        "name": "Huxleys",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2009-11-03-lily-allen"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-kulturhaus",
+        "aliases": [],
+        "name": "Astra Kulturhaus",
+        "venueId": "venue:astra-kulturhaus",
+        "parentLocationId": null,
+        "address": "Revaler Straße 99, 10245 Berlin",
+        "sourceUrls": [
+          "https://www.astra-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-columbia-theater",
+        "aliases": [],
+        "name": "Columbia Theater",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2026-11-25-wasia-project"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:astra-offsite-lido",
+        "aliases": [],
+        "name": "Lido",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.astra-berlin.de/events/2012-11-20--small-live-cafe-tour-2012-small--nyappy-go-around-the-world--"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:tempodrom-grosse-arena",
+        "aliases": [],
+        "name": "Große Arena",
+        "venueId": "venue:tempodrom",
+        "parentLocationId": null,
+        "address": "Möckernstr. 10, 10963 Berlin",
+        "sourceUrls": [
+          "https://www.tempodrom.de/location/grosse-arena/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:tempodrom-kleine-arena",
+        "aliases": [],
+        "name": "Kleine Arena",
+        "venueId": "venue:tempodrom",
+        "parentLocationId": null,
+        "address": "Möckernstr. 10, 10963 Berlin",
+        "sourceUrls": [
+          "https://www.tempodrom.de/location/kleine-arena/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:tempodrom-building",
+        "aliases": [],
+        "name": "Tempodrom",
+        "venueId": "venue:tempodrom",
+        "parentLocationId": null,
+        "address": "Möckernstr. 10, 10963 Berlin",
+        "sourceUrls": [
+          "https://www.tempodrom.de/location/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:columbiahalle",
+        "aliases": [],
+        "name": "Columbiahalle",
+        "venueId": "venue:columbiahalle",
+        "parentLocationId": null,
+        "address": "Columbiadamm 13-21, 10965 Berlin",
+        "sourceUrls": [
+          "https://www.columbiahalle.berlin/kontakt.html"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:comedy-cafe-berlin",
+        "aliases": [],
+        "name": "Comedy Café Berlin",
+        "venueId": "venue:comedy-cafe-berlin",
+        "parentLocationId": null,
+        "address": "Roseggerstr. 17, 12059 Berlin",
+        "sourceUrls": [
+          "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:comedy-cafe-berlin-studios",
+        "aliases": [],
+        "name": "CCB Studios",
+        "venueId": "venue:comedy-cafe-berlin",
+        "parentLocationId": null,
+        "address": "Hasenheide 12, 10967 Berlin",
+        "sourceUrls": [
+          "https://www.comedycafeberlin.com/venue/ccb-studios/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:lido",
+        "aliases": [],
+        "name": "Lido",
+        "venueId": "venue:lido",
+        "parentLocationId": null,
+        "address": "Cuvrystraße 7, 10997 Berlin",
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:lido-offsite-kesselhaus",
+        "aliases": [],
+        "name": "Kesselhaus",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:lido-offsite-columbia-theater",
+        "aliases": [],
+        "name": "Columbia Theater",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:lido-offsite-festsaal-kreuzberg",
+        "aliases": [],
+        "name": "Festsaal Kreuzberg",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:privatclub",
+        "aliases": [],
+        "name": "Privatclub",
+        "venueId": "venue:privatclub",
+        "parentLocationId": null,
+        "address": "Skalitzer Straße 85-86, 10997 Berlin",
+        "sourceUrls": [
+          "https://privatclub-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:columbia-theater",
+        "aliases": [],
+        "name": "Columbia Theater",
+        "venueId": "venue:columbia-theater",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:columbia-theater-offsite-metropol",
+        "aliases": [],
+        "name": "METROPOL",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/",
+          "https://metropol-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:columbia-theater-offsite-hole44",
+        "aliases": [],
+        "name": "Hole44",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/",
+          "https://hole-berlin.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:columbia-theater-offsite-frannz",
+        "aliases": [],
+        "name": "Frannz Club",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/",
+          "https://frannz.eu/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:bi-nuu",
+        "aliases": [],
+        "name": "Bi Nuu",
+        "venueId": "venue:bi-nuu",
+        "parentLocationId": null,
+        "address": "U-Bahnhof Schlesisches Tor, 10997 Berlin",
+        "sourceUrls": [
+          "https://binuu.de/en/events"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:gretchen",
+        "aliases": [],
+        "name": "Gretchen",
+        "venueId": "venue:gretchen",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:gretchen-box1",
+        "aliases": [],
+        "name": "Gretchen BOX1",
+        "venueId": "venue:gretchen",
+        "parentLocationId": "location:gretchen",
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:gretchen-box2",
+        "aliases": [],
+        "name": "Gretchen BOX2",
+        "venueId": "venue:gretchen",
+        "parentLocationId": "location:gretchen",
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:gretchen-offsite-huxleys",
+        "aliases": [],
+        "name": "Huxleys am Hermannplatz",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:monarch",
+        "aliases": [],
+        "name": "Monarch",
+        "venueId": "venue:monarch",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://kottimonarch.de/programm.php"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:mikropol",
+        "aliases": [],
+        "name": "Mikropol",
+        "venueId": "venue:mikropol",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://mikropol-berlin.de/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:metropol",
+        "aliases": [],
+        "name": "Metropol",
+        "venueId": "venue:metropol",
+        "parentLocationId": null,
+        "address": "Nollendorfplatz 5, 10777 Berlin",
+        "sourceUrls": [
+          "https://metropol-berlin.de/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:huxleys-neue-welt",
+        "aliases": [],
+        "name": "Huxleys Neue Welt",
+        "venueId": "venue:huxleys-neue-welt",
+        "parentLocationId": null,
+        "address": "Hasenheide 107–113, 10967 Berlin",
+        "sourceUrls": [
+          "https://huxleysneuewelt.de/events"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:prachtwerk",
+        "aliases": [],
+        "name": "Prachtwerk",
+        "venueId": "venue:prachtwerk",
+        "parentLocationId": null,
+        "address": "Ganghoferstraße 2, 12043 Berlin",
+        "sourceUrls": [
+          "https://www.prachtwerkberlin.com/live-music-events",
+          "https://www.prachtwerkberlin.com/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:saalchen",
+        "aliases": [],
+        "name": "Säälchen",
+        "venueId": "venue:saalchen",
+        "parentLocationId": null,
+        "address": "Holzmarktstraße 25, 10243 Berlin",
+        "sourceUrls": [
+          "https://www.holzmarkt.com/haus-2?no3d=1#saalchen"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:maschinenhaus-kulturbrauerei",
+        "aliases": [],
+        "name": "Maschinenhaus in der Kulturbrauerei",
+        "venueId": "venue:maschinenhaus",
+        "parentLocationId": null,
+        "address": "Schönhauser Allee 36, 10435 Berlin",
+        "sourceUrls": [
+          "https://www.kesselhaus.net/de/info-maschinenhaus",
+          "https://www.kesselhaus.net/de/calendar"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:kantine-am-berghain",
+        "aliases": [],
+        "name": "Kantine am Berghain",
+        "venueId": "venue:kantine-am-berghain",
+        "parentLocationId": null,
+        "address": "Am Wriezener Bahnhof, 10243 Berlin",
+        "sourceUrls": [
+          "https://berghain.berlin/en/program/kantine-am-berghain/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:hole44",
+        "aliases": [],
+        "name": "HOLE44",
+        "venueId": "venue:hole44",
+        "parentLocationId": null,
+        "address": "Hermannstraße 146, 12051 Berlin",
+        "sourceUrls": [
+          "https://hole-berlin.de/events/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:so36",
+        "aliases": [],
+        "name": "SO36",
+        "venueId": "venue:so36",
+        "parentLocationId": null,
+        "address": "Oranienstraße 190, 10999 Berlin",
+        "sourceUrls": [
+          "https://www.so36.com/tickets"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:frannz-club",
+        "aliases": [],
+        "name": "Frannz Club",
+        "venueId": "venue:frannz-club",
+        "parentLocationId": null,
+        "address": "Schönhauser Allee 36, 10435 Berlin",
+        "sourceUrls": [
+          "https://frannz.eu/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:frannz-club-lounge",
+        "aliases": [],
+        "name": "Frannz Club Lounge",
+        "venueId": "venue:frannz-club",
+        "parentLocationId": "location:frannz-club",
+        "address": null,
+        "sourceUrls": [
+          "https://frannz.eu/"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:urban-spree",
+        "aliases": [],
+        "name": "Urban Spree",
+        "venueId": "venue:urban-spree",
+        "parentLocationId": null,
+        "address": "Revaler Straße 99, 10245 Berlin",
+        "sourceUrls": [
+          "https://www.urbanspree.com/program/",
+          "https://www.urbanspree.com/galerie/current-exhibitions/"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "schemaVersion": 1,
+        "id": "source:heimathafen-programme",
+        "adapterVersion": "heimathafen-wp-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://heimathafen-neukoelln.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "heimathafen-neukoelln.de"
+        ],
+        "entryUrls": [
+          "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_cat?per_page=100&page=1",
+          "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=1",
+          "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=1"
+        ],
+        "servedVenueIds": [
+          "venue:heimathafen-neukoelln"
+        ],
+        "servedLocationIds": [
+          "location:heimathafen-building",
+          "location:heimathafen-saal",
+          "location:heimathafen-studio",
+          "location:heimathafen-rix",
+          "location:heimathafen-hof",
+          "location:heimathafen-hinterhof",
+          "location:heimathafen-foyer",
+          "location:heimathafen-foyer-upper",
+          "location:heimathafen-foyer-lower",
+          "location:heimathafen-rbb",
+          "location:heimathafen-lido",
+          "location:heimathafen-pfefferberg",
+          "location:heimathafen-astra",
+          "location:heimathafen-privatclub",
+          "location:heimathafen-gretchen",
+          "location:heimathafen-festsaal",
+          "location:heimathafen-huxleys",
+          "location:heimathafen-hair-sweet-hair",
+          "location:heimathafen-m-chantal"
+        ],
+        "discovery": "api",
+        "terminationRule": "All published events and custom taxonomy pages; stable X-WP-Total/TotalPages, unique IDs, next/prev links, complete final page. No date horizon or room filter.",
+        "emptyResultRule": "Explicit zero total on all-published events endpoint with empty first and final page; taxonomy inventory still complete.",
+        "maxRequests": 80,
+        "maxDurationMs": 120000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:schokoladen-programme",
+        "adapterVersion": "schokoladen-calendar-html-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.schokoladen-mitte.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.schokoladen-mitte.de",
+          "schokoladen-mitte.de"
+        ],
+        "entryUrls": [
+          "https://www.schokoladen-mitte.de/calendar"
+        ],
+        "servedVenueIds": [
+          "venue:schokoladen"
+        ],
+        "servedLocationIds": [
+          "location:schokoladen"
+        ],
+        "discovery": "api",
+        "terminationRule": "All calendar ID/date rows reconcile unambiguously with all linked HTML programme pages; terminal next link absent and every advertised page visited. No month horizon.",
+        "emptyResultRule": "Empty calendar plus explicit empty programme marker and no continuation.",
+        "maxRequests": 100,
+        "maxDurationMs": 120000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:cassiopeia-club",
+        "adapterVersion": "cassiopeia-html-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.cassiopeia-berlin.de/club",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.cassiopeia-berlin.de",
+          "cassiopeia-berlin.de"
+        ],
+        "entryUrls": [
+          "https://www.cassiopeia-berlin.de/club"
+        ],
+        "servedVenueIds": [
+          "venue:cassiopeia"
+        ],
+        "servedLocationIds": [
+          "location:cassiopeia"
+        ],
+        "discovery": "html",
+        "terminationRule": "All actual unfiltered pages with matching page/total labels and next/previous identity; all linked event details validated. No month/category horizon.",
+        "emptyResultRule": "Visible event-list-wrapper w-dyn-empty event message, zero cards, no continuation. Other menu/gallery/booking emptiness is not programme proof.",
+        "maxRequests": 160,
+        "maxDurationMs": 180000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:cassiopeia-sommergarten",
+        "adapterVersion": "cassiopeia-html-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.cassiopeia-berlin.de/sommergarten",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.cassiopeia-berlin.de",
+          "cassiopeia-berlin.de"
+        ],
+        "entryUrls": [
+          "https://www.cassiopeia-berlin.de/sommergarten"
+        ],
+        "servedVenueIds": [
+          "venue:cassiopeia"
+        ],
+        "servedLocationIds": [
+          "location:cassiopeia-sommergarten"
+        ],
+        "discovery": "html",
+        "terminationRule": "All actual unfiltered pages with matching page/total labels and next/previous identity; all linked event details validated. No month/category horizon.",
+        "emptyResultRule": "Visible event-list-wrapper w-dyn-empty event message, zero cards, no continuation. Other menu/gallery/booking emptiness is not programme proof.",
+        "maxRequests": 160,
+        "maxDurationMs": 180000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:pfefferberg-theatersaal",
+        "adapterVersion": "pfefferberg-html-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://pfefferberg-theater.de/spielplan/kalender/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "pfefferberg-theater.de",
+          "www.pfefferberg-theater.de"
+        ],
+        "entryUrls": [
+          "https://pfefferberg-theater.de/spielplan/kalender/"
+        ],
+        "servedVenueIds": [
+          "venue:pfefferberg-theater"
+        ],
+        "servedLocationIds": [
+          "location:pfefferberg-theatersaal"
+        ],
+        "discovery": "html",
+        "terminationRule": "Entire unfiltered card DOM through HTML end, including dates beyond month navigator; all in-scope linked occurrence details agree. In upcoming mode only, a strictly past resolved slot with two agreeing empty selected-date/explicit no-current-dates copies is retained as retired-context evidence, never a new observation or cancellation. Out-of-bound historical details are not fetched. Changed pagination or required-detail failure is incomplete.",
+        "emptyResultRule": "No reviewed whole-calendar empty representation: empty source fails closed. A date-bounded empty subset requires a complete nonempty inventory and required details.",
+        "maxRequests": 1000,
+        "maxDurationMs": 180000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:pfefferberg-glaspalast",
+        "adapterVersion": "pfefferberg-html-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://pfefferberg-theater.de/spielplan/maerchenimglaspalast26_27/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "pfefferberg-theater.de",
+          "www.pfefferberg-theater.de"
+        ],
+        "entryUrls": [
+          "https://pfefferberg-theater.de/spielplan/maerchenimglaspalast26_27/"
+        ],
+        "servedVenueIds": [
+          "venue:pfefferberg-theater"
+        ],
+        "servedLocationIds": [
+          "location:pfefferberg-glaspalast"
+        ],
+        "discovery": "html",
+        "terminationRule": "Entire unfiltered card DOM through HTML end, including dates beyond month navigator; all in-scope linked occurrence details agree. In upcoming mode only, a strictly past resolved slot with two agreeing empty selected-date/explicit no-current-dates copies is retained as retired-context evidence, never a new observation or cancellation. Out-of-bound historical details are not fetched. Changed pagination or required-detail failure is incomplete.",
+        "emptyResultRule": "No reviewed whole-calendar empty representation: empty source fails closed. A date-bounded empty subset requires a complete nonempty inventory and required details.",
+        "maxRequests": 1000,
+        "maxDurationMs": 180000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:pfefferberg-special",
+        "adapterVersion": "pfefferberg-html-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://pfefferberg-theater.de/spielplan/sonderveranstaltungen/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "pfefferberg-theater.de",
+          "www.pfefferberg-theater.de"
+        ],
+        "entryUrls": [
+          "https://pfefferberg-theater.de/spielplan/sonderveranstaltungen/"
+        ],
+        "servedVenueIds": [
+          "venue:pfefferberg-theater"
+        ],
+        "servedLocationIds": [
+          "location:pfefferberg-theater"
+        ],
+        "discovery": "html",
+        "terminationRule": "Entire unfiltered card DOM through HTML end, including dates beyond month navigator; all in-scope linked occurrence details agree. In upcoming mode only, a strictly past resolved slot with two agreeing empty selected-date/explicit no-current-dates copies is retained as retired-context evidence, never a new observation or cancellation. Out-of-bound historical details are not fetched. Changed pagination or required-detail failure is incomplete.",
+        "emptyResultRule": "No reviewed whole-calendar empty representation: empty source fails closed. A date-bounded empty subset requires a complete nonempty inventory and required details.",
+        "maxRequests": 1000,
+        "maxDurationMs": 180000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:kesselhaus-programme",
+        "adapterVersion": "kesselhaus-angular-calendar-v5",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.kesselhaus.net/de/calendar",
+        "delegationUrl": "https://www.kesselhaus.net/main-es2015.0c48deda5d944adb0f8f.js",
+        "allowedHosts": [
+          "www.kesselhaus.net",
+          "firestore.googleapis.com"
+        ],
+        "entryUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ],
+        "servedVenueIds": [
+          "venue:kesselhaus"
+        ],
+        "servedLocationIds": [
+          "location:kesselhaus",
+          "location:maschinenhaus",
+          "location:kesselhaus-soda-biergarten",
+          "location:kesselhaus-soda-beach-garden",
+          "location:kesselhaus-kulturbrauerei",
+          "location:kesselhaus-club23",
+          "location:kesselhaus-hole44",
+          "location:kesselhaus-huxleys",
+          "location:kesselhaus-modus",
+          "location:kesselhaus-astra"
+        ],
+        "discovery": "api",
+        "terminationRule": "Finite enabled published year/month closure; exact target-month query below 500, complete ID revision joins and required details. Neighbor preloads do not establish coverage.",
+        "emptyResultRule": "Explicit empty exact target query for every enabled month; no unexplained missing query or required detail.",
+        "maxRequests": 12000,
+        "maxDurationMs": 7200000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:badehaus-programme",
+        "adapterVersion": "badehaus-html-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://badehaus-berlin.com/events/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "badehaus-berlin.com"
+        ],
+        "entryUrls": [
+          "https://badehaus-berlin.com/events/",
+          "https://badehaus-berlin.com/concerts/",
+          "https://badehaus-berlin.com/parties/",
+          "https://badehaus-berlin.com/highlights/"
+        ],
+        "servedVenueIds": [
+          "venue:badehaus"
+        ],
+        "servedLocationIds": [
+          "location:badehaus",
+          "location:badehaus-offsite-binuu"
+        ],
+        "discovery": "html",
+        "terminationRule": "All four published calendars, every ALL native occurrence detail, and positively linked Concert/Party/Quiz/Session/Interactive taxonomy pages through validated sequential pagination; calendar/category unions reconcile to ALL. No unlinked date horizon.",
+        "emptyResultRule": "Only explicit Keine Veranstaltungen in expected calendar/taxonomy content with no cards or continuation. Unexplained empty ALL is rejected for review.",
+        "maxRequests": 160,
+        "maxDurationMs": 180000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:astra-kulturhaus-programme",
+        "adapterVersion": "astra-html-v20",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.astra-berlin.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.astra-berlin.de"
+        ],
+        "entryUrls": [
+          "https://www.astra-berlin.de/"
+        ],
+        "servedVenueIds": [
+          "venue:astra-kulturhaus"
+        ],
+        "servedLocationIds": [
+          "location:astra-kulturhaus",
+          "location:astra-offsite-columbia-theater",
+          "location:astra-offsite-lido",
+          "location:astra-offsite-columbiahalle",
+          "location:astra-offsite-c-halle",
+          "location:astra-offsite-so36",
+          "location:astra-offsite-postbahnhof",
+          "location:astra-offsite-k17",
+          "location:astra-offsite-huxleys",
+          "location:astra-offsite-tempodrom",
+          "location:astra-offsite-bi-nuu",
+          "location:astra-offsite-frannz-club",
+          "location:astra-offsite-schwuz",
+          "location:astra-offsite-c-club-crystal",
+          "location:astra-offsite-gretchen",
+          "location:astra-offsite-badehaus",
+          "location:astra-offsite-heimathafen-neuk-lln",
+          "location:astra-offsite-c-club",
+          "location:astra-offsite-kesselhaus",
+          "location:astra-offsite-festsaal-kreuzberg",
+          "location:astra-offsite-metropol",
+          "location:astra-offsite-hole44",
+          "location:astra-offsite-uber-eats-music-hall",
+          "location:astra-offsite-colombiahalle",
+          "location:astra-offsite-cassoiopeia"
+        ],
+        "discovery": "html",
+        "terminationRule": "Upcoming: complete unfiltered home and all actual advertised selectors intersecting the frozen Berlin date bounds, including the open-ended coming tail. Resolve only missing or ambiguous required facts via linked detail; never archive or detail navigation. Explicit historical/backfill scopes retain legacy archive traversal.",
+        "emptyResultRule": "No audited whole-source empty representation: missing/empty home or archive fails closed. Bounded empty ranges require complete nonempty source traversal.",
+        "maxRequests": 1000,
+        "maxDurationMs": 300000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:tempodrom-programme",
+        "adapterVersion": "tempodrom-html-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.tempodrom.de/programm-und-tickets/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.tempodrom.de"
+        ],
+        "entryUrls": [
+          "https://www.tempodrom.de/programm-und-tickets/"
+        ],
+        "servedVenueIds": [
+          "venue:tempodrom"
+        ],
+        "servedLocationIds": [
+          "location:tempodrom-grosse-arena",
+          "location:tempodrom-kleine-arena",
+          "location:tempodrom-building"
+        ],
+        "discovery": "html",
+        "terminationRule": "Unfiltered full programme visible/JSON-LD URL inventory agreement, every scope-overlapping primary detail required for room, performance table and labelled timing/status, identical structured fields and supported complete explicit performance table/room/status semantics. Known client controls filter existing cards.",
+        "emptyResultRule": "Unexplained empty programme rejected; filtered empty bounds require complete unfiltered listing inventory and all overlapping required details. No current zero-programme layout established.",
+        "maxRequests": 200,
+        "maxDurationMs": 300000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:columbiahalle-programme",
+        "adapterVersion": "columbiahalle-contao-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.columbiahalle.berlin/veranstaltungen.html",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.columbiahalle.berlin"
+        ],
+        "entryUrls": [
+          "https://www.columbiahalle.berlin/veranstaltungen.html",
+          "https://www.columbiahalle.berlin/events.html"
+        ],
+        "servedVenueIds": [
+          "venue:columbiahalle"
+        ],
+        "servedLocationIds": [
+          "location:columbiahalle"
+        ],
+        "discovery": "html",
+        "terminationRule": "Complete direct month/event rows in both unfiltered non-slider Contao modules; every native identity/calendar link parsed, slider references resolved, no unsupported continuation; shared selected fields agree and native-ID union closes.",
+        "emptyResultRule": "Unexplained empty programme is rejected; bounded empty output requires both complete nonempty unfiltered roots.",
+        "maxRequests": 12,
+        "maxDurationMs": 60000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:comedy-cafe-berlin-programme",
+        "adapterVersion": "comedy-cafe-tribe-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.comedycafeberlin.com/schedule/photo/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.comedycafeberlin.com"
+        ],
+        "entryUrls": [
+          "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/events"
+        ],
+        "servedVenueIds": [
+          "venue:comedy-cafe-berlin"
+        ],
+        "servedLocationIds": [
+          "location:comedy-cafe-berlin",
+          "location:comedy-cafe-berlin-studios"
+        ],
+        "discovery": "api",
+        "terminationRule": "Strict starts_after previous-day overlap without implicit upper bound; stable total/total_pages, sequential reconstructed frozen-query pages and explicit terminal next absence; all official photo programme pages close and exact upcoming URL/native selected-field inventory agrees.",
+        "emptyResultRule": "Unexplained wholly empty API/programme rejected; bounded emptiness follows complete nonempty current programme and frozen-date filtering.",
+        "maxRequests": 80,
+        "maxDurationMs": 120000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:lido-programme",
+        "adapterVersion": "lido-rails-listing-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.lido-berlin.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.lido-berlin.de"
+        ],
+        "entryUrls": [
+          "https://www.lido-berlin.de/"
+        ],
+        "servedVenueIds": [
+          "venue:lido"
+        ],
+        "servedLocationIds": [
+          "location:lido",
+          "location:lido-offsite-kesselhaus",
+          "location:lido-offsite-columbia-theater",
+          "location:lido-offsite-festsaal-kreuzberg"
+        ],
+        "discovery": "html",
+        "terminationRule": "All unfiltered root and actual advertised month/open-tail selectors close and agree on selected rows; teaser-only and competing-slot identity details resolve; no guessed archive traversal or future cutoff.",
+        "emptyResultRule": "Unexplained empty source is rejected. Bounded empty results require complete nonempty root/selector graph.",
+        "maxRequests": 64,
+        "maxDurationMs": 180000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:privatclub-programme",
+        "adapterVersion": "privatclub-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://privatclub-berlin.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "privatclub-berlin.de"
+        ],
+        "entryUrls": [
+          "https://privatclub-berlin.de/"
+        ],
+        "servedVenueIds": [
+          "venue:privatclub"
+        ],
+        "servedLocationIds": [
+          "location:privatclub"
+        ],
+        "discovery": "html",
+        "terminationRule": "Complete unfiltered native-card/selected JSON-LD bijection per page; follow literal next-page footer links in sequential order to a nonempty terminal footer with no next link and correct predecessor. Never infer closure from a request cap or arbitrary date horizon.",
+        "emptyResultRule": "Unexplained empty programme is rejected; a bounded scope may be empty only after a complete nonempty official inventory closes.",
+        "maxRequests": 20,
+        "maxDurationMs": 120000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:columbia-theater-programme",
+        "adapterVersion": "columbia-theater-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://columbia-theater.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "columbia-theater.de"
+        ],
+        "entryUrls": [
+          "https://columbia-theater.de/"
+        ],
+        "servedVenueIds": [
+          "venue:columbia-theater"
+        ],
+        "servedLocationIds": [
+          "location:columbia-theater",
+          "location:columbia-theater-offsite-metropol",
+          "location:columbia-theater-offsite-hole44",
+          "location:columbia-theater-offsite-frannz"
+        ],
+        "discovery": "html",
+        "terminationRule": "Atomic unfiltered closed events section and native card/projection bijection, canonical URL/visible date agreement and explicit footer; no continuation or unexplained empty inventory.",
+        "emptyResultRule": "No whole-source empty representation established; bounded emptiness requires complete nonempty source inventory.",
+        "maxRequests": 8,
+        "maxDurationMs": 120000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:bi-nuu-programme",
+        "adapterVersion": "bi-nuu-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://binuu.de/en/events",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "binuu.de"
+        ],
+        "entryUrls": [
+          "https://binuu.de/en/events",
+          "https://binuu.de/de/events"
+        ],
+        "servedVenueIds": [
+          "venue:bi-nuu"
+        ],
+        "servedLocationIds": [
+          "location:bi-nuu"
+        ],
+        "discovery": "html",
+        "terminationRule": "Both complete unfiltered SSR programme inventories must match their selected hydration records and close; follow each union occurrence detail required for published labelled doors and selected field authority. No guessed API, archive or future horizon.",
+        "emptyResultRule": "Unexplained empty inventories fail; a bounded empty selection needs complete nonempty official inventories.",
+        "maxRequests": 100,
+        "maxDurationMs": 240000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:gretchen-programme",
+        "adapterVersion": "gretchen-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.gretchen-club.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.gretchen-club.de"
+        ],
+        "entryUrls": [
+          "https://www.gretchen-club.de/"
+        ],
+        "servedVenueIds": [
+          "venue:gretchen"
+        ],
+        "servedLocationIds": [
+          "location:gretchen",
+          "location:gretchen-box1",
+          "location:gretchen-box2",
+          "location:gretchen-offsite-huxleys"
+        ],
+        "discovery": "html",
+        "terminationRule": "Closed atomic unfiltered dates inventory, selected detail-link/native-ID closure, featured views resolve to cards, complete document/footer and no continuation.",
+        "emptyResultRule": "Whole-source emptiness unproved; bounded emptiness requires complete nonempty programme.",
+        "maxRequests": 8,
+        "maxDurationMs": 120000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:monarch-programme",
+        "adapterVersion": "a9a8fe3584141a8c5d84bee3518867348abbda3cd64237c7a581d8f68665e080",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://kottimonarch.de/programm.php",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "kottimonarch.de"
+        ],
+        "entryUrls": [
+          "https://kottimonarch.de/programm.php"
+        ],
+        "servedVenueIds": [
+          "venue:monarch"
+        ],
+        "servedLocationIds": [
+          "location:monarch"
+        ],
+        "discovery": "html",
+        "terminationRule": "The single programme page ends with the spaced-dot end marker after the last event block.",
+        "emptyResultRule": "Empty only if the programme end marker is present and no event blocks exist.",
+        "maxRequests": 2,
+        "maxDurationMs": 60000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:mikropol-programme",
+        "adapterVersion": "c6776c1c4d05547eb2545086c26dd4c09f4a1767b3f4dff36c9a6346b6797579",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://mikropol-berlin.de/events/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "mikropol-berlin.de"
+        ],
+        "entryUrls": [
+          "https://mikropol-berlin.de/events/"
+        ],
+        "servedVenueIds": [
+          "venue:mikropol"
+        ],
+        "servedLocationIds": [
+          "location:mikropol"
+        ],
+        "discovery": "html",
+        "terminationRule": "Require the complete Events Manager list-grouped view, month/card structure, no continuation controls and the real programme-wrapper closing tail.",
+        "emptyResultRule": "A structurally complete populated programme can prove an empty selected date window only after all visible card dates are accounted for. No unverified empty template is accepted.",
+        "maxRequests": 3,
+        "maxDurationMs": 30000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:metropol-programme",
+        "adapterVersion": "b6f4c333911426aa442ff565fb9f31b4538030c6f4ae06e8730467319b8d1f0e",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://metropol-berlin.de/events/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "metropol-berlin.de"
+        ],
+        "entryUrls": [
+          "https://metropol-berlin.de/events/"
+        ],
+        "servedVenueIds": [
+          "venue:metropol"
+        ],
+        "servedLocationIds": [
+          "location:metropol"
+        ],
+        "discovery": "html",
+        "terminationRule": "Single unfiltered official month inventory, closed by its results-state marker. Resolve required move and postponement details before accepting.",
+        "emptyResultRule": "Only a nonempty, closed published programme can prove a requested date window empty. The client no-results marker alone is not empty proof.",
+        "maxRequests": 18,
+        "maxDurationMs": 90000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:huxleys-neue-welt-programme",
+        "adapterVersion": "eb6115902ff4cd50f25eb0fdda9a0a96327e8bd17155ba61379001f6f220997e",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://huxleysneuewelt.de/events",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "huxleysneuewelt.de"
+        ],
+        "entryUrls": [
+          "https://huxleysneuewelt.de/events"
+        ],
+        "servedVenueIds": [
+          "venue:huxleys-neue-welt"
+        ],
+        "servedLocationIds": [
+          "location:huxleys-neue-welt"
+        ],
+        "discovery": "html",
+        "terminationRule": "One official grouped programme: complete ordered month/card groups, explicit closing markup, no continuation or unaccounted programme link.",
+        "emptyResultRule": "Empty only when a structurally complete nonempty programme has no cards within the requested date bounds. No empty site representation was audited.",
+        "maxRequests": 3,
+        "maxDurationMs": 45000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:prachtwerk-programme",
+        "adapterVersion": "1582088b254180fe3b817087bc37cf7c25ca6ef872151f81d47c51352a8945d2",
+        "origin": "venue-delegated",
+        "venuePageUrl": "https://www.prachtwerkberlin.com/live-music-events",
+        "delegationUrl": "https://www.sociablekit.com/app/embed/facebook-events/widget.js",
+        "allowedHosts": [
+          "www.prachtwerkberlin.com",
+          "data.accentapi.com"
+        ],
+        "entryUrls": [
+          "https://www.prachtwerkberlin.com/live-music-events"
+        ],
+        "servedVenueIds": [
+          "venue:prachtwerk"
+        ],
+        "servedLocationIds": [
+          "location:prachtwerk"
+        ],
+        "discovery": "feed",
+        "terminationRule": "The verified programme mount delegates to one enabled snapshot; load-more and date views slice the same complete events array locally.",
+        "emptyResultRule": "Only a verified active matching snapshot with zero eligible occurrences after published exclusions and the requested date scope.",
+        "maxRequests": 8,
+        "maxDurationMs": 60000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:saalchen-holzmarkt",
+        "adapterVersion": "1fe76f7ac52292f3bb45224e6042aaa597d52b985980d68260f838362220f8e2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.holzmarkt.com/kalender?no3d=1",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.holzmarkt.com"
+        ],
+        "entryUrls": [
+          "https://www.holzmarkt.com/kalender?no3d=1"
+        ],
+        "servedVenueIds": [
+          "venue:saalchen"
+        ],
+        "servedLocationIds": [
+          "location:saalchen"
+        ],
+        "discovery": "html",
+        "terminationRule": "The unfiltered HTML calendar is an inline inventory: every linked current or future month has matching rendered rows, and no pager or next response is advertised.",
+        "emptyResultRule": "The verified closed calendar has no Säälchen cards in scope, or the calendar explicitly says there are no upcoming events.",
+        "maxRequests": 3,
+        "maxDurationMs": 35000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:maschinenhaus-programme",
+        "adapterVersion": "6eaa2212400e5b3fbf8a74aeef8ded19410841ddf1fc474e28e53f3fb7b431fb",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.kesselhaus.net/de/calendar",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.kesselhaus.net"
+        ],
+        "entryUrls": [
+          "https://www.kesselhaus.net/de/calendar"
+        ],
+        "servedVenueIds": [
+          "venue:maschinenhaus"
+        ],
+        "servedLocationIds": [
+          "location:maschinenhaus-kulturbrauerei"
+        ],
+        "discovery": "html",
+        "terminationRule": "Use the enabled year/month navigation. Each advertised future month must have its exact native query, below the 500 result cap, with matching published row and current revision; use co-present forward queries only when independently complete and request the first uncovered month.",
+        "emptyResultRule": "An exact required month with zero query results and no cursor, or a fully validated query whose rows are inactive, other rooms or outside the Berlin date scope. No missing query counts as empty.",
+        "maxRequests": 16,
+        "maxDurationMs": 120000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:kantine-am-berghain-programme",
+        "adapterVersion": "efe896ca26e8317657254c53b10aeefc7be14d68b315fb0df0424a3f73256081",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://berghain.berlin/en/program/kantine-am-berghain/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "berghain.berlin"
+        ],
+        "entryUrls": [
+          "https://berghain.berlin/en/program/kantine-am-berghain/"
+        ],
+        "servedVenueIds": [
+          "venue:kantine-am-berghain"
+        ],
+        "servedLocationIds": [
+          "location:kantine-am-berghain"
+        ],
+        "discovery": "html",
+        "terminationRule": "Closed, dedicated Kantine programme with selected room tab and only recognised cards; reject an unexpected continuation or a truncated response.",
+        "emptyResultRule": "Empty only when a structurally complete nonempty programme has no cards within the requested bounds. A cardless programme is not assumed empty.",
+        "maxRequests": 3,
+        "maxDurationMs": 45000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:hole44-programme",
+        "adapterVersion": "b0197fffea5b3ccf0d6aad6df74a7d0341d289c71ca52af24aef70347d82be80",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://hole-berlin.de/events/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "hole-berlin.de"
+        ],
+        "entryUrls": [
+          "https://hole-berlin.de/events/"
+        ],
+        "servedVenueIds": [
+          "venue:hole44"
+        ],
+        "servedLocationIds": [
+          "location:hole44"
+        ],
+        "discovery": "html",
+        "terminationRule": "Single closed official Events Manager list, with no continuation or unaccounted programme links.",
+        "emptyResultRule": "Only a closed and nonempty programme whose dated cards are outside the requested bounds proves emptiness.",
+        "maxRequests": 3,
+        "maxDurationMs": 45000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:so36-programme",
+        "adapterVersion": "b606d7238051f02452adff0ddb39d88cc6ae2e3395266740811a59f8b5929075",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.so36.com/tickets",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.so36.com"
+        ],
+        "entryUrls": [
+          "https://www.so36.com/tickets"
+        ],
+        "servedVenueIds": [
+          "venue:so36"
+        ],
+        "servedLocationIds": [
+          "location:so36"
+        ],
+        "discovery": "api",
+        "terminationRule": "The verified programme menu and the single first-party Tickettoaster snapshot are reconciled by product identity. Resolve unmatched in-scope menu links through their official product page, requiring agreement on URL, date and venue membership. Date and text filters are local; unexpected continuation is incomplete.",
+        "emptyResultRule": "Both undivided programme representations and every in-scope membership check succeeded and positively yielded no eligible performance in the requested scope.",
+        "maxRequests": 12,
+        "maxDurationMs": 60000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:frannz-club-programme",
+        "adapterVersion": "82e73011e63e41a0cee7821993189caf49b397f3eb87191b35ed22572a360fc2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://frannz.eu/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "frannz.eu"
+        ],
+        "entryUrls": [
+          "https://frannz.eu/"
+        ],
+        "servedVenueIds": [
+          "venue:frannz-club"
+        ],
+        "servedLocationIds": [
+          "location:frannz-club",
+          "location:frannz-club-lounge"
+        ],
+        "discovery": "html",
+        "terminationRule": "One unfiltered official programme: unique sequential event posts, explicit end marker, empty next/previous navigation and no continuation. “Mehr” reveals preloaded DOM cards.",
+        "emptyResultRule": "Only a proven complete nonempty listing with no performance within requested date bounds establishes scoped emptiness.",
+        "maxRequests": 3,
+        "maxDurationMs": 45000
+      },
+      {
+        "schemaVersion": 1,
+        "id": "source:urban-spree-programme",
+        "adapterVersion": "f9855dd3ab132296504f3f26db999e68581b6164638ff66a7df040d76ca84c5f",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.urbanspree.com/program/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.urbanspree.com"
+        ],
+        "entryUrls": [
+          "https://www.urbanspree.com/program/",
+          "https://www.urbanspree.com/galerie/current-exhibitions/"
+        ],
+        "servedVenueIds": [
+          "venue:urban-spree"
+        ],
+        "servedLocationIds": [
+          "location:urban-spree"
+        ],
+        "discovery": "html",
+        "terminationRule": "From All page 1, follow the verified numbered next link. Stop after two consecutive pages on which every card starts and (when ranged) ends before the Berlin run date. A missing/ambiguous date is not evidence for a quiet page. Page 10 without that stop fails coverage. Also require the separate Current Exhibitions card block and deduplicate occurrences by official URL. Accepted limit (BLE-79): Wholetrain 20 on All page 5 started Nov 6 and ended Nov 28, after all page-4 single dates (latest Nov 25). A deeply buried exhibition can outlast the two quiet pages and still be missed if not on Current Exhibitions. This is not proof of global archive termination. Upcoming scopes only.",
+        "emptyResultRule": "A structurally complete All traversal with its two-quiet-page stop and the verified Current Exhibitions block contain no in-scope cards. Missing/unsupported blocks and identity mismatches fail; the archive cap alone is not proof.",
+        "maxRequests": 120,
+        "maxDurationMs": 90000
+      }
+    ],
+    "providers": [
+      {
+        "schemaVersion": 1,
+        "id": "provider:heimathafen-neukoelln",
+        "venueId": "venue:heimathafen-neukoelln",
+        "sourceIds": [
+          "source:heimathafen-programme"
+        ],
+        "locationIds": [
+          "location:heimathafen-building",
+          "location:heimathafen-saal",
+          "location:heimathafen-studio",
+          "location:heimathafen-rix",
+          "location:heimathafen-hof",
+          "location:heimathafen-hinterhof",
+          "location:heimathafen-foyer",
+          "location:heimathafen-foyer-upper",
+          "location:heimathafen-foyer-lower"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "heimathafen-wp-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/heimathafen-audit/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:schokoladen",
+        "venueId": "venue:schokoladen",
+        "sourceIds": [
+          "source:schokoladen-programme"
+        ],
+        "locationIds": [
+          "location:schokoladen"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "schokoladen-calendar-html-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/schokoladen-audit/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:cassiopeia",
+        "venueId": "venue:cassiopeia",
+        "sourceIds": [
+          "source:cassiopeia-club",
+          "source:cassiopeia-sommergarten"
+        ],
+        "locationIds": [
+          "location:cassiopeia",
+          "location:cassiopeia-sommergarten"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "cassiopeia-html-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/cassiopeia-audit/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:pfefferberg-theater",
+        "venueId": "venue:pfefferberg-theater",
+        "sourceIds": [
+          "source:pfefferberg-theatersaal",
+          "source:pfefferberg-glaspalast",
+          "source:pfefferberg-special"
+        ],
+        "locationIds": [
+          "location:pfefferberg-theater",
+          "location:pfefferberg-theatersaal",
+          "location:pfefferberg-glaspalast"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "pfefferberg-html-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/pfefferberg-audit/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:kesselhaus",
+        "venueId": "venue:kesselhaus",
+        "sourceIds": [
+          "source:kesselhaus-programme"
+        ],
+        "locationIds": [
+          "location:kesselhaus"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "kesselhaus-angular-calendar-v5",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/kesselhaus-audit/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:badehaus",
+        "venueId": "venue:badehaus",
+        "sourceIds": [
+          "source:badehaus-programme"
+        ],
+        "locationIds": [
+          "location:badehaus"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "badehaus-html-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/badehaus/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:astra-kulturhaus",
+        "venueId": "venue:astra-kulturhaus",
+        "sourceIds": [
+          "source:astra-kulturhaus-programme"
+        ],
+        "locationIds": [
+          "location:astra-kulturhaus"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "astra-html-v20",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/astra-upcoming.test.ts",
+          "apps/event-collector/tests/fixtures/astra-audit/examples.json",
+          "apps/event-collector/tests/fixtures/astra-audit/title-apostrophe.json",
+          "apps/event-collector/tests/fixtures/astra-audit/title-ampersand.json",
+          "apps/event-collector/tests/fixtures/astra-audit/description-layout.json",
+          "apps/event-collector/tests/fixtures/astra-audit/empty-detail.json",
+          "apps/event-collector/tests/fixtures/astra-audit/title-break.json",
+          "apps/event-collector/tests/fixtures/astra-audit/midnight-conflicts.json",
+          "apps/event-collector/tests/fixtures/astra-audit/title-br-grammar.json",
+          "apps/event-collector/tests/fixtures/astra-audit/title-escaping.json",
+          "apps/event-collector/tests/fixtures/astra-audit/presentation-relocation.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:tempodrom",
+        "venueId": "venue:tempodrom",
+        "sourceIds": [
+          "source:tempodrom-programme"
+        ],
+        "locationIds": [
+          "location:tempodrom-grosse-arena",
+          "location:tempodrom-kleine-arena",
+          "location:tempodrom-building"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "tempodrom-html-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/tempodrom/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:columbiahalle",
+        "venueId": "venue:columbiahalle",
+        "sourceIds": [
+          "source:columbiahalle-programme"
+        ],
+        "locationIds": [
+          "location:columbiahalle"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "columbiahalle-contao-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/columbiahalle-audit/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:comedy-cafe-berlin",
+        "venueId": "venue:comedy-cafe-berlin",
+        "sourceIds": [
+          "source:comedy-cafe-berlin-programme"
+        ],
+        "locationIds": [
+          "location:comedy-cafe-berlin",
+          "location:comedy-cafe-berlin-studios"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "comedy-cafe-tribe-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/comedy-cafe-berlin-audit/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:lido",
+        "venueId": "venue:lido",
+        "sourceIds": [
+          "source:lido-programme"
+        ],
+        "locationIds": [
+          "location:lido"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "lido-rails-listing-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/lido-audit/manifest.json",
+          "apps/event-collector/tests/lido-adapter.test.ts"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:privatclub",
+        "venueId": "venue:privatclub",
+        "sourceIds": [
+          "source:privatclub-programme"
+        ],
+        "locationIds": [
+          "location:privatclub"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "privatclub-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/privatclub/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:columbia-theater",
+        "venueId": "venue:columbia-theater",
+        "sourceIds": [
+          "source:columbia-theater-programme"
+        ],
+        "locationIds": [
+          "location:columbia-theater"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "columbia-theater-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/columbia-theater/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:bi-nuu",
+        "venueId": "venue:bi-nuu",
+        "sourceIds": [
+          "source:bi-nuu-programme"
+        ],
+        "locationIds": [
+          "location:bi-nuu"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "bi-nuu-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/bi-nuu/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:gretchen",
+        "venueId": "venue:gretchen",
+        "sourceIds": [
+          "source:gretchen-programme"
+        ],
+        "locationIds": [
+          "location:gretchen",
+          "location:gretchen-box1",
+          "location:gretchen-box2"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "gretchen-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/gretchen/manifest.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:monarch",
+        "venueId": "venue:monarch",
+        "sourceIds": [
+          "source:monarch-programme"
+        ],
+        "locationIds": [
+          "location:monarch"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "monarch-programme-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "fixtures/monarch.html"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:mikropol",
+        "venueId": "venue:mikropol",
+        "sourceIds": [
+          "source:mikropol-programme"
+        ],
+        "locationIds": [
+          "location:mikropol"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "mikropol-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/mikropol/programme-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:metropol",
+        "venueId": "venue:metropol",
+        "sourceIds": [
+          "source:metropol-programme"
+        ],
+        "locationIds": [
+          "location:metropol"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "metropol-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/metropol/replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:huxleys-neue-welt",
+        "venueId": "venue:huxleys-neue-welt",
+        "sourceIds": [
+          "source:huxleys-neue-welt-programme"
+        ],
+        "locationIds": [
+          "location:huxleys-neue-welt"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "huxleys-neue-welt-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/huxleys-neue-welt/programme-v1-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:prachtwerk",
+        "venueId": "venue:prachtwerk",
+        "sourceIds": [
+          "source:prachtwerk-programme"
+        ],
+        "locationIds": [
+          "location:prachtwerk"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "prachtwerk-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/prachtwerk/programme-v1-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:saalchen",
+        "venueId": "venue:saalchen",
+        "sourceIds": [
+          "source:saalchen-holzmarkt"
+        ],
+        "locationIds": [
+          "location:saalchen"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "saalchen-holzmarkt-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/saalchen/holzmarkt-calendar.html"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:maschinenhaus",
+        "venueId": "venue:maschinenhaus",
+        "sourceIds": [
+          "source:maschinenhaus-programme"
+        ],
+        "locationIds": [
+          "location:maschinenhaus-kulturbrauerei"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "maschinenhaus-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/maschinenhaus/programme-v1-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:kantine-am-berghain",
+        "venueId": "venue:kantine-am-berghain",
+        "sourceIds": [
+          "source:kantine-am-berghain-programme"
+        ],
+        "locationIds": [
+          "location:kantine-am-berghain"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "kantine-am-berghain-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/kantine-am-berghain/programme-v1-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:hole44",
+        "venueId": "venue:hole44",
+        "sourceIds": [
+          "source:hole44-programme"
+        ],
+        "locationIds": [
+          "location:hole44"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "hole44-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/hole44/programme-v1-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:so36",
+        "venueId": "venue:so36",
+        "sourceIds": [
+          "source:so36-programme"
+        ],
+        "locationIds": [
+          "location:so36"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "so36-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/so36/programme-v1-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:frannz-club",
+        "venueId": "venue:frannz-club",
+        "sourceIds": [
+          "source:frannz-club-programme"
+        ],
+        "locationIds": [
+          "location:frannz-club",
+          "location:frannz-club-lounge"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "frannz-club-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/fixtures/frannz-club/programme-v1-replay.json"
+        ]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "provider:urban-spree",
+        "venueId": "venue:urban-spree",
+        "sourceIds": [
+          "source:urban-spree-programme"
+        ],
+        "locationIds": [
+          "location:urban-spree"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "urban-spree-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "tests/urban-spree-generated-replay.test.ts"
+        ]
+      }
+    ]
+  },
+  "oldRegistrySha256": "96faa5f973768a27a619fe06ae4c9ca9afab4b863d19bf84c1cbe54b3b8b2adc",
+  "newRegistrySha256": "b07656458aaba4012349ee74a6376888053e848b498dc2ca9f75d474403cf3b1",
+  "delta": [
+    {
+      "collection": "venues",
+      "id": "venue:tempodrom",
+      "field": "locationIds",
+      "before": [
+        "location:tempodrom-grosse-arena",
+        "location:tempodrom-kleine-arena"
+      ],
+      "after": [
+        "location:tempodrom-grosse-arena",
+        "location:tempodrom-kleine-arena",
+        "location:tempodrom-building"
+      ]
+    },
+    {
+      "collection": "locations",
+      "id": "location:tempodrom-building",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:tempodrom-building",
+        "aliases": [],
+        "name": "Tempodrom",
+        "venueId": "venue:tempodrom",
+        "parentLocationId": null,
+        "address": "Möckernstr. 10, 10963 Berlin",
+        "sourceUrls": [
+          "https://www.tempodrom.de/location/"
+        ]
+      }
+    },
+    {
+      "collection": "sources",
+      "id": "source:tempodrom-programme",
+      "field": "servedLocationIds",
+      "before": [
+        "location:tempodrom-grosse-arena",
+        "location:tempodrom-kleine-arena"
+      ],
+      "after": [
+        "location:tempodrom-grosse-arena",
+        "location:tempodrom-kleine-arena",
+        "location:tempodrom-building"
+      ]
+    },
+    {
+      "collection": "providers",
+      "id": "provider:tempodrom",
+      "field": "locationIds",
+      "before": [
+        "location:tempodrom-grosse-arena",
+        "location:tempodrom-kleine-arena"
+      ],
+      "after": [
+        "location:tempodrom-grosse-arena",
+        "location:tempodrom-kleine-arena",
+        "location:tempodrom-building"
+      ]
+    }
+  ]
+}

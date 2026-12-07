@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "so36",
+          "version": "so36-programme-v1",
+          "bundleHash": "32fefde1e8031696ce3a94ae0e8633bb68e69f13d1a1ab54fc35bac87eb80c92",
+          "promotionHash": "903d8270328ae2e34c7c036f9aa1e99b23e50e0ec8945226f92596392e1427f0",
+          "replayEvidenceHash": "b400371df6465c92d989cec75b2d38af671ad1c88912d379dfdf163467dadc45"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "so36",
+          "version": "so36-programme-v2",
+          "bundleHash": "9ad907ee6500ff3541d3cb4754dae88ff0ceb57b74fbc7fcd0b8f32f5b312ed8",
+          "promotionHash": "793f5957343ec671f62dc65c8c08c86bd24f630762a420a339fd18fade72f2d1",
+          "replayEvidenceHash": "79133735b3f0d67027b634babf36e5461bfaaa24cc4cf631d791cd7ade9d4fce",
+          "replacesPromotionHash": "903d8270328ae2e34c7c036f9aa1e99b23e50e0ec8945226f92596392e1427f0"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "so36",
+          "version": "so36-programme-v3",
+          "bundleHash": "688905aaea027e5d7599a9deaedc98ea48e10c1811664e9e702cd6b251ac9913",
+          "promotionHash": "c70d611609dcecaa0c7e35223d44cf4399c94e45a83dd9ae4d20a55cce7b68e3",
+          "replayEvidenceHash": "268d8b06d875b398e14bfaa48b8c868fee531094b7526aa1bd59878856d21569",
+          "replacesPromotionHash": "793f5957343ec671f62dc65c8c08c86bd24f630762a420a339fd18fade72f2d1"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "so36",
+          "version": "so36-programme-v4",
+          "bundleHash": "596a8167aaa6943e41733518ddc7a63a29d7d494ad3d23fe2ec351ee5e154584",
+          "promotionHash": "18f00115217f2b0e21aec3fa81f3d2685114779d01d46c9f07415f1c2f276070",
+          "replayEvidenceHash": "ac4ed905aaeac1c6bfb49b1e927e36d9d77b36b7e8798ed77fa2e991a8942729",
+          "replacesPromotionHash": "c70d611609dcecaa0c7e35223d44cf4399c94e45a83dd9ae4d20a55cce7b68e3"
+        }
+      ]
+    }
+  ]
+}

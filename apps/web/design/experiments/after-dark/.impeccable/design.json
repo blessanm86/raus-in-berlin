@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T06:09:05.692560+00:00",
+  "title": "Design System: Was geht, Berlin? — After Dark",
+  "extensions": {
+    "colorMeta": {
+      "orange": {
+        "role": "primary",
+        "displayName": "Orange",
+        "tonalRamp": [
+          "oklch(15% 0.0475 42)",
+          "oklch(27% 0.114 42)",
+          "oklch(39% 0.1615 42)",
+          "oklch(51% 0.19 42)",
+          "oklch(63% 0.19 42)",
+          "oklch(75% 0.152 42)",
+          "oklch(87% 0.0855 42)",
+          "oklch(95% 0.038 42)"
+        ]
+      },
+      "orange-hover": {
+        "role": "primary",
+        "displayName": "Orange Hover",
+        "tonalRamp": [
+          "oklch(15% 0.04 42)",
+          "oklch(27% 0.096 42)",
+          "oklch(39% 0.136 42)",
+          "oklch(51% 0.16 42)",
+          "oklch(63% 0.16 42)",
+          "oklch(75% 0.128 42)",
+          "oklch(87% 0.072 42)",
+          "oklch(95% 0.032 42)"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.025 298)",
+          "oklch(27% 0.06 298)",
+          "oklch(39% 0.085 298)",
+          "oklch(51% 0.1 298)",
+          "oklch(63% 0.1 298)",
+          "oklch(75% 0.08 298)",
+          "oklch(87% 0.045 298)",
+          "oklch(95% 0.02 298)"
+        ]
+      },
+      "lavender-hover": {
+        "role": "secondary",
+        "displayName": "Lavender Hover",
+        "tonalRamp": [
+          "oklch(15% 0.02 298)",
+          "oklch(27% 0.048 298)",
+          "oklch(39% 0.068 298)",
+          "oklch(51% 0.08 298)",
+          "oklch(63% 0.08 298)",
+          "oklch(75% 0.064 298)",
+          "oklch(87% 0.036 298)",
+          "oklch(95% 0.016 298)"
+        ]
+      },
+      "acid-yellow": {
+        "role": "tertiary",
+        "displayName": "Acid Yellow",
+        "tonalRamp": [
+          "oklch(15% 0.0375 113)",
+          "oklch(27% 0.09 113)",
+          "oklch(39% 0.1275 113)",
+          "oklch(51% 0.15 113)",
+          "oklch(63% 0.15 113)",
+          "oklch(75% 0.12 113)",
+          "oklch(87% 0.0675 113)",
+          "oklch(95% 0.03 113)"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.0013 106)",
+          "oklch(27% 0.003 106)",
+          "oklch(39% 0.0043 106)",
+          "oklch(51% 0.005 106)",
+          "oklch(63% 0.005 106)",
+          "oklch(75% 0.004 106)",
+          "oklch(87% 0.0023 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0045 83)",
+          "oklch(27% 0.0108 83)",
+          "oklch(39% 0.0153 83)",
+          "oklch(51% 0.018 83)",
+          "oklch(63% 0.018 83)",
+          "oklch(75% 0.0144 83)",
+          "oklch(87% 0.0081 83)",
+          "oklch(95% 0.0036 83)"
+        ]
+      },
+      "filter-surface": {
+        "role": "neutral",
+        "displayName": "Filter Surface",
+        "tonalRamp": [
+          "oklch(15% 0.0015 106)",
+          "oklch(27% 0.0036 106)",
+          "oklch(39% 0.0051 106)",
+          "oklch(51% 0.006 106)",
+          "oklch(63% 0.006 106)",
+          "oklch(75% 0.0048 106)",
+          "oklch(87% 0.0027 106)",
+          "oklch(95% 0.0012 106)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control",
+        "tonalRamp": [
+          "oklch(15% 0.0022 106)",
+          "oklch(27% 0.0054 106)",
+          "oklch(39% 0.0076 106)",
+          "oklch(51% 0.009 106)",
+          "oklch(63% 0.009 106)",
+          "oklch(75% 0.0072 106)",
+          "oklch(87% 0.004 106)",
+          "oklch(95% 0.0018 106)"
+        ]
+      },
+      "control-hover": {
+        "role": "neutral",
+        "displayName": "Control Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0035 83)",
+          "oklch(27% 0.0084 83)",
+          "oklch(39% 0.0119 83)",
+          "oklch(51% 0.014 83)",
+          "oklch(63% 0.014 83)",
+          "oklch(75% 0.0112 83)",
+          "oklch(87% 0.0063 83)",
+          "oklch(95% 0.0028 83)"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0045 83)",
+          "oklch(27% 0.0108 83)",
+          "oklch(39% 0.0153 83)",
+          "oklch(51% 0.018 83)",
+          "oklch(63% 0.018 83)",
+          "oklch(75% 0.0144 83)",
+          "oklch(87% 0.0081 83)",
+          "oklch(95% 0.0036 83)"
+        ]
+      },
+      "muted-paper": {
+        "role": "neutral",
+        "displayName": "Muted Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0045 83)",
+          "oklch(27% 0.0108 83)",
+          "oklch(39% 0.0153 83)",
+          "oklch(51% 0.018 83)",
+          "oklch(63% 0.018 83)",
+          "oklch(75% 0.0144 83)",
+          "oklch(87% 0.0081 83)",
+          "oklch(95% 0.0036 83)"
+        ]
+      },
+      "event-secondary": {
+        "role": "neutral",
+        "displayName": "Event Secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0055 75)",
+          "oklch(27% 0.0132 75)",
+          "oklch(39% 0.0187 75)",
+          "oklch(51% 0.022 75)",
+          "oklch(63% 0.022 75)",
+          "oklch(75% 0.0176 75)",
+          "oklch(87% 0.0099 75)",
+          "oklch(95% 0.0044 75)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0035 90)",
+          "oklch(27% 0.0084 90)",
+          "oklch(39% 0.0119 90)",
+          "oklch(51% 0.014 90)",
+          "oklch(63% 0.014 90)",
+          "oklch(75% 0.0112 90)",
+          "oklch(87% 0.0063 90)",
+          "oklch(95% 0.0028 90)"
+        ]
+      },
+      "rule-paper": {
+        "role": "neutral",
+        "displayName": "Rule Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0063 83)",
+          "oklch(27% 0.015 83)",
+          "oklch(39% 0.0213 83)",
+          "oklch(51% 0.025 83)",
+          "oklch(63% 0.025 83)",
+          "oklch(75% 0.02 83)",
+          "oklch(87% 0.0113 83)",
+          "oklch(95% 0.005 83)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Compressed city wordmark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Compact introduction heading."
+      },
+      "date": {
+        "displayName": "Date",
+        "purpose": "Shared day index."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Readable event names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting readable copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Filter controls."
+      },
+      "time": {
+        "displayName": "Time",
+        "purpose": "Aligned tabular showtimes."
+      }
+    },
+    "breakpoints": [
+      {
+        "name": "compact-columns",
+        "value": "950px"
+      },
+      {
+        "name": "mobile-stack",
+        "value": "650px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Period choice",
+      "kind": "chip",
+      "refersTo": "period-choice",
+      "description": "Native period radio with visible focus and hover.",
+      "html": "<label class=\"ds-period\"><input type=\"radio\" name=\"ds-period\" /><span>All dates</span></label>",
+      "css": ".ds-period{position:relative;display:inline-flex;cursor:pointer;font-family:'Figtree Variable',sans-serif;}.ds-period input{position:absolute;opacity:0;width:1px;height:1px}.ds-period span{display:block;padding:10px 14px;border-radius:3px;min-height:40px;font-size:13px;font-weight:600;background:#393934;color:#eee9de}.ds-period input:checked+span{background:#ff6b35;color:#191917;font-weight:750}.ds-period:hover span{background:#4c4941}.ds-period:hover input:checked+span{background:#ff8458}.ds-period input:focus-visible+span{outline:3px solid #e6ed72;outline-offset:3px}"
+    },
+    {
+      "name": "Selected period",
+      "kind": "chip",
+      "refersTo": "period-selected",
+      "description": "Native period radio with visible focus and hover.",
+      "html": "<label class=\"ds-period-selected\"><input type=\"radio\" name=\"ds-period-selected\" checked /><span>All dates</span></label>",
+      "css": ".ds-period-selected{position:relative;display:inline-flex;cursor:pointer;font-family:'Figtree Variable',sans-serif;}.ds-period-selected input{position:absolute;opacity:0;width:1px;height:1px}.ds-period-selected span{display:block;padding:10px 14px;border-radius:3px;min-height:40px;font-size:13px;font-weight:600;background:#393934;color:#eee9de}.ds-period-selected input:checked+span{background:#ff6b35;color:#191917;font-weight:750}.ds-period-selected:hover span{background:#4c4941}.ds-period-selected:hover input:checked+span{background:#ff8458}.ds-period-selected input:focus-visible+span{outline:3px solid #e6ed72;outline-offset:3px}"
+    },
+    {
+      "name": "Selected genre",
+      "kind": "chip",
+      "refersTo": "genre-selected",
+      "description": "Native genre radio; lavender separates genre from period selection.",
+      "html": "<label class=\"ds-genre\"><input type=\"radio\" name=\"ds-genre\" checked/><span>Electronic</span></label>",
+      "css": ".ds-genre{position:relative;display:inline-flex;cursor:pointer;font-family:'Figtree Variable',sans-serif;}.ds-genre input{position:absolute;opacity:0;width:1px;height:1px}.ds-genre span{display:block;background:#c3aff0;color:#191917;border-radius:3px;padding:8px 10px;min-height:36px;font-size:12px;font-weight:600}.ds-genre:hover span{background:#d0bff7}.ds-genre input:focus-visible+span{outline:3px solid #e6ed72;outline-offset:3px}"
+    },
+    {
+      "name": "Choose date",
+      "kind": "button",
+      "refersTo": "choose-date",
+      "description": "Native date reveal affordance; specimen presents its visual button only.",
+      "html": "<button class=\"ds-choose-date\" type=\"button\">Choose date</button>",
+      "css": ".ds-choose-date{font-family:'Figtree Variable',sans-serif;font-size:13px;font-weight:600;min-height:40px;padding:8px 14px;border:1px solid #c3aff0;border-radius:3px;background:transparent;color:#eee9de;cursor:pointer}.ds-choose-date:hover{background:#c3aff0;color:#191917}.ds-choose-date:focus-visible{outline:3px solid #e6ed72;outline-offset:4px;}"
+    },
+    {
+      "name": "Native date input",
+      "kind": "input",
+      "refersTo": "date-input",
+      "description": "Dark-scheme native date field with explicit accessible label.",
+      "html": "<label class=\"ds-date\">Specific date <input type=\"date\" aria-label=\"Specific date\" value=\"2026-10-30\"/></label>",
+      "css": ".ds-date{font-family:'Figtree Variable',sans-serif;display:flex;align-items:center;gap:10px;color:#eee9de;font-size:13px}.ds-date input{font-family:'Figtree Variable',sans-serif;width:152px;min-height:42px;padding:7px;background:transparent;border:1px solid #c3aff0;border-radius:3px;color:#eee9de;color-scheme:dark}.ds-date input:focus-visible{outline:3px solid #e6ed72;outline-offset:4px;}"
+    },
+    {
+      "name": "Empty recovery",
+      "kind": "button",
+      "refersTo": "reset-button",
+      "description": "Orange action on paper; focus changes to charcoal for this ground.",
+      "html": "<button class=\"ds-reset\" type=\"button\">Show all events</button>",
+      "css": ".ds-reset{font-family:'Figtree Variable',sans-serif;font-size:16px;font-weight:750;padding:12px 18px;background:#ff6b35;color:#191917;border:0;border-radius:3px;cursor:pointer}.ds-reset:hover{background:#ff8458}.ds-reset:focus-visible{outline:3px solid #191917;outline-offset:4px}"
+    },
+    {
+      "name": "Clear filters",
+      "kind": "button",
+      "refersTo": "clear-filters",
+      "description": "Underlined text action used alongside result counts.",
+      "html": "<button class=\"ds-clear\" type=\"button\">Clear filters</button>",
+      "css": ".ds-clear{font-family:'Figtree Variable',sans-serif;font-size:13px;background:transparent;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:4px;color:#eee9de;cursor:pointer}.ds-clear:focus-visible{outline:3px solid #e6ed72;outline-offset:4px}"
+    },
+    {
+      "name": "Comparison navigation",
+      "kind": "nav",
+      "refersTo": "comparison-nav",
+      "description": "Vertical links preserve access to both comparison routes.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Compare designs\"><a href=\"/experiments/impeccable/\">The quieter programme</a><a href=\"/\">The Ticket Wall</a></nav>",
+      "css": ".ds-nav{display:flex;flex-direction:column;align-items:end;gap:12px;font-family:'Figtree Variable',sans-serif;}.ds-nav a{color:#eee9de;font-size:12px;text-underline-offset:4px}.ds-nav a:hover{color:#c3aff0}.ds-nav a:focus-visible{outline:3px solid #e6ed72;outline-offset:4px;}@media(max-width:650px){.ds-nav{align-items:start}}"
+    },
+    {
+      "name": "Stepped date-indexed programme",
+      "kind": "custom",
+      "refersTo": "date-tab",
+      "description": "Continuous paper list; date tab is the single signature, with mobile facts retained.",
+      "html": "<section class=\"ds-day\"><h2 class=\"ds-tab\"><time datetime=\"2026-10-30\"><span class=\"ds-weekday\">Friday</span><span class=\"ds-number\">30</span><span class=\"ds-month\">October 2026</span></time></h2><ul class=\"ds-events\"><li class=\"ds-event\"><div class=\"ds-main\"><span class=\"ds-genre-text\">Electronic</span><h3>Basement Frequency</h3></div><p class=\"ds-venue\">Kesselhaus</p><time class=\"ds-time\" datetime=\"2026-10-30T20:00:00+01:00\">20:00</time></li><li class=\"ds-event\"><div class=\"ds-main\"><span class=\"ds-genre-text\">Jazz</span><h3>Late Session</h3></div><p class=\"ds-venue\">Urban Spree</p><time class=\"ds-time\" datetime=\"2026-10-30T21:00:00+01:00\">21:00</time></li></ul></section>",
+      "css": ".ds-day{font-family:'Figtree Variable',sans-serif;display:grid;grid-template-columns:120px minmax(0,1fr);gap:26px;padding:24px 22px 20px 0;background:#eee9de;color:#191917;border-bottom:1px solid #c3bbad}.ds-tab{background:#c3aff0;padding:12px 14px;margin:0 0 0 -10px;align-self:start}.ds-tab time{display:flex;flex-direction:column}.ds-weekday{font-size:13px;font-weight:750}.ds-number{font-family:Anton,sans-serif;font-size:66px;font-weight:400;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ds-month{font-size:11px;font-weight:500}.ds-events{margin:0;padding:0;list-style:none}.ds-event{display:grid;grid-template-columns:minmax(0,1fr) 135px 54px;gap:18px;align-items:center;padding:16px 0;border-top:1px solid #c3bbad}.ds-event:first-child{padding-top:0;border-top:0}.ds-main{min-width:0}.ds-genre-text{font-size:11px;color:#514b42}.ds-main h3{font-size:22px;line-height:1.15;font-weight:750;letter-spacing:-.025em;margin:5px 0 0;overflow-wrap:anywhere}.ds-venue{font-size:13px;color:#514b42;margin:0;overflow-wrap:anywhere}.ds-time{padding:5px 6px;background:#191917;color:#e6ed72;font-size:14px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}@media(max-width:950px){.ds-event{grid-template-columns:minmax(0,1fr) 100px 54px;gap:14px}}@media(max-width:650px){.ds-day{display:block;padding:16px 14px 10px}.ds-tab{padding:8px 12px;margin:0 0 16px -22px;width:fit-content}.ds-tab time{flex-direction:row;gap:8px;align-items:center}.ds-weekday{font-size:12px}.ds-number{font-size:30px;line-height:1}.ds-month{font-size:10px}.ds-event{grid-template-columns:minmax(0,1fr) 54px;gap:5px 12px;padding:14px 0}.ds-main h3{font-size:19px}.ds-genre-text{font-size:10px}.ds-venue{grid-column:1;grid-row:2;font-size:12px}.ds-time{grid-column:2;grid-row:1/3;font-size:13px}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The After-Dark Record Shop",
+    "overview": "The After-Dark Record Shop gives a practical event list the confidence of condensed shop labels and gig bills. Charcoal surrounds a continuous warm-paper programme; substantial coloured date dividers make the list immediately recognisable. Compact rows and aligned facts keep the browsing task in charge.\n\nThis records the implemented comparison route only. It is not an adopted app-wide identity and does not replace the Ticket Wall or first Impeccable programme. The user delegated the darker, more playful direction after finding the first programme functional but boring; the build expresses that choice through typography, useful colour and one indexing signature.",
+    "keyCharacteristics": [
+      "Compressed display lettering with readable event copy.",
+      "Flat charcoal and paper with purposeful saturated colour.",
+      "One signature: stepped date tabs indexing continuous rows.",
+      "Dense desktop alignment and mobile venue stacking with visible times."
+    ],
+    "rules": [
+      {
+        "name": "The Useful Colour Rule",
+        "body": "Orange identifies the brand and selected periods; lavender identifies selected genres and native-date affordances; acid yellow calls out results and showtimes. Date tabs cycle lavender, orange and yellow to index groups.",
+        "section": "colors"
+      },
+      {
+        "name": "The Compressed Index Rule",
+        "body": "Keep Anton on the wordmark, headline, date numbers, empty heading and footer statement; keep event names and factual metadata in Figtree.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Stock Rule",
+        "body": "Separate surfaces with contrasting stock and crisp rules. Do not add shadows or simulated distress to this experiment.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve genre, title, venue and time as distinct readable facts.",
+      "Do keep the stepped date gutter as the single recurring signature.",
+      "Do retain tabular numerals for dates and times and visible keyboard focus.",
+      "Do stack venue below the event name on mobile while retaining a separate right-hand time column."
+    ],
+    "donts": [
+      "Don't rotate event copy or disturb the aligned fact columns.",
+      "Don't add decorative grit, arbitrary stickers, gradients or large ticket cards to this world.",
+      "Don't hide event facts until hover or replace native date selection with a decorative control.",
+      "Don't treat this experiment as the adopted visual identity of other routes."
+    ]
+  }
+}

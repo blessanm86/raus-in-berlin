@@ -1,0 +1,146 @@
+{
+  "kind": "exact-original-subtrees-numeric-apostrophe-not-complete-graph",
+  "ticket": "BLE-159",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/graph.json",
+    "bytes": 27942,
+    "sha256": "e57b6bcb8f84c6d1490b240ee536e97df46ceb30fcf6e331ef2eb00816e97b20"
+  },
+  "captureStartedAt": "2026-10-30T01:40:24.039Z",
+  "captureFinishedAt": "2026-10-30T01:40:34.776Z",
+  "originalDetail": {
+    "url": "https://www.astra-berlin.de/events/2026-11-01-the-bones-murphy-s-law",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/17b448799e3df0527bf4a0884140d4e36f504ea3a0c41fae00744de5c271551f",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793324424040/f5fc32a8-0063-484e-a3fe-e3ed39717383.json",
+    "sha256": "17b448799e3df0527bf4a0884140d4e36f504ea3a0c41fae00744de5c271551f",
+    "bytes": 27124,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-30T01:40:34.770Z",
+    "originalCapturedAt": "2026-10-30T01:40:34.763Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00010.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/17b448799e3df0527bf4a0884140d4e36f504ea3a0c41fae00744de5c271551f",
+      "bytes": 27124,
+      "sha256": "17b448799e3df0527bf4a0884140d4e36f504ea3a0c41fae00744de5c271551f"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793324424040/f5fc32a8-0063-484e-a3fe-e3ed39717383.json",
+      "bytes": 555,
+      "sha256": "aeac206e649c8bc1808eb3ffcd7e6b2144bfc1fcd4afa3f4ecc844c7cdc1bddf"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00010.json",
+      "bytes": 14039,
+      "sha256": "48d1c11845e821ca0b946971d281b9f352220ee6f0342983f791a5deb51f520c"
+    }
+  },
+  "originalHome": {
+    "url": "https://www.astra-berlin.de/",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793324424040/91efde4b-5b1d-41e7-a859-b9c112ec3f8a.json",
+    "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "bytes": 82054,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-30T01:40:25.318Z",
+    "originalCapturedAt": "2026-10-30T01:40:25.305Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+      "bytes": 82054,
+      "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793324424040/91efde4b-5b1d-41e7-a859-b9c112ec3f8a.json",
+      "bytes": 475,
+      "sha256": "5ea3051f76edb88faf85583a3bce359d178fd4f43fde646ff9aaddc4675574d2"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+      "bytes": 13840,
+      "sha256": "2846e32b29e29cd047834039c75d60fd6a67fc01bdc0f9ff5b50eec0d3a3272e"
+    }
+  },
+  "card": {
+    "role": "event",
+    "startUTF16": 17481,
+    "endUTF16": 18695,
+    "sha256": "1b81598a6c880977174f3bb277f03cded912701623864bb9c65de9f964f1494a",
+    "html": "<article class=\"event event--highlighted event--6  event--preview\" data-realdate=\"2026-11-01 16:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sun</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Sunday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">01.11.26</div><div class=\"event__date event__date--short\">01.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">16:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">17:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-01-the-bones-murphy-s-law\">THE BONES + MURPHY'S LAW</a></h1><div class=\"event__subtitle\">„BAD BOYS FOR LIFE Tour 2026\"\r<br>+ Support: THE DROWNS + TEFLON DONS\r<br>\r<br>MATINEE SHOW!</div></div></article>"
+  },
+  "fragments": [
+    {
+      "role": "jsonLd",
+      "startUTF16": 9964,
+      "endUTF16": 10436,
+      "sha256": "39e48ce1f4e92b62f94ed158845475148c4152cc6bc4f64fbf09ddb4cd83ff66",
+      "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"THE BONES + MURPHY&#39;S LAW\",\n    \"startDate\" : \"2026-11-01T17:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-11-01-the-bones-murphy-s-law\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+    },
+    {
+      "role": "show-navigation",
+      "startUTF16": 10437,
+      "endUTF16": 10947,
+      "sha256": "31f7801846c94db091bc9f96b07b1e906c165ac7dbe0b6fe05de33a37f06eda5",
+      "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-31-alle-farben\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-02-40-years-of-fuckin--up---movie-screening\">Next</a></div></div>"
+    },
+    {
+      "role": "event",
+      "startUTF16": 11119,
+      "endUTF16": 14283,
+      "sha256": "e1d905bb3394643cfba3d2d9d7febbc872e838a5d6daa442e64bf06eab4eda00",
+      "html": "<header class=\"event event--10  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sun</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Sunday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">01.11.26</div><div class=\"event__date event__date--short\">01.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">16:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">17:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-01-the-bones-murphy-s-law\">THE BONES + MURPHY'S LAW</a></h1><div class=\"event__subtitle\">„BAD BOYS FOR LIFE Tour 2026\"\r<br>+ Support: THE DROWNS + TEFLON DONS\r<br>\r<br>MATINEE SHOW!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13148/medium_Bones-Poster-Web.jpg\" alt=\"Medium bones poster web\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-11-01-the-bones-murphy-s-law\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-11-01-the-bones-murphy-s-law\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=THE BONES + MURPHY&#39;S LAW&amp;body=https://www.astra-berlin.de/events/2026-11-01-the-bones-murphy-s-law\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=THE BONES + MURPHY&#39;S LAW https://www.astra-berlin.de/events/2026-11-01-the-bones-murphy-s-law\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+    },
+    {
+      "role": "purchase-options",
+      "startUTF16": 14614,
+      "endUTF16": 15758,
+      "sha256": "abdccdc6e7bb5a5c2152eea7568d1eadd3b7fa91aecd691d6b4fae42fb179e39",
+      "html": "<div class=\"purchase-options\"><div class=\"purchase-options__overlay\"></div><div class=\"purchase-options__toggle\"><div class=\"purchase-options__toggle-label\">Tickets</div><div class=\"purchase-options__toggle-icon\"><svg><use xlink:href=\"#down\"></use></svg></div></div><div class=\"purchase-options__dropdown\"><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.36-tickets.de/produkte/1083-tickets-the-bones-murphy-s-law-astra-kulturhaus-berlin-am-01-11-2026\">36-tickets.de</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://coretexrecords.com/The-Bones-Murphys-Law-01112026\">coretexrecords.com</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://dice.fm/event/avr7m7-the-bones-murphys-law-w-the-drowns-teflon-dons-1st-nov-astra-kulturhaus-berlin-tickets\">dice.fm</a></div><div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.eventim.de/event/the-bones-murphy-s-law-bad-boys-for-life-tour-2026-astra-kulturhaus-21886337/\">eventim.de</a></div></div></div>"
+    },
+    {
+      "role": "detail__description",
+      "startUTF16": 15830,
+      "endUTF16": 16143,
+      "sha256": "44ececf7b33e0c6962e25892194bebf94c2ee035b9029483fd9e4d1798452afd",
+      "html": "<div class=\"detail__description detail__description--no-description\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13148/medium_Bones-Poster-Web.jpg\" alt=\"Medium bones poster web\" /><div class=\"image__overlay\"></div></div></div>"
+    },
+    {
+      "role": "gig__description",
+      "startUTF16": 16906,
+      "endUTF16": 17378,
+      "sha256": "bd056231d5d04e487f7544dd2d77ad445c8a71fa69b48a35b679b741a011d79c",
+      "html": "<div class=\"gig__description fitvids\"><p>Founded in Karlskrona / Sweden in 1996, The Bones created their own sound, with their powerful Punk’n’Rock. Their music is dominate by straight drives and a lot of singalongs. They kick ass everywhere they play and leave their crowd jumping and screaming, like no one else.</p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/start_radio\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+    },
+    {
+      "role": "gig__description",
+      "startUTF16": 18255,
+      "endUTF16": 18761,
+      "sha256": "e71f91fa9a24683cda970e453e89e6378b5c39f2836452f00047a0ff6e9d0f2b",
+      "html": "<div class=\"gig__description fitvids\"><p>Founded in Astoria, Queens in 1983 Murphy’s Law are huge part of the New York and American hardcore legacy. Their albums, such as the self entitled, Murphy’s Law and the 1989 follow up Back With A Bong helped creating the sound of New York Hardcore back then, as well as what it stands for today.</p><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/start_radio\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p><p><br></p></div>"
+    },
+    {
+      "role": "gig__description",
+      "startUTF16": 19564,
+      "endUTF16": 21961,
+      "sha256": "70a14835b1e09bec6cd7edaff39e6604bb897cdac640c4a188cc0655ca513ca4",
+      "html": "<div class=\"gig__description fitvids\"><p>Seattle rockers The Drowns have unleashed their latest salvo of blue-collar punk rock ’n roll: Blacked Out. Returning to the studio for this LP with longtime producer Ted Hutt (Dropkick Murphys, Flogging Molly, The Gaslight Anthem), the band have laid down a collection of songs that fuse their varied influences brilliantly – from the boogie-woogie shuffle roots of original 50s rock ’n roll, to the strutting swagger of 70s glam &amp; “bovver rock,” to the gritty rabble-rousing of ’77 style anthemic street punk – into a laser-tight, cohesive sound that is unmistakably theirs.</p><p>On Blacked Out, the imagery and storytelling in their songwriting is stronger than ever on standout tracks like “1979 Trans Am” &amp; “The Way She Goes.”  There’s a ripping rendition of Mud’s 1973 classic “Dynamite,” and bucketloads of other bangers, providing proof of life for rock ’n roll itself!  And of course, amidst all the bluster, a humanitarian concern for the struggles &amp; stories of working-class people remains at the center of the conversation, lyrically. With this album, The Drowns have crafted a rallying call to punks, rock ’n rollers, and good-hearted misfits of all stripes!</p><p>This album stands poised to be a game changer and the next stage of evolution for a band that has built a rabid worldwide fanbase the old-fashioned way: with killer records and relentless touring! With a band whose “onwards and upwards” trajectory has never wavered, this album is the next big step, aimed at launching them into the hearts of even more adoring fans, onto even bigger stages, and into even more corners of the world! Whether you’re booking a punk show or a massive festival (or just going to one), you’ll want them on your stage! In short, if you haven’t joined The Drowns’ party yet, now is the time! Everybody’s invited.</p><p>Most recently, the band – whose pedigree already included former members of noted acts such as Time Again &amp; Success – has recently added guitarist Christian Martucci to the lineup, whose impressive resume includes stretches with Corey Taylor‘s CMFT, Stone Sour and punk rock legend Dee Dee Ramone‘s band (just to name a few), adding another layer to The Drowns.<br><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/N6IuiCLRWxs\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+    },
+    {
+      "role": "gig__description",
+      "startUTF16": 22363,
+      "endUTF16": 22555,
+      "sha256": "846efceef4c036fc00f64c8db1f889d21d15cd23e5ef5c6c60de54f4b1ac3de2",
+      "html": "<div class=\"gig__description fitvids\"><p><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/bkP2KaMko1o\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+    },
+    {
+      "role": "show-navigation",
+      "startUTF16": 22974,
+      "endUTF16": 23484,
+      "sha256": "31f7801846c94db091bc9f96b07b1e906c165ac7dbe0b6fe05de33a37f06eda5",
+      "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-10-31-alle-farben\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-02-40-years-of-fuckin--up---movie-screening\">Next</a></div></div>"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "model-output",
+      "providerId": "provider:lido",
+      "baselineCommit": "ff0327bc6ae54aca0847140969da562415922320",
+      "baselineHash": "f1ccb0c9bc7665efb62af534b79ecbfdeafcb4f3d797e58b845d76cca21d1382",
+      "artifactHash": "af8e22b42e215cf098287e78406338f57b2e36a9b5f5ab287f6513e1834826d6",
+      "attemptReceiptHash": "bd2d48c66c570abbb6c7ef66c63e279e358b3787233242d69f68430020587935",
+      "replayEvidenceHash": "f0c169b94d251c0325ea6749872621d866868eccabf95dfdc8909a81476397be",
+      "reviewHash": "f5ca0532c85c1af9bd5706d60c0f9ff75e094d10db65711e58376a372fa6da49",
+      "providerDirectories": ["lido"]
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["lido"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/lido/adapter.ts",
+          "sourceHash": "3c71a4450afae9581e9d134995cdbfa1d2ce0b1bb0ac2604cf0a92abf293fa61"
+        }
+      ],
+      "replayTest": "tests/lido-adapter.test.ts",
+      "replayFixture": "tests/fixtures/lido-audit/overnight-teaser.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["lido"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/lido/adapter.ts",
+          "sourceHash": "ec3784d9184ab6b928a4d2e15faa976024d547945fe3b503b2708f98da547f50"
+        },
+        {
+          "path": "apps/event-collector/src/venues/lido/normalize.ts",
+          "sourceHash": "0044bb3cf5694b6333ff73a05aa8743d97932096cf605ae1161f502004e36c67"
+        }
+      ],
+      "replayTest": "tests/lido-adapter.test.ts",
+      "replayFixture": "tests/fixtures/lido-audit/missing-row-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["lido"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/lido/adapter.ts",
+          "sourceHash": "1c2c71e60a37d1c5c338ae6b08ea88d289005b89ac87abf30a7fe62f49fd5c04"
+        },
+        {
+          "path": "apps/event-collector/src/venues/lido/normalize.ts",
+          "sourceHash": "77d22515cb24579c4ec4f0d1d3118a52d6c83f32040d9f549ea97d97512eda24"
+        }
+      ],
+      "replayTest": "tests/lido-adapter.test.ts",
+      "replayFixture": "tests/fixtures/lido-audit/missing-row-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["lido"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/lido/adapter.ts",
+          "sourceHash": "5e1ab23c5853ec4a8312f27a90617c9641e3a69a5780eb0d1d820731eb41cd92"
+        },
+        {
+          "path": "apps/event-collector/src/venues/lido/normalize.ts",
+          "sourceHash": "88057852f939f74577d824b398791add628e5ab7e0a150444491d16cf75e2be1"
+        }
+      ],
+      "replayTest": "tests/lido-adapter.test.ts",
+      "replayFixture": "tests/fixtures/lido-audit/detail-crawl-replay.json"
+    }
+  ]
+}

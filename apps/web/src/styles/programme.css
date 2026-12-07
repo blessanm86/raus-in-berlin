@@ -1,0 +1,707 @@
+@import './tokens.css';
+
+/* Adopted After Dark foundation. Experiments keep their independent styles. */
+@font-face {
+  font-family: 'Figtree Variable';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: Anton;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
+}
+.wg-programme {
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
+  min-height: 100vh;
+  caret-color: var(--color-text-primary);
+  scrollbar-color: var(--color-text-secondary) var(--color-surface-page);
+}
+.wg-programme *,
+.wg-programme *::before,
+.wg-programme *::after {
+  box-sizing: border-box;
+}
+.wg-programme [hidden] {
+  display: none !important;
+}
+.wg-programme ::selection {
+  background: var(--color-surface-selection);
+  color: var(--color-text-selection);
+}
+.wg-programme :focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 4px;
+}
+.wg-programme a {
+  text-underline-offset: 4px;
+}
+.wg-programme button {
+  cursor: pointer;
+}
+.wg-shell {
+  --programme-inline-gutter: 42px;
+  max-width: 1160px;
+  margin: auto;
+  padding: 0 42px;
+}
+.wg-skip {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  padding: 12px;
+  background: var(--color-surface-period-selected);
+  color: var(--color-text-selected);
+  transform: translateY(-160%);
+  z-index: 3;
+}
+.wg-skip:focus {
+  transform: none;
+}
+.wg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-border-accent);
+}
+.wg-wordmark {
+  font: var(--type-brand);
+  letter-spacing: var(--type-brand-tracking);
+  display: block;
+  text-decoration: none;
+}
+.wg-wordmark span {
+  color: var(--color-text-brand);
+}
+.wg-header p {
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-tracking);
+  color: var(--color-text-accent);
+  text-align: right;
+  margin: 0;
+}
+.wg-intro {
+  padding: 24px 0 12px;
+}
+.wg-intro h1 {
+  font: var(--type-display);
+  letter-spacing: var(--type-display-tracking);
+  margin: 0 0 7px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.wg-intro p {
+  font: var(--type-intro);
+  letter-spacing: var(--type-intro-tracking);
+  margin: 0;
+}
+.wg-demo {
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+  color: var(--color-text-secondary);
+  flex-wrap: wrap;
+}
+.wg-demo span {
+  color: var(--color-text-accent);
+  font-weight: var(--weight-emphasis);
+}
+.wg-demo p {
+  margin: 0;
+}
+.wg-filters {
+  background: var(--color-surface-filters);
+  padding: 18px 20px;
+}
+.wg-filters fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.wg-filters legend {
+  font: var(--type-filter-label);
+  letter-spacing: var(--type-filter-label-tracking);
+  margin-bottom: 10px;
+}
+.wg-control-row,
+.wg-periods {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wg-control-row {
+  gap: 8px 12px;
+}
+.wg-choice {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+.wg-choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.wg-choice span {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border: 1px solid var(--color-border-control);
+  border-radius: 3px;
+  background: var(--color-surface-control);
+  min-height: 40px;
+}
+.wg-choice input:checked + span {
+  background: var(--color-surface-period-selected);
+  border-color: transparent;
+  color: var(--color-text-selected);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: var(--weight-emphasis);
+}
+.wg-choice input:focus-visible + span {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+.wg-choice:hover span {
+  background: var(--color-surface-control-hover);
+}
+.wg-choice:hover input:checked + span {
+  background: var(--color-surface-period-selected-hover);
+}
+.wg-choice:has(input:disabled) {
+  cursor: not-allowed;
+}
+.wg-choice input:disabled + span {
+  opacity: 0.5;
+}
+.wg-date-control {
+  min-width: 0;
+  margin-left: auto;
+}
+.wg-choose-date {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  min-height: 40px;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--color-border-date-control);
+  border-radius: 3px;
+}
+.wg-choose-date:hover {
+  color: var(--color-text-date-control-hover);
+  background: var(--color-surface-date-control-hover);
+}
+.wg-date {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.wg-date input {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  width: 9.5rem;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 7px;
+  border: 1px solid var(--color-border-date-control);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text-primary);
+  color-scheme: inherit;
+}
+.wg-filters .wg-genres {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.wg-genre span {
+  border-color: transparent;
+  font: var(--type-tag);
+  letter-spacing: var(--type-tag-tracking);
+  background: transparent;
+  padding: 8px 10px;
+  min-height: 36px;
+}
+.wg-genre input:checked + span {
+  background: var(--color-surface-genre-selected);
+}
+.wg-genre:hover input:checked + span {
+  background: var(--color-surface-genre-selected-hover);
+}
+.wg-results {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0 12px;
+}
+.wg-results p {
+  margin: 0;
+  color: var(--color-text-result);
+  font-weight: var(--weight-emphasis);
+}
+.wg-results > span {
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  margin-left: auto;
+  color: var(--color-text-secondary);
+}
+.wg-results button {
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font: inherit;
+}
+.wg-days {
+  background: var(--color-surface-list);
+  color: var(--color-text-list-primary);
+}
+.wg-day {
+  --color-date-current: var(--color-surface-date-first);
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 26px;
+  padding: 24px 22px 20px 0;
+  border-bottom: 1px solid var(--color-border-list);
+}
+.wg-day:nth-child(3n + 2) {
+  --color-date-current: var(--color-surface-date-second);
+}
+.wg-day:nth-child(3n) {
+  --color-date-current: var(--color-surface-date-third);
+}
+.wg-calendar {
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  position: sticky;
+  top: 16px;
+  z-index: 2;
+  background: var(--color-date-current, var(--color-surface-date-first));
+  color: var(--color-text-date);
+  padding: 12px 14px;
+  margin: 0 0 0 -10px;
+  align-self: start;
+}
+.wg-calendar time {
+  display: flex;
+  flex-direction: column;
+}
+.wg-weekday {
+  font: var(--type-date-label);
+  letter-spacing: var(--type-date-label-tracking);
+}
+.wg-day-number {
+  font: var(--type-date-number);
+  letter-spacing: var(--type-date-number-tracking);
+  font-variant-numeric: tabular-nums;
+}
+.wg-month {
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+}
+.wg-event-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.wg-event {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 8.4375rem minmax(3.375rem, max-content);
+  gap: 18px;
+  padding: 16px 0;
+  align-items: center;
+  border-top: 1px solid var(--color-border-list);
+}
+.wg-event:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.wg-event-main {
+  min-width: 0;
+}
+.wg-event h3 {
+  font: var(--type-event-title);
+  letter-spacing: var(--type-event-title-tracking);
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+.wg-event-genre {
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  display: block;
+  color: var(--color-text-list-secondary);
+}
+.wg-venue {
+  font: var(--type-metadata);
+  letter-spacing: var(--type-metadata-tracking);
+  margin: 0;
+  color: var(--color-text-list-secondary);
+  overflow-wrap: anywhere;
+}
+.wg-time {
+  font: var(--type-time);
+  letter-spacing: var(--type-time-tracking);
+  background: var(--color-surface-time);
+  color: var(--color-text-time);
+  padding: 5px 6px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.wg-empty {
+  background: var(--color-surface-list);
+  color: var(--color-text-list-primary);
+  padding: 30px 24px 40px;
+}
+.wg-empty h2 {
+  font: var(--type-empty-heading);
+  letter-spacing: var(--type-empty-heading-tracking);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.wg-empty p {
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+  color: var(--color-text-list-secondary);
+  margin: 0 0 22px;
+}
+.wg-empty button {
+  font: var(--type-label);
+  letter-spacing: var(--type-label-tracking);
+  background: var(--color-surface-period-selected);
+  color: var(--color-text-selected);
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 3px;
+}
+.wg-empty button:hover {
+  background: var(--color-surface-period-selected-hover);
+}
+.wg-empty :focus-visible {
+  outline-color: var(--color-focus-list);
+}
+.wg-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  border-top: 1px solid var(--color-border-accent);
+  padding: 34px 0;
+  margin-top: 28px;
+  align-items: end;
+}
+.wg-footer p {
+  font: var(--type-footer);
+  letter-spacing: var(--type-footer-tracking);
+  text-transform: uppercase;
+  margin: 0;
+}
+.wg-footer strong {
+  color: var(--color-text-brand);
+  font-weight: var(--weight-display);
+}
+.wg-footer > span {
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  grid-column: 1 / -1;
+  color: var(--color-text-secondary);
+}
+.wg-nojs {
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-tracking);
+  color: var(--color-text-secondary);
+}
+.wg-nojs a {
+  color: inherit;
+  text-decoration: underline;
+}
+/* Keep focused rows out from under sticky headings on both programme routes. */
+html:has([data-progressive-shell], [data-nojs-programme]) {
+  scroll-padding-block-start: 10rem;
+}
+@media (max-height: 30rem) {
+  html:has([data-progressive-shell], [data-nojs-programme]) {
+    scroll-padding-block-start: 8px;
+  }
+  [data-nojs-programme] .wg-calendar {
+    position: static;
+  }
+}
+@media (max-width: 950px) {
+  .wg-date-control {
+    margin-left: 0;
+  }
+  .wg-event {
+    grid-template-columns: minmax(0, 1fr) 6.25rem minmax(3.375rem, max-content);
+    gap: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .wg-shell {
+    --programme-inline-gutter: 20px;
+    padding: 0 20px;
+  }
+  .wg-header {
+    padding: 18px 0;
+  }
+  .wg-header p {
+    margin-bottom: 3px;
+  }
+  .wg-intro {
+    padding: 20px 0 10px;
+  }
+  .wg-demo {
+    gap: 2px;
+    margin-bottom: 14px;
+    flex-direction: column;
+  }
+  .wg-filters {
+    padding: 14px;
+  }
+  .wg-choice span {
+    padding: 10px 12px;
+  }
+  .wg-periods {
+    gap: 7px;
+  }
+  .wg-date-control {
+    margin-top: 6px;
+    width: 100%;
+  }
+  .wg-date {
+    justify-content: space-between;
+  }
+  .wg-genres .wg-control-row {
+    gap: 2px;
+  }
+  .wg-genre span {
+    border-color: transparent;
+    padding: 8px 9px;
+  }
+  .wg-results {
+    padding-top: 18px;
+    gap: 12px;
+  }
+  .wg-day {
+    display: block;
+    padding: 16px 14px 10px;
+  }
+  .wg-calendar {
+    top: 0;
+    width: calc(100% + 28px);
+    margin: 0 0 12px -14px;
+    padding: 10px 12px;
+  }
+  .wg-calendar time {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .wg-event {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 5px 12px;
+    padding: 14px 0;
+  }
+  .wg-venue {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .wg-time {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .wg-footer {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (forced-colors: active) {
+  .wg-choice span {
+    border: 1px solid ButtonText;
+  }
+  .wg-choice input:checked + span {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+  .wg-choice input:focus-visible + span {
+    outline: 3px solid Highlight;
+    outline-offset: 3px;
+  }
+}
+
+/* Source-backed programme states use the adopted type and colour roles. */
+.wg-publication {
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  color: var(--color-text-secondary);
+  margin: 0 0 18px;
+  max-width: 75ch;
+}
+.wg-publication p {
+  margin: 4px 0;
+}
+.wg-data-warning {
+  color: var(--color-text-accent);
+  font-weight: var(--weight-emphasis);
+}
+.wg-coverage {
+  margin: 8px 0;
+}
+.wg-coverage summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wg-coverage ul {
+  padding-inline-start: 20px;
+}
+.wg-event h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.wg-event-status,
+.wg-event-note {
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+  margin: 6px 0 0;
+  color: var(--color-text-list-secondary);
+  overflow-wrap: anywhere;
+}
+.wg-event-status {
+  font-weight: var(--weight-emphasis);
+}
+.wg-time {
+  max-width: 11rem;
+  white-space: normal;
+}
+.wg-days a:focus-visible {
+  outline-color: var(--color-focus-list);
+}
+.wg-notices {
+  color: var(--color-text-list-primary);
+  background: var(--color-surface-list);
+  padding: 24px;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.wg-notices h2 {
+  font: var(--type-empty-heading);
+  letter-spacing: var(--type-empty-heading-tracking);
+  margin: 0 0 12px;
+}
+.wg-notices ul {
+  list-style: none;
+  padding: 0;
+}
+.wg-notices li {
+  border-top: 1px solid var(--color-border-list);
+  padding-block: 12px;
+}
+.wg-notices h3 {
+  font: var(--type-event-title);
+  letter-spacing: var(--type-event-title-tracking);
+  margin: 8px 0;
+}
+.wg-notices p,
+.wg-notices a {
+  font: var(--type-metadata);
+  letter-spacing: var(--type-metadata-tracking);
+  color: var(--color-text-list-secondary);
+  white-space: pre-line;
+}
+.wg-notices a {
+  display: inline-block;
+  margin-inline-end: 16px;
+  padding-block: 8px;
+}
+@media (max-width: 650px) {
+  .wg-time {
+    max-width: 7rem;
+  }
+}
+
+/* BLE-236 local review: compact punchline beside the wordmark. */
+.wg-header .wg-punchline {
+  font: var(--type-body-small);
+  letter-spacing: var(--type-body-small-tracking);
+  color: var(--color-text-primary);
+  text-align: right;
+  margin: 0;
+}
+.wg-browse {
+  padding-top: 24px;
+}
+@media (max-width: 650px) {
+  .wg-browse {
+    padding-top: 20px;
+  }
+}
+
+/* User-chosen forced colours override every authored light/dark boundary. */
+@media (forced-colors: active) {
+  .wg-programme,
+  .wg-programme[data-theme],
+  .wg-programme:not([data-theme]),
+  [data-theme] .wg-programme:not([data-theme]) {
+    --color-surface-page: Canvas;
+    --color-surface-list: Canvas;
+    --color-surface-filters: Canvas;
+    --color-surface-control: ButtonFace;
+    --color-surface-control-hover: ButtonFace;
+    --color-text-primary: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-text-accent: CanvasText;
+    --color-text-brand: LinkText;
+    --color-text-result: CanvasText;
+    --color-text-list-primary: CanvasText;
+    --color-text-list-secondary: CanvasText;
+    --color-border-subtle: CanvasText;
+    --color-border-control: ButtonText;
+    --color-border-accent: CanvasText;
+    --color-border-list: CanvasText;
+    --color-surface-period-selected: Highlight;
+    --color-surface-period-selected-hover: Highlight;
+    --color-surface-genre-selected: Highlight;
+    --color-surface-genre-selected-hover: Highlight;
+    --color-text-selected: HighlightText;
+    --color-border-date-control: ButtonText;
+    --color-surface-date-control-hover: ButtonFace;
+    --color-text-date-control-hover: ButtonText;
+    --color-surface-time: Canvas;
+    --color-text-time: CanvasText;
+    --color-surface-date-first: Canvas;
+    --color-surface-date-second: Canvas;
+    --color-surface-date-third: Canvas;
+    --color-text-date: CanvasText;
+    --color-surface-selection: Highlight;
+    --color-text-selection: HighlightText;
+    --color-focus-ring: Highlight;
+    --color-focus-list: Highlight;
+  }
+}

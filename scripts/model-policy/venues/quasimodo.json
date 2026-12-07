@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "quasimodo",
+          "version": "quasimodo-programme-v1",
+          "bundleHash": "cfa97fe8478e02a3419b0a79afe026aa6f6da78998371d2b56d333ba1a2c7202",
+          "promotionHash": "bd3ade7050b6f455bc8d6df12e8a38a968bf6a5d2c43aff284fd5d6579fef292",
+          "replayEvidenceHash": "8c5b3fdbaddebf436235650b5e7c575ed11cf6cd10e4294610d36d9c182da369"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "quasimodo",
+          "version": "quasimodo-programme-v2",
+          "bundleHash": "c8f0abd0b5ecf9703f37ff20be4b0b378698caf4fc7ba7e7fa37a3eab3d35b42",
+          "promotionHash": "f1f548e276e0628cc7d9746332c5c453afd6131106f598d742be1ad0676b5805",
+          "replayEvidenceHash": "7e9205ec35337678314688fcfe38eee9aa103c3cc30d440ac77839efd71b97e2",
+          "replacesPromotionHash": "bd3ade7050b6f455bc8d6df12e8a38a968bf6a5d2c43aff284fd5d6579fef292"
+        }
+      ]
+    }
+  ]
+}

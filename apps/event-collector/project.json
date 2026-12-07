@@ -1,0 +1,24 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "targets": {
+    "build": {
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/scripts/model-policy/admission.mjs",
+        "{workspaceRoot}/scripts/model-policy/layout.mjs"
+      ],
+      "outputs": [
+        "{projectRoot}/dist",
+        "{projectRoot}/src/generated-venues/catalog.json",
+        "{projectRoot}/src/generated-venues/index.ts"
+      ]
+    },
+    "test": {
+      "inputs": ["default", "^default"]
+    },
+    "typecheck": {
+      "dependsOn": ["build"]
+    }
+  }
+}

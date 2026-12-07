@@ -1,0 +1,272 @@
+{
+  "kind": "narrow-original-German-hosted-card-projections; no complete graph or live repair claim",
+  "provenance": {
+    "url": "https://www.lido-berlin.de/",
+    "sha256": "b6e09aaf6d763a046663d9a73d7b5c5dca6fccf663aa2481e0bb4523113f5918",
+    "bytes": 191134,
+    "capturedAt": "2026-11-19T05:33:41.577Z",
+    "runId": "run:m3-probe-161cb54d-f7e7-47e0-b305-5cd37ca80b8e",
+    "hostedRun": 44465941677,
+    "locator": "article.event-ticket selected desktop/mobile date/clock/status/type fields",
+    "originalArticleCount": 90
+  },
+  "cards": [
+    {
+      "url": "https://www.lido-berlin.de/events/2026-11-21-allt",
+      "html": "<article class=\"event-ticket event-ticket--11\" data-realdate=\"2026-11-21 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Sa</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">21</div><div class=\"event-ticket__meta__date__month\">November</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.trinitymusic.de\">Trinity Music</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Sa</div><div class=\"event-ticket__meta__date__day-month\">21.11.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-11-21-allt\">ALLT</a></h1><div class=\"event-ticket__content__subtitle\">„ATARAXIA EUROPEAN TOUR 2026\"\r<br>+ Special Guests: AVRALIZE BITE DOWN</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2026-11-21",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2026-11-21-headless-party---the-home-of-core---alternative-rock-",
+      "html": "<article class=\"event-ticket event-ticket--11 event-ticket--party\" data-realdate=\"2026-11-21 23:59:00 +0100\"><div class=\"event-ticket__party-overlay\"></div><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Sa</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">21</div><div class=\"event-ticket__meta__date__month\">November</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">23:59</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">23:59</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://kingkongkicks.com\">King Kong Kicks</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Sa</div><div class=\"event-ticket__meta__date__day-month\">21.11.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">23:59</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">23:59</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-11-21-headless-party---the-home-of-core---alternative-rock-\">HEADLESS PARTY • The Home of Core &amp; Alternative Rock </a></h1><div class=\"event-ticket__content__subtitle\">Alternative Rock • Nu Metal • Pop Punk • Core • Emo • Party\r<br></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Party</div></div></article>",
+      "expected": {
+        "localDate": "2026-11-21",
+        "doors": "23:59",
+        "show": "23:59",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Party",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2026-11-22-chico-chico",
+      "html": "<article class=\"event-ticket event-ticket--11\" data-realdate=\"2026-11-22 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">So</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">22</div><div class=\"event-ticket__meta__date__month\">November</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"https://www.bossafm.com/\">Bossa FM</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">So</div><div class=\"event-ticket__meta__date__day-month\">22.11.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-11-22-chico-chico\">CHICO CHICO</a></h1></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2026-11-22",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/0024-11-26-glaive",
+      "html": "<article class=\"event-ticket event-ticket--11\" data-realdate=\"2026-11-24 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Di</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">24</div><div class=\"event-ticket__meta__date__month\">November</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.trinitymusic.de\">Trinity Music</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Di</div><div class=\"event-ticket__meta__date__day-month\">24.11.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/0024-11-26-glaive\">GLAIVE</a></h1><div class=\"event-ticket__content__subtitle\">\"GOD SAVE THE THREE TOUR\"\r<br>Support: kurtains</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2026-11-24",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2026-11-26-slift",
+      "html": "<article class=\"event-ticket event-ticket--11\" data-realdate=\"2026-11-26 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Do</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">26</div><div class=\"event-ticket__meta__date__month\">November</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.trinitymusic.de\">Trinity Music</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Do</div><div class=\"event-ticket__meta__date__day-month\">26.11.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-11-26-slift\">SLIFT</a></h1><div class=\"event-ticket__content__subtitle\">+ Support: YOO DOO RIGHT</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2026-11-26",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2026-12-06-senta",
+      "html": "<article class=\"event-ticket event-ticket--12\" data-realdate=\"2026-12-06 15:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">So</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">06</div><div class=\"event-ticket__meta__date__month\">Dezember</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">15:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">16:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.landstreicher-konzerte.de\">Landstreicher Konzerte</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">So</div><div class=\"event-ticket__meta__date__day-month\">06.12.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">15:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">16:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><div class=\"event-ticket__content__status\"><div class=\"event-ticket__content__status__label\">Ausverkauft</div></div><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-12-06-senta\">SENTA</a></h1><div class=\"event-ticket__content__subtitle\">Das Mitmach-Popkonzert für die ganze Familie\r<br>\r<br>DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2026-12-06",
+        "doors": "15:00",
+        "show": "16:00",
+        "availability": "sold_out",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": "Ausverkauft"
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2026-12-09-georgia-cavallo",
+      "html": "<article class=\"event-ticket event-ticket--12\" data-realdate=\"2026-12-09 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Mi</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">09</div><div class=\"event-ticket__meta__date__month\">Dezember</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.loft.de\">Loft Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Mi</div><div class=\"event-ticket__meta__date__day-month\">09.12.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><div class=\"event-ticket__content__status\"><div class=\"event-ticket__content__status__label\">Ausverkauft</div></div><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-12-09-georgia-cavallo\">GEORGIA CAVALLO</a></h1><div class=\"event-ticket__content__subtitle\">+ Support: HAMI\r<br>\r<br>DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2026-12-09",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "sold_out",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": "Ausverkauft"
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2026-12-09-oathbreaker",
+      "html": "<article class=\"event-ticket event-ticket--12\" data-realdate=\"2026-12-09 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Mi</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">09</div><div class=\"event-ticket__meta__date__month\">Dezember</div><div class=\"event-ticket__meta__date__year\">2026</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.landstreicher-konzerte.de\">Landstreicher Konzerte</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Mi</div><div class=\"event-ticket__meta__date__day-month\">09.12.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><div class=\"event-ticket__content__status\"><div class=\"event-ticket__content__status__label\">Verlegt</div></div><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-12-09-oathbreaker\">OATHBREAKER</a></h1><div class=\"event-ticket__content__subtitle\">+ Support: PORTRAYAL OF GUILT\r<br>\r<br>HOCHVERLEGT INS KESSELHAUS. BEREITS ERWORBENE TICKETS BEHALTEN IHRE GÜLTIGKEIT!\r<br>\r<br></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2026-12-09",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido-offsite-kesselhaus",
+        "rawType": "Konzert",
+        "rawStatusLabel": "Verlegt"
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2026-06-30-demented-are-go-",
+      "html": "<article class=\"event-ticket event-ticket--highlighted event-ticket--01\" data-realdate=\"2027-01-30 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Sa</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">30</div><div class=\"event-ticket__meta__date__month\">Januar</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"https://www.facebook.com/36Concerts/\">36 Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Sa</div><div class=\"event-ticket__meta__date__day-month\">30.01.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2026-06-30-demented-are-go-\">DEMENTED ARE GO </a></h1><div class=\"event-ticket__content__subtitle\">+Support: DAMAGE DONE BY WORMS</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2027-01-30",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-02-14-alex-sampson",
+      "html": "<article class=\"event-ticket event-ticket--02\" data-realdate=\"2027-02-14 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">So</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">14</div><div class=\"event-ticket__meta__date__month\">Februar</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.trinitymusic.de\">Trinity Music</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">So</div><div class=\"event-ticket__meta__date__day-month\">14.02.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-02-14-alex-sampson\">ALEX SAMPSON</a></h1></div><div class=\"event-ticket__border\"></div></article>",
+      "expected": {
+        "localDate": "2027-02-14",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": null,
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-02-14-alex-sampson-1",
+      "html": "<article class=\"event-ticket event-ticket--02\" data-realdate=\"2027-02-14 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">So</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">14</div><div class=\"event-ticket__meta__date__month\">Februar</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.trinitymusic.de\">Trinity Music</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">So</div><div class=\"event-ticket__meta__date__day-month\">14.02.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-02-14-alex-sampson-1\">Alex Sampson</a></h1><div class=\"event-ticket__content__subtitle\">THE NONSTOP FLIGHT TOUR</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div><div class=\"event-ticket__new\">Neu</div></article>",
+      "expected": {
+        "localDate": "2027-02-14",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-03-05-south-arcade",
+      "html": "<article class=\"event-ticket event-ticket--03\" data-realdate=\"2027-03-05 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Fr</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">05</div><div class=\"event-ticket__meta__date__month\">März</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.loft.de\">Loft Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Fr</div><div class=\"event-ticket__meta__date__day-month\">05.03.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><div class=\"event-ticket__content__status\"><div class=\"event-ticket__content__status__label\">Verlegt</div></div><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-03-05-south-arcade\">SOUTH ARCADE</a></h1><div class=\"event-ticket__content__subtitle\">\"Welcome to the Real World\"-Tour\r<br>\r<br>HOCHVERLEGT INS COLUMBIA THEATER. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2027-03-05",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido-offsite-columbia-theater",
+        "rawType": "Konzert",
+        "rawStatusLabel": "Verlegt"
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-04-30-nichtseattle",
+      "html": "<article class=\"event-ticket event-ticket--04\" data-realdate=\"2027-04-30 19:00:00 +0200\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Fr</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">30</div><div class=\"event-ticket__meta__date__month\">April</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:30</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.puschen.net\">Puschen</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Fr</div><div class=\"event-ticket__meta__date__day-month\">30.04.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:30</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><div class=\"event-ticket__content__status\"><div class=\"event-ticket__content__status__label\">Verlegt</div></div><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-04-30-nichtseattle\">NICHTSEATTLE</a></h1><div class=\"event-ticket__content__subtitle\">Zusatzshow: Große Liebe Tour 2027\r<br>Aufgrund der großen Nachfrage hochverlegt in den Festsaal Kreuzberg. Gekaufte Karten behalten ihre Gültigkeit.\r<br></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2027-04-30",
+        "doors": "19:00",
+        "show": "19:30",
+        "availability": "unknown",
+        "location": "location:lido-offsite-festsaal-kreuzberg",
+        "rawType": "Konzert",
+        "rawStatusLabel": "Verlegt"
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-05-01-rantanplan",
+      "html": "<article class=\"event-ticket event-ticket--05\" data-realdate=\"2027-05-01 19:00:00 +0200\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Sa</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">01</div><div class=\"event-ticket__meta__date__month\">Mai</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"https://www.facebook.com/36Concerts/\">36 Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Sa</div><div class=\"event-ticket__meta__date__day-month\">01.05.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-05-01-rantanplan\">Rantanplan</a></h1><div class=\"event-ticket__content__subtitle\">auf apokalyptischer Reise</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div><div class=\"event-ticket__new\">Neu</div></article>",
+      "expected": {
+        "localDate": "2027-05-01",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-06-25-dirty-projectors",
+      "html": "<article class=\"event-ticket event-ticket--06\" data-realdate=\"2027-06-25 19:00:00 +0200\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Fr</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">25</div><div class=\"event-ticket__meta__date__month\">Juni</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.loft.de\">Loft Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Fr</div><div class=\"event-ticket__meta__date__day-month\">25.06.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-06-25-dirty-projectors\">Dirty Projectors (solo)</a></h1><div class=\"event-ticket__content__subtitle\">Tour 2027</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div><div class=\"event-ticket__new\">Neu</div></article>",
+      "expected": {
+        "localDate": "2027-06-25",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-07-29-john-bush",
+      "html": "<article class=\"event-ticket event-ticket--07\" data-realdate=\"2027-07-29 19:00:00 +0200\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Do</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">29</div><div class=\"event-ticket__meta__date__month\">Juli</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"https://allrooms-agency.com/concerts/\">All Rooms Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Do</div><div class=\"event-ticket__meta__date__day-month\">29.07.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-07-29-john-bush\">JOHN BUSH</a></h1><div class=\"event-ticket__content__subtitle\">Celebrating the Songs of Anthrax 1993 - 2003</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div></article>",
+      "expected": {
+        "localDate": "2027-07-29",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-09-25-dekker",
+      "html": "<article class=\"event-ticket event-ticket--09\" data-realdate=\"2027-09-25 19:00:00 +0200\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Sa</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">25</div><div class=\"event-ticket__meta__date__month\">September</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.loft.de\">Loft Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Sa</div><div class=\"event-ticket__meta__date__day-month\">25.09.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-09-25-dekker\">Dekker</a></h1><div class=\"event-ticket__content__subtitle\">Man on the Mend-Tour 2027</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div><div class=\"event-ticket__new\">Neu</div></article>",
+      "expected": {
+        "localDate": "2027-09-25",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-10-22-gianni-suave",
+      "html": "<article class=\"event-ticket event-ticket--10\" data-realdate=\"2027-10-22 19:00:00 +0200\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Fr</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">22</div><div class=\"event-ticket__meta__date__month\">Oktober</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.landstreicher-konzerte.de\">Landstreicher Konzerte</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Fr</div><div class=\"event-ticket__meta__date__day-month\">22.10.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-10-22-gianni-suave\">Gianni Suave</a></h1><div class=\"event-ticket__content__subtitle\">GIGIGI.REC TOUR 2027</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div><div class=\"event-ticket__new\">Neu</div></article>",
+      "expected": {
+        "localDate": "2027-10-22",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    },
+    {
+      "url": "https://www.lido-berlin.de/events/2027-11-13-laura-cox",
+      "html": "<article class=\"event-ticket event-ticket--11\" data-realdate=\"2027-11-13 19:00:00 +0100\"><div class=\"event-ticket__meta event-ticket__meta--desktop\"><div class=\"event-ticket__meta__day\">Sa</div><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">13</div><div class=\"event-ticket__meta__date__month\">November</div><div class=\"event-ticket__meta__date__year\">2027</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div><div class=\"event-ticket__meta__presenter\"><a target=\"_blank\" href=\"http://www.MFPConcerts.com\">MFP Concerts</a><br /> präsentiert </div></div><div class=\"event-ticket__meta event-ticket__meta--mobile\"><div class=\"event-ticket__meta__date\"><div class=\"event-ticket__meta__date__day\">Sa</div><div class=\"event-ticket__meta__date__day-month\">13.11.</div></div><div class=\"event-ticket__meta__times\"><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">19:00</div><div class=\"event-ticket__meta__times__time__label\">Einlass</div></div><div class=\"event-ticket__meta__times__time\"><div class=\"event-ticket__meta__times__time__value\">20:00</div><div class=\"event-ticket__meta__times__time__label\">Start</div></div></div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__content\"><h1 class=\"event-ticket__content__title\"><a href=\"/events/2027-11-13-laura-cox\">LAURA COX</a></h1><div class=\"event-ticket__content__subtitle\">Live 2027</div></div><div class=\"event-ticket__border\"></div><div class=\"event-ticket__type\"><div class=\"event-ticket__type__label\">Konzert</div></div><div class=\"event-ticket__new\">Neu</div></article>",
+      "expected": {
+        "localDate": "2027-11-13",
+        "doors": "19:00",
+        "show": "20:00",
+        "availability": "unknown",
+        "location": "location:lido",
+        "rawType": "Konzert",
+        "rawStatusLabel": null
+      }
+    }
+  ],
+  "teaser": {
+    "label": "Freitag",
+    "clock": "19:00",
+    "url": "https://www.lido-berlin.de/events/2026-11-20-cassia",
+    "title": "CASSIA",
+    "listingCompleteArticle": false,
+    "selectedDetail": "not captured in rejected hosted attempt; required and pending"
+  },
+  "menu": "<div class=\"filter__month__list\"><a class=\"filter__month__list__item filter__month__list__item--current\" href=\"/\"><div class=\"filter__month__list__item__label filter__month__list__item__label--desktop\">Alle</div><div class=\"filter__month__list__item__label filter__month__list__item__label--mobile\">Gesamt&#xfc;bersicht</div></a><a class=\"filter__month__list__item\" href=\"/?month=11&amp;year=2026\"><div class=\"filter__month__list__item__label filter__month__list__item__label--desktop\">Nov</div><div class=\"filter__month__list__item__label filter__month__list__item__label--mobile\">November</div></a><a class=\"filter__month__list__item\" href=\"/?month=12&amp;year=2026\"><div class=\"filter__month__list__item__label filter__month__list__item__label--desktop\">Dez</div><div class=\"filter__month__list__item__label filter__month__list__item__label--mobile\">Dezember</div></a><a class=\"filter__month__list__item\" href=\"/?month=1&amp;year=2027\"><div class=\"filter__month__list__item__label filter__month__list__item__label--desktop\">Jan</div><div class=\"filter__month__list__item__label filter__month__list__item__label--mobile\">Januar</div></a><a class=\"filter__month__list__item\" href=\"/?month=2&amp;year=2027\"><div class=\"filter__month__list__item__label filter__month__list__item__label--desktop\">Feb</div><div class=\"filter__month__list__item__label filter__month__list__item__label--mobile\">Februar</div></a><a class=\"filter__month__list__item\" href=\"/?month=3&amp;year=2027\"><div class=\"filter__month__list__item__label filter__month__list__item__label--desktop\">M&#xe4;r</div><div class=\"filter__month__list__item__label filter__month__list__item__label--mobile\">M&#xe4;rz</div></a><a class=\"filter__month__list__item\" href=\"/?month=4&amp;year=2027\"><div class=\"filter__month__list__item__label filter__month__list__item__label--desktop\">Apr</div><div class=\"filter__month__list__item__label filter__month__list__item__label--mobile\">April</div></a><a class=\"filter__month__list__item\" href=\"/?coming=2027-05-01\"><div class=\"filter__month__list__item__label\">Folgende</div></a></div>",
+  "teaserHTML": "<div class=\"teaser__next-events__wrapper__event\"><div class=\"teaser__next-events__wrapper__event__date\"><div class=\"teaser__next-events__wrapper__event__date__label\">Freitag</div><div class=\"teaser__next-events__wrapper__event__date__time\">19:00</div></div><div class=\"teaser__next-events__wrapper__event__title teaser__next-events__wrapper__event__title--no-status\"><a href=\"/events/2026-11-20-cassia\"><div class=\"boad-line board-line--0\">CASSIA </div><div class=\"boad-line board-line--1\">+ RUM JUNGLE </div></a></div></div>"
+}

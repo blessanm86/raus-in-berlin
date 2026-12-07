@@ -1,0 +1,310 @@
+@import './after-dark.css';
+
+/* Both refinements retain their own world; only date context and density join. */
+.vr-programme .ip-header {
+  padding: 22px 0;
+}
+.vr-programme .ip-header .ip-wordmark {
+  display: block;
+  font-family: 'Figtree Variable', sans-serif;
+  font-size: 28px;
+  line-height: 0.9;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+}
+.nd-programme.vr-programme .ip-wordmark span {
+  color: var(--nd-orange);
+}
+.vr-programme .ip-calendar {
+  position: sticky;
+  top: 16px;
+  z-index: 2;
+}
+.vr-programme .ip-event-list {
+  min-width: 0;
+}
+.vr-programme .ip-event-list > [hidden] {
+  display: none !important;
+}
+.vr-programme .ip-footer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wt-programme {
+  --wt-ink: #2d1729;
+  --ip-cloud: var(--tw-paper);
+  --ip-blue: #e5dcd2;
+  --ip-ink: var(--wt-ink);
+  --ip-muted: #67485c;
+  --ip-line: #b7a3aa;
+  --ip-lime: var(--tw-coral);
+  --tw-ink: var(--wt-ink);
+  --tw-display-font: Anton, sans-serif;
+  --tw-body-font: Arial, Helvetica, sans-serif;
+  font-family: var(--tw-body-font);
+}
+.wt-programme ::selection {
+  color: var(--wt-ink);
+  background: var(--tw-butter);
+}
+.wt-programme .ip-header {
+  border-bottom: 2px solid var(--wt-ink);
+}
+.wt-programme .ip-wordmark span {
+  color: var(--tw-coral);
+}
+.wt-programme .ip-intro {
+  padding: 24px 0 14px;
+}
+.wt-programme .ip-intro h1 {
+  font-family: Anton, sans-serif;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.wt-programme .ip-intro p {
+  font-size: 16px;
+}
+.wt-programme .ip-demo {
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+.wt-programme .ip-filters {
+  background: transparent;
+  border-top: 1px solid var(--ip-line);
+  border-bottom: 1px solid var(--ip-line);
+  padding: 16px 0;
+  border-radius: 0;
+}
+.wt-programme .ip-filters legend {
+  font-weight: 700;
+}
+.wt-programme .ip-choice span {
+  color: var(--wt-ink);
+  background: #e5dcd2;
+  border-radius: 3px;
+  font-size: 13px;
+}
+.wt-programme .ip-choice input:checked + span {
+  background: var(--tw-coral);
+  box-shadow: inset 0 0 0 1px var(--wt-ink);
+  color: var(--wt-ink);
+  font-weight: 750;
+}
+.wt-programme .ip-choice:hover span {
+  background: var(--tw-rose);
+}
+.wt-programme .ip-choice:hover input:checked + span {
+  background: var(--tw-coral);
+}
+.wt-programme .ip-genre span {
+  background: transparent;
+  font-size: 12px;
+}
+.wt-programme .ip-genre input:checked + span {
+  background: var(--tw-lavender);
+}
+.wt-programme .ip-genre:hover input:checked + span {
+  background: var(--tw-lavender);
+}
+.wt-programme .ip-choose-date,
+.wt-programme .ip-date input {
+  border-radius: 3px;
+  border-color: var(--wt-ink);
+}
+.wt-programme .ip-choose-date:hover {
+  background: var(--tw-butter);
+}
+.wt-programme .ip-results {
+  padding-top: 20px;
+}
+.wt-programme .ip-day {
+  display: block;
+  border: 0;
+  padding: 0 0 26px;
+}
+.wt-programme .ip-calendar {
+  top: 0;
+  width: calc(100% + 12px);
+  padding: 12px 6px;
+  margin: 0 -6px 14px;
+  background: var(--tw-paper);
+  border-bottom: 2px solid var(--wt-ink);
+}
+.wt-programme .ip-calendar time {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+.wt-programme .ip-weekday {
+  font-size: 15px;
+  font-weight: 750;
+}
+.wt-programme .ip-day-number {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.wt-programme .ip-month {
+  font-size: 13px;
+  color: var(--wt-ink);
+}
+.wt-programme .ip-event-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+  padding: 0 6px;
+}
+.wt-programme .ip-event {
+  display: block;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.wt-programme .tw-event {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62px;
+  grid-template-rows: auto 1fr auto;
+  gap: 5px 14px;
+  min-height: 128px;
+  height: 100%;
+  padding: 15px 18px;
+  box-shadow: none;
+  color: var(--wt-ink);
+}
+.wt-programme .tw-event::before,
+.wt-programme .tw-event::after {
+  width: 14px;
+  height: 14px;
+  bottom: 50%;
+  transform: translateY(50%);
+  left: -8px;
+}
+.wt-programme .tw-event::after {
+  left: auto;
+  right: -8px;
+}
+.wt-programme .tw-tag {
+  grid-column: 1;
+  font: 10px var(--tw-body-font);
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.wt-programme .tw-event-title {
+  grid-column: 1;
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  font-size: 23px;
+  line-height: 1.15;
+  letter-spacing: 0;
+  padding: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.wt-programme .tw-venue {
+  grid-column: 1;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.4;
+}
+.wt-programme .tw-event-bottom {
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: stretch;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 0 0 12px;
+  margin: 0;
+  border: 0;
+  position: relative;
+}
+.wt-programme .tw-event-bottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  inset-block: 0;
+  border-left: 1px dashed var(--wt-ink);
+}
+.wt-programme .tw-event-bottom > span,
+.wt-programme .tw-serial {
+  display: none;
+}
+.wt-programme .ip-empty button {
+  color: var(--tw-paper);
+  background: var(--wt-ink);
+}
+.wt-programme .ip-footer p {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+}
+.wt-programme .ip-footer strong {
+  font-weight: 400;
+  color: #a53035;
+}
+.wt-programme .ip-footer a:hover {
+  color: #a53035;
+}
+@media (max-width: 650px) {
+  .vr-programme .ip-header {
+    padding: 18px 0;
+    align-items: center;
+  }
+  .vr-programme .ip-header .ip-wordmark {
+    font-size: 25px;
+  }
+  .nd-programme.vr-programme .ip-calendar {
+    top: 0;
+    width: calc(100% + 28px);
+    margin-left: -14px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .nd-programme.vr-programme .ip-day:nth-child(even) .ip-calendar {
+    margin-left: -14px;
+  }
+  .nd-programme.vr-programme .ip-day-number {
+    font-size: 26px;
+  }
+  .nd-programme.vr-programme .ip-calendar time {
+    flex-wrap: nowrap;
+  }
+  .wt-programme .ip-intro h1 {
+    font-size: 30px;
+  }
+  .wt-programme .ip-intro p {
+    font-size: 14px;
+  }
+  .wt-programme .ip-demo {
+    font-size: 10px;
+  }
+  .wt-programme .ip-event-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .wt-programme .ip-filters .ip-genres {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  .wt-programme .ip-calendar {
+    padding-block: 10px;
+  }
+  .wt-programme .ip-month {
+    font-size: 11px;
+  }
+  .wt-programme .tw-event {
+    min-height: 116px;
+    padding: 14px 16px;
+  }
+  .wt-programme .tw-event-title {
+    font-size: 22px;
+  }
+}

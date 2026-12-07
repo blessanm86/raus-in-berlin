@@ -1,0 +1,583 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:10:10.741Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": null,
+          "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "4f08c3667cc58975743f8c57d0f5aefbf8f472b120769d63e8c629d8c7cc2749",
+    "accepted": true
+  },
+  {
+    "id": "held",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-held",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:10:10.741Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<div id=\"view-calendar-page-1\"><form id=\"views-exposed-form-calendar-page-1\"></form><ul id=\"view-calendar-page-1-months\"><li><a href=\"?no3d=1#202602\" data-target-month=\"202602\">202602</a></li><li><a href=\"?no3d=1#202702\" data-target-month=\"202702\">202702</a></li></ul><div class=\"views-row\"><span class=\"month-indicator\">202602</span><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">5.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/readings\" rel=\"bookmark\">Archive</a></h2><span class=\"location\">Säälchen</span><div class=\"body-content\"></div></article></div><div class=\"views-row\"><span class=\"month-indicator\">202702</span><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">6.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/readings\" rel=\"bookmark\">Lesung &amp; Gespräch</a></h2><var class=\"atc_location\">Säälchen</var><div class=\"body-content\">Beginn: 18:15</div></article></div><div class=\"views-row\"><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">6.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/readings\" rel=\"bookmark\">Lesung &amp; Gespräch</a></h2><var class=\"atc_location\">Säälchen</var><div class=\"body-content\">Beginn: 18:15</div></article></div><div class=\"views-row\"><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">8.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/readings\" rel=\"bookmark\">Lesung &amp; Gespräch</a></h2><span class=\"location\">Säälchen</span><div class=\"body-content\"></div></article></div><div class=\"views-row\"><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">7.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/other\" rel=\"bookmark\">Not Säälchen</a></h2><span class=\"location\">Marktplatz</span><div class=\"body-content\"></div></article></div></div>\n",
+          "captureHash": "dcacc2067fddb77cc476bc8f8312598abb31a5648759b7f97530af1d9e35e2d1",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "3a929cce5db6126c15f7e3be11678c54ca2c38c6acd703aec79990907a4bf39b",
+    "accepted": true
+  },
+  {
+    "id": "future-month-missing",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-future-month-missing",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:10:10.741Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<div id=\"view-calendar-page-1\"><form id=\"views-exposed-form-calendar-page-1\"></form><ul id=\"view-calendar-page-1-months\"><li><a href=\"?no3d=1#202602\" data-target-month=\"202602\">202602</a></li><li><a href=\"?no3d=1#202702\" data-target-month=\"202702\">202702</a></li><li><a href=\"?no3d=1#202806\" data-target-month=\"202806\">202806</a></li></ul><div class=\"views-row\"><span class=\"month-indicator\">202602</span><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">5.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/readings\" rel=\"bookmark\">Archive</a></h2><span class=\"location\">Säälchen</span><div class=\"body-content\"></div></article></div><div class=\"views-row\"><span class=\"month-indicator\">202702</span><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">6.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/readings\" rel=\"bookmark\">Lesung &amp; Gespräch</a></h2><var class=\"atc_location\">Säälchen</var><div class=\"body-content\">Beginn: 18:15</div></article></div><div class=\"views-row\"><article class=\"node node-event view-mode-teaser\"><span class=\"cal--day\">7.</span><span class=\"cal--month\">Febr.</span><h2><a href=\"/veranstaltung/other\" rel=\"bookmark\">Not Säälchen</a></h2><span class=\"location\">Marktplatz</span><div class=\"body-content\"></div></article></div></div>\n",
+          "captureHash": "903d7accad9e1b2c66ea49973c37869b907a8d270f3100d57e06f273a0a8ef4c",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "391584ac859f7108414a7ae8ef2776d01c19e6537c2f81ea8eb08ceb7df4ec3d",
+    "accepted": false
+  },
+  {
+    "id": "unreviewed-pager",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-unreviewed-pager",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:10:10.741Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<div id=\"view-calendar-page-1\"><form id=\"views-exposed-form-calendar-page-1\"></form><a rel=\"next\" href=\"?page=1\">Next</a><ul id=\"view-calendar-page-1-months\"><li><a href=\"?no3d=1#202610\" data-target-month=\"202610\">202610</a></li><li><a href=\"?no3d=1#202611\" data-target-month=\"202611\">202611</a></li><li><a href=\"?no3d=1#202612\" data-target-month=\"202612\">202612</a></li><li><a href=\"?no3d=1#202701\" data-target-month=\"202701\">202701</a></li><li><a href=\"?no3d=1#202702\" data-target-month=\"202702\">202702</a></li><li><a href=\"?no3d=1#202703\" data-target-month=\"202703\">202703</a></li><li><a href=\"?no3d=1#202712\" data-target-month=\"202712\">202712</a></li></ul><div class=\"views-row\"><span class=\"month-indicator\">202612</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"113112Samstag_05am31UTC310012UTC\">\n        <span class=\"cal--weekday\">Sa</span>\n        <span class=\"cal--day\">05.</span>\n        <span class=\"cal--month\">Dez.</span>\n      </time><h2>\n      <a href=\"/veranstaltung/heissa-holzmarkt-winterfestival-2026-3\" rel=\"bookmark\">\n<span> 🔥 HEISSA 🔥 HOLZMARKT WINTERFESTIVAL 2026</span>\n</a>\n    </h2><span class=\"location\">\n      Holzmarkt\n\n\n\n\n </span><span class=\"doors\"> 12:00 Uhr </span><div class=\"body-content\"><p></p></div></article></div>\n<div class=\"views-row\"><span id=\"202701\" name=\"202701\" class=\"month-indicator\" aria-hidden=\"true\">202701</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"063101Freitag_15pm31UTC313001UTC\">\n        <span class=\"cal--weekday\">Fr</span>\n        <span class=\"cal--day\">15.</span>\n        <span class=\"cal--month\">Jan.</span>\n      </time><h2>\n      <a href=\"/veranstaltung/pernille-haaland-nordic-af\" rel=\"bookmark\">\n<span>Pernille Haaland - Nordic AF</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:30 Uhr </span><a href=\"https://fienta.com/pernille-haaland-nordic-af-200990\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum:</strong> 15.01.2027<br><strong>Einlass:</strong> 19:30<br><strong>Beginn:</strong> 20:00<br><strong>Ende:</strong> 21:30<br></p></div></article></div>\n<div class=\"views-row\"><span id=\"202702\" name=\"202702\" class=\"month-indicator\" aria-hidden=\"true\">202702</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"062802Samstag_27pm28UTC280002UTC\">\n        <span class=\"cal--weekday\">Sa</span>\n        <span class=\"cal--day\">27.</span>\n        <span class=\"cal--month\">Febr.</span>\n      </time><h2>\n      <a href=\"/veranstaltung/spielhagen-harmony-ecstasy-0\" rel=\"bookmark\">\n<span>SPIELHAGEN - &quot;HARMONY + ECSTASY&quot;</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:00 Uhr </span><a href=\"https://short-url.cc/1Av1Q\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum:</strong> 27.02.2027<br><strong>Einlass:</strong> 19:00<br><strong>Beginn:</strong> 20:00<br><strong>Ende: </strong>22:00<br></p></div></article></div>\n<div class=\"views-row\"><span id=\"202703\" name=\"202703\" class=\"month-indicator\" aria-hidden=\"true\">202703</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"063103Mittwoch_10pm31UTC310003UTC\">\n        <span class=\"cal--weekday\">Mi</span>\n        <span class=\"cal--day\">10.</span>\n        <span class=\"cal--month\">März</span>\n      </time><h2>\n      <a href=\"/veranstaltung/micha-march-2027\" rel=\"bookmark\">\n<span>MICHA – March 2027</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:00 Uhr </span><a href=\"https://short-url.cc/1Au-z\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum: </strong>10.03.27<br><strong>Einlass: </strong>19:00 Uhr<br><strong>Beginn:</strong> 20:00 Uhr<br><strong>Ende:</strong> 22:00 Uhr<br></p></div></article></div>\n<div class=\"views-row\"><span id=\"202712\" name=\"202712\" class=\"month-indicator\" aria-hidden=\"true\">202712</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"063112Montag_27pm31UTC310012UTC\">\n        <span class=\"cal--weekday\">Mo</span>\n        <span class=\"cal--day\">27.</span>\n        <span class=\"cal--month\">Dez.</span>\n      </time><h2>\n      <a href=\"/veranstaltung/can-ozan\" rel=\"bookmark\">\n<span>Can Ozan</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:00 Uhr </span><a href=\"https://www.eventim.de/event/can-ozan-saeaelchen-21196717/\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum:</strong> 27.12.2026<br><strong>Einlass: </strong>19:00 Uhr<br><strong>Beginn: </strong>20:00 Uhr<br><strong>Ende:</strong> 21:40 Uhr<br></p></div></article></div>\n</div>\n",
+          "captureHash": "ed91d2da5b0a4f86453ab91fa8df6b9aa1811aea95f947be1250a9238e63d2ed",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "f1d7bba56bb36343ef1cd0f5e0849d2687a6759cf30776aaa3a32c3c7fae4c30",
+    "accepted": false
+  },
+  {
+    "id": "invalid-bookmark",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-invalid-bookmark",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:10:10.741Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<div id=\"view-calendar-page-1\"><form id=\"views-exposed-form-calendar-page-1\"></form><ul id=\"view-calendar-page-1-months\"><li><a href=\"?no3d=1#202610\" data-target-month=\"202610\">202610</a></li><li><a href=\"?no3d=1#202611\" data-target-month=\"202611\">202611</a></li><li><a href=\"?no3d=1#202612\" data-target-month=\"202612\">202612</a></li><li><a href=\"?no3d=1#202701\" data-target-month=\"202701\">202701</a></li><li><a href=\"?no3d=1#202702\" data-target-month=\"202702\">202702</a></li><li><a href=\"?no3d=1#202703\" data-target-month=\"202703\">202703</a></li><li><a href=\"?no3d=1#202712\" data-target-month=\"202712\">202712</a></li></ul><div class=\"views-row\"><span class=\"month-indicator\">202612</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"113112Samstag_05am31UTC310012UTC\">\n        <span class=\"cal--weekday\">Sa</span>\n        <span class=\"cal--day\">05.</span>\n        <span class=\"cal--month\">Dez.</span>\n      </time><h2>\n      <a href=\"/veranstaltung/heissa-holzmarkt-winterfestival-2026-3\" rel=\"bookmark\">\n<span> 🔥 HEISSA 🔥 HOLZMARKT WINTERFESTIVAL 2026</span>\n</a>\n    </h2><span class=\"location\">\n      Holzmarkt\n\n\n\n\n </span><span class=\"doors\"> 12:00 Uhr </span><div class=\"body-content\"><p></p></div></article></div>\n<div class=\"views-row\"><span id=\"202701\" name=\"202701\" class=\"month-indicator\" aria-hidden=\"true\">202701</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"063101Freitag_15pm31UTC313001UTC\">\n        <span class=\"cal--weekday\">Fr</span>\n        <span class=\"cal--day\">15.</span>\n        <span class=\"cal--month\">Jan.</span>\n      </time><h2>\n      <a href=\"/veranstaltung/pernille-haaland-nordic-af\" rel=\"bookmark\">\n<span>Pernille Haaland - Nordic AF</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:30 Uhr </span><a href=\"https://fienta.com/pernille-haaland-nordic-af-200990\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum:</strong> 15.01.2027<br><strong>Einlass:</strong> 19:30<br><strong>Beginn:</strong> 20:00<br><strong>Ende:</strong> 21:30<br></p></div></article></div>\n<div class=\"views-row\"><span id=\"202702\" name=\"202702\" class=\"month-indicator\" aria-hidden=\"true\">202702</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"062802Samstag_27pm28UTC280002UTC\">\n        <span class=\"cal--weekday\">Sa</span>\n        <span class=\"cal--day\">27.</span>\n        <span class=\"cal--month\">Febr.</span>\n      </time><h2>\n      <a href=\"/veranstaltung/spielhagen-harmony-ecstasy-0\" rel=\"bookmark\">\n<span>SPIELHAGEN - &quot;HARMONY + ECSTASY&quot;</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:00 Uhr </span><a href=\"https://short-url.cc/1Av1Q\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum:</strong> 27.02.2027<br><strong>Einlass:</strong> 19:00<br><strong>Beginn:</strong> 20:00<br><strong>Ende: </strong>22:00<br></p></div></article></div>\n<div class=\"views-row\"><span id=\"202703\" name=\"202703\" class=\"month-indicator\" aria-hidden=\"true\">202703</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"063103Mittwoch_10pm31UTC310003UTC\">\n        <span class=\"cal--weekday\">Mi</span>\n        <span class=\"cal--day\">10.</span>\n        <span class=\"cal--month\">März</span>\n      </time><h2>\n      <a href=\"/veranstaltung/micha-march-2027\" rel=\"bookmark\">\n<span>MICHA – March 2027</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:00 Uhr </span><a href=\"https://short-url.cc/1Au-z\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum: </strong>10.03.27<br><strong>Einlass: </strong>19:00 Uhr<br><strong>Beginn:</strong> 20:00 Uhr<br><strong>Ende:</strong> 22:00 Uhr<br></p></div></article></div>\n<div class=\"views-row\"><span id=\"202712\" name=\"202712\" class=\"month-indicator\" aria-hidden=\"true\">202712</span><article class=\"node node-event view-mode-teaser\"><time datetime=\"063112Montag_27pm31UTC310012UTC\">\n        <span class=\"cal--weekday\">Mo</span>\n        <span class=\"cal--day\">27.</span>\n        <span class=\"cal--month\">Dez.</span>\n      </time><h2>\n      <a href=\"/broken/can-ozan\" rel=\"bookmark\">\n<span>Can Ozan</span>\n</a>\n    </h2><span class=\"location\">\n      Säälchen\n\n\n\n\n </span><span class=\"doors\"> 19:00 Uhr </span><a href=\"https://www.eventim.de/event/can-ozan-saeaelchen-21196717/\" target=\"_blank\" class=\"link-ticket\" rel=\"noopener\">Buy tickets</a><div class=\"body-content\"><p><strong>Datum:</strong> 27.12.2026<br><strong>Einlass: </strong>19:00 Uhr<br><strong>Beginn: </strong>20:00 Uhr<br><strong>Ende:</strong> 21:40 Uhr<br></p></div></article></div>\n</div>\n",
+          "captureHash": "bf080d4b96384b22e92ec3e2532a8f8316b49f37d7612f17a2c5a41d2502f03d",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "e47209967fcaa57ef76d072e80f7cb6f49434583290738ea9c6e10fbbb731cc2",
+    "accepted": false
+  },
+  {
+    "id": "previous",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-previous",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:12:10.741Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:saalchen-holzmarkt",
+        "adapterVersion": "saalchen-holzmarkt-v1",
+        "runId": "run:ble84-training",
+        "startedAt": "2026-12-05T06:10:10.741Z",
+        "finishedAt": "2026-12-05T06:10:10.741Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:saalchen-holzmarkt",
+            "runId": "run:ble84-training",
+            "url": "https://www.holzmarkt.com/kalender?no3d=1",
+            "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+            "locator": "view-calendar-page-1",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 1,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-05",
+              "to": null
+            },
+            "locationIds": [
+              "location:saalchen"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:saalchen-holzmarkt",
+                "runId": "run:ble84-training",
+                "url": "https://www.holzmarkt.com/kalender?no3d=1",
+                "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+                "locator": "view-calendar-page-1",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://www.holzmarkt.com/kalender?no3d=1"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 4,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": []
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:d6235f8a068276118e8496ef2f41561f6e7b4147c4a194dcd8098392777b4f4b",
+            "identity": {
+              "sourceId": "source:saalchen-holzmarkt",
+              "occurrenceKey": "native:/veranstaltung/can-ozan|2026-12-27",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "/veranstaltung/can-ozan|2026-12-27",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.holzmarkt.com/veranstaltung/can-ozan",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.eventim.de/event/can-ozan-saeaelchen-21196717/"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Can Ozan",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-27",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-27T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2026-12-27",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-27T18:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "19:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": {
+                  "localDate": "2026-12-27",
+                  "localTime": "21:40",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-27T20:40:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "21:40",
+                  "interpretation": "source-berlin-clock"
+                },
+                "rawDateText": "27.12.2026"
+              },
+              "locationIds": [
+                "location:saalchen"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:saalchen-holzmarkt",
+                "runId": "run:ble84-training",
+                "url": "https://www.holzmarkt.com/kalender?no3d=1",
+                "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+                "locator": "calendar-card:5",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "e257bef60e564c8ef3ac9cabe6e78051839cdca564e5576860ef42a5d84eea39",
+            "firstSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedRunId": "run:ble84-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:b68a38c44dfd7c3b7dc6250fc281d76b75aeec31f683764101b99b167b8e7625",
+            "identity": {
+              "sourceId": "source:saalchen-holzmarkt",
+              "occurrenceKey": "native:/veranstaltung/micha-march-2027|2027-03-10",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "/veranstaltung/micha-march-2027|2027-03-10",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.holzmarkt.com/veranstaltung/micha-march-2027",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://short-url.cc/1Au-z"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "MICHA – March 2027",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-03-10",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-03-10T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-03-10",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-03-10T18:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "19:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": {
+                  "localDate": "2027-03-10",
+                  "localTime": "22:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-03-10T21:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "22:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "rawDateText": "10.03.27"
+              },
+              "locationIds": [
+                "location:saalchen"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:saalchen-holzmarkt",
+                "runId": "run:ble84-training",
+                "url": "https://www.holzmarkt.com/kalender?no3d=1",
+                "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+                "locator": "calendar-card:4",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "45a48812a65b0f1e7985b9ed100152f3c9b14e79edec949f52950c39fd065ebe",
+            "firstSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedRunId": "run:ble84-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:50b9a6a2b9bc679224f7a6f4ec474418b7f333dd5ac03df92bb09f4fa918f5fc",
+            "identity": {
+              "sourceId": "source:saalchen-holzmarkt",
+              "occurrenceKey": "native:/veranstaltung/pernille-haaland-nordic-af|2027-01-15",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "/veranstaltung/pernille-haaland-nordic-af|2027-01-15",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.holzmarkt.com/veranstaltung/pernille-haaland-nordic-af",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://fienta.com/pernille-haaland-nordic-af-200990"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Pernille Haaland - Nordic AF",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-15",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-15T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-01-15",
+                  "localTime": "19:30",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-15T18:30:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "19:30",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": {
+                  "localDate": "2027-01-15",
+                  "localTime": "21:30",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-15T20:30:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "21:30",
+                  "interpretation": "source-berlin-clock"
+                },
+                "rawDateText": "15.01.2027"
+              },
+              "locationIds": [
+                "location:saalchen"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:saalchen-holzmarkt",
+                "runId": "run:ble84-training",
+                "url": "https://www.holzmarkt.com/kalender?no3d=1",
+                "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+                "locator": "calendar-card:2",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "dc587eaa3d50a617930f006d37a93060cbec7f4683c0cf5597bc6374c945b8e0",
+            "firstSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedRunId": "run:ble84-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:5bb0db8d3ee5d94c48f4239c9af2101c0c50905e9be50ee1bae60f4553574e28",
+            "identity": {
+              "sourceId": "source:saalchen-holzmarkt",
+              "occurrenceKey": "native:/veranstaltung/spielhagen-harmony-ecstasy-0|2027-02-27",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "/veranstaltung/spielhagen-harmony-ecstasy-0|2027-02-27",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.holzmarkt.com/veranstaltung/spielhagen-harmony-ecstasy-0",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://short-url.cc/1Av1Q"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "SPIELHAGEN - \"HARMONY + ECSTASY\"",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-02-27",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-02-27T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-02-27",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-02-27T18:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "19:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": {
+                  "localDate": "2027-02-27",
+                  "localTime": "22:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-02-27T21:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "22:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "rawDateText": "27.02.2027"
+              },
+              "locationIds": [
+                "location:saalchen"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:saalchen-holzmarkt",
+                "runId": "run:ble84-training",
+                "url": "https://www.holzmarkt.com/kalender?no3d=1",
+                "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+                "locator": "calendar-card:3",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "a50fc8fb659487ea4f1e01d008fc7df3b303fe5a5aa2ccf0d6d4b6b614aac14c",
+            "firstSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastSeenAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedAt": "2026-12-05T06:10:10.741Z",
+            "lastConfirmedRunId": "run:ble84-training"
+          }
+        ],
+        "diagnostics": []
+      },
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": null,
+          "captureHash": "7daa4b5f13dbce5ac4eb2532d44ed4d275a9ec7c78367bebee6e4d695841898a",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "ba902c572abf079e2901c9bdc7a09db351c9f5354d91b0418804e4e45527854e",
+    "accepted": true
+  },
+  {
+    "id": "explicit-empty",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-explicit-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:10:10.741Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<div id=\"view-calendar-page-1\"><form id=\"views-exposed-form-calendar-page-1\"></form><em>Es gibt leider keine bevorstehenden Veranstaltungen.</em></div>\n",
+          "captureHash": "4e2962f0452580c048618ff7192dfe662897374d308dd2d01836e92081df30b5",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "3182f108744805d74c2f49318cbf88ea7c66ad26170b5977b0b5f3e69c371513",
+    "accepted": true
+  },
+  {
+    "id": "http-failure",
+    "input": {
+      "sourceId": "source:saalchen-holzmarkt",
+      "runId": "run:ble84-http-failure",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:10:10.741Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.holzmarkt.com/kalender?no3d=1",
+          "status": 503,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "Service unavailable",
+          "captureHash": "60bbf0436e6db773ac9b5c4e238b59cb7c246ab8aa1dbbf900fa07a26201b919",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "ac40c83c6ec280f526b1f10e114969359af0dd72fb34cac557f5ee07e5971d56",
+    "accepted": false
+  }
+]

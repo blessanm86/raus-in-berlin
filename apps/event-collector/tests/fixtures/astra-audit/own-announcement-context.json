@@ -1,0 +1,303 @@
+{
+  "kind": "exact-original-subtrees-with-explicit-synthetic-test-envelope",
+  "cases": [
+    {
+      "name": "2016-03-08-namika",
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-03-08-namika",
+        "title": "NAMIKA",
+        "subtitle": "+ ROLA & BENGIO VERLEGT VOM PBHF CLUB! BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2016-03-08",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=50",
+            "captureHash": "a69f7470c2b8fed2822c7e2f2857df6c75112d6b8a934d85379be3f4788d64ad",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "source": {
+        "url": "https://www.astra-berlin.de/events/2016-03-08-namika",
+        "body": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/e00fbe37b070c43625815d6a9034791b591cce433de1afecbeb30b91f6a84edc",
+        "bytes": 22107,
+        "sha256": "e00fbe37b070c43625815d6a9034791b591cce433de1afecbeb30b91f6a84edc",
+        "originalCapturedAt": "2026-11-09T15:30:26.751Z"
+      },
+      "fragments": [
+        {
+          "role": "metadata",
+          "startUTF16": 9925,
+          "endUTF16": 10359,
+          "sha256": "9784efd61e859aa8e794c1d3b61d21a1151b28cce76f9d0f9915aca2a7c05743",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"NAMIKA\",\n    \"startDate\" : \"2016-03-08T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2016-03-08-namika\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 10360,
+          "endUTF16": 10861,
+          "sha256": "7f49e72ed2087e3c9797997c82e076f104e2b1fbafed57d157b2429aa94e1188",
+          "html": "<div class=\"show-navigation show-navigation--4\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-03-05-the-electro-swing-revolution\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-03-11-indie-kollektiv\">Next</a></div></div>"
+        },
+        {
+          "role": "header",
+          "startUTF16": 11043,
+          "endUTF16": 14097,
+          "sha256": "74f58b1f07865cf3f3bd72c343e1bbede6b8101db9aac118fe75b150b40f8727",
+          "html": "<header class=\"event event--4  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">08.03.16</div><div class=\"event__date event__date--short\">08.03.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2016-03-08-namika\">NAMIKA</a></h1><div class=\"event__subtitle\">+ ROLA &amp; BENGIO VERLEGT VOM PBHF CLUB! BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/4309/medium_d3b5fd7ab7967dac327e0ef18e21c277.jpg\" alt=\"Medium d3b5fd7ab7967dac327e0ef18e21c277\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2016-03-08-namika\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2016-03-08-namika\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=NAMIKA&amp;body=https://www.astra-berlin.de/events/2016-03-08-namika\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=NAMIKA https://www.astra-berlin.de/events/2016-03-08-namika\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "gig",
+          "startUTF16": 15461,
+          "endUTF16": 16227,
+          "sha256": "80daa60ca6511eb0b82c4aa4e8ba1e04a075b1fb9f9d2108549dc7dda186a0ec",
+          "html": "<div class=\"gig__description fitvids\">ACHTUNG: Das Konzert wird aufgrund der großen Nachfrage vom PBHF Club ins Astra Kulturhaus verlegt. Alle bereits gekauften Karten behalten ihre Gültigkeit.\r\n<br><br>\r\nNAMIKA ist aktuell einfach nicht zu stoppen! Nicht nur ihr Debütalbum „Nador“ und der Song „Lieblingsmensch“ halten sich seit Wochen erfolgreich in den Charts, auch ihre neueste Single und EP-Veröffentlichung „Hellwach“ schlägt ein wie eine Bombe – beim Bundesvision Songcontest 2015 landet die Newcomerin damit jüngst sicher den siebten Platz für das Bundesland Hessen.\r\n<br><br>\r\nIhre erste Tour in diesem Herbst ist bereits komplett ausverkauft und darum setzen wir noch einen drauf: NAMIKA wird im Frühjahr 2016 auf eine ausgedehnte zweite Tour gehen!</div>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 18012,
+          "endUTF16": 18513,
+          "sha256": "7f49e72ed2087e3c9797997c82e076f104e2b1fbafed57d157b2429aa94e1188",
+          "html": "<div class=\"show-navigation show-navigation--4\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-03-05-the-electro-swing-revolution\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-03-11-indie-kollektiv\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "name": "2016-03-24-matt-corby",
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-03-24-matt-corby",
+        "title": "MATT CORBY",
+        "subtitle": "VERLEGT VOM COLUMBIA THEATER! BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT! AUSVERKAUFT! SOLD OUT!",
+        "date": "2016-03-24",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=50",
+            "captureHash": "a69f7470c2b8fed2822c7e2f2857df6c75112d6b8a934d85379be3f4788d64ad",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "source": {
+        "url": "https://www.astra-berlin.de/events/2016-03-24-matt-corby",
+        "body": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/9c9ab8630b50f5a10cb2c6c447b77f4296d2b0bfe5182c68c6deaec8978a062b",
+        "bytes": 21788,
+        "sha256": "9c9ab8630b50f5a10cb2c6c447b77f4296d2b0bfe5182c68c6deaec8978a062b",
+        "originalCapturedAt": "2026-11-09T15:30:29.314Z"
+      },
+      "fragments": [
+        {
+          "role": "metadata",
+          "startUTF16": 9933,
+          "endUTF16": 10375,
+          "sha256": "ae50526698a2b4644377150bd9e25faf686a26d7649029c7184f2cdc2d741d79",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"MATT CORBY\",\n    \"startDate\" : \"2016-03-24T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2016-03-24-matt-corby\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 10376,
+          "endUTF16": 10857,
+          "sha256": "0c3d32c1da89dc109302b33ccf4b38de34eb52993d48219b8f5459643c393855",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-03-23-romano\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-03-25-goldene-neunziger\">Next</a></div></div>"
+        },
+        {
+          "role": "header",
+          "startUTF16": 11039,
+          "endUTF16": 14197,
+          "sha256": "a5215ab6c19c471dc6602e14c6ddaa37f5ee8cc6091aa9286a70e2c43ae147cc",
+          "html": "<header class=\"event event--3 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Thu</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Thursday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">24.03.16</div><div class=\"event__date event__date--short\">24.03.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2016-03-24-matt-corby\">MATT CORBY</a></h1><div class=\"event__subtitle\">VERLEGT VOM COLUMBIA THEATER!  BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT! AUSVERKAUFT! SOLD OUT!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/4306/medium_56ea1c8689ef62415ccca9e718a7cce8.jpg\" alt=\"Medium 56ea1c8689ef62415ccca9e718a7cce8\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2016-03-24-matt-corby\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2016-03-24-matt-corby\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=MATT CORBY&amp;body=https://www.astra-berlin.de/events/2016-03-24-matt-corby\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=MATT CORBY https://www.astra-berlin.de/events/2016-03-24-matt-corby\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "gig",
+          "startUTF16": 15441,
+          "endUTF16": 16932,
+          "sha256": "10e7be751c9de0b062b94b0b46aa1bd48acbe589f260206beb80625082a41f9b",
+          "html": "<div class=\"gig__description fitvids\">Das Konzert von Matt Corby am 24.03. wird aufgrund der großen Nachfrage vom Columbia Theater ins Astra Kulturhaus hochverlegt. Alle bereits gekauften Karten behalten ihre Gültigkeit, Tickets für das Konzert sind weiterhin erhältlich.\r\n<br><br>\r\nAuf der Tournee im März stellt der 25jährige Australier sein Debütalbum „Telluric“ vor, das am 15. März erscheint.\r\n<br><br>\r\nMatt Corby wuchs in Sydney auf und wurde schon früh von der Gospel-Musik geprägt; seine Leidenschaft für Musik wurde von Interpretationen der Gospel-Hymne “His Eye Is On The Sparrow”, sowie später auch von der Band “Crosby, Stills, Nash & Young” entfacht. Inzwischen wurden Corbys Talente von ganz alltäglichen, aber auch sehr außergewöhnlichen Erfahrungen gefördert: auf Tour mit einer Kirchenband, ein Job bei Subway, Musikstipendien, Support-Slots und Talentshows – bis er sich in seinen späten Teenagerjahren ausgebrannt wiederfand, verwirrt und verunsichert wohin er mit seiner Musik eigentlich wollte.\r\n<br><br>\r\nEs brauchte einen Trip nach London, kurz nach seinem 18. Geburtstag, um seinen Weg zurück zur kreativen Zufriedenheit zu finden. Hier spielte er einige Shows und lernte, sich wieder in die Musik zu verlieben und traf so auf das Label Communion (Ben Howard, Marcus Foster, The Staves). So fand sich Corby ermutigt das Handwerk des Songwritings zu lernen, um die Vermählung zwischen der Stärke seiner Stimme und den Worten, die sie tranportiert, zu verstehen.</div>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 17703,
+          "endUTF16": 18184,
+          "sha256": "0c3d32c1da89dc109302b33ccf4b38de34eb52993d48219b8f5459643c393855",
+          "html": "<div class=\"show-navigation show-navigation--3\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-03-23-romano\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-03-25-goldene-neunziger\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "name": "2016-09-28-flatbush-zombies",
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1",
+        "title": "FLATBUSH ZOMBIES",
+        "subtitle": "+ A$AP TWELVYY",
+        "date": "2016-09-28",
+        "show": "21:00",
+        "doors": "19:30",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=56",
+            "captureHash": "c593a7ef1157bace99aa6a1aef004010f0a198c39d540d48528b77d3e93e1656",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "source": {
+        "url": "https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1",
+        "body": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/d2708042eaf4d0aa0260b6011c65edf02ffcfd50d0c2069ae1167f3c7ed24a42",
+        "bytes": 21285,
+        "sha256": "d2708042eaf4d0aa0260b6011c65edf02ffcfd50d0c2069ae1167f3c7ed24a42",
+        "originalCapturedAt": "2026-11-09T15:30:34.830Z"
+      },
+      "fragments": [
+        {
+          "role": "metadata",
+          "startUTF16": 9947,
+          "endUTF16": 10403,
+          "sha256": "c3ff5d6d10e02c1dc3c4ae4b0672f12d9b9864de2d7c6eb8b2bf96ea12f3ab2a",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"FLATBUSH ZOMBIES\",\n    \"startDate\" : \"2016-09-28T21:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 10404,
+          "endUTF16": 10892,
+          "sha256": "65b8986201e7c5ebaa64f2f9349baf81d1ec845ac260c0958b47e20b4aa5cee9",
+          "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-09-24-epic-fail-floor-party\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-09-30-bass-dive\">Next</a></div></div>"
+        },
+        {
+          "role": "header",
+          "startUTF16": 11059,
+          "endUTF16": 13917,
+          "sha256": "92f47aa6fd2a69b41614ceb833cb0f0145b6eca1ee3d5b022efe53ae0acd7541",
+          "html": "<header class=\"event event--6 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">new venue</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">28.09.16</div><div class=\"event__date event__date--short\">28.09.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:30</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">21:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2016-09-28-flatbush-zombies-1\">FLATBUSH ZOMBIES</a></h1><div class=\"event__subtitle\">+ A$AP TWELVYY</div></div><div class=\"event__right-col\"></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=FLATBUSH ZOMBIES&amp;body=https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=FLATBUSH ZOMBIES https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "dedicated",
+          "startUTF16": 14858,
+          "endUTF16": 15060,
+          "sha256": "96c49da5459f1d9f74decb19bda1718517912ce28d78730aa6b7b216192af69f",
+          "html": "<div class=\"detail__description\"><p><strong>Die Show von Flatbush Zombies wird in's Columbia Theater Berlin verlegt! </strong></p><p><strong>Tickets behalten natürlich ihre Gültigkeit</strong></p></div>"
+        },
+        {
+          "role": "gig",
+          "startUTF16": 15424,
+          "endUTF16": 16053,
+          "sha256": "2eb1bac007914377f8a219f594af7af0ca543c28770ba2a2c785e82513a5c660",
+          "html": "<div class=\"gig__description fitvids\"><p>Ganze vier Jahre ist es her, seit die Flatbush Zombies mit ihrem Mixtape „D.R.U.G.S“ aufzeigten, dass das Beast-Coast-Movement nicht nur ein Haufen Kids mit Neunziger-Fetisch ist. LSD, 808s und Metaebenen – die druffen Drei gehen gut und gerne als Mitbegründer des Psychedelic Rap durch. Mit „3001: A Laced Odyssey“ ist im März ihr Debütalbum erschienen – ein vorläufiger Höhepunkt in einer wahnwitzigen Laufbahn, die sich von Free Downloads und Merchandise in Eigenherstellung zu einer Weltkarriere formte. Im September/Oktober holen wir das Trio aus Brooklyn nach Deutschland!</p></div>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 17207,
+          "endUTF16": 17695,
+          "sha256": "65b8986201e7c5ebaa64f2f9349baf81d1ec845ac260c0958b47e20b4aa5cee9",
+          "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-09-24-epic-fail-floor-party\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-09-30-bass-dive\">Next</a></div></div>"
+        }
+      ]
+    },
+    {
+      "name": "2017-03-08-austra",
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2017-03-08-austra",
+        "title": "AUSTRA",
+        "subtitle": "",
+        "date": "2017-03-08",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "relocation",
+        "statusText": "Verlegt",
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=61",
+            "captureHash": "836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "source": {
+        "url": "https://www.astra-berlin.de/events/2017-03-08-austra",
+        "body": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/bfdfe19eba1b1aa6809a5f95b024bf89dc2e3590cfa0ee0980cf530fad497564",
+        "bytes": 22764,
+        "sha256": "bfdfe19eba1b1aa6809a5f95b024bf89dc2e3590cfa0ee0980cf530fad497564",
+        "originalCapturedAt": "2026-11-09T15:30:37.994Z"
+      },
+      "fragments": [
+        {
+          "role": "metadata",
+          "startUTF16": 9926,
+          "endUTF16": 10360,
+          "sha256": "76cb9b59843c26f18aa927acf82b1178bf41e250c51af215d9f5df4eb2df45e6",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"AUSTRA\",\n    \"startDate\" : \"2017-03-08T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2017-03-08-austra\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 10361,
+          "endUTF16": 10844,
+          "sha256": "e51a795756d56031844ecf3887a600d3d5559dfc8e5bef695aec4b0aa9910720",
+          "html": "<div class=\"show-navigation show-navigation--12\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2017-02-10-tycho\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2017-03-10-grossstadtgefl-ster\">Next</a></div></div>"
+        },
+        {
+          "role": "header",
+          "startUTF16": 11012,
+          "endUTF16": 14033,
+          "sha256": "59ea7f62305a38a84dcfac838571aac2f3958895f071ef8f597680e641f7795e",
+          "html": "<header class=\"event event--12 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">new venue</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">08.03.17</div><div class=\"event__date event__date--short\">08.03.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2017-03-08-austra\">AUSTRA</a></h1></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/7176/medium_15304289_10155526787002995_5186721654830311068_o.jpg\" alt=\"Medium 15304289 10155526787002995 5186721654830311068 o\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2017-03-08-austra\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2017-03-08-austra\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=AUSTRA&amp;body=https://www.astra-berlin.de/events/2017-03-08-austra\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=AUSTRA https://www.astra-berlin.de/events/2017-03-08-austra\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+        },
+        {
+          "role": "dedicated",
+          "startUTF16": 14976,
+          "endUTF16": 15570,
+          "sha256": "0c25a1886544f63e2731b96e25a1007a57e0b8ba8a161848329b062d74068845",
+          "html": "<div class=\"detail__description\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/7176/medium_15304289_10155526787002995_5186721654830311068_o.jpg\" alt=\"Medium 15304289 10155526787002995 5186721654830311068 o\" /><div class=\"image__overlay\"></div></div><p><strong>Leider muss die Show von Austra heute in Berlin aus medizinischen Gründen verschoben werden. Wir werden das Konzert allerdings am Montag, 13. März nachholen. Bereits gekaufte Tickets behalten für den Nachholtermin ihre Gültigkeit.</strong></p></div>"
+        },
+        {
+          "role": "gig",
+          "startUTF16": 16334,
+          "endUTF16": 17717,
+          "sha256": "530117d980b6116d1e9de84b6f5b8235f61e144b6aad19b8cf7c00ddcd5ae0ce",
+          "html": "<div class=\"gig__description fitvids\"><p>Die Zukunft wird nicht so aussehen wie die Vergangenheit: Dystopische Schreckensbilder setzen dies als gegeben voraus, aber utopische Vorstellungen sind für die Menschheit ebenso wichtig. Future Politics, Austras drittes und bis dato ambitioniertestes Album, ist ein Aufruf, sich radikalen Hoffnungen zu verpflichten, sich „zu engagieren, um die drohenden Dystopien zu verdrängen“, wie es Katie Stelmanis beschreibt, Austras Bandleaderin, die von Maya Postepski (aka Princess Century), Dorian Wolf und Ryan Wonsiak tatkräftig unterstützt wird. „Es geht nicht nur darum, Hoffnung in die Zukunft zu setzen, sondern darum, dass jeder gefordert ist, an der Gestaltung der Zukunft mitzuwirken. Die Grenzen, wie die Zukunft aussehen wird, sind ebenso faszinierend wie endlos. Das hat weniger damit zu tun ‚’politisch’ zu sein, sondern über Grenzen hinaus zu denken – und das in jedem Bereich.“</p><p>Katie Stelmanis hat das Album geschrieben, produziert und saß am Mischpult; Maya Postepski fungierte bei der Hälfte des Albums als Co-Produzentin. Abgemischt wurde es von Alice Wilder, die für die Band sonst den Live-Sound abmischt, und gemastered wurde das Album schließlich von Heba Kadry in New York.</p><p><iframe width=\"500\" height=\"281\" src=\"//player.vimeo.com/video/64771716\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 18680,
+          "endUTF16": 19163,
+          "sha256": "e51a795756d56031844ecf3887a600d3d5559dfc8e5bef695aec4b0aa9910720",
+          "html": "<div class=\"show-navigation show-navigation--12\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2017-02-10-tycho\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2017-03-10-grossstadtgefl-ster\">Next</a></div></div>"
+        }
+      ]
+    }
+  ]
+}

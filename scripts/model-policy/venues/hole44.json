@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "hole44",
+          "version": "hole44-programme-v1",
+          "bundleHash": "d2773357d7724a323aafb02ce195ba8726c4e1ea0563f8ae4274dfdd681df888",
+          "promotionHash": "0f2cf20a98b160d0b2b22cf250f276cde78fcb4e33b0dac23beb74444bfd779b",
+          "replayEvidenceHash": "f1e61fa4d2d9620d9603e0a8489f14adbae679770f105069ec494b4916b9d96f"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "hole44",
+          "version": "hole44-programme-v2",
+          "bundleHash": "671ce72a32c05c295b30fa213955aa5b37e7bcc7c66363fd7b124f095a3116bd",
+          "promotionHash": "ca045b563d713d1dfd98364488cf68d235a64cfe54155d3d2ec16243a6ad0e9f",
+          "replayEvidenceHash": "2bd44d38fffecef074462c89076926bb17c2db0f2677312af59366caaeae7af3",
+          "replacesPromotionHash": "0f2cf20a98b160d0b2b22cf250f276cde78fcb4e33b0dac23beb74444bfd779b"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "hole44",
+          "version": "hole44-programme-v3",
+          "bundleHash": "5502a6bb25e5408770ac0d94d21430fe0f1aaa734d27ad61edfd683e1d71b2d3",
+          "promotionHash": "79887bfd6681bdd041fbf2b8365322ac5e02d11c9f975103a7f70af01636f3d0",
+          "replayEvidenceHash": "33e25d98038b0d6ced4446653e8da23bbbf5b9f34e703e8bdde137bdf8235b8b",
+          "replacesPromotionHash": "ca045b563d713d1dfd98364488cf68d235a64cfe54155d3d2ec16243a6ad0e9f"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "hole44",
+          "version": "hole44-programme-v4",
+          "bundleHash": "afa03c0cf2350a7503361a94666649f2a7e4a4222439b1220b05427d0f069d1b",
+          "promotionHash": "287d779290d5e9661e4f53c9aa943dae0f57b5f2ce84a1965ba1ed834dce05a4",
+          "replayEvidenceHash": "08830666cddaf812eab4cd69c795259d1b1cfdce8576328abafe084a5641d22d",
+          "replacesPromotionHash": "79887bfd6681bdd041fbf2b8365322ac5e02d11c9f975103a7f70af01636f3d0"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "training-joint-active-and-inactive",
+    "split": "training",
+    "input": {
+      "sourceId": "source:maschinenhaus-programme",
+      "runId": "run:maschinenhaus-training-joint-active-and-inactive",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": "2026-12-06"
+      },
+      "referenceTime": "2026-12-05T08:26:50.128Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.kesselhaus.net/de/calendar",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><nav><a href=\"/de/calendar?part=2002-12\">2002/12</a><a href=\"/de/calendar?part=2003-12\">2003/12</a><a href=\"/de/calendar?part=2004-12\">2004/12</a><a href=\"/de/calendar?part=2005-12\">2005/12</a><a href=\"/de/calendar?part=2006-12\">2006/12</a><a href=\"/de/calendar?part=2007-12\">2007/12</a><a href=\"/de/calendar?part=2008-12\">2008/12</a><a href=\"/de/calendar?part=2009-12\">2009/12</a><a href=\"/de/calendar?part=2010-12\">2010/12</a><a href=\"/de/calendar?part=2011-12\">2011/12</a><a href=\"/de/calendar?part=2012-12\">2012/12</a><a href=\"/de/calendar?part=2013-12\">2013/12</a><a href=\"/de/calendar?part=2014-12\">2014/12</a><a href=\"/de/calendar?part=2015-12\">2015/12</a><a href=\"/de/calendar?part=2016-12\">2016/12</a><a href=\"/de/calendar?part=2017-12\">2017/12</a><a href=\"/de/calendar?part=2018-12\">2018/12</a><a href=\"/de/calendar?part=2019-12\">2019/12</a><a href=\"/de/calendar?part=2020-12\">2020/12</a><a href=\"/de/calendar?part=2021-12\">2021/12</a><a href=\"/de/calendar?part=2022-12\">2022/12</a><a href=\"/de/calendar?part=2023-12\">2023/12</a><a href=\"/de/calendar?part=2024-12\">2024/12</a><a href=\"/de/calendar?part=2025-12\">2025/12</a><a href=\"/de/calendar?part=2026-01\">2026/1</a><a href=\"/de/calendar?part=2026-02\">2026/2</a><a href=\"/de/calendar?part=2026-03\">2026/3</a><a href=\"/de/calendar?part=2026-04\">2026/4</a><a href=\"/de/calendar?part=2026-05\">2026/5</a><a href=\"/de/calendar?part=2026-06\">2026/6</a><a href=\"/de/calendar?part=2026-07\">2026/7</a><a href=\"/de/calendar?part=2026-08\">2026/8</a><a href=\"/de/calendar?part=2026-09\">2026/9</a><a href=\"/de/calendar?part=2026-10\">2026/10</a><a href=\"/de/calendar?part=2026-11\">2026/11</a><a href=\"/de/calendar?part=2026-12\">2026/12</a><a href=\"/de/calendar?part=2027-12\">2027/12</a></nav><div class=\"partly program\"><a class=\"item-link\" href=\"/de/calendar/joint-one\"><div class=\"section-date\"><span class=\"day-number\">05</span><span class=\"day-month\">Dezember</span><span class=\"day-time\">22:00</span></div><span class=\"title\">Move iT! - die 90er Party</span><span class=\"location\">Kesselhaus &amp; Maschinenhaus</span></a><a class=\"item-link\" href=\"/de/calendar/other-one\"><div class=\"section-date\"><span class=\"day-number\">05</span><span class=\"day-month\">Dezember</span><span class=\"day-time\">22:00</span></div><span class=\"title\">Other hall</span><span class=\"location\">Kesselhaus</span></a></div><script id=\"serverApp-state\">{&q;store.fixture.doc:/events//joint-one/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//joint-one/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;venue&q;:&q;/venues//kesselhaus-maschinenhaus&q;},&q;store.fixture.doc:/events//joint-one/meta:de/de-rev&q;:{&q;title&q;:&q;Move iT! - die 90er Party&q;},&q;store.fixture.doc:/events//inactive-twin/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//inactive-twin/meta:base/base-rev&q;:{&q;active&q;:false,&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;venue&q;:&q;/venues//kesselhaus-maschinenhaus&q;},&q;store.fixture.doc:/events//inactive-twin/meta:de/de-rev&q;:{&q;title&q;:&q;Move iT! - die 90er Party&q;},&q;store.fixture.doc:/events//other-one/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//other-one/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;venue&q;:&q;/venues//kesselhaus&q;},&q;store.fixture.doc:/events//other-one/meta:de/de-rev&q;:{&q;title&q;:&q;Other hall&q;},&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2026-12\\&q;,\\&q;to\\&q;:\\&q;2027-01\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[{&q;id&q;:&q;joint-one&q;,&q;urlid&q;:&q;/events//joint-one&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;active&q;:true}},{&q;id&q;:&q;inactive-twin&q;,&q;urlid&q;:&q;/events//inactive-twin&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;}},{&q;id&q;:&q;other-one&q;,&q;urlid&q;:&q;/events//other-one&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;active&q;:true}}],&q;nextCursor&q;:[&q;cursor&q;]}}</script></body></html>",
+          "captureHash": "e3b3d41fc4403e430d418c968e6ccbf2c6c6a1eee5d1dd082b4f44cd98884175",
+          "representation": "html",
+          "attempts": 1
+        }
+      ]
+    },
+    "accepted": true,
+    "diagnostics": [],
+    "expectedSourceHash": "3881f553620d0224eea6011efa8dfacbc5919804d61b44c7bbd4bb46d63eb4d8"
+  },
+  {
+    "id": "held-forward-and-midnight",
+    "split": "held-out",
+    "input": {
+      "sourceId": "source:maschinenhaus-programme",
+      "runId": "run:maschinenhaus-held-forward-and-midnight",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-01",
+        "to": "2027-04-01"
+      },
+      "referenceTime": "2026-12-05T08:26:50.128Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.kesselhaus.net/de/calendar",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><nav><a href=\"/de/calendar?part=2002-12\">2002/12</a><a href=\"/de/calendar?part=2003-12\">2003/12</a><a href=\"/de/calendar?part=2004-12\">2004/12</a><a href=\"/de/calendar?part=2005-12\">2005/12</a><a href=\"/de/calendar?part=2006-12\">2006/12</a><a href=\"/de/calendar?part=2007-12\">2007/12</a><a href=\"/de/calendar?part=2008-12\">2008/12</a><a href=\"/de/calendar?part=2009-12\">2009/12</a><a href=\"/de/calendar?part=2010-12\">2010/12</a><a href=\"/de/calendar?part=2011-12\">2011/12</a><a href=\"/de/calendar?part=2012-12\">2012/12</a><a href=\"/de/calendar?part=2013-12\">2013/12</a><a href=\"/de/calendar?part=2014-12\">2014/12</a><a href=\"/de/calendar?part=2015-12\">2015/12</a><a href=\"/de/calendar?part=2016-12\">2016/12</a><a href=\"/de/calendar?part=2017-12\">2017/12</a><a href=\"/de/calendar?part=2018-12\">2018/12</a><a href=\"/de/calendar?part=2019-12\">2019/12</a><a href=\"/de/calendar?part=2020-12\">2020/12</a><a href=\"/de/calendar?part=2021-12\">2021/12</a><a href=\"/de/calendar?part=2022-12\">2022/12</a><a href=\"/de/calendar?part=2023-12\">2023/12</a><a href=\"/de/calendar?part=2024-12\">2024/12</a><a href=\"/de/calendar?part=2025-12\">2025/12</a><a href=\"/de/calendar?part=2026-12\">2026/12</a><a href=\"/de/calendar?part=2027-01\">2027/1</a><a href=\"/de/calendar?part=2027-02\">2027/2</a><a href=\"/de/calendar?part=2027-03\">2027/3</a><a href=\"/de/calendar?part=2027-04\">2027/4</a><a href=\"/de/calendar?part=2027-05\">2027/5</a><a href=\"/de/calendar?part=2027-06\">2027/6</a><a href=\"/de/calendar?part=2027-07\">2027/7</a><a href=\"/de/calendar?part=2027-08\">2027/8</a><a href=\"/de/calendar?part=2027-09\">2027/9</a><a href=\"/de/calendar?part=2027-10\">2027/10</a><a href=\"/de/calendar?part=2027-11\">2027/11</a><a href=\"/de/calendar?part=2027-12\">2027/12</a></nav><div class=\"partly program\"></div><script id=\"serverApp-state\">{&q;store.fixture.doc:/events//repeat-early/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//repeat-early/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2027-03-31T22:30:00.000Z&q;,&q;venue&q;:&q;/venues//maschinenhaus&q;},&q;store.fixture.doc:/events//repeat-early/meta:de/de-rev&q;:{&q;title&q;:&q;A repeat performance&q;},&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2027-03\\&q;,\\&q;to\\&q;:\\&q;2027-04\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[{&q;id&q;:&q;repeat-early&q;,&q;urlid&q;:&q;/events//repeat-early&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2027-03-31T22:30:00.000Z&q;,&q;active&q;:true}}],&q;nextCursor&q;:[&q;cursor&q;]}}</script></body></html>",
+          "captureHash": "e3ffff8e905c1d988ba1aaca7d4057aa97a6e6d0785b745cedad9a9b611b5919",
+          "representation": "html",
+          "attempts": 1
+        },
+        {
+          "url": "https://www.kesselhaus.net/de/calendar?part=2027-03",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><nav><a href=\"/de/calendar?part=2002-12\">2002/12</a><a href=\"/de/calendar?part=2003-12\">2003/12</a><a href=\"/de/calendar?part=2004-12\">2004/12</a><a href=\"/de/calendar?part=2005-12\">2005/12</a><a href=\"/de/calendar?part=2006-12\">2006/12</a><a href=\"/de/calendar?part=2007-12\">2007/12</a><a href=\"/de/calendar?part=2008-12\">2008/12</a><a href=\"/de/calendar?part=2009-12\">2009/12</a><a href=\"/de/calendar?part=2010-12\">2010/12</a><a href=\"/de/calendar?part=2011-12\">2011/12</a><a href=\"/de/calendar?part=2012-12\">2012/12</a><a href=\"/de/calendar?part=2013-12\">2013/12</a><a href=\"/de/calendar?part=2014-12\">2014/12</a><a href=\"/de/calendar?part=2015-12\">2015/12</a><a href=\"/de/calendar?part=2016-12\">2016/12</a><a href=\"/de/calendar?part=2017-12\">2017/12</a><a href=\"/de/calendar?part=2018-12\">2018/12</a><a href=\"/de/calendar?part=2019-12\">2019/12</a><a href=\"/de/calendar?part=2020-12\">2020/12</a><a href=\"/de/calendar?part=2021-12\">2021/12</a><a href=\"/de/calendar?part=2022-12\">2022/12</a><a href=\"/de/calendar?part=2023-12\">2023/12</a><a href=\"/de/calendar?part=2024-12\">2024/12</a><a href=\"/de/calendar?part=2025-12\">2025/12</a><a href=\"/de/calendar?part=2026-12\">2026/12</a><a href=\"/de/calendar?part=2027-01\">2027/1</a><a href=\"/de/calendar?part=2027-02\">2027/2</a><a href=\"/de/calendar?part=2027-03\">2027/3</a><a href=\"/de/calendar?part=2027-04\">2027/4</a><a href=\"/de/calendar?part=2027-05\">2027/5</a><a href=\"/de/calendar?part=2027-06\">2027/6</a><a href=\"/de/calendar?part=2027-07\">2027/7</a><a href=\"/de/calendar?part=2027-08\">2027/8</a><a href=\"/de/calendar?part=2027-09\">2027/9</a><a href=\"/de/calendar?part=2027-10\">2027/10</a><a href=\"/de/calendar?part=2027-11\">2027/11</a><a href=\"/de/calendar?part=2027-12\">2027/12</a></nav><div class=\"partly program\"><a class=\"item-link\"><div class=\"section-date\"><span class=\"day-number\">01</span><span class=\"day-month\">April</span><span class=\"day-time\">00:30</span></div><span class=\"title\">A repeat performance</span><span class=\"label\">Verschoben</span><span class=\"subtitle\">Die Show wurde auf den 01.04.27 verschoben!</span></a><a class=\"item-link\" href=\"/de/calendar/repeat-late\"><div class=\"section-date\"><span class=\"day-number\">01</span><span class=\"day-month\">April</span><span class=\"day-time\">20:15</span></div><span class=\"title\">A repeat performance</span><span class=\"location\">Maschinenhaus</span></a></div><script id=\"serverApp-state\">{&q;store.fixture.doc:/events//repeat-early/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//repeat-early/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2027-03-31T22:30:00.000Z&q;},&q;store.fixture.doc:/events//repeat-early/meta:de/de-rev&q;:{&q;title&q;:&q;A repeat performance&q;},&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2027-03\\&q;,\\&q;to\\&q;:\\&q;2027-04\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[{&q;id&q;:&q;repeat-early&q;,&q;urlid&q;:&q;/events//repeat-early&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2027-03-31T22:30:00.000Z&q;,&q;active&q;:true}}],&q;nextCursor&q;:[&q;cursor&q;]},&q;store.fixture.doc:/events//repeat-late/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//repeat-late/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2027-04-01T18:15:00.000Z&q;,&q;venue&q;:&q;/venues//maschinenhaus&q;},&q;store.fixture.doc:/events//repeat-late/meta:de/de-rev&q;:{&q;title&q;:&q;A repeat performance&q;},&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2027-04\\&q;,\\&q;to\\&q;:\\&q;2027-05\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[{&q;id&q;:&q;repeat-late&q;,&q;urlid&q;:&q;/events//repeat-late&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2027-04-01T18:15:00.000Z&q;,&q;active&q;:true}}],&q;nextCursor&q;:[&q;cursor&q;]}}</script></body></html>",
+          "captureHash": "d7ab6bb00864ac24b8bfc777953f59eeada549612ba2f5891c53deec280a52ff",
+          "representation": "html",
+          "attempts": 1
+        }
+      ]
+    },
+    "accepted": true,
+    "diagnostics": [],
+    "expectedSourceHash": "42e437dd3e3441d13365712415198956f70da25f0448f917e1ebb273ec978592"
+  },
+  {
+    "id": "previous-good-explicit-empty",
+    "split": "previous-good",
+    "input": {
+      "sourceId": "source:maschinenhaus-programme",
+      "runId": "run:maschinenhaus-previous-good-explicit-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-12-02",
+        "to": "2027-12-31"
+      },
+      "referenceTime": "2026-12-05T08:26:50.128Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.kesselhaus.net/de/calendar",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><nav><a href=\"/de/calendar?part=2002-12\">2002/12</a><a href=\"/de/calendar?part=2003-12\">2003/12</a><a href=\"/de/calendar?part=2004-12\">2004/12</a><a href=\"/de/calendar?part=2005-12\">2005/12</a><a href=\"/de/calendar?part=2006-12\">2006/12</a><a href=\"/de/calendar?part=2007-12\">2007/12</a><a href=\"/de/calendar?part=2008-12\">2008/12</a><a href=\"/de/calendar?part=2009-12\">2009/12</a><a href=\"/de/calendar?part=2010-12\">2010/12</a><a href=\"/de/calendar?part=2011-12\">2011/12</a><a href=\"/de/calendar?part=2012-12\">2012/12</a><a href=\"/de/calendar?part=2013-12\">2013/12</a><a href=\"/de/calendar?part=2014-12\">2014/12</a><a href=\"/de/calendar?part=2015-12\">2015/12</a><a href=\"/de/calendar?part=2016-12\">2016/12</a><a href=\"/de/calendar?part=2017-12\">2017/12</a><a href=\"/de/calendar?part=2018-12\">2018/12</a><a href=\"/de/calendar?part=2019-12\">2019/12</a><a href=\"/de/calendar?part=2020-12\">2020/12</a><a href=\"/de/calendar?part=2021-12\">2021/12</a><a href=\"/de/calendar?part=2022-12\">2022/12</a><a href=\"/de/calendar?part=2023-12\">2023/12</a><a href=\"/de/calendar?part=2024-12\">2024/12</a><a href=\"/de/calendar?part=2025-12\">2025/12</a><a href=\"/de/calendar?part=2026-12\">2026/12</a><a href=\"/de/calendar?part=2027-01\">2027/1</a><a href=\"/de/calendar?part=2027-02\">2027/2</a><a href=\"/de/calendar?part=2027-03\">2027/3</a><a href=\"/de/calendar?part=2027-04\">2027/4</a><a href=\"/de/calendar?part=2027-05\">2027/5</a><a href=\"/de/calendar?part=2027-06\">2027/6</a><a href=\"/de/calendar?part=2027-07\">2027/7</a><a href=\"/de/calendar?part=2027-08\">2027/8</a><a href=\"/de/calendar?part=2027-09\">2027/9</a><a href=\"/de/calendar?part=2027-10\">2027/10</a><a href=\"/de/calendar?part=2027-11\">2027/11</a><a href=\"/de/calendar?part=2027-12\">2027/12</a></nav><div class=\"partly program\"></div><script id=\"serverApp-state\">{&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2027-12\\&q;,\\&q;to\\&q;:\\&q;2028-01\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[],&q;nextCursor&q;:[]}}</script></body></html>",
+          "captureHash": "78b4604fb814256f8eaa1a5ce03300f2ff6287f5ea37668b5ff83d18fee63f38",
+          "representation": "html",
+          "attempts": 1
+        }
+      ]
+    },
+    "accepted": true,
+    "diagnostics": [],
+    "expectedSourceHash": "6ef9340186c7a9a7cae15ae2685f1524bb061db61613a6f3b3cd2d0879cbd9d4"
+  },
+  {
+    "id": "changed-layout-missing-required-title",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:maschinenhaus-programme",
+      "runId": "run:maschinenhaus-changed-layout-missing-required-title",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": "2026-12-06"
+      },
+      "referenceTime": "2026-12-05T08:26:50.128Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.kesselhaus.net/de/calendar",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><nav><a href=\"/de/calendar?part=2002-12\">2002/12</a><a href=\"/de/calendar?part=2003-12\">2003/12</a><a href=\"/de/calendar?part=2004-12\">2004/12</a><a href=\"/de/calendar?part=2005-12\">2005/12</a><a href=\"/de/calendar?part=2006-12\">2006/12</a><a href=\"/de/calendar?part=2007-12\">2007/12</a><a href=\"/de/calendar?part=2008-12\">2008/12</a><a href=\"/de/calendar?part=2009-12\">2009/12</a><a href=\"/de/calendar?part=2010-12\">2010/12</a><a href=\"/de/calendar?part=2011-12\">2011/12</a><a href=\"/de/calendar?part=2012-12\">2012/12</a><a href=\"/de/calendar?part=2013-12\">2013/12</a><a href=\"/de/calendar?part=2014-12\">2014/12</a><a href=\"/de/calendar?part=2015-12\">2015/12</a><a href=\"/de/calendar?part=2016-12\">2016/12</a><a href=\"/de/calendar?part=2017-12\">2017/12</a><a href=\"/de/calendar?part=2018-12\">2018/12</a><a href=\"/de/calendar?part=2019-12\">2019/12</a><a href=\"/de/calendar?part=2020-12\">2020/12</a><a href=\"/de/calendar?part=2021-12\">2021/12</a><a href=\"/de/calendar?part=2022-12\">2022/12</a><a href=\"/de/calendar?part=2023-12\">2023/12</a><a href=\"/de/calendar?part=2024-12\">2024/12</a><a href=\"/de/calendar?part=2025-12\">2025/12</a><a href=\"/de/calendar?part=2026-01\">2026/1</a><a href=\"/de/calendar?part=2026-02\">2026/2</a><a href=\"/de/calendar?part=2026-03\">2026/3</a><a href=\"/de/calendar?part=2026-04\">2026/4</a><a href=\"/de/calendar?part=2026-05\">2026/5</a><a href=\"/de/calendar?part=2026-06\">2026/6</a><a href=\"/de/calendar?part=2026-07\">2026/7</a><a href=\"/de/calendar?part=2026-08\">2026/8</a><a href=\"/de/calendar?part=2026-09\">2026/9</a><a href=\"/de/calendar?part=2026-10\">2026/10</a><a href=\"/de/calendar?part=2026-11\">2026/11</a><a href=\"/de/calendar?part=2026-12\">2026/12</a><a href=\"/de/calendar?part=2027-12\">2027/12</a></nav><div class=\"partly program\"><a class=\"item-link\" href=\"/de/calendar/joint-one\"><div class=\"section-date\"><span class=\"day-number\">05</span><span class=\"day-month\">Dezember</span><span class=\"day-time\">22:00</span></div><span class=\"title\"></span><span class=\"location\">Kesselhaus &amp; Maschinenhaus</span></a></div><script id=\"serverApp-state\">{&q;store.fixture.doc:/events//joint-one/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//joint-one/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;venue&q;:&q;/venues//kesselhaus-maschinenhaus&q;},&q;store.fixture.doc:/events//joint-one/meta:de/de-rev&q;:{&q;title&q;:&q;&q;},&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2026-12\\&q;,\\&q;to\\&q;:\\&q;2027-01\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[{&q;id&q;:&q;joint-one&q;,&q;urlid&q;:&q;/events//joint-one&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;active&q;:true}}],&q;nextCursor&q;:[&q;cursor&q;]}}</script></body></html>",
+          "captureHash": "1c4966da5e39820d459787cd4b2dfd5b752611580b8aa422fb866ebada6dd35d",
+          "representation": "html",
+          "attempts": 1
+        }
+      ]
+    },
+    "accepted": false,
+    "diagnostics": [
+      "maschinenhaus-title:joint-one",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "9d83eff84017f2d4044f4ade83afda0c0cd92868be3add623c20e43288b5bc1a"
+  },
+  {
+    "id": "changed-layout-query-does-not-account-for-card",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:maschinenhaus-programme",
+      "runId": "run:maschinenhaus-changed-layout-query-does-not-account-for-card",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": "2026-12-06"
+      },
+      "referenceTime": "2026-12-05T08:26:50.128Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.kesselhaus.net/de/calendar",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><nav><a href=\"/de/calendar?part=2002-12\">2002/12</a><a href=\"/de/calendar?part=2003-12\">2003/12</a><a href=\"/de/calendar?part=2004-12\">2004/12</a><a href=\"/de/calendar?part=2005-12\">2005/12</a><a href=\"/de/calendar?part=2006-12\">2006/12</a><a href=\"/de/calendar?part=2007-12\">2007/12</a><a href=\"/de/calendar?part=2008-12\">2008/12</a><a href=\"/de/calendar?part=2009-12\">2009/12</a><a href=\"/de/calendar?part=2010-12\">2010/12</a><a href=\"/de/calendar?part=2011-12\">2011/12</a><a href=\"/de/calendar?part=2012-12\">2012/12</a><a href=\"/de/calendar?part=2013-12\">2013/12</a><a href=\"/de/calendar?part=2014-12\">2014/12</a><a href=\"/de/calendar?part=2015-12\">2015/12</a><a href=\"/de/calendar?part=2016-12\">2016/12</a><a href=\"/de/calendar?part=2017-12\">2017/12</a><a href=\"/de/calendar?part=2018-12\">2018/12</a><a href=\"/de/calendar?part=2019-12\">2019/12</a><a href=\"/de/calendar?part=2020-12\">2020/12</a><a href=\"/de/calendar?part=2021-12\">2021/12</a><a href=\"/de/calendar?part=2022-12\">2022/12</a><a href=\"/de/calendar?part=2023-12\">2023/12</a><a href=\"/de/calendar?part=2024-12\">2024/12</a><a href=\"/de/calendar?part=2025-12\">2025/12</a><a href=\"/de/calendar?part=2026-01\">2026/1</a><a href=\"/de/calendar?part=2026-02\">2026/2</a><a href=\"/de/calendar?part=2026-03\">2026/3</a><a href=\"/de/calendar?part=2026-04\">2026/4</a><a href=\"/de/calendar?part=2026-05\">2026/5</a><a href=\"/de/calendar?part=2026-06\">2026/6</a><a href=\"/de/calendar?part=2026-07\">2026/7</a><a href=\"/de/calendar?part=2026-08\">2026/8</a><a href=\"/de/calendar?part=2026-09\">2026/9</a><a href=\"/de/calendar?part=2026-10\">2026/10</a><a href=\"/de/calendar?part=2026-11\">2026/11</a><a href=\"/de/calendar?part=2026-12\">2026/12</a><a href=\"/de/calendar?part=2027-12\">2027/12</a></nav><div class=\"partly program\"><a class=\"item-link\" href=\"/de/calendar/orphan-row\"><div class=\"section-date\"><span class=\"day-number\">05</span><span class=\"day-month\">Dezember</span><span class=\"day-time\">22:00</span></div><span class=\"title\">Move iT! - die 90er Party</span><span class=\"location\">Kesselhaus &amp; Maschinenhaus</span></a><a class=\"item-link\" href=\"/de/calendar/other-one\"><div class=\"section-date\"><span class=\"day-number\">05</span><span class=\"day-month\">Dezember</span><span class=\"day-time\">22:00</span></div><span class=\"title\">Other hall</span><span class=\"location\">Kesselhaus</span></a></div><script id=\"serverApp-state\">{&q;store.fixture.doc:/events//joint-one/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//joint-one/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;venue&q;:&q;/venues//kesselhaus-maschinenhaus&q;},&q;store.fixture.doc:/events//joint-one/meta:de/de-rev&q;:{&q;title&q;:&q;Move iT! - die 90er Party&q;},&q;store.fixture.doc:/events//inactive-twin/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//inactive-twin/meta:base/base-rev&q;:{&q;active&q;:false,&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;venue&q;:&q;/venues//kesselhaus-maschinenhaus&q;},&q;store.fixture.doc:/events//inactive-twin/meta:de/de-rev&q;:{&q;title&q;:&q;Move iT! - die 90er Party&q;},&q;store.fixture.doc:/events//other-one/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//other-one/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;venue&q;:&q;/venues//kesselhaus&q;},&q;store.fixture.doc:/events//other-one/meta:de/de-rev&q;:{&q;title&q;:&q;Other hall&q;},&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2026-12\\&q;,\\&q;to\\&q;:\\&q;2027-01\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[{&q;id&q;:&q;joint-one&q;,&q;urlid&q;:&q;/events//joint-one&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;active&q;:true}},{&q;id&q;:&q;inactive-twin&q;,&q;urlid&q;:&q;/events//inactive-twin&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;}},{&q;id&q;:&q;other-one&q;,&q;urlid&q;:&q;/events//other-one&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2026-12-05T21:00:00.000Z&q;,&q;active&q;:true}}],&q;nextCursor&q;:[&q;cursor&q;]}}</script></body></html>",
+          "captureHash": "48a20f9dc4ede53be93013c14267d162a4403720bd7c4c6afc990452006b1642",
+          "representation": "html",
+          "attempts": 1
+        }
+      ]
+    },
+    "accepted": false,
+    "diagnostics": [
+      "maschinenhaus-unaccounted-card",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "825f4a3a7a5508e16aa4087ad89deb2b5a97e7a1effd738fe8bcdc59112d50a0"
+  },
+  {
+    "id": "changed-layout-late-http-failure",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:maschinenhaus-programme",
+      "runId": "run:maschinenhaus-changed-layout-late-http-failure",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-01",
+        "to": "2027-04-01"
+      },
+      "referenceTime": "2026-12-05T08:26:50.128Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.kesselhaus.net/de/calendar",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><body><nav><a href=\"/de/calendar?part=2002-12\">2002/12</a><a href=\"/de/calendar?part=2003-12\">2003/12</a><a href=\"/de/calendar?part=2004-12\">2004/12</a><a href=\"/de/calendar?part=2005-12\">2005/12</a><a href=\"/de/calendar?part=2006-12\">2006/12</a><a href=\"/de/calendar?part=2007-12\">2007/12</a><a href=\"/de/calendar?part=2008-12\">2008/12</a><a href=\"/de/calendar?part=2009-12\">2009/12</a><a href=\"/de/calendar?part=2010-12\">2010/12</a><a href=\"/de/calendar?part=2011-12\">2011/12</a><a href=\"/de/calendar?part=2012-12\">2012/12</a><a href=\"/de/calendar?part=2013-12\">2013/12</a><a href=\"/de/calendar?part=2014-12\">2014/12</a><a href=\"/de/calendar?part=2015-12\">2015/12</a><a href=\"/de/calendar?part=2016-12\">2016/12</a><a href=\"/de/calendar?part=2017-12\">2017/12</a><a href=\"/de/calendar?part=2018-12\">2018/12</a><a href=\"/de/calendar?part=2019-12\">2019/12</a><a href=\"/de/calendar?part=2020-12\">2020/12</a><a href=\"/de/calendar?part=2021-12\">2021/12</a><a href=\"/de/calendar?part=2022-12\">2022/12</a><a href=\"/de/calendar?part=2023-12\">2023/12</a><a href=\"/de/calendar?part=2024-12\">2024/12</a><a href=\"/de/calendar?part=2025-12\">2025/12</a><a href=\"/de/calendar?part=2026-12\">2026/12</a><a href=\"/de/calendar?part=2027-01\">2027/1</a><a href=\"/de/calendar?part=2027-02\">2027/2</a><a href=\"/de/calendar?part=2027-03\">2027/3</a><a href=\"/de/calendar?part=2027-04\">2027/4</a><a href=\"/de/calendar?part=2027-05\">2027/5</a><a href=\"/de/calendar?part=2027-06\">2027/6</a><a href=\"/de/calendar?part=2027-07\">2027/7</a><a href=\"/de/calendar?part=2027-08\">2027/8</a><a href=\"/de/calendar?part=2027-09\">2027/9</a><a href=\"/de/calendar?part=2027-10\">2027/10</a><a href=\"/de/calendar?part=2027-11\">2027/11</a><a href=\"/de/calendar?part=2027-12\">2027/12</a></nav><div class=\"partly program\"></div><script id=\"serverApp-state\">{&q;store.fixture.doc:/events//repeat-early/copy/current&q;:{&q;stamp&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;meta&q;:{&q;base&q;:&q;base-rev&q;,&q;de&q;:&q;de-rev&q;}},&q;store.fixture.doc:/events//repeat-early/meta:base/base-rev&q;:{&q;active&q;:true,&q;start&q;:&q;2027-03-31T22:30:00.000Z&q;,&q;venue&q;:&q;/venues//maschinenhaus&q;},&q;store.fixture.doc:/events//repeat-early/meta:de/de-rev&q;:{&q;title&q;:&q;A repeat performance&q;},&q;store.fixture.doc:/events/content$query/partly|asc|{\\&q;filter\\&q;:{\\&q;start\\&q;:{\\&q;from\\&q;:\\&q;2027-03\\&q;,\\&q;to\\&q;:\\&q;2027-04\\&q;}},\\&q;limit\\&q;:500}&q;:{&q;results&q;:[{&q;id&q;:&q;repeat-early&q;,&q;urlid&q;:&q;/events//repeat-early&q;,&q;stamp&q;:&q;current&q;,&q;prove&q;:&q;2026-12-02T08:00:00.000Z&q;,&q;doc&q;:{&q;start&q;:&q;2027-03-31T22:30:00.000Z&q;,&q;active&q;:true}}],&q;nextCursor&q;:[&q;cursor&q;]}}</script></body></html>",
+          "captureHash": "e3ffff8e905c1d988ba1aaca7d4057aa97a6e6d0785b745cedad9a9b611b5919",
+          "representation": "html",
+          "attempts": 1
+        },
+        {
+          "url": "https://www.kesselhaus.net/de/calendar?part=2027-03",
+          "status": 503,
+          "contentType": "text/html; charset=utf-8",
+          "body": "Service unavailable",
+          "captureHash": "60bbf0436e6db773ac9b5c4e238b59cb7c246ab8aa1dbbf900fa07a26201b919",
+          "representation": "html",
+          "attempts": 1
+        }
+      ]
+    },
+    "accepted": false,
+    "diagnostics": [
+      "source-http-503",
+      "required-graph-incomplete",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "028355e4af63b9351d06c2fcdaf9c5ad824a1be124fbfcaec194c4b5fdd60efb"
+  }
+]

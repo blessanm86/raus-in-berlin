@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Programme } from '../../components/experiments/impeccable/Programme';
+import { impeccableCatalogue } from '../../lib/impeccable-catalogue';
+import '../../styles/after-dark.css';
+---
+
+<BaseLayout
+  title="Berlin After Dark — Raus in Berlin"
+  description="A colourful second event-list design experiment. Fictional Berlin concerts and comedy."
+>
+  <Programme catalogue={impeccableCatalogue} appearance="after-dark" />
+</BaseLayout>
+<script>
+  import { mountProgramme } from '../../lib/programme-filters';
+  const root = document.querySelector<HTMLElement>('[data-programme]');
+  if (root) mountProgramme(root);
+</script>

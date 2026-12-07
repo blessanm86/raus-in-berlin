@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "b-flat",
+          "version": "b-flat-programme-v1",
+          "bundleHash": "137ecfb4b608d461622a93975ec0f2ec359d51bb989644c31cb409955f4bfe29",
+          "promotionHash": "60658e373fcae280e2d4f6bd7e95ea285e2cecfe8fa7fb297c69468f9f204ee0",
+          "replayEvidenceHash": "3bf3b41ad910db2f1776a7b3c6a4fa71952102c72b0a7fe329dd52a87b829c18"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "b-flat",
+          "version": "b-flat-programme-v2",
+          "bundleHash": "2e73514146cb9cf7e7a12ea30ea5446265f5feeec7ab2bbfb821586e90befa91",
+          "promotionHash": "2e3be23716c15e6f0a16c407573ddce2cdb676b5348ae135590b4cc1e7d86718",
+          "replayEvidenceHash": "c928d47f2ce58870bfdb65225026fbea64f2d891f2348279fb8b5a62068d3f9f",
+          "replacesPromotionHash": "60658e373fcae280e2d4f6bd7e95ea285e2cecfe8fa7fb297c69468f9f204ee0"
+        }
+      ]
+    }
+  ]
+}

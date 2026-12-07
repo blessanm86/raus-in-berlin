@@ -1,0 +1,18 @@
+packages:
+  - apps/*
+  - packages/*
+
+engineStrict: true
+savePrefix: ''
+
+# Nx postinstall prepares its native runtime.
+allowBuilds:
+  nx: true
+  # Storybook's build tool verifies/installs its platform-specific executable.
+  esbuild: true
+  # SDK ships compiled ESM; disable its optional online model-type freshness check.
+  '@openrouter/sdk': false
+
+# Remove when Nx includes the patched Undici release.
+overrides:
+  'nx>undici': 7.29.1

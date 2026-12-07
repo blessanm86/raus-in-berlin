@@ -1,0 +1,1693 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-11"
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "623a9cb22d8e164d0d4afb345e274d84eaf84c19d6375bb87b2f2d2b5c497ac2",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"6ad4b69df7f97f32f83b244f\",\"title\":\"The Django Reinhardt Orchestra feat. Mozes Rosenberg\",\"startDate\":1797004800934,\"publishOn\":1792326076032,\"fullUrl\":\"/program-mai/djangomoze\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad772e571ca20fd0a2ad2d0\\\">Tickets Kaufen 18:00 Uhr</a><a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad4b99d84ed3c6a8a65c452\\\">Tickets kaufen 20:30 Uhr</a><p><em>1 .erste Veranstaltung </em><strong><em>Beginn: 18:00 Uhr</em></strong><em> (Einlass ab 17:00Uhr)</em></p><p><em>2. zweite Veranstaltung </em><strong><em>Beginn: 20:30 Uhr</em></strong><em> (Einlass ab 19:45 Uhr)</em></p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"past\":[{\"id\":\"6ae318c41819a712dba10473\",\"title\":\"The JIB Sessions\",\"startDate\":1796666400631,\"publishOn\":1794828978614,\"fullUrl\":\"/program-mai/jibjune26-3pjnl\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p><em>Beginn: 20Uhr (Einlass ab 19Uhr)</em></p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"},{\"id\":\"111111111111111111111111\",\"title\":\"Uri Gincel Quintet - Going up!\",\"startDate\":1796493600433,\"publishOn\":1795685007509,\"fullUrl\":\"/program-mai/urigoup\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p><em>Beginn: 20Uhr (Einlass ab 19Uhr)</em></p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1795685007509,\"nextPageUrl\":\"/program-mai?offset=1795685007509\",\"pageSize\":30}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-training",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-11"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:zig-zag-jazz-club-programme",
+          "runId": "run:zig-zag-training",
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "623a9cb22d8e164d0d4afb345e274d84eaf84c19d6375bb87b2f2d2b5c497ac2",
+          "locator": "/upcoming + same-day /past",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:bb53e20356e31b691dfd4cf762c99e012c3fa3a36a426820de2f40f5f80bf1ce",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6ad4b69df7f97f32f83b244f",
+            "nativePerformanceId": "6ad4b69df7f97f32f83b244f",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/djangomoze",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad772e571ca20fd0a2ad2d0"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "The Django Reinhardt Orchestra feat. Mozes Rosenberg",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-11",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T16:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass ab 17:00Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-11T16:00:00.934Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-training",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "623a9cb22d8e164d0d4afb345e274d84eaf84c19d6375bb87b2f2d2b5c497ac2",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ab1b3c696856149379770da3633a8a2d01df90df8c7f19d3089536e115c14eb0",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:8fd5722781aa6b0b54d96b976cc9234b3cb5d2818f2e9bd5c0cea0f457216f45",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6ad4b69df7f97f32f83b244f:show-2",
+            "nativePerformanceId": "6ad4b69df7f97f32f83b244f:show-2",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/djangomoze",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad4b99d84ed3c6a8a65c452"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "The Django Reinhardt Orchestra feat. Mozes Rosenberg",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-11",
+                "localTime": "19:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T18:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass ab 19:45 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-11T16:00:00.934Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-training",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "623a9cb22d8e164d0d4afb345e274d84eaf84c19d6375bb87b2f2d2b5c497ac2",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "466aa4208ff304a615a350ee81f1e4b2c76495b4d9245ee618b558e0968535db",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:986c8f1695be95cf80a88b9227b675095fb62775ad15b1e465cb0d19b07984b8",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6ae318c41819a712dba10473",
+            "nativePerformanceId": "6ae318c41819a712dba10473",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/jibjune26-3pjnl",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "The JIB Sessions",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-07",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-07T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass ab 19Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-07T18:00:00.631Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-training",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "623a9cb22d8e164d0d4afb345e274d84eaf84c19d6375bb87b2f2d2b5c497ac2",
+              "locator": "/past/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4ca6abb531640735f4e135d75708e33fa1eccd051474ac7e71df99377937336b",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-training"
+        }
+      ],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-11"
+          },
+          "locationIds": [
+            "location:zig-zag-jazz-club",
+            "location:zig-zag-hall"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-training",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "623a9cb22d8e164d0d4afb345e274d84eaf84c19d6375bb87b2f2d2b5c497ac2",
+              "locator": "/upcoming + same-day /past",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"6af57ce8929ec2759056f6bc\",\"title\":\"Zig Zag Silvesterparty - Mike Russells Funky Soul Kitchen\",\"startDate\":1798747200643,\"publishOn\":1794473776296,\"fullUrl\":\"/program-mai/mikerussellsilv242323\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>Beginn 21:30 Uhr (Einlass 21:00 Uhr)</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p><a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6af57f11eb88553b0f859d9a\\\">Tickets</a>\"},{\"id\":\"6aaa3a9508fde223ade22a06\",\"title\":\"ZIG ZAG HALL: Stella Cole\",\"startDate\":1805479200183,\"publishOn\":1792007464594,\"fullUrl\":\"/program-mai/stellcole-pe2zd\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>Beginn: 20:00 Uhr (Einlass ab 19:00 Uhr)</p><p>WICHTIGE INFORMATION ZUM VERANSTALTUNGSORT Liebe Gäste, bitte beachten Sie, dass dieses Konzert an folgendem Veranstaltungsort stattfindet:</p><a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6acfdd07a47cb7abb7b26252\\\">Tickets</a>\"}],\"past\":[],\"pagination\":{}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-held-out",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:zig-zag-jazz-club-programme",
+          "runId": "run:zig-zag-held-out",
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+          "locator": "/upcoming + same-day /past",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:9d340a320eccde54ed365e44c070f265759f18e41422558b8fd7bbdce318dd23",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6aaa3a9508fde223ade22a06",
+            "nativePerformanceId": "6aaa3a9508fde223ade22a06",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/stellcole-pe2zd",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6acfdd07a47cb7abb7b26252"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "ZIG ZAG HALL: Stella Cole",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-19",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-19T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-19",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-19T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass ab 19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2027-03-19T18:00:00.183Z"
+            },
+            "locationIds": [
+              "location:zig-zag-hall"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "WICHTIGE INFORMATION ZUM VERANSTALTUNGSORT Liebe Gäste, bitte beachten Sie, dass dieses Konzert an folgendem Veranstaltungsort stattfindet:",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:zig-zag-jazz-club-programme",
+                    "runId": "run:zig-zag-held-out",
+                    "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                    "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+                    "locator": "/upcoming/1",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-held-out",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+              "locator": "/upcoming/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8432c92f69a3f05142f82913197212d23a3fb91d61ffb93e40d6a8b742bf0ac7",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b1f9492fe2c92f531308eaeff5deb443529e6240d607a1e13534617ef11bae93",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6af57ce8929ec2759056f6bc",
+            "nativePerformanceId": "6af57ce8929ec2759056f6bc",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/mikerussellsilv242323",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6af57f11eb88553b0f859d9a"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Zig Zag Silvesterparty - Mike Russells Funky Soul Kitchen",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn 21:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-31",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass 21:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-31T20:00:00.643Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-held-out",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "88b6f64280176764ebe002893137f28f199dc2acc9213f1405e8429f317590d1",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-held-out",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+              "locator": "/upcoming/1",
+              "excerpt": null
+            }
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:zig-zag-jazz-club",
+            "location:zig-zag-hall"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-held-out",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+              "locator": "/upcoming + same-day /past",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-held-out",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "d41d54fbe7a0700152b44dc8fd5152352d4dabc31abfb0e854bf31eab0a3febc",
+                  "locator": "/upcoming/1",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "ac49fa8897ce23fc6ecb906dcd1250faa72419f5dfc9d91825ccd1f1e61f9a5b",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"past\":[],\"pagination\":{},\"events\":[{\"id\":\"6b0b66c0c705dd24f4bc2e52\",\"title\":\"THE ZIG ZAG JAZZED UP JAM SESSION\",\"startDate\":1796752800740,\"publishOn\":1795909327435,\"fullUrl\":\"/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>1. Beginn: 20 Uhr (Einlass 19 Uhr)&nbsp; Eintritt 20€<br>2. Ab 22:00 UHR: Eintritt: 10€ - EINLASS NACH VERFÜGBARKEIT</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}]}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-changed-layout",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zig-zag-programme-inventory",
+          "message": "zig-zag-programme-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-changed-layout",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "ac49fa8897ce23fc6ecb906dcd1250faa72419f5dfc9d91825ccd1f1e61f9a5b",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zig-zag-programme-inventory",
+              "message": "zig-zag-programme-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-changed-layout",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "ac49fa8897ce23fc6ecb906dcd1250faa72419f5dfc9d91825ccd1f1e61f9a5b",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "4d6086a944f778f756c8a9c4e6fa9db12d39709ae80458ddc750f7c575c4cb92",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"6b0b672be0b427097d880bca\",\"title\":\"THE ZIG ZAG JAZZED UP JAM SESSION\",\"startDate\":1799172000540,\"publishOn\":1795909442209,\"fullUrl\":\"/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb-6cym7\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>1. Beginn: 20 Uhr (Einlass 19 Uhr)&nbsp; Eintritt 20€<br>2. Ab 22:00 UHR: Eintritt: 10€ - EINLASS NACH VERFÜGBARKEIT</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"},{\"id\":\"6b0b66c0c705dd24f4bc2e52\",\"title\":\"THE ZIG ZAG JAZZED UP JAM SESSION\",\"startDate\":1796752800740,\"publishOn\":1795909327435,\"fullUrl\":\"/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>1. Beginn: 20 Uhr (Einlass 19 Uhr)&nbsp; Eintritt 20€<br>2. Ab 22:00 UHR: Eintritt: 10€ - EINLASS NACH VERFÜGBARKEIT</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"past\":[],\"pagination\":{}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-previous-good",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:zig-zag-jazz-club-programme",
+          "runId": "run:zig-zag-previous-good",
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "4d6086a944f778f756c8a9c4e6fa9db12d39709ae80458ddc750f7c575c4cb92",
+          "locator": "/upcoming + same-day /past",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a74ee7262f143e5d9dadc9b3db72b7ccf277cf3ed14db3517f1aa0b52727e8e2",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6b0b66c0c705dd24f4bc2e52",
+            "nativePerformanceId": "6b0b66c0c705dd24f4bc2e52",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "THE ZIG ZAG JAZZED UP JAM SESSION",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass 19 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-08T18:00:00.740Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-previous-good",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "4d6086a944f778f756c8a9c4e6fa9db12d39709ae80458ddc750f7c575c4cb92",
+              "locator": "/upcoming/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b1905bda86a5aa5310f954a7a9434a6e2bb0d8177649e47b7bfb62f082e0d4eb",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e899a17b0207975d2a3108f3c8f5ba8d35f81782d157b33442f931b55b25a1e8",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6b0b672be0b427097d880bca",
+            "nativePerformanceId": "6b0b672be0b427097d880bca",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb-6cym7",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "THE ZIG ZAG JAZZED UP JAM SESSION",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-05",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-05T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-01-05",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-05T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass 19 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2027-01-05T18:00:00.540Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-previous-good",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "4d6086a944f778f756c8a9c4e6fa9db12d39709ae80458ddc750f7c575c4cb92",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fe7821dd7b998edbe1ff1bc557052f6f9b50d955f60ccd567f43b03169952e4a",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-previous-good"
+        }
+      ],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:zig-zag-jazz-club",
+            "location:zig-zag-hall"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-previous-good",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "4d6086a944f778f756c8a9c4e6fa9db12d39709ae80458ddc750f7c575c4cb92",
+              "locator": "/upcoming + same-day /past",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "past-cursor-not-covered",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-past-cursor-not-covered",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "8bd1ab18ba2464b77da55622329410b70cc48ed65e1be6ed9e858143386c6bcc",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"6b0b66c0c705dd24f4bc2e52\",\"title\":\"THE ZIG ZAG JAZZED UP JAM SESSION\",\"startDate\":1796752800740,\"publishOn\":1795909327435,\"fullUrl\":\"/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>1. Beginn: 20 Uhr (Einlass 19 Uhr)&nbsp; Eintritt 20€<br>2. Ab 22:00 UHR: Eintritt: 10€ - EINLASS NACH VERFÜGBARKEIT</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"past\":[{\"id\":\"6ae318c41819a712dba10473\",\"title\":\"The JIB Sessions\",\"startDate\":1796666400631,\"publishOn\":1794828978614,\"fullUrl\":\"/program-mai/jibjune26-3pjnl\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p><em>Beginn: 20Uhr (Einlass ab 19Uhr)</em></p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"pagination\":{\"nextPage\":true,\"nextPageOffset\":1794828978614,\"nextPageUrl\":\"/program-mai?offset=1794828978614\",\"pageSize\":30}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-past-cursor-not-covered",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zig-zag-unresolved-continuation",
+          "message": "zig-zag-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-past-cursor-not-covered",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "8bd1ab18ba2464b77da55622329410b70cc48ed65e1be6ed9e858143386c6bcc",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zig-zag-unresolved-continuation",
+              "message": "zig-zag-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-past-cursor-not-covered",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "8bd1ab18ba2464b77da55622329410b70cc48ed65e1be6ed9e858143386c6bcc",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "unresolved-hall-destination",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-unresolved-hall-destination",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"6aaa3a9508fde223ade22a06\",\"title\":\"ZIG ZAG HALL: Stella Cole\",\"startDate\":1805479200183,\"publishOn\":1792007464594,\"fullUrl\":\"/program-mai/stellcole-pe2zd\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>Beginn: 20:00 Uhr (Einlass ab 19:00 Uhr)</p><p>WICHTIGE INFORMATION ZUM VERANSTALTUNGSORT Liebe Gäste, bitte beachten Sie, dass dieses Konzert an folgendem Veranstaltungsort stattfindet:</p><a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6acfdd07a47cb7abb7b26252\\\">Tickets</a><p>Location: Gasometer, EUREF-Campus 17</p>\"}],\"past\":[],\"pagination\":{}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-unresolved-hall-destination",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zig-zag-unresolved-room",
+          "message": "zig-zag-unresolved-room",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-unresolved-hall-destination",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zig-zag-unresolved-room",
+              "message": "zig-zag-unresolved-room",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-unresolved-hall-destination",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "bde5035143e6a1c0c315ab22851071490a57343855710f2abb7057de4a7b89c7",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "verified-empty-scope",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-verified-empty-scope",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "8b84433a6894d91b01099c0873c7087a64437a0ac55805e56beaddd2fed69c20",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"6b0b66c0c705dd24f4bc2e52\",\"title\":\"THE ZIG ZAG JAZZED UP JAM SESSION\",\"startDate\":1796752800740,\"publishOn\":1795909327435,\"fullUrl\":\"/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>1. Beginn: 20 Uhr (Einlass 19 Uhr)&nbsp; Eintritt 20€<br>2. Ab 22:00 UHR: Eintritt: 10€ - EINLASS NACH VERFÜGBARKEIT</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"past\":[{\"id\":\"111111111111111111111111\",\"title\":\"Uri Gincel Quintet - Going up!\",\"startDate\":1796493600433,\"publishOn\":1795685007509,\"fullUrl\":\"/program-mai/urigoup\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p><em>Beginn: 20Uhr (Einlass ab 19Uhr)</em></p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"pagination\":{}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-verified-empty-scope",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-07"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:zig-zag-jazz-club-programme",
+          "runId": "run:zig-zag-verified-empty-scope",
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "8b84433a6894d91b01099c0873c7087a64437a0ac55805e56beaddd2fed69c20",
+          "locator": "/upcoming + same-day /past",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-07"
+          },
+          "locationIds": [
+            "location:zig-zag-jazz-club",
+            "location:zig-zag-hall"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-verified-empty-scope",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "8b84433a6894d91b01099c0873c7087a64437a0ac55805e56beaddd2fed69c20",
+              "locator": "/upcoming + same-day /past",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-verified-empty-scope",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "8b84433a6894d91b01099c0873c7087a64437a0ac55805e56beaddd2fed69c20",
+              "locator": "/upcoming + same-day /past",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "midnight-fallback",
+    "input": {
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "runId": "run:zig-zag-midnight-fallback",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json;charset=utf-8",
+          "fetchedAt": "2026-12-06T23:20:00.000Z",
+          "body": "{\"collection\":{\"id\":\"553d7a5ae4b04c98280ce456\",\"fullUrl\":\"/program-mai\",\"typeName\":\"events\"},\"website\":{\"timeZone\":\"Europe/Berlin\"},\"calendarView\":false,\"emptyFolder\":false,\"empty\":false,\"upcoming\":[{\"id\":\"222222222222222222222222\",\"title\":\"Late Set\",\"startDate\":1796684400000,\"publishOn\":1795909327435,\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"\"},{\"id\":\"6ad4b69df7f97f32f83b244f\",\"title\":\"The Django Reinhardt Orchestra feat. Mozes Rosenberg\",\"startDate\":1797004800934,\"publishOn\":1792326076032,\"fullUrl\":\"/program-mai/djangomoze\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad772e571ca20fd0a2ad2d0\\\">Tickets Kaufen 18:00 Uhr</a><a href=\\\"https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad4b99d84ed3c6a8a65c452\\\">Tickets kaufen 20:30 Uhr</a><p><em>1 .erste Veranstaltung </em><strong><em>Beginn: 18:00 Uhr</em></strong><em> (Einlass ab 17:00Uhr)</em></p><p><em>2. zweite Veranstaltung </em><strong><em>Beginn: 20:30 Uhr</em></strong><em> (Einlass ab 19:45 Uhr)</em></p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"},{\"id\":\"6b0b66c0c705dd24f4bc2e52\",\"title\":\"THE ZIG ZAG JAZZED UP JAM SESSION\",\"startDate\":1796752800740,\"publishOn\":1795909327435,\"fullUrl\":\"/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>1. Beginn: 20 Uhr (Einlass 19 Uhr)&nbsp; Eintritt 20€<br>2. Ab 22:00 UHR: Eintritt: 10€ - EINLASS NACH VERFÜGBARKEIT</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"},{\"id\":\"333333333333333333333333\",\"title\":\"THE ZIG ZAG JAZZED UP JAM SESSION\",\"startDate\":\"tomorrow\",\"publishOn\":1795909327435,\"fullUrl\":\"/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb\",\"recordTypeLabel\":\"event\",\"collectionId\":\"553d7a5ae4b04c98280ce456\",\"body\":\"<p>1. Beginn: 20 Uhr (Einlass 19 Uhr)&nbsp; Eintritt 20€<br>2. Ab 22:00 UHR: Eintritt: 10€ - EINLASS NACH VERFÜGBARKEIT</p><p><strong>Location: <br></strong>Zig Zag Jazz Club <br>Hauptstr. 89, 12159 Berlin</p>\"}],\"past\":[],\"pagination\":{}}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zig-zag-jazz-club-programme",
+      "adapterVersion": "zig-zag-jazz-club-programme-v1",
+      "runId": "run:zig-zag-midnight-fallback",
+      "startedAt": "2026-12-06T23:20:00.000Z",
+      "finishedAt": "2026-12-06T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:zig-zag-jazz-club-programme",
+          "runId": "run:zig-zag-midnight-fallback",
+          "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+          "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+          "locator": "/upcoming + same-day /past",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:df97cca756f9bb3b60d90cd4c67e286c0c308dd79666fa51b0160c72f6f11cbf",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:222222222222222222222222",
+            "nativePerformanceId": "222222222222222222222222",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/programmneu",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Late Set",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07T23:00:00.000Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "93dccff35f552092bf85f5c8a1502b38d71ea9e34f6482582d2f5a8644149602",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-midnight-fallback"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bb53e20356e31b691dfd4cf762c99e012c3fa3a36a426820de2f40f5f80bf1ce",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6ad4b69df7f97f32f83b244f",
+            "nativePerformanceId": "6ad4b69df7f97f32f83b244f",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/djangomoze",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad772e571ca20fd0a2ad2d0"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "The Django Reinhardt Orchestra feat. Mozes Rosenberg",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-11",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T16:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass ab 17:00Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-11T16:00:00.934Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "/upcoming/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ab1b3c696856149379770da3633a8a2d01df90df8c7f19d3089536e115c14eb0",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-midnight-fallback"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:8fd5722781aa6b0b54d96b976cc9234b3cb5d2818f2e9bd5c0cea0f457216f45",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6ad4b69df7f97f32f83b244f:show-2",
+            "nativePerformanceId": "6ad4b69df7f97f32f83b244f:show-2",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/djangomoze",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/665710997ed5f05a0e32f0e9/e/6ad4b99d84ed3c6a8a65c452"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "The Django Reinhardt Orchestra feat. Mozes Rosenberg",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-11",
+                "localTime": "19:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T18:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass ab 19:45 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-11T16:00:00.934Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "/upcoming/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "466aa4208ff304a615a350ee81f1e4b2c76495b4d9245ee618b558e0968535db",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-midnight-fallback"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a74ee7262f143e5d9dadc9b3db72b7ccf277cf3ed14db3517f1aa0b52727e8e2",
+          "identity": {
+            "sourceId": "source:zig-zag-jazz-club-programme",
+            "occurrenceKey": "native:6b0b66c0c705dd24f4bc2e52",
+            "nativePerformanceId": "6b0b66c0c705dd24f4bc2e52",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.zigzag-jazzclub.berlin/program-mai/bwnarwjfpss3x6p-c38nm-ntfs4-hcxx7-95y6w-nh5lr-tlypb",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "THE ZIG ZAG JAZZED UP JAM SESSION",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn: 20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass 19 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-08T18:00:00.740Z"
+            },
+            "locationIds": [
+              "location:zig-zag-jazz-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "/upcoming/2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b1905bda86a5aa5310f954a7a9434a6e2bb0d8177649e47b7bfb62f082e0d4eb",
+          "firstSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastSeenAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:20:00.000Z",
+          "lastConfirmedRunId": "run:zig-zag-midnight-fallback"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "/upcoming/0",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:zig-zag-jazz-club",
+            "location:zig-zag-hall"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zig-zag-jazz-club-programme",
+              "runId": "run:zig-zag-midnight-fallback",
+              "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+              "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+              "locator": "/upcoming + same-day /past",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-midnight-fallback",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+                  "locator": "/upcoming/0",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-midnight-fallback",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+                  "locator": "/upcoming/0",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:zig-zag-jazz-club-programme",
+                  "runId": "run:zig-zag-midnight-fallback",
+                  "url": "https://www.zigzag-jazzclub.berlin/program-mai?view=list&format=json",
+                  "captureHash": "a1a6dcdff569d6809b09d29791b55948257946670de60b213e67247c6ff74882",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

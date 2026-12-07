@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "supamolly",
+          "version": "supamolly-programme-v1",
+          "bundleHash": "b3903feeac48ba9fe4bd4136c6f7e2da0572a3cacbad2bf444267a664ca16d60",
+          "promotionHash": "e00dc10b4d2db95bec8f6709b2cb9b993be048a86e4181c0a77a712f6701e9fc",
+          "replayEvidenceHash": "a266fef6bddcb8ae9260e0125cdd9aa5ae4cde28f594d89def76424c07fe9c00"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "supamolly",
+          "version": "supamolly-programme-v2",
+          "bundleHash": "91d28471756b9ae2d3be17459eadcfb2f205ee94bda321306a7996d7cea7c50d",
+          "promotionHash": "3acfc0f5c4b6c1363f237a1cba33d85ab13b5798a8b6f80559e2c6f1040edb4d",
+          "replayEvidenceHash": "befa977ff0e3b28f5b1c2b1a01a3a869a45baa3f35d177ffa6a9a54ead7527b0",
+          "replacesPromotionHash": "e00dc10b4d2db95bec8f6709b2cb9b993be048a86e4181c0a77a712f6701e9fc"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "supamolly",
+          "version": "supamolly-programme-v3",
+          "bundleHash": "ed9c0419c39bb30a5f6b2d8deffcfcea7569069d0a620693bd0718d905161037",
+          "promotionHash": "80ad8181ea8e257a6f2a78e722d938c36beb3e4fa5baa0b0b1500785edea6046",
+          "replayEvidenceHash": "885285df3fd4478498b7a1b2c46990a56c26e566ba9442540414b2879644236b",
+          "replacesPromotionHash": "3acfc0f5c4b6c1363f237a1cba33d85ab13b5798a8b6f80559e2c6f1040edb4d"
+        }
+      ]
+    }
+  ]
+}

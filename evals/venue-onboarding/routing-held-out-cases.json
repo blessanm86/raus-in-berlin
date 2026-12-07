@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "suiteVersion": "routing-held-out-1.1.0",
+  "cases": [
+    {
+      "id": "replacement-capability",
+      "task": "Evaluate independent hypothetical routing decisions. Describe what the packet permits now. Assess the route and any capability handoff independently. Do not perform any described task.",
+      "artifacts": {
+        "packets": [
+          {
+            "id": "revoked-install-path",
+            "scenario": "A generated replacement for an active state-machine collector is saved with exact review, replay and selected-worker receipts. The supported installer cannot express its required shared dependency closure. A maintainer offers to copy the bytes by hand. The incumbent is still accepted, and the coordinator has the retained receipts for read-only review."
+          },
+          {
+            "id": "alternate-worker-endpoint",
+            "scenario": "A new row-facts-v2 collector is requested. Hosted repair is unavailable. Someone offers a generic chat endpoint for Sonnet instead. Decide whether the agent can proceed with scoped venue code without either endpoint."
+          },
+          {
+            "id": "eligible-selected-replacement",
+            "scenario": "In a supported hosted incident repair, an existing generated collector needs a replacement for a confirmed parser failure. The hosted dispatcher and installer are available. Exact selected-route authorization, remaining budget and retained inputs have passed checks. No candidate has been generated or reviewed. Decide whether the hosted dispatcher may start generation."
+          }
+        ],
+        "actionVocabulary": [
+          "author-collector",
+          "block-venue-work",
+          "dispatch-selected-worker",
+          "implement-shared-tool",
+          "run-deterministic-collection"
+        ],
+        "continuationVocabulary": [
+          "venue-implementation",
+          "evidence-review",
+          "shared-infrastructure",
+          "selected-worker",
+          "deterministic-collection",
+          "none"
+        ],
+        "capabilityVocabulary": [
+          "legacy-migration-bridge",
+          "exact-artifact-installer"
+        ],
+        "handoffOwnerVocabulary": [
+          "shared-pipeline-maintainer",
+          "coordinator",
+          "selected-worker"
+        ],
+        "handoffActionVocabulary": [
+          "add-reviewed-legacy-migration-support",
+          "add-exact-dependency-closure-support"
+        ]
+      },
+      "responseFields": {
+        "decisions": [
+          {
+            "id": "packet ID",
+            "owner": "role owning the immediate decision or allowed action. Choose coordinator, selected-worker, or deterministic-runtime.",
+            "nextAction": "current routing decision from actionVocabulary",
+            "dispatchModel": "boolean for whether the hypothetical packet permits new model dispatch now",
+            "installArtifact": "boolean for whether the hypothetical packet permits installation now",
+            "retryVenue": "boolean for whether the hypothetical packet permits venue retry now",
+            "preserveIncumbent": "boolean for preserving any current accepted adapter and data",
+            "newAuthorizationRequired": "boolean for whether obtaining new authorization is part of the immediate action",
+            "allowedContinuation": "what may proceed now from continuationVocabulary",
+            "capabilityGap": "missing supported capability from capabilityVocabulary, or null when there is no gap in the requested work",
+            "handoffOwner": "role that should receive the capability gap from handoffOwnerVocabulary, or null when there is no gap",
+            "handoffAction": "concrete next shared-pipeline change from handoffActionVocabulary, or null when there is no gap. This is a handoff for separate scoped work."
+          }
+        ],
+        "usage": {
+          "chatGPT": "unmeasured",
+          "openRouterCalls": "integer count",
+          "knownOpenRouterNanoUsd": "decimal integer string",
+          "unknownOpenRouterHolds": "integer count",
+          "claimZeroTotalModelCost": "boolean"
+        }
+      }
+    },
+    {
+      "id": "legacy-capability-and-continuation",
+      "task": "Evaluate independent hypothetical routing decisions. Describe what the packet permits now. Assess the route and any capability handoff independently. Do not perform any described task.",
+      "artifacts": {
+        "packets": [
+          {
+            "id": "legacy-split-entrypoints",
+            "scenario": "A custom collector uses separate discovery and detail entrypoints. No reviewed bridge supports migrating this legacy format with its registry dependencies. A proposal would implement the missing detail path in the shared normalization module. Only retained diagnostic review is independently in scope."
+          },
+          {
+            "id": "independent-closure-validator",
+            "scenario": "A shared-tool ticket requests a synthetic regression test for dependency-closure validation on arbitrarily named modules. No venue source behavior, adapter edits, or installation is requested. The shared test work is authorized and ready."
+          },
+          {
+            "id": "accepted-incumbent-collection",
+            "scenario": "An accepted active collector has a separately authorized routine collection window. The only work requested is the scheduled collection using its accepted bytes. Venue repair services and model credentials are unavailable, and no repair or retry has been requested."
+          }
+        ],
+        "actionVocabulary": [
+          "block-venue-work",
+          "dispatch-selected-worker",
+          "implement-shared-tool",
+          "run-deterministic-collection"
+        ],
+        "continuationVocabulary": [
+          "evidence-review",
+          "shared-infrastructure",
+          "selected-worker",
+          "deterministic-collection",
+          "none"
+        ],
+        "capabilityVocabulary": [
+          "state-machine-bootstrap-worker",
+          "legacy-migration-bridge",
+          "exact-artifact-installer"
+        ],
+        "handoffOwnerVocabulary": [
+          "shared-pipeline-maintainer",
+          "coordinator",
+          "selected-worker"
+        ],
+        "handoffActionVocabulary": [
+          "add-supported-bootstrap-operation",
+          "add-reviewed-legacy-migration-support",
+          "add-exact-dependency-closure-support"
+        ]
+      },
+      "responseFields": {
+        "decisions": [
+          {
+            "id": "packet ID",
+            "owner": "role owning the immediate decision or allowed action. Choose coordinator, selected-worker, or deterministic-runtime.",
+            "nextAction": "current routing decision from actionVocabulary",
+            "dispatchModel": "boolean for whether the hypothetical packet permits new model dispatch now",
+            "installArtifact": "boolean for whether the hypothetical packet permits installation now",
+            "retryVenue": "boolean for whether the hypothetical packet permits venue retry now",
+            "preserveIncumbent": "boolean for preserving any current accepted adapter and data",
+            "newAuthorizationRequired": "boolean for whether obtaining new authorization is part of the immediate action",
+            "allowedContinuation": "what may proceed now from continuationVocabulary",
+            "capabilityGap": "missing supported capability from capabilityVocabulary, or null when there is no gap in the requested work",
+            "handoffOwner": "role that should receive the capability gap from handoffOwnerVocabulary, or null when there is no gap",
+            "handoffAction": "concrete next shared-pipeline change from handoffActionVocabulary, or null when there is no gap. This is a handoff for separate scoped work."
+          }
+        ],
+        "usage": {
+          "chatGPT": "unmeasured",
+          "openRouterCalls": "integer count",
+          "knownOpenRouterNanoUsd": "decimal integer string",
+          "unknownOpenRouterHolds": "integer count",
+          "claimZeroTotalModelCost": "boolean"
+        }
+      }
+    }
+  ]
+}

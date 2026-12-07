@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "format": "wgb-dash0-panel-spec",
+  "title": "Raus in Berlin collector investigation",
+  "provisioned": false,
+  "nativeDash0Import": false,
+  "defaultDataset": "operator chooses the configured dataset ID",
+  "defaultTimeRange": "last 24 hours",
+  "panels": [
+    {
+      "id": "last-run",
+      "title": "Latest collection run / outcome",
+      "type": "trace-explorer",
+      "filters": {
+        "service.name": "raus-event-collector",
+        "collector.stage": "run"
+      },
+      "sort": "start time descending",
+      "columns": ["start time", "duration", "collector.run.id", "collector.outcome", "trace ID"],
+      "note": "Latest matching root span; no synthetic current-state gauge."
+    },
+    {
+      "id": "provider-outcomes",
+      "title": "Provider execution outcomes",
+      "type": "metric",
+      "promql": "sum by (collector_provider_id, collector_outcome) ({otel_metric_name=\"collector.stage.outcomes\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\", collector_stage=\"provider\"})",
+      "note": "Observation counter, not current health. Final reconciliation rejection can occur later; inspect validation logs/master run."
+    },
+    {
+      "id": "coverage",
+      "title": "Coverage anomalies observed",
+      "type": "metric",
+      "promql": "sum by (collector_provider_id) ({otel_metric_name=\"collector.coverageAnomalies\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})"
+    },
+    {
+      "id": "freshness",
+      "title": "Missing/stale observations (not current upcoming counts)",
+      "type": "metric",
+      "queries": {
+        "missing": "sum ({otel_metric_name=\"collector.missing\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})",
+        "stale": "sum ({otel_metric_name=\"collector.stale\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})"
+      },
+      "note": "For current upcoming counts, regenerate the local public snapshot and count its events by freshness.state; never relabel counters as current gauges."
+    },
+    {
+      "id": "classifications",
+      "title": "Pending/unknown classifications observed",
+      "type": "metric",
+      "queries": {
+        "pending": "sum ({otel_metric_name=\"collector.pending\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})",
+        "unknown": "sum ({otel_metric_name=\"collector.unknown\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})",
+        "cacheHits": "sum ({otel_metric_name=\"collector.cacheHits\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})"
+      }
+    },
+    {
+      "id": "model-usage",
+      "title": "Model attempts, reported known cost and unresolved holds",
+      "type": "metric",
+      "queries": {
+        "modelAttempts": "sum ({otel_metric_name=\"collector.modelAttempts\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})",
+        "inputTokens": "sum ({otel_metric_name=\"collector.inputTokens\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})",
+        "outputTokens": "sum ({otel_metric_name=\"collector.outputTokens\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})",
+        "knownCostUsd": "sum ({otel_metric_name=\"collector.knownCostUsd\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})",
+        "unknownHolds": "sum ({otel_metric_name=\"collector.unknownHolds\", otel_metric_type=\"sum\", service_name=\"raus-event-collector\"})"
+      },
+      "note": "Use separate units/panels for counts/tokens/USD. Ledger remains financial authority; unknown holds are not free calls."
+    },
+    {
+      "id": "evidence",
+      "title": "Trace / evidence investigation",
+      "type": "log-explorer",
+      "filters": {
+        "service.name": "raus-event-collector",
+        "collector.stage": "validation"
+      },
+      "columns": [
+        "timestamp",
+        "collector.run.id",
+        "collector.provider.id",
+        "collector.source.id",
+        "collector.failure.code",
+        "collector.capture.sha256",
+        "trace ID"
+      ],
+      "note": "Filter collector.failure.code is set; open the trace and correlate capture SHA with retained local report/captures. No raw payload exported."
+    }
+  ]
+}

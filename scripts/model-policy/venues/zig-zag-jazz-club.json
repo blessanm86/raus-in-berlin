@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "zig-zag-jazz-club",
+          "version": "zig-zag-jazz-club-programme-v1",
+          "bundleHash": "a037acc3f8a7587d0f5e48ae11513c6515e626e83c821b8824dffbbab94c9ecb",
+          "promotionHash": "c1368efe4a12fdb0ed3d11abfbe7aba0bb673b154461a2d6271ae95785f39c14",
+          "replayEvidenceHash": "668b9652034052b708f417e75f8c43d55aef841e3b0ab631099c58bea7d8eb17"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "zig-zag-jazz-club",
+          "version": "zig-zag-jazz-club-programme-v2",
+          "bundleHash": "426c74f69c491699e9910c6c48c1fce106347764d50f39dd5d6a7fd527bae339",
+          "promotionHash": "73d8d3a74e299c9d7d066f68f2807728e17938e311ee12479f28f24d0fc0151c",
+          "replayEvidenceHash": "239aa63657af3ac0bcf57bd0c344ac0b845193f01c091f7448cf4ea49480bf34",
+          "replacesPromotionHash": "c1368efe4a12fdb0ed3d11abfbe7aba0bb673b154461a2d6271ae95785f39c14"
+        }
+      ]
+    }
+  ]
+}

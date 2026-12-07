@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "slaughterhouse",
+          "version": "slaughterhouse-programme-v1",
+          "bundleHash": "cb8ebbcf272a64e6e3fcbe30da2bc0e69b2ce35dba4e30f706bc1330ee512cad",
+          "promotionHash": "8bcd9bb7a148c727d0ccec3345af73b0c24d239009b32ac9d461ab3223a715c3",
+          "replayEvidenceHash": "e3c4719783f6036999e9947bcca050be145e53b1a00ee5610af812a1ef948d79"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "slaughterhouse",
+          "version": "slaughterhouse-programme-v2",
+          "bundleHash": "1f229ef73a06d0d4665911a549be24eda5dea233bb7a4fe392953c747fee95b6",
+          "promotionHash": "fe01456eb69cb5ccb362368d94f7260ac7a87da42812e9a413c75f35cd69e7c4",
+          "replayEvidenceHash": "60210e967ff9dcba3e23ff63601d60ea2a395a977fd8b8d49c4b0677be3b5563",
+          "replacesPromotionHash": "8bcd9bb7a148c727d0ccec3345af73b0c24d239009b32ac9d461ab3223a715c3"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "slaughterhouse",
+          "version": "slaughterhouse-programme-v3",
+          "bundleHash": "b8b7664e4e7e76ec70ad6207029eb9dc61477d13d629f8269b29b4b25cbd8189",
+          "promotionHash": "dffa7e9c1b0338a7073d4a969925187e55693a6fba46607ea87bb4f09a37bf0d",
+          "replayEvidenceHash": "5b527b124bae47e7a643b53431241575dadf0331800c640ecd407bc3f3592859",
+          "replacesPromotionHash": "fe01456eb69cb5ccb362368d94f7260ac7a87da42812e9a413c75f35cd69e7c4"
+        }
+      ]
+    }
+  ]
+}

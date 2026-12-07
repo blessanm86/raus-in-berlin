@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ProgrammeHeader, ProgrammeFooter } from '../../components/programme/ProgrammeHeader';
+import { EventDay } from '../../components/programme/EventDay';
+import { EmptyState } from '../../components/programme/ResultsSummary';
+import { PublicationNotice, ProgrammeNotices } from '../../components/programme/PublicationNotice';
+import { themeBackgrounds } from '../../design/theme';
+import { catalogue } from '../../lib/saved-programme';
+import { eventDay } from '../../lib/programme-batches';
+import '../../styles/programme.css';
+const groups = Map.groupBy(catalogue.events, eventDay);
+---
+
+<BaseLayout
+  title="Full programme — Raus in Berlin"
+  description="Browse the full saved programme and official venue listings without JavaScript."
+  themeColor={themeBackgrounds.dark}
+  lightThemeColor={themeBackgrounds.light}
+>
+  <div class="wg-programme">
+    <a class="wg-skip" href="#programme">
+      Skip to events
+    </a>
+    <div class="wg-shell">
+      <ProgrammeHeader punchline />
+      <main id="programme" class="wg-browse">
+        <PublicationNotice publication={catalogue.publication!} />
+        <p class="wg-nojs">
+          Full saved programme · <a href="/">Back to filters</a>
+        </p>
+        <div class="wg-days" data-nojs-programme>
+          {Array.from(groups, ([day, events]) => (
+            <EventDay day={day} events={events} />
+          ))}
+        </div>
+        <EmptyState visible={!catalogue.events.length} genuine />
+        <ProgrammeNotices notices={catalogue.notices ?? []} />
+      </main>
+      <ProgrammeFooter real />
+    </div>
+  </div>
+</BaseLayout>

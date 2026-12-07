@@ -1,0 +1,79 @@
+{
+  "taxonomy_version": 1,
+  "event_types": [
+    {
+      "id": "concert",
+      "label": "Concert"
+    },
+    {
+      "id": "comedy",
+      "label": "Comedy"
+    },
+    {
+      "id": "club_night",
+      "label": "Club night"
+    },
+    {
+      "id": "theatre_performance",
+      "label": "Theatre/performance"
+    },
+    {
+      "id": "talk_reading",
+      "label": "Talk/reading"
+    },
+    {
+      "id": "other",
+      "label": "Other"
+    }
+  ],
+  "music_genres": [
+    {
+      "id": "rock",
+      "label": "Rock"
+    },
+    {
+      "id": "indie_alternative",
+      "label": "Indie/alternative"
+    },
+    {
+      "id": "pop",
+      "label": "Pop"
+    },
+    {
+      "id": "electronic",
+      "label": "Electronic"
+    },
+    {
+      "id": "hip_hop",
+      "label": "Hip-hop"
+    },
+    {
+      "id": "rnb_soul",
+      "label": "R&B/soul"
+    },
+    {
+      "id": "jazz_blues",
+      "label": "Jazz/blues"
+    },
+    {
+      "id": "punk_hardcore",
+      "label": "Punk/hardcore"
+    },
+    {
+      "id": "metal",
+      "label": "Metal"
+    },
+    {
+      "id": "folk_world",
+      "label": "Folk/world"
+    },
+    {
+      "id": "classical",
+      "label": "Classical"
+    }
+  ],
+  "allow_multiple_event_types": true,
+  "allow_multiple_music_genres": true,
+  "allow_unknown_genres": true,
+  "preserve_original_venue_labels": true
+}

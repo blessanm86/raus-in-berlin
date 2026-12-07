@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Programme } from '../../components/experiments/impeccable/Programme';
+import { busyCatalogue } from '../../lib/busy-catalogue';
+import '../../styles/volume-refinement.css';
+---
+
+<BaseLayout
+  title="Ticket Wall refined — Raus in Berlin"
+  description="A compact ticket-list design test with fifty fictional events per day and persistent dates."
+>
+  <Programme catalogue={busyCatalogue} appearance="ticket-wall-refined" />
+</BaseLayout>
+<script>
+  import { mountProgramme } from '../../lib/programme-filters';
+  const root = document.querySelector<HTMLElement>('[data-programme]');
+  if (root) mountProgramme(root);
+</script>

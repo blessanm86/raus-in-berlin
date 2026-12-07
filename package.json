@@ -1,0 +1,43 @@
+{
+  "name": "raus-in-berlin",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "26.13.1",
+    "pnpm": "12.23.0"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "nx run @raus-in-berlin/web:dev",
+    "storybook": "nx run @raus-in-berlin/web:storybook",
+    "build-storybook": "nx run @raus-in-berlin/web:build-storybook",
+    "build": "nx run-many --target=build",
+    "typecheck": "nx run-many --target=typecheck",
+    "test": "nx run-many --target=test",
+    "format": "prettier --write --ignore-path .gitignore --ignore-path apps/web/.gitignore --ignore-path .prettierignore \"**/*.{astro,css,js,json,mjs,mts,ts,tsx,yaml,yml}\"",
+    "format:check": "prettier --check --ignore-path .gitignore --ignore-path apps/web/.gitignore --ignore-path .prettierignore \"**/*.{astro,css,js,json,mjs,mts,ts,tsx,yaml,yml}\"",
+    "snapshot": "nx run @raus-in-berlin/event-collector:snapshot",
+    "collector": "node scripts/collector.mjs",
+    "collect": "node scripts/collector.mjs collect",
+    "incident:brief": "node scripts/collection/incident-brief.mjs",
+    "venue:ship": "node scripts/collection/venue-ship.mjs",
+    "policy:entry": "node scripts/model-policy/entry.mjs",
+    "eval:offline": "nx run @raus-in-berlin/event-collector:eval-offline",
+    "maintenance": "node scripts/maintenance.mjs",
+    "venue:new": "node scripts/venue-work.mjs new",
+    "venue:accept": "node scripts/venue-work.mjs accept",
+    "build:web": "nx run @raus-in-berlin/web:build && node apps/web/scripts/prepare-hosting.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@vercel/blob": "2.9.0",
+    "nx": "23.3.0",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "7.0.2",
+    "vitest": "5.0.5",
+    "yaml": "2.9.0"
+  }
+}

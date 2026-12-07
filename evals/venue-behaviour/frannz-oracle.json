@@ -1,0 +1,42 @@
+{
+  "source": "source:frannz-club-programme",
+  "entry": "https://frannz.eu/",
+  "productionFilterCounts": { "2026-12": 20, "2027-01": 13, "2027-02": 13 },
+  "filters": {
+    "2026-12": ["post-10146", "post-9975", "post-10108", "post-10109", "post-10110", "post-10111"],
+    "2027-01": ["post-10091", "post-9654"],
+    "2027-02": ["post-10104", "post-10040"]
+  },
+  "training": {
+    "id": "filter-groups-and-date-shapes",
+    "sha256": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+    "rows": [
+      ["post-10146", "2026-12-05", "21:00", "Die Schöne Party"],
+      ["post-9975", "2026-12-09", "20:00", "Georgia Cavallo -ins Lido verlegt-"],
+      ["post-10108", "2026-12-10", "18:15", "Learn to Swing Dance mit Swing Patrol"],
+      ["post-10109", "2026-12-10", "20:30", "Red RHYTHM – Swing Dance Night"],
+      ["post-10110", "2026-12-17", "18:15", "Learn to Swing Dance mit Swing Patrol"],
+      ["post-10091", "2027-01-08", "19:00", "Nino Katamadze"],
+      ["post-10104", "2027-02-04", "20:00", "Show Me The Body"],
+      ["post-10030", "2027-03-16", "20:00", "THE DEVON ALLMAN BLUES SUMMIT"]
+    ]
+  },
+  "heldOut": {
+    "id": "late-tail-and-inbound-move",
+    "sha256": "c9ea3efdc5287880316ed881bc7c1b06e84633b67e26ac3939add3d82b36fd13",
+    "rows": [
+      ["post-10111", "2026-12-17", "20:30", "Red RHYTHM – Swing Dance Night"],
+      ["post-9654", "2027-01-22", "20:00", "Clan Of Xymox"],
+      ["post-10040", "2027-02-11", "20:00", "NAFT"],
+      ["post-10101", "2027-03-30", "20:00", "Brooke Combe"],
+      ["post-9988", "2027-10-08", "20:00", "D/TROIT"],
+      ["post-10044", "2027-10-15", "20:00", "Avec"],
+      ["post-10149", "2027-11-13", "20:00", "Roller Derby"]
+    ]
+  },
+  "wrongWeekday": {
+    "id": "single-wrong-weekday",
+    "sha256": "f2c3ac3bfb9444964f2a392e515a2eefbc80de132a2ad1abf31d605f5a61d1ff",
+    "droppedId": "post-10030"
+  }
+}

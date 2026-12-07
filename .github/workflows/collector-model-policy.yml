@@ -1,0 +1,79 @@
+name: Venue model boundary
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_run:
+    workflows: [Web checks and deployment]
+    types: [in_progress, completed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Open pull request number
+        required: true
+        type: string
+      head_sha:
+        description: Full current PR head SHA (40 lowercase hexadecimal characters)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    name: Venue model policy
+    if: github.event_name == 'pull_request_target'
+    concurrency:
+      group: venue-model-policy-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Trusted base only. Candidate commit/tree metadata is data, never a checkout.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - name: Check candidate tree with trusted base policy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/model-policy/check.mjs --github-pr
+
+  replay:
+    name: Report venue replay completion
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_run' && github.event.workflow_run.event == 'pull_request') ||
+        github.event_name == 'workflow_dispatch')
+    # Serialize writes to the SHA. Each delivery reconciles the latest live run/attempt,
+    # even when GitHub delivers events out of order or replaces a queued job.
+    concurrency:
+      group: venue-replay-status-${{ github.event.workflow_run.head_sha || inputs.head_sha }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      # github.sha is the trusted main commit, never the supplied or delivered PR head.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: /scripts/model-policy/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.1'
+      - name: Verify and report the exact PR head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/model-policy/replay-status.mjs

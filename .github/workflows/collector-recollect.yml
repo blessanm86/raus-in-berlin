@@ -1,0 +1,53 @@
+name: Re-collect changed venues after merge
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [closed]
+    paths:
+      - 'apps/event-collector/src/venues/**'
+      - 'apps/event-collector/src/generated-venues/**'
+
+permissions:
+  contents: read
+
+jobs:
+  recollect:
+    if: github.event.pull_request.merged && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    env:
+      NX_DAEMON: 'false'
+      NX_NO_CLOUD: 'true'
+    steps:
+      # The merge commit is on main. Never check out the PR head in this job.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - run: npm install --global pnpm@12.23.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
+      - name: Dispatch existing collector once per affected enabled venue
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          retries: 0
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { join } = require('node:path');
+            const root = pathToFileURL(process.env.GITHUB_WORKSPACE + '/');
+            const { dispatchMergedVenues } = await import(new URL('scripts/collection/recollect.mjs', root));
+            const { productionRegistry } = await import(new URL('apps/event-collector/dist/venues/registry.js', root));
+            const { readFile } = require('node:fs/promises');
+            const read = async (path) => JSON.parse(await readFile(join(process.env.GITHUB_WORKSPACE, 'apps/event-collector/dist/generated-venues', path), 'utf8'));
+            await dispatchMergedVenues({
+              github, context, registry: productionRegistry, catalog: await read('catalog.json'),
+              readBundle: ({ slug, version }) => read(`${slug}/${version}/bundle.json`),
+            });

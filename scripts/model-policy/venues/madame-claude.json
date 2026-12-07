@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "madame-claude",
+          "version": "madame-claude-programme-v1",
+          "bundleHash": "39145bf65c035de2bf0088112a088176a19118995b692335b56182612c566f4f",
+          "promotionHash": "6bd56522bafc6df7c629515e016fe09032c54fbae5b24e924be54f27b28a7d44",
+          "replayEvidenceHash": "5be95e5148e6cd69cc4b8a050fa6a9787622e2c9d99c2aa0e06841bffc72fea3"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "madame-claude",
+          "version": "madame-claude-programme-v2",
+          "bundleHash": "6cfb55177cf2f84e767a7cb3f66e5db10a04f62803bbde7580df930cb55c5a31",
+          "promotionHash": "938a8bfb0c4d29c10627f20e7b2230503afcdaf2791483082028c666023d661b",
+          "replayEvidenceHash": "b17af8621d3a895ac4d5c410fdd29c46472bf26c43c480a456ed3249e8fd2853",
+          "replacesPromotionHash": "6bd56522bafc6df7c629515e016fe09032c54fbae5b24e924be54f27b28a7d44"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "madame-claude",
+          "version": "madame-claude-programme-v3",
+          "bundleHash": "4ad7c69a4c77c16a21c3e416232fd0e527705545daa5de9ff7eef7084d171f5c",
+          "promotionHash": "7135a98bc6c49ba46db10ea19b38dfdccaf6acc501eedff5d9a1dadc35492bfa",
+          "replayEvidenceHash": "70e6a96c174e47afae9d310a9b3c6fe410cd9444df6391fd0ac34b86bec35740",
+          "replacesPromotionHash": "938a8bfb0c4d29c10627f20e7b2230503afcdaf2791483082028c666023d661b"
+        }
+      ]
+    }
+  ]
+}

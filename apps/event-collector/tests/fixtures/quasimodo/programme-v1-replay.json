@@ -1,0 +1,2304 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Dezember 2026</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/always-amy-a-tribute-to-amy-winehouse-6-7402\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">12.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">12.12.2026 - 22:00</div></div><h4 class=\"event-title\">Always Amy – A tribute to Amy Winehouse</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/qK64aDVB/\">Tickets</a></li><li><a class=\"event-item\" href=\"https://quasimodo.club/events/disco-inferno-67-7294\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">19.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">19.12.2026 - 22:00</div></div><h4 class=\"event-title\">Disco Inferno</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/RH1R48sp/\">Tickets</a></li></ul></div></div></body></html>",
+          "safePaginationHeaders": {
+            "link": "<https://quasimodo.club/wp-json/>; rel=\"https://api.w.org/\", <https://quasimodo.club/wp-json/wp/v2/pages/4>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://quasimodo.club/?p=4>; rel=shortlink"
+          }
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-training",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quasimodo-programme",
+          "runId": "run:quasimodo-training",
+          "url": "https://quasimodo.club/events",
+          "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+          "locator": ".em-events-list-grouped",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:quasimodo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-training",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+              "locator": ".em-events-list-grouped",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-training",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+                  "locator": ".em-events-list-grouped event 7402",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-training",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+                  "locator": ".em-events-list-grouped event 7294",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1b06f172f3f3295d56ef170e6b43ea09f18ded0c012441ad2137970ddec13eb8",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7294",
+            "nativePerformanceId": "7294",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/disco-inferno-67-7294",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/RH1R48sp/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Disco Inferno",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "19.12.2026"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-training",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+              "locator": ".em-events-list-grouped event 7294",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1b7cd58a6f7175448d5171cf7f083fd3f2c0ef2add74efa9256625f91cd4e3cc",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:123d33467efe58c8df3c7030c64c4670fdaf45386fe17ddfa14bccd0b3ee0e42",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7402",
+            "nativePerformanceId": "7402",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/always-amy-a-tribute-to-amy-winehouse-6-7402",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/qK64aDVB/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Always Amy – A tribute to Amy Winehouse",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12.2026"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-training",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+              "locator": ".em-events-list-grouped event 7402",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7febe780aaf10194754c3c2cf39f92571b91b4da7ec1cb444eb3974a88de82c5",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-training",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+              "locator": ".em-events-list-grouped event 7402",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-training",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d29d9c0362007bbcdc646dac540b1c5306ec106465581bc71b89089dda18618e",
+              "locator": ".em-events-list-grouped event 7294",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Dezember 2026</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/quasimodo-silvester-party-26-27-7430\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">31.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">31.12.2026 - 21:00</div></div><span class=\"canceled\"><i class=\"fa fa-exclamation-triangle\"></i> Ausverkauft!</span><h4 class=\"event-title\">Quasimodo Silvester Party 26/27</h4></a><a class=\"ticket hidden-xs\" href=\"https://welove80s.ticket.io/YRRRTh44/\">Tickets</a></li></ul><h2>Januar 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"/events/jazz-night-ft-andrea-marcelli-kurkuma-7477\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">08.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">08.01.2027 - 22:00</div></div><h4 class=\"event-title\">Jazz Night ft. Andrea Marcelli &amp; Kurkuma</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/08LYn8zs/\">Tickets</a></li></ul><h2>Oktober 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/sting-the-police-a-tribute-by-glam-up-2-7547\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">22.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">22.10.2027 - 22:00</div></div><h4 class=\"event-title\">STING THE POLICE – A Tribute by GLAM UP!</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/JTgwZlvs/\">Tickets</a></li></ul></div></div></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-held-out",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quasimodo-programme",
+          "runId": "run:quasimodo-held-out",
+          "url": "https://quasimodo.club/events",
+          "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+          "locator": ".em-events-list-grouped",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:quasimodo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-held-out",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+                  "locator": ".em-events-list-grouped event 7430",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-held-out",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+                  "locator": ".em-events-list-grouped event 7430",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-held-out",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+                  "locator": ".em-events-list-grouped event 7477",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-held-out",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+                  "locator": ".em-events-list-grouped event 7547",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:2a8d04d764e0a3269448069b80bbe68761e6e0bae14db6440cb0f04bcbd23ee2",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7430",
+            "nativePerformanceId": "7430",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/quasimodo-silvester-party-26-27-7430",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://welove80s.ticket.io/YRRRTh44/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quasimodo Silvester Party 26/27",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "31.12.2026"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Ausverkauft!",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:quasimodo-programme",
+                    "runId": "run:quasimodo-held-out",
+                    "url": "https://quasimodo.club/events",
+                    "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+                    "locator": ".em-events-list-grouped event 7430",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped event 7430",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "476bd0991347696120271eb44219b977e0bbc9c75d1e60d66fc28cb43aee072a",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9c66d654238e563c0dc016b1cfa9a1549d37a5779f4858e3621a857b0955ffc0",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7477",
+            "nativePerformanceId": "7477",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/jazz-night-ft-andrea-marcelli-kurkuma-7477",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/08LYn8zs/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazz Night ft. Andrea Marcelli & Kurkuma",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-08",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-08T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "08.01.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped event 7477",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6468c8fb37f708938aad1b9618e7886ccdaef8578e37d6e5f439b5c96d8785cc",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:76e413512cbf06f454ae9c1e70006276095e5251c6d3d3cafcd8847b4da4ae5d",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7547",
+            "nativePerformanceId": "7547",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/sting-the-police-a-tribute-by-glam-up-2-7547",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/JTgwZlvs/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "STING THE POLICE – A Tribute by GLAM UP!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-10-22",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-10-22T20:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "22.10.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped event 7547",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cf7fb771060c9d62dd8795fc8f7421d2338259562602a9a789a76626bc5d35a5",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped event 7430",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped event 7430",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped event 7477",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-held-out",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "3fa2f7d9e88c2a4698bb723f2c1e08fbd6f542454d17dec811842fe82d6380c6",
+              "locator": ".em-events-list-grouped event 7547",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "a6ec2e75bccb08ebda932a05e2099a166aec972c171598c32f6068d1f2746efd",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html><body><div class=\"em-view-container\" data-view=\"list-grouped\"><div class=\"loading\">Programm lädt</div></div></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-changed-layout",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "quasimodo-programme-inventory",
+              "message": "quasimodo-programme-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-changed-layout",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "a6ec2e75bccb08ebda932a05e2099a166aec972c171598c32f6068d1f2746efd",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "quasimodo-programme-inventory",
+          "message": "quasimodo-programme-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-changed-layout",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "a6ec2e75bccb08ebda932a05e2099a166aec972c171598c32f6068d1f2746efd",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Mai 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8091\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">01.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">01.05.2027 - 17:30</div></div><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8092\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">02.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">02.05.2027 - 21:00</div></div><span class=\"canceled\"><i class=\"fa fa-exclamation-triangle\"></i> Abgesagt!</span><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li><li><a class=\"event-item\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">03.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">03.05.2027</div></div><h4 class=\"event-title\">Offene Bühne</h4></a></li></ul></div></div></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-previous-good",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quasimodo-programme",
+          "runId": "run:quasimodo-previous-good",
+          "url": "https://quasimodo.club/events",
+          "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+          "locator": ".em-events-list-grouped",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:quasimodo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-previous-good",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+                  "locator": ".em-events-list-grouped event 8091",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-previous-good",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+                  "locator": ".em-events-list-grouped event 8092",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-previous-good",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+                  "locator": ".em-events-list-grouped card 3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-previous-good",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+                  "locator": ".em-events-list-grouped card 3",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b8596002a147709290c7cf00589cc521b2d52ce3ccbbc0e879afecd14e8808e2",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "fallback:f95db2975b85994e77286b16f6ae5cb1302549883f02178f89b261dcd3050a84",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://quasimodo.club/events",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Offene Bühne",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-03",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "03.05.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped card 3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6750ad165cf729078f99c257b317699a2194e8a075d9da77bd45fbbe5d17ff64",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7f9b68dfc2910c92d3eed559b83e4a34493f02f07b26a2988d10387ff61fc2ab",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:8091",
+            "nativePerformanceId": "8091",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/jazz-duo-8091",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/sample/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazz Duo",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-01",
+                "localTime": "17:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-01T15:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": "17:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "01.05.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped event 8091",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "55daba01a88ca8bd2c07352281ef5fc2285f9e342f8c2ae6224b214b63468f42",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:82a79b009bf68d081e284e4401958c287e9ee69a5249e253e234840350957546",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:8092",
+            "nativePerformanceId": "8092",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/jazz-duo-8092",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/sample/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazz Duo",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-02",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-02T19:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "02.05.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt!",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:quasimodo-programme",
+                    "runId": "run:quasimodo-previous-good",
+                    "url": "https://quasimodo.club/events",
+                    "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+                    "locator": ".em-events-list-grouped event 8092",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped event 8092",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "400927d5ce88f7de970d12d98f73bb6317912891a5250a0c0ca4b3cff016b4b4",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped event 8091",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped event 8092",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped card 3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-previous-good",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "4a24b0c80ab9be1d2c81ae8c5de82984039bca7ab5b81df05ad34f3d8a5be666",
+              "locator": ".em-events-list-grouped card 3",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bounds",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-bounds",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-05-01",
+        "to": "2027-05-02"
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Mai 2027</h2><ul class=\"events\"><li><a class=\"event-item\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">03.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">03.05.2027</div></div><h4 class=\"event-title\">Offene Bühne</h4></a></li><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8092\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">02.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">02.05.2027 - 21:00</div></div><span class=\"canceled\"><i class=\"fa fa-exclamation-triangle\"></i> Abgesagt!</span><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8091\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">01.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">01.05.2027 - 17:30</div></div><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li></ul></div></div></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-bounds",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-05-01",
+        "to": "2027-05-02"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quasimodo-programme",
+          "runId": "run:quasimodo-bounds",
+          "url": "https://quasimodo.club/events",
+          "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+          "locator": ".em-events-list-grouped",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-05-01",
+            "to": "2027-05-02"
+          },
+          "locationIds": [
+            "location:quasimodo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-bounds",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+              "locator": ".em-events-list-grouped",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-bounds",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+                  "locator": ".em-events-list-grouped event 8092",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-bounds",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+                  "locator": ".em-events-list-grouped event 8091",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:7f9b68dfc2910c92d3eed559b83e4a34493f02f07b26a2988d10387ff61fc2ab",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:8091",
+            "nativePerformanceId": "8091",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/jazz-duo-8091",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/sample/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazz Duo",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-01",
+                "localTime": "17:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-01T15:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": "17:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "01.05.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-bounds",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+              "locator": ".em-events-list-grouped event 8091",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "55daba01a88ca8bd2c07352281ef5fc2285f9e342f8c2ae6224b214b63468f42",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-bounds"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:82a79b009bf68d081e284e4401958c287e9ee69a5249e253e234840350957546",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:8092",
+            "nativePerformanceId": "8092",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/jazz-duo-8092",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/sample/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazz Duo",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-02",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-02T19:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "02.05.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt!",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:quasimodo-programme",
+                    "runId": "run:quasimodo-bounds",
+                    "url": "https://quasimodo.club/events",
+                    "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+                    "locator": ".em-events-list-grouped event 8092",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-bounds",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+              "locator": ".em-events-list-grouped event 8092",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "400927d5ce88f7de970d12d98f73bb6317912891a5250a0c0ca4b3cff016b4b4",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-bounds"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-bounds",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+              "locator": ".em-events-list-grouped event 8092",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-bounds",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "ce456ddce304268e09b21e450c1a2a4b776edde6a5311947e49c8eb28f257ac5",
+              "locator": ".em-events-list-grouped event 8091",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "outside-scope",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-outside-scope",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-05-03",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "79586701074bc06cd1e2fa97d0396dda9c67f8abbe070f3819eeb9942aa05f04",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Mai 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8091\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">01.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">01.05.2027 - 17:30</div></div><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8092\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">02.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">02.05.2027 - 21:00</div></div><span class=\"canceled\"><i class=\"fa fa-exclamation-triangle\"></i> Abgesagt!</span><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li></ul></div></div></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-outside-scope",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-05-03",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quasimodo-programme",
+          "runId": "run:quasimodo-outside-scope",
+          "url": "https://quasimodo.club/events",
+          "captureHash": "79586701074bc06cd1e2fa97d0396dda9c67f8abbe070f3819eeb9942aa05f04",
+          "locator": ".em-events-list-grouped",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-05-03",
+            "to": null
+          },
+          "locationIds": [
+            "location:quasimodo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-outside-scope",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "79586701074bc06cd1e2fa97d0396dda9c67f8abbe070f3819eeb9942aa05f04",
+              "locator": ".em-events-list-grouped",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-outside-scope",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "79586701074bc06cd1e2fa97d0396dda9c67f8abbe070f3819eeb9942aa05f04",
+              "locator": ".em-events-list-grouped",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "invalid-date",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-invalid-date",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Dezember 2026</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/always-amy-a-tribute-to-amy-winehouse-6-7402\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">12.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">12.12.2026 - 22:00</div></div><h4 class=\"event-title\">Always Amy – A tribute to Amy Winehouse</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/qK64aDVB/\">Tickets</a></li><li><a class=\"event-item\" href=\"https://quasimodo.club/events/disco-inferno-67-7294\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">19.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">19.12.2026 - 22:00</div></div><h4 class=\"event-title\">Disco Inferno</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/RH1R48sp/\">Tickets</a></li></ul><h2>Januar 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-night-ft-andrea-marcelli-kurkuma-7477\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">08.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">08.01.2027 - 22:00</div></div><h4 class=\"event-title\">Jazz Night ft. Andrea Marcelli &amp; Kurkuma</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/08LYn8zs/\">Tickets</a></li></ul><h2>Mai 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8092\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">02.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">02.05.2027 - 21:00</div></div><span class=\"canceled\"><i class=\"fa fa-exclamation-triangle\"></i> Abgesagt!</span><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8091\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">31.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">31.04.2027 - 17:30</div></div><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li></ul></div></div></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-invalid-date",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quasimodo-programme",
+          "runId": "run:quasimodo-invalid-date",
+          "url": "https://quasimodo.club/events",
+          "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+          "locator": ".em-events-list-grouped",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:quasimodo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-invalid-date",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+                  "locator": ".em-events-list-grouped event 7402",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-invalid-date",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+                  "locator": ".em-events-list-grouped event 7294",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-invalid-date",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+                  "locator": ".em-events-list-grouped event 7477",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-invalid-date",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+                  "locator": ".em-events-list-grouped event 8092",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-invalid-date",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1b06f172f3f3295d56ef170e6b43ea09f18ded0c012441ad2137970ddec13eb8",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7294",
+            "nativePerformanceId": "7294",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/disco-inferno-67-7294",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/RH1R48sp/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Disco Inferno",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "19.12.2026"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 7294",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1b7cd58a6f7175448d5171cf7f083fd3f2c0ef2add74efa9256625f91cd4e3cc",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:123d33467efe58c8df3c7030c64c4670fdaf45386fe17ddfa14bccd0b3ee0e42",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7402",
+            "nativePerformanceId": "7402",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/always-amy-a-tribute-to-amy-winehouse-6-7402",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/qK64aDVB/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Always Amy – A tribute to Amy Winehouse",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12.2026"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 7402",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7febe780aaf10194754c3c2cf39f92571b91b4da7ec1cb444eb3974a88de82c5",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9c66d654238e563c0dc016b1cfa9a1549d37a5779f4858e3621a857b0955ffc0",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:7477",
+            "nativePerformanceId": "7477",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/jazz-night-ft-andrea-marcelli-kurkuma-7477",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/08LYn8zs/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazz Night ft. Andrea Marcelli & Kurkuma",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-08",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-08T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "08.01.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 7477",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6468c8fb37f708938aad1b9618e7886ccdaef8578e37d6e5f439b5c96d8785cc",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-invalid-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:82a79b009bf68d081e284e4401958c287e9ee69a5249e253e234840350957546",
+          "identity": {
+            "sourceId": "source:quasimodo-programme",
+            "occurrenceKey": "native:8092",
+            "nativePerformanceId": "8092",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quasimodo.club/events/jazz-duo-8092",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quasimodoberlin.ticket.io/sample/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazz Duo",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-02",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-02T19:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "02.05.2027"
+            },
+            "locationIds": [
+              "location:quasimodo"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt!",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:quasimodo-programme",
+                    "runId": "run:quasimodo-invalid-date",
+                    "url": "https://quasimodo.club/events",
+                    "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+                    "locator": ".em-events-list-grouped event 8092",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 8092",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "400927d5ce88f7de970d12d98f73bb6317912891a5250a0c0ca4b3cff016b4b4",
+          "firstSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastSeenAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T20:00:00.000Z",
+          "lastConfirmedRunId": "run:quasimodo-invalid-date"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 7402",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 7294",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 7477",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": ".em-events-list-grouped event 8092",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-invalid-date",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "d4c4bdeede1183e67e9bb8bdf97857de6d2c7a6887ad64f53a5d32c8e6d6b983",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "continuation",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "34ef0f5d17bbcfa843624080928d073ae8588cca560214e4510d16ffffb795e0",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Mai 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8091\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">01.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">01.05.2027 - 17:30</div></div><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li></ul></div><a class=\"em-pagination\" href=\"?page=2\">Weiter</a></div></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-continuation",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "quasimodo-unresolved-continuation",
+              "message": "quasimodo-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-continuation",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "34ef0f5d17bbcfa843624080928d073ae8588cca560214e4510d16ffffb795e0",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "quasimodo-unresolved-continuation",
+          "message": "quasimodo-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-continuation",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "34ef0f5d17bbcfa843624080928d073ae8588cca560214e4510d16ffffb795e0",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "next-header",
+    "input": {
+      "sourceId": "source:quasimodo-programme",
+      "runId": "run:quasimodo-next-header",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quasimodo.club/events",
+          "captureHash": "80b588388e0b4de6beef01ae2066ecc280447a0d741be0cd79d441315dfbe01f",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:00:00.000Z",
+          "body": "<!doctype html><html lang=\"de\"><body><h1>Das gesamte Programm</h1><div class=\"em-view-container\" data-view=\"list-grouped\"><div id=\"em-events-list-grouped-1\" class=\"em-list em-events-list em-events-list-grouped\"><h2>Mai 2027</h2><ul class=\"events\"><li><a class=\"event-item\" href=\"https://quasimodo.club/events/jazz-duo-8091\"><div class=\"event-data hidden-xs\"><div class=\"date\"><span class=\"day\">01.</span></div></div><div class=\"event-data visible-xs\"><div class=\"date\">01.05.2027 - 17:30</div></div><h4 class=\"event-title\">Jazz Duo</h4></a><a class=\"ticket hidden-xs\" href=\"https://quasimodoberlin.ticket.io/sample/\">Tickets</a></li></ul></div></div></body></html>",
+          "safePaginationHeaders": {
+            "link": "<https://quasimodo.club/events?page=2>; rel=\"next\""
+          }
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quasimodo-programme",
+      "adapterVersion": "quasimodo-programme-v1",
+      "runId": "run:quasimodo-next-header",
+      "startedAt": "2026-12-06T20:00:00.000Z",
+      "finishedAt": "2026-12-06T20:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://quasimodo.club/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "quasimodo-unresolved-continuation",
+              "message": "quasimodo-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:quasimodo-programme",
+                  "runId": "run:quasimodo-next-header",
+                  "url": "https://quasimodo.club/events",
+                  "captureHash": "80b588388e0b4de6beef01ae2066ecc280447a0d741be0cd79d441315dfbe01f",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "quasimodo-unresolved-continuation",
+          "message": "quasimodo-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:quasimodo-programme",
+              "runId": "run:quasimodo-next-header",
+              "url": "https://quasimodo.club/events",
+              "captureHash": "80b588388e0b4de6beef01ae2066ecc280447a0d741be0cd79d441315dfbe01f",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]

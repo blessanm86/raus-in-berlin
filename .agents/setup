@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+mise_version=2026.11.14
+mise_dir="$HOME/.local/share/raus-in-berlin/orb/bin"
+mise="$mise_dir/mise"
+case "$(uname -m)" in
+  x86_64) arch=x64; checksum=6fa596291e9758106f761fea4f8e7fac6c3e7ff4714d5c0b9a76e16068db14f6 ;;
+  aarch64) arch=arm64; checksum=7bd3b2d5ffff077a7662ba186c09600e5b40c1eee9df0c264ed67642ce0a8698 ;;
+  *) printf 'Unsupported orb architecture: %s\n' "$(uname -m)" >&2; exit 1 ;;
+esac
+if ! { [[ -x "$mise" ]] && printf '%s  %s\n' "$checksum" "$mise" | sha256sum --check --status; }; then
+  mkdir -p "$mise_dir"
+  download=$(mktemp "$mise_dir/download.XXXXXX")
+  trap 'rm -f -- "$download"' EXIT
+  printf 'Installing mise %s\n' "$mise_version"
+  curl --compressed --fail --silent --show-error --location --retry 2 \
+    "https://github.com/jdx/mise/releases/download/v$mise_version/mise-v$mise_version-linux-$arch" \
+    --output "$download"
+  printf '%s  %s\n' "$checksum" "$download" | sha256sum --check
+  chmod +x "$download"
+  mv -- "$download" "$mise"
+fi
+mkdir -p "$HOME/.local/bin"
+ln -sfn -- "$mise" "$HOME/.local/bin/mise"
+
+printf 'Installing the workspace Node and pnpm pins\n'
+"$mise" trust "$PWD/mise.toml"
+time "$mise" install
+"$mise" exec -- node --version
+"$mise" exec -- pnpm --version
+printf 'Installing frozen workspace dependencies\n'
+time "$mise" exec -- pnpm install --frozen-lockfile
+
+printf 'Configuring the orb Docker engine for offline replay\n'
+docker_config=/etc/docker/daemon.json
+config='{}'
+if sudo test -e "$docker_config"; then
+  config=$(sudo cat "$docker_config")
+fi
+# Keep the orb's workload cgroup settings. Docker 29 defaults to the containerd
+# image store on fresh installs; disable it to select the overlay2 graph driver.
+overlay_config=$(jq '. + {"storage-driver": "overlay2"} | .features["containerd-snapshotter"] = false' <<< "$config")
+if [[ "$config" != "$overlay_config" ]]; then
+  printf '%s\n' "$overlay_config" | sudo tee "$docker_config" >/dev/null
+  if systemctl is-active --quiet docker.service; then
+    sudo systemctl restart docker.service
+  fi
+fi
+
+socket_override=/etc/systemd/system/docker.socket.d/raus-orb.conf
+socket_config=$(printf '[Socket]\nSocketUser=%s' "$(id -un)")
+if [[ $(sudo cat "$socket_override" 2>/dev/null || true) != "$socket_config" ]]; then
+  sudo mkdir -p "$(dirname "$socket_override")"
+  printf '%s\n' "$socket_config" | sudo tee "$socket_override" >/dev/null
+  sudo systemctl daemon-reload
+fi
+
+./.agents/resume
+docker=(/usr/bin/docker --host unix:///var/run/docker.sock)
+driver=$("${docker[@]}" info --format '{{.Driver}}')
+if [[ "$driver" != overlay2 ]]; then
+  printf 'Expected Docker storage driver overlay2, got %s\n' "$driver" >&2
+  exit 1
+fi
+
+# Use the same pins as hosted parser qualification and generated replay, without
+# building the collector just to read its string constants.
+maintenance=apps/event-collector/src/maintenance
+readarray -t images < <(sed -nE "
+  /^export const (ISOLATION_IMAGE|HOSTED_LEGACY_REPLAY_IMAGE) =$/ {
+    n
+    s|^  '(docker.io/library/node@sha256:[a-f0-9]{64})';$|\1|p
+  }" "$maintenance/isolation.ts")
+if [[ ${#images[@]} -ne 2 ]]; then
+  printf 'Could not read the pinned hosted parser and replay images\n' >&2
+  exit 1
+fi
+images+=("$(jq -er '.image' "$maintenance/hosted-transition-pins.json")")
+for image in "${images[@]}"; do
+  if ! "${docker[@]}" image inspect "$image" >/dev/null 2>&1; then
+    printf 'Pre-pulling %s for collector isolation\n' "$image"
+    time "${docker[@]}" pull --platform linux/amd64 "$image"
+  fi
+done

@@ -1,0 +1,46 @@
+{
+  "kind": "exact-original-listing-card-unreviewed-date-change-badge-no-detail-capture",
+  "ticket": "BLE-144",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794219501236/graph.json",
+    "bytes": 227761,
+    "sha256": "260baaa35c84528b4fd38b726c2525c9104c63e2ceb24ebb24d2b18572678e5f"
+  },
+  "originalListing": {
+    "url": "https://www.astra-berlin.de/events?page=61",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794219501236/4c005b5f-5747-4538-98ef-9b50155d058b.json",
+    "sha256": "836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff",
+    "bytes": 36852,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-11-09T10:18:26.864Z",
+    "originalCapturedAt": "2026-11-09T10:18:26.854Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794219501236/wire-00005.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff",
+      "bytes": 36852,
+      "sha256": "836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794219501236/4c005b5f-5747-4538-98ef-9b50155d058b.json",
+      "bytes": 503,
+      "sha256": "694a40f27b26b045a6ff7c58fc5b12a41d873abe5dc0bd3a01c59d89d5e48ec3"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794219501236/wire-00005.json",
+      "bytes": 13904,
+      "sha256": "36e026bc6e781678766315f0ba3fa9450de976496a9eef19eb43e9b86edbc3ba"
+    }
+  },
+  "nativeURL": "https://www.astra-berlin.de/events/2017-02-10-tycho",
+  "card": {
+    "role": "source-tycho-listing-only",
+    "startUTF16": 24190,
+    "endUTF16": 25401,
+    "html": "<article class=\"event event--11 event--has-status  event--preview\" data-realdate=\"2017-03-07 20:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__status\">Verschoben</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Di</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Dienstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">07.03.17</div><div class=\"event__date event__date--short\">07.03.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Einlass</div><div class=\"event__time-value\">20:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">21:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Konzert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2017-02-10-tycho\">TYCHO</a></h1><div class=\"event__subtitle\">VOM 10.02.2017 auf 07.03.2017 VERSCHOBEN!\r<br>TICKETS BEHALTEN IHRE GÜLTIGKEIT!</div></div></article>",
+    "sha256": "357c302d180c5414ca2064e83567bf8ef55fcbf7c54a6d4dcf15c63ad8972190"
+  },
+  "detailCaptured": false
+}

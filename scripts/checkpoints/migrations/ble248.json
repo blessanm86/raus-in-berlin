@@ -1,0 +1,566 @@
+{
+  "ticket": "BLE-248",
+  "kind": "milestone-three-additions-v1",
+  "checkpointSequence": 11,
+  "checkpointId": "05c9d77a-7d50-4468-b3bc-c812cb03766c",
+  "manifestSha256": "ea0a10b099d21aeaffe395992f27219df830e29c6f985da87b61bdba7ee424a1",
+  "masterSha256": "0f8e8a36c893116784890ddde2f7a86d3c9acbdfdc28a04c6bfd1e7bbd324e59",
+  "masterRevision": 11,
+  "oldRegistrySha256": "b68059c860f24e33e0be7e3c11f9d1c98a20fa408bb7db613d27fcd9deafedf6",
+  "newRegistrySha256": "7b2ce33f278fefd42b8522f930dfa02579f1dbe0935a315138dfd60112f2cf2c",
+  "additionRegistrySha256": "87b25fc816c8702a01e59fee3d0caa2f6671354803fd203be06d586de0598231",
+  "delta": [
+    {
+      "collection": "venues",
+      "id": "venue:lido",
+      "added": {
+        "schemaVersion": 1,
+        "id": "venue:lido",
+        "aliases": [],
+        "name": "Lido",
+        "locationIds": [
+          "location:lido"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "venues",
+      "id": "venue:privatclub",
+      "added": {
+        "schemaVersion": 1,
+        "id": "venue:privatclub",
+        "aliases": [],
+        "name": "Privatclub",
+        "locationIds": [
+          "location:privatclub"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://privatclub-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "venues",
+      "id": "venue:columbia-theater",
+      "added": {
+        "schemaVersion": 1,
+        "id": "venue:columbia-theater",
+        "aliases": [],
+        "name": "Columbia Theater",
+        "locationIds": [
+          "location:columbia-theater"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/"
+        ]
+      }
+    },
+    {
+      "collection": "venues",
+      "id": "venue:bi-nuu",
+      "added": {
+        "schemaVersion": 1,
+        "id": "venue:bi-nuu",
+        "aliases": [],
+        "name": "Bi Nuu",
+        "locationIds": [
+          "location:bi-nuu"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://binuu.de/en/events",
+          "https://binuu.de/de/events"
+        ]
+      }
+    },
+    {
+      "collection": "venues",
+      "id": "venue:gretchen",
+      "added": {
+        "schemaVersion": 1,
+        "id": "venue:gretchen",
+        "aliases": [],
+        "name": "Gretchen",
+        "locationIds": [
+          "location:gretchen",
+          "location:gretchen-box1",
+          "location:gretchen-box2"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:lido",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:lido",
+        "aliases": [],
+        "name": "Lido",
+        "venueId": "venue:lido",
+        "parentLocationId": null,
+        "address": "Cuvrystraße 7, 10997 Berlin",
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:lido-offsite-kesselhaus",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:lido-offsite-kesselhaus",
+        "aliases": [],
+        "name": "Kesselhaus",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:lido-offsite-columbia-theater",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:lido-offsite-columbia-theater",
+        "aliases": [],
+        "name": "Columbia Theater",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:lido-offsite-festsaal-kreuzberg",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:lido-offsite-festsaal-kreuzberg",
+        "aliases": [],
+        "name": "Festsaal Kreuzberg",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.lido-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:privatclub",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:privatclub",
+        "aliases": [],
+        "name": "Privatclub",
+        "venueId": "venue:privatclub",
+        "parentLocationId": null,
+        "address": "Skalitzer Straße 85-86, 10997 Berlin",
+        "sourceUrls": [
+          "https://privatclub-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:columbia-theater",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:columbia-theater",
+        "aliases": [],
+        "name": "Columbia Theater",
+        "venueId": "venue:columbia-theater",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:columbia-theater-offsite-metropol",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:columbia-theater-offsite-metropol",
+        "aliases": [],
+        "name": "METROPOL",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://columbia-theater.de/",
+          "https://metropol-berlin.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:bi-nuu",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:bi-nuu",
+        "aliases": [],
+        "name": "Bi Nuu",
+        "venueId": "venue:bi-nuu",
+        "parentLocationId": null,
+        "address": "U-Bahnhof Schlesisches Tor, 10997 Berlin",
+        "sourceUrls": [
+          "https://binuu.de/en/events"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:gretchen",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:gretchen",
+        "aliases": [],
+        "name": "Gretchen",
+        "venueId": "venue:gretchen",
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:gretchen-box1",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:gretchen-box1",
+        "aliases": [],
+        "name": "Gretchen BOX1",
+        "venueId": "venue:gretchen",
+        "parentLocationId": "location:gretchen",
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:gretchen-box2",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:gretchen-box2",
+        "aliases": [],
+        "name": "Gretchen BOX2",
+        "venueId": "venue:gretchen",
+        "parentLocationId": "location:gretchen",
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      }
+    },
+    {
+      "collection": "locations",
+      "id": "location:gretchen-offsite-huxleys",
+      "added": {
+        "schemaVersion": 1,
+        "id": "location:gretchen-offsite-huxleys",
+        "aliases": [],
+        "name": "Huxleys am Hermannplatz",
+        "venueId": null,
+        "parentLocationId": null,
+        "address": null,
+        "sourceUrls": [
+          "https://www.gretchen-club.de/"
+        ]
+      }
+    },
+    {
+      "collection": "sources",
+      "id": "source:lido-programme",
+      "added": {
+        "schemaVersion": 1,
+        "id": "source:lido-programme",
+        "adapterVersion": "lido-rails-listing-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.lido-berlin.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.lido-berlin.de"
+        ],
+        "entryUrls": [
+          "https://www.lido-berlin.de/"
+        ],
+        "servedVenueIds": [
+          "venue:lido"
+        ],
+        "servedLocationIds": [
+          "location:lido",
+          "location:lido-offsite-kesselhaus",
+          "location:lido-offsite-columbia-theater",
+          "location:lido-offsite-festsaal-kreuzberg"
+        ],
+        "discovery": "html",
+        "terminationRule": "All unfiltered root and actual advertised month/open-tail selectors close and agree on selected rows; teaser-only and competing-slot identity details resolve; no guessed archive traversal or future cutoff.",
+        "emptyResultRule": "Unexplained empty source is rejected. Bounded empty results require complete nonempty root/selector graph.",
+        "maxRequests": 64,
+        "maxDurationMs": 180000
+      }
+    },
+    {
+      "collection": "sources",
+      "id": "source:privatclub-programme",
+      "added": {
+        "schemaVersion": 1,
+        "id": "source:privatclub-programme",
+        "adapterVersion": "privatclub-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://privatclub-berlin.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "privatclub-berlin.de"
+        ],
+        "entryUrls": [
+          "https://privatclub-berlin.de/"
+        ],
+        "servedVenueIds": [
+          "venue:privatclub"
+        ],
+        "servedLocationIds": [
+          "location:privatclub"
+        ],
+        "discovery": "html",
+        "terminationRule": "Complete unfiltered native-card/selected JSON-LD bijection per page; follow literal next-page footer links in sequential order to a nonempty terminal footer with no next link and correct predecessor. Never infer closure from a request cap or arbitrary date horizon.",
+        "emptyResultRule": "Unexplained empty programme is rejected; a bounded scope may be empty only after a complete nonempty official inventory closes.",
+        "maxRequests": 20,
+        "maxDurationMs": 120000
+      }
+    },
+    {
+      "collection": "sources",
+      "id": "source:columbia-theater-programme",
+      "added": {
+        "schemaVersion": 1,
+        "id": "source:columbia-theater-programme",
+        "adapterVersion": "columbia-theater-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://columbia-theater.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "columbia-theater.de"
+        ],
+        "entryUrls": [
+          "https://columbia-theater.de/"
+        ],
+        "servedVenueIds": [
+          "venue:columbia-theater"
+        ],
+        "servedLocationIds": [
+          "location:columbia-theater",
+          "location:columbia-theater-offsite-metropol"
+        ],
+        "discovery": "html",
+        "terminationRule": "Atomic unfiltered closed events section and native card/projection bijection, canonical URL/visible date agreement and explicit footer; no continuation or unexplained empty inventory.",
+        "emptyResultRule": "No whole-source empty representation established; bounded emptiness requires complete nonempty source inventory.",
+        "maxRequests": 8,
+        "maxDurationMs": 120000
+      }
+    },
+    {
+      "collection": "sources",
+      "id": "source:bi-nuu-programme",
+      "added": {
+        "schemaVersion": 1,
+        "id": "source:bi-nuu-programme",
+        "adapterVersion": "bi-nuu-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://binuu.de/en/events",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "binuu.de"
+        ],
+        "entryUrls": [
+          "https://binuu.de/en/events",
+          "https://binuu.de/de/events"
+        ],
+        "servedVenueIds": [
+          "venue:bi-nuu"
+        ],
+        "servedLocationIds": [
+          "location:bi-nuu"
+        ],
+        "discovery": "html",
+        "terminationRule": "Both complete unfiltered SSR programme inventories must match their selected hydration records and close; follow each union occurrence detail required for published labelled doors and selected field authority. No guessed API, archive or future horizon.",
+        "emptyResultRule": "Unexplained empty inventories fail; a bounded empty selection needs complete nonempty official inventories.",
+        "maxRequests": 100,
+        "maxDurationMs": 240000
+      }
+    },
+    {
+      "collection": "sources",
+      "id": "source:gretchen-programme",
+      "added": {
+        "schemaVersion": 1,
+        "id": "source:gretchen-programme",
+        "adapterVersion": "gretchen-programme-v1",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.gretchen-club.de/",
+        "delegationUrl": null,
+        "allowedHosts": [
+          "www.gretchen-club.de"
+        ],
+        "entryUrls": [
+          "https://www.gretchen-club.de/"
+        ],
+        "servedVenueIds": [
+          "venue:gretchen"
+        ],
+        "servedLocationIds": [
+          "location:gretchen",
+          "location:gretchen-box1",
+          "location:gretchen-box2",
+          "location:gretchen-offsite-huxleys"
+        ],
+        "discovery": "html",
+        "terminationRule": "Closed atomic unfiltered dates inventory, selected detail-link/native-ID closure, featured views resolve to cards, complete document/footer and no continuation.",
+        "emptyResultRule": "Whole-source emptiness unproved; bounded emptiness requires complete nonempty programme.",
+        "maxRequests": 8,
+        "maxDurationMs": 120000
+      }
+    },
+    {
+      "collection": "providers",
+      "id": "provider:lido",
+      "added": {
+        "schemaVersion": 1,
+        "id": "provider:lido",
+        "venueId": "venue:lido",
+        "sourceIds": [
+          "source:lido-programme"
+        ],
+        "locationIds": [
+          "location:lido"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "lido-rails-listing-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/lido-audit/manifest.json",
+          "apps/event-collector/tests/lido-adapter.test.ts"
+        ]
+      }
+    },
+    {
+      "collection": "providers",
+      "id": "provider:privatclub",
+      "added": {
+        "schemaVersion": 1,
+        "id": "provider:privatclub",
+        "venueId": "venue:privatclub",
+        "sourceIds": [
+          "source:privatclub-programme"
+        ],
+        "locationIds": [
+          "location:privatclub"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "privatclub-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/privatclub/manifest.json"
+        ]
+      }
+    },
+    {
+      "collection": "providers",
+      "id": "provider:columbia-theater",
+      "added": {
+        "schemaVersion": 1,
+        "id": "provider:columbia-theater",
+        "venueId": "venue:columbia-theater",
+        "sourceIds": [
+          "source:columbia-theater-programme"
+        ],
+        "locationIds": [
+          "location:columbia-theater"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "columbia-theater-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/columbia-theater/manifest.json"
+        ]
+      }
+    },
+    {
+      "collection": "providers",
+      "id": "provider:bi-nuu",
+      "added": {
+        "schemaVersion": 1,
+        "id": "provider:bi-nuu",
+        "venueId": "venue:bi-nuu",
+        "sourceIds": [
+          "source:bi-nuu-programme"
+        ],
+        "locationIds": [
+          "location:bi-nuu"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "bi-nuu-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/bi-nuu/manifest.json"
+        ]
+      }
+    },
+    {
+      "collection": "providers",
+      "id": "provider:gretchen",
+      "added": {
+        "schemaVersion": 1,
+        "id": "provider:gretchen",
+        "venueId": "venue:gretchen",
+        "sourceIds": [
+          "source:gretchen-programme"
+        ],
+        "locationIds": [
+          "location:gretchen",
+          "location:gretchen-box1",
+          "location:gretchen-box2"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "gretchen-programme-v1",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": [
+          "apps/event-collector/tests/fixtures/gretchen/manifest.json"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "venues": [
+    {
+      "schemaVersion": 1,
+      "id": "venue:fixture",
+      "aliases": [
+        "venue:old-name"
+      ],
+      "name": "Fixture venue",
+      "locationIds": [
+        "location:hall",
+        "location:studio"
+      ],
+      "state": "enabled",
+      "blockedReason": null,
+      "sourceUrls": [
+        "https://example.invalid/"
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "schemaVersion": 1,
+      "id": "location:hall",
+      "aliases": [],
+      "name": "Hall",
+      "venueId": "venue:fixture",
+      "parentLocationId": null,
+      "address": "Berlin",
+      "sourceUrls": []
+    },
+    {
+      "schemaVersion": 1,
+      "id": "location:studio",
+      "aliases": [],
+      "name": "Studio",
+      "venueId": "venue:fixture",
+      "parentLocationId": null,
+      "address": "Berlin",
+      "sourceUrls": []
+    }
+  ],
+  "sourceOccurrences": [
+    {
+      "schemaVersion": 1,
+      "id": "observation:performance-42",
+      "identity": {
+        "sourceId": "source:programme",
+        "occurrenceKey": "performance-42",
+        "keyStrength": "native_performance_id",
+        "nativePerformanceId": "42",
+        "productionId": "production-7",
+        "aliases": [
+          "old-key-42"
+        ]
+      },
+      "eventUrl": "https://example.invalid/programme?eventdate_id=42",
+      "detailUrl": null,
+      "ticketUrls": [],
+      "facts": {
+        "kind": "performance",
+        "title": "Mixed programme",
+        "description": null,
+        "schedule": {
+          "show": {
+            "localDate": "2026-10-25",
+            "localTime": null,
+            "timezone": "Europe/Berlin",
+            "resolution": "date_only",
+            "instant": null,
+            "offset": null,
+            "rawText": "25.10.2026",
+            "interpretation": "Explicit date; no show time published"
+          },
+          "doors": null,
+          "end": null,
+          "rawDateText": "25.10.2026"
+        },
+        "locationIds": [
+          "location:hall",
+          "location:studio"
+        ],
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "sourceLabels": [
+          {
+            "field": "category",
+            "value": "Workshop"
+          }
+        ],
+        "notices": []
+      },
+      "evidence": [
+        {
+          "sourceId": "source:programme",
+          "runId": "run:fixture",
+          "url": "https://example.invalid/programme?eventdate_id=42",
+          "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "locator": "$.events[0]",
+          "excerpt": "Workshop \u2014 Termin folgt"
+        }
+      ],
+      "payloadHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "firstSeenAt": "2026-10-18T18:00:00Z",
+      "lastSeenAt": "2026-10-18T18:00:00Z",
+      "lastConfirmedAt": "2026-10-18T18:00:00Z",
+      "lastConfirmedRunId": "run:fixture"
+    }
+  ],
+  "occurrences": [
+    {
+      "schemaVersion": 1,
+      "id": "event:stable-42",
+      "aliases": [],
+      "sourceOccurrenceIds": [
+        "observation:performance-42"
+      ],
+      "facts": {
+        "kind": "performance",
+        "title": "Mixed programme",
+        "description": null,
+        "schedule": {
+          "show": {
+            "localDate": "2026-10-25",
+            "localTime": null,
+            "timezone": "Europe/Berlin",
+            "resolution": "date_only",
+            "instant": null,
+            "offset": null,
+            "rawText": "25.10.2026",
+            "interpretation": "Explicit date; no show time published"
+          },
+          "doors": null,
+          "end": null,
+          "rawDateText": "25.10.2026"
+        },
+        "locationIds": [
+          "location:hall",
+          "location:studio"
+        ],
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "sourceLabels": [
+          {
+            "field": "category",
+            "value": "Workshop"
+          }
+        ],
+        "notices": []
+      },
+      "classification": {
+        "schemaVersion": 1,
+        "taxonomyVersion": 1,
+        "rulesVersion": "1",
+        "inputHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "language": "de",
+        "ruleTags": {
+          "eventTypes": [],
+          "musicGenres": []
+        },
+        "model": null,
+        "unresolvedHeads": [
+          "eventTypes",
+          "musicGenres"
+        ],
+        "validationState": "pending",
+        "validatedAt": null,
+        "updatedAt": "2026-10-18T18:00:00Z"
+      },
+      "freshness": {
+        "state": "unknown",
+        "lastConfirmedAt": null,
+        "lastAttemptAt": null,
+        "warnings": []
+      },
+      "provenance": [
+        {
+          "field": "kind",
+          "evidence": [
+            {
+              "sourceId": "source:programme",
+              "runId": "run:fixture",
+              "url": "https://example.invalid/programme?eventdate_id=42",
+              "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "locator": "$.events[0]",
+              "excerpt": "Workshop \u2014 Termin folgt"
+            }
+          ]
+        },
+        {
+          "field": "title",
+          "evidence": [
+            {
+              "sourceId": "source:programme",
+              "runId": "run:fixture",
+              "url": "https://example.invalid/programme?eventdate_id=42",
+              "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "locator": "$.events[0]",
+              "excerpt": "Workshop \u2014 Termin folgt"
+            }
+          ]
+        },
+        {
+          "field": "schedule",
+          "evidence": [
+            {
+              "sourceId": "source:programme",
+              "runId": "run:fixture",
+              "url": "https://example.invalid/programme?eventdate_id=42",
+              "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "locator": "$.events[0]",
+              "excerpt": "Workshop \u2014 Termin folgt"
+            }
+          ]
+        },
+        {
+          "field": "locationIds",
+          "evidence": [
+            {
+              "sourceId": "source:programme",
+              "runId": "run:fixture",
+              "url": "https://example.invalid/programme?eventdate_id=42",
+              "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "locator": "$.events[0]",
+              "excerpt": "Workshop \u2014 Termin folgt"
+            }
+          ]
+        },
+        {
+          "field": "sourceLabels",
+          "evidence": [
+            {
+              "sourceId": "source:programme",
+              "runId": "run:fixture",
+              "url": "https://example.invalid/programme?eventdate_id=42",
+              "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "locator": "$.events[0]",
+              "excerpt": "Workshop \u2014 Termin folgt"
+            }
+          ]
+        }
+      ],
+      "revision": 1,
+      "createdAt": "2026-10-18T18:00:00Z",
+      "updatedAt": "2026-10-18T18:00:00Z"
+    }
+  ],
+  "revisions": []
+}

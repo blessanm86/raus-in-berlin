@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["kesselhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/adapter.ts",
+          "sourceHash": "1ab6b6c323e2b8f32c220a6ca98b3cd702807631052a514f14998aee65832e43"
+        },
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/normalize.ts",
+          "sourceHash": "4e0e077e7b3211b15cc80dd71283199927a956e1f7c1af731450c5703ba57acb"
+        }
+      ],
+      "replayTest": "tests/kesselhaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/kesselhaus-adapter/missing-row-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["kesselhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/adapter.ts",
+          "sourceHash": "1d135f7f4009327a82d9e081fbc402216ab1eee5a67ba608533543f470bcdeb9"
+        },
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/normalize.ts",
+          "sourceHash": "3fdc29d15534697710f9e9dc805a97357ebe50a91bd07deed23697c7652cef75"
+        }
+      ],
+      "replayTest": "tests/kesselhaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/kesselhaus-adapter/missing-row-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["kesselhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/adapter.ts",
+          "sourceHash": "50bed5c916825f2fc80b07866931ae98dd9a68f71189e968a1e50b28971dffca"
+        }
+      ],
+      "replayTest": "tests/kesselhaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/kesselhaus-adapter/missing-row-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["kesselhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/adapter.ts",
+          "sourceHash": "e7d5a66b3cfab964594892aca7030db7ddec2ae4157640b9aafc10e295a32759"
+        },
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/normalize.ts",
+          "sourceHash": "4fb477e0137afad8afb717092a113d31076944245bb7729591f2d0ef52dc410e"
+        }
+      ],
+      "replayTest": "tests/kesselhaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/kesselhaus-audit/detail-crawl-replay.json"
+    }
+  ]
+}

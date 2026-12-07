@@ -1,0 +1,208 @@
+{
+  "anchors": [
+    {
+      "href": "/de/calendar?part=2026-01",
+      "disabled": "false",
+      "label": "Januar"
+    },
+    {
+      "href": "/de/calendar?part=2026-02",
+      "disabled": "false",
+      "label": "Februar"
+    },
+    {
+      "href": "/de/calendar?part=2026-03",
+      "disabled": "false",
+      "label": "März"
+    },
+    {
+      "href": "/de/calendar?part=2026-04",
+      "disabled": "false",
+      "label": "April"
+    },
+    {
+      "href": "/de/calendar?part=2026-05",
+      "disabled": "false",
+      "label": "Mai"
+    },
+    {
+      "href": "/de/calendar?part=2026-06",
+      "disabled": "false",
+      "label": "Juni"
+    },
+    {
+      "href": "/de/calendar?part=2026-07",
+      "disabled": "false",
+      "label": "Juli"
+    },
+    {
+      "href": "/de/calendar?part=2026-08",
+      "disabled": "false",
+      "label": "August"
+    },
+    {
+      "href": "/de/calendar?part=2026-09",
+      "disabled": "false",
+      "label": "September"
+    },
+    {
+      "href": "/de/calendar?part=2026-10",
+      "disabled": "false",
+      "label": "Oktober"
+    },
+    {
+      "href": "/de/calendar?part=2026-11",
+      "disabled": "false",
+      "label": "November"
+    },
+    {
+      "href": "/de/calendar?part=2026-12",
+      "disabled": "false",
+      "label": "Dezember"
+    },
+    {
+      "href": "/de/calendar?part=2027-10",
+      "disabled": "false",
+      "label": "2027"
+    },
+    {
+      "href": "/de/calendar?part=2026-10",
+      "disabled": "false",
+      "label": "2026"
+    },
+    {
+      "href": "/de/calendar?part=2025-10",
+      "disabled": "false",
+      "label": "2025"
+    },
+    {
+      "href": "/de/calendar?part=2024-10",
+      "disabled": "false",
+      "label": "2024"
+    },
+    {
+      "href": "/de/calendar?part=2023-10",
+      "disabled": "false",
+      "label": "2023"
+    },
+    {
+      "href": "/de/calendar?part=2022-10",
+      "disabled": "false",
+      "label": "2022"
+    },
+    {
+      "href": "/de/calendar?part=2021-10",
+      "disabled": "false",
+      "label": "2021"
+    },
+    {
+      "href": "/de/calendar?part=2020-10",
+      "disabled": "false",
+      "label": "2020"
+    },
+    {
+      "href": "/de/calendar?part=2019-10",
+      "disabled": "false",
+      "label": "2019"
+    },
+    {
+      "href": "/de/calendar?part=2018-10",
+      "disabled": "false",
+      "label": "2018"
+    },
+    {
+      "href": "/de/calendar?part=2017-10",
+      "disabled": "false",
+      "label": "2017"
+    },
+    {
+      "href": "/de/calendar?part=2016-10",
+      "disabled": "false",
+      "label": "2016"
+    },
+    {
+      "href": "/de/calendar?part=2015-10",
+      "disabled": "false",
+      "label": "2015"
+    },
+    {
+      "href": "/de/calendar?part=2014-10",
+      "disabled": "false",
+      "label": "2014"
+    },
+    {
+      "href": "/de/calendar?part=2013-10",
+      "disabled": "false",
+      "label": "2013"
+    },
+    {
+      "href": "/de/calendar?part=2012-10",
+      "disabled": "false",
+      "label": "2012"
+    },
+    {
+      "href": "/de/calendar?part=2011-10",
+      "disabled": "false",
+      "label": "2011"
+    },
+    {
+      "href": "/de/calendar?part=2010-10",
+      "disabled": "false",
+      "label": "2010"
+    },
+    {
+      "href": "/de/calendar?part=2009-10",
+      "disabled": "false",
+      "label": "2009"
+    },
+    {
+      "href": "/de/calendar?part=2008-10",
+      "disabled": "false",
+      "label": "2008"
+    },
+    {
+      "href": "/de/calendar?part=2007-10",
+      "disabled": "false",
+      "label": "2007"
+    },
+    {
+      "href": "/de/calendar?part=2006-10",
+      "disabled": "false",
+      "label": "2006"
+    },
+    {
+      "href": "/de/calendar?part=2005-10",
+      "disabled": "false",
+      "label": "2005"
+    },
+    {
+      "href": "/de/calendar?part=2004-10",
+      "disabled": "false",
+      "label": "2004"
+    },
+    {
+      "href": "/de/calendar?part=2003-10",
+      "disabled": "false",
+      "label": "2003"
+    },
+    {
+      "href": "/de/calendar?part=2002-10",
+      "disabled": "false",
+      "label": "2002"
+    }
+  ],
+  "scriptExcerpts": [
+    {
+      "response": "main-js",
+      "start": 3283938,
+      "end": 3284248,
+      "text": ",(function*(){this.years=function(e){const t=[];for(let n=+(new Date).toISOString().substr(0,4)+1;n>=2002;n--){const i={label:n+\"\",months:[]};uce(e,i,n),t.push(i)}return t}(this)}))}onElementDestroy(){}}return e.opts=sce,e})();function uce(e,t,n){for(let i=1;i<=12;i++){let l=i+\"\";1===l.length&&(l=\"0\"+l);const"
+    },
+    {
+      "response": "main-js",
+      "start": 3284407,
+      "end": 3284717,
+      "text": ",tick:void 0});t.months.push({label:s,tooltip:a,url:u.url,disabled:r<\"2002-10-01T22:22:22.222Z\"})}}var cce=di({encapsulation:0,styles:[[\"[_nghost-%COMP%]{width:100%;position:relative;margin-bottom:1em;display:block}.year[_ngcontent-%COMP%]{display:flex;flex-direction:row;align-items:flex-start;height:1.5em;op"
+    }
+  ]
+}

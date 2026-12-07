@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["cassiopeia"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/cassiopeia/adapter.ts",
+          "sourceHash": "07e675237215d36067db529c4ddd7f6cab253396228ca9ae1693b7080f1a4e6a"
+        },
+        {
+          "path": "apps/event-collector/src/venues/cassiopeia/normalize.ts",
+          "sourceHash": "b55d3a2c8020f065a82d754272c925d238bf7d7cc5ac8217f8b3d34d2830b78d"
+        }
+      ],
+      "replayTest": "tests/cassiopeia-adapter.test.ts",
+      "replayFixture": "tests/fixtures/cassiopeia-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["cassiopeia"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/cassiopeia/adapter.ts",
+          "sourceHash": "7821cb16bd47aea995f29521a6ac778ab152eed8741434e014bda31d56c9c132"
+        },
+        {
+          "path": "apps/event-collector/src/venues/cassiopeia/normalize.ts",
+          "sourceHash": "ceee356e1d98823d0bd34d2d46b557d5218cd4ddd85cb78660990734b9748436"
+        }
+      ],
+      "replayTest": "tests/cassiopeia-adapter.test.ts",
+      "replayFixture": "tests/fixtures/cassiopeia-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["cassiopeia"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/cassiopeia/adapter.ts",
+          "sourceHash": "4decd71dba2ae1c47f51f20a76623dcb7f99ffc72aad93e137da69dafb666879"
+        }
+      ],
+      "replayTest": "tests/cassiopeia-adapter.test.ts",
+      "replayFixture": "tests/fixtures/cassiopeia-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["cassiopeia"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/cassiopeia/adapter.ts",
+          "sourceHash": "231b0a3e50ec07a40886652342495d162b626370ce3b2ae1604527d14ad40c0e"
+        },
+        {
+          "path": "apps/event-collector/src/venues/cassiopeia/normalize.ts",
+          "sourceHash": "c38439cfe24977df186689eafae93eee6cd90ce7df29fd0aa27f48883e9fcf46"
+        }
+      ],
+      "replayTest": "tests/cassiopeia-adapter.test.ts",
+      "replayFixture": "tests/fixtures/cassiopeia-audit/detail-crawl-replay.json"
+    }
+  ]
+}

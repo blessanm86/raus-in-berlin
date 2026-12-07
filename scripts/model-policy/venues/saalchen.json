@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "saalchen",
+          "version": "saalchen-holzmarkt-v1",
+          "bundleHash": "423bbaa5bda00a6321e37057b40403603f080082ca24e1209d9eb4aadb250055",
+          "promotionHash": "688671cfea27e741511b679a4f0da17eda57a0e014e7e2dc97be909d29bf4e19",
+          "replayEvidenceHash": "cc2abe6605e69e77a2112b88fda9c2ec6b6259e458eacdb597d1c7ac4e13c9dc"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "saalchen",
+          "version": "saalchen-holzmarkt-v2",
+          "bundleHash": "460d6caa42138a267e92a2cfd036a3e53d76e49366929832f0c17f0ed3ddff67",
+          "promotionHash": "2c4d67a4bb2012000c28f18787fd16ae8199f7d2e05f2ccb9a756bfd04d537a4",
+          "replayEvidenceHash": "9cf86e097e9e4f5d6aa89a1b17fcf876e83b2a1715ea4fa09eb23614b2ec25a4",
+          "replacesPromotionHash": "688671cfea27e741511b679a4f0da17eda57a0e014e7e2dc97be909d29bf4e19"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "saalchen",
+          "version": "saalchen-holzmarkt-v3",
+          "bundleHash": "fb04c332cd5397f3c5f046d49797d2204433241e0d68d50c43f0d352fd271012",
+          "promotionHash": "df1ec5c714735e45b4527b1d54499bdfe6b8f860fd1c086ca70fbe4ba894a2cd",
+          "replayEvidenceHash": "c3a3a5536663639e5ebc361fd75bf0e30e5d028cedcac7b86d8943f0e637c2ed",
+          "replacesPromotionHash": "2c4d67a4bb2012000c28f18787fd16ae8199f7d2e05f2ccb9a756bfd04d537a4"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "saalchen",
+          "version": "saalchen-holzmarkt-v4",
+          "bundleHash": "63dffc59f1ef91a6c7674390007223aa62d05b3ceab235e8febae4db9f99110e",
+          "promotionHash": "8d59f43ac252b6e3f051b7e86716fb28b064cb7cb365694276edaecb4ab4fedf",
+          "replayEvidenceHash": "5b2d4a069ba2eaa9d1988531638269216f4f8d28a107436a3a75833440fb6906",
+          "replacesPromotionHash": "df1ec5c714735e45b4527b1d54499bdfe6b8f860fd1c086ca70fbe4ba894a2cd"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "saalchen",
+          "version": "saalchen-holzmarkt-v5",
+          "bundleHash": "a26579805b5db13d86f22970d7a755d0cba9f55d8fa316fb8f72113000b6e4a4",
+          "promotionHash": "c5537f9cf47df5a7907f203ba67eb508b98c45855913c1f1ba98a8b2b2427ea3",
+          "replayEvidenceHash": "faa1618cf224a14b5bb050e2e3f1cbd5e9f85ae0347ed50dc916e35243a610b2",
+          "replacesPromotionHash": "8d59f43ac252b6e3f051b7e86716fb28b064cb7cb365694276edaecb4ab4fedf"
+        }
+      ]
+    }
+  ]
+}

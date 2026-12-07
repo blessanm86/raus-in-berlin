@@ -1,0 +1,14 @@
+{
+  "sourcePath": "agent-research/benchmark/fixtures/cassiopeia/grandmas-house.html",
+  "sourceSHA256": "d7cd60fba8f391cf02aa19f8ebe65969f3e864926de7e30a9529b15898648816",
+  "html": "<div class=\"paragraph events\">Verlegt von der Neuen Zukunft ins cassiopeia!</div>",
+  "expected": {
+    "date": "2026-10-18",
+    "show": "20:00",
+    "doors": "19:00",
+    "currentVenue": "Cassiopeia Berlin",
+    "priorVenueText": "Neuen Zukunft",
+    "direction": "into-Cassiopeia",
+    "notCancellation": true
+  }
+}

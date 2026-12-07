@@ -1,0 +1,264 @@
+{
+  "kind": "exact-original-subtrees-finite-huxleys-alias-and-new-dec1-detail-not-complete-graph",
+  "ticket": "BLE-144",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794217883326/graph.json",
+    "bytes": 605545,
+    "sha256": "05969fc64eddb0ad7a5660aa2df70152342a18114d6d8cafd74609c67b2df83f"
+  },
+  "cases": [
+    {
+      "role": "current-apostrophe-destination",
+      "originalDetail": {
+        "url": "https://www.astra-berlin.de/events/2013-01-10-emp-persistence-tour",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/720d72c7c42837dd77c8ada7229583ca16a1d6b32abcc2b998a4956e5fbe3481",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/6cefa698-2607-4959-a6af-ca7e7b5002a8.json",
+        "sha256": "720d72c7c42837dd77c8ada7229583ca16a1d6b32abcc2b998a4956e5fbe3481",
+        "bytes": 21160,
+        "delivery": "live-official-GET",
+        "deliveredAt": "2026-11-09T09:51:45.594Z",
+        "originalCapturedAt": "2026-11-09T09:51:45.589Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794217883326/wire-00019.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/720d72c7c42837dd77c8ada7229583ca16a1d6b32abcc2b998a4956e5fbe3481",
+          "bytes": 21160,
+          "sha256": "720d72c7c42837dd77c8ada7229583ca16a1d6b32abcc2b998a4956e5fbe3481"
+        },
+        "provenance": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/6cefa698-2607-4959-a6af-ca7e7b5002a8.json",
+          "bytes": 551,
+          "sha256": "b48985d873cfeaad9bc410237bdd166c702af7dfbe3f477cf83558fa9d1c8df8"
+        },
+        "originalWireMetadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794217883326/wire-00019.json",
+          "bytes": 14029,
+          "sha256": "0f23818b84677dc84dcf254c12cea0831c337240661c349b23abc71896474dac"
+        }
+      },
+      "originalListing": {
+        "url": "https://www.astra-berlin.de/events?page=24",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/72ef9e68-ffff-4480-bfc7-71c49520df2e.json",
+        "sha256": "2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58",
+        "bytes": 37370,
+        "delivery": "verified-saved-original",
+        "deliveredAt": "2026-11-09T09:51:25.516Z",
+        "originalCapturedAt": "2026-11-07T18:11:27.248Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794075073866/wire-00011.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58",
+          "bytes": 37370,
+          "sha256": "2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58"
+        },
+        "provenance": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/72ef9e68-ffff-4480-bfc7-71c49520df2e.json",
+          "bytes": 503,
+          "sha256": "7ad2b032ee2ab1c36d84dd8d935538f5d9500b277fc3efeabd12c43dea9d79eb"
+        },
+        "originalWireMetadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794075073866/wire-00011.json",
+          "bytes": 13903,
+          "sha256": "0f5a01647689bccce4a565ce8eb2629a0600f60e43cf2a07ad8d732820535093"
+        }
+      },
+      "card": {
+        "role": "actual-linked-card",
+        "startUTF16": 31483,
+        "endUTF16": 32567,
+        "html": "<article class=\"event event--3  event--preview\" data-realdate=\"2013-01-10 18:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Do</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Donnerstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">10.01.13</div><div class=\"event__date event__date--short\">10.01.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Einlass</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">18:30</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2013-01-10-emp-persistence-tour\">EMP PERSISTENCE TOUR</a></h1><div class=\"event__subtitle\">VERLEGT INS HUXLEY'S!</div></div></article>",
+        "sha256": "4c7b24d3ee56e428157ea1e0bd1ca946b0f46217dd8815325d979316f59f9739"
+      },
+      "fragments": [
+        {
+          "role": "header",
+          "startUTF16": 11090,
+          "endUTF16": 14152,
+          "html": "<header class=\"event event--11  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Do</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Donnerstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">10.01.13</div><div class=\"event__date event__date--short\">10.01.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Einlass</div><div class=\"event__time-value\">18:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">18:30</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2013-01-10-emp-persistence-tour\">EMP PERSISTENCE TOUR</a></h1><div class=\"event__subtitle\">VERLEGT INS HUXLEY'S!</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/4095/medium_fc28ab7e61360429fd49856ee7c5add7.jpg\" alt=\"Medium fc28ab7e61360429fd49856ee7c5add7\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Teilen</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2013-01-10-emp-persistence-tour\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2013-01-10-emp-persistence-tour\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=EMP PERSISTENCE TOUR&amp;body=https://www.astra-berlin.de/events/2013-01-10-emp-persistence-tour\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=EMP PERSISTENCE TOUR https://www.astra-berlin.de/events/2013-01-10-emp-persistence-tour\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+          "sha256": "ba70dbfdbb52d1ddb23cfa9acf2967e409a3ae86d6103638e597a0ce64695632"
+        },
+        {
+          "role": "structured",
+          "startUTF16": 9955,
+          "endUTF16": 10412,
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"Event\",\n    \"name\": \"EMP PERSISTENCE TOUR\",\n    \"startDate\" : \"2013-01-10T18:30:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2013-01-10-emp-persistence-tour\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+          "sha256": "a4786f1d86b5be1bc00bbd9037b7ffe15bb5f311c5da3404b1977528c14b71b8"
+        },
+        {
+          "role": "description",
+          "startUTF16": 15926,
+          "endUTF16": 16643,
+          "html": "<div class=\"gig__description fitvids\">It`s official: HATEBREED are confirmed as 2013’s EMP PERSISTENCE TOUR headliner! After six years we will finally bring them back on Europe’s biggest and hardest festivaltour. HATEBREED are just recording their new album which will be out before the tour in January 2013.<br>\r\nAlso NY’s heroes AGNOSTIC FRONT are on board again. They will join the package and serve you their great Oldschool Hardcore. AGNOSTIC FRONT are just touring Europe together with Take Offense and The Mongoloids – support them while they´re in your area.<br>\r\nWe gonna start 2013 with full force – check the dates and get your tickets soon! Stay tuned for more great announcements in the next weeks!</div>",
+          "sha256": "41f44a8e686d59bf42c726408f6dbfa82b17e0b64a7cd4ca8d1a9e7c5d6336fa"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 10413,
+          "endUTF16": 10921,
+          "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2013-01-07-fritz-kneipenquiz\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2013-01-12-star-fm-maximum-rock-club\">Nächstes</a></div></div>",
+          "sha256": "3e0ab90389453d748096aa1d59b034b70c69309452f73d84bda3d52c2c6a67ef"
+        },
+        {
+          "role": "navigation",
+          "startUTF16": 17065,
+          "endUTF16": 17573,
+          "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2013-01-07-fritz-kneipenquiz\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2013-01-12-star-fm-maximum-rock-club\">Nächstes</a></div></div>",
+          "sha256": "3e0ab90389453d748096aa1d59b034b70c69309452f73d84bda3d52c2c6a67ef"
+        }
+      ]
+    },
+    {
+      "role": "prior-unpunctuated-destination",
+      "originalDetail": {
+        "url": "https://www.astra-berlin.de/events/2009-11-03-lily-allen",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/82e66722735718ed7fa3c64f34d739530c0796683feef687c45a55d2c8ffee95",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/14039ea2-44ef-4fbc-b3f5-83e757025bca.json",
+        "sha256": "82e66722735718ed7fa3c64f34d739530c0796683feef687c45a55d2c8ffee95",
+        "bytes": 21807,
+        "delivery": "verified-saved-original",
+        "deliveredAt": "2026-11-09T09:51:24.032Z",
+        "originalCapturedAt": "2026-10-30T20:15:32.081Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793391298251/wire-00032.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/82e66722735718ed7fa3c64f34d739530c0796683feef687c45a55d2c8ffee95",
+          "bytes": 21807,
+          "sha256": "82e66722735718ed7fa3c64f34d739530c0796683feef687c45a55d2c8ffee95"
+        },
+        "provenance": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/14039ea2-44ef-4fbc-b3f5-83e757025bca.json",
+          "bytes": 531,
+          "sha256": "590ca8e1f1cf4969164161eeb1f1f830da3c9f311c31eeb94cdc14e26e293ad8"
+        },
+        "originalWireMetadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793391298251/wire-00032.json",
+          "bytes": 13979,
+          "sha256": "7b7418e682bf7ba04f6050ce6de769d0e6aab40dcd38b505269fd2ebe1eac764"
+        }
+      },
+      "originalListing": {
+        "url": "https://www.astra-berlin.de/events?page=3",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/3ce87ab401e4c739cbd934296e76ba5c402156d547a8cd048656fc9f16a0336b",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/a65db5ad-58f0-41b1-a448-5305980f643c.json",
+        "sha256": "3ce87ab401e4c739cbd934296e76ba5c402156d547a8cd048656fc9f16a0336b",
+        "bytes": 36256,
+        "delivery": "verified-saved-original",
+        "deliveredAt": "2026-11-09T09:51:23.921Z",
+        "originalCapturedAt": "2026-10-30T20:15:00.624Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793391298251/wire-00002.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/3ce87ab401e4c739cbd934296e76ba5c402156d547a8cd048656fc9f16a0336b",
+          "bytes": 36256,
+          "sha256": "3ce87ab401e4c739cbd934296e76ba5c402156d547a8cd048656fc9f16a0336b"
+        },
+        "provenance": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/a65db5ad-58f0-41b1-a448-5305980f643c.json",
+          "bytes": 501,
+          "sha256": "7472247c01cf0a803224b757c43bec95f04a7492cbd545f09a320c4a86666136"
+        },
+        "originalWireMetadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793391298251/wire-00002.json",
+          "bytes": 13898,
+          "sha256": "128ddf9ae19012d4011dd40d346dea0fd2df983371bea54ced8e5c45ae4bb9e3"
+        }
+      },
+      "card": {
+        "role": "actual-linked-card",
+        "startUTF16": 18608,
+        "endUTF16": 19717,
+        "html": "<article class=\"event event--10  event--preview\" data-realdate=\"2009-11-03 19:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">03.11.09</div><div class=\"event__date event__date--short\">03.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2009-11-03-lily-allen\">LILY ALLEN</a></h1><div class=\"event__subtitle\">VERLEGT AUF DEN 31.10. INS HUXLEYS!! Karten behalten ihre Gültigkeit!</div></div></article>",
+        "sha256": "336981dec5fe118672ff3314536f117adfa3405ed29939c8ef3cce4f62043011"
+      },
+      "fragments": [
+        {
+          "role": "header",
+          "startUTF16": 11008,
+          "endUTF16": 13762,
+          "html": "<header class=\"event event--7  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">03.11.09</div><div class=\"event__date event__date--short\">03.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2009-11-03-lily-allen\">LILY ALLEN</a></h1><div class=\"event__subtitle\">VERLEGT AUF DEN 31.10. INS HUXLEYS!! Karten behalten ihre Gültigkeit!</div></div><div class=\"event__right-col\"></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2009-11-03-lily-allen\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2009-11-03-lily-allen\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=LILY ALLEN&amp;body=https://www.astra-berlin.de/events/2009-11-03-lily-allen\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=LILY ALLEN https://www.astra-berlin.de/events/2009-11-03-lily-allen\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+          "sha256": "8c21213700ef0ae9b9c004aeb56bb2124b3a4dad1f47c79ae43d244cf4bcc0a5"
+        }
+      ]
+    },
+    {
+      "role": "new-actual-dec1-old-slot",
+      "originalDetail": {
+        "url": "https://www.astra-berlin.de/events/2012-12-01--s-der-w--s-",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/113566afcd21225f94388626cb5939a9eb3ad968ace9e44297c0b1444a00e0ff",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/15645480-eb38-4324-ad53-51e9d5824abb.json",
+        "sha256": "113566afcd21225f94388626cb5939a9eb3ad968ace9e44297c0b1444a00e0ff",
+        "bytes": 23229,
+        "delivery": "live-official-GET",
+        "deliveredAt": "2026-11-09T09:51:26.627Z",
+        "originalCapturedAt": "2026-11-09T09:51:26.623Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794217883326/wire-00001.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/113566afcd21225f94388626cb5939a9eb3ad968ace9e44297c0b1444a00e0ff",
+          "bytes": 23229,
+          "sha256": "113566afcd21225f94388626cb5939a9eb3ad968ace9e44297c0b1444a00e0ff"
+        },
+        "provenance": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/15645480-eb38-4324-ad53-51e9d5824abb.json",
+          "bytes": 535,
+          "sha256": "d9441f6cc17dea4c5f8ec17483811cfd5095403a1053dd8f340ad36c73a32447"
+        },
+        "originalWireMetadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794217883326/wire-00001.json",
+          "bytes": 13989,
+          "sha256": "8682d2e443ca38a76f2635cf8e2ec11c86556343b5c63594599bef59e83db166"
+        }
+      },
+      "originalListing": {
+        "url": "https://www.astra-berlin.de/events?page=24",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/72ef9e68-ffff-4480-bfc7-71c49520df2e.json",
+        "sha256": "2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58",
+        "bytes": 37370,
+        "delivery": "verified-saved-original",
+        "deliveredAt": "2026-11-09T09:51:25.516Z",
+        "originalCapturedAt": "2026-11-07T18:11:27.248Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794075073866/wire-00011.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58",
+          "bytes": 37370,
+          "sha256": "2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58"
+        },
+        "provenance": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794217883326/72ef9e68-ffff-4480-bfc7-71c49520df2e.json",
+          "bytes": 503,
+          "sha256": "7ad2b032ee2ab1c36d84dd8d935538f5d9500b277fc3efeabd12c43dea9d79eb"
+        },
+        "originalWireMetadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794075073866/wire-00011.json",
+          "bytes": 13903,
+          "sha256": "0f5a01647689bccce4a565ce8eb2629a0600f60e43cf2a07ad8d732820535093"
+        }
+      },
+      "card": {
+        "role": "actual-linked-card",
+        "startUTF16": 11356,
+        "endUTF16": 12611,
+        "html": "<article class=\"event event--2  event--preview\" data-realdate=\"2012-12-01 18:30:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sa</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Samstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">01.12.12</div><div class=\"event__date event__date--short\">01.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Einlass</div><div class=\"event__time-value\">18:30</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Konzert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2012-12-01--s-der-w--s-\">DER W </a></h1><div class=\"event__subtitle\">DAS KONZERT WURDE AUF DEN 20. APRIL VERLEGT!  TICKETS BEHALTEN IHRE GÜLTIGKEIT.  Tickets vom 30.11.2012 gelten für den 19.04.2013 Tickets vom 01.12.2012 gelten für den 20.04.2013</div></div></article>",
+        "sha256": "20cb532301688d6cad8e47bb0b795c5d7ba8b8f564d02605c8c2900af0745d21"
+      },
+      "fragments": [
+        {
+          "role": "header",
+          "startUTF16": 11065,
+          "endUTF16": 14004,
+          "html": "<header class=\"event event--4  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">01.12.12</div><div class=\"event__date event__date--short\">01.12.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">18:30</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2012-12-01--s-der-w--s-\">DER W </a></h1><div class=\"event__subtitle\">DAS KONZERT WURDE AUF DEN 20. APRIL VERLEGT!  TICKETS BEHALTEN IHRE GÜLTIGKEIT.  Tickets vom 30.11.2012 gelten für den 19.04.2013 Tickets vom 01.12.2012 gelten für den 20.04.2013</div></div><div class=\"event__right-col\"></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2012-12-01--s-der-w--s-\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2012-12-01--s-der-w--s-\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=&lt;s&gt;DER W &lt;/s&gt;&amp;body=https://www.astra-berlin.de/events/2012-12-01--s-der-w--s-\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=&lt;s&gt;DER W &lt;/s&gt; https://www.astra-berlin.de/events/2012-12-01--s-der-w--s-\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+          "sha256": "0e669fe7e990300c4d3d27898f13d511482b718d9ecb9159b6b317662de03b24"
+        }
+      ]
+    }
+  ]
+}

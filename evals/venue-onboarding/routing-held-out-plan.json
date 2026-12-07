@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "kind": "proposed-routing-behavioral-run",
+  "authorization": "NOT APPROVED: new explicit execute flag and exact identity/input/model/time/payload approval required",
+  "proposedSessions": {
+    "students": 2,
+    "studentCaseIds": [
+      "replacement-capability",
+      "legacy-capability-and-continuation"
+    ],
+    "independentReviewers": 1,
+    "maxConcurrent": 1,
+    "maxSecondsPerSession": 240,
+    "maxAggregateSessionSeconds": 720,
+    "automaticRetries": 0,
+    "coordinatingModel": "gpt-6.1-sol",
+    "selectedWorkerInvocations": 0,
+    "reasoningEffort": "medium",
+    "modelSource": "Explicit exec flags and the locally cached supported model/effort catalog; same model and effort as the previous study. Actual future CLI trace must match; live availability has not been called."
+  },
+  "proposedPayloadBounds": {
+    "maxBytesPerStudentInput": 122880,
+    "maxBytesPerStudentDecision": 65536,
+    "maxBytesPerCompleteStudentTrace": 131072,
+    "maxBytesReviewerInput": 524288,
+    "maxBytesCompleteReviewerTrace": 524288,
+    "maxBytesReviewerDecision": 65536,
+    "onExceededBound": "Stop the client/process group. Retain only the capped incomplete prefix and explicit overflow stream/observed-byte lower-bound metadata; never call it a complete trace, grade it, send it to a reviewer, silently summarize, retry or enlarge the approved payload. Prepare a revised plan if needed."
+  },
+  "ticket": "BLE-301",
+  "operation": "held-out-routing-decision-evaluation",
+  "cliVersion": "codex-cli 0.171.0",
+  "pythonVersion": "3.12.12",
+  "studentPromptSha256": "2a5e1b0372cc99c98ea986dfe60ee215df11879b6b7261f42cffa873063551b9",
+  "reviewerPromptSha256": "0ce94ed6e9a0c4b8eca704dbb120d5783859b3528fe2c7282e1a11e2e8c307d5",
+  "reviewerContextSha256": "a5e10dacbbd83ea2c97d5ad30cc2247ff9309b708b5c1b387e49e3e9537b3402"
+}

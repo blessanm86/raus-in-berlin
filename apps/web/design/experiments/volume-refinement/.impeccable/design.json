@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-08T06:34:09.492683+00:00",
+  "title": "Design System: Was geht, Berlin? \u2014 paired volume refinements",
+  "extensions": {
+    "colorMeta": {
+      "nd-orange": {
+        "role": "primary",
+        "displayName": "After Dark Orange",
+        "tonalRamp": [
+          "oklch(15% 0.0481 39.23)",
+          "oklch(26% 0.1059 39.23)",
+          "oklch(38% 0.1541 39.23)",
+          "oklch(49% 0.1926 39.23)",
+          "oklch(61% 0.1926 39.23)",
+          "oklch(72% 0.1541 39.23)",
+          "oklch(84% 0.0963 39.23)",
+          "oklch(95% 0.0289 39.23)"
+        ]
+      },
+      "nd-orange-hover": {
+        "role": "primary",
+        "displayName": "After Dark Orange Hover",
+        "tonalRamp": [
+          "oklch(15% 0.0403 40.00)",
+          "oklch(26% 0.0886 40.00)",
+          "oklch(38% 0.1288 40.00)",
+          "oklch(49% 0.1610 40.00)",
+          "oklch(61% 0.1610 40.00)",
+          "oklch(72% 0.1288 40.00)",
+          "oklch(84% 0.0805 40.00)",
+          "oklch(95% 0.0242 40.00)"
+        ]
+      },
+      "nd-lavender": {
+        "role": "secondary",
+        "displayName": "After Dark Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0232 298.38)",
+          "oklch(26% 0.0511 298.38)",
+          "oklch(38% 0.0744 298.38)",
+          "oklch(49% 0.0930 298.38)",
+          "oklch(61% 0.0930 298.38)",
+          "oklch(72% 0.0744 298.38)",
+          "oklch(84% 0.0465 298.38)",
+          "oklch(95% 0.0139 298.38)"
+        ]
+      },
+      "nd-yellow": {
+        "role": "tertiary",
+        "displayName": "After Dark Yellow",
+        "tonalRamp": [
+          "oklch(15% 0.0367 111.90)",
+          "oklch(26% 0.0806 111.90)",
+          "oklch(38% 0.1173 111.90)",
+          "oklch(49% 0.1466 111.90)",
+          "oklch(61% 0.1466 111.90)",
+          "oklch(72% 0.1173 111.90)",
+          "oklch(84% 0.0733 111.90)",
+          "oklch(95% 0.0220 111.90)"
+        ]
+      },
+      "nd-charcoal": {
+        "role": "neutral",
+        "displayName": "After Dark Charcoal",
+        "tonalRamp": [
+          "oklch(15% 0.0010 106.72)",
+          "oklch(26% 0.0021 106.72)",
+          "oklch(38% 0.0031 106.72)",
+          "oklch(49% 0.0038 106.72)",
+          "oklch(61% 0.0038 106.72)",
+          "oklch(72% 0.0031 106.72)",
+          "oklch(84% 0.0019 106.72)",
+          "oklch(95% 0.0006 106.72)"
+        ]
+      },
+      "nd-paper": {
+        "role": "neutral",
+        "displayName": "After Dark Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0039 86.43)",
+          "oklch(26% 0.0086 86.43)",
+          "oklch(38% 0.0125 86.43)",
+          "oklch(49% 0.0156 86.43)",
+          "oklch(61% 0.0156 86.43)",
+          "oklch(72% 0.0125 86.43)",
+          "oklch(84% 0.0078 86.43)",
+          "oklch(95% 0.0023 86.43)"
+        ]
+      },
+      "nd-filter": {
+        "role": "neutral",
+        "displayName": "After Dark Filter",
+        "tonalRamp": [
+          "oklch(15% 0.0014 106.77)",
+          "oklch(26% 0.0030 106.77)",
+          "oklch(38% 0.0044 106.77)",
+          "oklch(49% 0.0055 106.77)",
+          "oklch(61% 0.0055 106.77)",
+          "oklch(72% 0.0044 106.77)",
+          "oklch(84% 0.0027 106.77)",
+          "oklch(95% 0.0008 106.77)"
+        ]
+      },
+      "nd-control": {
+        "role": "neutral",
+        "displayName": "After Dark Control",
+        "tonalRamp": [
+          "oklch(15% 0.0021 106.84)",
+          "oklch(26% 0.0047 106.84)",
+          "oklch(38% 0.0068 106.84)",
+          "oklch(49% 0.0085 106.84)",
+          "oklch(61% 0.0085 106.84)",
+          "oklch(72% 0.0068 106.84)",
+          "oklch(84% 0.0043 106.84)",
+          "oklch(95% 0.0013 106.84)"
+        ]
+      },
+      "nd-muted": {
+        "role": "neutral",
+        "displayName": "After Dark Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0045 84.59)",
+          "oklch(26% 0.0099 84.59)",
+          "oklch(38% 0.0143 84.59)",
+          "oklch(49% 0.0179 84.59)",
+          "oklch(61% 0.0179 84.59)",
+          "oklch(72% 0.0143 84.59)",
+          "oklch(84% 0.0090 84.59)",
+          "oklch(95% 0.0027 84.59)"
+        ]
+      },
+      "nd-secondary": {
+        "role": "neutral",
+        "displayName": "After Dark Secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0042 78.12)",
+          "oklch(26% 0.0091 78.12)",
+          "oklch(38% 0.0133 78.12)",
+          "oklch(49% 0.0166 78.12)",
+          "oklch(61% 0.0166 78.12)",
+          "oklch(72% 0.0133 78.12)",
+          "oklch(84% 0.0083 78.12)",
+          "oklch(95% 0.0025 78.12)"
+        ]
+      },
+      "nd-rule": {
+        "role": "neutral",
+        "displayName": "After Dark Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0053 81.77)",
+          "oklch(26% 0.0118 81.77)",
+          "oklch(38% 0.0171 81.77)",
+          "oklch(49% 0.0214 81.77)",
+          "oklch(61% 0.0214 81.77)",
+          "oklch(72% 0.0171 81.77)",
+          "oklch(84% 0.0107 81.77)",
+          "oklch(95% 0.0032 81.77)"
+        ]
+      },
+      "wt-coral": {
+        "role": "primary",
+        "displayName": "Ticket Wall Coral",
+        "tonalRamp": [
+          "oklch(15% 0.0466 28.03)",
+          "oklch(26% 0.1026 28.03)",
+          "oklch(38% 0.1493 28.03)",
+          "oklch(49% 0.1866 28.03)",
+          "oklch(61% 0.1866 28.03)",
+          "oklch(72% 0.1493 28.03)",
+          "oklch(84% 0.0933 28.03)",
+          "oklch(95% 0.0280 28.03)"
+        ]
+      },
+      "wt-ticket-coral": {
+        "role": "neutral",
+        "displayName": "Ticket Wall Ticket Coral",
+        "tonalRamp": [
+          "oklch(15% 0.0444 28.20)",
+          "oklch(26% 0.0976 28.20)",
+          "oklch(38% 0.1420 28.20)",
+          "oklch(49% 0.1775 28.20)",
+          "oklch(61% 0.1775 28.20)",
+          "oklch(72% 0.1420 28.20)",
+          "oklch(84% 0.0888 28.20)",
+          "oklch(95% 0.0266 28.20)"
+        ]
+      },
+      "wt-butter": {
+        "role": "tertiary",
+        "displayName": "Ticket Wall Butter",
+        "tonalRamp": [
+          "oklch(15% 0.0319 87.97)",
+          "oklch(26% 0.0703 87.97)",
+          "oklch(38% 0.1022 87.97)",
+          "oklch(49% 0.1278 87.97)",
+          "oklch(61% 0.1278 87.97)",
+          "oklch(72% 0.1022 87.97)",
+          "oklch(84% 0.0639 87.97)",
+          "oklch(95% 0.0192 87.97)"
+        ]
+      },
+      "wt-rose": {
+        "role": "secondary",
+        "displayName": "Ticket Wall Rose",
+        "tonalRamp": [
+          "oklch(15% 0.0147 17.13)",
+          "oklch(26% 0.0323 17.13)",
+          "oklch(38% 0.0470 17.13)",
+          "oklch(49% 0.0587 17.13)",
+          "oklch(61% 0.0587 17.13)",
+          "oklch(72% 0.0470 17.13)",
+          "oklch(84% 0.0294 17.13)",
+          "oklch(95% 0.0088 17.13)"
+        ]
+      },
+      "wt-lavender": {
+        "role": "secondary",
+        "displayName": "Ticket Wall Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0103 299.66)",
+          "oklch(26% 0.0227 299.66)",
+          "oklch(38% 0.0330 299.66)",
+          "oklch(49% 0.0413 299.66)",
+          "oklch(61% 0.0413 299.66)",
+          "oklch(72% 0.0330 299.66)",
+          "oklch(84% 0.0206 299.66)",
+          "oklch(95% 0.0062 299.66)"
+        ]
+      },
+      "wt-paper": {
+        "role": "neutral",
+        "displayName": "Ticket Wall Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0038 77.07)",
+          "oklch(26% 0.0085 77.07)",
+          "oklch(38% 0.0123 77.07)",
+          "oklch(49% 0.0154 77.07)",
+          "oklch(61% 0.0154 77.07)",
+          "oklch(72% 0.0123 77.07)",
+          "oklch(84% 0.0077 77.07)",
+          "oklch(95% 0.0023 77.07)"
+        ]
+      },
+      "wt-ink": {
+        "role": "neutral",
+        "displayName": "Ticket Wall Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0116 333.84)",
+          "oklch(26% 0.0255 333.84)",
+          "oklch(38% 0.0370 333.84)",
+          "oklch(49% 0.0463 333.84)",
+          "oklch(61% 0.0463 333.84)",
+          "oklch(72% 0.0370 333.84)",
+          "oklch(84% 0.0231 333.84)",
+          "oklch(95% 0.0069 333.84)"
+        ]
+      },
+      "wt-muted": {
+        "role": "neutral",
+        "displayName": "Ticket Wall Muted",
+        "tonalRamp": [
+          "oklch(15% 0.0129 340.49)",
+          "oklch(26% 0.0284 340.49)",
+          "oklch(38% 0.0413 340.49)",
+          "oklch(49% 0.0516 340.49)",
+          "oklch(61% 0.0516 340.49)",
+          "oklch(72% 0.0413 340.49)",
+          "oklch(84% 0.0258 340.49)",
+          "oklch(95% 0.0077 340.49)"
+        ]
+      },
+      "wt-control": {
+        "role": "neutral",
+        "displayName": "Ticket Wall Control",
+        "tonalRamp": [
+          "oklch(15% 0.0042 70.52)",
+          "oklch(26% 0.0092 70.52)",
+          "oklch(38% 0.0134 70.52)",
+          "oklch(49% 0.0167 70.52)",
+          "oklch(61% 0.0167 70.52)",
+          "oklch(72% 0.0134 70.52)",
+          "oklch(84% 0.0084 70.52)",
+          "oklch(95% 0.0025 70.52)"
+        ]
+      },
+      "wt-rule": {
+        "role": "neutral",
+        "displayName": "Ticket Wall Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0063 354.54)",
+          "oklch(26% 0.0139 354.54)",
+          "oklch(38% 0.0202 354.54)",
+          "oklch(49% 0.0252 354.54)",
+          "oklch(61% 0.0252 354.54)",
+          "oklch(72% 0.0202 354.54)",
+          "oklch(84% 0.0126 354.54)",
+          "oklch(95% 0.0038 354.54)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Scoped wordmark role; mobile values are in DESIGN.md."
+      },
+      "nd-headline": {
+        "displayName": "Nd Headline",
+        "purpose": "Scoped nd headline role; mobile values are in DESIGN.md."
+      },
+      "wt-headline": {
+        "displayName": "Wt Headline",
+        "purpose": "Scoped wt headline role; mobile values are in DESIGN.md."
+      },
+      "nd-date": {
+        "displayName": "Nd Date",
+        "purpose": "Scoped nd date role; mobile values are in DESIGN.md."
+      },
+      "wt-date": {
+        "displayName": "Wt Date",
+        "purpose": "Scoped wt date role; mobile values are in DESIGN.md."
+      },
+      "nd-title": {
+        "displayName": "Nd Title",
+        "purpose": "Scoped nd title role; mobile values are in DESIGN.md."
+      },
+      "wt-title": {
+        "displayName": "Wt Title",
+        "purpose": "Scoped wt title role; mobile values are in DESIGN.md."
+      },
+      "nd-body": {
+        "displayName": "Nd Body",
+        "purpose": "Scoped nd body role; mobile values are in DESIGN.md."
+      },
+      "wt-body": {
+        "displayName": "Wt Body",
+        "purpose": "Scoped wt body role; mobile values are in DESIGN.md."
+      }
+    },
+    "shadows": [
+      {
+        "name": "wt-selected-outline",
+        "value": "inset 0 0 0 1px #2d1729",
+        "purpose": "Selected period outline; no raised card depth."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "compact-venue",
+        "value": "950px"
+      },
+      {
+        "name": "mobile",
+        "value": "650px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "After Dark recovery",
+      "kind": "button",
+      "refersTo": "nd-reset",
+      "description": "Empty-state reset action.",
+      "html": "<button class=\"ds-nd-reset\">Show all events</button>",
+      "css": ".ds-nd-reset {background:#ff6b35;color:#191917;padding:12px 18px;border:0;border-radius:3px;font:600 16px 'Figtree Variable',sans-serif;cursor:pointer} .ds-nd-reset:hover {background:#ff8458} .ds-nd-reset:focus-visible {outline:3px solid #191917;outline-offset:4px}"
+    },
+    {
+      "name": "Ticket Wall recovery",
+      "kind": "button",
+      "refersTo": "wt-reset",
+      "description": "Empty-state reset action.",
+      "html": "<button class=\"ds-wt-reset\">Show all events</button>",
+      "css": ".ds-wt-reset {background:#2d1729;color:#f0e9df;padding:12px 18px;border:0;border-radius:6px;font:600 16px Arial,Helvetica,sans-serif;cursor:pointer} .ds-wt-reset:hover {background:#2d1729} .ds-wt-reset:focus-visible {outline:3px solid #191917;outline-offset:4px}"
+    },
+    {
+      "name": "After Dark selected period",
+      "kind": "chip",
+      "refersTo": "nd-period-selected",
+      "description": "Native radio with a filled selected label.",
+      "html": "<label class=\"ds-nd-choice\"><input type=\"radio\" name=\"ds-nd-choice\" checked><span>Today</span></label>",
+      "css": ".ds-nd-choice {position:relative;display:inline-flex;cursor:pointer} .ds-nd-choice input {position:absolute;opacity:0;width:1px;height:1px} .ds-nd-choice span {display:block;padding:10px 14px;min-height:40px;border-radius:3px;background:#ff6b35;color:#191917;font:750 13px 'Figtree Variable',sans-serif;} .ds-nd-choice:hover span {background:#ff8458} .ds-nd-choice input:focus-visible+span {outline:3px solid #e6ed72;outline-offset:3px}"
+    },
+    {
+      "name": "Ticket Wall selected period",
+      "kind": "chip",
+      "refersTo": "wt-period-selected",
+      "description": "Native radio with a filled selected label.",
+      "html": "<label class=\"ds-wt-choice\"><input type=\"radio\" name=\"ds-wt-choice\" checked><span>Today</span></label>",
+      "css": ".ds-wt-choice {position:relative;display:inline-flex;cursor:pointer} .ds-wt-choice input {position:absolute;opacity:0;width:1px;height:1px} .ds-wt-choice span {display:block;padding:10px 14px;min-height:42px;border-radius:3px;background:#e95448;color:#2d1729;font:750 13px Arial,Helvetica,sans-serif;box-shadow:inset 0 0 0 1px #2d1729;} .ds-wt-choice:hover span {background:#e95448} .ds-wt-choice input:focus-visible+span {outline:3px solid #2d1729;outline-offset:3px}"
+    },
+    {
+      "name": "After Dark native date",
+      "kind": "input",
+      "refersTo": "nd-date-input",
+      "description": "Explicitly labelled native date field.",
+      "html": "<label class=\"ds-date\">Specific date <input type=\"date\" aria-label=\"Specific date\"></label>",
+      "css": ".ds-date {display:flex;align-items:center;gap:10px;background:#191917;color:#eee9de;padding:12px;font:13px \"Figtree Variable\",sans-serif} .ds-date input {width:152px;min-height:42px;padding:7px;border:1px solid #c3aff0;border-radius:3px;background:transparent;color:#eee9de;color-scheme:dark;font:inherit} .ds-date input:focus-visible {outline:3px solid #e6ed72;outline-offset:4px}"
+    },
+    {
+      "name": "After Dark event row",
+      "kind": "card",
+      "refersTo": "nd-row",
+      "description": "Continuous paper row; static factual content.",
+      "html": "<article class=\"ds-row\"><div><small>Electronic</small><h3>Midnight Signals \u2014 Late Set</h3></div><p>Fictional venue</p><time>21:00</time></article>",
+      "css": ".ds-row {display:grid;grid-template-columns:minmax(0,1fr) 135px 54px;gap:18px;align-items:center;padding:16px 0;background:#eee9de;color:#191917;border-top:1px solid #c3bbad;font-family:\"Figtree Variable\",sans-serif} .ds-row h3 {margin:5px 0 0;font-size:22px;font-weight:750;line-height:1.15;letter-spacing:-.025em;overflow-wrap:anywhere} .ds-row small {font-size:11px;color:#514b42} .ds-row p {font-size:13px;color:#514b42;overflow-wrap:anywhere} .ds-row time {padding:5px 6px;background:#191917;color:#e6ed72;text-align:center;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums} @media(max-width:650px) {.ds-row {grid-template-columns:minmax(0,1fr) 54px;gap:5px 12px;padding:14px 0}.ds-row h3 {font-size:19px}.ds-row p {grid-column:1;grid-row:2;font-size:12px}.ds-row time {grid-column:2;grid-row:1/3;font-size:13px}}"
+    },
+    {
+      "name": "Compact Ticket Wall event",
+      "kind": "card",
+      "refersTo": "wt-ticket",
+      "description": "Original ticket geometry adapted to a dense strip.",
+      "html": "<article class=\"ds-ticket\"><p class=\"ds-genre\">Comedy</p><h3>Last Tram Laughs \u2014 Late Set</h3><p class=\"ds-venue\">Fictional venue</p><time>21:30</time></article>",
+      "css": ".ds-ticket {position:relative;display:grid;grid-template-columns:minmax(0,1fr) 62px;grid-template-rows:auto 1fr auto;gap:5px 14px;min-height:128px;padding:15px 18px;border:1px solid #2d1729;background:var(--tw-butter,#f7cf6a);color:#2d1729;font-family:Arial,Helvetica,sans-serif} .ds-ticket::before,.ds-ticket::after {content:\"\";position:absolute;width:14px;height:14px;border:1px solid #2d1729;border-radius:50%;background:var(--tw-paper,#f0e9df);bottom:50%;transform:translateY(50%);left:-8px}.ds-ticket::after {left:auto;right:-8px}.ds-ticket h3 {grid-column:1;margin:0;font:400 23px/1.15 Anton,sans-serif;overflow-wrap:anywhere}.ds-genre {grid-column:1;margin:0;font-size:10px;letter-spacing:.04em;text-transform:uppercase}.ds-venue {grid-column:1;margin:0;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.ds-ticket time {grid-column:2;grid-row:1/4;display:flex;align-items:center;justify-content:center;border-left:1px dashed #2d1729;padding-left:12px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums} @media(max-width:650px){.ds-ticket {min-height:116px;padding:14px 16px}.ds-ticket h3 {font-size:22px}}"
+    },
+    {
+      "name": "After Dark date tab",
+      "kind": "custom",
+      "refersTo": "nd-date-tab",
+      "description": "Section-bounded sticky desktop index; mobile becomes opaque strip.",
+      "html": "<h2 class=\"ds-tab\"><time datetime=\"2026-10-30\"><span>Friday</span><b>30</b><small>October 2026</small></time></h2>",
+      "css": ".ds-tab {position:sticky;top:16px;z-index:2;align-self:start;margin:0 0 0 -10px;padding:12px 14px;background:#c3aff0;color:#191917;font-family:\"Figtree Variable\",sans-serif}.ds-tab time {display:flex;flex-direction:column}.ds-tab span {font-size:13px;font-weight:750}.ds-tab b {font:400 66px/1.1 Anton,sans-serif;letter-spacing:-.02em}.ds-tab small {font-size:11px;font-weight:500}@media(max-width:650px){.ds-tab {top:0;width:calc(100% + 28px);margin:0 0 12px -14px;padding:10px 12px}.ds-tab time {flex-direction:row;gap:8px;align-items:center;flex-wrap:nowrap}.ds-tab b {font-size:26px;line-height:1}.ds-tab span {font-size:12px}.ds-tab small {font-size:10px}}"
+    },
+    {
+      "name": "Ticket Wall date strip",
+      "kind": "custom",
+      "refersTo": "wt-date-strip",
+      "description": "Opaque sticky heading extends across ticket-notch overhang.",
+      "html": "<h2 class=\"ds-strip\"><time datetime=\"2026-10-30\"><span>Friday</span><b>30</b><small>October 2026</small></time></h2>",
+      "css": ".ds-strip {position:sticky;top:0;z-index:2;width:calc(100% + 12px);margin:0 -6px 14px;padding:12px 6px;background:var(--tw-paper,#f0e9df);color:#2d1729;border-bottom:2px solid #2d1729;font-family:Arial,Helvetica,sans-serif}.ds-strip time {display:flex;align-items:baseline;gap:10px}.ds-strip span {font-size:15px;font-weight:750}.ds-strip b {font:400 34px/1 Anton,sans-serif;letter-spacing:-.02em}.ds-strip small {font-size:13px;font-weight:500}@media(max-width:650px){.ds-strip {padding-block:10px}.ds-strip small {font-size:11px}}"
+    },
+    {
+      "name": "After Dark comparison links",
+      "kind": "nav",
+      "refersTo": "comparison-nav",
+      "description": "Footer links retain standard underline and visible focus.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Compare designs\"><a href=\"/experiments/ticket-wall-refined/\">Refined Ticket Wall</a><a href=\"/experiments/after-dark/\">Original After Dark</a></nav>",
+      "css": ".ds-nav {display:flex;flex-direction:column;align-items:end;gap:12px;background:#191917;padding:12px;font:12px \"Figtree Variable\",sans-serif}.ds-nav a {color:#eee9de;text-decoration:underline;text-underline-offset:4px}.ds-nav a:hover {color:#c3aff0}.ds-nav a:focus-visible {outline:3px solid #e6ed72;outline-offset:4px}@media(max-width:650px){.ds-nav {align-items:start}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Two familiar worlds, one persistent date",
+    "overview": "After Dark remains a record-shop index: charcoal surrounds warm paper, coloured date dividers index aligned factual rows, and condensed numerals give the day a clear presence. Ticket Wall remains coloured ticket stock: cream, plum, coral and pastels, condensed names, side notches and perforated time areas. These are paired refinements of existing worlds, not a combined identity.\n\nThis document applies only to `/experiments/after-dark-refined/` and `/experiments/ticket-wall-refined/`. The compact wordmark and persistent date answer the user\u2019s volume feedback; the incumbent routes and their design documents retain their authority. The shared 150-event synthetic fixture tests fifty events per date without implying live listings or global adoption.",
+    "keyCharacteristics": [
+      "Distinct palettes and event silhouettes remain separate.",
+      "Compact branding makes room for useful event facts.",
+      "Semantic day headings persist within their own groups.",
+      "Initial HTML and native filters support dense browsing."
+    ],
+    "rules": [
+      {
+        "name": "The Separate Worlds Rule",
+        "body": "Keep After Dark\u2019s palette on its continuous programme and Ticket Wall\u2019s palette on its ticket stock; shared mechanics do not merge their visual identities.",
+        "section": "colors"
+      },
+      {
+        "name": "The Compact Brand Rule",
+        "body": "Use the compact Figtree wordmark in these refinements; reserve Anton for headlines, date numerals and Ticket Wall event titles.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Stock Rule",
+        "body": "Use stock, rules, notches and perforation to establish structure; these refinements add no offset shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep genre, name, venue, date and time readable, allowing long names and venues to wrap.",
+      "Do keep each sticky date inside its semantic day section so the next day replaces it.",
+      "Do preserve visible keyboard focus, native date selection and explicit empty/reset recovery.",
+      "Do retain both original routes as independent comparisons."
+    ],
+    "donts": [
+      "Don\u2019t adopt this paired experiment as a product-wide identity.",
+      "Don\u2019t restore the oversized BERLIN or large promotional ticket hero in these refined routes.",
+      "Don\u2019t add serial clutter, hard offset shadows, scroll listeners or duplicate fixed date labels to these refinements.",
+      "Don\u2019t interpret synthetic fixtures, panel tonal ramps or representative snippets as new live data or global UI tokens."
+    ]
+  }
+}

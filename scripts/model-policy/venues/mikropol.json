@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerId": "provider:mikropol",
+      "packages": [
+        {
+          "slug": "mikropol",
+          "version": "mikropol-programme-v1",
+          "bundleHash": "4af49d18dc4801162ab5747e4d472c649958a45ff4059811305cee45f103ee7a",
+          "promotionHash": "1fa7859acd16a80b8878cbb811b5eacebb7cad5bbebd0060fa48a3f985f5c57c",
+          "replayEvidenceHash": "2f52ffbfeee8149a7814fb3f7dcf5fd053f304a5f0cd5a0fb956cdfb70fa11b9"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "mikropol",
+          "version": "mikropol-programme-v2",
+          "bundleHash": "34915673617c3c5ee9b2bed7b2b68c72782aba1f7d95ea156b57c23f393ef342",
+          "promotionHash": "59d4fa6971ad6815c619c3fcfff9ca66e173fc8f2e4cbfc7cd74f5b14fb4138d",
+          "replayEvidenceHash": "0b414946d5ebe79ca67f4d66f25acd5a9fdf210dd740ea64ca7a706adfcb9f16",
+          "replacesPromotionHash": "1fa7859acd16a80b8878cbb811b5eacebb7cad5bbebd0060fa48a3f985f5c57c"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "mikropol",
+          "version": "mikropol-programme-v3",
+          "bundleHash": "1c5bc742081fcc1af3b055573576d152d3e7d3224520bf3c8c34e75d83f1289c",
+          "promotionHash": "27ccd65baef238e7a8508cb701be74f18c862bf079caaa84f7059aff8f63cb4b",
+          "replayEvidenceHash": "b9479406e217b676ffc05991f616c3c3158ef795f07c8797f4a2a5b368043bab",
+          "replacesPromotionHash": "59d4fa6971ad6815c619c3fcfff9ca66e173fc8f2e4cbfc7cd74f5b14fb4138d"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "mikropol",
+          "version": "mikropol-programme-v4",
+          "bundleHash": "2397814e0e307588d972f743a3d772261f6216c3e9e4466ac4da0fa323ffd859",
+          "promotionHash": "482657a7c3f865a76e7075cfd25462bfc71251fa187ab0fe2ea2741c31259ca0",
+          "replayEvidenceHash": "4211b4f8f051d2b2e7aa82688a366a2820429324c0de6d2f67b41758ff9f5a8c",
+          "replacesPromotionHash": "27ccd65baef238e7a8508cb701be74f18c862bf079caaa84f7059aff8f63cb4b"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "mikropol",
+          "version": "mikropol-programme-v5",
+          "bundleHash": "dbed5f9ff22e9cb99e3ce6f195d2e5fdbf67f75ea3e1569a9cf0134f5adee16b",
+          "promotionHash": "bf81fd9e2c9e60b518141cb1f97a1e5098f752f70316620338cee177ca0b0a49",
+          "replayEvidenceHash": "b0c0d618f60e5d5aea32320ef5ba39624e4ae8ac34b48cdf92428d0c14a94eda",
+          "replacesPromotionHash": "482657a7c3f865a76e7075cfd25462bfc71251fa187ab0fe2ea2741c31259ca0"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "mikropol",
+          "version": "mikropol-programme-v6",
+          "bundleHash": "f384ae6a67687cc74bac810667737e1a009ecf7f2f0db69e08bded52b840b12e",
+          "promotionHash": "3807054cf3c3842be1afde19ee6ad7e59ecd19a42a1697e8e9bbe2693c7ac34b",
+          "replayEvidenceHash": "b26a5a4b814c29dd1739eceea9bdbd18dfde7031a2d9ac6d904720002dc76b45",
+          "replacesPromotionHash": "bf81fd9e2c9e60b518141cb1f97a1e5098f752f70316620338cee177ca0b0a49"
+        }
+      ]
+    }
+  ]
+}

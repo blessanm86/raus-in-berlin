@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "pas",
+          "version": "pas-programme-v1",
+          "bundleHash": "c8305ae5c8221f17c028b9cd02d000a99dffe537e2992e1961a335aa3a3bd577",
+          "promotionHash": "1feb32326bdd5fd92d6e6362a03eb1bd4b1595495fcda0a16a1ae886fc1e2a10",
+          "replayEvidenceHash": "05279a166d93ed85dca23bea857204b9dc839a70bfb7b35cf6589634bc499f38"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "pas",
+          "version": "pas-programme-v2",
+          "bundleHash": "9dab3c62bc7d31b902a5970c31207f7dc95339179d05a39c83fd6338b79589d8",
+          "promotionHash": "984ff340f1c7859a3004fddc95666134898a21e55a469f804889e6c26f1ce6e5",
+          "replayEvidenceHash": "3c93386120c52b44c251035c38f71856f44aa009f99b3a856b1e2e2b32cafb51",
+          "replacesPromotionHash": "1feb32326bdd5fd92d6e6362a03eb1bd4b1595495fcda0a16a1ae886fc1e2a10"
+        }
+      ]
+    }
+  ]
+}

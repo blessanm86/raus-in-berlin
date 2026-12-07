@@ -1,0 +1,89 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "defaultBase": "main",
+  "namedInputs": {
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/dist/**/*",
+      "!{projectRoot}/storybook-static/**/*",
+      "!{projectRoot}/.astro/**/*",
+      "!{projectRoot}/node_modules/**/*",
+      "sharedGlobals"
+    ],
+    "sharedGlobals": [
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/pnpm-lock.yaml",
+      "{workspaceRoot}/pnpm-workspace.yaml",
+      "{workspaceRoot}/mise.toml",
+      "{workspaceRoot}/nx.json",
+      "{workspaceRoot}/tsconfig*.json",
+      "{workspaceRoot}/vitest.config.mts",
+      "{workspaceRoot}/tests/**/*",
+      "{workspaceRoot}/fixtures/**/*",
+      "{workspaceRoot}/schemas/**/*",
+      "{workspaceRoot}/config/**/*",
+      {
+        "runtime": "node --version"
+      },
+      {
+        "runtime": "pnpm --version"
+      },
+      {
+        "env": "NODE_OPTIONS"
+      },
+      {
+        "env": "TZ"
+      },
+      {
+        "env": "LANG"
+      },
+      {
+        "env": "LC_ALL"
+      },
+      {
+        "env": "CI"
+      }
+    ]
+  },
+  "targetDefaults": {
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"],
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "typecheck": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"],
+      "outputs": []
+    },
+    "test": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^default"],
+      "outputs": []
+    },
+    "collect": {
+      "cache": false
+    },
+    "health": {
+      "cache": false
+    },
+    "eval": {
+      "cache": false
+    },
+    "eval:paid": {
+      "cache": false
+    },
+    "generate": {
+      "cache": false
+    },
+    "repair": {
+      "cache": false
+    },
+    "snapshot": {
+      "cache": false
+    }
+  }
+}

@@ -1,0 +1,1587 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "a5631167c177ed7424609577632fde3aed683af3ba8475179d06341a20b9aaf3",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[4203,4200,4196],\"next_url\":\"\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<article class=\"tribe-events-calendar-list__event post-4203\"><a href=\"https://pas-berlin.org/event/klub-demboh-17/\" class=\"tribe-events-calendar-list__event-title-link\">Klub Demboh</a><time datetime=\"2026-12-07\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4200\"><a href=\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\" class=\"tribe-events-calendar-list__event-title-link\">SAWT OUT / Chloë Sobek</a><time datetime=\"2026-12-09\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4196\"><a href=\"https://pas-berlin.org/event/dissidents-lxxxviii/\" class=\"tribe-events-calendar-list__event-title-link\">DISSIDENTS LXXXVIII</a><time datetime=\"2026-12-10\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>"
+        },
+        {
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "{\"total\":3,\"total_pages\":1,\"events\":[{\"id\":4203,\"title\":\"Klub Demboh\",\"url\":\"https://pas-berlin.org/event/klub-demboh-17/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-07 19:30:00\",\"end_date\":\"2026-12-07 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1 OG<br>Doors 19:30, performance a bit later</p>\"},{\"id\":4200,\"title\":\"SAWT OUT / Chloë Sobek\",\"url\":\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-09 19:30:00\",\"end_date\":\"2026-12-09 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later.</p>\"},{\"id\":4196,\"title\":\"DISSIDENTS LXXXVIII\",\"url\":\"https://pas-berlin.org/event/dissidents-lxxxviii/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-10 19:30:00\",\"end_date\":\"2026-12-10 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later</p>\"}]}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-training",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:pas-programme",
+          "runId": "run:pas-training",
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:pas"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-training",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/",
+            "https://pas-berlin.org/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f1f05c5c1557e98ce1e3972ea223305058d4575989837e1d6e984f0e97b06bd0",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4196",
+            "nativePerformanceId": "4196",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/dissidents-lxxxviii/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "DISSIDENTS LXXXVIII",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-10T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors 19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": {
+                "localDate": "2026-12-10",
+                "localTime": "23:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-10T22:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "2026-12-10"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-training",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+              "locator": "/events/2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a443db4b224da9967de10b3d450d0538469d108af019304950727f96b86972a9",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:56c0bcc2b4085f0743ac3cb80e1f972ecfa31878fe56dad8608548a86cad834e",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4200",
+            "nativePerformanceId": "4200",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/sawt-out-chloe-sobek/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SAWT OUT / Chloë Sobek",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors 19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": {
+                "localDate": "2026-12-09",
+                "localTime": "23:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T22:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "2026-12-09"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-training",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+              "locator": "/events/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fa5e4332fb8eadf086cb28c6b9e839f212c356ce3afe43d81de96a55914067e1",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:972322e464f8bb60ca9773e85c2ab4207180d000965717823e5ee55c91fc51c3",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4203",
+            "nativePerformanceId": "4203",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/klub-demboh-17/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Klub Demboh",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": {
+                "localDate": "2026-12-07",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-07T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors 19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "23:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-07T22:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "2026-12-07"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-training",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+              "locator": "/events/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a43b3586159951ede04e1d9c72d536527e68bff6db45774b7041aeaaaf97dfd0",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "29280383e06fd0e9e560b529ae0c44940a1d5004254219c6016e8cf827c98bf0",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[4821],\"next_url\":\"\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<article class=\"tribe-events-calendar-list__event post-4821\"><a href=\"https://pas-berlin.org/event/winter-installation/\" class=\"tribe-events-calendar-list__event-title-link\">Winter Installation</a><time datetime=\"2027-01-02\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>"
+        },
+        {
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "6b7eef5b808fd1beebe12a89a62505e2fef1819b50b6b299711090790f5be8fb",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "{\"total\":1,\"total_pages\":1,\"events\":[{\"id\":4821,\"title\":\"Winter Installation\",\"url\":\"https://pas-berlin.org/event/winter-installation/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2027-01-02 00:15:00\",\"venue\":{\"venue\":\"PAS\"},\"description\":\"<p>Exhibition opening</p>\"}]}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-held-out",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:pas-programme",
+          "runId": "run:pas-held-out",
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "6b7eef5b808fd1beebe12a89a62505e2fef1819b50b6b299711090790f5be8fb",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:pas"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-held-out",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "6b7eef5b808fd1beebe12a89a62505e2fef1819b50b6b299711090790f5be8fb",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/",
+            "https://pas-berlin.org/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0859e8ea934949e05f8c07470e06de0431286fda18f0feeb7e094a6417a6e501",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4821",
+            "nativePerformanceId": "4821",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/winter-installation/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Winter Installation",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-02",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-02"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-held-out",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "6b7eef5b808fd1beebe12a89a62505e2fef1819b50b6b299711090790f5be8fb",
+              "locator": "/events/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "56b82a1d6216860cdca69c079cd947be900a9c1579f6c1aa9332ce7cb2d4cc02",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "3ae107f511109d1e1bda96684d0c91c874d2ce37d065de78dec2bd416a2e1643",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<main>Loading events</main>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-changed-layout",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "pas-programme-layout",
+              "message": "pas-programme-layout",
+              "evidence": [
+                {
+                  "sourceId": "source:pas-programme",
+                  "runId": "run:pas-changed-layout",
+                  "url": "https://pas-berlin.org/programme/list/",
+                  "captureHash": "3ae107f511109d1e1bda96684d0c91c874d2ce37d065de78dec2bd416a2e1643",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "pas-programme-layout",
+          "message": "pas-programme-layout",
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-changed-layout",
+              "url": "https://pas-berlin.org/programme/list/",
+              "captureHash": "3ae107f511109d1e1bda96684d0c91c874d2ce37d065de78dec2bd416a2e1643",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "6cbbfba754c3e5e0f366dd7abbc95b38517ccf0de10ad56a65688dd867a3354d",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[4196,4200,4203],\"next_url\":\"\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<article class=\"tribe-events-calendar-list__event post-4196\"><a href=\"https://pas-berlin.org/event/dissidents-lxxxviii/\" class=\"tribe-events-calendar-list__event-title-link\">DISSIDENTS LXXXVIII</a><time datetime=\"2026-12-10\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4200\"><a href=\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\" class=\"tribe-events-calendar-list__event-title-link\">SAWT OUT / Chloë Sobek</a><time datetime=\"2026-12-09\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4203\"><a href=\"https://pas-berlin.org/event/klub-demboh-17/\" class=\"tribe-events-calendar-list__event-title-link\">Klub Demboh</a><time datetime=\"2026-12-07\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>"
+        },
+        {
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "e59126a373dcdf0665fc6a6815178098b91b1bcf9fc4776527003f19f2d7771a",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "{\"total\":3,\"total_pages\":1,\"events\":[{\"id\":4196,\"title\":\"DISSIDENTS LXXXVIII\",\"url\":\"https://pas-berlin.org/event/dissidents-lxxxviii/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-10 19:30:00\",\"end_date\":\"2026-12-10 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later</p>\"},{\"id\":4200,\"title\":\"SAWT OUT / Chloë Sobek\",\"url\":\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-09 19:30:00\",\"end_date\":\"2026-12-09 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later.</p>\"},{\"id\":4203,\"title\":\"Klub Demboh\",\"url\":\"https://pas-berlin.org/event/klub-demboh-17/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-07 19:30:00\",\"end_date\":\"2026-12-07 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1 OG<br>Doors 19:30, performance a bit later</p>\"}]}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-previous-good",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:pas-programme",
+          "runId": "run:pas-previous-good",
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "e59126a373dcdf0665fc6a6815178098b91b1bcf9fc4776527003f19f2d7771a",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:pas"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-previous-good",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e59126a373dcdf0665fc6a6815178098b91b1bcf9fc4776527003f19f2d7771a",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/",
+            "https://pas-berlin.org/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f1f05c5c1557e98ce1e3972ea223305058d4575989837e1d6e984f0e97b06bd0",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4196",
+            "nativePerformanceId": "4196",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/dissidents-lxxxviii/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "DISSIDENTS LXXXVIII",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-10T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors 19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": {
+                "localDate": "2026-12-10",
+                "localTime": "23:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-10T22:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "2026-12-10"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-previous-good",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e59126a373dcdf0665fc6a6815178098b91b1bcf9fc4776527003f19f2d7771a",
+              "locator": "/events/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a443db4b224da9967de10b3d450d0538469d108af019304950727f96b86972a9",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:56c0bcc2b4085f0743ac3cb80e1f972ecfa31878fe56dad8608548a86cad834e",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4200",
+            "nativePerformanceId": "4200",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/sawt-out-chloe-sobek/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SAWT OUT / Chloë Sobek",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors 19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": {
+                "localDate": "2026-12-09",
+                "localTime": "23:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T22:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "2026-12-09"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-previous-good",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e59126a373dcdf0665fc6a6815178098b91b1bcf9fc4776527003f19f2d7771a",
+              "locator": "/events/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fa5e4332fb8eadf086cb28c6b9e839f212c356ce3afe43d81de96a55914067e1",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:972322e464f8bb60ca9773e85c2ab4207180d000965717823e5ee55c91fc51c3",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4203",
+            "nativePerformanceId": "4203",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/klub-demboh-17/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Klub Demboh",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": {
+                "localDate": "2026-12-07",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-07T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors 19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": {
+                "localDate": "2026-12-07",
+                "localTime": "23:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-07T22:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "2026-12-07"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-previous-good",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e59126a373dcdf0665fc6a6815178098b91b1bcf9fc4776527003f19f2d7771a",
+              "locator": "/events/2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a43b3586159951ede04e1d9c72d536527e68bff6db45774b7041aeaaaf97dfd0",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "date-bounds",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-date-bounds",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2026-12-09"
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "a5631167c177ed7424609577632fde3aed683af3ba8475179d06341a20b9aaf3",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[4203,4200,4196],\"next_url\":\"\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<article class=\"tribe-events-calendar-list__event post-4203\"><a href=\"https://pas-berlin.org/event/klub-demboh-17/\" class=\"tribe-events-calendar-list__event-title-link\">Klub Demboh</a><time datetime=\"2026-12-07\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4200\"><a href=\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\" class=\"tribe-events-calendar-list__event-title-link\">SAWT OUT / Chloë Sobek</a><time datetime=\"2026-12-09\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4196\"><a href=\"https://pas-berlin.org/event/dissidents-lxxxviii/\" class=\"tribe-events-calendar-list__event-title-link\">DISSIDENTS LXXXVIII</a><time datetime=\"2026-12-10\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>"
+        },
+        {
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "{\"total\":3,\"total_pages\":1,\"events\":[{\"id\":4203,\"title\":\"Klub Demboh\",\"url\":\"https://pas-berlin.org/event/klub-demboh-17/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-07 19:30:00\",\"end_date\":\"2026-12-07 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1 OG<br>Doors 19:30, performance a bit later</p>\"},{\"id\":4200,\"title\":\"SAWT OUT / Chloë Sobek\",\"url\":\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-09 19:30:00\",\"end_date\":\"2026-12-09 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later.</p>\"},{\"id\":4196,\"title\":\"DISSIDENTS LXXXVIII\",\"url\":\"https://pas-berlin.org/event/dissidents-lxxxviii/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-10 19:30:00\",\"end_date\":\"2026-12-10 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later</p>\"}]}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-date-bounds",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2026-12-09"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:pas-programme",
+          "runId": "run:pas-date-bounds",
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+          "locator": "/events",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2026-12-09"
+          },
+          "locationIds": [
+            "location:pas"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-date-bounds",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+              "locator": "/events",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/",
+            "https://pas-berlin.org/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:56c0bcc2b4085f0743ac3cb80e1f972ecfa31878fe56dad8608548a86cad834e",
+          "identity": {
+            "sourceId": "source:pas-programme",
+            "occurrenceKey": "native:4200",
+            "nativePerformanceId": "4200",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://pas-berlin.org/event/sawt-out-chloe-sobek/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SAWT OUT / Chloë Sobek",
+            "description": null,
+            "locationIds": [
+              "location:pas"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [],
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors 19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": {
+                "localDate": "2026-12-09",
+                "localTime": "23:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T22:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "2026-12-09"
+            }
+          },
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-date-bounds",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "e04398cb87d989fc18137abf21088d7a9a1b99ffe821ebe5b9ca50502770f355",
+              "locator": "/events/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fa5e4332fb8eadf086cb28c6b9e839f212c356ce3afe43d81de96a55914067e1",
+          "firstSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastSeenAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedAt": "2026-12-06T20:01:17.000Z",
+          "lastConfirmedRunId": "run:pas-date-bounds"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "explicit-empty",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-explicit-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "0b0c5c753490a946c394c5c055aa166fd642ee0d49ec9076322bf4cdd651ee70",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[],\"next_url\":\"\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<div class=\"tribe-events-c-messages__message--notice\">There were no results found.</div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-explicit-empty",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:pas-programme",
+          "runId": "run:pas-explicit-empty",
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "0b0c5c753490a946c394c5c055aa166fd642ee0d49ec9076322bf4cdd651ee70",
+          "locator": "script[data-js=\"tribe-events-view-data\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:pas"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-explicit-empty",
+              "url": "https://pas-berlin.org/programme/list/",
+              "captureHash": "0b0c5c753490a946c394c5c055aa166fd642ee0d49ec9076322bf4cdd651ee70",
+              "locator": "script[data-js=\"tribe-events-view-data\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-explicit-empty",
+              "url": "https://pas-berlin.org/programme/list/",
+              "captureHash": "0b0c5c753490a946c394c5c055aa166fd642ee0d49ec9076322bf4cdd651ee70",
+              "locator": "script[data-js=\"tribe-events-view-data\"]",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "continuation",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "c5b842a39b7b7abd50a937963c2abd9cbfaa62fbf73b40f52e30853b383ac4c0",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[4203,4200,4196],\"next_url\":\"https://pas-berlin.org/programme/list/page/2/\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<article class=\"tribe-events-calendar-list__event post-4203\"><a href=\"https://pas-berlin.org/event/klub-demboh-17/\" class=\"tribe-events-calendar-list__event-title-link\">Klub Demboh</a><time datetime=\"2026-12-07\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4200\"><a href=\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\" class=\"tribe-events-calendar-list__event-title-link\">SAWT OUT / Chloë Sobek</a><time datetime=\"2026-12-09\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4196\"><a href=\"https://pas-berlin.org/event/dissidents-lxxxviii/\" class=\"tribe-events-calendar-list__event-title-link\">DISSIDENTS LXXXVIII</a><time datetime=\"2026-12-10\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-continuation",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "pas-unresolved-continuation",
+              "message": "pas-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:pas-programme",
+                  "runId": "run:pas-continuation",
+                  "url": "https://pas-berlin.org/programme/list/",
+                  "captureHash": "c5b842a39b7b7abd50a937963c2abd9cbfaa62fbf73b40f52e30853b383ac4c0",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "pas-unresolved-continuation",
+          "message": "pas-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-continuation",
+              "url": "https://pas-berlin.org/programme/list/",
+              "captureHash": "c5b842a39b7b7abd50a937963c2abd9cbfaa62fbf73b40f52e30853b383ac4c0",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "cross-source-date-mismatch",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-cross-source-date-mismatch",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "a5631167c177ed7424609577632fde3aed683af3ba8475179d06341a20b9aaf3",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[4203,4200,4196],\"next_url\":\"\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<article class=\"tribe-events-calendar-list__event post-4203\"><a href=\"https://pas-berlin.org/event/klub-demboh-17/\" class=\"tribe-events-calendar-list__event-title-link\">Klub Demboh</a><time datetime=\"2026-12-07\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4200\"><a href=\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\" class=\"tribe-events-calendar-list__event-title-link\">SAWT OUT / Chloë Sobek</a><time datetime=\"2026-12-09\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4196\"><a href=\"https://pas-berlin.org/event/dissidents-lxxxviii/\" class=\"tribe-events-calendar-list__event-title-link\">DISSIDENTS LXXXVIII</a><time datetime=\"2026-12-10\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>"
+        },
+        {
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "5752737affee5f615ea831de7bcf06defac72bb8874e088897fc28b3b0fc1a79",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "{\"total\":3,\"total_pages\":1,\"events\":[{\"id\":4203,\"title\":\"Klub Demboh\",\"url\":\"https://pas-berlin.org/event/klub-demboh-17/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-08 19:30:00\",\"end_date\":\"2026-12-07 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1 OG<br>Doors 19:30, performance a bit later</p>\"},{\"id\":4200,\"title\":\"SAWT OUT / Chloë Sobek\",\"url\":\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-09 19:30:00\",\"end_date\":\"2026-12-09 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later.</p>\"},{\"id\":4196,\"title\":\"DISSIDENTS LXXXVIII\",\"url\":\"https://pas-berlin.org/event/dissidents-lxxxviii/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-10 19:30:00\",\"end_date\":\"2026-12-10 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later</p>\"}]}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-cross-source-date-mismatch",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/",
+            "https://pas-berlin.org/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "pas-feed-card-mismatch",
+              "message": "pas-feed-card-mismatch",
+              "evidence": [
+                {
+                  "sourceId": "source:pas-programme",
+                  "runId": "run:pas-cross-source-date-mismatch",
+                  "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+                  "captureHash": "5752737affee5f615ea831de7bcf06defac72bb8874e088897fc28b3b0fc1a79",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "pas-feed-card-mismatch",
+          "message": "pas-feed-card-mismatch",
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-cross-source-date-mismatch",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "5752737affee5f615ea831de7bcf06defac72bb8874e088897fc28b3b0fc1a79",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "explicit-offsite",
+    "input": {
+      "sourceId": "source:pas-programme",
+      "runId": "run:pas-explicit-offsite",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T20:01:17.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://pas-berlin.org/programme/list/",
+          "captureHash": "a5631167c177ed7424609577632fde3aed683af3ba8475179d06341a20b9aaf3",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "<script data-js=\"tribe-events-view-data\" type=\"application/json\">{\"events\":[4203,4200,4196],\"next_url\":\"\",\"slug\":\"list\",\"url\":\"https://pas-berlin.org/programme/list/\",\"url_event_date\":false}</script>\n<article class=\"tribe-events-calendar-list__event post-4203\"><a href=\"https://pas-berlin.org/event/klub-demboh-17/\" class=\"tribe-events-calendar-list__event-title-link\">Klub Demboh</a><time datetime=\"2026-12-07\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4200\"><a href=\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\" class=\"tribe-events-calendar-list__event-title-link\">SAWT OUT / Chloë Sobek</a><time datetime=\"2026-12-09\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>\n<article class=\"tribe-events-calendar-list__event post-4196\"><a href=\"https://pas-berlin.org/event/dissidents-lxxxviii/\" class=\"tribe-events-calendar-list__event-title-link\">DISSIDENTS LXXXVIII</a><time datetime=\"2026-12-10\" class=\"tribe-events-calendar-list__event-datetime\"></time></article>"
+        },
+        {
+          "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+          "captureHash": "12ab68fca3526c5f4f336e15a51f4afbb309a3870367b7e309b853f74b3fe8d6",
+          "contentType": "application/json; charset=UTF-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T20:01:17.000Z",
+          "body": "{\"total\":3,\"total_pages\":1,\"events\":[{\"id\":4203,\"title\":\"Klub Demboh\",\"url\":\"https://pas-berlin.org/event/klub-demboh-17/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-07 19:30:00\",\"end_date\":\"2026-12-07 23:00:00\",\"venue\":[],\"description\":\"<p>At Kallasch&amp;, Unionstr. 2</p>\"},{\"id\":4200,\"title\":\"SAWT OUT / Chloë Sobek\",\"url\":\"https://pas-berlin.org/event/sawt-out-chloe-sobek/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-09 19:30:00\",\"end_date\":\"2026-12-09 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later.</p>\"},{\"id\":4196,\"title\":\"DISSIDENTS LXXXVIII\",\"url\":\"https://pas-berlin.org/event/dissidents-lxxxviii/\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-10 19:30:00\",\"end_date\":\"2026-12-10 23:00:00\",\"venue\":[],\"description\":\"<p class=\\\"wp-block-paragraph\\\">Entrance in the courtyard, Aufgang II, 1OG<br>Doors 19:30, music a bit later</p>\"}]}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:pas-programme",
+      "adapterVersion": "pas-programme-v1",
+      "runId": "run:pas-explicit-offsite",
+      "startedAt": "2026-12-06T20:01:17.000Z",
+      "finishedAt": "2026-12-06T20:01:17.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://pas-berlin.org/programme/list/",
+            "https://pas-berlin.org/wp-json/tribe/events/v1/events"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "pas-unresolved-location:4203",
+              "message": "pas-unresolved-location:4203",
+              "evidence": [
+                {
+                  "sourceId": "source:pas-programme",
+                  "runId": "run:pas-explicit-offsite",
+                  "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+                  "captureHash": "12ab68fca3526c5f4f336e15a51f4afbb309a3870367b7e309b853f74b3fe8d6",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "pas-unresolved-location:4203",
+          "message": "pas-unresolved-location:4203",
+          "evidence": [
+            {
+              "sourceId": "source:pas-programme",
+              "runId": "run:pas-explicit-offsite",
+              "url": "https://pas-berlin.org/wp-json/tribe/events/v1/events",
+              "captureHash": "12ab68fca3526c5f4f336e15a51f4afbb309a3870367b7e309b853f74b3fe8d6",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]

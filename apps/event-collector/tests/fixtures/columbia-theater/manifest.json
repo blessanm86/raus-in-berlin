@@ -1,0 +1,92 @@
+{
+  "kind": "controlled-subset-inventory-from-original-required-field-projections",
+  "source": {
+    "url": "https://columbia-theater.de/",
+    "sha256": "bf86f7f563a24053902832c5088ae03d53983523475eee13201f41f7b081f98b",
+    "capturedAt": "2026-11-18T19:17:12.541402Z"
+  },
+  "description": "Original selected attributes, title/support/tour/date/status nodes and selected literal const events fields. Images/biographies/optional metadata omitted; synthetic enclosing document does not establish whole source coverage.",
+  "cases": [
+    {
+      "id": "27927",
+      "locator": "section.events a.item[data-id=\"27927\"] + const events id=27927",
+      "url": "https://columbia-theater.de/event/20261118-despised-icon-carnifex-suffocation/"
+    },
+    {
+      "id": "27814",
+      "locator": "section.events a.item[data-id=\"27814\"] + const events id=27814",
+      "url": "https://columbia-theater.de/event/20261119-bulgarian-cartrader/"
+    },
+    {
+      "id": "27576",
+      "locator": "section.events a.item[data-id=\"27576\"] + const events id=27576",
+      "url": "https://columbia-theater.de/event/20261120-nie-und-nimmer-2/"
+    },
+    {
+      "id": "X27721",
+      "locator": "section.events a.item[data-id=\"X27721\"] + const events id=X27721",
+      "url": "https://columbia-theater.de/event/20271009-skipinnish/"
+    },
+    {
+      "id": "X28126",
+      "locator": "section.events a.item[data-id=\"X28126\"] + const events id=X28126",
+      "url": "https://columbia-theater.de/event/20270331-nieve-ella/"
+    },
+    {
+      "id": "28044",
+      "locator": "section.events a.item[data-id=\"28044\"] + const events id=28044",
+      "url": "https://columbia-theater.de/event/20261202-nervy/"
+    },
+    {
+      "id": "28175",
+      "locator": "section.events a.item[data-id=\"28175\"] + const events id=28175",
+      "url": "https://columbia-theater.de/event/20261213-ballet-of-lights/"
+    },
+    {
+      "id": "28176",
+      "locator": "section.events a.item[data-id=\"28176\"] + const events id=28176",
+      "url": "https://columbia-theater.de/event/20261213-ballet-of-lights-2/"
+    },
+    {
+      "id": "27515",
+      "locator": "section.events a.item[data-id=\"27515\"] + const events id=27515",
+      "url": "https://columbia-theater.de/event/20261218-erdmoebel/"
+    },
+    {
+      "id": "28148",
+      "locator": "section.events a.item[data-id=\"28148\"] + const events id=28148",
+      "url": "https://columbia-theater.de/event/20270116-dice-actors-live-on-stage/"
+    },
+    {
+      "id": "27826",
+      "locator": "section.events a.item[data-id=\"27826\"] + const events id=27826",
+      "url": "https://columbia-theater.de/event/20270124-anais-2/"
+    },
+    {
+      "id": "28040",
+      "locator": "section.events a.item[data-id=\"28040\"] + const events id=28040",
+      "url": "https://columbia-theater.de/event/20270205-spite-emmure/"
+    },
+    {
+      "id": "28126",
+      "locator": "section.events a.item[data-id=\"28126\"] + const events id=28126",
+      "url": "https://columbia-theater.de/event/20270331-nieve-ella/"
+    },
+    {
+      "id": "27721",
+      "locator": "section.events a.item[data-id=\"27721\"] + const events id=27721",
+      "url": "https://columbia-theater.de/event/20271009-skipinnish/"
+    },
+    {
+      "id": "28356",
+      "locator": "section.events a.item[data-id=\"28356\"] + const events id=28356",
+      "url": "https://columbia-theater.de/event/20271212-senta/"
+    }
+  ],
+  "additionalPresentationProjection": {
+    "path": "native-presentation.json",
+    "bodySha256": "707439e8f4a97f0e8cdcfce1e2afccf1cb39abcd2299daea1083a569e6df6620",
+    "capturedAt": "2026-11-19T04:03:34.582Z",
+    "scope": "Original advocacy-only inline CSS and completeCDNtrailer; not a full native graph substitute"
+  }
+}

@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "provider": "Cassiopeia",
+  "capturedAtStart": "2026-10-25T05:41:38.094Z",
+  "capturedAtEnd": "2026-10-25T05:44:17.010Z",
+  "successfulFinalResponses": 54,
+  "physicalGETAttempts": 55,
+  "rawDirectory": ".local/event-collector/audit/cassiopeia-2026-10-25",
+  "requests": [
+    {
+      "url": "https://www.cassiopeia-berlin.de/",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "e0918bef811d7805ff777dd39fb7ffecae494f0db959c442873fcd444275691a",
+      "bytes": 40374,
+      "capturedAt": "2026-10-25T05:41:38.094Z",
+      "rawBody": "1792906898094-0.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/club",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/club",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "db07ba72457066d2b54a5c607ee305e788588e383b888b1304a79fdd50e623fc",
+      "bytes": 81686,
+      "capturedAt": "2026-10-25T05:41:38.784Z",
+      "rawBody": "1792906898784-1.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/club?f74de34a_page=2",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/club?f74de34a_page=2",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "a997b3165aa67b75de57f3ffc8cf76af2e8a6e2cea312ee351ffee05fb2e4f36",
+      "bytes": 81928,
+      "capturedAt": "2026-10-25T05:41:55.508Z",
+      "rawBody": "1792906915507-0.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/sommergarten",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/sommergarten",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "3d7f57759cadda965e9af8595b9d8f9b5c8e45655d9b135f9aedf9c0dc0b7f54",
+      "bytes": 110788,
+      "capturedAt": "2026-10-25T05:41:56.191Z",
+      "rawBody": "1792906916191-1.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/archiv",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/archiv",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "de2ed06ad4bb98b49f19d9e1aff1c20a949438c2c0d9f6024d893c5ae1ae9513",
+      "bytes": 164192,
+      "capturedAt": "2026-10-25T05:41:57.667Z",
+      "rawBody": "1792906917667-2.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/eventlocation",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/eventlocation",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "c41bf664b5cef5d0ae07e74aa89ec58824cc55ff1cba8a887b22d1f6dcc66419",
+      "bytes": 73323,
+      "capturedAt": "2026-10-25T05:41:58.368Z",
+      "rawBody": "1792906918367-3.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/club?f74de34a_page=3",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/club?f74de34a_page=3",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "caee6cdfaff657462b216eff9c5334282cf98e1c289b7fafc9f92faccae481c1",
+      "bytes": 81910,
+      "capturedAt": "2026-10-25T05:42:34.165Z",
+      "rawBody": "1792906954164-0.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/club?f74de34a_page=4",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/club?f74de34a_page=4",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "180632125b8ac77d3d4c4a359aa1e19e0c0a8bf45b88dd54e30ce6625b68fb3c",
+      "bytes": 82090,
+      "capturedAt": "2026-10-25T05:42:34.868Z",
+      "rawBody": "1792906954867-1.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/club?f74de34a_page=5",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/club?f74de34a_page=5",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "b6f20ac3e0d8c884808bc8527e4b4117a9f99a5dbb4c250707d277c9ccb0dc91",
+      "bytes": 81838,
+      "capturedAt": "2026-10-25T05:42:35.570Z",
+      "rawBody": "1792906955570-2.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/club?f74de34a_page=6",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/club?f74de34a_page=6",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "ca4864fd9e64cf5ca9f43d191baf81e93938be0547307fb4652c8f16946146e9",
+      "bytes": 71202,
+      "capturedAt": "2026-10-25T05:42:36.258Z",
+      "rawBody": "1792906956258-3.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/bambule-bln-111637350",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/bambule-bln-111637350",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "c15a652afbe6293489319e1f4b7ac6eeae4322918ab4969e12e142d2c84dac32",
+      "bytes": 50004,
+      "capturedAt": "2026-10-25T05:43:28.774Z",
+      "rawBody": "1792907008774-0.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/super-tuesday-111639813",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/super-tuesday-111639813",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "e5e9129c90542656629f60a46da0a8b493d4aa82de40035f334c1a858c2e3a6b",
+      "bytes": 49767,
+      "capturedAt": "2026-10-25T05:43:29.478Z",
+      "rawBody": "1792907009477-1.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/i-m-still-standing-party-111699695",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/i-m-still-standing-party-111699695",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "aff2100b7b22b0abbf1aedc326db81f746703b85041bf921a1bfad645e0bfad7",
+      "bytes": 50626,
+      "capturedAt": "2026-10-25T05:43:30.174Z",
+      "rawBody": "1792907010174-2.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/halloween-party-111637351",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/halloween-party-111637351",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "c494f5f6ff29bac9f747f1bce656688fc5340b5758e9a3fd645879a082fdf2ed",
+      "bytes": 50366,
+      "capturedAt": "2026-10-25T05:43:30.854Z",
+      "rawBody": "1792907010854-3.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/my-first-time-111631647",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/my-first-time-111631647",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "c50cd30b9ca08e5771a1d0007ef197a750d26c475def369743193aeec7d0cecb",
+      "bytes": 49633,
+      "capturedAt": "2026-10-25T05:43:31.539Z",
+      "rawBody": "1792907011538-4.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/eleine-111604299",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/eleine-111604299",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "280ba0647052d501a7f1686aa19ac9ed68b517f1f8539029f527f54ef7940cd3",
+      "bytes": 50244,
+      "capturedAt": "2026-10-25T05:43:32.240Z",
+      "rawBody": "1792907012239-5.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/i-can-t-stop-dancing-party-queer-icons-special-111637352",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/i-can-t-stop-dancing-party-queer-icons-special-111637352",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "fdcdc00cf21b823fe9b3b8ae9ef991355b6853745b325ef327d932aae3415183",
+      "bytes": 50373,
+      "capturedAt": "2026-10-25T05:43:32.936Z",
+      "rawBody": "1792907012935-6.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/dtb-maximum-rock-night-mit-nero-award-gewinner-2026-111632627",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/dtb-maximum-rock-night-mit-nero-award-gewinner-2026-111632627",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "8a94149edd86ec5e283f549a7a6d39e33ba8e0e59b3c7bdb973a41ccd8e27491",
+      "bytes": 50717,
+      "capturedAt": "2026-10-25T05:43:33.647Z",
+      "rawBody": "1792907013647-7.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/get-the-shot-111692378",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/get-the-shot-111692378",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "783256d0b15552ae33ef2070e40cdbbe7d626e2e411689fbfc9ec4986403ace5",
+      "bytes": 51462,
+      "capturedAt": "2026-10-25T05:43:34.370Z",
+      "rawBody": "1792907014369-8.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/horse-jumper-of-love-111669934",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/horse-jumper-of-love-111669934",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "5613d289e45156792153d714e85d25dfc38d129815a16026bfedb4c2a852baba",
+      "bytes": 49958,
+      "capturedAt": "2026-10-25T05:43:35.077Z",
+      "rawBody": "1792907015076-9.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/gvllow-111606114",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/gvllow-111606114",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "860de86b24ffb65917a9bb89b4b33a2105e8e287be73e8236b03b3591d50d20c",
+      "bytes": 50766,
+      "capturedAt": "2026-10-25T05:43:35.763Z",
+      "rawBody": "1792907015762-10.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/pako-peng-111665131",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/pako-peng-111665131",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "37d57bdba1c981ed661d683a3b535382f12157cecdfe34a63518cd8746766ca3",
+      "bytes": 50904,
+      "capturedAt": "2026-10-25T05:43:36.443Z",
+      "rawBody": "1792907016443-11.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/indie-club-berlin-111647971",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/indie-club-berlin-111647971",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "11a615d2eab803e712082b585d0224fe55213990933e01ed983ca316ec1fc275",
+      "bytes": 50210,
+      "capturedAt": "2026-10-25T05:43:37.122Z",
+      "rawBody": "1792907017122-12.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/violent-vera-111673470",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/violent-vera-111673470",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "200aa7aed87c3e8aa7de84c97b147ad1bb772f97f7fb94c88fe07c2d939fe946",
+      "bytes": 49677,
+      "capturedAt": "2026-10-25T05:43:37.808Z",
+      "rawBody": "1792907017808-13.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/earth-crisis-111634372",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/earth-crisis-111634372",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "ab0d0dc503db0f2711000cd9ba732a2573fd30b292cf78b403a08da613c7df4e",
+      "bytes": 50276,
+      "capturedAt": "2026-10-25T05:43:38.509Z",
+      "rawBody": "1792907018507-14.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/unzucht-111556748",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/unzucht-111556748",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "8f9117fba69a36e04018aaa0444a809bb364b64097711622aec72158df319aeb",
+      "bytes": 49379,
+      "capturedAt": "2026-10-25T05:43:39.209Z",
+      "rawBody": "1792907019207-15.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/chb-collective-fever-dream-111694249",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/chb-collective-fever-dream-111694249",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "da7f86b85e8e9d1b6e03c9286371e334508b5becf59a188f0faec521a441403c",
+      "bytes": 49826,
+      "capturedAt": "2026-10-25T05:43:39.901Z",
+      "rawBody": "1792907019901-16.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/efeu-111631507",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/efeu-111631507",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "153717b63b42b0ef4ea98fdaa16eaf3d1d9bceab79d4e9ed6b2121653dd69b16",
+      "bytes": 51156,
+      "capturedAt": "2026-10-25T05:43:40.584Z",
+      "rawBody": "1792907020584-17.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/sunami-111646754-50c75",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/sunami-111646754-50c75",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "8e45973017ade136a22ad4997428ea14ff824d0076513093f631bf2a22317006",
+      "bytes": 50087,
+      "capturedAt": "2026-10-25T05:43:41.276Z",
+      "rawBody": "1792907021276-18.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/modestep-111636925",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/modestep-111636925",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "b4d503e84165ad8690f8b577e91f4f3cfefec5aeb6009645edbb4dc7314e8a29",
+      "bytes": 51890,
+      "capturedAt": "2026-10-25T05:43:41.958Z",
+      "rawBody": "1792907021957-19.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/maximilian-86-111670837",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/maximilian-86-111670837",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "b7d564f6a1028b38274037e26377f5747a6e8c83727557994c18798d46a6b240",
+      "bytes": 49423,
+      "capturedAt": "2026-10-25T05:43:42.650Z",
+      "rawBody": "1792907022649-20.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/autumn-bash-2026-111591356",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/autumn-bash-2026-111591356",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "38395a03e4e8d982d44fb84a23b59786f83515c1b3617e8581e6ac5b0ed8cdec",
+      "bytes": 50048,
+      "capturedAt": "2026-10-25T05:43:43.339Z",
+      "rawBody": "1792907023339-21.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "f87935405fb6df9944e864a79ec1a3fe5a95817928452b054915cae05c4de8dc",
+      "bytes": 50585,
+      "capturedAt": "2026-10-25T05:43:44.027Z",
+      "rawBody": "1792907024027-22.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233-2e954",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233-2e954",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "a843c32296723628791ac4b38b921f4d291427f33a09f77a8aebec77c0cd6ab3",
+      "bytes": 50605,
+      "capturedAt": "2026-10-25T05:43:44.711Z",
+      "rawBody": "1792907024710-23.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/cold-years-111676616",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/cold-years-111676616",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "fb6226818a5defaa937910cda9d8689022a5de66f47a5950a5bbdb7561be1cb3",
+      "bytes": 50702,
+      "capturedAt": "2026-10-25T05:43:45.406Z",
+      "rawBody": "1792907025405-24.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/quizcarraldo-111688436",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/quizcarraldo-111688436",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "6826b225af4bc5536fd73eb82d306213049b1238516599d046edae302741af90",
+      "bytes": 50568,
+      "capturedAt": "2026-10-25T05:43:46.130Z",
+      "rawBody": "1792907026128-25.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/rising-insane-111560244",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/rising-insane-111560244",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "87e176be1ffb37486d47e07a0d64266c412244edc64778fe72c3eb0b83504207",
+      "bytes": 49499,
+      "capturedAt": "2026-10-25T05:43:46.833Z",
+      "rawBody": "1792907026833-26.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/empire-of-giants-jahresabschluss",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/empire-of-giants-jahresabschluss",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "bbf06fb5ebb94c682a7ec54e9422a0a471b94d6079897e98a6c424456cd0e0a4",
+      "bytes": 50445,
+      "capturedAt": "2026-10-25T05:43:47.520Z",
+      "rawBody": "1792907027519-27.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/senser-111674401",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/senser-111674401",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "1549edc1d3d5724d3e33a3581931b95ee9a6d325e699296bc78eb6ffb9d28886",
+      "bytes": 50189,
+      "capturedAt": "2026-10-25T05:43:48.221Z",
+      "rawBody": "1792907028221-28.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/spite-house-111660244",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/spite-house-111660244",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "589603686f99ca6498768fb1eff2ca7db71b703994012f1eb638bc1de05fbb4d",
+      "bytes": 51246,
+      "capturedAt": "2026-10-25T05:43:48.902Z",
+      "rawBody": "1792907028902-29.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/kontravoid-spike-hellis-nation-unrest-111682307",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/kontravoid-spike-hellis-nation-unrest-111682307",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "7be5bfd2b798154fad0f540065350d97d788c7ff4a3bdd4b6db8777258bfa6d0",
+      "bytes": 50958,
+      "capturedAt": "2026-10-25T05:43:49.595Z",
+      "rawBody": "1792907029594-30.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/a-night-of-beatbox-with-marvelin-111685129",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/a-night-of-beatbox-with-marvelin-111685129",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "fad510d753343170730f1007d0f718a9a228058932a8403141f7bb206aa4fb2e",
+      "bytes": 51144,
+      "capturedAt": "2026-10-25T05:43:50.303Z",
+      "rawBody": "1792907030303-31.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/irrenhouse-by-nina-111637373",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/irrenhouse-by-nina-111637373",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "db85b20513cd6ad9c9dfee01c6417a3b1f471b3b4e2f37e51c5ab10d638fd24e",
+      "bytes": 53139,
+      "capturedAt": "2026-10-25T05:43:51.003Z",
+      "rawBody": "1792907031002-32.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/blacktoothed-111656473",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/blacktoothed-111656473",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "7cb312f554b2c23853799d1515edc7c6ea3259abdf4a60c21b4b2c45e17392fe",
+      "bytes": 51579,
+      "capturedAt": "2026-10-25T05:43:51.717Z",
+      "rawBody": "1792907031715-33.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/bsk-111651972",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/bsk-111651972",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "e981711cda7ea78fe380933b3a255e006b84823c0b70316ff80823b24d11bf3f",
+      "bytes": 50389,
+      "capturedAt": "2026-10-25T05:43:52.437Z",
+      "rawBody": "1792907032437-34.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/matze-rossi-band-111664365",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/matze-rossi-band-111664365",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "26f6c8d52bb860714df67540244e03b236c30888c911b766cd77a1fb0d73a984",
+      "bytes": 50248,
+      "capturedAt": "2026-10-25T05:43:53.153Z",
+      "rawBody": "1792907033152-35.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/union-1850-lupus-lucky-l-111651509",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/union-1850-lupus-lucky-l-111651509",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "33c3317db5166b8703a045a2f7eba0a478f113270a99ccb0acbb42272eac343f",
+      "bytes": 51219,
+      "capturedAt": "2026-10-25T05:43:53.863Z",
+      "rawBody": "1792907033863-36.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/dead-butterflies-111664555",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/dead-butterflies-111664555",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "57b7206407f1677fe7150bbd9808a30f6ed15db4ee516b58b340cc8111e09c89",
+      "bytes": 50691,
+      "capturedAt": "2026-10-25T05:43:54.555Z",
+      "rawBody": "1792907034555-37.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/accvused-111698417",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/accvused-111698417",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "efafa7f0ac4537357b92bc9e4cbc75b2483739aea934e3adc7fb1e6a6189c268",
+      "bytes": 51311,
+      "capturedAt": "2026-10-25T05:43:55.251Z",
+      "rawBody": "1792907035248-38.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/twocolors-111662355",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/twocolors-111662355",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "f6e3b75fd4f0dd3bda300f54e8c76462025a65a60382ea8252ace5230b0fb50a",
+      "bytes": 50010,
+      "capturedAt": "2026-10-25T05:43:55.971Z",
+      "rawBody": "1792907035970-39.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/the-good-the-bad-and-the-zugly-111644102",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/the-good-the-bad-and-the-zugly-111644102",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "7199342ab9e63065cf4e42f79196107513e21ab567fd3af7cc67391af9c7c45c",
+      "bytes": 49762,
+      "capturedAt": "2026-10-25T05:43:56.685Z",
+      "rawBody": "1792907036684-40.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/haggefugg-111656484",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/haggefugg-111656484",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "8fd60b97f4a64bdd559805668fcbc7298c2c4715dffc9054d2fb066c27aeb196",
+      "bytes": 50200,
+      "capturedAt": "2026-10-25T05:43:57.398Z",
+      "rawBody": "1792907037397-41.body"
+    },
+    {
+      "url": "https://www.cassiopeia-berlin.de/event/klangstabil-bakterielle-infektion-111686985",
+      "requestedUrl": "https://www.cassiopeia-berlin.de/event/klangstabil-bakterielle-infektion-111686985",
+      "attempts": 1,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "sha256": "b9d7718ddcb2557984197f75920609b23de8088bed03fbbbb49f7b242fa51205",
+      "bytes": 52502,
+      "capturedAt": "2026-10-25T05:43:58.110Z",
+      "rawBody": "1792907038109-42.body"
+    },
+    {
+      "url": "https://eisstockschiessen.cassiopeia-berlin.de/",
+      "requestedUrl": "http://eisstockschiessen.cassiopeia-berlin.de/",
+      "attempts": 2,
+      "status": 200,
+      "contentType": "text/html",
+      "sha256": "8e688993466a30bbad2b43263eb57deb87a0d9689102559594c54ce593d28b8a",
+      "bytes": 246988,
+      "capturedAt": "2026-10-25T05:44:17.010Z",
+      "rawBody": "1792907057010-0.body"
+    }
+  ],
+  "limits": {
+    "plannedTotalGETAttemptCap": 60,
+    "maxTransportRequestsPerBatch": 60,
+    "concurrency": 1,
+    "spacingMs": 650,
+    "maxBytesPerResponse": 4000000,
+    "requestTimeoutMs": 20000,
+    "perBatchRunTimeoutMs": 180000,
+    "batches": 5
+  },
+  "fixtureSHA256": {
+    "inventory.json": "300a9b5b76fad71bb332faa689f0124c5f8c3e68bab3c0c67fb03efe9c9e26f7",
+    "examples.json": "85df9c69353a7da7af103b23c5ecffc6dd9ba9bf65d695d9712f0ccd7d44716d",
+    "historical-relocation.json": "0a190195e68f013c722be863faa514ab023c85b9ce5b5bb4972d1161a1a9e8c0"
+  },
+  "historical": [
+    {
+      "path": "agent-research/benchmark/fixtures/cassiopeia/grandmas-house.html",
+      "sha256": "d7cd60fba8f391cf02aa19f8ebe65969f3e864926de7e30a9529b15898648816",
+      "kind": "archived-official"
+    },
+    {
+      "path": "agent-research/benchmark/fixtures/cassiopeia/acres.html",
+      "sha256": "86d4553cbf8b401526a75b3f61d77144970bda0cb5899d38a2753b8f5a2d20eb",
+      "kind": "archived-official"
+    },
+    {
+      "path": "agent-research/benchmark/fixtures/cassiopeia/heldout-acres-duplicate.html",
+      "sha256": "2a81f11ba863c8eadba2d58208eccc29d36550af5fb903e5c7c9395326ed2b3f",
+      "kind": "archived-official"
+    },
+    {
+      "path": "agent-research/benchmark/fixtures/expanded/cassiopeia/visible-status-and-hidden-flags.html",
+      "sha256": "6b01dfa31781df2845db697cb870d6c43c43b5baa8d583409d192c3495bb7af5",
+      "kind": "synthetic-regression"
+    }
+  ]
+}

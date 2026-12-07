@@ -1,0 +1,829 @@
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import {
+  collect,
+  CollectRequestSchema,
+} from '../../apps/event-collector/dist/collector/collect.js';
+import { defaultServices } from '../../apps/event-collector/dist/cli/config.js';
+import { GeneratedTransitionIsolationError } from '../../apps/event-collector/dist/maintenance/hosted-transition.js';
+import {
+  telemetryFromEnvironment,
+  createOtlpSession,
+} from '../../apps/event-collector/dist/observability/otlp.js';
+import { withCliTelemetry } from '../../apps/event-collector/dist/observability/cli-lifecycle.js';
+import { emitSignal } from '../../apps/event-collector/dist/observability/signals.js';
+import { eventRowCounts } from '../../apps/event-collector/dist/parsing/event-rows.js';
+import { exportPublicSnapshot } from '../../apps/event-collector/dist/snapshot/export.js';
+import { readDetailedCollection } from '../../apps/event-collector/dist/collector/report.js';
+import { PublicSnapshotSchema } from '../../packages/events/dist/index.js';
+import catalog from '../../apps/event-collector/dist/generated-venues/catalog.json' with { type: 'json' };
+import {
+  parseCheckpointMaster,
+  validateMaster as validateCheckpointMaster,
+} from '../checkpoints/cli.mjs';
+import { additiveRegistryChange } from '../checkpoints/registry-delta.mjs';
+import { privateBlobStore } from '../checkpoints/vercel.mjs';
+import {
+  CheckpointUnknownMetadata,
+  checkpointFileLimit,
+  sha256,
+  venueHealthPath,
+} from '../checkpoints/store.mjs';
+import {
+  readLatestObjects,
+  restoreObjectPaths,
+  saveObjectCheckpoint,
+  TransferBudget,
+} from '../checkpoints/objects.mjs';
+import { collectObjectGarbage } from '../checkpoints/object-gc.mjs';
+import { writeTransferFailure } from './transfer-receipt.mjs';
+import { operationReportPaths, reportPath, berlinDate } from './object-paths.mjs';
+import { retainOperationalState } from './retention-state.mjs';
+import { pruneMaster } from '../../apps/event-collector/dist/storage/retention.js';
+import { stableJson, summarizeRun } from '../../apps/event-collector/dist/storage/master.js';
+import {
+  appendVenueHealth,
+  VenueHealthHistorySchema,
+  venueHealthMarkdown,
+  venueHealthRun,
+} from '../../apps/event-collector/dist/storage/venue-health.js';
+import { composePublication, complete } from './publication.mjs';
+import {
+  committedPublication,
+  guardPublication,
+  PublicationGuardFailed,
+  publishBlob,
+  readBlobPublication,
+  readPublicationPointer,
+  withBlobReadRetries,
+} from './blob-publication.mjs';
+import { latestCollectionRun } from './source-run.mjs';
+import {
+  compareFieldPresence,
+  criticalLossProjection,
+  eventRowsMarkdown,
+  incidentSummary,
+  safeDiagnosticCodes,
+  sourceDiagnostics,
+} from './diagnostics.mjs';
+import { writeFailureDossiers } from './failure-dossiers.mjs';
+
+const unknownMetadata = 'master-unknown-metadata';
+const isolationFailure = 'generated-transition-isolation-failed';
+
+export async function collectionRequest(env, registry, readEvent = readFile) {
+  const mode = env.COLLECTION_MODE || 'collect-and-publish';
+  const venueId = env.COLLECTION_VENUE || '';
+  if (!['collect-and-publish', 'verify-state'].includes(mode)) throw Error('Invalid mode');
+  if (mode !== 'collect-and-publish' && venueId)
+    throw Error('Venue selection requires collection mode');
+  const providers = registry.providers.filter((p) => p.venueId === venueId);
+  if (venueId && !providers.some((p) => p.state === 'enabled'))
+    throw Error('Unknown or disabled venue ID');
+  const request = { venueIds: venueId ? [venueId] : [] };
+  if (env.GITHUB_EVENT_NAME !== 'workflow_dispatch') {
+    if (env.COLLECTION_TRANSIENT_RETRY_FOR) throw Error('Invalid transient retry scope');
+    return request;
+  }
+
+  // Read the runner-owned payload, not an Actions env expression or argv: the
+  // Actions step header would print arbitrary dispatch text in an env block.
+  let inputs;
+  try {
+    inputs = JSON.parse(await readEvent(env.GITHUB_EVENT_PATH, 'utf8')).inputs;
+    if (!inputs || typeof inputs !== 'object' || Array.isArray(inputs)) throw Error();
+  } catch {
+    throw Error('Invalid dispatch payload');
+  }
+  const { baseline_fingerprint: fingerprint = '', baseline_note: note = '' } = inputs;
+  const retryFor = env.COLLECTION_TRANSIENT_RETRY_FOR || '';
+  if (retryFor || inputs.transient_retry_for) {
+    if (
+      !retryFor ||
+      inputs.transient_retry_for !== retryFor ||
+      env.GITHUB_RUN_ATTEMPT !== '1' ||
+      env.GITHUB_ACTOR !== 'github-actions[bot]' ||
+      env.GITHUB_REF !== 'refs/heads/main' ||
+      mode !== 'collect-and-publish' ||
+      inputs.mode !== mode ||
+      !venueId ||
+      inputs.venue !== venueId ||
+      providers.length !== 1 ||
+      providers[0].id !== retryFor ||
+      providers[0].state !== 'enabled' ||
+      !registry.venues.some((v) => v.id === venueId && v.state === 'enabled') ||
+      inputs.defer_publication !== 'false' ||
+      fingerprint !== '' ||
+      note !== ''
+    )
+      throw Error('Invalid transient retry scope');
+    return request;
+  }
+  if (fingerprint === '' && note === '') return request;
+  if (
+    env.GITHUB_REF !== 'refs/heads/main' ||
+    mode !== 'collect-and-publish' ||
+    inputs.mode !== mode ||
+    !venueId ||
+    inputs.venue !== venueId ||
+    providers.length !== 1 ||
+    !registry.venues.some((v) => v.id === venueId && v.state === 'enabled')
+  )
+    throw Error('Invalid baseline approval scope');
+  const parsed = CollectRequestSchema.safeParse({
+    ...request,
+    baselineApproval: { providerId: providers[0].id, fingerprint, note },
+  });
+  if (!parsed.success) throw Error('Invalid baseline approval inputs');
+  return parsed.data;
+}
+
+async function writeIncidentSummary(temp, summary) {
+  const incidentDir = join(resolve(temp), 'collection-incidents');
+  await mkdir(incidentDir, { mode: 0o700 });
+  await writeFile(join(incidentDir, 'summary.json'), JSON.stringify(summary), { mode: 0o600 });
+}
+
+let failureContext;
+function isolationStop(phase) {
+  failureContext.failureCode = isolationFailure;
+  failureContext.isolationFailure = { code: isolationFailure, phase };
+  failureContext.storageOrPublication = false;
+  return Error(`${isolationFailure}: ${phase}`);
+}
+
+export async function runCollection({
+  loadServices = defaultServices,
+  createStore = privateBlobStore,
+} = {}) {
+  // Opt-in OTLP export (WGB_TELEMETRY_ENABLED=true); absent/false keeps telemetry off.
+  // Snapshot before any other work, as the CLI does. Only fixed diagnostic codes reach stderr.
+  const telemetryConfiguration = telemetryFromEnvironment(process.env);
+  const mode = process.env.COLLECTION_MODE || 'collect-and-publish';
+  const venueId = process.env.COLLECTION_VENUE || '';
+  const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const temp = process.env.RUNNER_TEMP;
+  if (!temp) throw Error('Expected isolated Actions runner');
+  const root = join(resolve(temp), 'collector-state');
+  const output = join(resolve(temp), 'publication');
+  const budget = new TransferBudget((mode === 'collect-and-publish' ? 64 : 32) * 1024 ** 2);
+  // Loading services may stop at the pinned Docker image inspection before restore.
+  failureContext = { output, mode, sourceCommit, budget, storageOrPublication: false };
+  let services;
+  try {
+    services = await loadServices();
+  } catch (error) {
+    if (error instanceof GeneratedTransitionIsolationError) throw isolationStop(error.phase);
+    throw error;
+  }
+  const validateMaster = (bytes, options) =>
+    validateCheckpointMaster(bytes, { ...options, registry: services.registry });
+  const request = await collectionRequest(process.env, services.registry);
+  failureContext.storageOrPublication = true;
+  const masterPath = join(root, 'data/master.json');
+  // Keep the same owned session through checkpoint restore, publication and failure accounting.
+  // No signal subscription: cancellation must not start another checkpoint write.
+  const productionCi =
+    process.env.GITHUB_ACTIONS === 'true' &&
+    process.env.GITHUB_REF === 'refs/heads/main' &&
+    ['schedule', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)
+      ? {
+          gitSha: process.env.GITHUB_SHA,
+          runId: process.env.GITHUB_RUN_ID,
+          attempt: process.env.GITHUB_RUN_ATTEMPT,
+        }
+      : undefined;
+  return withCliTelemetry(
+    {
+      // Explicit allowlist: no optional paid classification or repair capabilities.
+      services: {
+        registry: services.registry,
+        adapters: services.adapters,
+        clock: services.clock,
+        providerRuntimeFailures: services.providerRuntimeFailures,
+        paths: {
+          masterPath,
+          reportDirectory: join(root, 'data/runs'),
+          captureDirectory: join(root, '.local/event-collector/captures'),
+          ledgerDirectory: join(root, '.local/event-collector/budget-ledgers'),
+        },
+      },
+      create: (providerIds) =>
+        createOtlpSession(telemetryConfiguration, providerIds, process.env, productionCi),
+      stderr: (text) => process.stderr.write(text),
+    },
+    async (telemetryServices) => {
+      let outcome = 'failed';
+      try {
+        const code = await runCheckpointedCollection({
+          services,
+          telemetryServices,
+          createStore,
+          validateMaster,
+          request,
+          mode,
+          venueId,
+          sourceCommit,
+          temp,
+          root,
+          output,
+          budget,
+          masterPath,
+        });
+        if (!code) outcome = 'success';
+        return code;
+      } finally {
+        const { cacheHits, cacheBytes, blobBytes } = budget.summary();
+        emitSignal(
+          telemetryServices.telemetry,
+          { stage: 'checkpoint-transfer' },
+          { outcome },
+          {
+            cacheHits,
+            cacheBytes,
+            blobBytes,
+          },
+        );
+      }
+    },
+  );
+}
+
+async function runCheckpointedCollection({
+  services,
+  telemetryServices,
+  createStore,
+  validateMaster,
+  request,
+  mode,
+  venueId,
+  sourceCommit,
+  temp,
+  root,
+  output,
+  budget,
+  masterPath,
+}) {
+  process.env.VERCEL_BLOB_RETRIES = '0';
+  const store = withBlobReadRetries(createStore());
+  const operationNow = services.clock();
+  let base = await readLatestObjects(store, { budget });
+  if (!base)
+    throw Error('Reviewed v2 storage migration required; no legacy archive restore attempted');
+  const hasHistory =
+    mode === 'collect-and-publish' && base.manifest.files.some((f) => f.path === venueHealthPath);
+  let master, registryAdoption, adoptedBytes;
+  await restoreObjectPaths({
+    store,
+    root,
+    latest: base,
+    paths: ['data/master.json', ...(hasHistory ? [venueHealthPath] : [])],
+    validateMaster: async (bytes) => {
+      master = await parseCheckpointMaster(bytes);
+      if (stableJson(master.registry) === stableJson(services.registry)) return;
+      if (mode === 'collect-and-publish') {
+        // Hosted code comes from admitted main. defaultServices authenticates the
+        // installed graph against this same catalog before opening the store.
+        registryAdoption = additiveRegistryChange(
+          master.registry,
+          services.registry,
+          new Set(
+            catalog.filter((entry) => entry.active === true).map((entry) => entry.providerId),
+          ),
+        );
+      }
+      if (!registryAdoption) return validateMaster(bytes); // Existing registry mismatch error.
+      const current = await parseCheckpointMaster(bytes, { writable: true });
+      const registry = services.registry;
+      adoptedBytes = Buffer.from(
+        stableJson({
+          ...current,
+          revision: current.revision + 1,
+          registry,
+          venues: registry.venues,
+          locations: registry.locations,
+        }),
+      );
+      await validateMaster(adoptedBytes, { writable: true });
+    },
+    budget,
+  });
+  let checkpoint = base;
+  const reports = [
+    ...new Set([
+      ...operationReportPaths(master, { mode, now: operationNow, venueId }),
+      ...(mode === 'collect-and-publish'
+        ? pruneMaster(master, operationNow)
+            .dependencies.requiredReportRunIds.map(reportPath)
+            .filter((path) => base.manifest.files.some((f) => f.path === path))
+        : []),
+    ]),
+  ];
+  if (reports.length)
+    await restoreObjectPaths({
+      store,
+      root,
+      latest: base,
+      paths: reports,
+      validateMaster,
+      budget,
+      createRoot: false,
+    });
+  let result, garbageCollection;
+  async function collectGarbage(latest, minimumBytes) {
+    const receipt = await collectObjectGarbage({ store, latest, budget, minimumBytes });
+    if (!receipt) return false;
+    garbageCollection ??= { deletedObjects: 0, deletedBytes: 0 };
+    garbageCollection.deletedObjects += receipt.deletedKeys.length;
+    garbageCollection.deletedBytes += receipt.deletedBytes;
+    return true;
+  }
+  // Enabled only after reviewed migration and bounded-retention activation.
+  const reclaimHeadroom =
+    process.env.STORAGE_RETENTION_ACTIVE === 'true' ? collectGarbage : undefined;
+  if (mode === 'collect-and-publish') {
+    const exitCode = await collectAndCheckpoint();
+    if (exitCode !== undefined) return exitCode;
+  }
+  async function collectAndCheckpoint() {
+    if (registryAdoption) {
+      await writeFile(masterPath, adoptedBytes, { mode: 0o600 });
+      const adopted = await saveObjectCheckpoint({
+        store,
+        root,
+        base,
+        sourceCommit,
+        validateMaster,
+        budget,
+        reclaimHeadroom,
+      });
+      failureContext.registryAdoption = registryAdoption;
+      console.log('Registry adopted:', JSON.stringify(registryAdoption));
+      try {
+        telemetryServices.telemetry?.recordRegistryAdoption?.(registryAdoption);
+      } catch {
+        // Observer failure does not affect the committed checkpoint.
+      }
+      base = await readLatestObjects(store, { budget });
+      if (base?.pointer.manifest.sha256 !== adopted.pointer.manifest.sha256)
+        throw Error('Checkpoint changed after registry adoption');
+    }
+    const historyPath = join(root, venueHealthPath);
+    const priorHistory = hasHistory
+      ? VenueHealthHistorySchema.parse(JSON.parse(await readFile(historyPath, 'utf8')))
+      : { schemaVersion: 1, runs: [] };
+    if (
+      !request.venueIds.length &&
+      process.env.GITHUB_ACTIONS === 'true' &&
+      process.env.GITHUB_JOB === 'collect' &&
+      process.env.GITHUB_REF === 'refs/heads/main' &&
+      process.env.GITHUB_RUN_ATTEMPT === '1' &&
+      (process.env.COLLECTION_WEEKLY === 'true' ||
+        (process.env.GITHUB_EVENT_NAME === 'schedule' &&
+          process.env.COLLECTION_SCHEDULE === '0 8 * * 0'))
+    ) {
+      try {
+        telemetryServices.telemetry?.recordWeeklyStart?.();
+      } catch {
+        // An observer failure cannot prevent collection.
+      }
+    }
+    failureContext.storageOrPublication = false;
+    result = await collect(
+      {
+        ...request,
+        from: berlinDate(operationNow),
+        sourceMaxRequests: 12000,
+        sourceRunTimeoutMs: 900000,
+      },
+      telemetryServices,
+    );
+    // A strict writer can refuse the restored master before collection performs any I/O.
+    if (result.diagnostics.some((diagnostic) => diagnostic.code === unknownMetadata))
+      failureContext.failureCode = unknownMetadata;
+    const isolationDiagnostic = result.diagnostics.find(({ code }) => code === isolationFailure);
+    if (isolationDiagnostic) throw isolationStop(isolationDiagnostic.isolationPhase);
+    const refusal = 'baseline-approval-not-applied';
+    if (
+      request.baselineApproval &&
+      result.diagnostics.some((diagnostic) => diagnostic.code === refusal)
+    ) {
+      console.error(
+        `${refusal}: Baseline approval refused. ${registryAdoption ? 'No collection checkpoint or public snapshot written.' : 'Checkpoint and public snapshot unchanged.'}`,
+      );
+      if (process.env.GITHUB_OUTPUT)
+        await writeFile(process.env.GITHUB_OUTPUT, `publish=false\nfailure-code=${refusal}\n`, {
+          flag: 'a',
+        });
+      const fingerprint = result.replacementBaselineFingerprint;
+      if (fingerprint) {
+        try {
+          await writeIncidentSummary(temp, {
+            schemaVersion: 1,
+            baselineApprovalRefusal: {
+              providerId: request.baselineApproval.providerId,
+              venueId,
+              fingerprint,
+            },
+          });
+        } catch {
+          console.error('incident-summary-write-failed');
+        }
+      }
+      if (registryAdoption) await writeTransferFailure(failureContext);
+      return 1;
+    }
+    if (
+      !result.committed ||
+      result.commitOutcome !== 'committed' ||
+      !result.master ||
+      !result.collection ||
+      result.exitCode === 1
+    )
+      throw Error('Collector commit not proven; public snapshot preserved');
+    // Persist first, including a committed all-source failure report. Publication
+    // below remains a distinct operation and cannot undo cloud evidence.
+    failureContext.storageOrPublication = true;
+    const currentHealth = venueHealthRun(result.collection, result.sourceRedirects);
+    const history = appendVenueHealth(
+      priorHistory,
+      currentHealth,
+      result.master.registry,
+      checkpointFileLimit(venueHealthPath),
+    );
+    await writeFile(historyPath, JSON.stringify(history) + '\n', { mode: 0o600 });
+    const retained = await retainOperationalState({
+      root,
+      master: result.master,
+      now: services.clock(),
+      priorPaths: base.manifest.files.map((f) => f.path),
+      restoreMissing: (paths) =>
+        restoreObjectPaths({
+          store,
+          root,
+          latest: base,
+          paths,
+          validateMaster,
+          budget,
+          createRoot: false,
+        }),
+    });
+    result.retention = {
+      removedEvents: retained.summary.removed.occurrenceIds.length,
+      unknownDates: retained.summary.retainedUnknownOccurrenceIds.length,
+      expiredDependencies: retained.summary.retainedExpiredDependencyIds.length,
+      compactedRevisions: retained.summary.compactedRevisionCount,
+    };
+    const saved = await saveObjectCheckpoint({
+      store,
+      root,
+      base,
+      sourceCommit,
+      validateMaster,
+      removePaths: retained.removePaths,
+      budget,
+      reclaimHeadroom,
+    });
+    checkpoint = { ...saved };
+    master = retained.master;
+    const { drops, deltas } = compareFieldPresence(currentHealth, priorHistory.runs);
+    try {
+      telemetryServices.telemetry?.recordVenueHealth?.(
+        currentHealth,
+        priorHistory.runs,
+        new Map(
+          result.collection.results.map((p) => {
+            const { listed, dropped } = eventRowCounts(p.sources);
+            return [
+              p.providerId,
+              {
+                // No rows from a rejected provider is not proof that zero rows were dropped.
+                droppedRows: listed || p.disposition === 'accepted' ? dropped.length : undefined,
+                presenceDeltas: deltas.get(p.providerId),
+              },
+            ];
+          }),
+        ),
+      );
+    } catch {
+      // A telemetry observer cannot prevent checkpointing or publication.
+    }
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      try {
+        await writeFile(
+          process.env.GITHUB_STEP_SUMMARY,
+          eventRowsMarkdown(result.collection, services.registry) + venueHealthMarkdown(history),
+          { flag: 'a' },
+        );
+      } catch {
+        console.error('venue-health-summary-write-failed');
+      }
+    }
+    try {
+      if (reclaimHeadroom) await collectGarbage(await readLatestObjects(store, { budget }));
+    } finally {
+      if (
+        process.env.GITHUB_REF === 'refs/heads/main' &&
+        ['schedule', 'workflow_dispatch'].includes(process.env.GITHUB_EVENT_NAME)
+      ) {
+        let dossierKeys;
+        if (process.env.COLLECTION_PRIVATE_DOSSIERS === 'true') {
+          try {
+            dossierKeys = await writeFailureDossiers({
+              root,
+              directory: join(resolve(temp), 'collection-dossiers'),
+              collection: result.collection,
+              history,
+              master,
+              checkpoint,
+              store,
+              budget,
+              validateMaster,
+              failedRequests: result.failedRequests,
+            });
+          } catch {
+            console.error('failure-dossier-write-failed');
+            emitSignal(
+              telemetryServices.telemetry,
+              { stage: 'report', runId: result.runId },
+              { outcome: 'failed', error: 'storage', code: 'failure-dossier-write-failed' },
+              { failureDossierWriteFailures: 1 },
+            );
+          }
+        }
+        try {
+          await writeIncidentSummary(
+            temp,
+            incidentSummary(
+              result.collection,
+              services.registry,
+              dossierKeys,
+              drops,
+              undefined,
+              result.failedRequests,
+            ),
+          );
+        } catch {
+          console.error('incident-summary-write-failed');
+        }
+      }
+    }
+  }
+  const run = latestCollectionRun(master);
+  const summary = {
+    schemaVersion: 1,
+    mode,
+    sourceCommit,
+    checkpointId: checkpoint.manifest.checkpointId,
+    checkpointSequence: checkpoint.manifest.sequence,
+    checkpoint: checkpoint.pointer.manifest,
+    masterRevision: master.revision,
+    masterSha256: sha256(await readFile(masterPath)),
+    runId: run?.runId ?? null,
+    paidModelCalls: 0,
+    ...(registryAdoption ? { registryAdoption } : {}),
+    ...(result?.retention ? { retention: result.retention } : {}),
+    ...(garbageCollection ? { garbageCollection } : {}),
+    ...(result
+      ? {
+          checkpointAddedBytes: checkpoint.addedBytes,
+          collection: result.summary,
+          failedProviders: result.collection.results
+            .filter((p) => p.disposition !== 'accepted')
+            .map((p) => ({ providerId: p.providerId, codes: safeDiagnosticCodes(p.reasons) })),
+        }
+      : {}),
+  };
+  await mkdir(output, { mode: 0o700 });
+  async function finish(status) {
+    // Scheduled collection only, after checkpoint save and outside public provenance.
+    if (
+      result &&
+      !venueId &&
+      process.env.GITHUB_REF === 'refs/heads/main' &&
+      (process.env.GITHUB_EVENT_NAME === 'schedule' || process.env.COLLECTION_WEEKLY === 'true')
+    ) {
+      summary.scalarUpcomingCountReferences = (master.upcomingCountReferences ?? []).filter(
+        (ref) => typeof ref.counts === 'number',
+      ).length;
+    }
+    summary.status = status;
+    summary.transfer = budget.summary();
+    await writeFile(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', {
+      mode: 0o600,
+    });
+    console.log(JSON.stringify(summary));
+    if (process.env.GITHUB_STEP_SUMMARY)
+      await writeFile(
+        process.env.GITHUB_STEP_SUMMARY,
+        `### Collector: ${status}\n\n\`\`\`json\n${JSON.stringify(summary, null, 2)}\n\`\`\`\n`,
+        { flag: 'a' },
+      );
+    if (process.env.GITHUB_OUTPUT)
+      await writeFile(process.env.GITHUB_OUTPUT, `publish=${status === 'candidate'}\n`, {
+        flag: 'a',
+      });
+  }
+  if (mode === 'verify-state') {
+    if (run) {
+      const collection = await readDetailedCollection(join(root, 'data/runs'), run.runId);
+      const bytes = await readFile(join(root, 'data/runs', sha256(run.runId) + '.json'));
+      summary.lastCollectionDiagnostics = {
+        reportSha256: sha256(bytes),
+        ...sourceDiagnostics(collection),
+      };
+      const comparisons = [];
+      for (const provider of collection.results.filter((p) => p.disposition !== 'accepted'))
+        for (const source of provider.sources) {
+          if (!source.diagnostics.some((d) => d.code === 'critical-field-loss-review')) continue;
+          const priorRun = [...master.runs]
+            .reverse()
+            .find(
+              (r) =>
+                r.runId !== collection.runId &&
+                r.results.some(
+                  (p) =>
+                    p.providerId === provider.providerId &&
+                    p.disposition === 'accepted' &&
+                    p.sources.some(
+                      (s) =>
+                        s.sourceId === source.sourceId &&
+                        stableJson(s.requestedScope) === stableJson(source.requestedScope),
+                    ),
+                ),
+            );
+          if (!priorRun) throw Error('Missing scoped diagnostic baseline');
+          const priorCollection = await readDetailedCollection(
+            join(root, 'data/runs'),
+            priorRun.runId,
+          );
+          if (stableJson(summarizeRun(priorCollection)) !== stableJson(priorRun))
+            throw Error('Diagnostic baseline summary mismatch');
+          const baseline = priorCollection.results
+            .find((p) => p.providerId === provider.providerId && p.disposition === 'accepted')
+            ?.sources.find(
+              (s) =>
+                s.sourceId === source.sourceId &&
+                stableJson(s.requestedScope) === stableJson(source.requestedScope),
+            );
+          if (!baseline || baseline.adapterVersion !== source.adapterVersion)
+            throw Error('Diagnostic baseline version mismatch');
+          const priorBytes = await readFile(
+            join(root, 'data/runs', sha256(priorRun.runId) + '.json'),
+          );
+          comparisons.push({
+            sourceId: source.sourceId,
+            baselineReportSha256: sha256(priorBytes),
+            ...criticalLossProjection(source, baseline),
+          });
+        }
+      summary.lastCollectionDiagnostics.criticalFieldComparisons = comparisons;
+    }
+    return finish('verified');
+  }
+  const retryFor = process.env.COLLECTION_TRANSIENT_RETRY_FOR;
+  if (
+    retryFor &&
+    (!run ||
+      run.runId !== result.runId ||
+      run.results.length !== 1 ||
+      run.results[0].providerId !== retryFor)
+  ) {
+    throw Error('Checkpointed retry result does not match the requested provider');
+  }
+  // Only an accepted, authenticated scoped retry may publish the full master.
+  // Ad hoc venue runs, approvals and old checkpoints are not publications.
+  if (
+    (venueId && (!retryFor || run.results[0].disposition !== 'accepted')) ||
+    process.env.COLLECTION_DEFER_PUBLICATION === 'true'
+  )
+    return finish('publication-not-required');
+  if (run?.runId !== result.runId) throw Error('Publication requires the current committed run');
+  if (!run.results.some((p) => p.disposition === 'accepted')) throw new PublicationGuardFailed();
+  const now = new Date().toISOString();
+  const pointer = await readPublicationPointer(store);
+  const baseline = pointer ? null : await committedPublication();
+  const priorBytes = pointer ? (await readBlobPublication(store, pointer)).bytes : baseline.bytes;
+  const previous = PublicSnapshotSchema.parse(JSON.parse(priorBytes));
+  let fresh, snapshot, retained;
+  try {
+    fresh = exportPublicSnapshot(master, { now });
+    ({ snapshot, retained } = composePublication({
+      fresh,
+      previous,
+      collectedAt: run.finishedAt,
+      now,
+    }));
+  } catch (error) {
+    if (error?.name === 'ZodError') throw new PublicationGuardFailed();
+    throw error;
+  }
+  const enabledVenues = new Set(
+    services.registry.venues.filter((v) => v.state === 'enabled').map((v) => v.id),
+  );
+  const enabled = services.registry.providers.filter(
+    (p) => p.state === 'enabled' && enabledVenues.has(p.venueId),
+  );
+  // For a retry, checkpoint history supplies the other providers' most
+  // recent results. An older acceptance cannot mask a later rejection.
+  const latest = new Map(
+    (retryFor ? master.runs.flatMap((r) => r.results) : run.results).map((p) => [
+      p.providerId,
+      p.disposition,
+    ]),
+  );
+  guardPublication(
+    snapshot,
+    previous.events.length,
+    enabled.filter((p) => latest.get(p.id) === 'accepted').length,
+    enabled.length,
+  );
+  const bytes = Buffer.from(JSON.stringify(snapshot, null, 2) + '\n');
+  const report = await readDetailedCollection(join(root, 'data/runs'), run.runId);
+  const reportBytes = await readFile(join(root, 'data/runs', sha256(run.runId) + '.json'));
+  if (report.runId !== run.runId) throw Error('Report identity mismatch');
+  const provenance = {
+    ...summary,
+    sourceTicket: 'BLE-189',
+    generatedAt: snapshot.generatedAt,
+    reportSha256: sha256(reportBytes),
+    freshExportSha256: sha256(JSON.stringify(fresh)),
+    previousPublicationSha256: sha256(priorBytes),
+    previousPublicationGeneratedAt: previous.generatedAt,
+    retainedStaleEvents: retained,
+    eventCount: snapshot.events.length,
+    notices: snapshot.notices.length,
+    coverageComplete: snapshot.coverage.filter((p) => p.selected && complete(p)).length,
+    coverageTotal: snapshot.coverage.filter((p) => p.selected).length,
+    sha256: sha256(bytes),
+  };
+  const provenanceBytes = Buffer.from(JSON.stringify(provenance, null, 2) + '\n');
+  summary.publicationKey = await publishBlob(store, pointer, bytes, provenanceBytes, baseline);
+  Object.assign(summary, {
+    eventCount: provenance.eventCount,
+    retainedStaleEvents: retained,
+    coverageComplete: provenance.coverageComplete,
+    coverageTotal: provenance.coverageTotal,
+  });
+  await finish('candidate');
+}
+if (import.meta.main)
+  runCollection()
+    .then((code) => {
+      if (code) process.exitCode = code;
+    })
+    .catch(async (error) => {
+      if (failureContext) {
+        try {
+          await writeTransferFailure({
+            ...failureContext,
+            maintenanceFence: error.maintenanceFence,
+          });
+        } catch {
+          /* Preserve failure without leaking SDK errors. */
+        }
+        const newerState =
+          (process.env.GITHUB_EVENT_NAME === 'schedule' ||
+            process.env.COLLECTION_WEEKLY === 'true') &&
+          process.env.GITHUB_REF === 'refs/heads/main' &&
+          (failureContext.failureCode === unknownMetadata ||
+            error instanceof CheckpointUnknownMetadata ||
+            error?.cause instanceof CheckpointUnknownMetadata);
+        if (newerState)
+          console.error(
+            `${unknownMetadata}: State was written by newer code; roll forward to a compatible collector.`,
+          );
+        if (failureContext.failureCode === isolationFailure)
+          console.error(
+            `${isolationFailure}: ${failureContext.registryAdoption ? 'No collection checkpoint or public snapshot written.' : 'Checkpoint and public snapshot unchanged.'}`,
+          );
+        if ((newerState || failureContext.storageOrPublication) && process.env.GITHUB_OUTPUT) {
+          const code =
+            error instanceof PublicationGuardFailed
+              ? error.message
+              : newerState
+                ? unknownMetadata
+                : '';
+          const signal = `storage-or-publication-failed=true\n${code ? `failure-code=${code}\n` : ''}`;
+          try {
+            await writeFile(process.env.GITHUB_OUTPUT, signal, { flag: 'a' });
+          } catch {
+            /* A missing attestation is not proof of storage/publication failure. */
+          }
+        }
+      }
+      // Our own guards throw short fixed sentences; print those so a stop is diagnosable
+      // from the log. Anything else (SDK or network errors) prints only its class name.
+      const message = typeof error?.message === 'string' ? error.message : '';
+      const reason =
+        /^[A-Za-z][A-Za-z0-9 ;:,.'()_-]{0,159}$/.test(message) &&
+        !/https?:|token|bearer|secret/i.test(message)
+          ? message
+          : (error?.constructor?.name ?? 'UnknownError');
+      console.error(`Stop reason: ${reason}`);
+      console.error(
+        'Collection/publication stopped. Current public release retained. Inspect authenticated private checkpoint and run evidence; no automatic reset or repair.',
+      );
+      process.exitCode = 1;
+    });

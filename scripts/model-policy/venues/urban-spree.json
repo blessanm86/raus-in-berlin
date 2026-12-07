@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "urban-spree",
+          "version": "urban-spree-programme-v1",
+          "bundleHash": "dd7f074e9b798208cfc99ad89f6862e2d62638a411ceea042604b0d8cdb3bc37",
+          "promotionHash": "ddfa3ea0c721f2e268a0f438e0e91e2648c230ba726786a6050d7f4a2d5921ae",
+          "replayEvidenceHash": "cd71bbb86930c4ed8817006bbdc83bf1b74f2cd8cb04cec4bfb556b9c3cf12dc"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "urban-spree",
+          "version": "urban-spree-programme-v2",
+          "bundleHash": "c48778be515f1282c962bd8d5afc01de67d5e062b80e634656bbeefd1c5ba6e3",
+          "promotionHash": "ee328570b01436f51e911a9d0a7858c9b210d4191351f688a8f60976c4159fbc",
+          "replayEvidenceHash": "a6933219fc542df952de374f451e790e0c4f3c7aca4fbd3980e5bf9d40508c2a",
+          "replacesPromotionHash": "ddfa3ea0c721f2e268a0f438e0e91e2648c230ba726786a6050d7f4a2d5921ae"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "urban-spree",
+          "version": "urban-spree-programme-v3",
+          "bundleHash": "8f5646b56a4f17dd494875f7bdc6a18764dceefc1cdd41c80a552f9f77d7c671",
+          "promotionHash": "0558633d5c4facd7ef69b9f446ac163f3dad8a3e67cf093d73e9c0f24bf54d20",
+          "replayEvidenceHash": "ef5abb2fa1c71b5d8219d3a2dad38418c6ee5d8b7199c6545672d73f60fc3325",
+          "replacesPromotionHash": "ee328570b01436f51e911a9d0a7858c9b210d4191351f688a8f60976c4159fbc"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "urban-spree",
+          "version": "urban-spree-programme-v4",
+          "bundleHash": "2b248832018d77703de74fb79e050df05d6ccf560a96eb39a047356328eef482",
+          "promotionHash": "d83dfc2b296c9b200d62497ad2bed4bfaf72e39261aedd7289a8201d61bc3ca5",
+          "replayEvidenceHash": "47c74d5ec1d4b45c0d78162b12c08770b3baa94e331c979a764531e73245c1dd",
+          "replacesPromotionHash": "0558633d5c4facd7ef69b9f446ac163f3dad8a3e67cf093d73e9c0f24bf54d20"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { productionIndexing } from '../lib/site-policy';
+import { ProgrammeHeader, ProgrammeFooter } from '../components/programme/ProgrammeHeader';
+import { PublicationNotice, ProgrammeNotices } from '../components/programme/PublicationNotice';
+import { ProgressiveProgramme } from '../components/programme/ProgressiveProgramme';
+import { EmptyState } from '../components/programme/ResultsSummary';
+import { LiveProgrammeFilters } from '../components/filters/LiveProgrammeFilters';
+import { themeBackgrounds } from '../design/theme';
+import { EVENT_TYPES, MUSIC_GENRES } from '@raus-in-berlin/events';
+import {
+  catalogue,
+  indexPath,
+  programme,
+  publicSnapshot,
+  renderedAt,
+} from '../lib/saved-programme';
+import { serializeProgrammeData } from '../lib/programme-batches';
+import '../styles/programme.css';
+const publication = catalogue.publication!;
+const options = {
+  venues: publicSnapshot.venues
+    .filter((venue) =>
+      publicSnapshot.events.some((event) =>
+        event.locationIds.some((id) =>
+          publicSnapshot.locations.some(
+            (location) => location.id === id && location.venueId === venue.id,
+          ),
+        ),
+      ),
+    )
+    .map(({ id, name }) => ({ id, name }))
+    .sort((a, b) => a.name.localeCompare(b.name)),
+  types: EVENT_TYPES,
+  genres: MUSIC_GENRES,
+};
+const maximum = catalogue.events.reduce(
+  (day, event) => (event.endDay! > day ? event.endDay! : day),
+  catalogue.referenceDate,
+);
+---
+
+<BaseLayout
+  title="Raus in Berlin — Concerts, theatre, comedy & more"
+  description="Find concerts, theatre, comedy and more in Berlin. Browse upcoming events by date, venue and event type, with links to official venue listings."
+  themeColor={themeBackgrounds.dark}
+  lightThemeColor={themeBackgrounds.light}
+  canonicalUrl={new URL('/', Astro.site)}
+  indexable={productionIndexing(import.meta.env.WEB_DEPLOY_TARGET)}
+  socialImage={new URL('/social-card.png', Astro.site)}
+  releaseSha={process.env.RELEASE_SHA ?? ''}
+>
+  <div
+    class="wg-programme"
+    data-programme
+    data-reference-date={catalogue.referenceDate}
+    data-live-clock="true"
+    data-generated-at={publication.generatedAt}
+    data-rendered-at={renderedAt}
+  >
+    <a class="wg-skip" href="#programme">
+      Skip to events
+    </a>
+    <div class="wg-shell">
+      <ProgrammeHeader punchline />
+      <main id="programme" class="wg-browse">
+        <PublicationNotice publication={publication} />
+        <LiveProgrammeFilters
+          client:load
+          diagnostics={publication}
+          options={options}
+          referenceDate={catalogue.referenceDate}
+          maximum={maximum}
+        />
+        <noscript>
+          <style
+            is:inline
+          >.fp-live-controls, .wg-list-progress, .wg-load-more { display: none !important; } .wg-progressive { --programme-progress-height: 0px; }</style>
+          <p class="wg-nojs">
+            {catalogue.events.length > programme.initial.length && (
+              <>
+                <a href="/programme/">Browse the full programme</a>.{' '}
+              </>
+            )}
+            Enable JavaScript to use filters from a shared link or narrow the list.
+          </p>
+        </noscript>
+        <div data-static-summary class="fp-result">
+          <p role="status" aria-live="polite" aria-atomic="true" data-result-count>
+            {catalogue.events.length} {catalogue.events.length === 1 ? 'event' : 'events'}
+          </p>
+        </div>
+        <div data-progressive-shell>
+          <div data-progressive-initial>
+            <ProgressiveProgramme events={programme.initial} total={catalogue.events.length} />
+          </div>
+          <div data-progressive-root></div>
+        </div>
+        <script
+          type="application/json"
+          data-programme-data
+          set:html={serializeProgrammeData({ initial: programme.initial, indexPath })}
+        />
+        <EmptyState
+          visible={catalogue.events.length === 0}
+          genuine={catalogue.events.length === 0}
+        />
+        <ProgrammeNotices notices={catalogue.notices ?? []} />
+      </main>
+      <ProgrammeFooter real />
+    </div>
+  </div>
+</BaseLayout>

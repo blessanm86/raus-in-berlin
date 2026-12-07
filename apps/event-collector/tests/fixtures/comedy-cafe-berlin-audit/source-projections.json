@@ -1,0 +1,934 @@
+{
+  "kind": "controlled-subset-envelope-around-exact-native-fields",
+  "scope": "Eight source-backed API field projections and exact HTML article/JSON-LD projections in synthetic subset envelope; API optional biographies/images omitted. Not full programme coverage or description equivalence.",
+  "referenceTime": "2026-11-16T07:12:27.496Z",
+  "apiRows": [
+    {
+      "id": 153293,
+      "global_id": "www.comedycafeberlin.com?id=153293",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153293"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28/",
+      "title": "The Improvised Stand-Up Show",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-11-18 20:00:00",
+      "end_date": "2026-11-18 21:00:00",
+      "utc_start_date": "2026-11-18 19:00:00",
+      "utc_end_date": "2026-11-18 20:00:00",
+      "timezone": "Europe/Berlin",
+      "cost": "10.50€",
+      "website": "https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28/",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "Improv",
+          "slug": "improv",
+          "term_group": 0,
+          "term_taxonomy_id": 17,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 1941,
+          "filter": "raw",
+          "order": "0",
+          "id": 17,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/17",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Stand Up",
+          "slug": "stand-up",
+          "term_group": 0,
+          "term_taxonomy_id": 16,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 318,
+          "filter": "raw",
+          "order": "0",
+          "id": 16,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/16",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [],
+      "venue": {
+        "id": 47,
+        "author": "4",
+        "status": "publish",
+        "date": "2018-04-17 13:12:58",
+        "date_utc": "2018-04-17 11:12:58",
+        "modified": "2018-04-17 13:12:58",
+        "modified_utc": "2018-04-17 11:12:58",
+        "url": "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/",
+        "venue": "Comedy Café Berlin",
+        "slug": "comedy-cafe-berlin",
+        "address": "Roseggerstr. 17",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "12059",
+        "geo_lat": 52.4801543,
+        "geo_lng": 13.446779,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=47",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=47"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    },
+    {
+      "id": 153287,
+      "global_id": "www.comedycafeberlin.com?id=153287",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153287"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/the-hedge-98/",
+      "title": "The Hedge",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-11-18 21:30:00",
+      "end_date": "2026-11-18 22:30:00",
+      "utc_start_date": "2026-11-18 20:30:00",
+      "utc_end_date": "2026-11-18 21:30:00",
+      "timezone": "Europe/Berlin",
+      "cost": "Free",
+      "website": "https://www.comedycafeberlin.com/event/the-hedge-98/",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "Improv",
+          "slug": "improv",
+          "term_group": 0,
+          "term_taxonomy_id": 17,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 1941,
+          "filter": "raw",
+          "order": "0",
+          "id": 17,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/17",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [],
+      "venue": {
+        "id": 47,
+        "author": "4",
+        "status": "publish",
+        "date": "2018-04-17 13:12:58",
+        "date_utc": "2018-04-17 11:12:58",
+        "modified": "2018-04-17 13:12:58",
+        "modified_utc": "2018-04-17 11:12:58",
+        "url": "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/",
+        "venue": "Comedy Café Berlin",
+        "slug": "comedy-cafe-berlin",
+        "address": "Roseggerstr. 17",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "12059",
+        "geo_lat": 52.4801543,
+        "geo_lng": 13.446779,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=47",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=47"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    },
+    {
+      "id": 153316,
+      "global_id": "www.comedycafeberlin.com?id=153316",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153316"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/the-queens-court-presents-main-character-syndrome/",
+      "title": "The Queens Court Presents&#8230; Main Character Syndrome",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-11-20 23:00:00",
+      "end_date": "2026-11-20 23:59:00",
+      "utc_start_date": "2026-11-20 22:00:00",
+      "utc_end_date": "2026-11-20 22:59:00",
+      "timezone": "Europe/Berlin",
+      "cost": "Free",
+      "website": "",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "Late Night",
+          "slug": "late-night",
+          "term_group": 0,
+          "term_taxonomy_id": 101,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 13,
+          "filter": "raw",
+          "order": "0",
+          "id": 101,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/101",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Variety",
+          "slug": "variety",
+          "term_group": 0,
+          "term_taxonomy_id": 111,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 97,
+          "filter": "raw",
+          "order": "0",
+          "id": 111,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/111",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [],
+      "venue": {
+        "id": 47,
+        "author": "4",
+        "status": "publish",
+        "date": "2018-04-17 13:12:58",
+        "date_utc": "2018-04-17 11:12:58",
+        "modified": "2018-04-17 13:12:58",
+        "modified_utc": "2018-04-17 11:12:58",
+        "url": "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/",
+        "venue": "Comedy Café Berlin",
+        "slug": "comedy-cafe-berlin",
+        "address": "Roseggerstr. 17",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "12059",
+        "geo_lat": 52.4801543,
+        "geo_lng": 13.446779,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=47",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=47"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    },
+    {
+      "id": 153338,
+      "global_id": "www.comedycafeberlin.com?id=153338",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153338"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/house-show-231/",
+      "title": "House Show",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-11-27 20:00:00",
+      "end_date": "2026-11-27 21:00:00",
+      "utc_start_date": "2026-11-27 19:00:00",
+      "utc_end_date": "2026-11-27 20:00:00",
+      "timezone": "Europe/Berlin",
+      "cost": "12.50€",
+      "website": "https://www.comedycafeberlin.com/event/house-show-231/",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "Improv",
+          "slug": "improv",
+          "term_group": 0,
+          "term_taxonomy_id": 17,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 1941,
+          "filter": "raw",
+          "order": "0",
+          "id": 17,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/17",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [
+        {
+          "name": "house show",
+          "slug": "house-show",
+          "term_group": 0,
+          "term_taxonomy_id": 254,
+          "taxonomy": "post_tag",
+          "description": "",
+          "parent": 0,
+          "count": 102,
+          "filter": "raw",
+          "order": "0",
+          "id": 254,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/tags/254",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/tags"
+          }
+        }
+      ],
+      "venue": {
+        "id": 47,
+        "author": "4",
+        "status": "publish",
+        "date": "2018-04-17 13:12:58",
+        "date_utc": "2018-04-17 11:12:58",
+        "modified": "2018-04-17 13:12:58",
+        "modified_utc": "2018-04-17 11:12:58",
+        "url": "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/",
+        "venue": "Comedy Café Berlin",
+        "slug": "comedy-cafe-berlin",
+        "address": "Roseggerstr. 17",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "12059",
+        "geo_lat": 52.4801543,
+        "geo_lng": 13.446779,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=47",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=47"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    },
+    {
+      "id": 153344,
+      "global_id": "www.comedycafeberlin.com?id=153344",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153344"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/die-dackel-show-8/",
+      "title": "Die Dackel-Show",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-11-28 20:00:00",
+      "end_date": "2026-11-28 21:00:00",
+      "utc_start_date": "2026-11-28 19:00:00",
+      "utc_end_date": "2026-11-28 20:00:00",
+      "timezone": "Europe/Berlin",
+      "cost": "12.50€",
+      "website": "https://www.comedycafeberlin.com/event/die-dackel-show-8/",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "auf Deutsch",
+          "slug": "auf-deutsch",
+          "term_group": 0,
+          "term_taxonomy_id": 246,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 88,
+          "filter": "raw",
+          "order": "0",
+          "id": 246,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/246",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Improv",
+          "slug": "improv",
+          "term_group": 0,
+          "term_taxonomy_id": 17,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 1941,
+          "filter": "raw",
+          "order": "0",
+          "id": 17,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/17",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Stand Up",
+          "slug": "stand-up",
+          "term_group": 0,
+          "term_taxonomy_id": 16,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 318,
+          "filter": "raw",
+          "order": "0",
+          "id": 16,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/16",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [],
+      "venue": {
+        "id": 47,
+        "author": "4",
+        "status": "publish",
+        "date": "2018-04-17 13:12:58",
+        "date_utc": "2018-04-17 11:12:58",
+        "modified": "2018-04-17 13:12:58",
+        "modified_utc": "2018-04-17 11:12:58",
+        "url": "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/",
+        "venue": "Comedy Café Berlin",
+        "slug": "comedy-cafe-berlin",
+        "address": "Roseggerstr. 17",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "12059",
+        "geo_lat": 52.4801543,
+        "geo_lng": 13.446779,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=47",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=47"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    },
+    {
+      "id": 153253,
+      "global_id": "www.comedycafeberlin.com?id=153253",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153253"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/student-show-level-2-long-form-fundamentals-10/",
+      "title": "Student Show &#8211; Level 2 &#8211; Long Form Fundamentals",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-12-13 18:45:00",
+      "end_date": "2026-12-13 19:45:00",
+      "utc_start_date": "2026-12-13 17:45:00",
+      "utc_end_date": "2026-12-13 18:45:00",
+      "timezone": "Europe/Berlin",
+      "cost": "Free",
+      "website": "https://www.comedycafeberlin.com/event/student-show-level-2-long-form-fundamentals-10/",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "Improv",
+          "slug": "improv",
+          "term_group": 0,
+          "term_taxonomy_id": 17,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 1941,
+          "filter": "raw",
+          "order": "0",
+          "id": 17,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/17",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Student Show",
+          "slug": "student-show",
+          "term_group": 0,
+          "term_taxonomy_id": 31,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 33,
+          "filter": "raw",
+          "order": "0",
+          "id": 31,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/31",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [],
+      "venue": {
+        "id": 47,
+        "author": "4",
+        "status": "publish",
+        "date": "2018-04-17 13:12:58",
+        "date_utc": "2018-04-17 11:12:58",
+        "modified": "2018-04-17 13:12:58",
+        "modified_utc": "2018-04-17 11:12:58",
+        "url": "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/",
+        "venue": "Comedy Café Berlin",
+        "slug": "comedy-cafe-berlin",
+        "address": "Roseggerstr. 17",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "12059",
+        "geo_lat": 52.4801543,
+        "geo_lng": 13.446779,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=47",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=47"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    },
+    {
+      "id": 153427,
+      "global_id": "www.comedycafeberlin.com?id=153427",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153427"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8/",
+      "title": "Der kleine Impro-Jam auf Deutsch @ CCB Studios",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-12-20 13:30:00",
+      "end_date": "2026-12-20 15:30:00",
+      "utc_start_date": "2026-12-20 12:30:00",
+      "utc_end_date": "2026-12-20 14:30:00",
+      "timezone": "Europe/Berlin",
+      "cost": "Free",
+      "website": "https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8/",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "auf Deutsch",
+          "slug": "auf-deutsch",
+          "term_group": 0,
+          "term_taxonomy_id": 246,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 88,
+          "filter": "raw",
+          "order": "0",
+          "id": 246,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/246",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Improv",
+          "slug": "improv",
+          "term_group": 0,
+          "term_taxonomy_id": 17,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 1941,
+          "filter": "raw",
+          "order": "0",
+          "id": 17,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/17",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Jam",
+          "slug": "jam",
+          "term_group": 0,
+          "term_taxonomy_id": 97,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 320,
+          "filter": "raw",
+          "order": "0",
+          "id": 97,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/97",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [],
+      "venue": {
+        "id": 148072,
+        "author": "3",
+        "status": "publish",
+        "date": "2025-10-06 11:51:53",
+        "date_utc": "2025-10-06 09:51:53",
+        "modified": "2025-10-06 11:51:53",
+        "modified_utc": "2025-10-06 09:51:53",
+        "url": "https://www.comedycafeberlin.com/venue/ccb-studios/",
+        "venue": "CCB Studios",
+        "slug": "ccb-studios",
+        "address": "Hasenheide 12",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "10967",
+        "geo_lat": 52.4875772,
+        "geo_lng": 13.4217012,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=148072",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=148072"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    },
+    {
+      "id": 153392,
+      "global_id": "www.comedycafeberlin.com?id=153392",
+      "global_id_lineage": [
+        "www.comedycafeberlin.com?id=153392"
+      ],
+      "url": "https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232/",
+      "title": "The CCB Improv Jam",
+      "status": "publish",
+      "all_day": false,
+      "start_date": "2026-12-20 20:00:00",
+      "end_date": "2026-12-20 22:30:00",
+      "utc_start_date": "2026-12-20 19:00:00",
+      "utc_end_date": "2026-12-20 21:30:00",
+      "timezone": "Europe/Berlin",
+      "cost": "Free",
+      "website": "https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232/",
+      "hide_from_listings": false,
+      "categories": [
+        {
+          "name": "Improv",
+          "slug": "improv",
+          "term_group": 0,
+          "term_taxonomy_id": 17,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 1941,
+          "filter": "raw",
+          "order": "0",
+          "id": 17,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/17",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        },
+        {
+          "name": "Jam",
+          "slug": "jam",
+          "term_group": 0,
+          "term_taxonomy_id": 97,
+          "taxonomy": "tribe_events_cat",
+          "description": "",
+          "parent": 25,
+          "count": 320,
+          "filter": "raw",
+          "order": "0",
+          "id": 97,
+          "urls": {
+            "self": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/97",
+            "collection": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories",
+            "up": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/categories/25"
+          }
+        }
+      ],
+      "tags": [],
+      "venue": {
+        "id": 47,
+        "author": "4",
+        "status": "publish",
+        "date": "2018-04-17 13:12:58",
+        "date_utc": "2018-04-17 11:12:58",
+        "modified": "2018-04-17 13:12:58",
+        "modified_utc": "2018-04-17 11:12:58",
+        "url": "https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/",
+        "venue": "Comedy Café Berlin",
+        "slug": "comedy-cafe-berlin",
+        "address": "Roseggerstr. 17",
+        "city": "Berlin",
+        "country": "Germany",
+        "zip": "12059",
+        "geo_lat": 52.4801543,
+        "geo_lng": 13.446779,
+        "show_map": true,
+        "show_map_link": true,
+        "global_id": "www.comedycafeberlin.com?id=47",
+        "global_id_lineage": [
+          "www.comedycafeberlin.com?id=47"
+        ]
+      },
+      "is_virtual": false,
+      "custom_fields": []
+    }
+  ],
+  "programme": "<html><head></head><body><div class=\"tribe-events-view--photo\"><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"The Improvised Stand-Up Show\",\"description\":\"&lt;p&gt;This is a rollercoaster of a show where 8 awesome comedians from the world of Improv and Stand-Up will perform live improvised stand-up comedy. Topics they have never seen before, that have been prepared by their fellow comedians, will appear projected behind them and they have to act as if it’s all part of their...&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025.jpg\",\"url\":\"https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-11-18T20:00:00+01:00\",\"endDate\":\"2026-11-18T21:00:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Roseggerstr. 17\",\"addressLocality\":\"Berlin\",\"postalCode\":\"12059\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4801543,\"longitude\":13.446779},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"10.50\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-10-22T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"The Hedge\",\"description\":\"&lt;p&gt;Every 2nd Thursday and 4th Friday at Comedy Café Berlin, Cuter than Hedgehogs presents a mix of brand new and established improv teams. If you’re interested in performing at The Hedge, you can sign up here (All experience levels welcome!): https://docs.google.com/forms/d/e/1FAIpQLSdZsgSqck6BtpAowziqkHrFBwF8fa4oJ3nQExfFomIvVMjvhw/viewform?fbclid=IwAR3g-yFfGGXCewNTd29ImdXKnC4uxk9ui-ffQD2RP2WdL_bukPMRQ8e9srQ&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--scaled.jpg\",\"url\":\"https://www.comedycafeberlin.com/event/the-hedge-98/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-11-18T21:30:00+01:00\",\"endDate\":\"2026-11-18T22:30:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Roseggerstr. 17\",\"addressLocality\":\"Berlin\",\"postalCode\":\"12059\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4801543,\"longitude\":13.446779},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/the-hedge-98/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-10-22T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"The Queens Court Presents&#8230; Main Character Syndrome\",\"description\":\"&lt;p&gt;Witness unique character comedy written and performed by Berlin’s funniest comedians! Part showcase, part open mic, all character. Join us at Berlin’s only character bit show. If you\\\\'re interested in performing in the Main Character Syndrome, sign up via this link.&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2026/10/banner.jpg\",\"url\":\"https://www.comedycafeberlin.com/event/the-queens-court-presents-main-character-syndrome/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-11-20T23:00:00+01:00\",\"endDate\":\"2026-11-20T23:59:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Roseggerstr. 17\",\"addressLocality\":\"Berlin\",\"postalCode\":\"12059\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4801543,\"longitude\":13.446779},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/the-queens-court-presents-main-character-syndrome/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-10-29T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"House Show\",\"description\":\"&lt;p&gt;CCB House Teams perform longform improv comedy! Every Friday of the month, CCB features its 4 House Teams: Brace! Brace!, Handshake, Capiche, and Secret Lovers! About the teams: Brace! Brace! (2nd &amp; 4th Fridays) is Anita Waltho, Georgia Riungu, Jared Lorenzo, Julia Lang, Kathy MacLeod, Keshia Fredua-Mensah, Pip Roper, Simone O\\\\'Donovan, Tina Marie Serra and...&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show.jpg\",\"url\":\"https://www.comedycafeberlin.com/event/house-show-231/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-11-27T20:00:00+01:00\",\"endDate\":\"2026-11-27T21:00:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Roseggerstr. 17\",\"addressLocality\":\"Berlin\",\"postalCode\":\"12059\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4801543,\"longitude\":13.446779},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"12.50\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/house-show-231/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-11-05T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"Die Dackel-Show\",\"description\":\"&lt;p&gt;Die Dackel-Show: ein Comedy-Abend zum Liebhaben, präsentiert von Berlins längster Improv-Comedy-Gruppe, Dackel. Für den ersten Teil der Show laden wir unsere allerliebsten Stand-up-Comedians ein, oft mit brandneuem Material. Im zweiten Teil improvisieren wir, inspiriert von einem Wort von euch, eine komplette kleine Komödie voller schräger Figuren, versponnener Handlungsfäden und dramatischer Wendungen. Nichts ist vorher ausgedacht,...&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2026/09/ccb-websitedackelshownurimpro.jpg\",\"url\":\"https://www.comedycafeberlin.com/event/die-dackel-show-8/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-11-28T20:00:00+01:00\",\"endDate\":\"2026-11-28T21:00:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Roseggerstr. 17\",\"addressLocality\":\"Berlin\",\"postalCode\":\"12059\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4801543,\"longitude\":13.446779},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"12.50\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/die-dackel-show-8/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-11-05T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"Student Show &#8211; Level 2 &#8211; Long Form Fundamentals\",\"description\":\"&lt;p&gt;Join us as the Level 2 class takes the stage to present their deepening understanding of long form comedic improv! These performers have spent the term strengthening the basics with an emphasis on the North American long form approach. Watch as they demonstrate their commitment to characters and scenes, focusing their energies on developing dynamic...&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1.jpg\",\"url\":\"https://www.comedycafeberlin.com/event/student-show-level-2-long-form-fundamentals-10/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-12-13T18:45:00+01:00\",\"endDate\":\"2026-12-13T19:45:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Roseggerstr. 17\",\"addressLocality\":\"Berlin\",\"postalCode\":\"12059\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4801543,\"longitude\":13.446779},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/student-show-level-2-long-form-fundamentals-10/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-10-08T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"Der kleine Impro-Jam auf Deutsch @ CCB Studios\",\"description\":\"&lt;p&gt;Ein offener Jam für alle, die Impro-Comedy kennenlernen möchten. Komm vorbei, schau zu und (wenn du Lust hast) mach gleich mit. Egal, ob du schon Impro-Erfahrung hast oder nicht, bei uns dürfen alle mitspielen. Und wenn dein Deutsch noch nicht so gut ist, gar kein Problem: Missverständnisse sind Comedy-Gold. Wir schaffen eine entspannte, offene Atmosphäre...&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-scaled.jpg\",\"url\":\"https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-12-20T13:30:00+01:00\",\"endDate\":\"2026-12-20T15:30:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"CCB Studios\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/ccb-studios/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Hasenheide 12\",\"addressLocality\":\"Berlin\",\"postalCode\":\"10967\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4875772,\"longitude\":13.4217012},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-11-12T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><script type=\"application/ld+json\">{\"@context\":\"http://schema.org\",\"@type\":\"Event\",\"name\":\"The CCB Improv Jam\",\"description\":\"&lt;p&gt;The CCB Improv Jam is an open stage for improvisers looking to practice, have fun or try out long-form improv for the first time. It’s also fun to just watch! Anyone can join and everyone can play. If you’d like to play, just put your name on the sign up sheet when you arrive and...&lt;/p&gt;\\\\n\",\"image\":\"https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021.png\",\"url\":\"https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232/\",\"eventAttendanceMode\":\"https://schema.org/OfflineEventAttendanceMode\",\"eventStatus\":\"https://schema.org/EventScheduled\",\"startDate\":\"2026-12-20T20:00:00+01:00\",\"endDate\":\"2026-12-20T22:30:00+01:00\",\"location\":{\"@type\":\"Place\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"https://www.comedycafeberlin.com/venue/comedy-cafe-berlin/\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Roseggerstr. 17\",\"addressLocality\":\"Berlin\",\"postalCode\":\"12059\",\"addressCountry\":\"Germany\"},\"geo\":{\"@type\":\"GeoCoordinates\",\"latitude\":52.4801543,\"longitude\":13.446779},\"telephone\":\"\",\"sameAs\":\"\"},\"organizer\":{\"@type\":\"Person\",\"name\":\"Comedy Café Berlin\",\"description\":\"\",\"url\":\"\",\"telephone\":\"\",\"email\":\"\",\"sameAs\":\"\"},\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"EUR\",\"url\":\"https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232/\",\"category\":\"primary\",\"availability\":\"inStock\",\"validFrom\":\"2026-11-05T00:00:00+00:00\"},\"performer\":\"Organization\"}</script><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011200 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tribe_events_cat-improv tribe_events_cat-stand-up cat_improv cat_stand-up\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28/\" title=\"The Improvised Stand-Up Show\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025.jpg\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025-300x203.jpg 300w, https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025-1024x691.jpg 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025-768x518.jpg 768w, https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025-1536x1037.jpg 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025-600x405.jpg 600w, https://www.comedycafeberlin.com/wp-content/uploads/2025/05/improvised_standup_2025.jpg 1600w\" alt title=\"improvised_standup_2025\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"1600\" height=\"1080\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-11-18\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tNov\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t18\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"20:00\">\n\t\t\t8:00pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"21:00\">\n\t\t\t\t9:00pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28/\" title=\"The Improvised Stand-Up Show\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tThe Improvised Stand-Up Show\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t  <a href=\"https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28//#ticket-box\" class=\"tribe-events-c-small-cta__link tribe-common-cta tribe-common-cta--thin-alt\">\n\tGet Tickets  </a>\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\t10.50&#x20ac;\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011197 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tribe_events_cat-improv cat_improv\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-hedge-98/\" title=\"The Hedge\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--scaled.jpg\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--300x216.jpg 300w, https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--1024x739.jpg 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--768x554.jpg 768w, https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--1536x1108.jpg 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--2048x1477.jpg 2048w, https://www.comedycafeberlin.com/wp-content/uploads/2025/04/Cuter-than-Hedgehogs--600x433.jpg 600w\" alt title=\"Cuter-than-Hedgehogs-\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"2560\" height=\"1847\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-11-18\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tNov\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t18\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"21:30\">\n\t\t\t9:30pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"22:30\">\n\t\t\t\t10:30pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-hedge-98/\" title=\"The Hedge\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tThe Hedge\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t  <a href=\"https://www.comedycafeberlin.com/event/the-hedge-98//#ticket-box\" class=\"tribe-events-c-small-cta__link tribe-common-cta tribe-common-cta--thin-alt\">\n\tGet Tickets  </a>\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\tFree\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011204 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tribe_events_cat-late-night tribe_events_cat-variety cat_late-night cat_variety\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-queens-court-presents-main-character-syndrome/\" title=\"The Queens Court Presents&#x2026; Main Character Syndrome\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2026/10/banner.jpg\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2026/10/banner-300x169.jpg 300w, https://www.comedycafeberlin.com/wp-content/uploads/2026/10/banner-1024x576.jpg 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2026/10/banner-768x432.jpg 768w, https://www.comedycafeberlin.com/wp-content/uploads/2026/10/banner-1536x864.jpg 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2026/10/banner.jpg 1920w\" alt title=\"banner\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"1920\" height=\"1080\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-11-20\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tNov\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t20\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"23:00\">\n\t\t\t11:00pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"23:59\">\n\t\t\t\t11:59pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-queens-court-presents-main-character-syndrome/\" title=\"The Queens Court Presents&#x2026; Main Character Syndrome\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tThe Queens Court Presents&#x2026; Main Character Syndrome\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t  <a href=\"https://www.comedycafeberlin.com/event/the-queens-court-presents-main-character-syndrome//#ticket-box\" class=\"tribe-events-c-small-cta__link tribe-common-cta tribe-common-cta--thin-alt\">\n\tGet Tickets  </a>\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\tFree\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011212 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tag-house-show tribe_events_cat-improv cat_improv\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/house-show-231/\" title=\"House Show\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show.jpg\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show-300x169.jpg 300w, https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show-1024x576.jpg 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show-768x432.jpg 768w, https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show-1536x864.jpg 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show-600x338.jpg 600w, https://www.comedycafeberlin.com/wp-content/uploads/2025/07/House-Show.jpg 1920w\" alt title=\"House Show 2023 poster (1920 x 1080 px) &#x2013; 1\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"1920\" height=\"1080\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-11-27\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tNov\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t27\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"20:00\">\n\t\t\t8:00pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"21:00\">\n\t\t\t\t9:00pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/house-show-231/\" title=\"House Show\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tHouse Show\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t  <a href=\"https://www.comedycafeberlin.com/event/house-show-231//#ticket-box\" class=\"tribe-events-c-small-cta__link tribe-common-cta tribe-common-cta--thin-alt\">\n\tGet Tickets  </a>\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\t12.50&#x20ac;\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011215 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tribe_events_cat-auf-deutsch tribe_events_cat-improv tribe_events_cat-stand-up cat_auf-deutsch cat_improv cat_stand-up\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/die-dackel-show-8/\" title=\"Die Dackel-Show\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2026/09/ccb-websitedackelshownurimpro.jpg\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2026/09/ccb-websitedackelshownurimpro-300x169.jpg 300w, https://www.comedycafeberlin.com/wp-content/uploads/2026/09/ccb-websitedackelshownurimpro-1024x576.jpg 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2026/09/ccb-websitedackelshownurimpro-768x432.jpg 768w, https://www.comedycafeberlin.com/wp-content/uploads/2026/09/ccb-websitedackelshownurimpro-1536x864.jpg 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2026/09/ccb-websitedackelshownurimpro.jpg 1600w\" alt title=\"ccb-websitedackelshownurimpro\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"1600\" height=\"900\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-11-28\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tNov\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t28\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"20:00\">\n\t\t\t8:00pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"21:00\">\n\t\t\t\t9:00pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/die-dackel-show-8/\" title=\"Die Dackel-Show\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tDie Dackel-Show\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t  <a href=\"https://www.comedycafeberlin.com/event/die-dackel-show-8//#ticket-box\" class=\"tribe-events-c-small-cta__link tribe-common-cta tribe-common-cta--thin-alt\">\n\tGet Tickets  </a>\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\t12.50&#x20ac;\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011184 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tribe_events_cat-improv tribe_events_cat-student-show cat_improv cat_student-show\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/student-show-level-2-long-form-fundamentals-10/\" title=\"Student Show &#x2013; Level 2 &#x2013; Long Form Fundamentals\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1.jpg\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1-300x169.jpg 300w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1-1024x576.jpg 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1-768x432.jpg 768w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1-1536x864.jpg 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1-600x338.jpg 600w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/Level-Long-Form-Fundamentals-1.jpg 1920w\" alt title=\"Level-Long-Form-Fundamentals-1\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"1920\" height=\"1080\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-12-13\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tDec\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t13\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"18:45\">\n\t\t\t6:45pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"19:45\">\n\t\t\t\t7:45pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/student-show-level-2-long-form-fundamentals-10/\" title=\"Student Show &#x2013; Level 2 &#x2013; Long Form Fundamentals\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tStudent Show &#x2013; Level 2 &#x2013; Long Form Fundamentals\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\tFree\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011248 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tribe_events_cat-auf-deutsch tribe_events_cat-improv tribe_events_cat-jam cat_auf-deutsch cat_improv cat_jam\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8/\" title=\"Der kleine Impro-Jam auf Deutsch @ CCB Studios\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-scaled.jpg\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-300x300.jpg 300w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-1024x1024.jpg 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-150x150.jpg 150w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-768x768.jpg 768w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-1536x1536.jpg 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-2048x2048.jpg 2048w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-600x600.jpg 600w, https://www.comedycafeberlin.com/wp-content/uploads/2025/10/derkleineimprojam-100x100.jpg 100w\" alt title=\"derkleineimprojam\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"2560\" height=\"2560\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-12-20\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tDec\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t20\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"13:30\">\n\t\t\t1:30pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"15:30\">\n\t\t\t\t3:30pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8/\" title=\"Der kleine Impro-Jam auf Deutsch @ CCB Studios\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tDer kleine Impro-Jam auf Deutsch @ CCB Studios\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t  <a href=\"https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8//#ticket-box\" class=\"tribe-events-c-small-cta__link tribe-common-cta tribe-common-cta--thin-alt\">\n\tGet Tickets  </a>\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\tFree\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article><article class=\"tribe-common-g-col tribe-events-pro-photo__event post-10011239 tribe_events type-tribe_events status-publish has-post-thumbnail hentry tribe_events_cat-improv tribe_events_cat-jam cat_improv cat_jam\">\n\n\t<div class=\"tribe-events-pro-photo__event-featured-image-wrapper\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232/\" title=\"The CCB Improv Jam\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-featured-image-link\">\n\t\t<img src=\"https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021.png\" srcset=\"https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021-300x169.png 300w, https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021-600x338.png 600w, https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021-1024x576.png 1024w, https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021-1536x864.png 1536w, https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021-416x234.png 416w, https://www.comedycafeberlin.com/wp-content/uploads/2021/06/The-CCB-Improv-Jam-2021.png 1920w\" alt=\"The CCB Improv Jam\" title=\"The CCB Improv Jam 2021\" class=\"tribe-events-pro-photo__event-featured-image\" width=\"1920\" height=\"1080\">\n\t</a>\n</div>\n\n\t<div class=\"tribe-events-pro-photo__event-details-wrapper\">\n\t\t<div class=\"tribe-events-pro-photo__event-date-tag tribe-common-g-col\">\n\t<time class=\"tribe-events-pro-photo__event-date-tag-datetime\" datetime=\"2026-12-20\">\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-month\">\n\t\t\tDec\t\t</span>\n\t\t<span class=\"tribe-events-pro-photo__event-date-tag-daynum tribe-common-h5 tribe-common-h4--min-medium\">\n\t\t\t20\t\t</span>\n\t</time>\n</div>\n\t\t<div class=\"tribe-events-pro-photo__event-details\">\n\t\t\t<div class=\"tribe-events-pro-photo__event-datetime tribe-common-b2\">\n\t\t\t\t<time datetime=\"20:00\">\n\t\t\t8:00pm\t\t</time>\n\t\t\t\t\t<span class=\"tribe-events-events-pro-photo__event-datetime-separator\"> - </span>\n\t\t\t<time datetime=\"22:30\">\n\t\t\t\t10:30pm\t\t\t</time>\n\t\t\t\t</div>\n\t\t\t\t\t\t<h3 class=\"tribe-events-pro-photo__event-title tribe-common-h6\">\n\t<a href=\"https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232/\" title=\"The CCB Improv Jam\" rel=\"bookmark\" class=\"tribe-events-pro-photo__event-title-link tribe-common-anchor-thin\">\n\t\tThe CCB Improv Jam\t</a>\n</h3>\n\t\t\t<div class=\"tribe-events-c-small-cta tribe-common-b3 tribe-events-pro-photo__event-cost\">\n\t  <a href=\"https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232//#ticket-box\" class=\"tribe-events-c-small-cta__link tribe-common-cta tribe-common-cta--thin-alt\">\n\tGet Tickets  </a>\n\t\t\t\t<span class=\"tribe-events-c-small-cta__price\">\n\t\tFree\t</span>\n\t</div>\n\t\t</div>\n\t</div>\n\n</article></div></body></html>",
+  "expected": [
+    {
+      "nativeId": "153293",
+      "viewId": "10011200",
+      "url": "https://www.comedycafeberlin.com/event/the-improvised-stand-up-show-28/",
+      "title": "The Improvised Stand-Up Show",
+      "date": "2026-11-18",
+      "show": "20:00",
+      "end": "21:00",
+      "venueId": "47",
+      "venue": "Comedy Café Berlin",
+      "address": "Roseggerstr. 17",
+      "categoryLabels": [
+        "Improv",
+        "Stand Up"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    },
+    {
+      "nativeId": "153287",
+      "viewId": "10011197",
+      "url": "https://www.comedycafeberlin.com/event/the-hedge-98/",
+      "title": "The Hedge",
+      "date": "2026-11-18",
+      "show": "21:30",
+      "end": "22:30",
+      "venueId": "47",
+      "venue": "Comedy Café Berlin",
+      "address": "Roseggerstr. 17",
+      "categoryLabels": [
+        "Improv"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    },
+    {
+      "nativeId": "153316",
+      "viewId": "10011204",
+      "url": "https://www.comedycafeberlin.com/event/the-queens-court-presents-main-character-syndrome/",
+      "title": "The Queens Court Presents… Main Character Syndrome",
+      "date": "2026-11-20",
+      "show": "23:00",
+      "end": "23:59",
+      "venueId": "47",
+      "venue": "Comedy Café Berlin",
+      "address": "Roseggerstr. 17",
+      "categoryLabels": [
+        "Late Night",
+        "Variety"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    },
+    {
+      "nativeId": "153338",
+      "viewId": "10011212",
+      "url": "https://www.comedycafeberlin.com/event/house-show-231/",
+      "title": "House Show",
+      "date": "2026-11-27",
+      "show": "20:00",
+      "end": "21:00",
+      "venueId": "47",
+      "venue": "Comedy Café Berlin",
+      "address": "Roseggerstr. 17",
+      "categoryLabels": [
+        "Improv"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    },
+    {
+      "nativeId": "153344",
+      "viewId": "10011215",
+      "url": "https://www.comedycafeberlin.com/event/die-dackel-show-8/",
+      "title": "Die Dackel-Show",
+      "date": "2026-11-28",
+      "show": "20:00",
+      "end": "21:00",
+      "venueId": "47",
+      "venue": "Comedy Café Berlin",
+      "address": "Roseggerstr. 17",
+      "categoryLabels": [
+        "auf Deutsch",
+        "Improv",
+        "Stand Up"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    },
+    {
+      "nativeId": "153253",
+      "viewId": "10011184",
+      "url": "https://www.comedycafeberlin.com/event/student-show-level-2-long-form-fundamentals-10/",
+      "title": "Student Show – Level 2 – Long Form Fundamentals",
+      "date": "2026-12-13",
+      "show": "18:45",
+      "end": "19:45",
+      "venueId": "47",
+      "venue": "Comedy Café Berlin",
+      "address": "Roseggerstr. 17",
+      "categoryLabels": [
+        "Improv",
+        "Student Show"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    },
+    {
+      "nativeId": "153427",
+      "viewId": "10011248",
+      "url": "https://www.comedycafeberlin.com/event/der-kleine-impro-jam-auf-deutsch-ccb-studios-8/",
+      "title": "Der kleine Impro-Jam auf Deutsch @ CCB Studios",
+      "date": "2026-12-20",
+      "show": "13:30",
+      "end": "15:30",
+      "venueId": "148072",
+      "venue": "CCB Studios",
+      "address": "Hasenheide 12",
+      "categoryLabels": [
+        "auf Deutsch",
+        "Improv",
+        "Jam"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    },
+    {
+      "nativeId": "153392",
+      "viewId": "10011239",
+      "url": "https://www.comedycafeberlin.com/event/the-ccb-improv-jam-232/",
+      "title": "The CCB Improv Jam",
+      "date": "2026-12-20",
+      "show": "20:00",
+      "end": "22:30",
+      "venueId": "47",
+      "venue": "Comedy Café Berlin",
+      "address": "Roseggerstr. 17",
+      "categoryLabels": [
+        "Improv",
+        "Jam"
+      ],
+      "eventStatus": "https://schema.org/EventScheduled",
+      "availability": "inStock"
+    }
+  ],
+  "sourceInputs": [
+    {
+      "url": "https://www.comedycafeberlin.com/",
+      "sha256": "ee151ab7e707ff49717158e039b4e23a174c74692738354da765959d30776581",
+      "bytes": 193910,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:02:57.399Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/",
+      "sha256": "bdb04cccb4c1f0875c75fb86d7631f9b2374492443dd6a1920c5699e2eccdeb4",
+      "bytes": 29777,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:03:47.389Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/?ical=1",
+      "sha256": "d2a2d8d275b8d30858d38fff543deec3d09376651fd06b6b825b4493afd94d60",
+      "bytes": 41407,
+      "contentType": "text/calendar; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:03:48.185Z",
+      "requestAccept": "application/json,text/html,text/plain;q=0.9"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/events?per_page=25&starts_after=2026-11-15+00%3A00%3A00&strict_dates=true",
+      "sha256": "67558903f7a9db2a6e8f75b087793832e37c94a69e61ed761a0995cc022b5677",
+      "bytes": 140418,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:12:28.610Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/events?per_page=25&starts_after=2026-11-15+00%3A00%3A00&strict_dates=true&page=2",
+      "sha256": "021c1bc3d084b2806b4eb9bead966a9a57abc15f6706df59850319ea0ebabece",
+      "bytes": 144453,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:12:29.621Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/wp-json/tribe/events/v1/events?per_page=25&starts_after=2026-11-15+00%3A00%3A00&strict_dates=true&page=3",
+      "sha256": "bda765b56a3f0a0005535dc228e5fdc3c148969af1c78b8a084fc8fe3fa54881",
+      "bytes": 6668,
+      "contentType": "application/json; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:13:21.256Z",
+      "requestAccept": "application/json"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/",
+      "sha256": "e0536464f069398462459242ea7ac8dcb0e883a1bacb1fb89a408dab122d66d4",
+      "bytes": 190821,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:03:46.719Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/2/",
+      "sha256": "89dbc1fadd5d5f5cbd8e6e02c466166291fa46df54f614d97f8a79e6c3e1317b",
+      "bytes": 192071,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:48.021Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/3/",
+      "sha256": "1e3ce090e8c56a2c1d1bab5d1a77eb9389811d85561a716a9fdda9b16ab78cee",
+      "bytes": 191915,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:49.353Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/4/",
+      "sha256": "defbb5d6e0bdc9a68af81016481cbb674653f5d1fb87ac0088c45ab09179319b",
+      "bytes": 191957,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:50.661Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.comedycafeberlin.com/schedule/photo/page/5/",
+      "sha256": "dc80585e5585663769ced3fa717fc7b6624f2f946a928044358a1b6b09a5153f",
+      "bytes": 147443,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T07:05:51.869Z",
+      "requestAccept": "text/html"
+    }
+  ]
+}

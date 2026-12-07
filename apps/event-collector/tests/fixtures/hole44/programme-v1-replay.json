@@ -1,0 +1,395 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">07</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Achtung! Die Show wird aus dem Huxleys ins Hole44 verschoben. Bereits gekaufte Tickets behalten ihre Gültigkeit.</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-07-xwave/\"> XWAVE</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">09</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data warning grid-90 tablet-grid-80 mobile-grid-70\">\n<span class=\"warning\"><i class=\"fa fa-exclamation-triangle fa-lg\"></i> Abgesagt!</span>\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-09-haaland936/\"> Haaland936</a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/deutschrap/\">Deutschrap</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">19</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Achtung! Die Show von VEYSEL am 19.12. im Hole findet nicht statt, sie wird mit der Show von KC REBELL am 22.05.27 im Huxleys zusammengelegt!</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-19-veysel/\"> VEYSEL</a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/deutschrap/\">Deutschrap</a>, <a href=\"https://hole-berlin.de/events/genre/hip-hop/\">Hip Hop</a> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "de847e3c8d2234301a5b6d0803bcc2c8d70f6447957b5ab521f004e245e0af39",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "722b0d6b883768f63d1d121b5e57620e7377e26d1e18aec5d06f977f4a09d4b1",
+    "accepted": true,
+    "recordCount": 2,
+    "diagnosticCodes": [
+      "unrecognized-status-notice"
+    ]
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">29</div>\n        <div class=\"event_month\">Jan. 2027</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Achtung: Die Show wird aus dem Hole44 in das Huxleys HOCHVERLEGT!</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-killerpilze/\"> KILLERPILZE</a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/alternative-rock/\">Alternative-Rock</a>, <a href=\"https://hole-berlin.de/events/genre/pop-rock/\">Pop-Rock</a>, <a href=\"https://hole-berlin.de/events/genre/punk-rock/\">Punk Rock</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">13</div>\n        <div class=\"event_month\">Apr. 2027</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Hinweis: Das Konzert wurde vom Lido ins Hole 44 verlegt! Das Konzert wurde vom 19.10.26 auf den 13.04.27 verschoben! Alle bisher erworbenen Tickets behalten ihre Gültigkeit.</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-13-ghostkid/\"> GHØSTKID <span class=\"event-support\">+Support: Dropout Kings & Stain The Canvas </span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/metalcore/\">Metalcore</a>, <a href=\"https://hole-berlin.de/events/genre/nu-metal/\">Nu-Metal</a>, <a href=\"https://hole-berlin.de/events/genre/post-hardcore/\">Post-Hardcore</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "1a16b93d7469f89d60999dd58e5d5d0d88fee2ce8cac4b704f8824b24d25c384",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "04e284415962d8f9bdb3abe6a6a7169d197c6f859f81ade66ddf4f84f8475a8c",
+    "accepted": true,
+    "recordCount": 2,
+    "diagnosticCodes": []
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">05</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-05-the-new-roses/\"> THE NEW ROSES <span class=\"event-support\">+ Support: MASSIVE WAGONS</span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/rock/\">Rock</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">06</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-06-mcnd/\"> MCND</a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/k-pop/\">K-Pop</a> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "35a63b179f50024544d33ecaca7a2e2619072322a47118442ca8f5305079d221",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "07c172512f16876f36cea629cb3ab19b772bfb5ac6207ab2f2270d5758a4e91d",
+    "accepted": true,
+    "recordCount": 2,
+    "diagnosticCodes": []
+  },
+  {
+    "id": "truncated",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-truncated",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">05</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-05-the-new-roses/\"> THE NEW ROSES <span class=\"event-support\">+ Support: MASSIVE WAGONS</span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/rock/\">Rock</a> </div>\n</div>\n\n</li></ul></div></div></p></div></di",
+          "captureHash": "cbc3e13a4a06b8e0c73754f446ffcbed548ba8b68d1f7ce3998c37b5c453061d",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "e28459776735b602c01d7b6e322aa9880cbc6dba89ba63f8feaf60c4ce428c18",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-programme-end",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "continuation",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<link rel=\"next\" href=\"/events/page/2/\"><main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "447955cf21af59c9c6d630491aea02db9376f3e3f8be7e8c1dac5a3f7d9f92de",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "436ff7cdf37a80eb7d7e57cfff1847244773a46c3848464982c23cf5d10b5c6e",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unexpected-continuation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "duplicate",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-duplicate",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "c835d1ccf4e5f77d6958af0620f010bda0676dc4f63df527d0d7daaabe0fd6df",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "8b321c24c2e3ba872f1a592b97aefc4f93b0b1a0bbd9b5c9ee096b213061f3d2",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-duplicate-occurrence",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "unexpected-move",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-unexpected-move",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">29</div>\n        <div class=\"event_month\">Jan. 2027</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Achtung: Die Show wird aus dem Hole44 in das Huxleys nicht HOCHVERLEGT!</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-killerpilze/\"> KILLERPILZE</a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/alternative-rock/\">Alternative-Rock</a>, <a href=\"https://hole-berlin.de/events/genre/pop-rock/\">Pop-Rock</a>, <a href=\"https://hole-berlin.de/events/genre/punk-rock/\">Punk Rock</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "cbd3455e300093cce0918085438f551d66aae17806889b79749b7aa00e8e651e",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "30186216e9e2379ce81161f2dd3b719a9eaeaa79b625b6aa632a876bcb729c78",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unresolved-change-notice",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "date-disagreement",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-date-disagreement",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">13</div>\n        <div class=\"event_month\">Apr. 2027</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Hinweis: Das Konzert wurde vom Lido ins Hole 44 verlegt! Das Konzert wurde vom 19.10.26 auf den 14.04.27 verschoben! Alle bisher erworbenen Tickets behalten ihre Gültigkeit.</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-13-ghostkid/\"> GHØSTKID <span class=\"event-support\">+Support: Dropout Kings & Stain The Canvas </span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/metalcore/\">Metalcore</a>, <a href=\"https://hole-berlin.de/events/genre/nu-metal/\">Nu-Metal</a>, <a href=\"https://hole-berlin.de/events/genre/post-hardcore/\">Post-Hardcore</a> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "ed86ca39d7c12ff2eb426e8ca2a8383d93f6b9c1d608e9db455ddcdda5d6f0e2",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "4d91bcf8397f25755e2c4170b35cc47ce607ebd80b579dce18df1e745b822171",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-notice-date-conflict",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "url-fallback",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-url-fallback",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">05</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\"> THE NEW ROSES <span class=\"event-support\">+ Support: MASSIVE WAGONS</span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/rock/\">Rock</a> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "10c5ecf8c961c5bda3deda711e3654ee03b68669da6fabb4487132a7e6b327d0",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "6425d4938f275ab3e8af1d08d071201e8158231d719ef53ff6842986fa0709a9",
+    "accepted": true,
+    "recordCount": 1,
+    "diagnosticCodes": [
+      "event-url-fallback"
+    ]
+  },
+  {
+    "id": "title-drop-at-threshold",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-title-drop-at-threshold",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">05</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-05-the-new-roses/\"> THE NEW ROSES <span class=\"event-support\">+ Support: MASSIVE WAGONS</span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/rock/\">Rock</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">06</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-06-mcnd/\"></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/k-pop/\">K-Pop</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">07</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Achtung! Die Show wird aus dem Huxleys ins Hole44 verschoben. Bereits gekaufte Tickets behalten ihre Gültigkeit.</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-07-xwave/\"> XWAVE</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">09</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data warning grid-90 tablet-grid-80 mobile-grid-70\">\n<span class=\"warning\"><i class=\"fa fa-exclamation-triangle fa-lg\"></i> Abgesagt!</span>\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-09-haaland936/\"> Haaland936</a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/deutschrap/\">Deutschrap</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "452762106dcf79a8734b5aff0d08bff2b319f18268e3e9f03805c8d538d90652",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "b4d1261df36d7f76f803dc0cef2fc767b0a12f8eb5454525a590f5ae5e9c7a72",
+    "accepted": true,
+    "recordCount": 4,
+    "diagnosticCodes": [
+      "row-dropped-missing-title",
+      "unrecognized-status-notice"
+    ]
+  },
+  {
+    "id": "title-drop-over-threshold",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-title-drop-over-threshold",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">05</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-05-the-new-roses/\"> THE NEW ROSES <span class=\"event-support\">+ Support: MASSIVE WAGONS</span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/rock/\">Rock</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">06</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-06-mcnd/\"></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/k-pop/\">K-Pop</a> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "ae41f9f67ef0018b7ee8eaa87bce54f2ce86081c2dcf44d8d7bbc13398cb2dd8",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "4e7a76987e54392055baccbd0f13371571a71973df8b191f3162e640739b3ec7",
+    "accepted": false,
+    "recordCount": 1,
+    "diagnosticCodes": [
+      "row-dropped-missing-title"
+    ]
+  },
+  {
+    "id": "bounded-empty",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-bounded-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">05</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-05-the-new-roses/\"> THE NEW ROSES <span class=\"event-support\">+ Support: MASSIVE WAGONS</span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/rock/\">Rock</a> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "4aae36fd1876b6ec46d954363ea9b832213ed5d9d02ca366f4e690b5d5574164",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "aecee264e9c7718e59b6b3935fb289f79e5199e3e80c1aeb4385051165ed936f",
+    "accepted": true,
+    "recordCount": 0,
+    "diagnosticCodes": []
+  },
+  {
+    "id": "updated-title",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-updated-title",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">05</div>\n        <div class=\"event_month\">Dez. 2026</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2026-12-05-the-new-roses/\"> THE NEW ROSES (updated) <span class=\"event-support\">+ Support: MASSIVE WAGONS</span></a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/rock/\">Rock</a> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "65e13e0c25ef0d6d772c31b9db9004beb9e34d1020f881bb46470b034ca4bea3",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "f946c400a463bb63c4b0e585fe29df4fa088a2b37ada7dba80eddc76b1389c32",
+    "accepted": true,
+    "recordCount": 1,
+    "diagnosticCodes": []
+  }
+]

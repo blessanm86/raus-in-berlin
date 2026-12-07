@@ -1,0 +1,826 @@
+{
+  "schemaVersion": 1,
+  "kind": "synthetic-offline-recovery-fixture",
+  "note": "Explicit synthetic example.invalid data; no source or model response. Not production financial or provider acceptance.",
+  "master": {
+    "schemaVersion": 1,
+    "venues": [
+      {
+        "schemaVersion": 1,
+        "id": "venue:fixture",
+        "aliases": [
+          "venue:old-name"
+        ],
+        "name": "Fixture venue",
+        "locationIds": [
+          "location:hall",
+          "location:studio"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": [
+          "https://example.invalid/"
+        ]
+      }
+    ],
+    "locations": [
+      {
+        "schemaVersion": 1,
+        "id": "location:hall",
+        "aliases": [],
+        "name": "Hall",
+        "venueId": "venue:fixture",
+        "parentLocationId": null,
+        "address": "Berlin",
+        "sourceUrls": []
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:studio",
+        "aliases": [],
+        "name": "Studio",
+        "venueId": "venue:fixture",
+        "parentLocationId": null,
+        "address": "Berlin",
+        "sourceUrls": []
+      }
+    ],
+    "sourceOccurrences": [
+      {
+        "schemaVersion": 1,
+        "id": "observation:performance-42",
+        "identity": {
+          "sourceId": "source:programme",
+          "occurrenceKey": "performance-42",
+          "keyStrength": "native_performance_id",
+          "nativePerformanceId": "42",
+          "productionId": "production-7",
+          "aliases": [
+            "old-key-42"
+          ]
+        },
+        "eventUrl": "https://example.invalid/programme?eventdate_id=42",
+        "detailUrl": null,
+        "ticketUrls": [],
+        "facts": {
+          "kind": "performance",
+          "title": "Mixed programme",
+          "description": null,
+          "schedule": {
+            "show": {
+              "localDate": "2026-10-25",
+              "localTime": null,
+              "timezone": "Europe/Berlin",
+              "resolution": "date_only",
+              "instant": null,
+              "offset": null,
+              "rawText": "25.10.2026",
+              "interpretation": "Explicit date; no show time published"
+            },
+            "doors": null,
+            "end": null,
+            "rawDateText": "25.10.2026"
+          },
+          "locationIds": [
+            "location:hall",
+            "location:studio"
+          ],
+          "lifecycle": "unknown",
+          "availability": "unknown",
+          "sourceLabels": [
+            {
+              "field": "category",
+              "value": "Workshop"
+            }
+          ],
+          "notices": []
+        },
+        "evidence": [
+          {
+            "sourceId": "source:programme",
+            "runId": "run:fixture",
+            "url": "https://example.invalid/programme?eventdate_id=42",
+            "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "locator": "$.events[0]",
+            "excerpt": "Workshop — Termin folgt"
+          }
+        ],
+        "payloadHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "firstSeenAt": "2026-10-18T18:00:00Z",
+        "lastSeenAt": "2026-10-18T18:00:00Z",
+        "lastConfirmedAt": "2026-10-18T18:00:00Z",
+        "lastConfirmedRunId": "run:fixture"
+      }
+    ],
+    "occurrences": [
+      {
+        "schemaVersion": 1,
+        "id": "event:stable-42",
+        "aliases": [],
+        "sourceOccurrenceIds": [
+          "observation:performance-42"
+        ],
+        "facts": {
+          "kind": "performance",
+          "title": "Mixed programme",
+          "description": null,
+          "schedule": {
+            "show": {
+              "localDate": "2026-10-25",
+              "localTime": null,
+              "timezone": "Europe/Berlin",
+              "resolution": "date_only",
+              "instant": null,
+              "offset": null,
+              "rawText": "25.10.2026",
+              "interpretation": "Explicit date; no show time published"
+            },
+            "doors": null,
+            "end": null,
+            "rawDateText": "25.10.2026"
+          },
+          "locationIds": [
+            "location:hall",
+            "location:studio"
+          ],
+          "lifecycle": "unknown",
+          "availability": "unknown",
+          "sourceLabels": [
+            {
+              "field": "category",
+              "value": "Workshop"
+            }
+          ],
+          "notices": []
+        },
+        "classification": {
+          "schemaVersion": 1,
+          "taxonomyVersion": 1,
+          "rulesVersion": "1",
+          "inputHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "language": "de",
+          "ruleTags": {
+            "eventTypes": [],
+            "musicGenres": []
+          },
+          "model": null,
+          "unresolvedHeads": [
+            "eventTypes",
+            "musicGenres"
+          ],
+          "validationState": "pending",
+          "validatedAt": null,
+          "updatedAt": "2026-10-18T18:00:00Z"
+        },
+        "freshness": {
+          "state": "unknown",
+          "lastConfirmedAt": null,
+          "lastAttemptAt": null,
+          "warnings": []
+        },
+        "provenance": [
+          {
+            "field": "kind",
+            "evidence": [
+              {
+                "sourceId": "source:programme",
+                "runId": "run:fixture",
+                "url": "https://example.invalid/programme?eventdate_id=42",
+                "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "locator": "$.events[0]",
+                "excerpt": "Workshop — Termin folgt"
+              }
+            ]
+          },
+          {
+            "field": "title",
+            "evidence": [
+              {
+                "sourceId": "source:programme",
+                "runId": "run:fixture",
+                "url": "https://example.invalid/programme?eventdate_id=42",
+                "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "locator": "$.events[0]",
+                "excerpt": "Workshop — Termin folgt"
+              }
+            ]
+          },
+          {
+            "field": "schedule",
+            "evidence": [
+              {
+                "sourceId": "source:programme",
+                "runId": "run:fixture",
+                "url": "https://example.invalid/programme?eventdate_id=42",
+                "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "locator": "$.events[0]",
+                "excerpt": "Workshop — Termin folgt"
+              }
+            ]
+          },
+          {
+            "field": "locationIds",
+            "evidence": [
+              {
+                "sourceId": "source:programme",
+                "runId": "run:fixture",
+                "url": "https://example.invalid/programme?eventdate_id=42",
+                "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "locator": "$.events[0]",
+                "excerpt": "Workshop — Termin folgt"
+              }
+            ]
+          },
+          {
+            "field": "sourceLabels",
+            "evidence": [
+              {
+                "sourceId": "source:programme",
+                "runId": "run:fixture",
+                "url": "https://example.invalid/programme?eventdate_id=42",
+                "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "locator": "$.events[0]",
+                "excerpt": "Workshop — Termin folgt"
+              }
+            ]
+          }
+        ],
+        "revision": 1,
+        "createdAt": "2026-10-18T18:00:00Z",
+        "updatedAt": "2026-10-18T18:00:00Z"
+      }
+    ],
+    "revisions": [],
+    "lifecycle": {
+      "schemaVersion": 1,
+      "observations": [],
+      "archive": []
+    },
+    "identity": {
+      "schemaVersion": 1,
+      "assignments": [],
+      "overrides": [],
+      "claims": [],
+      "redirects": []
+    },
+    "revision": 1,
+    "registry": {
+      "schemaVersion": 1,
+      "venues": [
+        {
+          "schemaVersion": 1,
+          "id": "venue:fixture",
+          "aliases": [
+            "venue:old-name"
+          ],
+          "name": "Fixture venue",
+          "locationIds": [
+            "location:hall",
+            "location:studio"
+          ],
+          "state": "enabled",
+          "blockedReason": null,
+          "sourceUrls": [
+            "https://example.invalid/"
+          ]
+        }
+      ],
+      "locations": [
+        {
+          "schemaVersion": 1,
+          "id": "location:hall",
+          "aliases": [],
+          "name": "Hall",
+          "venueId": "venue:fixture",
+          "parentLocationId": null,
+          "address": "Berlin",
+          "sourceUrls": []
+        },
+        {
+          "schemaVersion": 1,
+          "id": "location:studio",
+          "aliases": [],
+          "name": "Studio",
+          "venueId": "venue:fixture",
+          "parentLocationId": null,
+          "address": "Berlin",
+          "sourceUrls": []
+        }
+      ],
+      "sources": [
+        {
+          "schemaVersion": 1,
+          "id": "source:programme",
+          "adapterVersion": "1",
+          "origin": "venue-owned",
+          "venuePageUrl": "https://example.invalid",
+          "delegationUrl": null,
+          "allowedHosts": [
+            "example.invalid"
+          ],
+          "entryUrls": [
+            "https://example.invalid/programme"
+          ],
+          "servedVenueIds": [
+            "venue:fixture"
+          ],
+          "servedLocationIds": [
+            "location:hall",
+            "location:studio"
+          ],
+          "discovery": "api",
+          "terminationRule": "Follow next until null",
+          "emptyResultRule": "Explicit total zero",
+          "maxRequests": 100,
+          "maxDurationMs": 60000
+        }
+      ],
+      "providers": [
+        {
+          "schemaVersion": 1,
+          "id": "provider:fixture",
+          "venueId": "venue:fixture",
+          "sourceIds": [
+            "source:programme"
+          ],
+          "locationIds": [
+            "location:hall",
+            "location:studio"
+          ],
+          "state": "enabled",
+          "blockedReason": null,
+          "coverageContractVersion": "1",
+          "acceptanceUnit": "whole-provider",
+          "fixturePaths": [
+            "tests/fixtures/catalog.json"
+          ]
+        }
+      ]
+    },
+    "runs": [
+      {
+        "schemaVersion": 1,
+        "runId": "run:fixture",
+        "startedAt": "2026-10-18T17:00:00Z",
+        "finishedAt": "2026-10-18T18:00:00Z",
+        "registry": {
+          "schemaVersion": 1,
+          "venues": [
+            {
+              "schemaVersion": 1,
+              "id": "venue:fixture",
+              "aliases": [
+                "venue:old-name"
+              ],
+              "name": "Fixture venue",
+              "locationIds": [
+                "location:hall",
+                "location:studio"
+              ],
+              "state": "enabled",
+              "blockedReason": null,
+              "sourceUrls": [
+                "https://example.invalid/"
+              ]
+            }
+          ],
+          "locations": [
+            {
+              "schemaVersion": 1,
+              "id": "location:hall",
+              "aliases": [],
+              "name": "Hall",
+              "venueId": "venue:fixture",
+              "parentLocationId": null,
+              "address": "Berlin",
+              "sourceUrls": []
+            },
+            {
+              "schemaVersion": 1,
+              "id": "location:studio",
+              "aliases": [],
+              "name": "Studio",
+              "venueId": "venue:fixture",
+              "parentLocationId": null,
+              "address": "Berlin",
+              "sourceUrls": []
+            }
+          ],
+          "sources": [
+            {
+              "schemaVersion": 1,
+              "id": "source:programme",
+              "adapterVersion": "1",
+              "origin": "venue-owned",
+              "venuePageUrl": "https://example.invalid",
+              "delegationUrl": null,
+              "allowedHosts": [
+                "example.invalid"
+              ],
+              "entryUrls": [
+                "https://example.invalid/programme"
+              ],
+              "servedVenueIds": [
+                "venue:fixture"
+              ],
+              "servedLocationIds": [
+                "location:hall",
+                "location:studio"
+              ],
+              "discovery": "api",
+              "terminationRule": "Follow next until null",
+              "emptyResultRule": "Explicit total zero",
+              "maxRequests": 100,
+              "maxDurationMs": 60000
+            }
+          ],
+          "providers": [
+            {
+              "schemaVersion": 1,
+              "id": "provider:fixture",
+              "venueId": "venue:fixture",
+              "sourceIds": [
+                "source:programme"
+              ],
+              "locationIds": [
+                "location:hall",
+                "location:studio"
+              ],
+              "state": "enabled",
+              "blockedReason": null,
+              "coverageContractVersion": "1",
+              "acceptanceUnit": "whole-provider",
+              "fixturePaths": [
+                "tests/fixtures/catalog.json"
+              ]
+            }
+          ]
+        },
+        "results": [
+          {
+            "schemaVersion": 1,
+            "providerId": "provider:fixture",
+            "runId": "run:fixture",
+            "requestedScope": {
+              "kind": "all-published"
+            },
+            "startedAt": "2026-10-18T17:00:00Z",
+            "finishedAt": "2026-10-18T18:00:00Z",
+            "disposition": "accepted",
+            "health": "healthy",
+            "sources": [
+              {
+                "schemaVersion": 1,
+                "sourceId": "source:programme",
+                "adapterVersion": "1",
+                "runId": "run:fixture",
+                "startedAt": "2026-10-18T17:00:00Z",
+                "finishedAt": "2026-10-18T18:00:00Z",
+                "requestedScope": {
+                  "kind": "all-published"
+                },
+                "status": "success",
+                "scopeComplete": true,
+                "scopeEvidence": [
+                  {
+                    "sourceId": "source:programme",
+                    "runId": "run:fixture",
+                    "url": "https://example.invalid/programme?eventdate_id=42",
+                    "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                    "locator": "$.events[0]",
+                    "excerpt": "Workshop — Termin folgt"
+                  }
+                ],
+                "requestCount": 1,
+                "partitions": [
+                  {
+                    "id": "programme",
+                    "scope": {
+                      "kind": "all-published"
+                    },
+                    "locationIds": [
+                      "location:hall",
+                      "location:studio"
+                    ],
+                    "complete": true,
+                    "termination": "source-end",
+                    "terminationEvidence": [
+                      {
+                        "sourceId": "source:programme",
+                        "runId": "run:fixture",
+                        "url": "https://example.invalid/programme?eventdate_id=42",
+                        "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                        "locator": "$.events[0]",
+                        "excerpt": "Workshop — Termin folgt"
+                      }
+                    ],
+                    "visitedUrls": [
+                      "https://example.invalid/programme"
+                    ],
+                    "publishedDateExtrema": {
+                      "from": "2026-10-25",
+                      "to": "2026-10-25"
+                    },
+                    "recordCount": 1,
+                    "duplicateCount": 0,
+                    "detailFailureCount": 0,
+                    "emptyEvidence": [],
+                    "warnings": []
+                  }
+                ],
+                "diagnostics": [],
+                "observationCount": 1
+              }
+            ],
+            "acceptedPartitions": [
+              {
+                "sourceId": "source:programme",
+                "partitionId": "programme"
+              }
+            ],
+            "reasons": []
+          }
+        ]
+      }
+    ]
+  },
+  "detailed": {
+    "schemaVersion": 1,
+    "committed": true,
+    "commitOutcome": "committed",
+    "diagnostics": [],
+    "collection": {
+      "schemaVersion": 1,
+      "runId": "run:fixture",
+      "startedAt": "2026-10-18T17:00:00Z",
+      "finishedAt": "2026-10-18T18:00:00Z",
+      "registry": {
+        "schemaVersion": 1,
+        "venues": [
+          {
+            "schemaVersion": 1,
+            "id": "venue:fixture",
+            "aliases": [
+              "venue:old-name"
+            ],
+            "name": "Fixture venue",
+            "locationIds": [
+              "location:hall",
+              "location:studio"
+            ],
+            "state": "enabled",
+            "blockedReason": null,
+            "sourceUrls": [
+              "https://example.invalid/"
+            ]
+          }
+        ],
+        "locations": [
+          {
+            "schemaVersion": 1,
+            "id": "location:hall",
+            "aliases": [],
+            "name": "Hall",
+            "venueId": "venue:fixture",
+            "parentLocationId": null,
+            "address": "Berlin",
+            "sourceUrls": []
+          },
+          {
+            "schemaVersion": 1,
+            "id": "location:studio",
+            "aliases": [],
+            "name": "Studio",
+            "venueId": "venue:fixture",
+            "parentLocationId": null,
+            "address": "Berlin",
+            "sourceUrls": []
+          }
+        ],
+        "sources": [
+          {
+            "schemaVersion": 1,
+            "id": "source:programme",
+            "adapterVersion": "1",
+            "origin": "venue-owned",
+            "venuePageUrl": "https://example.invalid",
+            "delegationUrl": null,
+            "allowedHosts": [
+              "example.invalid"
+            ],
+            "entryUrls": [
+              "https://example.invalid/programme"
+            ],
+            "servedVenueIds": [
+              "venue:fixture"
+            ],
+            "servedLocationIds": [
+              "location:hall",
+              "location:studio"
+            ],
+            "discovery": "api",
+            "terminationRule": "Follow next until null",
+            "emptyResultRule": "Explicit total zero",
+            "maxRequests": 100,
+            "maxDurationMs": 60000
+          }
+        ],
+        "providers": [
+          {
+            "schemaVersion": 1,
+            "id": "provider:fixture",
+            "venueId": "venue:fixture",
+            "sourceIds": [
+              "source:programme"
+            ],
+            "locationIds": [
+              "location:hall",
+              "location:studio"
+            ],
+            "state": "enabled",
+            "blockedReason": null,
+            "coverageContractVersion": "1",
+            "acceptanceUnit": "whole-provider",
+            "fixturePaths": [
+              "tests/fixtures/catalog.json"
+            ]
+          }
+        ]
+      },
+      "results": [
+        {
+          "schemaVersion": 1,
+          "providerId": "provider:fixture",
+          "runId": "run:fixture",
+          "requestedScope": {
+            "kind": "all-published"
+          },
+          "startedAt": "2026-10-18T17:00:00Z",
+          "finishedAt": "2026-10-18T18:00:00Z",
+          "disposition": "accepted",
+          "health": "healthy",
+          "sources": [
+            {
+              "schemaVersion": 1,
+              "sourceId": "source:programme",
+              "adapterVersion": "1",
+              "runId": "run:fixture",
+              "startedAt": "2026-10-18T17:00:00Z",
+              "finishedAt": "2026-10-18T18:00:00Z",
+              "requestedScope": {
+                "kind": "all-published"
+              },
+              "status": "success",
+              "scopeComplete": true,
+              "scopeEvidence": [
+                {
+                  "sourceId": "source:programme",
+                  "runId": "run:fixture",
+                  "url": "https://example.invalid/programme?eventdate_id=42",
+                  "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "locator": "$.events[0]",
+                  "excerpt": "Workshop — Termin folgt"
+                }
+              ],
+              "requestCount": 1,
+              "partitions": [
+                {
+                  "id": "programme",
+                  "scope": {
+                    "kind": "all-published"
+                  },
+                  "locationIds": [
+                    "location:hall",
+                    "location:studio"
+                  ],
+                  "complete": true,
+                  "termination": "source-end",
+                  "terminationEvidence": [
+                    {
+                      "sourceId": "source:programme",
+                      "runId": "run:fixture",
+                      "url": "https://example.invalid/programme?eventdate_id=42",
+                      "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "locator": "$.events[0]",
+                      "excerpt": "Workshop — Termin folgt"
+                    }
+                  ],
+                  "visitedUrls": [
+                    "https://example.invalid/programme"
+                  ],
+                  "publishedDateExtrema": {
+                    "from": "2026-10-25",
+                    "to": "2026-10-25"
+                  },
+                  "recordCount": 1,
+                  "duplicateCount": 0,
+                  "detailFailureCount": 0,
+                  "emptyEvidence": [],
+                  "warnings": []
+                }
+              ],
+              "observations": [
+                {
+                  "schemaVersion": 1,
+                  "id": "observation:performance-42",
+                  "identity": {
+                    "sourceId": "source:programme",
+                    "occurrenceKey": "performance-42",
+                    "keyStrength": "native_performance_id",
+                    "nativePerformanceId": "42",
+                    "productionId": "production-7",
+                    "aliases": [
+                      "old-key-42"
+                    ]
+                  },
+                  "eventUrl": "https://example.invalid/programme?eventdate_id=42",
+                  "detailUrl": null,
+                  "ticketUrls": [],
+                  "facts": {
+                    "kind": "performance",
+                    "title": "Mixed programme",
+                    "description": null,
+                    "schedule": {
+                      "show": {
+                        "localDate": "2026-10-25",
+                        "localTime": null,
+                        "timezone": "Europe/Berlin",
+                        "resolution": "date_only",
+                        "instant": null,
+                        "offset": null,
+                        "rawText": "25.10.2026",
+                        "interpretation": "Explicit date; no show time published"
+                      },
+                      "doors": null,
+                      "end": null,
+                      "rawDateText": "25.10.2026"
+                    },
+                    "locationIds": [
+                      "location:hall",
+                      "location:studio"
+                    ],
+                    "lifecycle": "unknown",
+                    "availability": "unknown",
+                    "sourceLabels": [
+                      {
+                        "field": "category",
+                        "value": "Workshop"
+                      }
+                    ],
+                    "notices": []
+                  },
+                  "evidence": [
+                    {
+                      "sourceId": "source:programme",
+                      "runId": "run:fixture",
+                      "url": "https://example.invalid/programme?eventdate_id=42",
+                      "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                      "locator": "$.events[0]",
+                      "excerpt": "Workshop — Termin folgt"
+                    }
+                  ],
+                  "payloadHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "firstSeenAt": "2026-10-18T18:00:00Z",
+                  "lastSeenAt": "2026-10-18T18:00:00Z",
+                  "lastConfirmedAt": "2026-10-18T18:00:00Z",
+                  "lastConfirmedRunId": "run:fixture"
+                }
+              ],
+              "diagnostics": []
+            }
+          ],
+          "acceptedPartitions": [
+            {
+              "sourceId": "source:programme",
+              "partitionId": "programme"
+            }
+          ],
+          "reasons": []
+        }
+      ]
+    },
+    "summary": {
+      "requestedProviders": [
+        "provider:fixture"
+      ],
+      "accepted": 1,
+      "rejected": 0,
+      "additions": 1,
+      "updates": 0,
+      "missing": 0,
+      "stale": 0,
+      "identityReviews": 0,
+      "classificationPending": 1,
+      "classificationUnknown": 1,
+      "accountingPending": 0,
+      "modelNeeded": 1,
+      "knownCoverageGaps": []
+    },
+    "classifications": [],
+    "attempts": [],
+    "retainedCandidates": [],
+    "quarantinedIdentities": [],
+    "rejectedCandidates": [],
+    "reconciliationDiagnostics": []
+  }
+}

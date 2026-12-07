@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ProgrammeHeader } from '../components/programme/ProgrammeHeader';
+import { themeBackgrounds } from '../design/theme';
+import '../styles/programme.css';
+---
+
+<BaseLayout
+  title="Page not found — Raus in Berlin"
+  description="This page could not be found. Browse upcoming events in Berlin."
+  themeColor={themeBackgrounds.dark}
+  lightThemeColor={themeBackgrounds.light}
+>
+  <div class="wg-programme">
+    <div class="wg-shell">
+      <ProgrammeHeader />
+      <main class="wg-intro">
+        <h1>Page not found</h1>
+        <p>
+          <a href="/">Browse upcoming events</a>
+        </p>
+      </main>
+    </div>
+  </div>
+</BaseLayout>

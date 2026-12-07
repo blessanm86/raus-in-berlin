@@ -1,0 +1,49 @@
+name: Check hosted collector sandbox
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NX_DAEMON: 'false'
+      NX_NO_CLOUD: 'true'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - run: npm install --global pnpm@12.23.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
+      - name: Prepare the pinned Docker runtime on the disposable runner
+        run: |
+          test "$(uname -m)" = x86_64
+          # The sandbox accepts only an explicit socket owned by its caller.
+          sudo chown "$(id -u)" /var/run/docker.sock
+          image=$(node --input-type=module -e 'import { ISOLATION_IMAGE } from "./apps/event-collector/dist/maintenance/isolation.js"; console.log(ISOLATION_IMAGE)')
+          /usr/bin/docker --host unix:///var/run/docker.sock pull --platform linux/amd64 "$image"
+          mkdir "$RUNNER_TEMP/collector-sandbox-check"
+      - name: Verify isolation, compile and replay retained inputs
+        run: |
+          TMPDIR="$RUNNER_TEMP/collector-sandbox-check" node apps/event-collector/acceptance/hosted-sandbox-check.mjs \
+            node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib
+      - name: Verify there are no containers or staging files left
+        if: always()
+        run: |
+          containers=$(/usr/bin/docker --host unix:///var/run/docker.sock ps -aq --filter name=ble-parser-)
+          if [[ -n "$containers" ]]; then
+            /usr/bin/docker --host unix:///var/run/docker.sock rm -f $containers
+            exit 1
+          fi
+          if [[ -d "$RUNNER_TEMP/collector-sandbox-check" ]]; then
+            rmdir "$RUNNER_TEMP/collector-sandbox-check"
+          fi

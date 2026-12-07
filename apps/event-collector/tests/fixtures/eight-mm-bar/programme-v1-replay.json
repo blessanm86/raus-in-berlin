@@ -1,0 +1,1817 @@
+[
+  {
+    "id": "december-excerpt",
+    "input": {
+      "sourceId": "source:8mm-bar-programme",
+      "runId": "run:8mm-december-excerpt",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T04:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.8mmbar.de/program?view=list&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":false,\"upcoming\":[{\"id\":\"6b1053c113e65736965d16d6\",\"startDate\":1797530400011,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"6b10515b101d2c64c3ad72c5\",\"startDate\":1796580000586,\"collectionId\":\"6057a99539ac75765fd9b9e0\"}],\"past\":[]}",
+          "captureHash": "4faa6d573fe2b47b24a913fd58250cde54a0e871b9b54dae1ae02d9722d06de2",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1796079600000,\"empty\":false,\"pagination\":{\"prevPageUrl\":\"?month=november-2026&view=calendar\",\"nextPageUrl\":\"?month=january-2027&view=calendar\"},\"items\":[{\"id\":\"6b1053c113e65736965d16d6\",\"title\":\"8MM + Shameless Limitless pres: SPECTRES \",\"startDate\":1797530400011,\"endDate\":1797534000011,\"fullUrl\":\"/program/2026/12/17/8mm-shameless-limitless-pres-spectres\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796232186970\\\" id=\\\"item-6b1053c113e65736965d16d6\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-b8925a05cb0b9c7907a8\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">8MM and Shameless Limitless winter selections present the long awaited Berlin return of SPECTRES</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Doors: 19:00</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Showtime: 20:45 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Aftershow dj set TBC: 22:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Spectres are a noise rock band who across four studio albums Dying (2015), Condition (2017),</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">It's Never Going To Happen And This Is Why (2020), AM-DRAM (2024) and countless other</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">releases have cemented their reputation as one of the UK’s most visceral and uncompromising</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">acts. Live they are an unremitting squall of noise. Their situationist, subversive skirmishes with</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">the music industry have created many hot messes and cold shoulders.</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">This will be the band first show in Berlin since 2018.</p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"6b10515b101d2c64c3ad72c5\",\"title\":\"Kira Krempova Dj set \",\"startDate\":1796580000586,\"endDate\":1796583600586,\"fullUrl\":\"/program/2026/12/6/kira-krempova-dj-set\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"\"},{\"id\":\"6b10502325994133bb108b87\",\"title\":\"ICY BDAY BASH!! DJ CREW\",\"startDate\":1796504400764,\"endDate\":1796508000764,\"fullUrl\":\"/program/2026/12/5/icy-bday-bash-dj-crew\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796231237550\\\" id=\\\"item-6b10502325994133bb108b87\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-f5b683942cde8edf2d76\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">ALLING ALL FREAKS, GEEKS AND GHOULS…<br><br>I’m having my birthday bash extravaganza this Saturday at <a href=\\\"https://www.instagram.com/8mmbar/\\\">@8mmbar</a> LETS DANCE! <br><br>Tunes by the best,<br>Polly &amp; Ingrid <a href=\\\"https://www.instagram.com/pollyrroche/\\\">@pollyrroche</a> <a href=\\\"https://www.instagram.com/_____________ingrid/\\\">@_____________ingrid</a><br>Unknown Callers <a href=\\\"https://www.instagram.com/unknowncallers.de/\\\">@unknowncallers.de</a> <a href=\\\"https://www.instagram.com/fauxsermons/\\\">@fauxsermons</a><a href=\\\"https://www.instagram.com/justin.anastasi/\\\">@justin.anastasi</a><br>&amp; Tim Gienke <a href=\\\"https://www.instagram.com/timgnk_/\\\">@timgnk_</a><br><br>BE THERE OR BE SQUARE! <br>5.12, 10pm till late ☠️</p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"6b10515b101d2c64c3ad72c5\",\"title\":\"Kira Krempova Dj set \",\"startDate\":1796580000586,\"endDate\":1796583600586,\"fullUrl\":\"/program/2026/12/6/kira-krempova-dj-set\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"\"}]}",
+          "captureHash": "395a7795d1ae3eb049a9e0a3b1acd13cdf2e76f0935165fda75bf2578aee7e9d",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1798758000000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=december-2026&view=calendar\",\"nextPageUrl\":\"?month=february-2027&view=calendar\"}}",
+          "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1801436400000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=january-2027&view=calendar\",\"nextPageUrl\":\"?month=march-2027&view=calendar\"}}",
+          "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:8mm-bar-programme",
+      "adapterVersion": "eight-mm-bar-programme-v1",
+      "runId": "run:8mm-december-excerpt",
+      "startedAt": "2026-12-06T04:00:00.000Z",
+      "finishedAt": "2026-12-06T04:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:8mm-bar-programme",
+          "runId": "run:8mm-december-excerpt",
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+          "locator": "/empty + /monthFilter + /pagination",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:8mm-bar"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-excerpt",
+              "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+              "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+              "locator": "/empty + /monthFilter + /pagination",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.8mmbar.de/program?view=list&format=json",
+            "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 1,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f7cf9fd205980c930f5a7c99a3a90d8880bb29dcda50892dde06fef54347eda5",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/6/kira-krempova-dj-set",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kira Krempova Dj set",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-06T18:00:00.586Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10515b101d2c64c3ad72c5",
+            "nativePerformanceId": "6b10515b101d2c64c3ad72c5",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-excerpt",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "395a7795d1ae3eb049a9e0a3b1acd13cdf2e76f0935165fda75bf2578aee7e9d",
+              "locator": "/items/1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-excerpt",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "395a7795d1ae3eb049a9e0a3b1acd13cdf2e76f0935165fda75bf2578aee7e9d",
+              "locator": "/items/3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "08fe84006b9d7adb834842f4e7c68c8dd2c5686f13ea2de42d90039ade00cc52",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-december-excerpt"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:859acb908c6cddef26dca5dd514db977f4e21c6f72fa05c861203c28917478bc",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/17/8mm-shameless-limitless-pres-spectres",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "8MM + Shameless Limitless pres: SPECTRES",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "20:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T19:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Showtime: 20:45",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-17",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors: 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-17T18:00:00.011Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b1053c113e65736965d16d6",
+            "nativePerformanceId": "6b1053c113e65736965d16d6",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-excerpt",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "395a7795d1ae3eb049a9e0a3b1acd13cdf2e76f0935165fda75bf2578aee7e9d",
+              "locator": "/items/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d5caaf3f483429362df1a6292fbc002d0a3839e24a31dc31e8b02f6df9002ddf",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-december-excerpt"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "late-month-after-gap",
+    "input": {
+      "sourceId": "source:8mm-bar-programme",
+      "runId": "run:8mm-late-month-after-gap",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T04:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.8mmbar.de/program?view=list&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":false,\"upcoming\":[{\"id\":\"111111111111111111111111\",\"startDate\":1803857400321,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"222222222222222222222222\",\"startDate\":1804012200654,\"collectionId\":\"6057a99539ac75765fd9b9e0\"}],\"past\":[]}",
+          "captureHash": "c519046d7ae6dd7b6770ba09b67da50feb3fbe0a410bc56d188497db3f36cd8b",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1796079600000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=november-2026&view=calendar\",\"nextPageUrl\":\"?month=january-2027&view=calendar\"}}",
+          "captureHash": "2a969f6f231174d001b18b2668681946e49aca16298fcf4fdb54090c0c08bb4d",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1798758000000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=december-2026&view=calendar\",\"nextPageUrl\":\"?month=february-2027&view=calendar\"},\"items\":[]}",
+          "captureHash": "031ca690f701cff5e956d4a5b1c6376963f386f5cff1523c9387edbd4b089917",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1801436400000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=january-2027&view=calendar\",\"nextPageUrl\":\"?month=march-2027&view=calendar\"},\"items\":[]}",
+          "captureHash": "645a0a18804b2cd7ce51f11342fccf6e53b821bd7ec09e730066de3b62d1f52a",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1803855600000,\"empty\":false,\"pagination\":{\"prevPageUrl\":\"?month=february-2027&view=calendar\",\"nextPageUrl\":\"?month=april-2027&view=calendar\"},\"items\":[{\"id\":\"111111111111111111111111\",\"title\":\"Twin set\",\"startDate\":1803857400321,\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\"},{\"id\":\"222222222222222222222222\",\"title\":\"Twin set\",\"startDate\":1804012200654,\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"fullUrl\":\"/program/2027/3/2/twin-set\",\"location\":{\"addressTitle\":\"8MM Bar\"}}]}",
+          "captureHash": "39a9e8c49dd6cef51ef85a8a1409f6907bcd7e608beebbbcc01db42cae680f36",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=april-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1806530400000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=march-2027&view=calendar\",\"nextPageUrl\":\"?month=may-2027&view=calendar\"}}",
+          "captureHash": "ebd0e55933ef6620687e7f185d9b1333b8646af5eb0756eb90fb4c59bec2802d",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=may-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1809122400000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=april-2027&view=calendar\",\"nextPageUrl\":\"?month=june-2027&view=calendar\"}}",
+          "captureHash": "c09842224de5e2868f8c7062f71f2a97a289aa46c66e2c9c9c0d37f4e13bf6c9",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:8mm-bar-programme",
+      "adapterVersion": "eight-mm-bar-programme-v1",
+      "runId": "run:8mm-late-month-after-gap",
+      "startedAt": "2026-12-06T04:00:00.000Z",
+      "finishedAt": "2026-12-06T04:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:8mm-bar-programme",
+          "runId": "run:8mm-late-month-after-gap",
+          "url": "https://www.8mmbar.de/program?month=may-2027&view=calendar&format=json",
+          "captureHash": "c09842224de5e2868f8c7062f71f2a97a289aa46c66e2c9c9c0d37f4e13bf6c9",
+          "locator": "/empty + /monthFilter + /pagination",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 7,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:8mm-bar"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-late-month-after-gap",
+              "url": "https://www.8mmbar.de/program?month=may-2027&view=calendar&format=json",
+              "captureHash": "c09842224de5e2868f8c7062f71f2a97a289aa46c66e2c9c9c0d37f4e13bf6c9",
+              "locator": "/empty + /monthFilter + /pagination",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.8mmbar.de/program?view=list&format=json",
+            "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=april-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=may-2027&view=calendar&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:8mm-bar-programme",
+                  "runId": "run:8mm-late-month-after-gap",
+                  "url": "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+                  "captureHash": "39a9e8c49dd6cef51ef85a8a1409f6907bcd7e608beebbbcc01db42cae680f36",
+                  "locator": "/items/0",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:8mm-bar-programme",
+                  "runId": "run:8mm-late-month-after-gap",
+                  "url": "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+                  "captureHash": "39a9e8c49dd6cef51ef85a8a1409f6907bcd7e608beebbbcc01db42cae680f36",
+                  "locator": "/items/0",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:dd952c0d8506dc2d3d9de938cce56f3f90dd51784afc8a16af63a17700612835",
+          "eventUrl": "https://www.8mmbar.de/program",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Twin set",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-01",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-28T23:30:00.321Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:111111111111111111111111",
+            "nativePerformanceId": "111111111111111111111111",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-late-month-after-gap",
+              "url": "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+              "captureHash": "39a9e8c49dd6cef51ef85a8a1409f6907bcd7e608beebbbcc01db42cae680f36",
+              "locator": "/items/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "311f9f951b27c9e8e91b82dc867b62eea250002813d9bc1f663eec97f95f6832",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-late-month-after-gap"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:755f650e957f81de1ea173c4c01fecddc1af25905d4dc21e58a6932620f44420",
+          "eventUrl": "https://www.8mmbar.de/program/2027/3/2/twin-set",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Twin set",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-02",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-03-02T18:30:00.654Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:222222222222222222222222",
+            "nativePerformanceId": "222222222222222222222222",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-late-month-after-gap",
+              "url": "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+              "captureHash": "39a9e8c49dd6cef51ef85a8a1409f6907bcd7e608beebbbcc01db42cae680f36",
+              "locator": "/items/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "5314debd695af8013a2354fee2fd46b140c887b4f110fbfde5bd551d94c668d1",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-late-month-after-gap"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-late-month-after-gap",
+              "url": "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+              "captureHash": "39a9e8c49dd6cef51ef85a8a1409f6907bcd7e608beebbbcc01db42cae680f36",
+              "locator": "/items/0",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-late-month-after-gap",
+              "url": "https://www.8mmbar.de/program?month=march-2027&view=calendar&format=json",
+              "captureHash": "39a9e8c49dd6cef51ef85a8a1409f6907bcd7e608beebbbcc01db42cae680f36",
+              "locator": "/items/0",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "january-substituted-for-february",
+    "input": {
+      "sourceId": "source:8mm-bar-programme",
+      "runId": "run:8mm-january-substituted-for-february",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T04:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.8mmbar.de/program?view=list&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":false,\"upcoming\":[{\"id\":\"6b10515b101d2c64c3ad72c5\",\"startDate\":1796580000586,\"collectionId\":\"6057a99539ac75765fd9b9e0\"}],\"past\":[]}",
+          "captureHash": "bc6adca423d2916d052961930a4ea346f34b263bebceb47f36a1f417ad849029",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1796079600000,\"empty\":false,\"pagination\":{\"prevPageUrl\":\"?month=november-2026&view=calendar\",\"nextPageUrl\":\"?month=january-2027&view=calendar\"},\"items\":[{\"id\":\"6b10515b101d2c64c3ad72c5\",\"title\":\"Kira Krempova Dj set \",\"startDate\":1796580000586,\"endDate\":1796583600586,\"fullUrl\":\"/program/2026/12/6/kira-krempova-dj-set\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"\"}]}",
+          "captureHash": "d0ee35a602f995272fe084b220c9e00a58d79cd6947d7022e5266e91cc0c048b",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1798758000000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=december-2026&view=calendar\",\"nextPageUrl\":\"?month=february-2027&view=calendar\"}}",
+          "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1798758000000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=december-2026&view=calendar\",\"nextPageUrl\":\"?month=february-2027&view=calendar\"},\"changed\":true}",
+          "captureHash": "f73dbc088740f0005cd562773c34e08dd61afa2e3bdb517a73adf0567a4bb25c",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:8mm-bar-programme",
+      "adapterVersion": "eight-mm-bar-programme-v1",
+      "runId": "run:8mm-january-substituted-for-february",
+      "startedAt": "2026-12-06T04:00:00.000Z",
+      "finishedAt": "2026-12-06T04:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:8mm-bar"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.8mmbar.de/program?view=list&format=json",
+            "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "8mm-calendar-month",
+              "message": "8mm-calendar-month",
+              "evidence": [
+                {
+                  "sourceId": "source:8mm-bar-programme",
+                  "runId": "run:8mm-january-substituted-for-february",
+                  "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+                  "captureHash": "f73dbc088740f0005cd562773c34e08dd61afa2e3bdb517a73adf0567a4bb25c",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f7cf9fd205980c930f5a7c99a3a90d8880bb29dcda50892dde06fef54347eda5",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/6/kira-krempova-dj-set",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kira Krempova Dj set",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-06T18:00:00.586Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10515b101d2c64c3ad72c5",
+            "nativePerformanceId": "6b10515b101d2c64c3ad72c5",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-january-substituted-for-february",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "d0ee35a602f995272fe084b220c9e00a58d79cd6947d7022e5266e91cc0c048b",
+              "locator": "/items/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "08fe84006b9d7adb834842f4e7c68c8dd2c5686f13ea2de42d90039ade00cc52",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-january-substituted-for-february"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "8mm-calendar-month",
+          "message": "8mm-calendar-month",
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-january-substituted-for-february",
+              "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+              "captureHash": "f73dbc088740f0005cd562773c34e08dd61afa2e3bdb517a73adf0567a4bb25c",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "december-shows-excerpt",
+    "input": {
+      "sourceId": "source:8mm-bar-programme",
+      "runId": "run:8mm-december-shows-excerpt",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T04:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.8mmbar.de/program?view=list&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":false,\"upcoming\":[{\"id\":\"6b10536cd02b117461f4f59f\",\"startDate\":1797444000368,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"6b10525606884819a07c1da7\",\"startDate\":1796925600789,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"6b10519a06884819a07bff7f\",\"startDate\":1796839200227,\"collectionId\":\"6057a99539ac75765fd9b9e0\"}],\"past\":[]}",
+          "captureHash": "74d4cf69633e5094a26989ce32101496f0099ec070a7a696656e068ae946ff2c",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1796079600000,\"empty\":false,\"pagination\":{\"prevPageUrl\":\"?month=november-2026&view=calendar\",\"nextPageUrl\":\"?month=january-2027&view=calendar\"},\"items\":[{\"id\":\"6b10536cd02b117461f4f59f\",\"title\":\"8MM Live: HOT COUTURE \",\"startDate\":1797444000368,\"endDate\":1797447600368,\"fullUrl\":\"/program/2026/12/16/8mm-live-hot-couture\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796232086422\\\" id=\\\"item-6b10536cd02b117461f4f59f\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-55667ac135fdd77c5060\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">8MM Live - HOT COUTURE coming in hawt for the seasons end </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">doors: 19:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Showtime: 20:45</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Aftershow dj set 22:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Dancey grooves, veiled in darkness, drifting between 80s irony and contemporary honestly- Hot Couture fuses typical Berlin punky-gothy sounds&nbsp;with a more camp and glam aesthetic.</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Hot Couture will be playing brand new material for this show, as well as some oldies. Hear their brand new album in full before it’s released, and help fundraise the final steps of putting these songs out.</p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"6b10525606884819a07c1da7\",\"title\":\"8MM Live: Plainhead + Lola + Yves (Dj set) \",\"startDate\":1796925600789,\"endDate\":1796929200789,\"fullUrl\":\"/program/2026/12/10/8mm-live-plainhead-lola-yves-dj-set\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796231818157\\\" id=\\\"item-6b10525606884819a07c1da7\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-1970e6873521b4fbea27\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">doors: 19:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Shows start 20:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Dj set 22:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">8MM </p><p class=\\\"\\\" data-rte-preserve-empty=\\\"true\\\" style=\\\"white-space:pre-wrap;\\\"></p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"6b10519a06884819a07bff7f\",\"title\":\"JukeBox Baby Night - X♡♡ LIVE \",\"startDate\":1796839200227,\"endDate\":1796842800227,\"fullUrl\":\"/program/2026/12/9/jukebox-baby-night-x-live\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796231637695\\\" id=\\\"item-6b10519a06884819a07bff7f\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-6866b9874d079f129675\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <h1 style=\\\"white-space:pre-wrap;\\\">Jukebox Baby Night hosting for the first time ever:<br>X♡♡ - LIVE <br><br>Open-form cosmic krautpunk by stars <br><a href=\\\"https://www.instagram.com/imarikokubo/\\\">@imarikokubo</a> <a href=\\\"https://www.instagram.com/vasilis.audiokrafts/\\\">@vasilis.audiokrafts</a> TheeRunt <a href=\\\"https://www.instagram.com/orrfea.wav/\\\">@orrfea.wav</a><br><br>Wednesday 9.12<br>Doors 19.00<br>Show 20.30 <br>Aftershow DJ set by MAF 22.00</h1><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Edited&nbsp;·&nbsp;2 w</p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"}]}",
+          "captureHash": "dee3515244936cff2c52a7f129d38cc6a4aa32ef8574cca62f3893dcdda1cc11",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1798758000000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=december-2026&view=calendar\",\"nextPageUrl\":\"?month=february-2027&view=calendar\"}}",
+          "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1801436400000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=january-2027&view=calendar\",\"nextPageUrl\":\"?month=march-2027&view=calendar\"}}",
+          "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:8mm-bar-programme",
+      "adapterVersion": "eight-mm-bar-programme-v1",
+      "runId": "run:8mm-december-shows-excerpt",
+      "startedAt": "2026-12-06T04:00:00.000Z",
+      "finishedAt": "2026-12-06T04:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:8mm-bar-programme",
+          "runId": "run:8mm-december-shows-excerpt",
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+          "locator": "/empty + /monthFilter + /pagination",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:8mm-bar"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-shows-excerpt",
+              "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+              "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+              "locator": "/empty + /monthFilter + /pagination",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.8mmbar.de/program?view=list&format=json",
+            "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:ebf1766eabdac8964b390ef33c4684facfe3e1a3fc670636812a291f329605d5",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/9/jukebox-baby-night-x-live",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "JukeBox Baby Night - X♡♡ LIVE",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Show 20.30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors 19.00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-09T18:00:00.227Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10519a06884819a07bff7f",
+            "nativePerformanceId": "6b10519a06884819a07bff7f",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-shows-excerpt",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "dee3515244936cff2c52a7f129d38cc6a4aa32ef8574cca62f3893dcdda1cc11",
+              "locator": "/items/2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1553394c7f52da37b00a72c5d2738c9ba508bab77e969c5eec79f1d1c9f038af",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-december-shows-excerpt"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:99699b94c1f2c9b3b6309205dc7bb24bdc6464a8f8466b82ce40ea5e12b93538",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/10/8mm-live-plainhead-lola-yves-dj-set",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "8MM Live: Plainhead + Lola + Yves (Dj set)",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Shows start 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "doors: 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-10T18:00:00.789Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10525606884819a07c1da7",
+            "nativePerformanceId": "6b10525606884819a07c1da7",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-shows-excerpt",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "dee3515244936cff2c52a7f129d38cc6a4aa32ef8574cca62f3893dcdda1cc11",
+              "locator": "/items/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7f81f389b2800c5a3ea6429247a82928cc072a9832846c9b9cea9c3c2f5325b5",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-december-shows-excerpt"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c29e7d75d8fc7bfe88fe73bc979b25f70114df8769e544713a79872f003e4017",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/16/8mm-live-hot-couture",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "8MM Live: HOT COUTURE",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-16",
+                "localTime": "20:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-16T19:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Showtime: 20:45",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-16",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-16T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "doors: 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-16T18:00:00.368Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10536cd02b117461f4f59f",
+            "nativePerformanceId": "6b10536cd02b117461f4f59f",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-december-shows-excerpt",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "dee3515244936cff2c52a7f129d38cc6a4aa32ef8574cca62f3893dcdda1cc11",
+              "locator": "/items/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "be2bc35acd78f5797483723bdf209cec9b44b7c757761f347027274269c06c5c",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-december-shows-excerpt"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "list-inventory-missing-from-month",
+    "input": {
+      "sourceId": "source:8mm-bar-programme",
+      "runId": "run:8mm-list-inventory-missing-from-month",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T04:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.8mmbar.de/program?view=list&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":false,\"upcoming\":[{\"id\":\"6b10515b101d2c64c3ad72c5\",\"startDate\":1796580000586,\"collectionId\":\"6057a99539ac75765fd9b9e0\"}],\"past\":[]}",
+          "captureHash": "bc6adca423d2916d052961930a4ea346f34b263bebceb47f36a1f417ad849029",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1796079600000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=november-2026&view=calendar\",\"nextPageUrl\":\"?month=january-2027&view=calendar\"}}",
+          "captureHash": "2a969f6f231174d001b18b2668681946e49aca16298fcf4fdb54090c0c08bb4d",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:8mm-bar-programme",
+      "adapterVersion": "eight-mm-bar-programme-v1",
+      "runId": "run:8mm-list-inventory-missing-from-month",
+      "startedAt": "2026-12-06T04:00:00.000Z",
+      "finishedAt": "2026-12-06T04:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.8mmbar.de/program?view=list&format=json",
+            "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "8mm-list-calendar-disagreement",
+              "message": "8mm-list-calendar-disagreement",
+              "evidence": [
+                {
+                  "sourceId": "source:8mm-bar-programme",
+                  "runId": "run:8mm-list-inventory-missing-from-month",
+                  "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+                  "captureHash": "2a969f6f231174d001b18b2668681946e49aca16298fcf4fdb54090c0c08bb4d",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "8mm-list-calendar-disagreement",
+          "message": "8mm-list-calendar-disagreement",
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-list-inventory-missing-from-month",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "2a969f6f231174d001b18b2668681946e49aca16298fcf4fdb54090c0c08bb4d",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "verified-empty",
+    "input": {
+      "sourceId": "source:8mm-bar-programme",
+      "runId": "run:8mm-verified-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T04:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.8mmbar.de/program?view=list&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":false,\"upcoming\":[],\"past\":[]}",
+          "captureHash": "e29c17eee37ba9802bef1dc6ada49ee00069ff57aedd2b339fa5046cd931c4f1",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1796079600000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=november-2026&view=calendar\",\"nextPageUrl\":\"?month=january-2027&view=calendar\"}}",
+          "captureHash": "2a969f6f231174d001b18b2668681946e49aca16298fcf4fdb54090c0c08bb4d",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1798758000000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=december-2026&view=calendar\",\"nextPageUrl\":\"?month=february-2027&view=calendar\"}}",
+          "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:8mm-bar-programme",
+      "adapterVersion": "eight-mm-bar-programme-v1",
+      "runId": "run:8mm-verified-empty",
+      "startedAt": "2026-12-06T04:00:00.000Z",
+      "finishedAt": "2026-12-06T04:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:8mm-bar-programme",
+          "runId": "run:8mm-verified-empty",
+          "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+          "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+          "locator": "/empty + /monthFilter + /pagination",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:8mm-bar"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-verified-empty",
+              "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+              "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+              "locator": "/empty + /monthFilter + /pagination",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.8mmbar.de/program?view=list&format=json",
+            "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-verified-empty",
+              "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+              "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+              "locator": "/empty + /monthFilter + /pagination",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "isolated-title-drop",
+    "input": {
+      "sourceId": "source:8mm-bar-programme",
+      "runId": "run:8mm-isolated-title-drop",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T04:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.8mmbar.de/program?view=list&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":false,\"upcoming\":[{\"id\":\"6b10515b101d2c64c3ad72c5\",\"startDate\":1796580000586,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"6b10519a06884819a07bff7f\",\"startDate\":1796839200227,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"6b10525606884819a07c1da7\",\"startDate\":1796925600789,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"6b10536cd02b117461f4f59f\",\"startDate\":1797444000368,\"collectionId\":\"6057a99539ac75765fd9b9e0\"},{\"id\":\"6b1053c113e65736965d16d6\",\"startDate\":1797530400011,\"collectionId\":\"6057a99539ac75765fd9b9e0\"}],\"past\":[]}",
+          "captureHash": "32b6125f4a6a84c83bbdd4a2c4e65e0aca91ba417362436164b8792be3bbddf1",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1796079600000,\"empty\":false,\"pagination\":{\"prevPageUrl\":\"?month=november-2026&view=calendar\",\"nextPageUrl\":\"?month=january-2027&view=calendar\"},\"items\":[{\"id\":\"6b10515b101d2c64c3ad72c5\",\"title\":\"Kira Krempova Dj set \",\"startDate\":1796580000586,\"endDate\":1796583600586,\"fullUrl\":\"/program/2026/12/6/kira-krempova-dj-set\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"\"},{\"id\":\"6b10519a06884819a07bff7f\",\"title\":\"JukeBox Baby Night - X♡♡ LIVE \",\"startDate\":1796839200227,\"endDate\":1796842800227,\"fullUrl\":\"/program/2026/12/9/jukebox-baby-night-x-live\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796231637695\\\" id=\\\"item-6b10519a06884819a07bff7f\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-6866b9874d079f129675\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <h1 style=\\\"white-space:pre-wrap;\\\">Jukebox Baby Night hosting for the first time ever:<br>X♡♡ - LIVE <br><br>Open-form cosmic krautpunk by stars <br><a href=\\\"https://www.instagram.com/imarikokubo/\\\">@imarikokubo</a> <a href=\\\"https://www.instagram.com/vasilis.audiokrafts/\\\">@vasilis.audiokrafts</a> TheeRunt <a href=\\\"https://www.instagram.com/orrfea.wav/\\\">@orrfea.wav</a><br><br>Wednesday 9.12<br>Doors 19.00<br>Show 20.30 <br>Aftershow DJ set by MAF 22.00</h1><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Edited&nbsp;·&nbsp;2 w</p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"6b10525606884819a07c1da7\",\"title\":\"8MM Live: Plainhead + Lola + Yves (Dj set) \",\"startDate\":1796925600789,\"endDate\":1796929200789,\"fullUrl\":\"/program/2026/12/10/8mm-live-plainhead-lola-yves-dj-set\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796231818157\\\" id=\\\"item-6b10525606884819a07c1da7\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-1970e6873521b4fbea27\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">doors: 19:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Shows start 20:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Dj set 22:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">8MM </p><p class=\\\"\\\" data-rte-preserve-empty=\\\"true\\\" style=\\\"white-space:pre-wrap;\\\"></p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"6b10536cd02b117461f4f59f\",\"title\":\"8MM Live: HOT COUTURE \",\"startDate\":1797444000368,\"endDate\":1797447600368,\"fullUrl\":\"/program/2026/12/16/8mm-live-hot-couture\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796232086422\\\" id=\\\"item-6b10536cd02b117461f4f59f\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-55667ac135fdd77c5060\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">8MM Live - HOT COUTURE coming in hawt for the seasons end </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">doors: 19:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Showtime: 20:45</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Aftershow dj set 22:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Dancey grooves, veiled in darkness, drifting between 80s irony and contemporary honestly- Hot Couture fuses typical Berlin punky-gothy sounds&nbsp;with a more camp and glam aesthetic.</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Hot Couture will be playing brand new material for this show, as well as some oldies. Hear their brand new album in full before it’s released, and help fundraise the final steps of putting these songs out.</p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"6b1053c113e65736965d16d6\",\"title\":\"8MM + Shameless Limitless pres: SPECTRES \",\"startDate\":1797530400011,\"endDate\":1797534000011,\"fullUrl\":\"/program/2026/12/17/8mm-shameless-limitless-pres-spectres\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"<div class=\\\"sqs-layout sqs-grid-12 columns-12\\\" data-layout-label=\\\"Post Body\\\" data-type=\\\"item\\\" data-updated-on=\\\"1796232186970\\\" id=\\\"item-6b1053c113e65736965d16d6\\\"><div class=\\\"row sqs-row\\\"><div class=\\\"col sqs-col-12 span-12\\\"><div class=\\\"sqs-block html-block sqs-block-html\\\" data-block-type=\\\"2\\\" data-sqsp-block=\\\"text\\\" id=\\\"block-b8925a05cb0b9c7907a8\\\"><div class=\\\"sqs-block-content\\\">\\n\\n<div class=\\\"sqs-html-content\\\" data-sqsp-text-block-content>\\n  <p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">8MM and Shameless Limitless winter selections present the long awaited Berlin return of SPECTRES</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Doors: 19:00</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Showtime: 20:45 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Aftershow dj set TBC: 22:00 </p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">Spectres are a noise rock band who across four studio albums Dying (2015), Condition (2017),</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">It's Never Going To Happen And This Is Why (2020), AM-DRAM (2024) and countless other</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">releases have cemented their reputation as one of the UK’s most visceral and uncompromising</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">acts. Live they are an unremitting squall of noise. Their situationist, subversive skirmishes with</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">the music industry have created many hot messes and cold shoulders.</p><p class=\\\"\\\" style=\\\"white-space:pre-wrap;\\\">This will be the band first show in Berlin since 2018.</p>\\n</div>\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n\\n  \\n  \\n\\n\\n\\n</div></div></div></div></div>\"},{\"id\":\"333333333333333333333333\",\"title\":\"\",\"startDate\":1796580000586,\"endDate\":1796583600586,\"fullUrl\":\"/program/2026/12/6/kira-krempova-dj-set\",\"collectionId\":\"6057a99539ac75765fd9b9e0\",\"recordTypeLabel\":\"event\",\"location\":{\"addressTitle\":\"8MM Bar\"},\"body\":\"\"}]}",
+          "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1798758000000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=december-2026&view=calendar\",\"nextPageUrl\":\"?month=february-2027&view=calendar\"}}",
+          "captureHash": "a1fede2ce8ab293f6fe4e4a669f2d84e76b64d3348893c2cde3e47e9058979c4",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        },
+        {
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "body": "{\"website\":{\"timeZone\":\"Europe/Berlin\"},\"collection\":{\"id\":\"6057a99539ac75765fd9b9e0\",\"fullUrl\":\"/program\",\"typeName\":\"events\"},\"calendarView\":true,\"monthFilter\":1801436400000,\"empty\":true,\"pagination\":{\"prevPageUrl\":\"?month=january-2027&view=calendar\",\"nextPageUrl\":\"?month=march-2027&view=calendar\"}}",
+          "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+          "contentType": "application/json;charset=utf-8",
+          "representation": "json",
+          "status": 200,
+          "fetchedAt": "2026-12-06T04:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:8mm-bar-programme",
+      "adapterVersion": "eight-mm-bar-programme-v1",
+      "runId": "run:8mm-isolated-title-drop",
+      "startedAt": "2026-12-06T04:00:00.000Z",
+      "finishedAt": "2026-12-06T04:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:8mm-bar-programme",
+          "runId": "run:8mm-isolated-title-drop",
+          "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+          "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+          "locator": "/empty + /monthFilter + /pagination",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:8mm-bar"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-isolated-title-drop",
+              "url": "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json",
+              "captureHash": "de3f4ba0011ae3460411465b59b81c915fb88144d1bc2db7c4604be2138e89a6",
+              "locator": "/empty + /monthFilter + /pagination",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.8mmbar.de/program?view=list&format=json",
+            "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=january-2027&view=calendar&format=json",
+            "https://www.8mmbar.de/program?month=february-2027&view=calendar&format=json"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 5,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-title",
+              "message": "missing title",
+              "evidence": [
+                {
+                  "sourceId": "source:8mm-bar-programme",
+                  "runId": "run:8mm-isolated-title-drop",
+                  "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+                  "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+                  "locator": "row:6",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f7cf9fd205980c930f5a7c99a3a90d8880bb29dcda50892dde06fef54347eda5",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/6/kira-krempova-dj-set",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Kira Krempova Dj set",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-06T18:00:00.586Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10515b101d2c64c3ad72c5",
+            "nativePerformanceId": "6b10515b101d2c64c3ad72c5",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-isolated-title-drop",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+              "locator": "/items/0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "08fe84006b9d7adb834842f4e7c68c8dd2c5686f13ea2de42d90039ade00cc52",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-isolated-title-drop"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:ebf1766eabdac8964b390ef33c4684facfe3e1a3fc670636812a291f329605d5",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/9/jukebox-baby-night-x-live",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "JukeBox Baby Night - X♡♡ LIVE",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Show 20.30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors 19.00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-09T18:00:00.227Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10519a06884819a07bff7f",
+            "nativePerformanceId": "6b10519a06884819a07bff7f",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-isolated-title-drop",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+              "locator": "/items/1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1553394c7f52da37b00a72c5d2738c9ba508bab77e969c5eec79f1d1c9f038af",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-isolated-title-drop"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:99699b94c1f2c9b3b6309205dc7bb24bdc6464a8f8466b82ce40ea5e12b93538",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/10/8mm-live-plainhead-lola-yves-dj-set",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "8MM Live: Plainhead + Lola + Yves (Dj set)",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Shows start 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "doors: 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-10T18:00:00.789Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10525606884819a07c1da7",
+            "nativePerformanceId": "6b10525606884819a07c1da7",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-isolated-title-drop",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+              "locator": "/items/2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7f81f389b2800c5a3ea6429247a82928cc072a9832846c9b9cea9c3c2f5325b5",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-isolated-title-drop"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c29e7d75d8fc7bfe88fe73bc979b25f70114df8769e544713a79872f003e4017",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/16/8mm-live-hot-couture",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "8MM Live: HOT COUTURE",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-16",
+                "localTime": "20:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-16T19:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Showtime: 20:45",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-16",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-16T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "doors: 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-16T18:00:00.368Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b10536cd02b117461f4f59f",
+            "nativePerformanceId": "6b10536cd02b117461f4f59f",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-isolated-title-drop",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+              "locator": "/items/3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "be2bc35acd78f5797483723bdf209cec9b44b7c757761f347027274269c06c5c",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-isolated-title-drop"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:859acb908c6cddef26dca5dd514db977f4e21c6f72fa05c861203c28917478bc",
+          "eventUrl": "https://www.8mmbar.de/program/2026/12/17/8mm-shameless-limitless-pres-spectres",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "8MM + Shameless Limitless pres: SPECTRES",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "20:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T19:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Showtime: 20:45",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-17",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Doors: 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2026-12-17T18:00:00.011Z"
+            },
+            "locationIds": [
+              "location:8mm-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:8mm-bar-programme",
+            "occurrenceKey": "native:6b1053c113e65736965d16d6",
+            "nativePerformanceId": "6b1053c113e65736965d16d6",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-isolated-title-drop",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+              "locator": "/items/4",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d5caaf3f483429362df1a6292fbc002d0a3839e24a31dc31e8b02f6df9002ddf",
+          "firstSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastSeenAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedAt": "2026-12-06T04:00:00.000Z",
+          "lastConfirmedRunId": "run:8mm-isolated-title-drop"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-title",
+          "message": "missing title",
+          "evidence": [
+            {
+              "sourceId": "source:8mm-bar-programme",
+              "runId": "run:8mm-isolated-title-drop",
+              "url": "https://www.8mmbar.de/program?month=december-2026&view=calendar&format=json",
+              "captureHash": "464125382abce9eb74f0256763d0d03f1b46347dfc12b358480e1a38ed5fc0ec",
+              "locator": "row:6",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

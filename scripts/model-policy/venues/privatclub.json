@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "model-output",
+      "providerId": "provider:privatclub",
+      "baselineCommit": "5ead4e7721a7ec489d77232ea2d456022d7f7316",
+      "baselineHash": "dd2a69850d04df0b472c79e1415fd814d6360700cc09dd8c7ce7e05c393dc17a",
+      "artifactHash": "19cdb38e32807fc51498cc993a7539108291ef76529dc496759d03d57be7c844",
+      "attemptReceiptHash": "4d9f664bb5229cfaa86c31c5779d0e4bd9758b84ef3a2e2d66a793844f6e1de2",
+      "replayEvidenceHash": "ebe36781da4e0771e01dfc5fedda6324ee8968cd9b632df214f1c62e57639024",
+      "reviewHash": "73661582c912501b20b5c4e5d8d5170a840760481ea7c634ea05ace9d792f86f",
+      "providerDirectories": ["privatclub"]
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["privatclub"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/privatclub/adapter.ts",
+          "sourceHash": "a27060ce4dd12bfcd8d8da1e7f624b8bfa3c66c5ed58245bb857149deefdf8db"
+        },
+        {
+          "path": "apps/event-collector/src/venues/privatclub/normalize.ts",
+          "sourceHash": "7ad06cfac59b50c2b4947b6589f5d520935dcc2c5f91381f26555f7631927478"
+        }
+      ],
+      "replayTest": "tests/privatclub-adapter.test.ts",
+      "replayFixture": "tests/fixtures/privatclub/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["privatclub"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/privatclub/adapter.ts",
+          "sourceHash": "471fde90633e2b29206b8688a043e255268fb61a83a28ce378615cfeea12346a"
+        },
+        {
+          "path": "apps/event-collector/src/venues/privatclub/normalize.ts",
+          "sourceHash": "53b4e3cecb71c89a81a164cb979196486cb36ef536ded70ff5bfb32f716a3380"
+        }
+      ],
+      "replayTest": "tests/privatclub-adapter.test.ts",
+      "replayFixture": "tests/fixtures/privatclub/missing-title.json"
+    }
+  ]
+}

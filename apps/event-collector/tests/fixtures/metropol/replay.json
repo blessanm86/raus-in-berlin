@@ -1,0 +1,848 @@
+[
+  {
+    "id": "selected-programme-and-notices",
+    "input": {
+      "sourceId": "source:metropol-programme",
+      "runId": "run:ble87-selected-programme-and-notices",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:17:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://metropol-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><div class=\"programm\" data-programm><section data-month><ol class=\"evlist\"><li class=\"ev is-scheduled is-today\" data-cats=\"konzert\" data-search=\"joy denalane - a joyful christmas  release-show konzert\" style=\"--i:0\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-05T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Heute</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-05-joy-denalane-a-joyful-christmas/\">Joy Denalane - A Joyful Christmas</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.joydenalane-shop.de/collections/joy-denalane\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Joy Denalane - A Joyful Christmas\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"boxing\" data-search=\"playground boxing 18 - rising stars   boxing\" style=\"--i:4\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-11T19:00:00+01:00\">\n\t\t<span class=\"ev__wd\">In 6 Tagen</span>\n\t\t<span class=\"ev__day\">11</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-11-playground-boxing-18-rising-stars/\">Playground Boxing 18 - Rising Stars</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Boxing</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">19:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim-light.com/de/a/6abf7d38dbaa6ba5680ee096\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Playground Boxing 18 - Rising Stars\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"konzert\" data-search=\"adèla  the red bottoms tour konzert\" style=\"--i:13\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-02T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Di.</span>\n\t\t<span class=\"ev__day\">02</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-02-adela/\">ADÈLA</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/adela-metropol-22034417/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für ADÈLA\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"\" data-search=\"spite / emmure distant + mauled  \" style=\"--i:15\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-05T18:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-05-spite-emmure/\">SPITE / EMMURE</a>\n\t\t</h3>\n\t\t\t\t\t<p class=\"ev__sub\"><span>+ DISTANT + MAULED</span></p>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">18:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/spite-emmure-new-world-killer-euuk-2027-metropol-22018419/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für SPITE / EMMURE\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kolja goldstein  baltic café tour konzert\" style=\"--i:42\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-09-10T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">10</span>\n\t\t<span class=\"ev__mon\">Sep.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/\">Kolja Goldstein</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kolja-goldstein-baltic-cafe-tour-metropol-21361805/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Kolja Goldstein\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kovacs   konzert\" style=\"--i:43\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-10-17T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">So.</span>\n\t\t<span class=\"ev__day\">17</span>\n\t\t<span class=\"ev__mon\">Okt.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-10-17-kovacs/\">KOVACS</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kovacs-metropol-21711829/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für KOVACS\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"konzert\" data-search=\"enkay  kopf in den wolken tour 2027 konzert\" style=\"--i:44\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-12-18T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Sa.</span>\n\t\t<span class=\"ev__day\">18</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-12-18-enkay/\">Enkay</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/enkay-kopf-in-den-wolken-tour-2027-metropol-22373505/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Enkay\">Tickets</a>\n\t</li></ol></section><p class=\"programm__none\" hidden data-none>Nichts gefunden.</p></div></main>",
+          "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-02-02-adela/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<div class=\"ehero__media ehero__media--none\" aria-hidden=\"true\"><svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg></div>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>ADÈLA</h1>\n\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__tour\">The Red Bottoms Tour</p>\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-02-02T20:00:00+01:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">2</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Dienstag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Februar 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verlegt</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird aus dem Metropol in das Huxleys Verlegt!\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "799640ddc1a3f81c0fba59328bf61746e2014ab8ec14f6c2a2367c3368e91b13",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"581\">\n\t\t\t\t\t<img width=\"1920\" height=\"1280\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"SPITE / EMMURE\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin.webp 1920w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-300x200.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1024x683.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-768x512.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1536x1024.webp 1536w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-18x12.webp 18w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1200x800.webp 1200w\" style=\"object-position:43.5% 25.2%;--fx:43.5%;--fy:25.2%\" />\t\t\t\t\t\t\t\t\t\t\t<figcaption class=\"ehero__credit\">Foto: austinisaac</figcaption>\n\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>SPITE / EMMURE</h1>\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t<p class=\"ehero__support\"><span class=\"ehero__plus\" aria-hidden=\"true\">+</span> DISTANT + MAULED</p>\n\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-02-05T18:00:00+01:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">5</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Freitag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Februar 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>17:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>18:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verlegt</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird vom Columbia Theater ins Metropol verlegt. Gekaufte Tickets behalten ihre Gültigkeit.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "11db15bb493f853315148118e13b14b1c108d80f7cedb487ce5b6774885017ad",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"525\">\n\t\t\t\t\t<img width=\"1080\" height=\"1080\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"Kolja Goldstein\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin.webp 1080w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-300x300.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-1024x1024.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-150x150.webp 150w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-768x768.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-12x12.webp 12w\" style=\"object-position:43% 11.7%;--fx:43%;--fy:11.7%\" />\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>Kolja Goldstein</h1>\n\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__tour\">Baltic Café Tour</p>\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-09-10T20:00:00+02:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">10</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Freitag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">September 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verschoben</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verschoben</strong>\n\t\t\t\t\t\t\t\t\t\t\tVERSCHOBEN! Die Show wird vom 02.10.26 auf den 10.09.27 verschoben  Tickets behalten ihre Gültigkeit oder können an den entsprechenden VVK-Stellen zurückgegeben werden.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "65cba919c6c4ca90dcb89a3671679e372cffef729407901a425c28e93f45c0b8",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"587\">\n\t\t\t\t\t<img width=\"1400\" height=\"1400\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1400x1400.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"KOVACS\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1400x1400.webp 1400w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-300x300.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1024x1024.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-150x150.webp 150w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-768x768.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1200x1200.webp 1200w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin.webp 1512w\" style=\"object-position:51% 22.1%;--fx:51%;--fy:22.1%\" />\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>KOVACS</h1>\n\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-10-17T20:00:00+02:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">17</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Sonntag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Oktober 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verschoben</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verschoben</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird vom 01.03. auf den 17.10.2027 verschoben.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "b5b7c8cc1c93bc87f38b948be2f3a3cd90b4e6249d8fe75d84e41cbda911a9b6",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "4150edeaabe18b08057e893d5a50a90b27727fa5d39e18ce1974677f17f15945",
+    "accepted": true,
+    "recordCount": 7
+  },
+  {
+    "id": "same-title-repeat-and-programme-fallback",
+    "input": {
+      "sourceId": "source:metropol-programme",
+      "runId": "run:ble87-same-title-repeat-and-programme-fallback",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:17:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://metropol-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><div class=\"programm\" data-programm><section data-month><ol class=\"evlist\"><li class=\"ev is-scheduled\" data-cats=\"\" data-search=\"berlin bowie fest 2027  the 80th birthday bash \" style=\"--i:8\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-01-08T18:30:00+01:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">08</span>\n\t\t<span class=\"ev__mon\">Jan.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-m\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-01-08-berlin-bowie-fest-2027/\">Berlin Bowie Fest 2027</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">18:30</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://krasserstoff.com/events/berlin-bowie-fest-2027-the-80th-birthday-bash?srsltid=AYCX9vLp7yLtrBa51IcGeuG5MB3qBVPWM0OryUwn-r49fZY6Wl36MN5I\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Berlin Bowie Fest 2027\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"\" data-search=\"berlin bowie fest 2027  the 80th birthday bash \" style=\"--i:9\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-01-10T17:00:00+01:00\">\n\t\t<span class=\"ev__wd\">So.</span>\n\t\t<span class=\"ev__day\">10</span>\n\t\t<span class=\"ev__mon\">Jan.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-m\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-01-10-berlin-bowie-fest-2027/\">Berlin Bowie Fest 2027</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">17:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://krasserstoff.com/events/berlin-bowie-fest-2027-the-80th-birthday-bash?srsltid=AYCX9vLp7yLtrBa51IcGeuG5MB3qBVPWM0OryUwn-r49fZY6Wl36MN5I\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Berlin Bowie Fest 2027\">Tickets</a>\n\t</li><li class=\"ev\"><time class=\"ev__date\" datetime=\"2027-12-19\"></time><h3 class=\"ev__title\">Unticketed &amp; date only</h3></li><li class=\"ev is-scheduled\" data-cats=\"konzert\" data-search=\"iron &amp; wine   konzert\" style=\"--i:40\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-06-18T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">18</span>\n\t\t<span class=\"ev__mon\">Juni</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-06-18-iron-wine/\">IRON &amp; WINE</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/iron-and-wine-the-shepherds-dog-at-20-metropol-22473735/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für IRON &amp; WINE\">Tickets</a>\n\t</li></ol></section><p class=\"programm__none\" hidden data-none>Nichts gefunden.</p></div></main>",
+          "captureHash": "779c82dc3933965d86f893925d0f5083f3a955d01391f1891ea64513421fb311",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "f44e627d474d4c689ab0408f5440bb089f338e07c62ca16b9241845dfe0a42c3",
+    "accepted": true,
+    "recordCount": 4
+  },
+  {
+    "id": "missing-closure",
+    "input": {
+      "sourceId": "source:metropol-programme",
+      "runId": "run:ble87-missing-closure",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:17:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://metropol-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><div class=\"programm\" data-programm><section data-month><ol class=\"evlist\"><li class=\"ev is-scheduled is-today\" data-cats=\"konzert\" data-search=\"joy denalane - a joyful christmas  release-show konzert\" style=\"--i:0\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-05T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Heute</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-05-joy-denalane-a-joyful-christmas/\">Joy Denalane - A Joyful Christmas</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.joydenalane-shop.de/collections/joy-denalane\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Joy Denalane - A Joyful Christmas\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"boxing\" data-search=\"playground boxing 18 - rising stars   boxing\" style=\"--i:4\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-11T19:00:00+01:00\">\n\t\t<span class=\"ev__wd\">In 6 Tagen</span>\n\t\t<span class=\"ev__day\">11</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-11-playground-boxing-18-rising-stars/\">Playground Boxing 18 - Rising Stars</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Boxing</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">19:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim-light.com/de/a/6abf7d38dbaa6ba5680ee096\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Playground Boxing 18 - Rising Stars\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"konzert\" data-search=\"adèla  the red bottoms tour konzert\" style=\"--i:13\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-02T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Di.</span>\n\t\t<span class=\"ev__day\">02</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-02-adela/\">ADÈLA</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/adela-metropol-22034417/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für ADÈLA\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"\" data-search=\"spite / emmure distant + mauled  \" style=\"--i:15\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-05T18:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-05-spite-emmure/\">SPITE / EMMURE</a>\n\t\t</h3>\n\t\t\t\t\t<p class=\"ev__sub\"><span>+ DISTANT + MAULED</span></p>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">18:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/spite-emmure-new-world-killer-euuk-2027-metropol-22018419/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für SPITE / EMMURE\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kolja goldstein  baltic café tour konzert\" style=\"--i:42\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-09-10T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">10</span>\n\t\t<span class=\"ev__mon\">Sep.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/\">Kolja Goldstein</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kolja-goldstein-baltic-cafe-tour-metropol-21361805/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Kolja Goldstein\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kovacs   konzert\" style=\"--i:43\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-10-17T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">So.</span>\n\t\t<span class=\"ev__day\">17</span>\n\t\t<span class=\"ev__mon\">Okt.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-10-17-kovacs/\">KOVACS</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kovacs-metropol-21711829/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für KOVACS\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"konzert\" data-search=\"enkay  kopf in den wolken tour 2027 konzert\" style=\"--i:44\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-12-18T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Sa.</span>\n\t\t<span class=\"ev__day\">18</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-12-18-enkay/\">Enkay</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/enkay-kopf-in-den-wolken-tour-2027-metropol-22373505/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Enkay\">Tickets</a>\n\t</li></ol></section><p class=\"programm__none\" hidden data-other>Nichts gefunden.</p></div></main>",
+          "captureHash": "af820b96de00d8bf1e42c49c8f477e416dbd4a730682af60fa207a8286d7a054",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "32c5eb49500e07a4accc9c8978434320b20b4c5dc79a0c12586691a1986d8ad0",
+    "accepted": false,
+    "recordCount": 0
+  },
+  {
+    "id": "malformed-required-date",
+    "input": {
+      "sourceId": "source:metropol-programme",
+      "runId": "run:ble87-malformed-required-date",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:17:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://metropol-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><div class=\"programm\" data-programm><section data-month><ol class=\"evlist\"><li class=\"ev is-scheduled is-today\" data-cats=\"konzert\" data-search=\"joy denalane - a joyful christmas  release-show konzert\" style=\"--i:0\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-05T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Heute</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-05-joy-denalane-a-joyful-christmas/\">Joy Denalane - A Joyful Christmas</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.joydenalane-shop.de/collections/joy-denalane\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Joy Denalane - A Joyful Christmas\">Tickets</a>\n\t</li><li class=\"ev\"><time class=\"ev__date\" datetime=\"2027-02-31\"></time><h3 class=\"ev__title\">Unticketed &amp; date only</h3></li></ol></section><p class=\"programm__none\" hidden data-none>Nichts gefunden.</p></div></main>",
+          "captureHash": "be708d36205fc259e5f18321bf3918ad9381b94050a5bf89a785362dbf5469c9",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "9425438ff2a9efefb6b59c8e52dd6cd798a8aa37a0a341cc34f327ce3df5294a",
+    "accepted": false,
+    "recordCount": 0
+  },
+  {
+    "id": "last-required-detail-fails",
+    "input": {
+      "sourceId": "source:metropol-programme",
+      "runId": "run:ble87-last-required-detail-fails",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:17:23.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://metropol-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><div class=\"programm\" data-programm><section data-month><ol class=\"evlist\"><li class=\"ev is-scheduled is-today\" data-cats=\"konzert\" data-search=\"joy denalane - a joyful christmas  release-show konzert\" style=\"--i:0\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-05T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Heute</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-05-joy-denalane-a-joyful-christmas/\">Joy Denalane - A Joyful Christmas</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.joydenalane-shop.de/collections/joy-denalane\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Joy Denalane - A Joyful Christmas\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"boxing\" data-search=\"playground boxing 18 - rising stars   boxing\" style=\"--i:4\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-11T19:00:00+01:00\">\n\t\t<span class=\"ev__wd\">In 6 Tagen</span>\n\t\t<span class=\"ev__day\">11</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-11-playground-boxing-18-rising-stars/\">Playground Boxing 18 - Rising Stars</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Boxing</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">19:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim-light.com/de/a/6abf7d38dbaa6ba5680ee096\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Playground Boxing 18 - Rising Stars\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"konzert\" data-search=\"adèla  the red bottoms tour konzert\" style=\"--i:13\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-02T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Di.</span>\n\t\t<span class=\"ev__day\">02</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-02-adela/\">ADÈLA</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/adela-metropol-22034417/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für ADÈLA\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"\" data-search=\"spite / emmure distant + mauled  \" style=\"--i:15\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-05T18:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-05-spite-emmure/\">SPITE / EMMURE</a>\n\t\t</h3>\n\t\t\t\t\t<p class=\"ev__sub\"><span>+ DISTANT + MAULED</span></p>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">18:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/spite-emmure-new-world-killer-euuk-2027-metropol-22018419/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für SPITE / EMMURE\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kolja goldstein  baltic café tour konzert\" style=\"--i:42\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-09-10T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">10</span>\n\t\t<span class=\"ev__mon\">Sep.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/\">Kolja Goldstein</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kolja-goldstein-baltic-cafe-tour-metropol-21361805/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Kolja Goldstein\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kovacs   konzert\" style=\"--i:43\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-10-17T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">So.</span>\n\t\t<span class=\"ev__day\">17</span>\n\t\t<span class=\"ev__mon\">Okt.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-10-17-kovacs/\">KOVACS</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kovacs-metropol-21711829/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für KOVACS\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"konzert\" data-search=\"enkay  kopf in den wolken tour 2027 konzert\" style=\"--i:44\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-12-18T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Sa.</span>\n\t\t<span class=\"ev__day\">18</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-12-18-enkay/\">Enkay</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/enkay-kopf-in-den-wolken-tour-2027-metropol-22373505/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Enkay\">Tickets</a>\n\t</li></ol></section><p class=\"programm__none\" hidden data-none>Nichts gefunden.</p></div></main>",
+          "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-02-02-adela/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<div class=\"ehero__media ehero__media--none\" aria-hidden=\"true\"><svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg></div>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>ADÈLA</h1>\n\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__tour\">The Red Bottoms Tour</p>\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-02-02T20:00:00+01:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">2</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Dienstag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Februar 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verlegt</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird aus dem Metropol in das Huxleys Verlegt!\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "799640ddc1a3f81c0fba59328bf61746e2014ab8ec14f6c2a2367c3368e91b13",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"581\">\n\t\t\t\t\t<img width=\"1920\" height=\"1280\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"SPITE / EMMURE\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin.webp 1920w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-300x200.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1024x683.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-768x512.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1536x1024.webp 1536w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-18x12.webp 18w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1200x800.webp 1200w\" style=\"object-position:43.5% 25.2%;--fx:43.5%;--fy:25.2%\" />\t\t\t\t\t\t\t\t\t\t\t<figcaption class=\"ehero__credit\">Foto: austinisaac</figcaption>\n\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>SPITE / EMMURE</h1>\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t<p class=\"ehero__support\"><span class=\"ehero__plus\" aria-hidden=\"true\">+</span> DISTANT + MAULED</p>\n\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-02-05T18:00:00+01:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">5</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Freitag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Februar 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>17:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>18:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verlegt</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird vom Columbia Theater ins Metropol verlegt. Gekaufte Tickets behalten ihre Gültigkeit.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "11db15bb493f853315148118e13b14b1c108d80f7cedb487ce5b6774885017ad",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"525\">\n\t\t\t\t\t<img width=\"1080\" height=\"1080\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"Kolja Goldstein\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin.webp 1080w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-300x300.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-1024x1024.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-150x150.webp 150w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-768x768.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-12x12.webp 12w\" style=\"object-position:43% 11.7%;--fx:43%;--fy:11.7%\" />\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>Kolja Goldstein</h1>\n\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__tour\">Baltic Café Tour</p>\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-09-10T20:00:00+02:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">10</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Freitag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">September 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verschoben</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verschoben</strong>\n\t\t\t\t\t\t\t\t\t\t\tVERSCHOBEN! Die Show wird vom 02.10.26 auf den 10.09.27 verschoben  Tickets behalten ihre Gültigkeit oder können an den entsprechenden VVK-Stellen zurückgegeben werden.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "65cba919c6c4ca90dcb89a3671679e372cffef729407901a425c28e93f45c0b8",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+          "status": 503,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "Unavailable",
+          "captureHash": "ca184496974204a0bd3fd4925e0540bc4b0df6fcc232994d29754272b7183812",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "a3efff9db671c4b304fec450c8ce1a07083b117f605a87e8acc06d2a8891ecc5",
+    "accepted": false,
+    "recordCount": 6
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:metropol-programme",
+      "runId": "run:ble87-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T06:34:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:metropol-programme",
+        "adapterVersion": "metropol-programme-v1",
+        "runId": "run:ble87-selected-programme-and-notices",
+        "startedAt": "2026-12-05T06:17:23.000Z",
+        "finishedAt": "2026-12-05T06:17:23.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:metropol-programme",
+            "runId": "run:ble87-selected-programme-and-notices",
+            "url": "https://metropol-berlin.de/events/",
+            "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+            "locator": "programme-months-end",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 5,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-05",
+              "to": null
+            },
+            "locationIds": [
+              "location:metropol"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/events/",
+                "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+                "locator": "programme-months-end",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://metropol-berlin.de/events/",
+              "https://metropol-berlin.de/event/2027-02-02-adela/",
+              "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+              "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+              "https://metropol-berlin.de/event/2027-10-17-kovacs/"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 7,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": []
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:7cf3bf416e66a0fd59e1200d05d29333918f81bc4fd7a63b98c6cab4d95e74bf",
+            "identity": {
+              "sourceId": "source:metropol-programme",
+              "occurrenceKey": "https://metropol-berlin.de/event/2026-12-05-joy-denalane-a-joyful-christmas/",
+              "keyStrength": "occurrence_url",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://metropol-berlin.de/event/2026-12-05-joy-denalane-a-joyful-christmas/",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.joydenalane-shop.de/collections/joy-denalane"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Joy Denalane - A Joyful Christmas",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-05",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-05T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2026-12-05T20:00:00+01:00"
+              },
+              "locationIds": [
+                "location:metropol"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/events/",
+                "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+                "locator": "programme-row:1",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "0e7ed6650115ffa3f6b5b23dac38229a23b51cf60162c9b0d1f7e67cb207930e",
+            "firstSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedRunId": "run:ble87-selected-programme-and-notices"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:091b5744dc76d668681522b829c56916fd5f3e6f78b0b711df4fd735d20c6a41",
+            "identity": {
+              "sourceId": "source:metropol-programme",
+              "occurrenceKey": "https://metropol-berlin.de/event/2026-12-11-playground-boxing-18-rising-stars/",
+              "keyStrength": "occurrence_url",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://metropol-berlin.de/event/2026-12-11-playground-boxing-18-rising-stars/",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.eventim-light.com/de/a/6abf7d38dbaa6ba5680ee096"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Playground Boxing 18 - Rising Stars",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-11",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-11T18:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "19:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2026-12-11T19:00:00+01:00"
+              },
+              "locationIds": [
+                "location:metropol"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/events/",
+                "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+                "locator": "programme-row:2",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "a4b541f3862957df681ec73c737f2e2c8a9b9924632b3d303cd44d88e3e0169e",
+            "firstSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedRunId": "run:ble87-selected-programme-and-notices"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:51d98c780958965ace51ba0cb0a5498d97e56f76b7e0097b14dd998ca7522b6b",
+            "identity": {
+              "sourceId": "source:metropol-programme",
+              "occurrenceKey": "https://metropol-berlin.de/event/2027-02-02-adela/",
+              "keyStrength": "occurrence_url",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://metropol-berlin.de/event/2027-02-02-adela/",
+            "detailUrl": "https://metropol-berlin.de/event/2027-02-02-adela/",
+            "ticketUrls": [
+              "https://www.eventim.de/noapp/event/adela-metropol-22034417/?affiliate=SZ3&utm_campaign=SzeneTickets+GmbH&utm_source=SZ3&utm_medium=dp"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "ADÈLA",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-02-02",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-02-02T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-02-02",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-02-02T18:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "19:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": null,
+                "rawDateText": "2027-02-02T20:00:00+01:00"
+              },
+              "locationIds": [],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": [
+                {
+                  "kind": "other",
+                  "text": "Verlegt Die Show wird aus dem Metropol in das Huxleys Verlegt!",
+                  "priorSchedule": null,
+                  "priorLocationIds": [],
+                  "replacementOccurrenceId": null,
+                  "evidence": [
+                    {
+                      "sourceId": "source:metropol-programme",
+                      "runId": "run:ble87-selected-programme-and-notices",
+                      "url": "https://metropol-berlin.de/event/2027-02-02-adela/",
+                      "captureHash": "799640ddc1a3f81c0fba59328bf61746e2014ab8ec14f6c2a2367c3368e91b13",
+                      "locator": "event-notice-and-header",
+                      "excerpt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/event/2027-02-02-adela/",
+                "captureHash": "799640ddc1a3f81c0fba59328bf61746e2014ab8ec14f6c2a2367c3368e91b13",
+                "locator": "event-notice-and-header",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "0f3e43a2f9ebbc926bd8df2771de6b83ff5d6960817e291cf290d03519836062",
+            "firstSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedRunId": "run:ble87-selected-programme-and-notices"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:b89cd89304a2177da0a3bdefb4f50fd593fe0c03987896c159dca3197efbc009",
+            "identity": {
+              "sourceId": "source:metropol-programme",
+              "occurrenceKey": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+              "keyStrength": "occurrence_url",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+            "detailUrl": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+            "ticketUrls": [
+              "https://www.eventim.de/noapp/event/spite-emmure-new-world-killer-euuk-2027-metropol-22018419/?affiliate=SZ3&utm_campaign=SzeneTickets+GmbH&utm_source=SZ3&utm_medium=dp"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "SPITE / EMMURE",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-02-05",
+                  "localTime": "18:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-02-05T17:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "18:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-02-05",
+                  "localTime": "17:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-02-05T16:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "17:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": null,
+                "rawDateText": "2027-02-05T18:00:00+01:00"
+              },
+              "locationIds": [
+                "location:metropol"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": [
+                {
+                  "kind": "other",
+                  "text": "Verlegt Die Show wird vom Columbia Theater ins Metropol verlegt. Gekaufte Tickets behalten ihre Gültigkeit.",
+                  "priorSchedule": null,
+                  "priorLocationIds": [],
+                  "replacementOccurrenceId": null,
+                  "evidence": [
+                    {
+                      "sourceId": "source:metropol-programme",
+                      "runId": "run:ble87-selected-programme-and-notices",
+                      "url": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+                      "captureHash": "11db15bb493f853315148118e13b14b1c108d80f7cedb487ce5b6774885017ad",
+                      "locator": "event-notice-and-header",
+                      "excerpt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+                "captureHash": "11db15bb493f853315148118e13b14b1c108d80f7cedb487ce5b6774885017ad",
+                "locator": "event-notice-and-header",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "71fb7f4f02c7fbab11004ab1c0566a8976c0817dfc09ef2f61ce9a88f8c7cb34",
+            "firstSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedRunId": "run:ble87-selected-programme-and-notices"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:5da4c266e5b44bfd4783ff4d679a95712e8de0bfe0030e924c22b7140b61e29a",
+            "identity": {
+              "sourceId": "source:metropol-programme",
+              "occurrenceKey": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+              "keyStrength": "occurrence_url",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+            "detailUrl": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+            "ticketUrls": [
+              "https://www.eventim.de/noapp/event/kolja-goldstein-baltic-cafe-tour-metropol-21361805/?affiliate=SZ3&utm_campaign=SzeneTickets+GmbH&utm_source=SZ3&utm_medium=dp"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Kolja Goldstein",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-09-10",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-09-10T18:00:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-09-10",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-09-10T17:00:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": "19:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": null,
+                "rawDateText": "2027-09-10T20:00:00+02:00"
+              },
+              "locationIds": [
+                "location:metropol"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": [
+                {
+                  "kind": "other",
+                  "text": "Verschoben VERSCHOBEN! Die Show wird vom 02.10.26 auf den 10.09.27 verschoben Tickets behalten ihre Gültigkeit oder können an den entsprechenden VVK-Stellen zurückgegeben werden.",
+                  "priorSchedule": null,
+                  "priorLocationIds": [],
+                  "replacementOccurrenceId": null,
+                  "evidence": [
+                    {
+                      "sourceId": "source:metropol-programme",
+                      "runId": "run:ble87-selected-programme-and-notices",
+                      "url": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+                      "captureHash": "65cba919c6c4ca90dcb89a3671679e372cffef729407901a425c28e93f45c0b8",
+                      "locator": "event-notice-and-header",
+                      "excerpt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+                "captureHash": "65cba919c6c4ca90dcb89a3671679e372cffef729407901a425c28e93f45c0b8",
+                "locator": "event-notice-and-header",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "2f5973e7ab262b869ef1026a2297d78171350eea4d6eac8bcca2fbd6188dbf09",
+            "firstSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedRunId": "run:ble87-selected-programme-and-notices"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:3b619e485b71d1a66daa3144d8695d5531725ac6435e4274a82ccdb2a37e8094",
+            "identity": {
+              "sourceId": "source:metropol-programme",
+              "occurrenceKey": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+              "keyStrength": "occurrence_url",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+            "detailUrl": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+            "ticketUrls": [
+              "https://www.eventim.de/noapp/event/kovacs-metropol-21711829/?affiliate=SZ3&utm_campaign=SzeneTickets+GmbH&utm_source=SZ3&utm_medium=dp"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "KOVACS",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-10-17",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-10-17T18:00:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-10-17",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-10-17T17:00:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": "19:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": null,
+                "rawDateText": "2027-10-17T20:00:00+02:00"
+              },
+              "locationIds": [
+                "location:metropol"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": [
+                {
+                  "kind": "other",
+                  "text": "Verschoben Die Show wird vom 01.03. auf den 17.10.2027 verschoben.",
+                  "priorSchedule": null,
+                  "priorLocationIds": [],
+                  "replacementOccurrenceId": null,
+                  "evidence": [
+                    {
+                      "sourceId": "source:metropol-programme",
+                      "runId": "run:ble87-selected-programme-and-notices",
+                      "url": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+                      "captureHash": "b5b7c8cc1c93bc87f38b948be2f3a3cd90b4e6249d8fe75d84e41cbda911a9b6",
+                      "locator": "event-notice-and-header",
+                      "excerpt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+                "captureHash": "b5b7c8cc1c93bc87f38b948be2f3a3cd90b4e6249d8fe75d84e41cbda911a9b6",
+                "locator": "event-notice-and-header",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "45b2a4ec39c0d8346bed5b679fa922e54239f216b110407350fcb5a49af8c6a6",
+            "firstSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedRunId": "run:ble87-selected-programme-and-notices"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:848e03aedeb1499ea6dc05f7e5e954a1b44e0d26439f3daacc18e5fcdb08f25a",
+            "identity": {
+              "sourceId": "source:metropol-programme",
+              "occurrenceKey": "https://metropol-berlin.de/event/2027-12-18-enkay/",
+              "keyStrength": "occurrence_url",
+              "nativePerformanceId": null,
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://metropol-berlin.de/event/2027-12-18-enkay/",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.eventim.de/noapp/event/enkay-kopf-in-den-wolken-tour-2027-metropol-22373505/?affiliate=SZ3&utm_campaign=SzeneTickets+GmbH&utm_source=SZ3&utm_medium=dp"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Enkay",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-12-18",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-12-18T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2027-12-18T20:00:00+01:00"
+              },
+              "locationIds": [
+                "location:metropol"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:metropol-programme",
+                "runId": "run:ble87-selected-programme-and-notices",
+                "url": "https://metropol-berlin.de/events/",
+                "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+                "locator": "programme-row:7",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "e3c011339925090bfbed9a40e6d3312b36f0e38090b021fd606182ffdea0fa09",
+            "firstSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastSeenAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedAt": "2026-12-05T06:17:23.000Z",
+            "lastConfirmedRunId": "run:ble87-selected-programme-and-notices"
+          }
+        ],
+        "diagnostics": []
+      },
+      "responses": [
+        {
+          "url": "https://metropol-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><div class=\"programm\" data-programm><section data-month><ol class=\"evlist\"><li class=\"ev is-scheduled is-today\" data-cats=\"konzert\" data-search=\"joy denalane - a joyful christmas  release-show konzert\" style=\"--i:0\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-05T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Heute</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-05-joy-denalane-a-joyful-christmas/\">Joy Denalane - A Joyful Christmas</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.joydenalane-shop.de/collections/joy-denalane\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Joy Denalane - A Joyful Christmas\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"boxing\" data-search=\"playground boxing 18 - rising stars   boxing\" style=\"--i:4\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2026-12-11T19:00:00+01:00\">\n\t\t<span class=\"ev__wd\">In 6 Tagen</span>\n\t\t<span class=\"ev__day\">11</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title t-l\" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2026-12-11-playground-boxing-18-rising-stars/\">Playground Boxing 18 - Rising Stars</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Boxing</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">19:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim-light.com/de/a/6abf7d38dbaa6ba5680ee096\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Playground Boxing 18 - Rising Stars\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"konzert\" data-search=\"adèla  the red bottoms tour konzert\" style=\"--i:13\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-02T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Di.</span>\n\t\t<span class=\"ev__day\">02</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-02-adela/\">ADÈLA</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/adela-metropol-22034417/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für ADÈLA\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-moved\" data-cats=\"\" data-search=\"spite / emmure distant + mauled  \" style=\"--i:15\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-02-05T18:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">05</span>\n\t\t<span class=\"ev__mon\">Feb.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-02-05-spite-emmure/\">SPITE / EMMURE</a>\n\t\t</h3>\n\t\t\t\t\t<p class=\"ev__sub\"><span>+ DISTANT + MAULED</span></p>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">18:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/spite-emmure-new-world-killer-euuk-2027-metropol-22018419/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für SPITE / EMMURE\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kolja goldstein  baltic café tour konzert\" style=\"--i:42\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-09-10T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">Fr.</span>\n\t\t<span class=\"ev__day\">10</span>\n\t\t<span class=\"ev__mon\">Sep.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/\">Kolja Goldstein</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kolja-goldstein-baltic-cafe-tour-metropol-21361805/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Kolja Goldstein\">Tickets</a>\n\t</li><li class=\"ev is-scheduled is-postponed\" data-cats=\"konzert\" data-search=\"kovacs   konzert\" style=\"--i:43\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-10-17T20:00:00+02:00\">\n\t\t<span class=\"ev__wd\">So.</span>\n\t\t<span class=\"ev__day\">17</span>\n\t\t<span class=\"ev__mon\">Okt.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-10-17-kovacs/\">KOVACS</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t<span class=\"ev__badge\">Verschoben</span>\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/kovacs-metropol-21711829/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für KOVACS\">Tickets</a>\n\t</li><li class=\"ev is-scheduled\" data-cats=\"konzert\" data-search=\"enkay  kopf in den wolken tour 2027 konzert\" style=\"--i:44\" data-reveal>\n\t<time class=\"ev__date\" datetime=\"2027-12-18T20:00:00+01:00\">\n\t\t<span class=\"ev__wd\">Sa.</span>\n\t\t<span class=\"ev__day\">18</span>\n\t\t<span class=\"ev__mon\">Dez.</span>\n\t</time>\n\n\t<div class=\"ev__main\">\n\t\t<h3 class=\"ev__title \" data-fitword>\n\t\t\t<a class=\"ev__link\" href=\"https://metropol-berlin.de/event/2027-12-18-enkay/\">Enkay</a>\n\t\t</h3>\n\t\t\t</div>\n\n\t<div class=\"ev__meta\">\n\t\t\t\t\t\t\t<span class=\"ev__cat\">Konzert</span>\n\t\t\t\t\t\t\t<span class=\"ev__time\">20:00</span>\n\t\t\t</div>\n\n\t\t\t\n\t\n\t\t\t<a class=\"ev__tix\" href=\"https://www.eventim.de/noapp/event/enkay-kopf-in-den-wolken-tour-2027-metropol-22373505/?affiliate=SZ3&#038;utm_campaign=SzeneTickets+GmbH&#038;utm_source=SZ3&#038;utm_medium=dp\" target=\"_blank\" rel=\"noopener\" aria-label=\"Tickets für Enkay\">Tickets</a>\n\t</li></ol></section><p class=\"programm__none\" hidden data-none>Nichts gefunden.</p></div></main>",
+          "captureHash": "15b19bed836a6fa7c28841a7b66a574185a56f50a5bf98a65df3e39687a28ef9",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-02-02-adela/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<div class=\"ehero__media ehero__media--none\" aria-hidden=\"true\"><svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg></div>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>ADÈLA</h1>\n\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__tour\">The Red Bottoms Tour</p>\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-02-02T20:00:00+01:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">2</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Dienstag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Februar 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verlegt</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird aus dem Metropol in das Huxleys Verlegt!\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "799640ddc1a3f81c0fba59328bf61746e2014ab8ec14f6c2a2367c3368e91b13",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-02-05-spite-emmure/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"581\">\n\t\t\t\t\t<img width=\"1920\" height=\"1280\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"SPITE / EMMURE\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin.webp 1920w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-300x200.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1024x683.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-768x512.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1536x1024.webp 1536w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-18x12.webp 18w, https://metropol-berlin.de/wp-content/uploads/2026/08/2027-02-05-spite-emmurelive-metropol-berlin-1200x800.webp 1200w\" style=\"object-position:43.5% 25.2%;--fx:43.5%;--fy:25.2%\" />\t\t\t\t\t\t\t\t\t\t\t<figcaption class=\"ehero__credit\">Foto: austinisaac</figcaption>\n\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>SPITE / EMMURE</h1>\n\n\t\t\t\t\t\t\t\t\t\t\t\t\t<p class=\"ehero__support\"><span class=\"ehero__plus\" aria-hidden=\"true\">+</span> DISTANT + MAULED</p>\n\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-02-05T18:00:00+01:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">5</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Freitag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Februar 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>17:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>18:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verlegt</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird vom Columbia Theater ins Metropol verlegt. Gekaufte Tickets behalten ihre Gültigkeit.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "11db15bb493f853315148118e13b14b1c108d80f7cedb487ce5b6774885017ad",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-09-10-kolja-goldstein/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"525\">\n\t\t\t\t\t<img width=\"1080\" height=\"1080\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"Kolja Goldstein\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin.webp 1080w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-300x300.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-1024x1024.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-150x150.webp 150w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-768x768.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/02/2027-09-10-kolja-goldsteinlive-metropol-berlin-12x12.webp 12w\" style=\"object-position:43% 11.7%;--fx:43%;--fy:11.7%\" />\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>Kolja Goldstein</h1>\n\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__tour\">Baltic Café Tour</p>\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-09-10T20:00:00+02:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">10</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Freitag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">September 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verschoben</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verschoben</strong>\n\t\t\t\t\t\t\t\t\t\t\tVERSCHOBEN! Die Show wird vom 02.10.26 auf den 10.09.27 verschoben  Tickets behalten ihre Gültigkeit oder können an den entsprechenden VVK-Stellen zurückgegeben werden.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "65cba919c6c4ca90dcb89a3671679e372cffef729407901a425c28e93f45c0b8",
+          "representation": "html"
+        },
+        {
+          "url": "https://metropol-berlin.de/event/2027-10-17-kovacs/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<header class=\"ehero\">\n\t\t\t\t\t\t\t<figure class=\"ehero__media\" data-vt-ev=\"587\">\n\t\t\t\t\t<img width=\"1400\" height=\"1400\" src=\"https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1400x1400.webp\" class=\"attachment-mp-hero size-mp-hero\" alt=\"KOVACS\" fetchpriority=\"high\" loading=\"eager\" sizes=\"100vw\" decoding=\"async\" srcset=\"https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1400x1400.webp 1400w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-300x300.webp 300w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1024x1024.webp 1024w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-150x150.webp 150w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-768x768.webp 768w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin-1200x1200.webp 1200w, https://metropol-berlin.de/wp-content/uploads/2026/09/2027-10-17-kovacslive-metropol-berlin.webp 1512w\" style=\"object-position:51% 22.1%;--fx:51%;--fy:22.1%\" />\t\t\t\t\t\t\t\t\t</figure>\n\t\t\t\n\t\t\t<div class=\"ehero__body\">\n\t\t\t\t\t\t\t\t\t<p class=\"ehero__promoter\">Trinity Music <span>presents</span></p>\n\t\t\t\t\n\t\t\t\t<h1 class=\"ehero__title \" data-split data-fitword>KOVACS</h1>\n\n\t\t\t\t\t\t\t\t\n\t\t\t\t<div class=\"ehero__when\">\n\t\t\t\t\t<time class=\"ehero__date\" datetime=\"2027-10-17T20:00:00+02:00\">\n\t\t\t\t\t\t<span class=\"ehero__day\">17</span>\n\t\t\t\t\t\t<span class=\"ehero__datecol\">\n\t\t\t\t\t\t\t<span class=\"ehero__wd\">Sonntag</span>\n\t\t\t\t\t\t\t<span class=\"ehero__my\">Oktober 2027</span>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t</time>\n\t\t\t\t\t\t\t\t\t\t\t<dl class=\"ehero__times\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Einlass</dt><dd>19:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div><dt>Beginn</dt><dd>20:00</dd></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</dl>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<span class=\"ev__badge ehero__badge\">Verschoben</span>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t</div>\n\t\t</header>\n\n\t\t\t\t\t<div class=\"notice notice--scheduled\" role=\"status\">\n\t\t\t\t<svg class=\"mp-x\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"135.25 0 123.73 169.01\" aria-hidden=\"true\" focusable=\"false\"><polygon fill=\"#ff0086\" points=\"209.72 54.4 209.72 0 184.51 5.89 184.51 54.4 135.25 54.4 135.25 75.59 184.51 75.59 184.51 169.01 209.72 169.01 209.72 75.59 258.98 75.59 258.98 54.4 209.72 54.4\"/></svg>\t\t\t\t<p>\n\t\t\t\t\t<strong>Verschoben</strong>\n\t\t\t\t\t\t\t\t\t\t\tDie Show wird vom 01.03. auf den 17.10.2027 verschoben.\t\t\t\t\t\t\t\t\t</p>\n\t\t\t</div>",
+          "captureHash": "b5b7c8cc1c93bc87f38b948be2f3a3cd90b4e6249d8fe75d84e41cbda911a9b6",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "53f37adf504aca16a92203dfb153c10cee58c9d998d76c3080d426e228c1e0e5",
+    "accepted": true,
+    "recordCount": 7
+  }
+]

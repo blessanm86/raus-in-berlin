@@ -1,0 +1,76 @@
+# Venue model routing and admission
+
+**Creation is ordinary code work.** An Amp thread (Sol 6.2) audits the official sources and authors the restricted `row-facts-v2` bundle directly. Use the compiler-owned transition declarations; the host owns identity, provenance, timing and coverage. Creation has no OpenRouter call, claim, reservation or journal. Scheduled collection runs accepted adapters without inference.
+
+**Incident repair is ordinary code work.** Start with `pnpm incident:brief` and the venue-incident skill. Triage the recorded failure, replay against the exact collector, and submit any warranted fix through the ordinary PR route below. Hosted Sonnet repair and reconciliation are retired. Retained budget/provenance rules do not reinstate an automated paid route. Never relabel worker output as agent-authored.
+
+## One-PR admission — BLE-333
+
+Commit the exact implementation and its appended evidence in [`scripts/model-policy/venues/<slug>.json`](../../scripts/model-policy/venues/) together. Each file holds `{ "schemaVersion": 2, "transitions": [...] }`. Keep one multi-venue attestation intact in the alphabetically first covered slug's file. `Venue model policy` reads bounded Git objects at the exact head with trusted base code; it does not check out or run PR code. Accepted history is immutable. An install or legacy change cannot edit its own CI gates. Do not move venue-specific code into shared paths to evade admission.
+
+For a **new generated collector**:
+
+1. Stage the schema-checked bundle in a local maintenance store. Use `freezeVenueReplaySuite` and `replayVenueBundle` for strict compile and full replay in the qualified sandbox. Freeze independent training, disjoint held-out, changed-layout and previous-good expectations. Retain the exact compiler/replay report for review; never execute the transition directly on the host.
+2. Use `installationFiles` in `venue-install.ts` to stage the immutable package and trusted wrapper. Put the active row in `apps/event-collector/src/generated-venues/<slug>/catalog.json` as `{ "rows": [...] }`. Append new versions to that array without reordering existing rows. Preserve the `order` field on migrated venues and omit it on new venues. The build generates the shared catalog and index; do not commit either. Bind a reviewed record for the exact bundle, replay and rollout by its SHA-256 as `promotionHash`. Append `origin: agent` with one `packages` row (`slug`, `version`, `bundleHash`, `promotionHash`, `replayEvidenceHash`). A new provider has no predecessor or worker report.
+3. Add `tests/<slug>-generated-replay.test.ts`, exercising the installed version against commit-safe fixtures and independently expected results. In secret-free CI the pinned compiler checks the exact installed transition in the qualified sandbox and the named suite must actually pass. The PR reviewer inspects the suite, fixtures and report; a trivial passing assertion is not evidence.
+
+New packages require active same-PR admission. Hosted collection [adopts a purely additive venue after merge](storage-retention.md#v2-registry-changes), without manual migration. Follow [venue-build acceptance](../../.agents/skills/venue-build/SKILL.md#accept-and-ship). To disable an installation, set `active: false` in its venue catalog without changing package bytes or provenance; non-additive registry changes still need reviewed migration. Reactivation requires a new reviewed install. Admission does not authorize manual writes or publication.
+
+### Agent-authored generated replacements — BLE-428
+
+Follow the same install and exact-head compile/replay process for a new version of an existing provider. Keep the provider ID and slug, name the predecessor with `packages[0].replacesPromotionHash`, and retain its immutable package and disabled catalog row. Declare `replayFixture` on the transition as a changed collector-relative file under `tests/fixtures/<slug>/` and exercise it in the installed replay. The PR may change only the new package, its venue catalog and policy files, and that venue's replay test and fixtures. It cannot change the compiler, runtime, CI gates or other venues. No worker receipt is needed for agent-authored code; repair-worker output still uses `origin: model-output` and its settled receipt.
+
+### Shared helpers and registry drift
+
+Changes to collector parsing helpers, event civil time or the staged HTML package pin select every installed generated replay, including disabled installs, except the never-qualified inactive `monarch-programme-v1` seed. Keep replay expectations unchanged. Receipts bind the staged helper bytes. Immutable wrappers verify the original runtime core, and live adapters report the helper-derived effective source version. Older receipts remain readable but do not qualify new installs. Source version keys health and field baselines; count floors follow source identity. Effective registry drift still needs the reviewed registry migration. Native replay must use the exact version from the recorded run.
+
+### Hosted generated toolchain — BLE-398
+
+Keep exact Node pins in `package.json`, `mise.toml` and the [hosted tuple](../../apps/event-collector/src/maintenance/hosted-transition-pins.json) aligned; even a patch bump needs both tuple pins and a new immutable isolate image. Keep the trusted replay workflow unchanged. A toolchain change requires an immutable, reviewed replacement for every previously active package (same provider and slug, fresh replay evidence, `replacesPromotionHash`, prior row disabled and retained). A tuple change also needs a new runtime core verified against the actual installed wrapper and image in CI.
+
+### Generated engine drift — BLE-337
+
+Engine, row projection, coverage-gate and critical-field source edits follow the same installed replay and replacement rule even if compiled pins are unchanged. An otherwise valid stale engine/core receipt quarantines only that provider without loading its wrapper; last accepted facts remain. Integrity errors abort before checkpoint or publication writes, and uncontained isolation failure is fatal.
+
+For agent requalification with unchanged toolchain and shared helpers:
+
+1. Check trusted-base admission first. If it misclassifies the change, [land the minimal prerequisite separately](../development-workflow.md#ticket-to-merged-pr) before rebasing the feature. A declaration edit may repin only `TRANSITION_CONTRACT_SHA256`; real compiler changes follow the toolchain path.
+2. Give every previously active install an immutable successor with fresh replay evidence. Preserve parser, source contract and registry (`registryVersion`); disable and retain the predecessor, naming its promotion hash in `replacesPromotionHash`. Keep installed replay tests, fixtures and expectations unchanged.
+3. Run incumbent and successor installed replays on identical recorded inputs. Compare complete canonical outputs byte-for-byte, record the matching hash, and require exact-head replay. #446 records the comparator evidence.
+
+### Exact-head replay status
+
+Before merging any PR into `main`, require `Venue model policy`, **`Venue replay / exact head`** and all other applicable checks. Verify the status is successful on the current head, names the PR and validated base, and links to the latest successful native `Web checks and deployment` run and attempt. If main advanced since validation, use the [changed-path and clean-merge rule](../development-workflow.md#ticket-to-merged-pr); the validated base must still be an ancestor of main. When replay is required, the status must say `Required venue replay passed`. The trusted reporter checks exact workflow and job metadata, not candidate artifacts. Review what the tests actually exercise; green does not prove independence or source acceptance.
+
+#### Recover missing or stale checks
+
+Wait for the latest native PR run and its reporter. If the run passed with the current base but the replay status is still missing, use `gh workflow run collector-model-policy.yml --ref main -f pr_number=PR_NUMBER -f head_sha=FULL_HEAD_SHA`. Recovery requires the native run's explicit association with the PR, current head and `main` base, unchanged workflow and passing trusted admission step. It cannot run web CI, collection or publication, or create a missing native `Venue model policy` check. For a missing native check, trigger a fresh supported PR event. If the paths overlap or GitHub reports a conflict, rebase and rerun the checks; otherwise a matching successful status on the validated base remains usable. Keep the PR unmerged while any required proof is absent or invalid.
+
+## Legacy replacement admission — BLE-288
+
+- **Agent-authored behavior change:** append `origin: agent`, one `providerDirectories` entry, exact `replacements` (`path` and SHA-256 `sourceHash` for each existing regular venue TypeScript file), `replayTest` (`tests/<provider>-adapter.test.ts` or `tests/<provider>-acceptance.test.ts`) and `replayFixture` (a changed file in that provider's `tests/fixtures/` subdirectory). Paths to tests and fixtures are collector-relative. The named offline suite must exercise the changed provider and prove the fixture fails without the fix. The focused replay and full collector suite must pass on the same exact head. No worker receipt or failed worker attempts are required.
+- **Worker output:** retain the original worker receipt, reviewed artifact, compiler closure and isolated native replay. Append `origin: model-output`, provider directory, exact replacements, `baselineHash`, `artifactHash`, `replayEvidenceHash`, `reviewHash` and settled `attemptReceiptHash`. Only replay of the authenticated, exact worker output can be proposed. No receipt-free fallback for worker output.
+- **Behavior-preserving maintenance:** `origin: coordinator`, `change: behavior-preserving`, `providerDirectories`, `replayEvidenceHash` and `reviewHash`. Rerun existing tests and replays unchanged. Do not change affected or shared test, fixture or expectation bytes in the same PR.
+
+For an agent legacy fix, run `pnpm policy:entry <venue-dir>` after editing the venue and its replay fixture (for example, `pnpm policy:entry pfefferberg-theater`). It computes SHA-256 hashes from the working tree, including unstaged edits, and uses changes since the merge base with `origin/main`. It prefers a changed named replay test and takes the first matching changed fixture in path order. It updates only that venue's pending agent entry and fails without a changed fixture. Review the selected test and fixture before committing: the test must exercise the fixture, and the command does not run it.
+
+A behavior-changing `definition.ts` replacement still requires the reviewed `registryChange` (`beforeRegistrySha256`, `afterRegistrySha256`, `deltaSha256`) and separate [registry rollout](storage-retention.md#v2-registry-changes). Use the qualified sandbox for unreviewed generated or worker artifacts. Agent-authored legacy tests run offline in ordinary CI.
+
+## Standing OpenRouter autonomy
+
+Only supported, evidenced parser/layout incidents qualify for paid venue repair. Keep production classification, paid evaluations, private storage, manual deployments and publication under their separate authorizations. Before any paid repair, pin the scope, pricing, bounded evidence, model route and deadline. Keep secrets, private captures and independent expected results out of prompts. Pass only reviewed, bounded failing evidence and safe compiler or training diagnostics; stop rather than disclose blind controls. Candidate code runs only in the qualified sandbox.
+
+### Bounded repair spend and paid iteration — BLE-396
+
+The repair journal caps repair at **$5 aggregate per incident** by default and **$40 per UTC month** across incidents, with the repair key limit as a backstop. Reserve the maximum before every wire call. A confirmed preflight stop without a call consumes no attempt. A complete HTTP rejection without a generation ID or content settles at $0 but counts as a dispatched attempt. Unresolved charges debit their reservation; subsequent attempts may proceed within the remaining caps. Reconcile generation IDs automatically for up to 24 hours; unresolved holds remain debited. Reconciliation cannot authorize a dispatch or qualify a candidate for installation.
+
+Retry the same approved retained evidence without a new natural collection, up to **five attempts per incident**. Supply the prior safe diagnostics and stop after three identical consecutive failures. Preserve the journal across restarts and approvals. Stop on an overrun, unsafe input or failed isolation or provenance check. A retry never relaxes compile, full independent replay, route or receipt checks. Historical paid creation and one-use repair operators are not dispatch authority under this policy.
+
+Report Amp use separately from OpenRouter calls and spend; say unmeasured when unavailable. Offline checks are not evidence of live repair quality.
+
+## Offline validation
+
+```sh
+node --test scripts/model-policy/{check,admission}.test.mjs
+node scripts/model-policy/check.mjs --revision EXACT_HEAD_SHA --base EXACT_ACCEPTED_BASE_SHA
+```

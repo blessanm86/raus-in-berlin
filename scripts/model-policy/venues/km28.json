@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "km28",
+          "version": "km28-programme-v1",
+          "bundleHash": "bddf51f64f218a79f02bbdafd0969d34d4296075fdcce16beb0ff56a02fee6ae",
+          "promotionHash": "b48c0f526c462a3b5d0a432543c9848076cfef5b9809a16858681127b8d88c6e",
+          "replayEvidenceHash": "dfdc074d6c5d56e8a63112555c9cfc2eccab0be9f02b045ca234bcc0b170e15b"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "km28",
+          "version": "km28-programme-v2",
+          "bundleHash": "e1eda7bc586f6bd979e046c78562bdf6ad8e709fb6fdb7be5c08a29c61d5b8bf",
+          "promotionHash": "d3457797bc760bf39764e653c6923a91a3f13a456c94f633a96c27c1b1d919c4",
+          "replayEvidenceHash": "a3323c9d503adb2cb2f2e4a06b20e1b32e5f5ce6e3136526a587a005af1337d3",
+          "replacesPromotionHash": "b48c0f526c462a3b5d0a432543c9848076cfef5b9809a16858681127b8d88c6e"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "km28",
+          "version": "km28-programme-v3",
+          "bundleHash": "097a4b5840f6b912ca0a9b09e57d547e2e02959856e6499af745054bf3330328",
+          "promotionHash": "c1d07a5e130d5319cabcacfec249254b4a70676dd32ae690b924dd46aa730272",
+          "replayEvidenceHash": "cc04ac49ccdf5261d9ba056a1d156cef19be00ffec6bfbefcf6b13c9e2dfa043",
+          "replacesPromotionHash": "d3457797bc760bf39764e653c6923a91a3f13a456c94f633a96c27c1b1d919c4"
+        }
+      ]
+    }
+  ]
+}

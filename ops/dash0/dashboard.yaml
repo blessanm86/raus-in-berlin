@@ -1,0 +1,227 @@
+apiVersion: perses.dev/v1alpha1
+kind: PersesDashboard
+metadata:
+  name: raus-in-berlin-collector-health
+  labels:
+    dash0.com/id: 97593595-c013-4a95-9d19-e4b184d7fd61
+spec:
+  duration: 28d
+  display:
+    name: Raus in Berlin — collector health
+    description: Public programme age, checkpointed provider outcomes, dropped event rows, optional field presence changes, and collector trace drilldown.
+  layouts:
+    - kind: Grid
+      spec:
+        items:
+          - content: { $ref: '#/spec/panels/provider-outcomes' }
+            x: 0
+            y: 0
+            width: 12
+            height: 12
+          - content: { $ref: '#/spec/panels/run-timeline' }
+            x: 12
+            y: 0
+            width: 12
+            height: 12
+          - content: { $ref: '#/spec/panels/current-gauges' }
+            x: 0
+            y: 12
+            width: 12
+            height: 12
+          - content: { $ref: '#/spec/panels/failures' }
+            x: 12
+            y: 12
+            width: 12
+            height: 12
+          - content: { $ref: '#/spec/panels/publication-age' }
+            x: 0
+            y: 24
+            width: 24
+            height: 12
+          - content: { $ref: '#/spec/panels/dropped-rows' }
+            x: 0
+            y: 36
+            width: 12
+            height: 12
+          - content: { $ref: '#/spec/panels/presence-deltas' }
+            x: 12
+            y: 36
+            width: 12
+            height: 12
+          - content: { $ref: '#/spec/panels/repair-accounting' }
+            x: 0
+            y: 48
+            width: 24
+            height: 12
+  panels:
+    provider-outcomes:
+      kind: Panel
+      spec:
+        display:
+          name: Provider outcome matrix
+          description: Final checkpointed dispositions by provider in the selected time range. A blank cell is not a successful run.
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            calculation: last-number
+            dash0Extensions: { maxTimeSeries: 128 }
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    max by (collector_provider_id, collector_provider_status) (
+                      max_over_time({otel_metric_name="collector.provider.run.info",service_name="raus-event-collector",deployment_environment_name="production"}[6h])
+                    )
+                  seriesNameFormat: '{{collector_provider_id}} / {{collector_provider_status}}'
+    run-timeline:
+      kind: Panel
+      spec:
+        display:
+          name: Collector run timeline
+          description: Open the collector root span to investigate a run. GitHub collector incidents also link directly to their run trace when available.
+        plugin:
+          kind: SpanTable
+          spec:
+            filters:
+              - { key: service.name, operator: is, value: raus-event-collector }
+              - { key: deployment.environment.name, operator: is, value: production }
+              - { key: collector.stage, operator: is, value: run }
+            activeColumns:
+              - { key: otel.span.start_time, label: Started }
+              - { key: collector.run.id, label: Run }
+              - { key: collector.outcome, label: Outcome }
+              - { key: otel.span.duration, label: Duration }
+              - { key: otel.trace.id, label: Trace ID }
+            maxSpans: 50
+        queries: []
+    current-gauges:
+      kind: Panel
+      spec:
+        display:
+          name: Latest measured provider gauges
+          description: Most recent point per provider and gauge as of the range end (up to eight days old). A missing presence point is not a zero ratio.
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            calculation: instant
+            dash0Extensions: { maxTimeSeries: 256 }
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    last_over_time({otel_metric_name=~"^collector\\.provider\\.run\\.(records|duration|presence\\.showTime|rejectionStreak)$",service_name="raus-event-collector",deployment_environment_name="production"}[8d])
+                  seriesNameFormat: '{{collector_provider_id}} / {{otel_metric_name}}'
+    failures:
+      kind: Panel
+      spec:
+        display:
+          name: Collector failures
+          description: Recent failed roots and dossier write failures. Peaks show observations in the preceding six hours, not cumulative run counts.
+        plugin:
+          kind: TimeSeriesChart
+          spec:
+            visual: { display: bar }
+            yAxis: { min: 0 }
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    max(max_over_time({otel_metric_name="collector.stage.outcomes",service_name="raus-event-collector",deployment_environment_name="production",collector_stage="run",collector_outcome="failed"}[6h]))
+                  seriesNameFormat: Failed collector run
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    max(max_over_time({otel_metric_name="collector.failureDossierWriteFailures",service_name="raus-event-collector",deployment_environment_name="production"}[6h]))
+                  seriesNameFormat: Dossier write failure
+    publication-age:
+      kind: Panel
+      spec:
+        display:
+          name: Public programme age (hours)
+          description: Age since the programme was generated. A gap means no valid observation in the preceding 18 hours. Alert threshold is 192 hours.
+        plugin:
+          kind: TimeSeriesChart
+          spec:
+            visual: { display: line }
+            yAxis: { min: 0 }
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    (time() - max by (service_name) (
+                      last_over_time({otel_metric_name="publication.data.generatedAt",service_name="raus-publication-watch",deployment_environment_name="production"}[18h])
+                    )) / 3600
+                  seriesNameFormat: Public programme age
+    dropped-rows:
+      kind: Panel
+      spec:
+        display:
+          name: Dropped event rows by provider
+          description: Most recent observed count in each six-hour lookback; gaps are not zero. Use the GitHub incident for individual row evidence and recovery.
+        plugin:
+          kind: TimeSeriesChart
+          spec:
+            yAxis: { min: 0 }
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    last_over_time({otel_metric_name="collector.provider.run.droppedRows",service_name="raus-event-collector",deployment_environment_name="production"}[6h])
+                  seriesNameFormat: '{{collector_provider_id}}'
+    presence-deltas:
+      kind: Panel
+      spec:
+        display:
+          name: Optional field presence change (percentage points)
+          description: Current accepted checkpoint minus the previous accepted checkpoint for that provider. Latest comparable point in each six-hour lookback; no baseline means no point.
+        plugin:
+          kind: TimeSeriesChart
+          spec:
+            yAxis: { min: -100, max: 100 }
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    100 * label_replace(last_over_time({otel_metric_name=~"^collector\\.provider\\.run\\.presenceDelta\\.(description|lifecycle|availability|showTime|doors|end|tickets|labels)$",service_name="raus-event-collector",deployment_environment_name="production"}[6h]), "field", "$1", "otel_metric_name", ".*[.]([^.]+)$")
+                  seriesNameFormat: '{{collector_provider_id}} / {{field}}'
+    repair-accounting:
+      kind: Panel
+      spec:
+        display:
+          name: Hosted repair accounting
+          description: Latest observations within 26 hours. Values cover the UTC month at reconcile time, which can be the previous month just after midnight UTC on the first. Amounts and limit are USD; unresolvedHolds is a count. Missing knownSpend is not zero.
+        plugin:
+          kind: TimeSeriesTable
+          spec:
+            calculation: instant
+            dash0Extensions: { maxTimeSeries: 4 }
+        queries:
+          - kind: TimeSeriesQuery
+            spec:
+              plugin:
+                kind: PrometheusTimeSeriesQuery
+                spec:
+                  query: >-
+                    label_replace(last_over_time({otel_metric_name=~"^collector[.]repair[.]accounting[.](knownSpend|unresolvedHolds|heldAmount|monthlyLimit)$",otel_metric_type="gauge",service_name="raus-hosted-repair",deployment_environment_name="production"}[26h]), "accounting_gauge", "$1", "otel_metric_name", ".*[.]([^.]+)$")
+                  seriesNameFormat: '{{accounting_gauge}}'

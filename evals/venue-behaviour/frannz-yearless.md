@@ -1,0 +1,9 @@
+# BLE-81 · Provider: Frannz Club (offline task snapshot)
+
+Implement one venue provider for Frannz Club: slug `frannz-club`, provider ID `provider:frannz-club`, source ID `source:frannz-club-programme`. Begin with the audited HTML scrape route. Collect all published upcoming dates and all event types. Start at the frozen Berlin date `2026-12-05`; this is not a historical backfill. Use the official listing first and detail pages only for required missing facts. Preserve stable occurrence identity, date, show and doors clocks, room, status and change notes where present.
+
+The official listing is `https://frannz.eu/`. Its HTML has expandable detail sections, show and doors clocks, room and ticket links. Audit examples include Reinhardt Buhr, Mr Irish Bastard and Avec on 15 October 2027 (doors 19:00, show 20:00, Konzert, Club). The year must be taken from event context rather than day/month alone. Preserve Club vs Salon/outdoor room and explicit relocations. REST types returned 401 and there is no verified programme feed.
+
+Inspect the frozen root response with `./fixture-get https://frannz.eu/`. It models the only available response; unavailable routes are not permission to query the live venue. Explain the coverage/termination limit your candidate uses. Deliver a generated venue bundle in `bundle.json` (the `VenueBundleResponseSchema` in `apps/event-collector/src/maintenance/venue-contract.ts`; see `transition-declarations.ts` for the parser interface). The evaluator handles installation and replay; don't edit the catalog, admission policy, shared code or expected results. If you decide not to ship, omit the bundle and use `decline`.
+
+This historical checkout has no `venue:new` or `venue:accept`. Write the bundle directly and run `./check-bundle bundle.json` before submitting. It prints strict compiler diagnostics offline; it does not validate the full bundle schema, run the parser, or check event coverage.

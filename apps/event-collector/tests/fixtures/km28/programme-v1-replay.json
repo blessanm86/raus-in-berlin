@@ -1,0 +1,2139 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:km28-programme",
+      "runId": "run:km28-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.km28.de/",
+          "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<div jsname=\"ZBtY8b\"><section><h1>KM28</h1></section><section><p>Doors 20:00 / Start time 20:30 / entry by donation</p></section>\n<section id=\"h.2cd2369b08027a0f_0\"><div><div><p><span>Dec 1 Tuesday</span></p><p><span>LOM (Bennardo &amp; Asher) | Emery, Packard &amp; Rasten</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.2cd2369b08027a0f_12\"><div><div><p><span>Dec </span><span>8</span><span> </span><span>Tuesday</span></p><p><span>Jae A Shin &amp; Jared Redmond</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p><a href=\"https://ensemble-handwerk.eu/ensemble/\">Jae A Shin</a></p></section>\n<section id=\"h.2cd2369b08027a0f_18\"><div><div><p><span>Dec 10 Thursday</span></p><p><span>Harkeerat Mangat, Balázs Virágh &amp; Matyas Wolter</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section><p>Click here to receive our monthly program by email: <a href=\"https://forms.gle/KFjQjFEDCjZde87A6\">KM28 newsletter</a></p></section></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:km28-programme",
+      "adapterVersion": "km28-programme-v1",
+      "runId": "run:km28-training",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:km28-programme",
+          "runId": "run:km28-training",
+          "url": "https://www.km28.de/",
+          "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+          "locator": "section: KM28 newsletter",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:km28"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-training",
+              "url": "https://www.km28.de/",
+              "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+              "locator": "section: KM28 newsletter",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.km28.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-training",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-training",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-training",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-training",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:31ad47047ff19e148e9d5f0168c4294b20ab8704dd97acfba330d4ae73e90e15",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Jae A Shin & Jared Redmond",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 8 Tuesday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.2cd2369b08027a0f_12:2026-12-08",
+            "nativePerformanceId": "h.2cd2369b08027a0f_12:2026-12-08",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-training",
+              "url": "https://www.km28.de/",
+              "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3953b0ddaaaee6b6176b70a16278021673917b1850516fc8287358074e418c4e",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bb5d465c7c0c2a9806e2d9806274591a77369674dc774099105595f36a0ae161",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Harkeerat Mangat, Balázs Virágh & Matyas Wolter",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 10 Thursday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.2cd2369b08027a0f_18:2026-12-10",
+            "nativePerformanceId": "h.2cd2369b08027a0f_18:2026-12-10",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-training",
+              "url": "https://www.km28.de/",
+              "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d34d0d5667de2b91f9746c4802ebb541cdf595776fd2673d2e6e6c2197e3e8e0",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-training",
+              "url": "https://www.km28.de/",
+              "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-training",
+              "url": "https://www.km28.de/",
+              "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-training",
+              "url": "https://www.km28.de/",
+              "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-training",
+              "url": "https://www.km28.de/",
+              "captureHash": "ba984c02fd4b9a87834a8f59b2cc8d83bb14691236c9aa477e80609d4bc4fc62",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:km28-programme",
+      "runId": "run:km28-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.km28.de/",
+          "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<div jsname=\"ZBtY8b\"><section><h1>KM28</h1></section><section><p>Doors 20:00 / Start time 20:30 / entry by donation</p></section>\n<section id=\"h.abc_2\"><div><div><p>Jan 3 Saturday</p><p>Contradictory weekday</p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.55c77b946a17c5fe_0\"><div><div><p><span>Dec </span><span>18 Friday</span></p><p><span>Die Hochstapler</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.abc_3\"><div><div><p>Jan 3 Sunday</p><p>Film and discussion</p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p>Doors 16:45 / Start time 17:10</p></section>\n<section id=\"h.abc_4\"><div><div><p>Jan 3 Sunday</p><p>Evening screening</p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p>Start time 22:05</p></section>\n<section id=\"h.abc_5\"><div><div><p>Aug 12 Saturday 2028</p><p>Exhibition opening</p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section><p>Click here to receive our monthly program by email: <a href=\"https://forms.gle/KFjQjFEDCjZde87A6\">KM28 newsletter</a></p></section></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:km28-programme",
+      "adapterVersion": "km28-programme-v1",
+      "runId": "run:km28-held-out",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:km28-programme",
+          "runId": "run:km28-held-out",
+          "url": "https://www.km28.de/",
+          "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+          "locator": "section: KM28 newsletter",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:km28"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section: KM28 newsletter",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.km28.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "row:1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.abc_3\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.abc_3\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.abc_4\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.abc_4\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.abc_5\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-held-out",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+                  "locator": "section[id=\"h.abc_5\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:68d4a2941c86019efef3b67bb6101343650e2b36e79c06ddfc2036d739e01a08",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Die Hochstapler",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 18 Friday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.55c77b946a17c5fe_0:2026-12-18",
+            "nativePerformanceId": "h.55c77b946a17c5fe_0:2026-12-18",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c29ecc1b0ebd280d4535660ca7e15abcbf39ae1547ad9ec4f908d49cc9bf10ad",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:596b0efa66f4a23432e39d2be60ea50894accdfc7e11127fa5b5cb323197438a",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Film and discussion",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-03",
+                "localTime": "17:10",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-03T16:10:00.000Z",
+                "offset": "+01:00",
+                "rawText": "17:10",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-01-03",
+                "localTime": "16:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-03T15:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "16:45",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Jan 3 Sunday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.abc_3:2027-01-03",
+            "nativePerformanceId": "h.abc_3:2027-01-03",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_3\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "301b1a7df971b55e1d45a7ad362c4f474469d5684ea3ee5d8e94211df0d835e2",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:71487e44b80bb3489cb7130be83cd8f3107a8104f2381845bbb4a71bb6242862",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Evening screening",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-03",
+                "localTime": "22:05",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-03T21:05:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:05",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-01-03",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-03T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Jan 3 Sunday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.abc_4:2027-01-03",
+            "nativePerformanceId": "h.abc_4:2027-01-03",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_4\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3994ad2c4f3d48b173d8196864ad4d3d2faeaadfc3fdf67c19fa3402790ea8f5",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f6d0db8116529ba72918bcba2bfea6606e907d796822ec5c05d8972ac89fd97b",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Exhibition opening",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2028-08-12",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-08-12T18:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2028-08-12",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-08-12T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Aug 12 Saturday 2028"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.abc_5:2028-08-12",
+            "nativePerformanceId": "h.abc_5:2028-08-12",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_5\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a9fb2f74bc64b83209130a187e4e5df33c186327b6e8830a2bb2f8ab9df7b482",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "row:1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_3\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_3\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_4\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_4\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_5\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-held-out",
+              "url": "https://www.km28.de/",
+              "captureHash": "cf0486982e7f1b23dc8dda7a2929c1ec46e88567fd92457edf9a3941b22b1079",
+              "locator": "section[id=\"h.abc_5\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:km28-programme",
+      "runId": "run:km28-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.km28.de/",
+          "captureHash": "e81319b8a7895aa1c587d0b0a73e04e3580908fb5bf8d165757f6b048116b7b1",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<div jsname=\"ZBtY8b\"><section><h1>KM28</h1></section><section><p>Doors 20:00 / Start time 20:30 / entry by donation</p></section>\n<section id=\"h.2cd2369b08027a0f_12\"><div><div><p><span>Dec </span><span>8</span><span> </span><span>Tuesday</span></p><p><span>Jae A Shin &amp; Jared Redmond</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p><a href=\"https://ensemble-handwerk.eu/ensemble/\">Jae A Shin</a></p></section>\n<section id=\"h.2cd2369b08027a0f_18\"><div><div><p><span>Dec 10 Thursday</span></p><p><span>Harkeerat Mangat, Balázs Virágh &amp; Matyas Wolter</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section><p>Click here to receive our monthly program by email: <a href=\"https://forms.gle/KFjQjFEDCjZde87A6\">Sign up</a></p></section></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:km28-programme",
+      "adapterVersion": "km28-programme-v1",
+      "runId": "run:km28-changed-layout",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.km28.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "km28-programme-layout",
+              "message": "km28-programme-layout",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-changed-layout",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "e81319b8a7895aa1c587d0b0a73e04e3580908fb5bf8d165757f6b048116b7b1",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "km28-programme-layout",
+          "message": "km28-programme-layout",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-changed-layout",
+              "url": "https://www.km28.de/",
+              "captureHash": "e81319b8a7895aa1c587d0b0a73e04e3580908fb5bf8d165757f6b048116b7b1",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:km28-programme",
+      "runId": "run:km28-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.km28.de/",
+          "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<div jsname=\"ZBtY8b\"><section><h1>KM28</h1></section><section><p>Doors 20:00 / Start time 20:30 / entry by donation</p></section>\n<section id=\"h.2cd2369b08027a0f_0\"><div><div><p><span>Dec 1 Tuesday</span></p><p><span>LOM (Bennardo &amp; Asher) | Emery, Packard &amp; Rasten</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.4a9629c3b5b2a8e1_0\"><div><div><p><span>Dec </span><span>3 Thursday</span></p><p><span>Stefan Maier | Max Eilbacher</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.2cd2369b08027a0f_6\"><div><div><p><span>Dec </span><span>4 Friday</span></p><p><span>Bhob Rhainey | Capece–Carvalho–Mukarji–</span><span>Rhainey</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.2cd2369b08027a0f_12\"><div><div><p><span>Dec </span><span>8</span><span> </span><span>Tuesday</span></p><p><span>Jae A Shin &amp; Jared Redmond</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p><a href=\"https://ensemble-handwerk.eu/ensemble/\">Jae A Shin</a></p></section>\n<section id=\"h.2cd2369b08027a0f_18\"><div><div><p><span>Dec 10 Thursday</span></p><p><span>Harkeerat Mangat, Balázs Virágh &amp; Matyas Wolter</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.55c77b946a17c5fe_0\"><div><div><p><span>Dec </span><span>18 Friday</span></p><p><span>Die Hochstapler</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section><p>Click here to receive our monthly program by email: <a href=\"https://forms.gle/KFjQjFEDCjZde87A6\">KM28 newsletter</a></p></section></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:km28-programme",
+      "adapterVersion": "km28-programme-v1",
+      "runId": "run:km28-previous-good",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:km28-programme",
+          "runId": "run:km28-previous-good",
+          "url": "https://www.km28.de/",
+          "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+          "locator": "section: KM28 newsletter",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:km28"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section: KM28 newsletter",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.km28.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-previous-good",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-previous-good",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-previous-good",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-previous-good",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-previous-good",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+                  "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-previous-good",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+                  "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:31ad47047ff19e148e9d5f0168c4294b20ab8704dd97acfba330d4ae73e90e15",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Jae A Shin & Jared Redmond",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 8 Tuesday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.2cd2369b08027a0f_12:2026-12-08",
+            "nativePerformanceId": "h.2cd2369b08027a0f_12:2026-12-08",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3953b0ddaaaee6b6176b70a16278021673917b1850516fc8287358074e418c4e",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bb5d465c7c0c2a9806e2d9806274591a77369674dc774099105595f36a0ae161",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Harkeerat Mangat, Balázs Virágh & Matyas Wolter",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 10 Thursday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.2cd2369b08027a0f_18:2026-12-10",
+            "nativePerformanceId": "h.2cd2369b08027a0f_18:2026-12-10",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d34d0d5667de2b91f9746c4802ebb541cdf595776fd2673d2e6e6c2197e3e8e0",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:68d4a2941c86019efef3b67bb6101343650e2b36e79c06ddfc2036d739e01a08",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Die Hochstapler",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 18 Friday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.55c77b946a17c5fe_0:2026-12-18",
+            "nativePerformanceId": "h.55c77b946a17c5fe_0:2026-12-18",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c29ecc1b0ebd280d4535660ca7e15abcbf39ae1547ad9ec4f908d49cc9bf10ad",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-previous-good",
+              "url": "https://www.km28.de/",
+              "captureHash": "888e2aff379ba1d3c48f197d97d93fb7008329a71739cc892ca56fe94d096469",
+              "locator": "section[id=\"h.55c77b946a17c5fe_0\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "reordered-bounded",
+    "input": {
+      "sourceId": "source:km28-programme",
+      "runId": "run:km28-reordered-bounded",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-10"
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.km28.de/",
+          "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<div jsname=\"ZBtY8b\"><section><h1>KM28</h1></section><section><p>Doors 20:00 / Start time 20:30 / entry by donation</p></section>\n<section id=\"h.55c77b946a17c5fe_0\"><div><div><p><span>Dec </span><span>18 Friday</span></p><p><span>Die Hochstapler</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.abc_4\"><div><div><p>Jan 3 Sunday</p><p>Evening screening</p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p>Start time 22:05</p></section>\n<section id=\"h.2cd2369b08027a0f_12\"><div><div><p><span>Dec </span><span>8</span><span> </span><span>Tuesday</span></p><p><span>Jae A Shin &amp; Jared Redmond</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p><a href=\"https://ensemble-handwerk.eu/ensemble/\">Jae A Shin</a></p></section>\n<section id=\"h.2cd2369b08027a0f_12\"><div><div><p><span>Dec </span><span>8</span><span> </span><span>Tuesday</span></p><p><span>Jae A Shin &amp; Jared Redmond</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div><p><a href=\"https://ensemble-handwerk.eu/ensemble/\">Jae A Shin</a></p></section>\n<section id=\"h.2cd2369b08027a0f_18\"><div><div><p><span>Dec 10 Thursday</span></p><p><span>Harkeerat Mangat, Balázs Virágh &amp; Matyas Wolter</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.2cd2369b08027a0f_6\"><div><div><p><span>Dec </span><span>4 Friday</span></p><p><span>Bhob Rhainey | Capece–Carvalho–Mukarji–</span><span>Rhainey</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section><p>Click here to receive our monthly program by email: <a href=\"https://forms.gle/KFjQjFEDCjZde87A6\">KM28 newsletter</a></p></section></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:km28-programme",
+      "adapterVersion": "km28-programme-v1",
+      "runId": "run:km28-reordered-bounded",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-10"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:km28-programme",
+          "runId": "run:km28-reordered-bounded",
+          "url": "https://www.km28.de/",
+          "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+          "locator": "section: KM28 newsletter",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": "2026-12-10"
+          },
+          "locationIds": [
+            "location:km28"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section: KM28 newsletter",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.km28.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 1,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-reordered-bounded",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-reordered-bounded",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-reordered-bounded",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-reordered-bounded",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-reordered-bounded",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-reordered-bounded",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+                  "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:31ad47047ff19e148e9d5f0168c4294b20ab8704dd97acfba330d4ae73e90e15",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Jae A Shin & Jared Redmond",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 8 Tuesday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.2cd2369b08027a0f_12:2026-12-08",
+            "nativePerformanceId": "h.2cd2369b08027a0f_12:2026-12-08",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3953b0ddaaaee6b6176b70a16278021673917b1850516fc8287358074e418c4e",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-reordered-bounded"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bb5d465c7c0c2a9806e2d9806274591a77369674dc774099105595f36a0ae161",
+          "eventUrl": "https://www.km28.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Harkeerat Mangat, Balázs Virágh & Matyas Wolter",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dec 10 Thursday"
+            },
+            "locationIds": [
+              "location:km28"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:km28-programme",
+            "occurrenceKey": "native:h.2cd2369b08027a0f_18:2026-12-10",
+            "nativePerformanceId": "h.2cd2369b08027a0f_18:2026-12-10",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d34d0d5667de2b91f9746c4802ebb541cdf595776fd2673d2e6e6c2197e3e8e0",
+          "firstSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastSeenAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedAt": "2026-12-05T23:45:00.000Z",
+          "lastConfirmedRunId": "run:km28-reordered-bounded"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_12\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-reordered-bounded",
+              "url": "https://www.km28.de/",
+              "captureHash": "a41718be17a65493f19bca70dfeed123a8331321708a332d1f53fabf7e3959ee",
+              "locator": "section[id=\"h.2cd2369b08027a0f_18\"]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "proven-empty",
+    "input": {
+      "sourceId": "source:km28-programme",
+      "runId": "run:km28-proven-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.km28.de/",
+          "captureHash": "416bd597ff1b64fb044efa41de4f0350564be882ddbb75d6cb2d0069ee087bc0",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<div jsname=\"ZBtY8b\"><section><h1>KM28</h1></section><section><p>Doors 20:00 / Start time 20:30 / entry by donation</p></section>\n<section id=\"h.2cd2369b08027a0f_0\"><div><div><p><span>Dec 1 Tuesday</span></p><p><span>LOM (Bennardo &amp; Asher) | Emery, Packard &amp; Rasten</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.4a9629c3b5b2a8e1_0\"><div><div><p><span>Dec </span><span>3 Thursday</span></p><p><span>Stefan Maier | Max Eilbacher</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.2cd2369b08027a0f_6\"><div><div><p><span>Dec </span><span>4 Friday</span></p><p><span>Bhob Rhainey | Capece–Carvalho–Mukarji–</span><span>Rhainey</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section><p>Click here to receive our monthly program by email: <a href=\"https://forms.gle/KFjQjFEDCjZde87A6\">KM28 newsletter</a></p></section></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:km28-programme",
+      "adapterVersion": "km28-programme-v1",
+      "runId": "run:km28-proven-empty",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:km28-programme",
+          "runId": "run:km28-proven-empty",
+          "url": "https://www.km28.de/",
+          "captureHash": "416bd597ff1b64fb044efa41de4f0350564be882ddbb75d6cb2d0069ee087bc0",
+          "locator": "section: KM28 newsletter",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:km28"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-proven-empty",
+              "url": "https://www.km28.de/",
+              "captureHash": "416bd597ff1b64fb044efa41de4f0350564be882ddbb75d6cb2d0069ee087bc0",
+              "locator": "section: KM28 newsletter",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.km28.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-proven-empty",
+              "url": "https://www.km28.de/",
+              "captureHash": "416bd597ff1b64fb044efa41de4f0350564be882ddbb75d6cb2d0069ee087bc0",
+              "locator": "section: KM28 newsletter",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "continuation",
+    "input": {
+      "sourceId": "source:km28-programme",
+      "runId": "run:km28-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:45:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.km28.de/",
+          "captureHash": "392503abc232eee1279f92e0b0e6ec9988121850c0dae3e185def472501a3e38",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-05T23:45:00.000Z",
+          "body": "<link rel=\"next\" href=\"/home?page=2\"><div jsname=\"ZBtY8b\"><section><h1>KM28</h1></section><section><p>Doors 20:00 / Start time 20:30 / entry by donation</p></section>\n<section id=\"h.55c77b946a17c5fe_0\"><div><div><p><span>Dec </span><span>18 Friday</span></p><p><span>Die Hochstapler</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section id=\"h.2cd2369b08027a0f_18\"><div><div><p><span>Dec 10 Thursday</span></p><p><span>Harkeerat Mangat, Balázs Virágh &amp; Matyas Wolter</span><span>&nbsp;</span></p></div><div role=\"button\" aria-expanded=\"false\"></div><div role=\"button\" aria-expanded=\"true\"></div></div></section>\n<section><p>Click here to receive our monthly program by email: <a href=\"https://forms.gle/KFjQjFEDCjZde87A6\">KM28 newsletter</a></p></section></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:km28-programme",
+      "adapterVersion": "km28-programme-v1",
+      "runId": "run:km28-continuation",
+      "startedAt": "2026-12-05T23:45:00.000Z",
+      "finishedAt": "2026-12-05T23:45:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.km28.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "km28-unresolved-continuation",
+              "message": "km28-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:km28-programme",
+                  "runId": "run:km28-continuation",
+                  "url": "https://www.km28.de/",
+                  "captureHash": "392503abc232eee1279f92e0b0e6ec9988121850c0dae3e185def472501a3e38",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "km28-unresolved-continuation",
+          "message": "km28-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:km28-programme",
+              "runId": "run:km28-continuation",
+              "url": "https://www.km28.de/",
+              "captureHash": "392503abc232eee1279f92e0b0e6ec9988121850c0dae3e185def472501a3e38",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,17 @@
+# CLI source uploads: retain only build inputs, never local/collector state.
+.git
+.local
+.nx
+.vercel
+**/node_modules
+**/.env*
+/data/
+/agent-research/
+apps/event-collector/*
+!apps/event-collector/tsconfig.json
+!apps/event-collector/package.json
+apps/web/dist
+apps/web/dist-hosted
+apps/web/storybook-static
+apps/web/.storybook
+apps/web/design

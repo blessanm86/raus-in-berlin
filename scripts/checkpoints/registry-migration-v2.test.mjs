@@ -1,0 +1,840 @@
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { MasterSchema, stableJson } from '../../apps/event-collector/dist/storage/master.js';
+import { reportPath } from '../collection/object-paths.mjs';
+import { registryDelta, registryHash } from './registry-delta.mjs';
+import { migrateRegistryV2 } from './registry-migration-v2.mjs';
+import { blobObjectCache } from './object-cache.mjs';
+import {
+  objectLatestKey,
+  objectPointerReadLimit,
+  readLatestObjects,
+  restoreObjectPaths,
+  saveObjectCheckpoint,
+  TransferBudget,
+} from './objects.mjs';
+import { readLatest, sha256 } from './store.mjs';
+
+const ticket = 'BLE-123';
+const seedTime = '2026-11-25T12:00:00.000Z';
+const referenceTime = '2026-11-26T12:00:00.000Z';
+const limit = 32 * 1024 ** 2;
+const capture = Buffer.from('preserved synthetic capture');
+const capturePath = `.local/event-collector/captures/sha256/${sha256(capture)}`;
+const ledgerPath = '.local/event-collector/budget-ledgers/synthetic.json';
+const masterPath = 'data/master.json';
+const git = (cwd, ...args) =>
+  execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
+    .toString()
+    .trim();
+
+function memoryStore() {
+  let version = 0;
+  const blobs = new Map();
+  const reads = [];
+  const writes = [];
+  const heads = [];
+  return {
+    blobs,
+    reads,
+    writes,
+    heads,
+    async get(key, maxBytes) {
+      reads.push(key);
+      const blob = blobs.get(key) ?? null;
+      assert.ok(!blob || blob.bytes.length <= maxBytes);
+      return blob;
+    },
+    async head(key) {
+      heads.push(key);
+      const bytes = blobs.get(key)?.bytes;
+      return bytes ? { size: bytes.length } : null;
+    },
+    async put(key, bytes, etag) {
+      await this.beforePut?.(key);
+      assert.equal(blobs.get(key)?.etag ?? null, etag, 'CAS conflict');
+      blobs.set(key, { bytes: Buffer.from(bytes), etag: String(++version) });
+      writes.push(key);
+    },
+    async usedBytes() {
+      return [...blobs.values()].reduce((sum, blob) => sum + blob.bytes.length, 0);
+    },
+  };
+}
+
+async function fixture(t, { withMonarch = false, largeCheckpoint = false } = {}) {
+  const parent = await mkdtemp(join(tmpdir(), 'registry-v2-'));
+  t.after(() => rm(parent, { recursive: true, force: true }));
+  const cwd = join(parent, 'repository');
+  const directory = join(cwd, 'scripts/checkpoints/migrations/v2');
+  await mkdir(directory, { recursive: true });
+  git(cwd, 'init', '-q');
+  git(cwd, 'config', 'user.name', 'Synthetic Fixture');
+  git(cwd, 'config', 'user.email', 'fixture@example.test');
+  git(cwd, 'config', 'commit.gpgsign', 'false');
+  // Executing this reviewed-but-inactive source would fail even the positive control.
+  await writeFile(join(cwd, 'inactive.mjs'), 'throw Error("Candidate source executed");\n');
+  git(cwd, 'add', 'inactive.mjs');
+  git(cwd, 'commit', '-qm', 'Accepted inactive code');
+  const targetCodeCommit = git(cwd, 'rev-parse', 'HEAD');
+  const input = JSON.parse(
+    await readFile(
+      new URL(
+        '../../apps/event-collector/acceptance/fixtures/recovery-drill.json',
+        import.meta.url,
+      ),
+    ),
+  );
+  if (withMonarch) {
+    addGeneratedGraph(input.master.registry, 'monarch');
+    input.master.venues = input.master.registry.venues;
+    input.master.locations = input.master.registry.locations;
+  }
+  if (largeCheckpoint) {
+    // Deterministic high-entropy fixture data yields an approximately 6.6 MB gzip master.
+    input.master.sourceOccurrences[0].facts.description = createHash('shake256', {
+      outputLength: 6_500_000,
+    })
+      .update('registry transfer test')
+      .digest('base64');
+  }
+  const master = MasterSchema.parse({ ...input.master, revision: 7 });
+  const target = structuredClone(master.registry);
+  const source = target.sources[0];
+  const provider = target.providers[0];
+  const delta = [
+    {
+      collection: 'sources',
+      id: source.id,
+      field: 'adapterVersion',
+      before: source.adapterVersion,
+      after: 'fixture-v2',
+    },
+    {
+      collection: 'providers',
+      id: provider.id,
+      field: 'coverageContractVersion',
+      before: provider.coverageContractVersion,
+      after: 'fixture-v2',
+    },
+  ];
+  source.adapterVersion = 'fixture-v2';
+  provider.coverageContractVersion = 'fixture-v2';
+  const review = {
+    schemaVersion: 1,
+    ticket,
+    targetCodeCommit,
+    target,
+    delta,
+    oldRegistrySha256: registryHash(master.registry),
+    newRegistrySha256: registryHash(target),
+  };
+  async function commitReview(contract) {
+    const bytes = stableJson(contract);
+    await writeFile(join(directory, `${ticket}.json`), bytes);
+    git(cwd, 'add', 'scripts');
+    git(cwd, 'commit', '--allow-empty', '-qm', 'Registry review');
+    return { operatorCommit: git(cwd, 'rev-parse', 'HEAD'), reviewSha256: sha256(bytes) };
+  }
+  const pins = await commitReview(review);
+  const store = memoryStore();
+  const seed = join(parent, 'seed');
+  const detailedPath = reportPath(input.detailed.collection.runId);
+  for (const [path, data] of [
+    [masterPath, stableJson(master)],
+    [detailedPath, stableJson(input.detailed)],
+    [capturePath, capture],
+    [ledgerPath, '{}'],
+  ]) {
+    await mkdir(dirname(join(seed, path)), { recursive: true });
+    await writeFile(join(seed, path), data);
+  }
+  const validateMaster = (bytes) => MasterSchema.parse(JSON.parse(bytes));
+  await saveObjectCheckpoint({
+    store,
+    root: seed,
+    base: null,
+    bootstrap: true,
+    sourceCommit: targetCodeCommit,
+    validateMaster,
+    now: seedTime,
+    budget: new TransferBudget(limit),
+  });
+  if (largeCheckpoint) {
+    // Grow the authenticated inventory without materializing thousands of files.
+    const { pointer, manifest } = await readLatestObjects(store, {
+      budget: new TransferBudget(limit),
+    });
+    const ledger = manifest.files.find(({ path }) => path === ledgerPath);
+    for (let i = 0; i < 21_240; i++) {
+      manifest.files.push({
+        ...ledger,
+        path: `.local/event-collector/budget-ledgers/${String(i).padStart(10, '0')}.json`,
+      });
+    }
+    manifest.files.sort((a, b) => a.path.localeCompare(b.path));
+    const bytes = Buffer.from(JSON.stringify(manifest) + '\n');
+    const digest = sha256(bytes);
+    const key = pointer.manifest.key.replace(pointer.manifest.sha256, digest);
+    await store.put(key, bytes, null);
+    pointer.manifest = { key, sha256: digest, size: bytes.length };
+    await store.put(
+      objectLatestKey,
+      Buffer.from(JSON.stringify(pointer) + '\n'),
+      store.blobs.get(objectLatestKey).etag,
+    );
+  }
+  const base = await readLatestObjects(store, { budget: new TransferBudget(limit) });
+  const authority = {
+    manifestSha256: base.pointer.manifest.sha256,
+    masterSha256: sha256(stableJson(master)),
+    masterRevision: 7,
+  };
+  let count = 0;
+  const migrate = (overrides) =>
+    migrateRegistryV2({
+      cwd,
+      store,
+      root: join(parent, `migration-${++count}`),
+      ticket,
+      ...pins,
+      authority,
+      referenceTime,
+      mode: 'plan',
+      budget: new TransferBudget(limit),
+      ...overrides,
+    });
+  store.reads.length = 0;
+  store.writes.length = 0;
+  return {
+    base,
+    store,
+    master,
+    review,
+    pins,
+    authority,
+    parent,
+    migrate,
+    detailedPath,
+    commitReview,
+    validateMaster,
+  };
+}
+
+test('the registry operator receipt names the failed check without recording input values', async (t) => {
+  const scratch = await mkdtemp(join(tmpdir(), 'registry-receipt-'));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  const cwd = fileURLToPath(new URL('../../', import.meta.url));
+  const invalidReference = 'not-a-time-private-fixture-value';
+  const result = spawnSync(
+    process.execPath,
+    [fileURLToPath(new URL('./registry-migration-v2.mjs', import.meta.url))],
+    {
+      cwd,
+      encoding: 'utf8',
+      env: {
+        PATH: process.env.PATH,
+        RUNNER_TEMP: scratch,
+        GITHUB_REF: 'refs/heads/main',
+        GITHUB_SHA: git(cwd, 'rev-parse', 'HEAD'),
+        REGISTRY_ALLOW_LIVE: 'true',
+        REGISTRY_MODE: 'plan',
+        REGISTRY_REFERENCE_TIME: invalidReference,
+      },
+    },
+  );
+  assert.equal(result.status, 1, result.stderr);
+  const raw = await readFile(join(scratch, 'migration-summary', 'summary.json'), 'utf8');
+  const receipt = JSON.parse(raw);
+  assert.equal(receipt.status, 'stopped');
+  assert.equal(receipt.failedCheck, 'reference-time');
+  assert.equal(receipt.transfer.maxBytes, 56 * 1024 ** 2);
+  assert.equal(receipt.transfer.attempts, 0);
+  assert.ok(!raw.includes(invalidReference));
+  assert.ok(!raw.includes('outside the 48-hour review window'));
+});
+
+test('reviewed inactive registry apply changes exactly the two version fields and one revision and selectively verifies', async (t) => {
+  const f = await fixture(t);
+  const { plan, planSha256 } = await f.migrate();
+  assert.deepEqual(f.store.writes, []);
+  assert.deepEqual(plan.verificationPaths, [masterPath, f.detailedPath]);
+  assert.equal(plan.targetCodeCommit, f.review.targetCodeCommit);
+  assert.deepEqual(
+    plan.delta.map((row) => row.field),
+    ['adapterVersion', 'coverageContractVersion'],
+  );
+  // Plan was reviewed cold; warm immutable entries must not alter its signed inputs.
+  f.store.objectCache = blobObjectCache(join(f.parent, 'cache'), 'synthetic cache credential');
+  for (const key of [
+    f.base.pointer.manifest.key,
+    ...f.base.manifest.files
+      .filter(({ path }) => [masterPath, f.detailedPath].includes(path))
+      .map(({ object }) => object.key),
+  ])
+    await f.store.objectCache.write(key, f.store.blobs.get(key).bytes);
+  const applied = await f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256 });
+  assert.equal(applied.coldRestoreVerified, true);
+  assert.equal(f.store.writes.length, 3);
+  assert.equal(f.store.writes.at(-1), objectLatestKey);
+  assert.ok(
+    applied.transfer.receivedBytes <= plan.initialGetBytes + plan.estimate.remainingGetBytes,
+  );
+  const latest = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.equal(latest.manifest.sequence, 2);
+  assert.deepEqual(latest.manifest.retained[0].manifest, f.base.pointer.manifest);
+  const selected = latest.manifest.files.filter((file) =>
+    [masterPath, f.detailedPath].includes(file.path),
+  );
+  assert.equal(
+    plan.estimate.coldPayloadBytes,
+    selected.reduce((sum, file) => sum + f.store.blobs.get(file.object.key).bytes.length, 0),
+  );
+  const reportKey = selected.find((file) => file.path === f.detailedPath).object.key;
+  const masterKey = selected.find((file) => file.path === masterPath).object.key;
+  assert.equal(
+    f.store.reads.filter((key) => key === reportKey).length,
+    2,
+    'Plan and apply preflight read the report; cold verification only checks metadata',
+  );
+  assert(!f.store.reads.includes(masterKey), 'Cold verification reuses the newly uploaded master');
+  assert.deepEqual(
+    new Set(f.store.heads),
+    new Set([latest.pointer.manifest.key, masterKey, reportKey]),
+  );
+  for (const file of f.base.manifest.files.filter((file) => file.path !== masterPath)) {
+    assert.deepEqual(
+      latest.manifest.files.find((next) => next.path === file.path),
+      file,
+    );
+    if (file.path !== f.detailedPath) assert.ok(!f.store.reads.includes(file.object.key));
+  }
+  const expected = structuredClone(f.master);
+  expected.revision = 8;
+  expected.registry.sources[0].adapterVersion = 'fixture-v2';
+  expected.registry.providers[0].coverageContractVersion = 'fixture-v2';
+  const newBytes = await readFile(join(f.parent, 'migration-2/verified', masterPath));
+  assert.deepEqual(JSON.parse(newBytes), expected);
+  assert.equal(sha256(newBytes), plan.result.masterSha256);
+  await restoreObjectPaths({
+    store: f.store,
+    root: join(f.parent, 'recover'),
+    latest: f.base,
+    paths: [masterPath],
+    validateMaster: (bytes) => assert.equal(sha256(bytes), f.authority.masterSha256),
+    budget: new TransferBudget(limit),
+  });
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256 }),
+    /authority changed/,
+  );
+  await assert.rejects(readLatest(f.store), /[Vv]2/);
+});
+
+test('unadmitted or tampered reviews, changed code, stale pins and unexpected source changes stop before writes', async (t) => {
+  const f = await fixture(t);
+  const { planSha256 } = await f.migrate();
+  f.store.reads.length = 0;
+  await assert.rejects(f.migrate({ ticket: '../any' }), /ticket and review hash/);
+  await assert.rejects(f.migrate({ reviewSha256: '0'.repeat(64) }), /review hash differs/);
+  await assert.rejects(f.migrate({ ticket: 'BLE-999' }), /absent from the exact operator commit/);
+  assert.deepEqual(f.store.reads, []);
+  const drift = await f.commitReview(f.review);
+  await assert.rejects(
+    f.migrate({ ...drift, mode: 'apply', reviewedPlanSha256: planSha256 }),
+    /exact reviewed plan/,
+  );
+  for (const [key, value, pattern] of [
+    ['manifestSha256', '0'.repeat(64), /authority changed/],
+    ['masterSha256', '0'.repeat(64), /authority changed/],
+    ['masterRevision', 8, /master revision differs/],
+  ])
+    await assert.rejects(f.migrate({ authority: { ...f.authority, [key]: value } }), pattern);
+  const inconsistent = structuredClone(f.review);
+  inconsistent.target.sources[0].maxRequests += 1;
+  inconsistent.newRegistrySha256 = registryHash(inconsistent.target);
+  await assert.rejects(f.migrate(await f.commitReview(inconsistent)), /delta differs/);
+  const removal = structuredClone(f.review);
+  removal.target.sources = [];
+  removal.newRegistrySha256 = registryHash(removal.target);
+  await assert.rejects(f.migrate(await f.commitReview(removal)), /removal requires/);
+  const untrustedCode = { ...f.review, targetCodeCommit: '0'.repeat(40) };
+  await assert.rejects(
+    f.migrate(await f.commitReview(untrustedCode)),
+    /outside the accepted operator ancestry/,
+  );
+  const injected = { ...f.review, target: { ...f.review.target, occurrences: [] } };
+  injected.newRegistrySha256 = registryHash(injected.target);
+  await assert.rejects(f.migrate(await f.commitReview(injected)), (error) =>
+    error.issues?.some(
+      (issue) => issue.code === 'unrecognized_keys' && issue.keys.includes('occurrences'),
+    ),
+  );
+  const report = f.base.manifest.files.find((file) => file.path === f.detailedPath);
+  const original = f.store.blobs.get(report.object.key);
+  f.store.blobs.set(report.object.key, { ...original, bytes: Buffer.alloc(original.bytes.length) });
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256 }),
+    /hash mismatch/,
+  );
+  assert.deepEqual(f.store.writes, []);
+});
+
+test('a reviewed offsite location can be inserted without changing the order of retained locations', async (t) => {
+  const f = await fixture(t);
+  const target = structuredClone(f.master.registry);
+  const originalIds = target.locations.map((row) => row.id);
+  assert(originalIds.length >= 2);
+  const added = {
+    ...target.locations[0],
+    id: 'location:offsite',
+    name: 'Reviewed offsite',
+    venueId: null,
+    parentLocationId: null,
+    address: null,
+  };
+  target.locations.splice(1, 0, added);
+  const source = target.sources[0];
+  const before = [...source.servedLocationIds];
+  source.servedLocationIds.push(added.id);
+  const review = {
+    ...f.review,
+    target,
+    newRegistrySha256: registryHash(target),
+    delta: [
+      { collection: 'locations', id: added.id, added },
+      {
+        collection: 'sources',
+        id: source.id,
+        field: 'servedLocationIds',
+        before,
+        after: source.servedLocationIds,
+      },
+    ],
+  };
+
+  const pins = await f.commitReview(review);
+  const planned = await f.migrate(pins);
+  const applied = await f.migrate({
+    ...pins,
+    mode: 'apply',
+    reviewedPlanSha256: planned.planSha256,
+  });
+  assert.equal(applied.coldRestoreVerified, true);
+  const restored = JSON.parse(await readFile(join(f.parent, 'migration-2/verified', masterPath)));
+  assert.deepEqual(
+    restored.registry.locations.map((row) => row.id),
+    [originalIds[0], added.id, ...originalIds.slice(1)],
+  );
+
+  const reordered = structuredClone(target);
+  [reordered.locations[0], reordered.locations[2]] = [
+    reordered.locations[2],
+    reordered.locations[0],
+  ];
+  const reversed = await fixture(t);
+  const changed = {
+    ...reversed.review,
+    target: reordered,
+    newRegistrySha256: registryHash(reordered),
+    delta: review.delta,
+  };
+  await assert.rejects(
+    reversed.migrate(await reversed.commitReview(changed)),
+    /Registry identities must stay in order/,
+  );
+});
+
+test('a complete reviewed provider addition must be inactive in both plan and apply', async (t) => {
+  const f = await fixture(t);
+  const venueId = 'venue:new-fixture';
+  const locationId = 'location:new-room';
+  const sourceId = 'source:new-programme';
+  const providerId = 'provider:new-fixture';
+  async function reviewAddition(state) {
+    const target = structuredClone(f.master.registry);
+    const additions = {
+      venues: {
+        ...target.venues[0],
+        id: venueId,
+        name: 'New synthetic venue',
+        aliases: [],
+        locationIds: [locationId],
+      },
+      locations: { ...target.locations[0], id: locationId, venueId },
+      sources: {
+        ...target.sources[0],
+        id: sourceId,
+        servedVenueIds: [venueId],
+        servedLocationIds: [locationId],
+      },
+      providers: {
+        ...target.providers[0],
+        id: providerId,
+        venueId,
+        sourceIds: [sourceId],
+        locationIds: [locationId],
+        state,
+      },
+    };
+    const delta = Object.entries(additions).map(([collection, added]) => {
+      target[collection].push(added);
+      return { collection, id: added.id, added };
+    });
+    MasterSchema.parse({
+      ...f.master,
+      registry: target,
+      venues: target.venues,
+      locations: target.locations,
+    });
+    return {
+      target,
+      pins: await f.commitReview({
+        ...f.review,
+        target,
+        delta,
+        newRegistrySha256: registryHash(target),
+      }),
+    };
+  }
+  const enabled = await reviewAddition('enabled');
+  await assert.rejects(
+    f.migrate(enabled.pins),
+    /Adding an enabled provider requires separately reviewed activation/,
+  );
+  await assert.rejects(
+    f.migrate({ ...enabled.pins, mode: 'apply', reviewedPlanSha256: '0'.repeat(64) }),
+    /Adding an enabled provider requires separately reviewed activation/,
+  );
+  assert.deepEqual(f.store.writes, []);
+
+  const disabled = await reviewAddition('disabled');
+  const { planSha256 } = await f.migrate(disabled.pins);
+  assert.deepEqual(f.store.writes, []);
+  const applied = await f.migrate({
+    ...disabled.pins,
+    mode: 'apply',
+    reviewedPlanSha256: planSha256,
+  });
+  assert.equal(applied.coldRestoreVerified, true);
+  const stored = JSON.parse(await readFile(join(f.parent, 'migration-4/verified', masterPath)));
+  assert.deepEqual(stored, {
+    ...f.master,
+    revision: 8,
+    registry: disabled.target,
+    venues: disabled.target.venues,
+    locations: disabled.target.locations,
+  });
+});
+
+function addGeneratedGraph(target, slug) {
+  const venueId = `venue:${slug}`,
+    locationId = `location:${slug}`,
+    sourceId = `source:${slug}`;
+  target.venues.push({
+    ...target.venues[0],
+    id: venueId,
+    aliases: [],
+    locationIds: [locationId],
+    state: 'enabled',
+  });
+  target.locations.push({
+    ...target.locations[0],
+    id: locationId,
+    venueId,
+    parentLocationId: null,
+  });
+  target.sources.push({
+    ...target.sources[0],
+    id: sourceId,
+    servedVenueIds: [venueId],
+    servedLocationIds: [locationId],
+  });
+  target.providers.push({
+    ...target.providers[0],
+    id: `provider:${slug}`,
+    venueId,
+    sourceIds: [sourceId],
+    locationIds: [locationId],
+    state: 'enabled',
+  });
+}
+
+test('reviewed activation adds a second generated graph beside Monarch and refuses drift and broader changes', async (t) => {
+  const f = await fixture(t, { withMonarch: true });
+  const generated = 'apps/event-collector/src/generated-venues';
+  const activation = { providerId: 'provider:next-venue', promotionHash: '1'.repeat(64) };
+  const cwd = join(f.parent, 'repository');
+  const addCatalog = async (binding, order) => {
+    const slug = binding.providerId.slice('provider:'.length);
+    const path = `${generated}/${slug}/catalog.json`;
+    await mkdir(dirname(join(cwd, path)), { recursive: true });
+    await writeFile(
+      join(cwd, path),
+      JSON.stringify({ order, rows: [{ ...binding, slug, version: 'v1', active: true }] }),
+    );
+    git(cwd, 'add', path);
+  };
+  await addCatalog({ providerId: 'provider:monarch', promotionHash: '3'.repeat(64) }, 0);
+  await addCatalog(activation, 1);
+  git(cwd, 'commit', '-qm', 'Accepted generated provider');
+  const targetCodeCommit = git(cwd, 'rev-parse', 'HEAD');
+
+  const target = structuredClone(f.master.registry);
+  addGeneratedGraph(target, 'next-venue');
+  const reviewAddition = (registry, binding = activation) =>
+    f.commitReview({
+      ...f.review,
+      target: registry,
+      newRegistrySha256: registryHash(registry),
+      delta: registryDelta(f.master.registry, registry),
+      targetCodeCommit,
+      activation: binding,
+    });
+  const pins = await reviewAddition(target);
+  await assert.rejects(
+    f.migrate({ ...pins, loadTargetRegistry: () => f.master.registry }),
+    /scheduled registry defaults/,
+  );
+  const wrongAdmission = await reviewAddition(target, {
+    ...activation,
+    promotionHash: '2'.repeat(64),
+  });
+  await assert.rejects(
+    f.migrate({ ...wrongAdmission, loadTargetRegistry: () => target }),
+    /matching active admitted generated provider/,
+  );
+  assert.deepEqual(f.store.reads, []);
+  for (const mutate of [
+    (registry) => {
+      registry.venues.find((row) => row.id === 'venue:monarch').name = 'Unexpected Monarch delta';
+    },
+    (registry) => {
+      registry.providers.push({ ...registry.providers.at(-1), id: 'provider:extra' });
+    },
+    (registry) => {
+      registry.providers.at(-1).state = 'disabled';
+    },
+  ]) {
+    const broadened = structuredClone(target);
+    mutate(broadened);
+    const changed = await reviewAddition(broadened);
+    await assert.rejects(
+      f.migrate({ ...changed, loadTargetRegistry: () => broadened }),
+      /exactly one enabled provider and its new registry graph/,
+    );
+  }
+  await addCatalog({ providerId: 'provider:other-venue', promotionHash: '4'.repeat(64) }, 2);
+  git(cwd, 'commit', '-qm', 'Another active provider absent from stored registry');
+  const multiple = structuredClone(target);
+  addGeneratedGraph(multiple, 'other-venue');
+  const multiplePins = await f.commitReview({
+    ...f.review,
+    target: multiple,
+    newRegistrySha256: registryHash(multiple),
+    delta: registryDelta(f.master.registry, multiple),
+    targetCodeCommit: git(cwd, 'rev-parse', 'HEAD'),
+    activation,
+  });
+  await assert.rejects(
+    f.migrate({ ...multiplePins, loadTargetRegistry: () => multiple }),
+    /Every other active generated provider must already exist/,
+  );
+
+  const exact = { ...pins, loadTargetRegistry: () => target };
+  const { plan, planSha256 } = await f.migrate(exact);
+  assert.deepEqual(plan.activation, activation);
+  await assert.rejects(
+    f.migrate({ ...exact, mode: 'apply', reviewedPlanSha256: '0'.repeat(64) }),
+    /exact reviewed plan/,
+  );
+  assert.deepEqual(f.store.writes, []);
+  const applied = await f.migrate({ ...exact, mode: 'apply', reviewedPlanSha256: planSha256 });
+  assert.equal(applied.coldRestoreVerified, true);
+  const latest = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.deepEqual(latest.manifest.retained[0].manifest, f.base.pointer.manifest);
+  assert.deepEqual(
+    latest.manifest.files.filter((file) => file.path !== masterPath),
+    f.base.manifest.files.filter((file) => file.path !== masterPath),
+  );
+  const expected = {
+    ...f.master,
+    revision: 8,
+    registry: target,
+    venues: target.venues,
+    locations: target.locations,
+  };
+  assert.equal(plan.result.masterSha256, sha256(stableJson(expected)));
+  assert.equal(
+    latest.manifest.files.find((file) => file.path === masterPath).sha256,
+    plan.result.masterSha256,
+  );
+
+  const catalog = `${generated}/next-venue/catalog.json`;
+  await writeFile(join(cwd, catalog), '[]');
+  git(cwd, 'add', catalog);
+  git(cwd, 'commit', '-qm', 'Later collector change');
+  const drift = await reviewAddition(target);
+  f.store.reads.length = 0;
+  await assert.rejects(
+    f.migrate({ ...drift, loadTargetRegistry: () => target }),
+    /collector code differs/i,
+  );
+  assert.deepEqual(f.store.reads, []);
+});
+
+test('registry migration can preflight and cold-verify a checkpoint with 14.4 MB of initial reads', async (t) => {
+  const f = await fixture(t, { largeCheckpoint: true });
+  const oldBudget = new TransferBudget(limit);
+  await assert.rejects(f.migrate({ budget: oldBudget }), /budget exhausted before download/);
+  const { attempts, receivedBytes } = oldBudget.summary();
+  assert.equal(attempts, 3);
+  assert.ok(receivedBytes >= 14_100_000 && receivedBytes <= 14_700_000, String(receivedBytes));
+  assert.deepEqual(f.store.writes, []);
+
+  const maxBytes = 56 * 1024 ** 2;
+  const { plan, planSha256 } = await f.migrate({ budget: new TransferBudget(maxBytes) });
+  assert.ok(plan.initialGetBytes + plan.estimate.remainingGetBytes > limit);
+  const applied = await f.migrate({
+    mode: 'apply',
+    reviewedPlanSha256: planSha256,
+    budget: new TransferBudget(maxBytes),
+  });
+  assert.equal(applied.coldRestoreVerified, true);
+  assert.equal(applied.transfer.maxBytes, maxBytes);
+});
+
+test('the GET ceiling includes all cold payloads and failed upload conflict reads remain charged', async (t) => {
+  const f = await fixture(t);
+  const { plan } = await f.migrate();
+  const { uploadBytes, manifestBytes, coldPayloadBytes } = plan.estimate;
+  const exact =
+    plan.initialGetBytes +
+    3 * objectPointerReadLimit +
+    uploadBytes +
+    manifestBytes +
+    coldPayloadBytes;
+  const { planSha256 } = await f.migrate({ budget: new TransferBudget(exact) });
+  let failedCheck;
+  await assert.rejects(
+    f.migrate({
+      mode: 'apply',
+      reviewedPlanSha256: '0'.repeat(64),
+      budget: new TransferBudget(exact - 1),
+      onCheck(check) {
+        failedCheck = check;
+      },
+    }),
+    /budget exhausted/,
+  );
+  assert.equal(failedCheck, 'transfer-preflight');
+  assert.deepEqual(f.store.writes, []);
+  const budget = new TransferBudget(exact);
+  f.store.beforePut = (key) => {
+    if (key.includes('/manifests/')) throw Error('Interrupted manifest upload');
+  };
+  const get = f.store.get;
+  f.store.get = async (key, maxBytes) => {
+    if (key.includes('/manifests/') && !f.store.blobs.has(key))
+      throw Error('Interrupted conflict verification');
+    return get(key, maxBytes);
+  };
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256, budget }),
+    /Interrupted conflict verification/,
+  );
+  assert.equal(budget.summary().unknownBytesUpperBound, plan.estimate.manifestBytes);
+  assert.equal(
+    budget.summary().reservedBytes - budget.summary().receivedBytes,
+    plan.estimate.manifestBytes,
+  );
+  assert.equal(
+    (await readLatestObjects(f.store, { budget: new TransferBudget(limit) })).etag,
+    f.base.etag,
+  );
+  f.store.beforePut = undefined;
+  f.store.get = get;
+  const put = f.store.put.bind(f.store);
+  let competingManifest;
+  f.store.put = async (key, bytes, etag) => {
+    if (key.includes('/manifests/')) {
+      competingManifest = key;
+      await put(key, bytes, etag);
+    }
+    return put(key, bytes, etag);
+  };
+  const priorReads = f.store.reads.length;
+  const applied = await f.migrate({
+    mode: 'apply',
+    reviewedPlanSha256: planSha256,
+    budget: new TransferBudget(exact),
+  });
+  assert.equal(applied.coldRestoreVerified, true);
+  assert.equal(f.store.writes.filter((key) => key.includes('/objects/')).length, 1);
+  assert.equal(
+    f.store.reads.slice(priorReads).filter((key) => key === competingManifest).length,
+    1,
+  );
+});
+
+test('a pointer CAS loss preserves competing authority and the old checkpoint stays recoverable', async (t) => {
+  const f = await fixture(t);
+  const { planSha256 } = await f.migrate();
+  f.store.beforePut = (key) => {
+    if (key === objectLatestKey)
+      f.store.blobs.set(key, { ...f.store.blobs.get(key), etag: 'competing-writer' });
+  };
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256 }),
+    /CAS conflict/,
+  );
+  assert.ok(!f.store.writes.includes(objectLatestKey));
+  const latest = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.equal(latest.etag, 'competing-writer');
+  assert.deepEqual(latest.pointer, f.base.pointer);
+  await restoreObjectPaths({
+    store: f.store,
+    root: join(f.parent, 'recover-after-cas'),
+    latest,
+    paths: [masterPath],
+    validateMaster: (bytes) => assert.equal(sha256(bytes), f.authority.masterSha256),
+    budget: new TransferBudget(limit),
+  });
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256 }),
+    /exact reviewed plan/,
+  );
+});
+
+test('a failed cold payload read leaves the committed checkpoint and its predecessor recoverable', async (t) => {
+  const f = await fixture(t);
+  const { planSha256 } = await f.migrate();
+  const budget = new TransferBudget(limit);
+  const get = f.store.get;
+  f.store.get = async (key, maxBytes) => {
+    if (f.store.writes.includes(objectLatestKey) && key === f.store.writes[0])
+      throw Error('Cold master read interrupted');
+    return get(key, maxBytes);
+  };
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256, budget }),
+    /Cold master read interrupted/,
+  );
+  assert.equal(budget.failedAttempts, 1);
+  f.store.get = get;
+  const latest = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.equal(latest.manifest.sequence, 2);
+  assert.deepEqual(latest.manifest.retained[0].manifest, f.base.pointer.manifest);
+  const writes = f.store.writes.length;
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256 }),
+    /authority changed/,
+  );
+  assert.equal(f.store.writes.length, writes);
+});

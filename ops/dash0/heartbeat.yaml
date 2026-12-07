@@ -1,0 +1,17 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: raus-in-berlin-collector-heartbeat
+  labels:
+    dash0.com/origin: raus-in-berlin-ble347-heartbeat
+spec:
+  groups:
+    - name: Raus in Berlin collector heartbeat
+      interval: 1h
+      rules:
+        - record: raus_collector:run_missing_8d
+          expr: >-
+            sum(absent_over_time({otel_metric_name="collector.weekly.start",service_name="raus-event-collector",deployment_environment_name="production"}[8d]))
+            or vector(0)
+          labels:
+            service_name: raus-event-collector

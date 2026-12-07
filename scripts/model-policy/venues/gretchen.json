@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "model-output",
+      "providerId": "provider:gretchen",
+      "baselineCommit": "f87cd484b2a56872cd412f775afd9a698e1817f4",
+      "baselineHash": "179f5e2aa9bc08d68093e5e07ca914388221a4839e2858c101146c6b84b713e9",
+      "artifactHash": "03e7e11453e0125e574145b83f5e4e4fb142f1ba205c95c1dbfe362f5dcf7429",
+      "attemptReceiptHash": "c9797cbe85271117deb155aadc5205361a3d0a172a527ad24e7f21f8172194f7",
+      "replayEvidenceHash": "b086093150497c94261f690e55eb411b6f61c38ded682ef52aea2cdb37a03c88",
+      "reviewHash": "b5791e3f1f1f7462a220f3cfee42f598775faddbb8f18755a4198235a6181d6d",
+      "providerDirectories": ["gretchen"]
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["gretchen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/gretchen/normalize.ts",
+          "sourceHash": "1f18e058435445ab037d29ea163087c967434420da3945cc252a0d26e658b4b6"
+        }
+      ],
+      "replayTest": "tests/gretchen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/gretchen/postponed.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["gretchen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/gretchen/adapter.ts",
+          "sourceHash": "407b975907f26ca5e9c12caf6bc1dd6c8d7dc2b267ec1ec37095a74f60867583"
+        },
+        {
+          "path": "apps/event-collector/src/venues/gretchen/normalize.ts",
+          "sourceHash": "c6aecf519303327794196beaf09564a3ad26a24e80e7c9b40c66d2fee56aa4c6"
+        }
+      ],
+      "replayTest": "tests/gretchen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/gretchen/unknown-badge.html"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["gretchen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/gretchen/adapter.ts",
+          "sourceHash": "a75de58ad1e32b274295a01292c9f0eb82d108ef4421c19ad743cedb5c600157"
+        },
+        {
+          "path": "apps/event-collector/src/venues/gretchen/normalize.ts",
+          "sourceHash": "e6d199fe95217f316302725be80a73163dea83fc9f6589737d8ca88ad60209bc"
+        }
+      ],
+      "replayTest": "tests/gretchen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/gretchen/row-validation.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["gretchen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/gretchen/normalize.ts",
+          "sourceHash": "2d583a1a335b83efafa2a5933e9ffe8bed95374356123db44a175e94e6da5615"
+        }
+      ],
+      "replayTest": "tests/gretchen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/gretchen/row-validation.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["gretchen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/gretchen/adapter.ts",
+          "sourceHash": "16cade00a287970a8b1a4863f7a00738e756286520f6f160ca149ed7491a3a09"
+        },
+        {
+          "path": "apps/event-collector/src/venues/gretchen/normalize.ts",
+          "sourceHash": "cf0973a9c3a4e86677e39a5159fe03e2bd8fa69ac5803913ae0c1ea6d0eaf7fc"
+        }
+      ],
+      "replayTest": "tests/gretchen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/gretchen/row-validation.json"
+    }
+  ]
+}

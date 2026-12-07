@@ -1,0 +1,398 @@
+@font-face {
+  font-family: Anton;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
+}
+
+.nd-programme {
+  --nd-black: #191917;
+  --nd-paper: #eee9de;
+  --nd-orange: #ff6b35;
+  --nd-violet: #c3aff0;
+  --nd-yellow: #e6ed72;
+  --nd-muted: #605b52;
+  --ip-cloud: var(--nd-black);
+  --ip-blue: #252522;
+  --ip-ink: var(--nd-paper);
+  --ip-muted: #c3bdb1;
+  --ip-line: #55534c;
+  --ip-lime: var(--nd-orange);
+  background: var(--nd-black);
+  color: var(--nd-paper);
+}
+.nd-programme ::selection {
+  background: var(--nd-violet);
+  color: var(--nd-black);
+}
+.nd-programme :focus-visible {
+  outline-color: var(--nd-yellow);
+}
+.nd-programme .ip-shell {
+  max-width: 1160px;
+  padding: 0 42px;
+}
+.nd-programme .ip-header {
+  padding: 24px 0 20px;
+  border-bottom-color: var(--nd-orange);
+}
+.nd-programme .ip-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  letter-spacing: -0.025em;
+}
+.nd-programme .nd-wordmark-small {
+  font-size: 25px;
+  font-weight: 750;
+  color: var(--nd-paper);
+}
+.nd-programme .nd-wordmark-city {
+  font-family: Anton, sans-serif;
+  font-size: 76px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--nd-orange);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.nd-programme .ip-header p {
+  color: var(--nd-violet);
+  font-size: 14px;
+}
+.nd-programme .ip-intro {
+  padding: 24px 0 12px;
+}
+.nd-programme .ip-intro h1 {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 40px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin-bottom: 7px;
+}
+.nd-programme .ip-intro p {
+  color: var(--nd-paper);
+  font-size: 16px;
+}
+.nd-programme .ip-demo {
+  margin-bottom: 18px;
+  font-size: 11px;
+}
+.nd-programme .ip-demo span {
+  color: var(--nd-violet);
+}
+.nd-programme .ip-filters {
+  border-radius: 0;
+  padding: 18px 20px;
+}
+.nd-programme .ip-filters legend {
+  color: var(--nd-paper);
+  font-size: 12px;
+}
+.nd-programme .ip-choice span {
+  color: var(--nd-paper);
+  background: #393934;
+  border-radius: 3px;
+  font-size: 13px;
+  min-height: 40px;
+  padding: 10px 14px;
+}
+.nd-programme .ip-choice input:checked + span {
+  background: var(--nd-orange);
+  color: var(--nd-black);
+  box-shadow: none;
+  font-weight: 750;
+}
+.nd-programme .ip-choice:hover span {
+  background: #4c4941;
+}
+.nd-programme .ip-choice:hover input:checked + span {
+  background: #ff8458;
+}
+.nd-programme .ip-choice input:focus-visible + span {
+  outline-color: var(--nd-yellow);
+}
+.nd-programme .ip-choose-date {
+  color: var(--nd-paper);
+  border-color: var(--nd-violet);
+  border-radius: 3px;
+  font-size: 13px;
+  min-height: 40px;
+}
+.nd-programme .ip-choose-date:hover {
+  color: var(--nd-black);
+  background: var(--nd-violet);
+}
+.nd-programme .ip-date input {
+  color-scheme: dark;
+  border-color: var(--nd-violet);
+  border-radius: 3px;
+  color: var(--nd-paper);
+}
+.nd-programme .ip-filters .ip-genres {
+  margin-top: 14px;
+  padding-top: 12px;
+}
+.nd-programme .ip-genre span {
+  background: transparent;
+  padding: 8px 10px;
+  min-height: 36px;
+  font-size: 12px;
+}
+.nd-programme .ip-genre input:checked + span {
+  background: var(--nd-violet);
+}
+.nd-programme .ip-genre:hover input:checked + span {
+  background: #d0bff7;
+}
+.nd-programme .ip-results {
+  padding: 20px 0 12px;
+}
+.nd-programme .ip-results p {
+  color: var(--nd-yellow);
+}
+.nd-programme .ip-days {
+  --ip-ink: var(--nd-black);
+  --ip-muted: var(--nd-muted);
+  --ip-line: #c3bbad;
+  background: var(--nd-paper);
+  color: var(--nd-black);
+}
+.nd-programme .ip-day {
+  --nd-tab: var(--nd-violet);
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 26px;
+  padding: 24px 22px 20px 0;
+  border: 0;
+  border-bottom: 1px solid #c3bbad;
+}
+.nd-programme .ip-day:nth-child(3n + 2) {
+  --nd-tab: var(--nd-orange);
+}
+.nd-programme .ip-day:nth-child(3n) {
+  --nd-tab: var(--nd-yellow);
+}
+.nd-programme .ip-calendar {
+  background: var(--nd-tab);
+  color: var(--nd-black);
+  padding: 12px 14px;
+  margin-left: -10px;
+  align-self: start;
+}
+.nd-programme .ip-day:nth-child(even) .ip-calendar {
+  margin-left: -4px;
+}
+.nd-programme .ip-weekday {
+  font-size: 13px;
+  font-weight: 750;
+}
+.nd-programme .ip-day-number {
+  font-family: Anton, sans-serif;
+  font-size: 66px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.nd-programme .ip-month {
+  color: var(--nd-black);
+  font-size: 11px;
+}
+.nd-programme .ip-event {
+  grid-template-columns: minmax(0, 1fr) 135px 54px;
+  padding: 16px 0;
+  gap: 18px;
+}
+.nd-programme .ip-event:first-child {
+  padding-top: 0;
+}
+.nd-programme .ip-event h3 {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-top: 5px;
+}
+.nd-programme .ip-event-genre {
+  font-size: 11px;
+  color: #514b42;
+}
+.nd-programme .ip-time {
+  background: var(--nd-black);
+  color: var(--nd-yellow);
+  padding: 5px 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.nd-programme .ip-venue {
+  color: #514b42;
+  font-size: 13px;
+}
+.nd-programme .ip-empty {
+  background: var(--nd-paper);
+  color: var(--nd-black);
+  padding: 30px 24px 40px;
+  border: 0;
+}
+.nd-programme .ip-empty h2 {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+  text-transform: uppercase;
+}
+.nd-programme .ip-empty p {
+  color: var(--nd-muted);
+}
+.nd-programme .ip-empty button {
+  color: var(--nd-black);
+  background: var(--nd-orange);
+  border-radius: 3px;
+  font-weight: 750;
+}
+.nd-programme .ip-empty button:hover {
+  background: #ff8458;
+}
+.nd-programme .ip-empty :focus-visible {
+  outline-color: var(--nd-black);
+}
+.nd-programme .ip-footer {
+  margin-top: 28px;
+  border-top-color: var(--nd-orange);
+}
+.nd-programme .ip-footer p {
+  font-family: Anton, sans-serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.nd-programme .ip-footer strong {
+  color: var(--nd-orange);
+  font-weight: 400;
+}
+.nd-programme .ip-footer nav {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 12px;
+}
+.nd-programme .ip-footer a:hover {
+  color: var(--nd-violet);
+}
+.nd-programme .ip-skip {
+  color: var(--nd-black);
+}
+@media (max-width: 950px) {
+  .nd-programme .ip-event {
+    grid-template-columns: minmax(0, 1fr) 100px 54px;
+    gap: 14px;
+  }
+}
+@media (max-width: 650px) {
+  .nd-programme .ip-shell {
+    padding: 0 20px;
+  }
+  .nd-programme .ip-header {
+    padding: 20px 0 16px;
+    align-items: end;
+  }
+  .nd-programme .ip-wordmark {
+    display: block;
+  }
+  .nd-programme .nd-wordmark-small {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+  .nd-programme .nd-wordmark-city {
+    display: block;
+    font-size: 54px;
+  }
+  .nd-programme .ip-header p {
+    font-size: 12px;
+    margin-bottom: 3px;
+  }
+  .nd-programme .ip-intro {
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+  .nd-programme .ip-intro h1 {
+    font-size: 28px;
+  }
+  .nd-programme .ip-intro p {
+    font-size: 14px;
+    max-width: none;
+  }
+  .nd-programme .ip-demo {
+    margin-bottom: 14px;
+    font-size: 10px;
+  }
+  .nd-programme .ip-filters {
+    padding: 14px;
+  }
+  .nd-programme .ip-choice span {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+  .nd-programme .ip-genre span {
+    padding: 8px 9px;
+    font-size: 11px;
+    min-height: 36px;
+  }
+  .nd-programme .ip-results {
+    padding-top: 18px;
+  }
+  .nd-programme .ip-day {
+    display: block;
+    padding: 16px 14px 10px;
+  }
+  .nd-programme .ip-calendar {
+    padding: 8px 12px;
+    margin: 0 0 16px -22px;
+    width: fit-content;
+  }
+  .nd-programme .ip-day:nth-child(even) .ip-calendar {
+    margin-left: -18px;
+  }
+  .nd-programme .ip-calendar time {
+    gap: 8px;
+    align-items: center;
+  }
+  .nd-programme .ip-weekday {
+    font-size: 12px;
+  }
+  .nd-programme .ip-day-number {
+    font-size: 30px;
+    line-height: 1;
+  }
+  .nd-programme .ip-month {
+    font-size: 10px;
+  }
+  .nd-programme .ip-event {
+    grid-template-columns: minmax(0, 1fr) 54px;
+    gap: 5px 12px;
+    padding: 14px 0;
+  }
+  .nd-programme .ip-event h3 {
+    font-size: 19px;
+  }
+  .nd-programme .ip-event-genre {
+    font-size: 10px;
+  }
+  .nd-programme .ip-venue {
+    font-size: 12px;
+  }
+  .nd-programme .ip-time {
+    font-size: 13px;
+  }
+  .nd-programme .ip-footer p {
+    font-size: 25px;
+  }
+  .nd-programme .ip-footer nav {
+    align-items: start;
+  }
+}

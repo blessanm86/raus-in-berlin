@@ -1,0 +1,691 @@
+{
+  "cases": [
+    {
+      "id": "cassiopeia-0",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "rubric-boundary:advertised-mixed-programme"
+      ]
+    },
+    {
+      "id": "cassiopeia-1",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres",
+        "stratified-sample:venue:cassiopeia"
+      ]
+    },
+    {
+      "id": "cassiopeia-2",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "protocol-failure:sonnet:trial-1",
+        "rubric-boundary:party-and-other"
+      ]
+    },
+    {
+      "id": "cassiopeia-3",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:jev:music_genres",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "rubric-boundary:party-and-other"
+      ]
+    },
+    {
+      "id": "cassiopeia-4",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "protocol-failure:sonnet:trial-1"
+      ]
+    },
+    {
+      "id": "cassiopeia-5",
+      "reasons": [
+        "legacy-primary-mismatch:jev:event_types",
+        "rubric-boundary:operational-compounds",
+        "stratified-sample:genre:metal"
+      ]
+    },
+    {
+      "id": "cassiopeia-7",
+      "reasons": [
+        "legacy-primary-mismatch:jev:event_types",
+        "rubric-boundary:operational-compounds"
+      ]
+    },
+    {
+      "id": "heimathafen-29294",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:music_genres",
+        "rubric-boundary:subject-reputation-band-name"
+      ]
+    },
+    {
+      "id": "heimathafen-29311",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "protocol-failure:sonnet:trial-1",
+        "stratified-sample:genre:folk_world",
+        "stratified-sample:genre:rnb_soul"
+      ]
+    },
+    {
+      "id": "heimathafen-29525",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres"
+      ]
+    },
+    {
+      "id": "heimathafen-29539",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "protocol-failure:sonnet:trial-1"
+      ]
+    },
+    {
+      "id": "heimathafen-29581",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:music_genres"
+      ]
+    },
+    {
+      "id": "heimathafen-29602",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:music_genres"
+      ]
+    },
+    {
+      "id": "heimathafen-29664",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-29675",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "rubric-boundary:subject-reputation-band-name"
+      ]
+    },
+    {
+      "id": "heimathafen-29935",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-29997",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "protocol-failure:sonnet:trial-1",
+        "rubric-boundary:humour-vs-stage"
+      ]
+    },
+    {
+      "id": "heimathafen-30037",
+      "reasons": [
+        "rubric-boundary:party-and-other"
+      ]
+    },
+    {
+      "id": "heimathafen-30056",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres"
+      ]
+    },
+    {
+      "id": "heimathafen-30136",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30152",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "protocol-failure:sonnet:trial-1",
+        "rubric-boundary:humour-vs-stage"
+      ]
+    },
+    {
+      "id": "heimathafen-30235",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "rubric-boundary:humour-vs-stage"
+      ]
+    },
+    {
+      "id": "heimathafen-30262",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30272",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres",
+        "legacy-primary-mismatch:jev:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30335",
+      "reasons": [
+        "legacy-primary-mismatch:sonnet:event_types",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "protocol-failure:sonnet:trial-1"
+      ]
+    },
+    {
+      "id": "heimathafen-30373",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30387",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "protocol-failure:sonnet:trial-1",
+        "stratified-sample:type:theatre_performance"
+      ]
+    },
+    {
+      "id": "heimathafen-30396",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres"
+      ]
+    },
+    {
+      "id": "heimathafen-30454",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres"
+      ]
+    },
+    {
+      "id": "heimathafen-30512",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30522",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30572",
+      "reasons": [
+        "stratified-sample:genre:electronic"
+      ]
+    },
+    {
+      "id": "heimathafen-30603",
+      "reasons": [
+        "stratified-sample:language:en",
+        "stratified-sample:type:comedy"
+      ]
+    },
+    {
+      "id": "heimathafen-30651",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30674",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:sonnet:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30756",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres",
+        "rubric-boundary:subject-reputation-band-name",
+        "stratified-sample:input-mode:description_only_ablation",
+        "stratified-sample:type:talk_reading"
+      ]
+    },
+    {
+      "id": "heimathafen-30772",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:music_genres",
+        "stratified-sample:genre:punk_hardcore"
+      ]
+    },
+    {
+      "id": "heimathafen-30834",
+      "reasons": [
+        "rubric-boundary:subject-reputation-band-name"
+      ]
+    },
+    {
+      "id": "heimathafen-30843",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30893",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30905",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "protocol-failure:sonnet:trial-1"
+      ]
+    },
+    {
+      "id": "heimathafen-30946",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-30969",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "heimathafen-31024",
+      "reasons": [
+        "stratified-sample:genre:hip_hop"
+      ]
+    },
+    {
+      "id": "heimathafen-31151",
+      "reasons": [
+        "rubric-boundary:advertised-mixed-programme"
+      ]
+    },
+    {
+      "id": "heimathafen-31301",
+      "reasons": [
+        "rubric-boundary:operational-compounds"
+      ]
+    },
+    {
+      "id": "heimathafen-31375",
+      "reasons": [
+        "rubric-boundary:operational-compounds",
+        "stratified-sample:genre:indie_alternative",
+        "stratified-sample:genre:pop",
+        "stratified-sample:genre:rock",
+        "stratified-sample:venue:heimathafen"
+      ]
+    },
+    {
+      "id": "kesselhaus-104",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:event_types"
+      ]
+    },
+    {
+      "id": "kesselhaus-108",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:event_types"
+      ]
+    },
+    {
+      "id": "kesselhaus-11",
+      "reasons": [
+        "stratified-sample:language:und",
+        "stratified-sample:type:club_night"
+      ]
+    },
+    {
+      "id": "kesselhaus-140",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:event_types"
+      ]
+    },
+    {
+      "id": "kesselhaus-160",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "stratified-sample:genre:classical"
+      ]
+    },
+    {
+      "id": "kesselhaus-2",
+      "reasons": [
+        "stratified-sample:genre:jazz_blues"
+      ]
+    },
+    {
+      "id": "kesselhaus-34",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "kesselhaus-36",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "stratified-sample:split:development"
+      ]
+    },
+    {
+      "id": "kesselhaus-4",
+      "reasons": [
+        "protocol-failure:sonnet:trial-2",
+        "stratified-sample:genre:unknown",
+        "stratified-sample:input-mode:source_metadata",
+        "stratified-sample:language:de",
+        "stratified-sample:split:test",
+        "stratified-sample:type:concert",
+        "stratified-sample:venue:kesselhaus"
+      ]
+    },
+    {
+      "id": "kesselhaus-46",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "rubric-boundary:humour-vs-stage"
+      ]
+    },
+    {
+      "id": "kesselhaus-63",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "protocol-failure:sonnet:trial-1"
+      ]
+    },
+    {
+      "id": "kesselhaus-75",
+      "reasons": [
+        "legacy-primary-mismatch:jev:event_types"
+      ]
+    },
+    {
+      "id": "kesselhaus-78",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:event_types",
+        "rubric-boundary:party-and-other",
+        "stratified-sample:type:other"
+      ]
+    },
+    {
+      "id": "kesselhaus-86",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:sonnet:event_types"
+      ]
+    },
+    {
+      "id": "schokoladen-7882",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "schokoladen-7898",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres"
+      ]
+    },
+    {
+      "id": "schokoladen-7939",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types"
+      ]
+    },
+    {
+      "id": "schokoladen-7955",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types"
+      ]
+    },
+    {
+      "id": "schokoladen-7971",
+      "reasons": [
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:jev:music_genres",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "rubric-boundary:subject-reputation-band-name"
+      ]
+    },
+    {
+      "id": "schokoladen-7998",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types"
+      ]
+    },
+    {
+      "id": "schokoladen-8004",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres",
+        "legacy-primary-mismatch:jev:music_genres",
+        "rubric-boundary:subject-reputation-band-name",
+        "stratified-sample:input-mode:description_only",
+        "stratified-sample:venue:schokoladen"
+      ]
+    },
+    {
+      "id": "schokoladen-8016",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:jev:event_types",
+        "legacy-primary-mismatch:jev:music_genres",
+        "rubric-boundary:operational-compounds"
+      ]
+    },
+    {
+      "id": "schokoladen-8037",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "rubric-boundary:operational-compounds"
+      ]
+    },
+    {
+      "id": "schokoladen-8038",
+      "reasons": [
+        "archived-held-out-error",
+        "legacy-primary-mismatch:archived-lexical-rules:event_types",
+        "legacy-primary-mismatch:archived-lexical-rules:music_genres",
+        "legacy-primary-mismatch:sonnet:music_genres",
+        "rubric-boundary:advertised-mixed-programme"
+      ]
+    }
+  ],
+  "packetId": "classification-review-v1",
+  "schemaVersion": 1,
+  "seed": 41,
+  "strata": [
+    {
+      "name": "genre:classical",
+      "selectedId": "kesselhaus-160"
+    },
+    {
+      "name": "genre:electronic",
+      "selectedId": "heimathafen-30572"
+    },
+    {
+      "name": "genre:folk_world",
+      "selectedId": "heimathafen-29311"
+    },
+    {
+      "name": "genre:hip_hop",
+      "selectedId": "heimathafen-31024"
+    },
+    {
+      "name": "genre:indie_alternative",
+      "selectedId": "heimathafen-31375"
+    },
+    {
+      "name": "genre:jazz_blues",
+      "selectedId": "kesselhaus-2"
+    },
+    {
+      "name": "genre:metal",
+      "selectedId": "cassiopeia-5"
+    },
+    {
+      "name": "genre:pop",
+      "selectedId": "heimathafen-31375"
+    },
+    {
+      "name": "genre:punk_hardcore",
+      "selectedId": "heimathafen-30772"
+    },
+    {
+      "name": "genre:rnb_soul",
+      "selectedId": "heimathafen-29311"
+    },
+    {
+      "name": "genre:rock",
+      "selectedId": "heimathafen-31375"
+    },
+    {
+      "name": "genre:unknown",
+      "selectedId": "kesselhaus-4"
+    },
+    {
+      "name": "input-mode:description_only",
+      "selectedId": "schokoladen-8004"
+    },
+    {
+      "name": "input-mode:description_only_ablation",
+      "selectedId": "heimathafen-30756"
+    },
+    {
+      "name": "input-mode:source_metadata",
+      "selectedId": "kesselhaus-4"
+    },
+    {
+      "name": "language:de",
+      "selectedId": "kesselhaus-4"
+    },
+    {
+      "name": "language:en",
+      "selectedId": "heimathafen-30603"
+    },
+    {
+      "name": "language:und",
+      "selectedId": "kesselhaus-11"
+    },
+    {
+      "name": "split:development",
+      "selectedId": "kesselhaus-36"
+    },
+    {
+      "name": "split:test",
+      "selectedId": "kesselhaus-4"
+    },
+    {
+      "name": "type:club_night",
+      "selectedId": "kesselhaus-11"
+    },
+    {
+      "name": "type:comedy",
+      "selectedId": "heimathafen-30603"
+    },
+    {
+      "name": "type:concert",
+      "selectedId": "kesselhaus-4"
+    },
+    {
+      "name": "type:other",
+      "selectedId": "kesselhaus-78"
+    },
+    {
+      "name": "type:talk_reading",
+      "selectedId": "heimathafen-30756"
+    },
+    {
+      "name": "type:theatre_performance",
+      "selectedId": "heimathafen-30387"
+    },
+    {
+      "name": "venue:cassiopeia",
+      "selectedId": "cassiopeia-1"
+    },
+    {
+      "name": "venue:heimathafen",
+      "selectedId": "heimathafen-31375"
+    },
+    {
+      "name": "venue:kesselhaus",
+      "selectedId": "kesselhaus-4"
+    },
+    {
+      "name": "venue:schokoladen",
+      "selectedId": "schokoladen-8004"
+    }
+  ]
+}

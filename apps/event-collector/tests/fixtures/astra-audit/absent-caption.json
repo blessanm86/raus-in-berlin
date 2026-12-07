@@ -1,0 +1,114 @@
+{
+  "kind": "exact-original-subtrees-known-absent-caption-shell-not-complete-graph",
+  "ticket": "BLE-144",
+  "sourceSupplement": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-caption-audit-1794218911258/graph.json",
+    "bytes": 2934,
+    "sha256": "8a85cad15a5bf1fb02b65d5b0e5fc8c6499a75a1d619f1780774513cce10dc64"
+  },
+  "failedListingGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794218645359/graph.json",
+    "bytes": 222378,
+    "sha256": "ca6fc023c00afe856619aba0035b25488fd09859c7727f1f6e94c4621d3c43f9"
+  },
+  "originalDetail": {
+    "url": "https://www.astra-berlin.de/events/2016-10-25-ok-kid",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/c6a5c531fa5f7db8d295a965980a54c027d19c37e6082dcb4ca0c45392e77da8",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-caption-audit-1794218911258/7f87fd02-50d5-420c-a523-da4c19bd55b5.json",
+    "sha256": "c6a5c531fa5f7db8d295a965980a54c027d19c37e6082dcb4ca0c45392e77da8",
+    "bytes": 21363,
+    "delivery": "live-official-targeted-detail-investigation",
+    "deliveredAt": "2026-11-09T10:08:32.360Z",
+    "originalCapturedAt": "2026-11-09T10:08:32.343Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-caption-audit-1794218911258/wire-00001.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/c6a5c531fa5f7db8d295a965980a54c027d19c37e6082dcb4ca0c45392e77da8",
+      "bytes": 21363,
+      "sha256": "c6a5c531fa5f7db8d295a965980a54c027d19c37e6082dcb4ca0c45392e77da8"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-caption-audit-1794218911258/7f87fd02-50d5-420c-a523-da4c19bd55b5.json",
+      "bytes": 524,
+      "sha256": "c5c1f5673c02e48252b70446404ddb7e2d05fc362970d6e96d1385b0e2b1fae6"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-caption-audit-1794218911258/wire-00001.json",
+      "bytes": 13977,
+      "sha256": "90c14d22eccc9763d93fd127aa9ef191ae60ddcac7900122fad8db341184853e"
+    }
+  },
+  "originalListing": {
+    "url": "https://www.astra-berlin.de/events?page=56",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/c593a7ef1157bace99aa6a1aef004010f0a198c39d540d48528b77d3e93e1656",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794218645359/cda42026-5d9b-418c-8dd5-f859a7739763.json",
+    "sha256": "c593a7ef1157bace99aa6a1aef004010f0a198c39d540d48528b77d3e93e1656",
+    "bytes": 37117,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-11-09T10:04:36.506Z",
+    "originalCapturedAt": "2026-11-09T10:04:36.495Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794218645359/wire-00031.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/c593a7ef1157bace99aa6a1aef004010f0a198c39d540d48528b77d3e93e1656",
+      "bytes": 37117,
+      "sha256": "c593a7ef1157bace99aa6a1aef004010f0a198c39d540d48528b77d3e93e1656"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794218645359/cda42026-5d9b-418c-8dd5-f859a7739763.json",
+      "bytes": 503,
+      "sha256": "c5b098c0783a01a2c12fd6ddbfb43e7a6ff82d0513db1471cfb789893023feb4"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794218645359/wire-00031.json",
+      "bytes": 13904,
+      "sha256": "60025454403782e6cdfd8db88383fd43643339866194eb9d8525234664676bc6"
+    }
+  },
+  "card": {
+    "role": "absent-caption-linked-preview",
+    "startUTF16": 31227,
+    "endUTF16": 32322,
+    "html": "<article class=\"event event--10 event--has-status  event--preview\" data-realdate=\"2016-10-25 19:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">25.10.16</div><div class=\"event__date event__date--short\">25.10.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2016-10-25-ok-kid\">OK KID</a></h1></div></article>",
+    "sha256": "c714c74beaa4837142a0a1d886389857faef70b98335321bdd8cec5ff9307db9"
+  },
+  "fragments": [
+    {
+      "role": "header",
+      "startUTF16": 11037,
+      "endUTF16": 13754,
+      "html": "<header class=\"event event--11 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">25.10.16</div><div class=\"event__date event__date--short\">25.10.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2016-10-25-ok-kid\">OK KID</a></h1></div><div class=\"event__right-col\"></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2016-10-25-ok-kid\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2016-10-25-ok-kid\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=OK KID&amp;body=https://www.astra-berlin.de/events/2016-10-25-ok-kid\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=OK KID https://www.astra-berlin.de/events/2016-10-25-ok-kid\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+      "sha256": "3d1ccce51522f3a85fddeb1fe68ae402aa657d8429e264acdb69c490e8f1d62b"
+    },
+    {
+      "role": "structured",
+      "startUTF16": 9926,
+      "endUTF16": 10360,
+      "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"OK KID\",\n    \"startDate\" : \"2016-10-25T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2016-10-25-ok-kid\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+      "sha256": "12a08d821e30fc089e75b12e085a9d0e1ec57a51a3f46c3fe7b73c15d937c6fe"
+    },
+    {
+      "role": "description",
+      "startUTF16": 14398,
+      "endUTF16": 16202,
+      "html": "<div class=\"gig__description fitvids\">OK KID sind in aller Munde.  Aus dem fünfköpfigen HipHop- Kollektiv JONA:S entstanden, brachten OK KID im April ihr selbst betiteltes Erstlingswerk bei Four Music heraus. . OK? KID? Das hat man doch schon mal irgendwo gehört. Und zwar bei Radiohead. Deren Platten „OK Computer“ und „KID A“ sind für die drei Jungs von OK KID zwei der wohl besten Platten aller Zeiten und Inspiration sondergleichen gewesen. Auf „OK KID“ gibt es aber keine avantgardistisch-vertrackte Nischenmusik. Vielmehr setzt sich die Musik von OK KID aus den Einflüssen aller drei Bandmitglieder zusammen. Da wäre Sänger-slash-Rapper Jonas mit seiner klassischen HipHop- aber auch Trip-Hop- und Elektronikaprägung. Dann Raffi, der seit jeher Beats bastelt und der mit einer vielschichtigen Musikmixtur aus Nine Inch Nails, Deftones und HipHop sozialisiert wurde. Und zu guter Letzt Moritz, der Keyboarder der Band, den poppiges Songwriting und Soundwelten à la Radiohead, Massive Attack oder Miike Snow inspirieren.<br>\nZusammen ergibt das ein genreübergreifendes Fundament, auf welches OK KID ihr musikalisches Konzept bauen. „Wir haben uns darauf zurückbesonnen, was wir alle gefeiert haben, als man noch naiv und unvoreingenommen Musik gehört hat. Und auch wenn man „OK KID“ den HipHop-Background anhört, ist der Sound von OK KID soweit vom klassischen Rap entfernt, das man mit der Szene gar nicht konkurrieren muss. „Uns hat schon immer die Rapmusik inspiriert, die das Genre maßgeblich verändert hat und größer war als Rap.“ Seien es The Streets, Beastie Boys oder N.E.R.D. <br>\nDiesen Sound bringen OK KID nun in ihren vollen Wucht live auf die Strasse. Nach ausgedehnter Festivaltour folgen ab Ende November eigene Headlineshows, mündent im Homecoming in ihrer Heimatstadt Giessen:</div>",
+      "sha256": "42d53424e3fdcd4fabf510a6e44a4f6a051b75bd3483619aacaa1e1ef9b99baf"
+    },
+    {
+      "role": "navigation",
+      "startUTF16": 10361,
+      "endUTF16": 10854,
+      "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-10-24-11freunde-kneipenquiz\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-10-26-the-baseballs\">Next</a></div></div>",
+      "sha256": "0565b29473fec926f4741e8f1b80884f1fbaa31575acb39da8251557b05f22a8"
+    },
+    {
+      "role": "navigation",
+      "startUTF16": 17258,
+      "endUTF16": 17751,
+      "html": "<div class=\"show-navigation show-navigation--11\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2016-10-24-11freunde-kneipenquiz\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2016-10-26-the-baseballs\">Next</a></div></div>",
+      "sha256": "0565b29473fec926f4741e8f1b80884f1fbaa31575acb39da8251557b05f22a8"
+    }
+  ]
+}

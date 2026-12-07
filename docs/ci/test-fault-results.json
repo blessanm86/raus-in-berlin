@@ -1,0 +1,100 @@
+{
+  "candidate": "263c5da0706e36f1ac7bc5da6a36183bed7788ae",
+  "node": "24.22.0",
+  "scope": "Seven representative user-visible faults; not an exhaustive mutation score. Named positive controls pass, intended assertion/axe failures occur, sources and inventory artifact restored.",
+  "cases": [
+    {
+      "id": "unnamed-close",
+      "source": "apps/web/src/components/filters/ProgrammeFilterControls.tsx",
+      "originalSha256": "befbea9eaffba22c267b12430da699990e06d0ae83099e0978f46a0e9280d42e",
+      "mutatedSha256": "a86e1f5af4a4b36f000266e4c5f3a56124ad1c09ebd6b7aa4f213fef8960822f",
+      "positiveControls": [
+        "Venues Open"
+      ],
+      "detectedFaultTargets": [
+        "Venues Open"
+      ],
+      "restored": true
+    },
+    {
+      "id": "clear-focus",
+      "source": "apps/web/src/components/filters/ProgrammeFilterControls.tsx",
+      "originalSha256": "befbea9eaffba22c267b12430da699990e06d0ae83099e0978f46a0e9280d42e",
+      "mutatedSha256": "6168c40cb350c5fe75afb93f8f27c70f52c887e2355c8f2d7c8d34b1dfc7a2b8",
+      "positiveControls": [
+        "Independent Type And Genre"
+      ],
+      "detectedFaultTargets": [
+        "Independent Type And Genre"
+      ],
+      "restored": true
+    },
+    {
+      "id": "apply-unchanged",
+      "source": "apps/web/src/components/filters/ProgrammeFilterControls.tsx",
+      "originalSha256": "befbea9eaffba22c267b12430da699990e06d0ae83099e0978f46a0e9280d42e",
+      "mutatedSha256": "50cf331c78adbd764509835f90830fd7dd09fff7cec7af8bb61e0e652e39c8cd",
+      "positiveControls": [
+        "Independent Type And Genre"
+      ],
+      "detectedFaultTargets": [
+        "Independent Type And Genre"
+      ],
+      "restored": true
+    },
+    {
+      "id": "cancel-commits",
+      "source": "apps/web/src/components/filters/ProgrammeFilterControls.tsx",
+      "originalSha256": "befbea9eaffba22c267b12430da699990e06d0ae83099e0978f46a0e9280d42e",
+      "mutatedSha256": "5a89a500495ffaf0aa4d8ad260c55853d6f185670d9e0dc7a469c7701658c783",
+      "positiveControls": [
+        "Multiple Venues And Cancel"
+      ],
+      "detectedFaultTargets": [
+        "Multiple Venues And Cancel"
+      ],
+      "restored": true
+    },
+    {
+      "id": "clear-other-facet",
+      "source": "apps/web/src/components/filters/ProgrammeFilterControls.tsx",
+      "originalSha256": "befbea9eaffba22c267b12430da699990e06d0ae83099e0978f46a0e9280d42e",
+      "mutatedSha256": "a1ef9a7f84ccdaeaa5a0469ecfffceb71385097f39b23972001052e39cbd67d8",
+      "positiveControls": [
+        "Independent Type And Genre"
+      ],
+      "detectedFaultTargets": [
+        "Independent Type And Genre"
+      ],
+      "restored": true
+    },
+    {
+      "id": "genre-uses-type",
+      "source": "apps/web/src/lib/filter-state.ts",
+      "originalSha256": "1c406ab9533a7b653a291aad0250e86906a165d206d313af57c3d5c610ebd62d",
+      "mutatedSha256": "cc5bdee832429fa1398917550e949c1397032d298e8bdce2a30e964b9c1ff23d",
+      "positiveControls": [
+        "OR within facets, AND between facets, independent genres, normalized search and overlap",
+        "Independent Type And Genre"
+      ],
+      "detectedFaultTargets": [
+        "OR within facets, AND between facets, independent genres, normalized search and overlap",
+        "Independent Type And Genre"
+      ],
+      "restored": true
+    },
+    {
+      "id": "inventory-omission",
+      "source": "apps/web/src/pages/index.astro",
+      "originalSha256": "e18886bedb7aab72f464184c1ba6e39a3cfad73a8653cf7e1eb80d1af66c6014",
+      "mutatedSha256": "268e605b724963ddeb6dbfbed3e4dc66d79aba152cfe6053e3a66df0b498762b",
+      "positiveControls": [
+        "complete public inventory"
+      ],
+      "detectedFaultTargets": [
+        "complete public inventory"
+      ],
+      "restored": true
+    }
+  ]
+}

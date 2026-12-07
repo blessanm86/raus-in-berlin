@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "ausland",
+          "version": "ausland-programme-v1",
+          "bundleHash": "4e486c6a09bc2c1be4976b4b4cc8a3d0ee740b7851a8f8e5eb1c77c6b00891f1",
+          "promotionHash": "4cfc7bc7c0a48761861e2609f39a817ea32821ae5fc58bdf1bd5e49760e6d075",
+          "replayEvidenceHash": "ebd66a4de0bae161f258a33fef7aa0956c32ea4b841c691d0b9099c9c5e2da8c"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "ausland",
+          "version": "ausland-programme-v2",
+          "bundleHash": "1de2a5ba44384dc11eb9fcaaf14a792fda76efa4d1bc16f8a16aad1d4a0b0cdc",
+          "promotionHash": "8b94e72fd9ba168af8689c6668cd6c31d550319dc41fae158dfd30516805164c",
+          "replayEvidenceHash": "1486e0c1ee0dff3907fa5fb2f4fee07124943669f36fd83b09fc74382986c9e5",
+          "replacesPromotionHash": "4cfc7bc7c0a48761861e2609f39a817ea32821ae5fc58bdf1bd5e49760e6d075"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "ausland",
+          "version": "ausland-programme-v3",
+          "bundleHash": "b04fa901084afb201b43e0fccf4e27784a349017aa31b4ae7aeebb252709918e",
+          "promotionHash": "9061a45672ab56f0fba90c94dea98494e4afdd8dfc1029b7e20cfd0bbcf33ed0",
+          "replayEvidenceHash": "0d89ca7af572b41ba8fbbc623c751c51d4b7e8edf042546ef2443a7f603d844e",
+          "replacesPromotionHash": "8b94e72fd9ba168af8689c6668cd6c31d550319dc41fae158dfd30516805164c"
+        }
+      ]
+    }
+  ]
+}

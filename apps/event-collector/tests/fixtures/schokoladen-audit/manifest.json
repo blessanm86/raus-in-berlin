@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "capturedAtStart": "2026-10-24T20:49:32.128Z",
+  "capturedAtEnd": "2026-10-24T20:51:22.642Z",
+  "requestCount": 18,
+  "rawDirectory": ".local/event-collector/audit/schokoladen-2026-10-24",
+  "requests": [
+    {
+      "url": "https://www.schokoladen-mitte.de/",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "381bad405f4092790fedebf26be0ab2e409bdb77d4ec36518b0fc2b1bfd75c3c",
+      "bytes": 64002,
+      "capturedAt": "2026-10-24T20:49:32.128Z",
+      "rawBody": "1792874972128-0.body"
+    },
+    {
+      "url": "https://schokoladen-mitte.de/calendar?year=2026&month=10",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "bec21d49ff2fe5fa747b4b8cbc21754dfd34a86f5b8134b5868c289754ae7e29",
+      "bytes": 139907,
+      "capturedAt": "2026-10-24T20:49:32.990Z",
+      "rawBody": "1792874972989-1.body"
+    },
+    {
+      "url": "https://schokoladen-mitte.de/calendar?year=2026&month=11",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "bec21d49ff2fe5fa747b4b8cbc21754dfd34a86f5b8134b5868c289754ae7e29",
+      "bytes": 139907,
+      "capturedAt": "2026-10-24T20:49:33.695Z",
+      "rawBody": "1792874973694-2.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/?page=2",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "f70465b7ff61e9a44fb6b870d581908e6a72607bb629c52a89fc49e029fa05ca",
+      "bytes": 80704,
+      "capturedAt": "2026-10-24T20:49:43.889Z",
+      "rawBody": "1792874983888-0.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/?page=3",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "0c320429f7641c94912e5aea5a631fb7ee2acfb7194568921db39453b83bfb05",
+      "bytes": 74910,
+      "capturedAt": "2026-10-24T20:49:44.690Z",
+      "rawBody": "1792874984690-1.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/?page=4",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "cb5e3110116f49897097e1e4ac0774b257a3cc7bcf8210618c30cefcabee1717",
+      "bytes": 67839,
+      "capturedAt": "2026-10-24T20:49:45.510Z",
+      "rawBody": "1792874985509-2.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/?page=5",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "92cff7409afcf2cb65994a096a1621b128b9bbc2215360e9c9a9b975e0b1708d",
+      "bytes": 61366,
+      "capturedAt": "2026-10-24T20:49:46.299Z",
+      "rawBody": "1792874986298-3.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/?page=6",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "d7a87588f86542bef4b02dfada154dffdf609386b50a74c50042c76661bc3032",
+      "bytes": 60443,
+      "capturedAt": "2026-10-24T20:49:47.079Z",
+      "rawBody": "1792874987079-4.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/?page=7",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "9076aca7b2cee940a968e8d4e00f4ec4c1af13159eb67781fb9cc71279918209",
+      "bytes": 58343,
+      "capturedAt": "2026-10-24T20:49:47.877Z",
+      "rawBody": "1792874987877-5.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/?page=8",
+      "status": 200,
+      "contentType": "text/html; charset=UTF-8",
+      "sha256": "7dfc4c698323717160a45279c2ab5ccd45c9b7006c88195e589a060d85da606e",
+      "bytes": 22029,
+      "capturedAt": "2026-10-24T20:49:48.604Z",
+      "rawBody": "1792874988604-6.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/calendar",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "bec21d49ff2fe5fa747b4b8cbc21754dfd34a86f5b8134b5868c289754ae7e29",
+      "bytes": 139907,
+      "capturedAt": "2026-10-24T20:49:53.112Z",
+      "rawBody": "1792874993110-0.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/api/event/7942",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "b4af844e60273551cf9f32de30aff1b6b2c2ce6a092aceaeada9e84b4f1d967d",
+      "bytes": 317,
+      "capturedAt": "2026-10-24T20:49:53.827Z",
+      "rawBody": "1792874993827-1.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/api/event/8046",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "d70a81cd2ab935da4f444159fd42ce345ba422787af74c9ef10f1253346948da",
+      "bytes": 1879,
+      "capturedAt": "2026-10-24T20:49:54.503Z",
+      "rawBody": "1792874994499-2.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/api/event/7622",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "c4935bc1f39089a8bb1e7092027c684ce1486b88dff06cfc284be7be095fe160",
+      "bytes": 1994,
+      "capturedAt": "2026-10-24T20:49:55.188Z",
+      "rawBody": "1792874995187-3.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/api/event/8036",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "36ec8c9f90e5ee125f8afa5e0f3fdc58b43d0b15cc2985b213a48e6675555bc4",
+      "bytes": 1427,
+      "capturedAt": "2026-10-24T20:49:55.900Z",
+      "rawBody": "1792874995900-4.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/api/event/8019",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "3301a982c11ee95796c17aee71809c82e67b8777c0a3c782ea9c4e8126297546",
+      "bytes": 2101,
+      "capturedAt": "2026-10-24T20:50:17.927Z",
+      "rawBody": "1792875017927-0.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/api/event/7882",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "c3cf3a7110029f8771617bc43f5133a52e25805a4e3f1af59750823ac33cf710",
+      "bytes": 1929,
+      "capturedAt": "2026-10-24T20:50:18.598Z",
+      "rawBody": "1792875018597-1.body"
+    },
+    {
+      "url": "https://www.schokoladen-mitte.de/api/event/10",
+      "status": 200,
+      "contentType": "application/json",
+      "sha256": "c9a369c7850e65c049fa9d5cf91c5a871035982175e3fb63d4cf1cde4c37aecd",
+      "bytes": 2079,
+      "capturedAt": "2026-10-24T20:51:22.642Z",
+      "rawBody": "1792875082642-0.body"
+    }
+  ],
+  "fixtureSHA256": {
+    "examples.json": "2354c1c10029e5e5116934772422ecbdd0cc8af21bdb52cfb416d26631cba789",
+    "historical-time.html": "8079af3af1511d6fc97e3c5cc88f78184a503fd11e8d093db420d71a7d60774f",
+    "inventory.json": "e3906c94100457249f47e1221cdec36d1449cad214c9545190589b4b4d188b36",
+    "wrapped-time.synthetic.html": "111b1ac035aaf5acae12763ca1aff8acffdf54e0780bf53a67e5db3a1a7f528a"
+  },
+  "historical": {
+    "path": "agent-research/benchmark/fixtures/schokoladen/listing.html",
+    "sha256": "861aa291a5dace697599943aa64c91c7fa6ff0b7955aab05beb2a2ddeb8ef1c1",
+    "anchor": "e20261017",
+    "timeExcerptSHA256": "8079af3af1511d6fc97e3c5cc88f78184a503fd11e8d093db420d71a7d60774f",
+    "wrappedTimeSynthetic": true
+  },
+  "limits": {
+    "concurrency": 1,
+    "spacingMs": 600,
+    "plannedAuditRequestCap": 40,
+    "maxTransportRequestsPerBatch": 40,
+    "maxBytesPerResponse": 3000000,
+    "requestTimeoutMs": 20000,
+    "runTimeoutMsPerBatch": 180000,
+    "batches": 5
+  }
+}

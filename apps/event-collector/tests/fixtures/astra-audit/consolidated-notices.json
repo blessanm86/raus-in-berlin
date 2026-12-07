@@ -1,0 +1,2383 @@
+{
+  "kind": "source-backed-55-consolidated-development-cases",
+  "counts": {
+    "performances": 40,
+    "notices": 15,
+    "unknownCurrentLocations": 13
+  },
+  "inputs": [
+    "astra-independent-actual-55-adjudication-v2-2026-11-09.json",
+    "root-actual-55-detail-adjudication-v2-2026-11-09.json"
+  ],
+  "rows": [
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-03-08-namika",
+        "title": "NAMIKA",
+        "subtitle": "+ ROLA & BENGIO VERLEGT VOM PBHF CLUB! BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2016-03-08",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=50",
+            "captureHash": "a69f7470c2b8fed2822c7e2f2857df6c75112d6b8a934d85379be3f4788d64ad",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2016-03-08",
+      "announcement": {
+        "kind": "leading",
+        "text": "ACHTUNG: Das Konzert wird aufgrund der großen Nachfrage vom PBHF Club ins Astra Kulturhaus verlegt. Alle bereits gekauften Karten behalten ihre Gültigkeit."
+      },
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/e00fbe37b070c43625815d6a9034791b591cce433de1afecbeb30b91f6a84edc",
+        "bytes": 22107,
+        "sha256": "e00fbe37b070c43625815d6a9034791b591cce433de1afecbeb30b91f6a84edc",
+        "originalCapturedAt": "2026-11-09T15:30:26.751Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-03-24-matt-corby",
+        "title": "MATT CORBY",
+        "subtitle": "VERLEGT VOM COLUMBIA THEATER! BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT! AUSVERKAUFT! SOLD OUT!",
+        "date": "2016-03-24",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=50",
+            "captureHash": "a69f7470c2b8fed2822c7e2f2857df6c75112d6b8a934d85379be3f4788d64ad",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2016-03-24",
+      "announcement": {
+        "kind": "leading",
+        "text": "Das Konzert von Matt Corby am 24.03. wird aufgrund der großen Nachfrage vom Columbia Theater ins Astra Kulturhaus hochverlegt. Alle bereits gekauften Karten behalten ihre Gültigkeit, Tickets für das Konzert sind weiterhin erhältlich."
+      },
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/9c9ab8630b50f5a10cb2c6c447b77f4296d2b0bfe5182c68c6deaec8978a062b",
+        "bytes": 21788,
+        "sha256": "9c9ab8630b50f5a10cb2c6c447b77f4296d2b0bfe5182c68c6deaec8978a062b",
+        "originalCapturedAt": "2026-11-09T15:30:29.314Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-04-07-bryson-tiller",
+        "title": "BRYSON TILLER",
+        "subtitle": "VERLEGT VOM BI NUU! BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT! AUSVERKAUFT! SOLD OUT!",
+        "date": "2016-04-07",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "Ausverkauft",
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=51",
+            "captureHash": "52edc6b18bf882f307b05e24a57f30f495d76f0b649446c866b9b9ca799e8dfe",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2016-04-07",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/5c1310795feb350d667337f6833241eac3f9b7ec7170059b34c271d73f6bee2c",
+        "bytes": 20870,
+        "sha256": "5c1310795feb350d667337f6833241eac3f9b7ec7170059b34c271d73f6bee2c",
+        "originalCapturedAt": "2026-11-09T15:30:32.568Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-05-19-psychic-tv---ptv3",
+        "title": "PSYCHIC TV / PTV3",
+        "subtitle": "+ MONA MUR & EN ESCH VERLEGT VOM BI NUU! BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2016-05-19",
+        "show": "21:00",
+        "doors": "20:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=52",
+            "captureHash": "de8463474e60f20e9956163dac22bc8de2960c2b381d5f220fd4500bff197645",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2016-05-19",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/008769d4f59abcb0904e1144ff76b2676d53ea7bda87f78aa561e3fc4bb6245e",
+        "bytes": 21532,
+        "sha256": "008769d4f59abcb0904e1144ff76b2676d53ea7bda87f78aa561e3fc4bb6245e",
+        "originalCapturedAt": "2026-11-09T15:30:33.800Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-09-28-flatbush-zombies-1",
+        "title": "FLATBUSH ZOMBIES",
+        "subtitle": "+ A$AP TWELVYY",
+        "date": "2016-09-28",
+        "show": "21:00",
+        "doors": "19:30",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=56",
+            "captureHash": "c593a7ef1157bace99aa6a1aef004010f0a198c39d540d48528b77d3e93e1656",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2016-09-28",
+      "announcement": {
+        "kind": "dedicated",
+        "text": "Die Show von Flatbush Zombies wird in's Columbia Theater Berlin verlegt! Tickets behalten natürlich ihre Gültigkeit"
+      },
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Columbia Theater",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/d2708042eaf4d0aa0260b6011c65edf02ffcfd50d0c2069ae1167f3c7ed24a42",
+        "bytes": 21285,
+        "sha256": "d2708042eaf4d0aa0260b6011c65edf02ffcfd50d0c2069ae1167f3c7ed24a42",
+        "originalCapturedAt": "2026-11-09T15:30:34.830Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2016-10-27-samy-deluxe---dlx-bnd",
+        "title": "SAMY DELUXE + DLX BND",
+        "subtitle": "+ APPLETREE AUFGRUND DER GROßEN NACHFRAGE VERLEGT VOM POSTBAHNHOF! BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2016-10-27",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=57",
+            "captureHash": "479f3413cc6b0a773bacfd1b488b7130d53c795c7db2844e143980d547760115",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2016-10-27",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/77bb09f01d27cc7666d428ac595812fbe2c5bd55bebf8193d515dc3b6318eeec",
+        "bytes": 20985,
+        "sha256": "77bb09f01d27cc7666d428ac595812fbe2c5bd55bebf8193d515dc3b6318eeec",
+        "originalCapturedAt": "2026-11-09T15:30:35.853Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2017-03-08-austra",
+        "title": "AUSTRA",
+        "subtitle": "",
+        "date": "2017-03-08",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "relocation",
+        "statusText": "Verlegt",
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=61",
+            "captureHash": "836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2017-03-08",
+      "announcement": {
+        "kind": "dedicated",
+        "text": "Leider muss die Show von Austra heute in Berlin aus medizinischen Gründen verschoben werden. Wir werden das Konzert allerdings am Montag, 13. März nachholen. Bereits gekaufte Tickets behalten für den Nachholtermin ihre Gültigkeit."
+      },
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/bfdfe19eba1b1aa6809a5f95b024bf89dc2e3590cfa0ee0980cf530fad497564",
+        "bytes": 22764,
+        "sha256": "bfdfe19eba1b1aa6809a5f95b024bf89dc2e3590cfa0ee0980cf530fad497564",
+        "originalCapturedAt": "2026-11-09T15:30:37.994Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2017-09-22-portugal--the-man",
+        "title": "PORTUGAL. THE MAN",
+        "subtitle": "AUFGRUND DER GROßEN NACHFRAGE IN DIE COLOMBIAHALLE HOCHVERLEGT! BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2017-09-22",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=66",
+            "captureHash": "4fcf94e30101c14c69e200f11fb0b411908d9b51a0a0e64560feed372ba24758",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2017-09-22",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "COLOMBIAHALLE",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/b7d2270f25f1fc85e3bd6a05015dadab13ad2f10ad416615a46e1ce99d0e4870",
+        "bytes": 23786,
+        "sha256": "b7d2270f25f1fc85e3bd6a05015dadab13ad2f10ad416615a46e1ce99d0e4870",
+        "originalCapturedAt": "2026-11-09T15:30:39.638Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2018-10-16-das-lumpenpack",
+        "title": "DAS LUMPENPACK",
+        "subtitle": "Aufgrund großer Nachfrage verlegt vom Ritter Butzke! Tickets behalten ihre Gültigkeit!",
+        "date": "2018-10-16",
+        "show": "20:15",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=77",
+            "captureHash": "02e051fde792b305b28600ce689a45e05664fbdaf114717d1587865935393759",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2018-10-16",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/0b3c413fb6f81fe5a006e176830d9832cd97155e844874dd11b586ea45aea58b",
+        "bytes": 21614,
+        "sha256": "0b3c413fb6f81fe5a006e176830d9832cd97155e844874dd11b586ea45aea58b",
+        "originalCapturedAt": "2026-11-09T15:30:40.806Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2018-10-20-left-boy",
+        "title": "Left Boy",
+        "subtitle": "Aufgrund großer Nachfrage verlegt aus dem Columbia Theater! Tickets behalten ihre Gültigkeit!",
+        "date": "2018-10-20",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=77",
+            "captureHash": "02e051fde792b305b28600ce689a45e05664fbdaf114717d1587865935393759",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2018-10-20",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/34833ab66040c700ccceaad132dbe98454455b1434090f73df8230fe235e6098",
+        "bytes": 20808,
+        "sha256": "34833ab66040c700ccceaad132dbe98454455b1434090f73df8230fe235e6098",
+        "originalCapturedAt": "2026-11-09T15:30:41.809Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2019-01-28-rudimental",
+        "title": "RUDIMENTAL",
+        "subtitle": "+ Support: NINA NESBITT VERLEGT AUS DER COLUMBIAHALLE. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2019-01-28",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=81",
+            "captureHash": "c49d7cd88a4fb986d2b98ce7761ea09f7e32eb1b53472b3f284c94a33776f643",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2019-01-28",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/862cf0cce875ef49efa61685050522315c1165317b21f4668c7af889477ccc43",
+        "bytes": 22557,
+        "sha256": "862cf0cce875ef49efa61685050522315c1165317b21f4668c7af889477ccc43",
+        "originalCapturedAt": "2026-11-09T15:30:42.833Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2019-06-02-the-good--the-bad---the-queen",
+        "title": "THE GOOD, THE BAD & THE QUEEN",
+        "subtitle": "VERLEGT AUS DEM HEIMATHAFEN NEUKÖLLN. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2019-06-02",
+        "show": "21:00",
+        "doors": "20:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=84",
+            "captureHash": "4d4a4cf77db6798ebe40879df005e9cc37237a756bc06508e4c3322504e541d3",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2019-06-02",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f6223bf3081a530337bb8e2450306aff808162bcbbece30b155b041af4ef10c3",
+        "bytes": 22290,
+        "sha256": "f6223bf3081a530337bb8e2450306aff808162bcbbece30b155b041af4ef10c3",
+        "originalCapturedAt": "2026-11-09T15:30:43.897Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2020-08-28-trippie-redd",
+        "title": "TRIPPIE REDD",
+        "subtitle": "„Love Me More\" Tour ABGESAGT. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT FÜR DEN NACHHOLTERMIN (DATUM NOCH UNKLAR)!",
+        "date": "2020-08-28",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=94",
+            "captureHash": "fc625d8999d463e6cfb3680be70e6471fac8fed97e52a3bda08953121051bc75",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2020-08-28",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/99800b2f2238246a4eb83cd528da7b0632221b99490c9aa279ee8c2f3e1eb5b9",
+        "bytes": 23756,
+        "sha256": "99800b2f2238246a4eb83cd528da7b0632221b99490c9aa279ee8c2f3e1eb5b9",
+        "originalCapturedAt": "2026-11-09T15:30:45.073Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2022-10-17-cordae",
+        "title": "CORDAE",
+        "subtitle": "„EU/UK Tour 2022\" VERLEGT INS CASSOIOPEIA. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2022-10-17",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=108",
+            "captureHash": "4c9311067c2ec9014892f2b99b8e8f1b963a07c745aaf6a2f385f9a3dd52c548",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2022-10-17",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "CASSOIOPEIA",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/a2856a54e42b089231a3522b07ce0794f9da7a57215ca77f0287aa085ee91990",
+        "bytes": 22450,
+        "sha256": "a2856a54e42b089231a3522b07ce0794f9da7a57215ca77f0287aa085ee91990",
+        "originalCapturedAt": "2026-11-09T15:30:46.201Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2014-10-12-the-1975",
+        "title": "THE 1975",
+        "subtitle": "+ POOL HOCHVERLEGT VOM POSTBAHNHOF! BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2014-10-12",
+        "show": "21:00",
+        "doors": "20:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=37",
+            "captureHash": "f6bd0c028eef86541fc305c7ccc78f9bdd687a42c38a3e99e225162eb991e1e4",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2014-10-12",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/007d214edced9d7cd66ea09eff1929eb2f6721fa83649211f30d0146571678d5",
+        "bytes": 20977,
+        "sha256": "007d214edced9d7cd66ea09eff1929eb2f6721fa83649211f30d0146571678d5",
+        "originalCapturedAt": "2026-11-09T15:30:47.226Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2018-01-31-laing",
+        "title": "LAING",
+        "subtitle": "Fotogena Tour 2019 + Support: KING MAMI HOCHVERLEGT AUS DEM COLUMBIATHEATER. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT.",
+        "date": "2019-01-31",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=81",
+            "captureHash": "c49d7cd88a4fb986d2b98ce7761ea09f7e32eb1b53472b3f284c94a33776f643",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2019-01-31",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/cdc4b2270c09442875b0b47a3099c0e37d7acd92f019e86d57f31db36cd5540e",
+        "bytes": 26810,
+        "sha256": "cdc4b2270c09442875b0b47a3099c0e37d7acd92f019e86d57f31db36cd5540e",
+        "originalCapturedAt": "2026-11-09T15:30:48.270Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2019-02-20-neneh-cherry",
+        "title": "NENEH CHERRY",
+        "subtitle": "HOCHVERLEGT AUS DEM FESTSAAL KREUZBERG. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT! + Support: CHARLOTTE ADIGÉRY",
+        "date": "2019-02-20",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=81",
+            "captureHash": "c49d7cd88a4fb986d2b98ce7761ea09f7e32eb1b53472b3f284c94a33776f643",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2019-02-20",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/aeb01d134c08543c86c0a5482b2d5a8761c70bd841347bc13acca8e5ea0dfa79",
+        "bytes": 25202,
+        "sha256": "aeb01d134c08543c86c0a5482b2d5a8761c70bd841347bc13acca8e5ea0dfa79",
+        "originalCapturedAt": "2026-11-09T15:30:49.323Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2019-04-23-millencolin",
+        "title": "MILLENCOLIN",
+        "subtitle": "+ WOES + SUCH GOLD HOCHVERLEGT AUS DEM SO36. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2019-04-23",
+        "show": "19:30",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=83",
+            "captureHash": "1ccaef5b03aee538fdecc515f79bcb410a25f9bd826d7e168f8b6517c1badbd5",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2019-04-23",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/0f87d54fa1224ddcefcb80a39de91d45f37d267dd4fae10b8c30f21ce55c8dec",
+        "bytes": 21516,
+        "sha256": "0f87d54fa1224ddcefcb80a39de91d45f37d267dd4fae10b8c30f21ce55c8dec",
+        "originalCapturedAt": "2026-11-09T15:30:50.365Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2024-11-26-heisskalt",
+        "title": "HEISSKALT",
+        "subtitle": "„Vom Tun und Lassen - Tour 2024“ + Support: VAN HOLZEN HOCHVERLEGT AUS DEM LIDO. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2024-11-26",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=125",
+            "captureHash": "8743edd159a3c02977ba55f972e62fd56188a31ca81251b76de336f7ed0cb034",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2024-11-26",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/c37d6f38ab2d4efc7ca415fa3d1446dbea138688dbeaea32b0d57e08dc8a767b",
+        "bytes": 21579,
+        "sha256": "c37d6f38ab2d4efc7ca415fa3d1446dbea138688dbeaea32b0d57e08dc8a767b",
+        "originalCapturedAt": "2026-11-09T15:30:51.380Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2012-12-20-bonaparte",
+        "title": "BONAPARTE",
+        "subtitle": "Restkarten auf greyzone.tickets.de",
+        "date": "2012-12-20",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=24",
+            "captureHash": "2dfdeb2c82cd46397d8940fa301f180023a5cdeec4ea62702baed0e3becccb58",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2012-12-20",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "available",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/3527e0abc36e0daeeacd38f73e5d07b635b112a6a67d5dc36b125d9bee010ccc",
+        "bytes": 21656,
+        "sha256": "3527e0abc36e0daeeacd38f73e5d07b635b112a6a67d5dc36b125d9bee010ccc",
+        "originalCapturedAt": "2026-11-09T09:51:38.178Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2017-04-05-dota-mit-posaunen-und-trompeten",
+        "title": "DOTA MIT POSAUNEN UND TROMPETEN",
+        "subtitle": "AUSVERKAUFT! ES GIBT NUR NOCH WENIGE RESTKARTEN N DER ABENDKASSE!",
+        "date": "2017-05-04",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "Ausverkauft",
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=63",
+            "captureHash": "d28d34004d24b29f38823259e0b1e0af8d2671277f6aae0ec78fa53990b36c89",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2017-05-04",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/58078a51826953e0a7cc714aa751111135ec41906d3ef1add822286e326ae57f",
+        "bytes": 25012,
+        "sha256": "58078a51826953e0a7cc714aa751111135ec41906d3ef1add822286e326ae57f",
+        "originalCapturedAt": "2026-11-09T15:30:52.416Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2018-03-16-haiyti",
+        "title": "HAIYTI",
+        "subtitle": "Das Konzert wird aufgrund der hohen Nachfrage vom SO36 ins Astra hochverlegt. Alle bereits gekauften Karten behalten ihre Gültigkeit, Tickets für das Konzert sind weiterhin erhältlich.",
+        "date": "2018-03-16",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=72",
+            "captureHash": "2c04f5b885c565d04d4e669ecfa9ca2aa0293ce456c0a4dfcb223cfeb2ae0fae",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2018-03-16",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "available",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/b9733b34693d4a04fed6c03c16b8d7e5d490db1181d846c1620179bfd6c76450",
+        "bytes": 23820,
+        "sha256": "b9733b34693d4a04fed6c03c16b8d7e5d490db1181d846c1620179bfd6c76450",
+        "originalCapturedAt": "2026-11-09T15:30:53.538Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2014-12-13-oi--for-you-festival-ausverkauft--sold-out-",
+        "title": "OI! FOR YOU FESTIVAL AUSVERKAUFT! SOLD OUT!",
+        "subtitle": "+ PERKELE + VOLXSTURM + OXO 86 + GUMBLES + EASTSIDE BOYS + SUPPORT",
+        "date": "2014-12-13",
+        "show": "18:00",
+        "doors": "17:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=39",
+            "captureHash": "77e7fb31776f3d52e46a8fe48d9e8196c6c856b4708f47572600e14d984b4d9d",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2014-12-13",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/969f9188767741615e1276029432f2939ed366cb9b4a0fda0a4b63badb0ea85b",
+        "bytes": 22061,
+        "sha256": "969f9188767741615e1276029432f2939ed366cb9b4a0fda0a4b63badb0ea85b",
+        "originalCapturedAt": "2026-11-09T15:30:54.551Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2015-04-18-astra--astra--party--hits----verlegt-ins-bi-nuu-",
+        "title": "ASTRA! ASTRA! PARTY! HITS! +++VERLEGT INS BI NUU+++",
+        "subtitle": "+FLESHDANCE DJs +CHRISTOUGH +DANNY D. +HYDE +FABI FEUER",
+        "date": "2015-04-18",
+        "show": "23:00",
+        "doors": "23:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Party"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=42",
+            "captureHash": "0c685bbbf813543c065b5f950f88fa9ef54db947cb39a513f10e1f75f0fa14b2",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2015-04-18",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "BI NUU",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/52f028a7d05bdb4c60479d2d3b4897d744f7f491808e624b1011250438d53af4",
+        "bytes": 21791,
+        "sha256": "52f028a7d05bdb4c60479d2d3b4897d744f7f491808e624b1011250438d53af4",
+        "originalCapturedAt": "2026-11-09T15:30:55.633Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2015-04-24-desertfest-2015-ausverkauft-sold-out",
+        "title": "DESERTFEST 2015 AUSVERKAUFT/SOLD OUT",
+        "subtitle": "BRANT BJORK + UFOMAMMUT + ACID KING + CONAN + BRUTUS + DIRTY FENCES + KAMCHATKA + HEAT + MOANING CITIES + TRAVELIN JACK",
+        "date": "2015-04-24",
+        "show": "14:00",
+        "doors": "13:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Festival"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=42",
+            "captureHash": "0c685bbbf813543c065b5f950f88fa9ef54db947cb39a513f10e1f75f0fa14b2",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2015-04-24",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/c4c288ed7f126eb49cb5f3da678501390ab6b287bea20324295320814a3784fa",
+        "bytes": 20943,
+        "sha256": "c4c288ed7f126eb49cb5f3da678501390ab6b287bea20324295320814a3784fa",
+        "originalCapturedAt": "2026-11-09T15:30:56.695Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2015-04-25-desertfest-2015-ausverkauft-sold-out",
+        "title": "DESERTFEST 2015 AUSVERKAUFT/SOLD OUT",
+        "subtitle": "RED FANG + THE ATOMIC BITCHWAX + MY SLEEPING KARMA + TONER LOW + MOUNTAINWITCH + DOPETHRONE + BUSHFIRE + MOTHER ENGINE + CIGALE + THE SUN AND THE WOLF + TAU",
+        "date": "2015-04-25",
+        "show": "14:00",
+        "doors": "13:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Festival"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=42",
+            "captureHash": "0c685bbbf813543c065b5f950f88fa9ef54db947cb39a513f10e1f75f0fa14b2",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2015-04-25",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/25fbf39fddf06812987b53b57b7e779ffbaee4897f3367ce7dfb9fa6da5e38fe",
+        "bytes": 20999,
+        "sha256": "25fbf39fddf06812987b53b57b7e779ffbaee4897f3367ce7dfb9fa6da5e38fe",
+        "originalCapturedAt": "2026-11-09T15:30:57.767Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2015-01-12-royal-blood---sold-out-",
+        "title": "ROYAL BLOOD - SOLD OUT!",
+        "subtitle": "+ MINI MANSIONS AUFGRUND DER GROßEN NACHFRAGE VERLEGT VOM POSTBAHNHOF INS ASTRA KULTURHAUS!",
+        "date": "2015-01-12",
+        "show": "21:00",
+        "doors": "20:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=40",
+            "captureHash": "5e864156d05a4f114e9486bea3ff659ea80d210cde556a62b100d808bcd04918",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2015-01-12",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/ef327f43b5822b12253cc9e9ce824660def32116dfb77a65c036f345ef2ae81c",
+        "bytes": 23330,
+        "sha256": "ef327f43b5822b12253cc9e9ce824660def32116dfb77a65c036f345ef2ae81c",
+        "originalCapturedAt": "2026-11-09T15:30:58.763Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2013-02-17--s-tv-noir---8--enno-bunger---me-and-my-drummer-s-",
+        "title": "TV NOIR #8 ENNO BUNGER & ME AND MY DRUMMER",
+        "subtitle": "VERSCHOBEN AUF DEN 1. MÄRZ! AUSVERKAUFT // SOLD OUT!",
+        "date": "2013-02-17",
+        "show": "21:00",
+        "doors": "20:00",
+        "status": null,
+        "statusText": null,
+        "labels": [],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=25",
+            "captureHash": "4e7e0048c2b02d4107c699a30494a88fb565c73d606a998cc5b84076fc4539ae",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2013-02-17",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/8cfc279f1d4279d106c824a46e678f041ec658810e03de091ea90c0a269b4375",
+        "bytes": 21551,
+        "sha256": "8cfc279f1d4279d106c824a46e678f041ec658810e03de091ea90c0a269b4375",
+        "originalCapturedAt": "2026-11-09T15:30:59.792Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2013-03-01-tv-noir--8--enno-bunger---me-and-my-drummer",
+        "title": "TV NOIR #8 ENNO BUNGER & ME AND MY DRUMMER",
+        "subtitle": "VERSCHOBEN AUF DEN 1. MÄRZ! AUSVERKAUFT // SOLD OUT!",
+        "date": "2013-03-01",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=25",
+            "captureHash": "4e7e0048c2b02d4107c699a30494a88fb565c73d606a998cc5b84076fc4539ae",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2013-03-01",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/70a2640430d49abe8389a59c682977748fa97cb322c8df69755a0dbd483ef93e",
+        "bytes": 21940,
+        "sha256": "70a2640430d49abe8389a59c682977748fa97cb322c8df69755a0dbd483ef93e",
+        "originalCapturedAt": "2026-11-09T15:31:00.827Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2017-02-10-tycho",
+        "title": "TYCHO",
+        "subtitle": "VOM 10.02.2017 auf 07.03.2017 VERSCHOBEN! TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2017-03-07",
+        "show": "21:00",
+        "doors": "20:00",
+        "status": "date_change",
+        "statusText": "Verschoben",
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=61",
+            "captureHash": "836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2017-03-07",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/6ba6bfbed039792fd5aa10ec85b41761aaf880153a9c62fe09efd1a28a60a62c",
+        "bytes": 23926,
+        "sha256": "6ba6bfbed039792fd5aa10ec85b41761aaf880153a9c62fe09efd1a28a60a62c",
+        "originalCapturedAt": "2026-11-09T15:31:01.962Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2013-04-19-der-w",
+        "title": "DER W",
+        "subtitle": "+ TOXPACK, BOYKOTT Tickets vom 30.11.2012 gelten für den 19.04.2013 Tickets vom 01.12.2012 gelten für den 20.04.2013",
+        "date": "2013-04-19",
+        "show": "20:00",
+        "doors": "18:30",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=26",
+            "captureHash": "662cc11e52ceb8c52895f03fccfefeedf3f0a0963ae7ebae41c932b5f00c851d",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2013-04-19",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/c0267639314acf5c5c7c32776125770fae9aa4a083d51bf9b4259aea5e2afdd6",
+        "bytes": 18835,
+        "sha256": "c0267639314acf5c5c7c32776125770fae9aa4a083d51bf9b4259aea5e2afdd6",
+        "originalCapturedAt": "2026-11-09T15:31:03.001Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2013-04-20-der-w",
+        "title": "DER W",
+        "subtitle": "+ TOXPACK AUSVERKAUFT! Tickets vom 30.11.2012 gelten für den 19.04.2013 Tickets vom 01.12.2012 gelten für den 20.04.2013",
+        "date": "2013-04-20",
+        "show": "19:30",
+        "doors": "18:30",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=26",
+            "captureHash": "662cc11e52ceb8c52895f03fccfefeedf3f0a0963ae7ebae41c932b5f00c851d",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2013-04-20",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/242b06c6054a0275bb822cce64332f1ad124609212528ad3631b509d070af1ee",
+        "bytes": 18642,
+        "sha256": "242b06c6054a0275bb822cce64332f1ad124609212528ad3631b509d070af1ee",
+        "originalCapturedAt": "2026-11-09T15:31:04.119Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2015-02-05-herzog",
+        "title": "HERZOG",
+        "subtitle": "NACHHOLTERMIN (27.11.14) + HOCHVERLEGTER ZUSATZTERMIN AUS DEM BI NUU (05.02.15) BEREITS GEKAUFTE KARTEN BEHALTEN IHRE GÜLTIGKEIT",
+        "date": "2015-02-05",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=40",
+            "captureHash": "5e864156d05a4f114e9486bea3ff659ea80d210cde556a62b100d808bcd04918",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2015-02-05",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": null,
+        "unknownLocation": true,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/6e89d3aefc353940c49055fccb37ff384a6b93070f708734a9ef9a8fe449995a",
+        "bytes": 19688,
+        "sha256": "6e89d3aefc353940c49055fccb37ff384a6b93070f708734a9ef9a8fe449995a",
+        "originalCapturedAt": "2026-11-09T15:31:05.244Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2013-05-12-sdp",
+        "title": "SDP",
+        "subtitle": "NACHHOLTERMIN! Alle gekauften Tickets behalten ihre Gültigkeit!",
+        "date": "2013-05-12",
+        "show": "20:30",
+        "doors": "19:30",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=27",
+            "captureHash": "64af51016cf926ce51ef26fe90d327e62734042c530573f51c205fea7ef558fd",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2013-05-12",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/60a8dd246f588c2fd4702a120bdf59b39b7aa5d6a632fd8839c37e2cd623363a",
+        "bytes": 21134,
+        "sha256": "60a8dd246f588c2fd4702a120bdf59b39b7aa5d6a632fd8839c37e2cd623363a",
+        "originalCapturedAt": "2026-11-09T15:31:06.316Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2017-03-13-austra",
+        "title": "AUSTRA",
+        "subtitle": "NACHHOLTERMIN!",
+        "date": "2017-03-13",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=61",
+            "captureHash": "836c8097cadd9e1bffee701d8085cca16d128a5d7a0bee5c6b0274a1aebe76ff",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2017-03-13",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/5fc5e137170d2fd05dd7c2ffaab7e9a2d18bef0ba463f32c81346dbedef225b8",
+        "bytes": 21126,
+        "sha256": "5fc5e137170d2fd05dd7c2ffaab7e9a2d18bef0ba463f32c81346dbedef225b8",
+        "originalCapturedAt": "2026-11-09T15:31:07.398Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2014-01-29-stromae",
+        "title": "STROMAE",
+        "subtitle": "VERSCHOBEN AUF DEN 18.02.14!",
+        "date": "2014-01-29",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=32",
+            "captureHash": "8955270e5094839aa61c389e2c8c795d361fe51d6625e1ea5346e8aa7ba7e34f",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2014-01-29",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/9f1db0d088f5bc42e85febfc1d86d9e955f52a7af08243a3ae885921f11d1cf2",
+        "bytes": 20229,
+        "sha256": "9f1db0d088f5bc42e85febfc1d86d9e955f52a7af08243a3ae885921f11d1cf2",
+        "originalCapturedAt": "2026-11-09T15:31:08.438Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2020-05-09-punk---disorderly-festival-2020",
+        "title": "PUNK & DISORDERLY FESTIVAL 2020",
+        "subtitle": "Live: NO-HEADS, LOWER CLASS BRATS, ARCH RIVALS, UXB, BULL BRIGADE, BISHOPS GREEN & COCK SPARRER DAY 2 VERSCHOBEN AUF DEN 21. - 23.05.21. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT ODER KÖNNEN BEI DEN JEWEILIGEN VVK-STELLEN ZURÜCKGEGEBEN WERDEN!",
+        "date": "2020-05-09",
+        "show": "18:45",
+        "doors": "18:00",
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Festival"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=92",
+            "captureHash": "9e044602e923b5902e9a7f44729dae94043f5896cce2fab333bc582cfa5a7671",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2020-05-09",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/8375c390e475fc263522ccff2a4131d5db63df162976415f142c7fb92f7fa659",
+        "bytes": 22551,
+        "sha256": "8375c390e475fc263522ccff2a4131d5db63df162976415f142c7fb92f7fa659",
+        "originalCapturedAt": "2026-11-09T15:31:09.513Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2020-05-22-punk---disorderly-festival-2021",
+        "title": "PUNK & DISORDERLY FESTIVAL 2021",
+        "subtitle": "DAY 2",
+        "date": "2021-05-22",
+        "show": "18:30",
+        "doors": "18:00",
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Festival"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=96",
+            "captureHash": "a057a40c6b02eedff694b8d4c19179970f4d232e8b251b8382eb78cd0f2fac92",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2021-05-22",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "postponed",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/29164c4711d0aa9e340c3a388470ef50b398e940824fb0f06a8522cea133889f",
+        "bytes": 21977,
+        "sha256": "29164c4711d0aa9e340c3a388470ef50b398e940824fb0f06a8522cea133889f",
+        "originalCapturedAt": "2026-11-09T15:31:10.671Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2022-06-10-shacke-one---achim-funk",
+        "title": "SHACKE ONE & ACHIM FUNK",
+        "subtitle": "VERSCHOBEN AUF DEN 29. UND 30.07.22. BEREITS GEKAUFTE TICKETS BEHHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2022-06-10",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=104",
+            "captureHash": "e49ee6f1a7c2c9b660624a7ad4e3e0ebf5eeb72550f880782be7bcebee2d0a15",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2022-06-10",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/6f3625739235860805c604b5256820ff0bc763da81675a7c0305558f64e9e659",
+        "bytes": 20890,
+        "sha256": "6f3625739235860805c604b5256820ff0bc763da81675a7c0305558f64e9e659",
+        "originalCapturedAt": "2026-11-09T15:31:11.798Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2021-12-05-femi-kuti",
+        "title": "FEMI KUTI & THE POSITIVE FORCE",
+        "subtitle": "VERSCHOBEN AUF 2022. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2021-12-05",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=101",
+            "captureHash": "eb34499721e664a0ba8991b480e360c12ecdbcdfd62d3dba49ad9575f5ef7e63",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2021-12-05",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "postponed",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/16543511532a752aebcb1cb82835b57b4321bb59c3f2df48c0529b0c91905d87",
+        "bytes": 24510,
+        "sha256": "16543511532a752aebcb1cb82835b57b4321bb59c3f2df48c0529b0c91905d87",
+        "originalCapturedAt": "2026-11-09T15:31:12.846Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2026-10-02-loreen",
+        "title": "LOREEN",
+        "subtitle": "„The Wildfire Tour\" VERSCHOBEN (FRÜHLING 2027). BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2026-10-02",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=141",
+            "captureHash": "95c5eba6969652809a6beb82a534e31a50bdbdfe2f56ed08a44e82c1769884f3",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2026-10-02",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "postponed",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/d1e19542be42e266cb90f34671f5e49ffba70af01a97038c367826fbae931cfc",
+        "bytes": 24621,
+        "sha256": "d1e19542be42e266cb90f34671f5e49ffba70af01a97038c367826fbae931cfc",
+        "originalCapturedAt": "2026-11-09T15:31:13.879Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2020-03-24-anathema",
+        "title": "ANATHEMA",
+        "subtitle": "„We're Here Because We're Here 10th Anniversary Tour\" VERSCHOBEN (TERMIN UNKLAR). BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT ODER KÖNNEN BEI DEN JEWEILIGEN VVK-STELLEN ZURÜCKGEGEBEN WERDEN!",
+        "date": "2020-03-24",
+        "show": "18:30",
+        "doors": "18:00",
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=91",
+            "captureHash": "19b787f5fcc604e0066656415bd434cdccaa290234c55a0bc472a0cd28ef7f72",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2020-03-24",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "postponed",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/7d01663780d5c3885b40a6fa6b4f434e90f30bc58b2181d85d1e7d925ffd8e2d",
+        "bytes": 24055,
+        "sha256": "7d01663780d5c3885b40a6fa6b4f434e90f30bc58b2181d85d1e7d925ffd8e2d",
+        "originalCapturedAt": "2026-11-09T15:31:14.971Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2020-07-04-great-rammstein-aftershow-party",
+        "title": "GREAT RAMMSTEIN AFTERSHOW PARTY",
+        "subtitle": "",
+        "date": "2020-07-04",
+        "show": "23:00",
+        "doors": null,
+        "status": "date_change",
+        "statusText": "postponed",
+        "labels": [
+          "Party"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=93",
+            "captureHash": "b42363efbf66b4bf5491d887c384cf8a607600a263754953b1064c6e517d5d3e",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2020-07-04",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "postponed",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/2ed259a6305ef57ffed9934c1c3a033976bc19a97b4aac12bdc16e5e2ffcdc3e",
+        "bytes": 19378,
+        "sha256": "2ed259a6305ef57ffed9934c1c3a033976bc19a97b4aac12bdc16e5e2ffcdc3e",
+        "originalCapturedAt": "2026-11-09T15:31:16.003Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2020-04-23-brian-fallon---the-howling-weather",
+        "title": "BRIAN FALLON & THE HOWLING WEATHER",
+        "subtitle": "„European Tour 2020\" VERLEGT UND VERSCHOBEN AUF DEN 27.04. INS HUXLEYS. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2020-04-23",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=92",
+            "captureHash": "9e044602e923b5902e9a7f44729dae94043f5896cce2fab333bc582cfa5a7671",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2020-04-23",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "HUXLEYS",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/2677cc1215eb307510c663f79291d2a4650763bd06f242dae7b597ca894637f1",
+        "bytes": 23477,
+        "sha256": "2677cc1215eb307510c663f79291d2a4650763bd06f242dae7b597ca894637f1",
+        "originalCapturedAt": "2026-11-09T15:31:17.143Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2024-10-24-symba",
+        "title": "SYMBA",
+        "subtitle": "VERLEGT UND VERSCHOBEN AUF DEN 17.04.2025 INS METROPOL. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2024-10-24",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=124",
+            "captureHash": "095baace30a828fca2f75900fecab240e2761a63a91cd98e588a60387cf3ea9c",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2024-10-24",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "METROPOL",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f97b736ba6d0b2b217dacf487962be2f5f6843d5ce6d7c564b9fb983ba714b54",
+        "bytes": 22941,
+        "sha256": "f97b736ba6d0b2b217dacf487962be2f5f6843d5ce6d7c564b9fb983ba714b54",
+        "originalCapturedAt": "2026-11-09T15:31:18.252Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2026-08-29-ski-aggu",
+        "title": "SKI AGGU",
+        "subtitle": "Releaseshow VERSCHOBEN UND VERLEGT AUF DEN 26.10. IN DIE COLUMBIAHALLE. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT.",
+        "date": "2026-08-29",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=141",
+            "captureHash": "95c5eba6969652809a6beb82a534e31a50bdbdfe2f56ed08a44e82c1769884f3",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2026-08-29",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "COLUMBIAHALLE",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/d83474ad6e948526aece48b6cda8dc4ff651b8332f33fa5fbcb17d799ccd9f06",
+        "bytes": 21110,
+        "sha256": "d83474ad6e948526aece48b6cda8dc4ff651b8332f33fa5fbcb17d799ccd9f06",
+        "originalCapturedAt": "2026-11-09T15:31:19.256Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2014-03-18-left-boy",
+        "title": "LEFT BOY",
+        "subtitle": "TOUR AUF MÄRZ 2014 VERSCHOBEN VOM C-HALLE INS ASTRA KULTURHAUS VERLEGT",
+        "date": "2014-03-18",
+        "show": "20:00",
+        "doors": "18:30",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=33",
+            "captureHash": "b4d31f3bb455716a792e4c60a1695732a1ff6c7056d6842270abc390277b68a2",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2014-03-18",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/8578698d4bc30dafdc91168a41d87c3feb38c4a4a1f74695db88e6414a92a71d",
+        "bytes": 22021,
+        "sha256": "8578698d4bc30dafdc91168a41d87c3feb38c4a4a1f74695db88e6414a92a71d",
+        "originalCapturedAt": "2026-11-09T15:31:20.295Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2014-10-09-first-aid-kit",
+        "title": "FIRST AID KIT",
+        "subtitle": "VOM HEIMATHAFEN NEUKÖLLN AM 07. OKTOBER INS ASTRA AM 09. OKTOBER VERSCHOBEN",
+        "date": "2014-10-09",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Konzert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=37",
+            "captureHash": "f6bd0c028eef86541fc305c7ccc78f9bdd687a42c38a3e99e225162eb991e1e4",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2014-10-09",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/489cb58913729b49f91b4dbb908be3bebdb320c2b0f4d78cd190bb2342887f44",
+        "bytes": 22596,
+        "sha256": "489cb58913729b49f91b4dbb908be3bebdb320c2b0f4d78cd190bb2342887f44",
+        "originalCapturedAt": "2026-11-09T15:31:21.331Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2013-12-16-tosca",
+        "title": "TOSCA",
+        "subtitle": "VERSCHOBEN/VERLEGT: 21.02.2014 HEIMATHAFEN NEUKÖLLN",
+        "date": "2013-12-16",
+        "show": "20:00",
+        "doors": null,
+        "status": null,
+        "statusText": null,
+        "labels": [],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=31",
+            "captureHash": "0587813fc3ee1f0d8b9a49460e3f4fa71f3ab4d2c997617058161b14db623bbc",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2013-12-16",
+      "announcement": null,
+      "expected": {
+        "kind": "notice",
+        "lifecycle": "rescheduled",
+        "availability": "unknown",
+        "currentLocationLabel": "HEIMATHAFEN NEUKÖLLN",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/007d54e76fd809edcfa03a723cb6763f83153d57c1f892bbb393fe9b590bad13",
+        "bytes": 19397,
+        "sha256": "007d54e76fd809edcfa03a723cb6763f83153d57c1f892bbb393fe9b590bad13",
+        "originalCapturedAt": "2026-11-09T15:31:22.338Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2015-03-07-buzzcocks",
+        "title": "BUZZCOCKS",
+        "subtitle": "+ CYANIDE PILLS + DJ IGGY NOP AUS DEM BI NUU INS ASTRA VERLEGT! +++ OFFICIAL AFTERSHOW PARTY @ BI NUU (KREUZBERG) +++",
+        "date": "2015-03-07",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=41",
+            "captureHash": "e7a7c9e191e967b209ae2fa4d32d9dd931b11c9b2b4a5914d13cd943086afff6",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2015-03-07",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/3c363f883c99ea0780a1f9c4a8f21dc9d35894c8b50acb4b2e65e1054e45ba04",
+        "bytes": 23943,
+        "sha256": "3c363f883c99ea0780a1f9c4a8f21dc9d35894c8b50acb4b2e65e1054e45ba04",
+        "originalCapturedAt": "2026-11-09T15:31:23.574Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2022-04-29-badm-mzjay-",
+        "title": "BADMÓMZJAY",
+        "subtitle": "„Tour nicht so 2022\" VERLEGT IN DIE COLUMBIAHALLE. BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!",
+        "date": "2022-04-29",
+        "show": "19:45",
+        "doors": "18:30",
+        "status": "relocation",
+        "statusText": "new venue",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=103",
+            "captureHash": "d815cc752ead61313e6c93bbace5f637c623faa976509fd252ba1d1dbf6bff44",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2022-04-29",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "COLUMBIAHALLE",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/bb496ad9d7a7087e14985c9e200eaeb3b0e310360ae2b8f3c7093bf5e6a95b12",
+        "bytes": 23873,
+        "sha256": "bb496ad9d7a7087e14985c9e200eaeb3b0e310360ae2b8f3c7093bf5e6a95b12",
+        "originalCapturedAt": "2026-11-09T15:31:24.609Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2022-06-02--oho-bani",
+        "title": "$OHO BANI",
+        "subtitle": "„$oho und nicht anders Tour 2022\" DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!",
+        "date": "2022-06-02",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=104",
+            "captureHash": "e49ee6f1a7c2c9b660624a7ad4e3e0ebf5eeb72550f880782be7bcebee2d0a15",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2022-06-02",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/2691761b13cbc782895acc4395914b7a2359f347ab938b25cb4719242caa350b",
+        "bytes": 21907,
+        "sha256": "2691761b13cbc782895acc4395914b7a2359f347ab938b25cb4719242caa350b",
+        "originalCapturedAt": "2026-11-09T15:31:25.669Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2025-03-14-ritter-lean-",
+        "title": "Ritter Lean",
+        "subtitle": "„STELL DIR VOR DU WARST NICHT DA“ Tour 2025 + Support: XAVER DAS KONZERT IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!",
+        "date": "2025-03-14",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=128",
+            "captureHash": "8aa70e544b06aa835e1e5e61c1859528b74909133b25315093a489b674623557",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2025-03-14",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/bdd88d6d16955b58c729e6aeab935b64b2b4c753ab587a501e0dfaa45a907088",
+        "bytes": 23452,
+        "sha256": "bdd88d6d16955b58c729e6aeab935b64b2b4c753ab587a501e0dfaa45a907088",
+        "originalCapturedAt": "2026-11-09T15:31:26.706Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2018-02-07-sofi-tukker",
+        "title": "SOFI TUKKER",
+        "subtitle": "Das Konzert von Sofi Tukker am 07.02. wird vom Festsaal Kreuzberg ins Astra hochverlegt. Sämtliche bereits gekaufte Karten behalten ihre Gültigkeit.",
+        "date": "2018-02-07",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": "sold_out",
+        "statusText": "sold out",
+        "labels": [
+          "Concert"
+        ],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=71",
+            "captureHash": "d122245b01cca0357f41a091f29ebb9095ae698a3fcf9bfb8314f57a881a6cbf",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2018-02-07",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "sold_out",
+        "currentLocationLabel": "Astra Kulturhaus",
+        "unknownLocation": false,
+        "noPriorAstra": true
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f592e34c5de7c6aac3253880a2090a621f0ef0d16246bd974f66e758f48b8f9b",
+        "bytes": 22225,
+        "sha256": "f592e34c5de7c6aac3253880a2090a621f0ef0d16246bd974f66e758f48b8f9b",
+        "originalCapturedAt": "2026-11-09T15:31:27.717Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    },
+    {
+      "card": {
+        "url": "https://www.astra-berlin.de/events/2015-04-15-gentleman-",
+        "title": "GENTLEMAN",
+        "subtitle": "MTV UNPLUGGED 2015 VERLEGT IN DIE COLUMBIAHALLE! BEREITS GEKAUFTE TICKETS BEHALTEN HRE GÜLTIGKEIT!",
+        "date": "2015-04-15",
+        "show": "20:00",
+        "doors": "19:00",
+        "status": null,
+        "statusText": null,
+        "labels": [],
+        "evidence": [
+          {
+            "sourceId": "source:astra-kulturhaus-programme",
+            "runId": "run:astra-capture-1794220351315",
+            "url": "https://www.astra-berlin.de/events?page=42",
+            "captureHash": "0c685bbbf813543c065b5f950f88fa9ef54db947cb39a513f10e1f75f0fa14b2",
+            "locator": "selected-programme-fields",
+            "excerpt": null
+          }
+        ],
+        "sortingConflict": null
+      },
+      "independentDate": "2015-04-15",
+      "announcement": null,
+      "expected": {
+        "kind": "performance",
+        "lifecycle": "unknown",
+        "availability": "unknown",
+        "currentLocationLabel": "COLUMBIAHALLE",
+        "unknownLocation": false,
+        "noPriorAstra": false
+      },
+      "originalBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/21acab38e77561e5ff9b22c390631c9851bdfa226d20d5cd85a0959ad08aad29",
+        "bytes": 22205,
+        "sha256": "21acab38e77561e5ff9b22c390631c9851bdfa226d20d5cd85a0959ad08aad29",
+        "originalCapturedAt": "2026-11-09T15:31:28.795Z"
+      },
+      "sourceBoundary": "Exact captured header/card fields and bounded own-notice text; whole original bytes verified separately, development adjudication not held-out quality"
+    }
+  ]
+}

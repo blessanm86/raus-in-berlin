@@ -1,0 +1,50 @@
+name: Dash0 assets
+
+on:
+  push:
+    branches: [main]
+    paths: ['ops/dash0/**', '.github/workflows/dash0-assets.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dash0-assets
+
+jobs:
+  apply:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: dash0hq/dash0-cli/.github/actions/setup@b6aebfb2bc65cfe5f23eabe3880eafc69fea663b # v1.25.0
+        with:
+          version: '1.25.0'
+          cache: 'false'
+      - name: Read the Dash0 dataset
+        id: dataset
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/dash0
+          required: DASH0_DATASET
+      - name: Read Dash0 asset management configuration
+        id: assets
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/dash0/assets
+          required: DASH0_MANAGEMENT_API_TOKEN DASH0_MANAGEMENT_API_URL DASH0_NOTIFICATION_EMAIL
+      - name: Apply only repository-managed assets
+        env:
+          DASH0_AUTH_TOKEN: ${{ fromJSON(steps.assets.outputs.values || '{}').DASH0_MANAGEMENT_API_TOKEN }}
+          DASH0_API_URL: ${{ fromJSON(steps.assets.outputs.values || '{}').DASH0_MANAGEMENT_API_URL }}
+          DASH0_DATASET: ${{ fromJSON(steps.dataset.outputs.values || '{}').DASH0_DATASET }}
+          DASH0_NOTIFICATION_EMAIL: ${{ fromJSON(steps.assets.outputs.values || '{}').DASH0_NOTIFICATION_EMAIL }}
+        run: bash ops/dash0/apply.sh --apply

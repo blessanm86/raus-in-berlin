@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["heimathafen-neukoelln"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/heimathafen-neukoelln/adapter.ts",
+          "sourceHash": "a7176ed9b65c3a85d6a8030c1065ac6bee83f7a21b2ec7fb28d6e64de7df6aa6"
+        },
+        {
+          "path": "apps/event-collector/src/venues/heimathafen-neukoelln/normalize.ts",
+          "sourceHash": "9e8fa077a4a9e2814add659845d392f45e09acc896ce4548cb2b47f8837179f5"
+        }
+      ],
+      "replayTest": "tests/heimathafen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/heimathafen-audit/unknown-badge.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["heimathafen-neukoelln"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/heimathafen-neukoelln/adapter.ts",
+          "sourceHash": "495b30e7206c30486e4e1841c1d12f352856b7fd637a553cfc9a4934539eb483"
+        },
+        {
+          "path": "apps/event-collector/src/venues/heimathafen-neukoelln/normalize.ts",
+          "sourceHash": "8e3c054b2b7321245eeaf878c5eb02798597f3a0825ae5d1f5a7242d21cb4062"
+        }
+      ],
+      "replayTest": "tests/heimathafen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/heimathafen-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["heimathafen-neukoelln"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/heimathafen-neukoelln/adapter.ts",
+          "sourceHash": "6e4e54a29bb8bf4069ead16b300c380bccfda688f5ce349cfbd86ffbce6a864c"
+        },
+        {
+          "path": "apps/event-collector/src/venues/heimathafen-neukoelln/normalize.ts",
+          "sourceHash": "9dd9d48719e0f7049118619ecc7075b1f6eafff6c269ca0901848af8bd6210c4"
+        }
+      ],
+      "replayTest": "tests/heimathafen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/heimathafen-audit/required-field-gaps.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["heimathafen-neukoelln"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/heimathafen-neukoelln/normalize.ts",
+          "sourceHash": "62da5a2c9afe57fb455bd244617e1fdb86d186d5f934a453ac9ce024d7ace664"
+        }
+      ],
+      "replayTest": "tests/heimathafen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/heimathafen-audit/required-field-gaps.json"
+    }
+  ]
+}

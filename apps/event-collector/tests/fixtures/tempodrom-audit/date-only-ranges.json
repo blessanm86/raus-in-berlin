@@ -1,0 +1,36 @@
+{
+  "kind": "source-derived date-only schedule projection for snapshot regression; not adapter/quality acceptance",
+  "sourceContract": "agent-research/provider-audits/tempodrom-2026-10-30.md",
+  "captureScope": "Five staged non-atomic batches; no new live health refresh during later verification",
+  "sourceClock": "2026-10-30T07:47:25.412971+00:00",
+  "records": [
+    {
+      "name": "Snooker",
+      "url": "https://www.tempodrom.de/event/snooker_2027-01-25_2027-01-31_00/",
+      "detailBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/tempodrom-2026-10-30/details/054.body",
+        "bytes": 323289,
+        "sha256": "db18ecf73ad6c6304e6cd8642ccf9447e6f50dd051275b74a568c711ae1e9e23"
+      },
+      "startDate": "2027-01-25",
+      "endDate": "2027-01-31",
+      "doorTime": null,
+      "visibleRange": "© Dragonstars Eventmanagement Snooker German Masters 2027 25. Jan. 2027 bis 31. Jan. 2027 iCalendar Outlook Google Kalender Abonnieren Ort Große Arena Preis 43,11 € - 167,30 €",
+      "room": "Große Arena"
+    },
+    {
+      "name": "Berlin Salsacongress 2027",
+      "url": "https://www.tempodrom.de/event/berlin_salsacongress_2027_2027-08-27_2027-08-29_00/",
+      "detailBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/tempodrom-2026-10-30/details/129.body",
+        "bytes": 322977,
+        "sha256": "f3523e82a24293554060a2f80d6eedd5db049d026e939d463f4c83170a3bd9cd"
+      },
+      "startDate": "2027-08-27",
+      "endDate": "2027-08-29",
+      "doorTime": null,
+      "visibleRange": "© Franco Sparfeld Berlin Salsacongress 2027 Jungle Reloaded Edition 27. Aug. 2027 bis 29. Aug. 2027 iCalendar Outlook Google Kalender Abonnieren Ort Große Arena",
+      "room": "Große Arena"
+    }
+  ]
+}

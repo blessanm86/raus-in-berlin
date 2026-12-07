@@ -1,0 +1,118 @@
+{
+  "kind": "exact-original-subtrees-description-not-complete-graph",
+  "ticket": "BLE-163",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793390228523/graph.json",
+    "bytes": 34535,
+    "sha256": "16281c0135ed54d22d684dd5110c90e888243a026a2198ce3295dbc4b3e03ac3"
+  },
+  "captureStartedAt": "2026-10-30T19:57:08.523Z",
+  "captureFinishedAt": "2026-10-30T19:57:14.993Z",
+  "originalDetail": {
+    "url": "https://www.astra-berlin.de/events/2026-11-18-30th-birthday-celebration---lil-peep",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/0119a3b8a14f24984c32b843c8952593174e0fcdc814a584adf16423bbbda1c3",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390228523/962d0e7c-a9a2-4d26-be09-232a45179abf.json",
+    "sha256": "0119a3b8a14f24984c32b843c8952593174e0fcdc814a584adf16423bbbda1c3",
+    "bytes": 19815,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-30T19:57:14.990Z",
+    "originalCapturedAt": "2026-10-30T19:57:14.988Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793390228523/wire-00006.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/0119a3b8a14f24984c32b843c8952593174e0fcdc814a584adf16423bbbda1c3",
+      "bytes": 19815,
+      "sha256": "0119a3b8a14f24984c32b843c8952593174e0fcdc814a584adf16423bbbda1c3"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390228523/962d0e7c-a9a2-4d26-be09-232a45179abf.json",
+      "bytes": 583,
+      "sha256": "cd3a41c793df6029a04a16416dbfdbdf060bda493400b2423d80cab5c99ac443"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793390228523/wire-00006.json",
+      "bytes": 14109,
+      "sha256": "8a9d24302f1fe5950a32b9899ff8b0874c4a8388749989c645dbf0a9cd18c91b"
+    }
+  },
+  "originalHome": {
+    "url": "https://www.astra-berlin.de/",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390228523/2226a05c-3d6b-4728-ba61-131e2670b91f.json",
+    "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "bytes": 82054,
+    "delivery": "verified-saved-original",
+    "deliveredAt": "2026-10-30T19:57:08.555Z",
+    "originalCapturedAt": "2026-10-30T01:40:25.305Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+      "bytes": 82054,
+      "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390228523/2226a05c-3d6b-4728-ba61-131e2670b91f.json",
+      "bytes": 475,
+      "sha256": "a9521fb327d111ec2b8401cfd1af721b505241ab0b54810443ee5677e749476a"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+      "bytes": 13840,
+      "sha256": "2846e32b29e29cd047834039c75d60fd6a67fc01bdc0f9ff5b50eec0d3a3272e"
+    }
+  },
+  "card": {
+    "role": "home-card",
+    "html": "<article class=\"event event--6 event--has-status  event--preview\" data-realdate=\"2026-11-18 19:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__status\">sold out</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">18.11.26</div><div class=\"event__date event__date--short\">18.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-18-30th-birthday-celebration---lil-peep\">30th BIRTHDAY CELEBRATION – LIL PEEP</a></h1><div class=\"event__subtitle\">DIE SHOW IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!</div></div></article>",
+    "sha256": "655aa2626a022b5390cdd5b40324622836df2e389084e9a86b5ba02d8dcd3a68",
+    "startUTF16": 26627,
+    "endUTF16": 27901
+  },
+  "fragments": [
+    {
+      "role": "structured",
+      "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"30th BIRTHDAY CELEBRATION – LIL PEEP\",\n    \"startDate\" : \"2026-11-18T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-11-18-30th-birthday-celebration---lil-peep\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+      "sha256": "e7a0df997a24f40afaf24fbf796378bbfe3e7224bcd646231f3e61655913553a",
+      "startUTF16": 9987,
+      "endUTF16": 10481
+    },
+    {
+      "role": "header",
+      "html": "<header class=\"event event--10 event--has-status  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__status\">Ausverkauft</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Mi</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Mittwoch</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">18.11.26</div><div class=\"event__date event__date--short\">18.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Einlass</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Konzert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-18-30th-birthday-celebration---lil-peep\">30th BIRTHDAY CELEBRATION – LIL PEEP</a></h1><div class=\"event__subtitle\">DIE SHOW IST RESTLOS AUSVERKAUFT UND ES WIRD KEINE TICKETS AN DER ABENDKASSE GEBEN!</div></div><div class=\"event__right-col\"></div><div class=\"share\"><div class=\"share__label\">Teilen</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-11-18-30th-birthday-celebration---lil-peep\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-11-18-30th-birthday-celebration---lil-peep\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=30th BIRTHDAY CELEBRATION – LIL PEEP&amp;body=https://www.astra-berlin.de/events/2026-11-18-30th-birthday-celebration---lil-peep\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=30th BIRTHDAY CELEBRATION – LIL PEEP https://www.astra-berlin.de/events/2026-11-18-30th-birthday-celebration---lil-peep\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+      "sha256": "da62223fa491e4b62abb9d36fb98a25b12548c225e903c182f37c37071ee13c2",
+      "startUTF16": 11139,
+      "endUTF16": 14220
+    },
+    {
+      "role": "detail-description-layout",
+      "html": "<div class=\"detail detail--10\"><div class=\"detail__links\"></div><div class=\"detail__description\"><p>Celebrate Lil Peep's 30th birthday with an unforgettable night dedicated to his music and the community he inspired. Fans can expect a career-spanning set and a celebration of Gus's life, music, and legacy.</p></div></div>",
+      "sha256": "4c2704c36b43e86ed7cf4d3052c3f46c7d0f2ce2e90066013c8d5f37679652f7",
+      "startUTF16": 14975,
+      "endUTF16": 15297
+    },
+    {
+      "role": "purchase",
+      "html": "<div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://www.eventim.de/noapp/event/lil-peep-30th-birthday-celebration-astra-kulturhaus-22010568/\">eventim.de</a></div>",
+      "sha256": "60d2d3ce4640bf8622c3b178461b1bc98e0cd8e8515d044437bd05cd4f3773b9",
+      "startUTF16": 14751,
+      "endUTF16": 14955
+    },
+    {
+      "role": "navigation",
+      "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-17-swae-lee\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-19-anna-von-hausswolff\">Nächstes</a></div></div>",
+      "sha256": "58101709f17f8b19a0490c890143b8974b4bb0074288133d4f160547571fde89",
+      "startUTF16": 10482,
+      "endUTF16": 10975
+    },
+    {
+      "role": "navigation",
+      "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-17-swae-lee\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-19-anna-von-hausswolff\">Nächstes</a></div></div>",
+      "sha256": "58101709f17f8b19a0490c890143b8974b4bb0074288133d4f160547571fde89",
+      "startUTF16": 15736,
+      "endUTF16": 16229
+    }
+  ]
+}

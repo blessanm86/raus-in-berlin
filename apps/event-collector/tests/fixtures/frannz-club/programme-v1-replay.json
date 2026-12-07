@@ -1,0 +1,1047 @@
+{
+  "cases": [
+    {
+      "id": "filter-groups-and-date-shapes",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-filter-groups-and-date-shapes",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-05T13:52:28.420Z",
+        "previous": null,
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "<main id=\"main\"><article id=\"post-10146\" class=\" visible post-10146 events type-events status-publish format-standard hentry event_typ-party\" data-position=\"1\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Sa</span><span class=\"daydate\">05.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">radioeins präsentiert:</h4><h2 class=\"event-title\">Die Schöne Party</h2><h4 class=\"event-utitle\">Filmscreening & Schön tanzen auf drei Floors!</h4></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">21:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Ausschank, Biergarten, Club, Lounge, Salon</strong></span></div></div></article><article id=\"post-9975\" class=\" visible post-9975 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"2\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Mi</span><span class=\"daydate\">09.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Loft präsentiert:</h4><h2 class=\"event-title\">Georgia Cavallo -ins Lido verlegt-</h2><h4 class=\"event-utitle\">Obacht: das Konzert wird/wurde ins Lido verlegt. Bereits gekaufte Tickets behalten ihre Gültigkeit.</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10108\" class=\" visible post-10108 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"3\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10109\" class=\" visible post-10109 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"4\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Red RHYTHM &#8211; Swing Dance Night</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">20:30</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Lounge</strong></span></div></div></article><article id=\"post-10110\" class=\" post-10110 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"5\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">17.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10091\" class=\" post-10091 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"6\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">08.01.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Nino Katamadze</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">18:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">19:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10104\" class=\" post-10104 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"7\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">04.02.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Trinity präsentiert:</h4><h2 class=\"event-title\">Show Me The Body</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10030\" class=\" post-10030 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"8\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Di</span><span class=\"daydate\">16.03.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">New Berlin Konzerte präsentiert:</h4><h2 class=\"event-title\">THE DEVON ALLMAN BLUES SUMMIT</h2><h4 class=\"event-utitle\">European Tour 2026 // Featuring Jimmy Hall, Claudette King & Bernard Allison</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><div class=\"navigation\"><div class=\"next-posts\"></div><div class=\"prev-posts\"></div></div></main><!-- #main --><button id=\"loadmore\">mehr</button>",
+            "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": true,
+      "expectedDrop": 0,
+      "expectedSourceHash": "05bce7b66913bfd931035d4257098cf195773d2d5b4d3534b7edd98ab71b8e92"
+    },
+    {
+      "id": "late-tail-and-inbound-move",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-late-tail-and-inbound-move",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-05T13:52:28.420Z",
+        "previous": null,
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "<main id=\"main\"><article id=\"post-10111\" class=\" post-10111 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"1\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">17.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Red RHYTHM &#8211; Swing Dance Night</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">20:30</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Lounge</strong></span></div></div></article><article id=\"post-9654\" class=\"highlight  post-9654 events type-events status-publish format-standard hentry event_typ-highlight event_typ-konzert\" data-position=\"2\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">22.01.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Clan Of Xymox</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10040\" class=\" post-10040 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"3\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">11.02.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Loft präsentiert:</h4><h2 class=\"event-title\">NAFT</h2><h4 class=\"event-utitle\">Tour 2027</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10101\" class=\" post-10101 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"4\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Di</span><span class=\"daydate\">30.03.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Trinity präsentiert:</h4><h2 class=\"event-title\">Brooke Combe</h2><h4 class=\"event-utitle\">Die Show wird aus dem Mikropol in das Frannz verlegt!\n\nToo Late For Tears Tour</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-9988\" class=\" post-9988 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"5\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">08.10.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">New Berlin Konzerte präsentiert:</h4><h2 class=\"event-title\">D/TROIT</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10044\" class=\" post-10044 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"6\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">15.10.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Concert Concept präsentiert:</h4><h2 class=\"event-title\">Avec</h2><h4 class=\"event-utitle\">Acoustic Duo Tour</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10149\" class=\" post-10149 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"7\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Sa</span><span class=\"daydate\">13.11.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">BYTE.FM, BEDROOMDISCO , THEPICK , MUSIKBLOG & TRINITY präsentieren:\n\n&nbsp;</h4><h2 class=\"event-title\">Roller Derby</h2><h4 class=\"event-utitle\">LIVE 2027</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><div class=\"navigation\"><div class=\"next-posts\"></div><div class=\"prev-posts\"></div></div></main><!-- #main --><button id=\"loadmore\">mehr</button>",
+            "captureHash": "c9ea3efdc5287880316ed881bc7c1b06e84633b67e26ac3939add3d82b36fd13",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": true,
+      "expectedDrop": 0,
+      "expectedSourceHash": "59bce3d77ebc780ba6dee18d83e1da4b35a3c7090dd7250ca0895642f7388f12"
+    },
+    {
+      "id": "single-wrong-weekday",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-single-wrong-weekday",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-05T13:52:28.420Z",
+        "previous": null,
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "<main id=\"main\"><article id=\"post-10146\" class=\" visible post-10146 events type-events status-publish format-standard hentry event_typ-party\" data-position=\"1\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Sa</span><span class=\"daydate\">05.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">radioeins präsentiert:</h4><h2 class=\"event-title\">Die Schöne Party</h2><h4 class=\"event-utitle\">Filmscreening & Schön tanzen auf drei Floors!</h4></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">21:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Ausschank, Biergarten, Club, Lounge, Salon</strong></span></div></div></article><article id=\"post-9975\" class=\" visible post-9975 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"2\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Mi</span><span class=\"daydate\">09.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Loft präsentiert:</h4><h2 class=\"event-title\">Georgia Cavallo -ins Lido verlegt-</h2><h4 class=\"event-utitle\">Obacht: das Konzert wird/wurde ins Lido verlegt. Bereits gekaufte Tickets behalten ihre Gültigkeit.</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10108\" class=\" visible post-10108 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"3\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10109\" class=\" visible post-10109 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"4\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Red RHYTHM &#8211; Swing Dance Night</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">20:30</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Lounge</strong></span></div></div></article><article id=\"post-10110\" class=\" post-10110 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"5\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">17.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10091\" class=\" post-10091 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"6\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">08.01.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Nino Katamadze</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">18:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">19:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10104\" class=\" post-10104 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"7\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">04.02.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Trinity präsentiert:</h4><h2 class=\"event-title\">Show Me The Body</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10030\" class=\" post-10030 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"8\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Mo</span><span class=\"daydate\">16.03.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">New Berlin Konzerte präsentiert:</h4><h2 class=\"event-title\">THE DEVON ALLMAN BLUES SUMMIT</h2><h4 class=\"event-utitle\">European Tour 2026 // Featuring Jimmy Hall, Claudette King & Bernard Allison</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><div class=\"navigation\"><div class=\"next-posts\"></div><div class=\"prev-posts\"></div></div></main><!-- #main --><button id=\"loadmore\">mehr</button>",
+            "captureHash": "f2c3ac3bfb9444964f2a392e515a2eefbc80de132a2ad1abf31d605f5a61d1ff",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": true,
+      "expectedDrop": 1,
+      "expectedSourceHash": "18f4b185601666ad9b70f454f90cdb6e8bd67481de48f370e79251a1848bb856"
+    },
+    {
+      "id": "berlin-midnight",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-berlin-midnight",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-04T23:15:00.000Z",
+        "previous": null,
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "<main id=\"main\"><article id=\"post-10146\" class=\" visible post-10146 events type-events status-publish format-standard hentry event_typ-party\" data-position=\"1\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">04.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">radioeins präsentiert:</h4><h2 class=\"event-title\">Die Schöne Party</h2><h4 class=\"event-utitle\">Filmscreening & Schön tanzen auf drei Floors!</h4></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">21:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Ausschank, Biergarten, Club, Lounge, Salon</strong></span></div></div></article><article id=\"post-9975\" class=\" visible post-9975 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"2\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Mi</span><span class=\"daydate\">09.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Loft präsentiert:</h4><h2 class=\"event-title\">Georgia Cavallo -ins Lido verlegt-</h2><h4 class=\"event-utitle\">Obacht: das Konzert wird/wurde ins Lido verlegt. Bereits gekaufte Tickets behalten ihre Gültigkeit.</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10108\" class=\" visible post-10108 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"3\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10109\" class=\" visible post-10109 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"4\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Red RHYTHM &#8211; Swing Dance Night</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">20:30</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Lounge</strong></span></div></div></article><article id=\"post-10110\" class=\" post-10110 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"5\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">17.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10091\" class=\" post-10091 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"6\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">08.01.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Nino Katamadze</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">18:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">19:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10104\" class=\" post-10104 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"7\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">04.02.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Trinity präsentiert:</h4><h2 class=\"event-title\">Show Me The Body</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10030\" class=\" post-10030 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"8\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Di</span><span class=\"daydate\">16.03.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">New Berlin Konzerte präsentiert:</h4><h2 class=\"event-title\">THE DEVON ALLMAN BLUES SUMMIT</h2><h4 class=\"event-utitle\">European Tour 2026 // Featuring Jimmy Hall, Claudette King & Bernard Allison</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><div class=\"navigation\"><div class=\"next-posts\"></div><div class=\"prev-posts\"></div></div></main><!-- #main --><button id=\"loadmore\">mehr</button>",
+            "captureHash": "b5a8a1fc5ded221f7a3e29b051938b3f4078dd6a7effd9e2cc6595f0b5d0e41a",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": true,
+      "expectedDrop": 1,
+      "expectedSourceHash": "752343d998bb5f9d527bfa68ed55f57faa7aa889c14890a3d2fb0947468d8b9b"
+    },
+    {
+      "id": "missing-termination",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-missing-termination",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-05T13:52:28.420Z",
+        "previous": null,
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "<main id=\"main\"><article id=\"post-10146\" class=\" visible post-10146 events type-events status-publish format-standard hentry event_typ-party\" data-position=\"1\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Sa</span><span class=\"daydate\">05.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">radioeins präsentiert:</h4><h2 class=\"event-title\">Die Schöne Party</h2><h4 class=\"event-utitle\">Filmscreening & Schön tanzen auf drei Floors!</h4></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">21:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Ausschank, Biergarten, Club, Lounge, Salon</strong></span></div></div></article><article id=\"post-9975\" class=\" visible post-9975 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"2\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Mi</span><span class=\"daydate\">09.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Loft präsentiert:</h4><h2 class=\"event-title\">Georgia Cavallo -ins Lido verlegt-</h2><h4 class=\"event-utitle\">Obacht: das Konzert wird/wurde ins Lido verlegt. Bereits gekaufte Tickets behalten ihre Gültigkeit.</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10108\" class=\" visible post-10108 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"3\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10109\" class=\" visible post-10109 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"4\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Red RHYTHM &#8211; Swing Dance Night</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">20:30</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Lounge</strong></span></div></div></article><article id=\"post-10110\" class=\" post-10110 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"5\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">17.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10091\" class=\" post-10091 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"6\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">08.01.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Nino Katamadze</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">18:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">19:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10104\" class=\" post-10104 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"7\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">04.02.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Trinity präsentiert:</h4><h2 class=\"event-title\">Show Me The Body</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10030\" class=\" post-10030 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"8\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Di</span><span class=\"daydate\">16.03.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">New Berlin Konzerte präsentiert:</h4><h2 class=\"event-title\">THE DEVON ALLMAN BLUES SUMMIT</h2><h4 class=\"event-utitle\">European Tour 2026 // Featuring Jimmy Hall, Claudette King & Bernard Allison</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><div class=\"navigation\"><div class=\"next-posts\"></div><div class=\"prev-posts\"></div></div><!-- #main --><button id=\"loadmore\">mehr</button>",
+            "captureHash": "a14dcff10323c91e516fe74f8338279d35631291fd385c8ef13d7d8528b09f11",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": false,
+      "expectedDrop": 0,
+      "expectedSourceHash": "7d7db93ad515cb5cb4b2eda4616d285e806ac18f8b2ac8d6230594c45ae8188d"
+    },
+    {
+      "id": "unexpected-pagination",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-unexpected-pagination",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-05T13:52:28.420Z",
+        "previous": null,
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "<link rel=\"next\" href=\"https://frannz.eu/page/2/\"><main id=\"main\"><article id=\"post-10146\" class=\" visible post-10146 events type-events status-publish format-standard hentry event_typ-party\" data-position=\"1\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Sa</span><span class=\"daydate\">05.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">radioeins präsentiert:</h4><h2 class=\"event-title\">Die Schöne Party</h2><h4 class=\"event-utitle\">Filmscreening & Schön tanzen auf drei Floors!</h4></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">21:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Ausschank, Biergarten, Club, Lounge, Salon</strong></span></div></div></article><article id=\"post-9975\" class=\" visible post-9975 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"2\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Mi</span><span class=\"daydate\">09.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Loft präsentiert:</h4><h2 class=\"event-title\">Georgia Cavallo -ins Lido verlegt-</h2><h4 class=\"event-utitle\">Obacht: das Konzert wird/wurde ins Lido verlegt. Bereits gekaufte Tickets behalten ihre Gültigkeit.</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10108\" class=\" visible post-10108 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"3\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10109\" class=\" visible post-10109 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"4\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Red RHYTHM &#8211; Swing Dance Night</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">20:30</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Lounge</strong></span></div></div></article><article id=\"post-10110\" class=\" post-10110 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"5\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">17.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10091\" class=\" post-10091 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"6\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">08.01.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Nino Katamadze</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">18:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">19:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10104\" class=\" post-10104 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"7\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">04.02.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Trinity präsentiert:</h4><h2 class=\"event-title\">Show Me The Body</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10030\" class=\" post-10030 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"8\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Di</span><span class=\"daydate\">16.03.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">New Berlin Konzerte präsentiert:</h4><h2 class=\"event-title\">THE DEVON ALLMAN BLUES SUMMIT</h2><h4 class=\"event-utitle\">European Tour 2026 // Featuring Jimmy Hall, Claudette King & Bernard Allison</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><div class=\"navigation\"><div class=\"next-posts\"></div><div class=\"prev-posts\"></div></div></main><!-- #main --><button id=\"loadmore\">mehr</button>",
+            "captureHash": "64268037e583d62cccbc2978f14e4420e932d53154e1db29ec63f29bef4ff018",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": false,
+      "expectedDrop": 0,
+      "expectedSourceHash": "040447da37669bd37d975888f84cf61333c95952a2436a9f41565563e95d4652"
+    },
+    {
+      "id": "required-http-failure",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-required-http-failure",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-05T13:52:28.420Z",
+        "previous": null,
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 503,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "Failure",
+            "captureHash": "7031edbcf9c42caac9e677d5a89c78efce7b26adfdef9be6f0111cd1b8961033",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": false,
+      "expectedDrop": 0,
+      "expectedSourceHash": "429f35a89cfc48624c2bf381b2e620c65c80a433c4eec652844a2d5f11f701ed"
+    },
+    {
+      "id": "previous-good-repeat",
+      "input": {
+        "sourceId": "source:frannz-club-programme",
+        "runId": "run:ble81-previous-good-repeat",
+        "scope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "referenceTime": "2026-12-05T15:00:00.000Z",
+        "previous": {
+          "schemaVersion": 1,
+          "sourceId": "source:frannz-club-programme",
+          "adapterVersion": "frannz-club-programme-v1",
+          "runId": "run:ble81-filter-groups-and-date-shapes",
+          "startedAt": "2026-12-05T13:52:28.420Z",
+          "finishedAt": "2026-12-05T13:52:28.420Z",
+          "requestedScope": {
+            "kind": "date-bounded",
+            "from": "2026-12-05",
+            "to": null
+          },
+          "status": "success",
+          "scopeComplete": true,
+          "scopeEvidence": [
+            {
+              "sourceId": "source:frannz-club-programme",
+              "runId": "run:ble81-filter-groups-and-date-shapes",
+              "url": "https://frannz.eu/",
+              "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+              "locator": "closed-programme-main",
+              "excerpt": null
+            }
+          ],
+          "requestCount": 1,
+          "partitions": [
+            {
+              "id": "source-programme",
+              "scope": {
+                "kind": "date-bounded",
+                "from": "2026-12-05",
+                "to": null
+              },
+              "locationIds": [
+                "location:frannz-club",
+                "location:frannz-club-lounge"
+              ],
+              "complete": true,
+              "termination": "source-end",
+              "terminationEvidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "closed-programme-main",
+                  "excerpt": null
+                }
+              ],
+              "visitedUrls": [
+                "https://frannz.eu/"
+              ],
+              "publishedDateExtrema": {
+                "from": null,
+                "to": null
+              },
+              "recordCount": 8,
+              "duplicateCount": 0,
+              "detailFailureCount": 0,
+              "emptyEvidence": [],
+              "warnings": [
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-10146",
+                      "excerpt": null
+                    }
+                  ]
+                },
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-9975",
+                      "excerpt": null
+                    }
+                  ]
+                },
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-10108",
+                      "excerpt": null
+                    }
+                  ]
+                },
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-10109",
+                      "excerpt": null
+                    }
+                  ]
+                },
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-10110",
+                      "excerpt": null
+                    }
+                  ]
+                },
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-10091",
+                      "excerpt": null
+                    }
+                  ]
+                },
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-10104",
+                      "excerpt": null
+                    }
+                  ]
+                },
+                {
+                  "code": "event-url-fallback",
+                  "message": "No event URL; using the official programme URL",
+                  "evidence": [
+                    {
+                      "sourceId": "source:frannz-club-programme",
+                      "runId": "run:ble81-filter-groups-and-date-shapes",
+                      "url": "https://frannz.eu/",
+                      "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                      "locator": "article#post-10030",
+                      "excerpt": null
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "observations": [
+            {
+              "schemaVersion": 1,
+              "id": "observation:738c613bf5e9360a964201ae03c583ee578696311b3e2be671812f63f9662320",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-10030",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-10030",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "THE DEVON ALLMAN BLUES SUMMIT",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2027-03-16",
+                    "localTime": "20:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2027-03-16T19:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "20:00 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": {
+                    "localDate": "2027-03-16",
+                    "localTime": "19:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2027-03-16T18:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "19:00 Einlass",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "end": null,
+                  "rawDateText": "Di 16.03."
+                },
+                "locationIds": [
+                  "location:frannz-club"
+                ],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": []
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10030",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "622220e2fa3c9f58d9c5f59251ac9c8b50baa6fa0dc755e7ed6f13088497d814",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            },
+            {
+              "schemaVersion": 1,
+              "id": "observation:d5dc3277af0a5d5c44fc65a759a05367e9438ec7df858f498f2b92628bdd0d53",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-10091",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-10091",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "Nino Katamadze",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2027-01-08",
+                    "localTime": "19:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2027-01-08T18:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "19:00 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": {
+                    "localDate": "2027-01-08",
+                    "localTime": "18:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2027-01-08T17:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "18:00 Einlass",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "end": null,
+                  "rawDateText": "Fr 08.01."
+                },
+                "locationIds": [
+                  "location:frannz-club"
+                ],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": []
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10091",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "5b94f96c0d9aed7dc3a9d7dcf71a9b6cd350614fe603018e70c11d751ae92846",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            },
+            {
+              "schemaVersion": 1,
+              "id": "observation:6f297169378bafd46d9791a6108a8ca8ed87fc0cc24e0f4b87d83a3b0569a176",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-10104",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-10104",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "Show Me The Body",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2027-02-04",
+                    "localTime": "20:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2027-02-04T19:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "20:00 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": {
+                    "localDate": "2027-02-04",
+                    "localTime": "19:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2027-02-04T18:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "19:00 Einlass",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "end": null,
+                  "rawDateText": "Do 04.02."
+                },
+                "locationIds": [
+                  "location:frannz-club"
+                ],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": []
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10104",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "9113026eddccd91ff5a07c31a8142bd5b69c973d95d875106ac3739804852de9",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            },
+            {
+              "schemaVersion": 1,
+              "id": "observation:07bf34423e68f4b7ba24a75079e4c03439d520fd9f73a284500375117ae986c3",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-10108",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-10108",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "Learn to Swing Dance mit Swing Patrol",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2026-12-10",
+                    "localTime": "18:15",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2026-12-10T17:15:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "18:15 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": null,
+                  "end": null,
+                  "rawDateText": "Do 10.12."
+                },
+                "locationIds": [
+                  "location:frannz-club"
+                ],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": []
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10108",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "d67efce96cc77c151b7177f83ea6462da0d272c7a08466fc39fbdd608f4a5d8e",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            },
+            {
+              "schemaVersion": 1,
+              "id": "observation:e03d6e77b6095135dd79e2a538ef9b8a1e9f971631f6d519f28a920c1d7a4b87",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-10109",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-10109",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "Red RHYTHM – Swing Dance Night",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2026-12-10",
+                    "localTime": "20:30",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2026-12-10T19:30:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "20:30 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": null,
+                  "end": null,
+                  "rawDateText": "Do 10.12."
+                },
+                "locationIds": [
+                  "location:frannz-club-lounge"
+                ],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": []
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10109",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "f1d692d85c3591170509ad7c6273eebd79eaafc8189bd79935b5751bc03eec5c",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            },
+            {
+              "schemaVersion": 1,
+              "id": "observation:8d3317405a585f6d76787fd1991a38d2308c179a0c2563d4a3c0b85291ecd193",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-10110",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-10110",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "Learn to Swing Dance mit Swing Patrol",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2026-12-17",
+                    "localTime": "18:15",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2026-12-17T17:15:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "18:15 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": null,
+                  "end": null,
+                  "rawDateText": "Do 17.12."
+                },
+                "locationIds": [
+                  "location:frannz-club"
+                ],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": []
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10110",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "bbe5a20961aef94cb6dcf7c743f85714ca850f0490ae52d92c2c3c0be0b2501b",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            },
+            {
+              "schemaVersion": 1,
+              "id": "observation:da13a4c476e37f8f808fa63dc4c55c12edfaaead526e05a469cc966874cad0e3",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-10146",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-10146",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "Die Schöne Party",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2026-12-05",
+                    "localTime": "21:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2026-12-05T20:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "21:00 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": null,
+                  "end": null,
+                  "rawDateText": "Sa 05.12."
+                },
+                "locationIds": [
+                  "location:frannz-club"
+                ],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": []
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10146",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "edace18f14707abefcb689e0de128e3a36166fe8854dbab7ed7a139a57a16bf4",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            },
+            {
+              "schemaVersion": 1,
+              "id": "observation:2e946071e9a882a8e1c698910fd137b47d4fd9905ad1840255cebe82f934cdf9",
+              "identity": {
+                "sourceId": "source:frannz-club-programme",
+                "occurrenceKey": "native:post-9975",
+                "keyStrength": "native_performance_id",
+                "nativePerformanceId": "post-9975",
+                "productionId": null,
+                "aliases": []
+              },
+              "eventUrl": "https://frannz.eu/",
+              "detailUrl": null,
+              "ticketUrls": [],
+              "facts": {
+                "kind": "performance",
+                "title": "Georgia Cavallo -ins Lido verlegt-",
+                "description": null,
+                "schedule": {
+                  "show": {
+                    "localDate": "2026-12-09",
+                    "localTime": "20:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2026-12-09T19:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "20:00 Beginn",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": {
+                    "localDate": "2026-12-09",
+                    "localTime": "19:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2026-12-09T18:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "19:00 Einlass",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "end": null,
+                  "rawDateText": "Mi 09.12."
+                },
+                "locationIds": [],
+                "lifecycle": "unknown",
+                "availability": "unknown",
+                "sourceLabels": [],
+                "notices": [
+                  {
+                    "kind": "relocation",
+                    "text": "Verlegt — Obacht: das Konzert wird/wurde ins Lido verlegt. Bereits gekaufte Tickets behalten ihre Gültigkeit.",
+                    "priorSchedule": null,
+                    "priorLocationIds": [],
+                    "replacementOccurrenceId": null,
+                    "evidence": [
+                      {
+                        "sourceId": "source:frannz-club-programme",
+                        "runId": "run:ble81-filter-groups-and-date-shapes",
+                        "url": "https://frannz.eu/",
+                        "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                        "locator": "article#post-9975",
+                        "excerpt": null
+                      }
+                    ]
+                  }
+                ]
+              },
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-9975",
+                  "excerpt": null
+                }
+              ],
+              "payloadHash": "763c4428cbba0fb467c70343b039512a15c9c29133e15dcd915e001b6614c6aa",
+              "firstSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastSeenAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedAt": "2026-12-05T13:52:28.420Z",
+              "lastConfirmedRunId": "run:ble81-filter-groups-and-date-shapes"
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10146",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-9975",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10108",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10109",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10110",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10091",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10104",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:frannz-club-programme",
+                  "runId": "run:ble81-filter-groups-and-date-shapes",
+                  "url": "https://frannz.eu/",
+                  "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+                  "locator": "article#post-10030",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        },
+        "responses": [
+          {
+            "url": "https://frannz.eu/",
+            "status": 200,
+            "contentType": "text/html; charset=UTF-8",
+            "body": "<main id=\"main\"><article id=\"post-10146\" class=\" visible post-10146 events type-events status-publish format-standard hentry event_typ-party\" data-position=\"1\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Sa</span><span class=\"daydate\">05.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">radioeins präsentiert:</h4><h2 class=\"event-title\">Die Schöne Party</h2><h4 class=\"event-utitle\">Filmscreening & Schön tanzen auf drei Floors!</h4></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">21:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Ausschank, Biergarten, Club, Lounge, Salon</strong></span></div></div></article><article id=\"post-9975\" class=\" visible post-9975 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"2\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Mi</span><span class=\"daydate\">09.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Loft präsentiert:</h4><h2 class=\"event-title\">Georgia Cavallo -ins Lido verlegt-</h2><h4 class=\"event-utitle\">Obacht: das Konzert wird/wurde ins Lido verlegt. Bereits gekaufte Tickets behalten ihre Gültigkeit.</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10108\" class=\" visible post-10108 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"3\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10109\" class=\" visible post-10109 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"4\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">10.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Red RHYTHM &#8211; Swing Dance Night</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">20:30</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Lounge</strong></span></div></div></article><article id=\"post-10110\" class=\" post-10110 events type-events status-publish format-standard hentry event_typ-ballroomparty\" data-position=\"5\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">17.12.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Learn to Swing Dance mit Swing Patrol</h2></div><ul class=\"event-times padding-top\"><li class=\"event-start\"><div class=\"value\">18:15</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10091\" class=\" post-10091 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"6\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Fr</span><span class=\"daydate\">08.01.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h2 class=\"event-title\">Nino Katamadze</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">18:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">19:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10104\" class=\" post-10104 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"7\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Do</span><span class=\"daydate\">04.02.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">Trinity präsentiert:</h4><h2 class=\"event-title\">Show Me The Body</h2></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><article id=\"post-10030\" class=\" post-10030 events type-events status-publish format-standard hentry event_typ-konzert\" data-position=\"8\"><div class=\"entry-header\"><div class=\"event-date-mobile padding-top padding-bottom\"><span class=\"dayname\">Di</span><span class=\"daydate\">16.03.</span></div><div class=\"cell second titles padding-right padding-left-x2 padding-top padding-bottom\"><h4 class=\"event-otitle\">New Berlin Konzerte präsentiert:</h4><h2 class=\"event-title\">THE DEVON ALLMAN BLUES SUMMIT</h2><h4 class=\"event-utitle\">European Tour 2026 // Featuring Jimmy Hall, Claudette King & Bernard Allison</h4></div><ul class=\"event-times padding-top\"><li class=\"event-entrance\"><div class=\"value\">19:00</div><div class=\"key\">Einlass</div></li><li class=\"event-start\"><div class=\"value\">20:00</div><div class=\"key\">Beginn</div></li></ul></div><div class=\"entry-content\" style=\"display: none;\"><div class=\"sidebar-element-wrap\"><span class=\"sidebar-key\">Ort:</span><span class=\"sidebar-val\"><strong>Club</strong></span></div></div></article><div class=\"navigation\"><div class=\"next-posts\"></div><div class=\"prev-posts\"></div></div></main><!-- #main --><button id=\"loadmore\">mehr</button>",
+            "captureHash": "36eb04565de6e7d67ef645525951cf18a9bac55b8d9e1749645d208093b99093",
+            "representation": "html"
+          }
+        ]
+      },
+      "accepted": true,
+      "expectedDrop": 0,
+      "expectedSourceHash": "90195cdbe6fa576d42e16e585055959e3ee5d6768c58fd8bea5887a06c5cbde1"
+    }
+  ],
+  "filters": [
+    {
+      "month": "2026-12",
+      "ids": [
+        "post-10146",
+        "post-9975",
+        "post-10108",
+        "post-10109",
+        "post-10110",
+        "post-10111"
+      ]
+    },
+    {
+      "month": "2027-01",
+      "ids": [
+        "post-10091",
+        "post-9654"
+      ]
+    },
+    {
+      "month": "2027-02",
+      "ids": [
+        "post-10104",
+        "post-10040"
+      ]
+    }
+  ]
+}

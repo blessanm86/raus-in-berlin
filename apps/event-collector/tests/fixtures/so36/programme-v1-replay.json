@@ -1,0 +1,334 @@
+[
+  {
+    "id": "main-and-offsite",
+    "split": "training",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-main-and-offsite",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li><li><a href=\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\" title=\"Tickets in Berlin am 07.12.2026\">Tickets</a></li><li><a href=\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\" title=\"Tickets in Berlin am 16.12.2026\">Tickets</a></li><li><a href=\"/produkte/100639-tickets-deadline-hole44-berlin-am-02-04-2027\" title=\"Tickets in Berlin am 02.04.2027\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "bb3388cd02d8fc56366d8ec4e742085395b2d12c0f1ab6d8f491eb5611c7d8b4"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":96641,\"type\":\"Ticket\",\"title\":\"UDO BUTTER & DAS TEAM\",\"valid_start_on\":\"2026-12-05\",\"valid_end_on\":\"2026-12-05\",\"date_label\":\"05.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"+ Special Guests: K.A.O.S. - Kein Abend Ohne Schnaps\",\"url\":\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"},{\"id\":102571,\"type\":\"Ticket\",\"title\":\"THE STRING ARCHESTRA\",\"valid_start_on\":\"2026-12-07\",\"valid_end_on\":\"2026-12-07\",\"date_label\":\"07.12.26\",\"location_ids\":[33878],\"time_begin\":\"20:00\",\"time_open\":\"19:15\",\"sold_out_status\":\"rescheduled\",\"sold_out_status_text\":\"Verlegt\",\"subtitle\":\"ACHTUNG: VERLEGT!\",\"url\":\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\"},{\"id\":103291,\"type\":\"Ticket\",\"title\":\"NACHTFLOHMARKT\",\"valid_start_on\":\"2026-12-16\",\"valid_end_on\":\"2026-12-16\",\"date_label\":\"16.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"20:00\",\"sold_out_status\":\"other2\",\"sold_out_status_text\":\"Andere 2\",\"subtitle\":\"DJs, heiße Musik, Feilschen, Stände, Spaß und Sozialberatung.\",\"url\":\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "e5dbfdf7b3f6a02579bffba78dfd40d61a7fbc374f7a208ea312e29bb8ad185a"
+        },
+        {
+          "url": "https://www.so36.com/produkte/100639-tickets-deadline-hole44-berlin-am-02-04-2027",
+          "body": "<div class=\"pdp product-100639 location-33168\"><span itemprop=\"url\" content=\"https://www.so36.com/produkte/100639-tickets-deadline-hole44-berlin-am-02-04-2027\"></span><h1><span itemprop=\"name\">DEADLINE</span></h1><span itemprop=\"startDate\" content=\"2027-04-02\">Freitag 02.04.27</span><span itemprop=\"location\"><span itemprop=\"name\">Hole44</span></span></div>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "7baca2e114568d28a861c233da4dc6c710c5409d8e3a1db74064d4ef7e2fec09"
+        }
+      ]
+    }
+  },
+  {
+    "id": "tail-repeat",
+    "split": "held-out",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-tail-repeat",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\" title=\"Tickets in Berlin am 21.12.2027\">Tickets</a></li><li><a href=\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\" title=\"Tickets in Berlin am 22.12.2027\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "ef160d9500f6fc93d261f36be5f6688e365c480a462599ab98006120087bf405"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":103405,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-22\",\"valid_end_on\":\"2027-12-22\",\"date_label\":\"22.12.27\",\"location_ids\":[],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":null},{\"id\":103403,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-21\",\"valid_end_on\":\"2027-12-21\",\"date_label\":\"21.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\"},{\"id\":103403,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-21\",\"valid_end_on\":\"2027-12-21\",\"date_label\":\"21.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "327df0bc0f63c91d8e3ccb6347a0f134cd6f20cb80f07de0b3989f2d38bdef36"
+        }
+      ]
+    }
+  },
+  {
+    "id": "later-details",
+    "split": "previous-good",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-later-details",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\" title=\"Tickets in Berlin am 14.12.2026\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "31805864a153c261c3fe156fc90fe25b0482cf3d69236a78dae5f7ddf3ad6542"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":100410,\"type\":\"Ticket\",\"title\":\"LESEDÜNE\",\"valid_start_on\":\"2026-12-14\",\"valid_end_on\":\"2026-12-14\",\"date_label\":\"14.12.26\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"sold_out\",\"sold_out_status_text\":\"Ausverkauft\",\"subtitle\":\"Die Lesedüne ist eine Lesebühne.Systemrelevanter Humor\",\"url\":\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "ea962a9d9ed72c513fea80e10462e48728b8cfdeec3fceb6fcddb42719aebcba"
+        }
+      ]
+    }
+  },
+  {
+    "id": "unexpected-continuation",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-unexpected-continuation",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "9d4c6a196d083622e2083c67aafb246694952c4f4c02b4ac31f8e0d60bbd8ae1"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":96641,\"type\":\"Ticket\",\"title\":\"UDO BUTTER & DAS TEAM\",\"valid_start_on\":\"2026-12-05\",\"valid_end_on\":\"2026-12-05\",\"date_label\":\"05.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"+ Special Guests: K.A.O.S. - Kein Abend Ohne Schnaps\",\"url\":\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "e959221eef59a46736ff8a03ad28b929626171c3297d4bbe7d1ad506ed7ca1e0",
+          "safePaginationHeaders": {
+            "link": "<https://www.so36.com/tickets.json?page=2>; rel=\"next\""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "membership-http-failure",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-membership-http-failure",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li><li><a href=\"/produkte/100639-tickets-deadline-hole44-berlin-am-02-04-2027\" title=\"Tickets in Berlin am 02.04.2027\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "658bf8864568136b7da8ab1378211be59097c9eafe998c341dd0be68abd48da5"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":96641,\"type\":\"Ticket\",\"title\":\"UDO BUTTER & DAS TEAM\",\"valid_start_on\":\"2026-12-05\",\"valid_end_on\":\"2026-12-05\",\"date_label\":\"05.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"+ Special Guests: K.A.O.S. - Kein Abend Ohne Schnaps\",\"url\":\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "e959221eef59a46736ff8a03ad28b929626171c3297d4bbe7d1ad506ed7ca1e0"
+        },
+        {
+          "url": "https://www.so36.com/produkte/100639-tickets-deadline-hole44-berlin-am-02-04-2027",
+          "body": "Service unavailable",
+          "representation": "html",
+          "status": 503,
+          "contentType": "text/html",
+          "captureHash": "60bbf0436e6db773ac9b5c4e238b59cb7c246ab8aa1dbbf900fa07a26201b919"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bounded-empty",
+    "split": "previous-good",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-bounded-empty",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": "2027-12-20"
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\" title=\"Tickets in Berlin am 21.12.2027\">Tickets</a></li><li><a href=\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\" title=\"Tickets in Berlin am 22.12.2027\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "ef160d9500f6fc93d261f36be5f6688e365c480a462599ab98006120087bf405"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":103403,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-21\",\"valid_end_on\":\"2027-12-21\",\"date_label\":\"21.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\"},{\"id\":103405,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-22\",\"valid_end_on\":\"2027-12-22\",\"date_label\":\"22.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "9c8609cf391013d6341a321bfa9bf94d6eed0e55b4e6bde7cb429d6cd9b7c584"
+        }
+      ]
+    }
+  },
+  {
+    "id": "one-bad-title",
+    "split": "previous-good",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-one-bad-title",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li><li><a href=\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\" title=\"Tickets in Berlin am 07.12.2026\">Tickets</a></li><li><a href=\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\" title=\"Tickets in Berlin am 16.12.2026\">Tickets</a></li><li><a href=\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\" title=\"Tickets in Berlin am 21.12.2027\">Tickets</a></li><li><a href=\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\" title=\"Tickets in Berlin am 22.12.2027\">Tickets</a></li><li><a href=\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\" title=\"Tickets in Berlin am 14.12.2026\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "8224ccd8d01cc5c0c809fd0bd62acacc61852c59af60403302b8a9c68d55c932"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":96641,\"type\":\"Ticket\",\"title\":\"UDO BUTTER & DAS TEAM\",\"valid_start_on\":\"2026-12-05\",\"valid_end_on\":\"2026-12-05\",\"date_label\":\"05.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"+ Special Guests: K.A.O.S. - Kein Abend Ohne Schnaps\",\"url\":\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"},{\"id\":102571,\"type\":\"Ticket\",\"title\":\"THE STRING ARCHESTRA\",\"valid_start_on\":\"2026-12-07\",\"valid_end_on\":\"2026-12-07\",\"date_label\":\"07.12.26\",\"location_ids\":[33878],\"time_begin\":\"20:00\",\"time_open\":\"19:15\",\"sold_out_status\":\"rescheduled\",\"sold_out_status_text\":\"Verlegt\",\"subtitle\":\"ACHTUNG: VERLEGT!\",\"url\":\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\"},{\"id\":103291,\"type\":\"Ticket\",\"title\":\"\",\"valid_start_on\":\"2026-12-16\",\"valid_end_on\":\"2026-12-16\",\"date_label\":\"16.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"20:00\",\"sold_out_status\":\"other2\",\"sold_out_status_text\":\"Andere 2\",\"subtitle\":\"DJs, heiße Musik, Feilschen, Stände, Spaß und Sozialberatung.\",\"url\":\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\"},{\"id\":103403,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-21\",\"valid_end_on\":\"2027-12-21\",\"date_label\":\"21.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\"},{\"id\":103405,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-22\",\"valid_end_on\":\"2027-12-22\",\"date_label\":\"22.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\"},{\"id\":100410,\"type\":\"Ticket\",\"title\":\"LESEDÜNE\",\"valid_start_on\":\"2026-12-14\",\"valid_end_on\":\"2026-12-14\",\"date_label\":\"14.12.26\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"sold_out\",\"sold_out_status_text\":\"Ausverkauft\",\"subtitle\":\"Die Lesedüne ist eine Lesebühne.Systemrelevanter Humor\",\"url\":\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "9813f74d408a7ecb029b0d79cb2ebad3d47459ed676df521cf7273eade2d2efc"
+        }
+      ]
+    }
+  },
+  {
+    "id": "navigation-only-main",
+    "split": "previous-good",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-navigation-only-main",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "9d4c6a196d083622e2083c67aafb246694952c4f4c02b4ac31f8e0d60bbd8ae1"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "8c9418afd6ab6082fbabcaad4ab9df533983f12774ef33c9c3c783a6d4569ffd"
+        },
+        {
+          "url": "https://www.so36.com/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026",
+          "body": "<div class=\"pdp product-96641 location-4153\"><span itemprop=\"url\" content=\"https://www.so36.com/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"></span><h1><small>Tickets für</small><span itemprop=\"name\">UDO BUTTER &amp; DAS TEAM</span><small>Special Guests</small></h1><span itemprop=\"startDate\" content=\"2026-12-05\">05.12.26</span><span itemprop=\"location\"><span itemprop=\"name\">SO36</span></span><div class=\"inside\"><i class=\"fa-clock-o\"></i>Einlass: 19:00, Beginn: 20:00</div></div>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "68770ebeb8f2e216e80526fa7047b9750caa10a8151a131fd97c8c532c6579a8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "navigation-date-mismatch",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-navigation-date-mismatch",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "9d4c6a196d083622e2083c67aafb246694952c4f4c02b4ac31f8e0d60bbd8ae1"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "8c9418afd6ab6082fbabcaad4ab9df533983f12774ef33c9c3c783a6d4569ffd"
+        },
+        {
+          "url": "https://www.so36.com/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026",
+          "body": "<div class=\"pdp product-96641 location-4153\"><span itemprop=\"url\" content=\"https://www.so36.com/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"></span><h1><small>Tickets für</small><span itemprop=\"name\">UDO BUTTER &amp; DAS TEAM</span><small>Special Guests</small></h1><span itemprop=\"startDate\" content=\"2026-12-06\">05.12.26</span><span itemprop=\"location\"><span itemprop=\"name\">SO36</span></span><div class=\"inside\"><i class=\"fa-clock-o\"></i>Einlass: 19:00, Beginn: 20:00</div></div>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "8d29b60ccbe007f032805303f4de502d669b2e48fa8c8e2927b873ad70d564d2"
+        }
+      ]
+    }
+  }
+]

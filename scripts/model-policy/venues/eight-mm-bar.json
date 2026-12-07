@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "eight-mm-bar",
+          "version": "eight-mm-bar-programme-v1",
+          "bundleHash": "f809d6d374053cadf36fe976461ac2bbcb0c42ce7507d48e92514f51a5066a7e",
+          "promotionHash": "06386e27700c8df29c351f730f6b1e2bb7fa89dea633cafae34095b63a1cc10b",
+          "replayEvidenceHash": "437fd95e4d2a117d8dfc2c7e576e9539b6a93551ba0886e1ecb8127a7ba8ab55"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "eight-mm-bar",
+          "version": "eight-mm-bar-programme-v2",
+          "bundleHash": "f765a9e04aa849307bc38a251e81e65d66f2538b22bf8175556f6c8014b0c7b3",
+          "promotionHash": "ab7697ffbf1a8f2ffa2d60f479b508a414714d81bdee36fa131270d7d151e9f9",
+          "replayEvidenceHash": "5eb583b1f65f1d70b10b45313d0716f14dfcf00e186250cce015386f8f5c3616",
+          "replacesPromotionHash": "06386e27700c8df29c351f730f6b1e2bb7fa89dea633cafae34095b63a1cc10b"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "eight-mm-bar",
+          "version": "eight-mm-bar-programme-v3",
+          "bundleHash": "dc8f6bca7a125736c9856e491e7fb28f0445638eafd031e458e7ca81766884db",
+          "promotionHash": "b797a6abf3ea8cfbbffee52a82b43d0c0c7936c023dfd9e349dd0d5b7715595c",
+          "replayEvidenceHash": "7f1f3e10e26d3fe4b9948015e897a027179598e541422d2364420bf083fbb5eb",
+          "replacesPromotionHash": "ab7697ffbf1a8f2ffa2d60f479b508a414714d81bdee36fa131270d7d151e9f9"
+        }
+      ]
+    }
+  ]
+}

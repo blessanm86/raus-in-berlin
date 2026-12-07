@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "frannz-club",
+          "version": "frannz-club-programme-v1",
+          "bundleHash": "0aa09b3ac5067170cc67b2be864abf9e822a3a4041a567452f66fd788656d376",
+          "promotionHash": "5db612be98a584992cb29af3a62e8cafb8f6f883ada38c99e5286d43fd94697b",
+          "replayEvidenceHash": "4cae75ff2d4ad8ecaa2f6e607a20ee50375652d07e8bf1394e90d7f5858eaa4c"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "frannz-club",
+          "version": "frannz-club-programme-v2",
+          "bundleHash": "6cc0fe91e0c767c36704d6a515d976e57e9b09eaac37a3c6e2b39115e6a3a063",
+          "promotionHash": "5dd6f54abf3ed19ca8d0251ffdbdac61f933934d085d80444d68191425f92121",
+          "replayEvidenceHash": "5f633aacf2bc2622ce7b5ab0248641a6c89363685893049bf02bd7c47f29e9a2",
+          "replacesPromotionHash": "5db612be98a584992cb29af3a62e8cafb8f6f883ada38c99e5286d43fd94697b"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "frannz-club",
+          "version": "frannz-club-programme-v3",
+          "bundleHash": "0250ad23a72d20c65493724b44abd1c9fade008dba61e9b3fd43ddfc0a48b708",
+          "promotionHash": "9b2c5ce0519d47a7e78b0da6b1b53353719ba9f37aa7c3cc53de4228667f3b3d",
+          "replayEvidenceHash": "29bd9aca6dadefcb8bfdfa954843fe8db9d859d4c730cbccbcfef8e741664af9",
+          "replacesPromotionHash": "5dd6f54abf3ed19ca8d0251ffdbdac61f933934d085d80444d68191425f92121"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "frannz-club",
+          "version": "frannz-club-programme-v4",
+          "bundleHash": "2802134b4744dae8abbf87e8d21cc1b91dcc0925efb76994e1ba980aa6126254",
+          "promotionHash": "3036401177e3f36cea8ee093352047152253d3a95b90f246d58a271b2e2ef0d0",
+          "replayEvidenceHash": "eb41aaff7c72de382426d34d12bf14f1751dcd17cfc7ac1b92f3d7e20beebef4",
+          "replacesPromotionHash": "9b2c5ce0519d47a7e78b0da6b1b53353719ba9f37aa7c3cc53de4228667f3b3d"
+        }
+      ]
+    }
+  ]
+}

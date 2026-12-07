@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": "../..",
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "acceptance/venue-acceptance.ts",
+    "tests/**/*.ts",
+    "../../tests/**/*.ts",
+    "../../vitest.config.mts"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "exact-original-listing-postponed-badge-no-detail-capture",
+  "ticket": "BLE-144",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794219952014/graph.json",
+    "bytes": 244759,
+    "sha256": "bb98f0745fae0902c769d7a3a792e25f816519a6b03efbfbf0907e4611d3fec5"
+  },
+  "originalListing": {
+    "url": "https://www.astra-berlin.de/events?page=66",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/4fcf94e30101c14c69e200f11fb0b411908d9b51a0a0e64560feed372ba24758",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794219952014/13d19a52-02dc-4a9e-9831-8e301d3bdb86.json",
+    "sha256": "4fcf94e30101c14c69e200f11fb0b411908d9b51a0a0e64560feed372ba24758",
+    "bytes": 36412,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-11-09T10:25:59.407Z",
+    "originalCapturedAt": "2026-11-09T10:25:59.404Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794219952014/wire-00005.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/4fcf94e30101c14c69e200f11fb0b411908d9b51a0a0e64560feed372ba24758",
+      "bytes": 36412,
+      "sha256": "4fcf94e30101c14c69e200f11fb0b411908d9b51a0a0e64560feed372ba24758"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1794219952014/13d19a52-02dc-4a9e-9831-8e301d3bdb86.json",
+      "bytes": 503,
+      "sha256": "5bef6749ec7dce82993691b82df5bdb116bfca5e2804a909d587267afd8dd3f8"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1794219952014/wire-00005.json",
+      "bytes": 13903,
+      "sha256": "9d68d70d59cccc04bf8a2299734f645e0f8b2c4719f85176d6e91a259e9e8e13"
+    }
+  },
+  "nativeURL": "https://www.astra-berlin.de/events/2017-09-05-tash-sultana",
+  "card": {
+    "role": "source-tash-sultana-listing-only",
+    "startUTF16": 13134,
+    "endUTF16": 14444,
+    "html": "<article class=\"event event--10 event--has-status  event--preview\" data-realdate=\"2017-09-05 20:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__status\">postponed</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Tue</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Tuesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">05.09.17</div><div class=\"event__date event__date--short\">05.09.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">20:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">21:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2017-09-05-tash-sultana\">TASH SULTANA</a></h1><div class=\"event__subtitle\">+ CRAIG GALLAGHER\r<br>AUFGRUND VON GESUNDHEITLICHEN GRÜNDEN VERLEGT UND VERSCHOBEN AUF DEN 1. NOVEMBER IM TEMPODROM! BEREITS GEKAUFTE TICKETS BEHALTEN IHRE GÜLTIGKEIT!</div></div></article>",
+    "sha256": "26bd20f13d98edd1d10a94ec37aec3f6b6847aed8ebec7706abbd5659bc0fa43"
+  },
+  "detailCaptured": false
+}

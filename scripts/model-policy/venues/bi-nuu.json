@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "model-output",
+      "providerId": "provider:bi-nuu",
+      "baselineCommit": "ff0327bc6ae54aca0847140969da562415922320",
+      "baselineHash": "478ecd18324d2d762d92fc4a4d5af549a87ffae824466c15bafc25ba23366cd9",
+      "artifactHash": "81f12a5e5ba84a83165ead047bdb616248e893362aac808711f230f578b369b4",
+      "attemptReceiptHash": "0e5b1b2b06578bbdfbe9aa066f9baf6529d8557afea869198d71a2283ddd5656",
+      "replayEvidenceHash": "62ca78af9413f9ff8e23d6a60945bbd79a99b34b18c3788ccb1e2963541a69c3",
+      "reviewHash": "5f4ccbfe8b8284873d2b079d6683d307f07866361cb1107fb4e8e1bcc8266a54",
+      "providerDirectories": ["bi-nuu"]
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["bi-nuu"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/bi-nuu/adapter.ts",
+          "sourceHash": "9ba8430277d5e5e5e09fc8fcabafa78158cec95bff18e2bd2b09837e02b65282"
+        },
+        {
+          "path": "apps/event-collector/src/venues/bi-nuu/normalize.ts",
+          "sourceHash": "1b6599326cb425633ff5ce1196e90843907b0ba6a529ca6cf9c06744179dc417"
+        }
+      ],
+      "replayTest": "tests/bi-nuu-adapter.test.ts",
+      "replayFixture": "tests/fixtures/bi-nuu/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["bi-nuu"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/bi-nuu/adapter.ts",
+          "sourceHash": "ce7ee8786cb252983c8da9b3735e9886cbbd38f8aea851935806d85525e448c7"
+        },
+        {
+          "path": "apps/event-collector/src/venues/bi-nuu/normalize.ts",
+          "sourceHash": "44e55df40ac98882909f7f8872e3a365d4d1a50bf420205284b78c8f9956c1d6"
+        }
+      ],
+      "replayTest": "tests/bi-nuu-adapter.test.ts",
+      "replayFixture": "tests/fixtures/bi-nuu/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["bi-nuu"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/bi-nuu/adapter.ts",
+          "sourceHash": "7fd3bdbe1d080ffa5a418bef78a2c559ff029f7df7cbd200d83c3c4f37328b12"
+        },
+        {
+          "path": "apps/event-collector/src/venues/bi-nuu/normalize.ts",
+          "sourceHash": "eddcb5d0d19292493de4aa1c58555adc5e1b841cc839941977e10d6411ec3829"
+        }
+      ],
+      "replayTest": "tests/bi-nuu-adapter.test.ts",
+      "replayFixture": "tests/fixtures/bi-nuu/detail-crawl-replay.json"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "selection": "Four official rows outside BLE-50 seven representative IDs: production12 on three dates plus food/stage13December; projections are not whole current inventory.",
+  "feedSHA256": "bec21d49ff2fe5fa747b4b8cbc21754dfd34a86f5b8134b5868c289754ae7e29",
+  "htmlExcerpts": [
+    {
+      "date": "2026-11-03",
+      "url": "https://www.schokoladen-mitte.de/",
+      "sourceSHA256": "381bad405f4092790fedebf26be0ab2e409bdb77d4ec36518b0fc2b1bfd75c3c",
+      "characterStart": 47903,
+      "characterEnd": 50828,
+      "excerptSHA256": "13250ad9fa3166df07872592a12eb080e187f5d5915073ad3fc654f86aa942e4"
+    },
+    {
+      "date": "2026-12-01",
+      "url": "https://www.schokoladen-mitte.de/?page=4",
+      "sourceSHA256": "cb5e3110116f49897097e1e4ac0774b257a3cc7bcf8210618c30cefcabee1717",
+      "characterStart": 16352,
+      "characterEnd": 19277,
+      "excerptSHA256": "c1cae5a4763767c4aedc036b9ede4af5eb38dcabc9c931c2f56fed61dc3e6d80"
+    },
+    {
+      "date": "2026-12-13",
+      "url": "https://www.schokoladen-mitte.de/?page=5",
+      "sourceSHA256": "92cff7409afcf2cb65994a096a1621b128b9bbc2215360e9c9a9b975e0b1708d",
+      "characterStart": 8225,
+      "characterEnd": 11762,
+      "excerptSHA256": "02e066b804df8f464ab90d79a8a1e025827a61d90f9b10598a76647df5bab5d4"
+    },
+    {
+      "date": "2027-01-05",
+      "url": "https://www.schokoladen-mitte.de/?page=6",
+      "sourceSHA256": "d7a87588f86542bef4b02dfada154dffdf609386b50a74c50042c76661bc3032",
+      "characterStart": 4041,
+      "characterEnd": 6966,
+      "excerptSHA256": "4551c608d02d12d0089e55ec5ce7dab41d9432ce6f2c3ee54deb22a5ccb91b1a"
+    }
+  ],
+  "fixtureSHA256": {
+    "heldout-programme.html": "ecb27b9d20e97588fed96326bd0c4dec993289e641fef40cc8b52b90a5540874",
+    "heldout-feed.json": "f604a75062c335a343f2df63a7d18f674a41cde62bf25b7f5a8a5a7bb5d8b5fa"
+  },
+  "expected": {
+    "observations": 4,
+    "production12Dates": [
+      "2026-11-03",
+      "2026-12-01",
+      "2027-01-05"
+    ],
+    "showTime": "20:00",
+    "doorsForProduction12": "19:00",
+    "foodDate": "2026-12-13",
+    "foodDoors": null
+  }
+}

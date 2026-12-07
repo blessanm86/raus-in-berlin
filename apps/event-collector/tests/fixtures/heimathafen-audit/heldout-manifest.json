@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "selection": "Previously uncommitted productions outside BLE-46 official-records and identity-edge fixtures; literal unknown historical room, future performance and cancellation cases.",
+  "capturedAuditDate": "2026-10-24",
+  "records": [
+    {
+      "postId": 31466,
+      "origin": {
+        "capture": "events-1",
+        "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=1&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+        "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=1&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+        "status": 200,
+        "capturedAt": "2026-10-24T10:00:58.478425+00:00",
+        "bytes": 945896,
+        "sha256": "7a800b468bd4b0448d198beeb3bb7908521fca52d811eb1d3bc9b23dfeb32057",
+        "headers": {
+          "Date": "Sat, 24 Oct 2026 10:00:58 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "X-WP-Total": "433",
+          "X-WP-TotalPages": "5",
+          "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=2&per_page=100>; rel=\"next\""
+        },
+        "pointer": "/0"
+      },
+      "projection": "id/link/title/custom taxonomy IDs and required ACF fields copied unchanged; no fabricated source values"
+    },
+    {
+      "postId": 30997,
+      "origin": {
+        "capture": "events-1",
+        "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=1&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+        "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=1&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+        "status": 200,
+        "capturedAt": "2026-10-24T10:00:58.478425+00:00",
+        "bytes": 945896,
+        "sha256": "7a800b468bd4b0448d198beeb3bb7908521fca52d811eb1d3bc9b23dfeb32057",
+        "headers": {
+          "Date": "Sat, 24 Oct 2026 10:00:58 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "X-WP-Total": "433",
+          "X-WP-TotalPages": "5",
+          "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=2&per_page=100>; rel=\"next\""
+        },
+        "pointer": "/27"
+      },
+      "projection": "id/link/title/custom taxonomy IDs and required ACF fields copied unchanged; no fabricated source values"
+    },
+    {
+      "postId": 28400,
+      "origin": {
+        "capture": "events-2",
+        "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=2&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+        "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=2&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+        "status": 200,
+        "capturedAt": "2026-10-24T10:01:09.240689+00:00",
+        "bytes": 902142,
+        "sha256": "e66f638f7594b3de066af7a2a7377f5e4d27ef0dd61b0d7abedc6602d0c0d50d",
+        "headers": {
+          "Date": "Sat, 24 Oct 2026 10:01:09 GMT",
+          "Content-Type": "application/json; charset=UTF-8",
+          "X-WP-Total": "433",
+          "X-WP-TotalPages": "5",
+          "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=1&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=3&per_page=100>; rel=\"next\""
+        },
+        "pointer": "/63"
+      },
+      "projection": "id/link/title/custom taxonomy IDs and required ACF fields copied unchanged; no fabricated source values"
+    }
+  ],
+  "expectations": [
+    {
+      "productionId": "31466",
+      "occurrenceKey": "native:reservix.de:2629552",
+      "locationIds": [
+        "location:heimathafen-saal"
+      ],
+      "localDate": "2026-12-01",
+      "lifecycle": "scheduled",
+      "kind": "performance"
+    },
+    {
+      "productionId": "30997",
+      "occurrenceKey": "fallback:a9777001a2a5b712eb05f0547c248797a2b7c5e394cc82e7a89a18ebfee25485",
+      "locationIds": [],
+      "localDate": "2026-10-15",
+      "lifecycle": "scheduled",
+      "kind": "performance"
+    },
+    {
+      "productionId": "30997",
+      "occurrenceKey": "fallback:234f682398acf092757f899d559211e6538c74c75ae3bfe1fa07489c2fd6b71a",
+      "locationIds": [],
+      "localDate": "2026-10-16",
+      "lifecycle": "scheduled",
+      "kind": "performance"
+    },
+    {
+      "productionId": "28400",
+      "occurrenceKey": "fallback:b3ca0b293c5861d6589c6799113a187daf81ae5ac72bbb717ec2c240c3af29ae",
+      "locationIds": [
+        "location:heimathafen-saal"
+      ],
+      "localDate": "2025-12-03",
+      "lifecycle": "cancelled",
+      "kind": "performance"
+    }
+  ]
+}

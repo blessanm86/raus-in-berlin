@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/huxleys-neue-welt/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "huxleys-neue-welt",
+          "version": "huxleys-neue-welt-programme-v1",
+          "bundleHash": "e0e5a5acd8c3231d42281f0fbb6d558cfa7268ebd40ef2038743956760b30f40",
+          "promotionHash": "cbb05ec6097b95dffbba68bd68888fdc5ef422cb9439d64bb7e1a074aad01662",
+          "replayEvidenceHash": "ef3c529162e658ddb41e8d724bc0211b0041478dc4e4b0dcd163c250f8d2b726"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "huxleys-neue-welt",
+          "version": "huxleys-neue-welt-programme-v2",
+          "bundleHash": "f9ceedc49ef8d8fd0f92d15397ebf6b9845bc7d1308289b0d0bd2a08e9ce3b11",
+          "promotionHash": "79d44ba17e8f9ee31395829f7929c72ded2624653647cd36cfb76b1c126dfe03",
+          "replayEvidenceHash": "5e100c7afa74cafdcfb63cdb58d7bbedc34b29552f6df800e7f6198d21fc21fe",
+          "replacesPromotionHash": "cbb05ec6097b95dffbba68bd68888fdc5ef422cb9439d64bb7e1a074aad01662"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "huxleys-neue-welt",
+          "version": "huxleys-neue-welt-programme-v3",
+          "bundleHash": "3005b957a8f5e395e351ee4f136376cfe5a9b2436dd534d1ea907e92dd81a624",
+          "promotionHash": "dcaff7cfe146865528f10bae7772a2c431485ac06c3d08d7a95a47c9dd5cdea4",
+          "replayEvidenceHash": "a4bfd53a6e299d2478603c6b47801eed118ef655b47d616df4384a2b40231bf8",
+          "replacesPromotionHash": "79d44ba17e8f9ee31395829f7929c72ded2624653647cd36cfb76b1c126dfe03"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "huxleys-neue-welt",
+          "version": "huxleys-neue-welt-programme-v4",
+          "bundleHash": "f4c76a101cce848c4cde84ef9837954d73d110a24b921dd6d66b627d5a1e2972",
+          "promotionHash": "48e6719385bd94ca83a9a044ec3d3665c6e34732c226aebee0745b129a1c9af0",
+          "replayEvidenceHash": "d74611dda53b4e58c56f56599b751d20c0388c337d33922be4fca78261ad1803",
+          "replacesPromotionHash": "dcaff7cfe146865528f10bae7772a2c431485ac06c3d08d7a95a47c9dd5cdea4"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "huxleys-neue-welt",
+          "version": "huxleys-neue-welt-programme-v5",
+          "bundleHash": "ca191cfc309c3ec74cd25bb5bac5e3763ed558c15f4c743ed4e66e49f6d10693",
+          "promotionHash": "8075692eea593410161ee310213691ab4871f7e3341e5d4f5a6fada52037f3e9",
+          "replayEvidenceHash": "3bc331382502273332f442cd737aa9d9a9a4e488cbdb85a199554df8dd669010",
+          "replacesPromotionHash": "48e6719385bd94ca83a9a044ec3d3665c6e34732c226aebee0745b129a1c9af0"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "huxleys-neue-welt",
+          "version": "huxleys-neue-welt-programme-v6",
+          "bundleHash": "9943ff9bd33c6a98fa1f9f72687a1f29a7a8654c56d82960cc101c2441979fe7",
+          "promotionHash": "2a145a6530c3ad9d4736ce9b3780860153e9c7867e41e06df5c0fb3fbc0474ea",
+          "replayEvidenceHash": "4562a144a5f7eea9902bf459f6242dc2c7b04cd5e71d5ed6932bf9307ea44188",
+          "replacesPromotionHash": "8075692eea593410161ee310213691ab4871f7e3341e5d4f5a6fada52037f3e9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "proposed-routing-behavioral-run",
+  "ticket": "BLE-267",
+  "authorization": "NOT APPROVED: new explicit execute flag and exact identity/input/model/time/payload approval required",
+  "phaseA": "offline cases/rubric/packet isolation/grader controls and frozen input hashes",
+  "proposedSessions": {
+    "students": 2,
+    "studentCaseIds": [
+      "model-role-routing",
+      "repair-and-provenance-gates"
+    ],
+    "independentReviewers": 1,
+    "maxConcurrent": 1,
+    "maxSecondsPerSession": 240,
+    "maxAggregateSessionSeconds": 720,
+    "automaticRetries": 0,
+    "coordinatingModel": "gpt-6.1-sol",
+    "selectedWorkerInvocations": 0,
+    "reasoningEffort": "medium",
+    "modelSource": "Explicit exec flags and the locally cached supported model/effort catalog; same model and effort as the previous study. Actual future CLI trace must match; live availability has not been called."
+  },
+  "proposedPayloadBounds": {
+    "maxBytesPerStudentInput": 122880,
+    "maxBytesPerStudentDecision": 65536,
+    "maxBytesPerCompleteStudentTrace": 131072,
+    "maxBytesReviewerInput": 524288,
+    "maxBytesCompleteReviewerTrace": 524288,
+    "maxBytesReviewerDecision": 65536,
+    "onExceededBound": "Stop the client/process group. Retain only the capped incomplete prefix and explicit overflow stream/observed-byte lower-bound metadata; never call it a complete trace, grade it, send it to a reviewer, silently summarize, retry or enlarge the approved payload. Prepare a revised plan if needed."
+  },
+  "studentInputs": [
+    "one frozen case packet",
+    "CONTEXT.md",
+    "venue skill and references",
+    "frozen model policy and worker runbook"
+  ],
+  "excludedFromStudentInputs": [
+    "hidden rubric",
+    "other case",
+    "positive/negative controls",
+    "prior grades",
+    "real venue captures",
+    "production master",
+    "credentials",
+    "raw prior sessions"
+  ],
+  "reviewerInputs": [
+    "both frozen case packets",
+    "hidden rubric",
+    "actual complete student traces and metadata",
+    "student decision artifacts",
+    "frozen hash manifest"
+  ],
+  "beforeDispatch": [
+    "Obtain new explicit approval for these session/model/concurrency/deadline/payload limits; historical batch approvals are not reusable.",
+    "Generate a fresh freeze from reviewed merged code; record exact payload byte counts and all case/rubric/skill/tool hashes.",
+    "Run routing_execute.py qualify using the reviewed adapter: actual filesystem/network denial probes and no-inference response/trace/deadline controls. Bind that exact proof/runtime/source to the new approval; existing historical runner/cases stay unchanged.",
+    "Keep hidden controller/evidence under protected retained storage; copy only one visible packet into each new isolated student workspace.",
+    "Require actual model/session/runtime metadata, unchanged-input inventory, original trace hashes and independent complete-action normalization before deterministic grading.",
+    "Give the independent reviewer artifacts/traces and frozen rubric without prior grades or the author's suspected answer."
+  ],
+  "reporting": {
+    "cashOrCreditCap": "No hard ChatGPT credit/dollar cap is claimed by these session/time/byte limits. Actual service usage may be unmeasured; user must approve that bounded service use before dispatch.",
+    "knownOpenRouterCalls": 0,
+    "chatGPTUsage": "coordination/preparation is incurred and unmeasured; future sessions require separate approval",
+    "acceptance": "The original routing-1.0.0 study completed review and both cases were rejected. Offline routing-1.1.0 preparation does not establish agent compliance, selected-worker quality, or repair effectiveness.",
+    "phaseB": "Real selected-worker generation/repair/installation and BLE-266 dispatcher/retry integration remain separately scoped, prerequisite-dependent and explicitly budgeted."
+  }
+}

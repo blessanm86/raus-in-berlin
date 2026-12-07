@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "metropol",
+          "version": "metropol-programme-v1",
+          "bundleHash": "e30d0bba0177e4e42e7e9c269b017907c320ac0a59177490cc897df70960bf94",
+          "promotionHash": "f56da16df9e469634b53755d17ab4c4f1fa9e59e4c6817b6b7fe5516a44290ab",
+          "replayEvidenceHash": "60d801b1b1fe8d3a6c500449e227091960739302c3a36153ef24475452db0e25"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "metropol",
+          "version": "metropol-programme-v2",
+          "bundleHash": "cd46eab2e37f6e663f16e14e0c575a3a7456c6e800c91325d89269a383f0205f",
+          "promotionHash": "ebfeafc5aa2a3d8e05d65f940868265da76800052ceb8650dfe0a78d39ef4c0f",
+          "replayEvidenceHash": "2f228f1bfae1d01ce6e5e57603a5f7686f9f1aaa4c6431846a827f877cd56918",
+          "replacesPromotionHash": "f56da16df9e469634b53755d17ab4c4f1fa9e59e4c6817b6b7fe5516a44290ab"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "metropol",
+          "version": "metropol-programme-v3",
+          "bundleHash": "3b2d66496fc4bbeee0baab792fd0adf490c3c87c4cd3528a821fd2d8a1a97609",
+          "promotionHash": "9688942add97ae743452f127b3c64cef0d40a0224f27306a0d0c38182d36645c",
+          "replayEvidenceHash": "3b7ac2e08025017433736f21c0347c1d1e813f961afb0208431c2e589e8bee67",
+          "replacesPromotionHash": "ebfeafc5aa2a3d8e05d65f940868265da76800052ceb8650dfe0a78d39ef4c0f"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "metropol",
+          "version": "metropol-programme-v4",
+          "bundleHash": "db7e3059e0738c0f45dadfa5946d8cc0c6ba3f9351ea6c633c080723a32ebbbb",
+          "promotionHash": "7a7e5cb0164be327a34ff3d73d362b531f7e25c6541dc1ab77dd05a5aa3cf5c0",
+          "replayEvidenceHash": "fb0780a1de0aa6dea0e81ffa724dd09763f305f6fc0c728aa6f7bf26feffd0a1",
+          "replacesPromotionHash": "9688942add97ae743452f127b3c64cef0d40a0224f27306a0d0c38182d36645c"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "metropol",
+          "version": "metropol-programme-v5",
+          "bundleHash": "95f82a4f83e04cc602a293747aa60f1157d85dcc1831ec954f03b651b5ec315b",
+          "promotionHash": "208075e202281c24d2b503ae0097af1b93788bd211200e6b7180b7cda4d231c8",
+          "replayEvidenceHash": "a59b754e37970d7b1b1f86b5a959004933a1a948b96a0545554f2374155a3e37",
+          "replacesPromotionHash": "7a7e5cb0164be327a34ff3d73d362b531f7e25c6541dc1ab77dd05a5aa3cf5c0"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "metropol",
+          "version": "metropol-programme-v6",
+          "bundleHash": "a330ea13f0afc531a73cc9057bd44592b86f4d4d193d86e28f9f552231b53f9c",
+          "promotionHash": "b0821ebf9b4a43080919ae33f51485b32d68e1aa188be67d29b22bf7649b5fa0",
+          "replayEvidenceHash": "4330674aa6cf1a74f911496d7fa381614e7d19c99dd110d64f8e9fbd6fcead0e",
+          "replacesPromotionHash": "208075e202281c24d2b503ae0097af1b93788bd211200e6b7180b7cda4d231c8"
+        }
+      ]
+    }
+  ]
+}

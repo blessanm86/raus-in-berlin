@@ -1,0 +1,124 @@
+{
+  "columbia-theater": {
+    "providerDirectory": "columbia-theater",
+    "sourceId": "source:columbia-theater-programme",
+    "adapterVersion": "columbia-theater-programme-v1",
+    "host": "columbia-theater.de",
+    "adapterExport": "columbiaTheaterAdapter",
+    "sourceFunction": "collectColumbiaTheaterSource",
+    "targets": [
+      "adapter.ts",
+      "normalize.ts"
+    ],
+    "maxRequests": 1,
+    "graphBytes": 343130,
+    "responseBytes": 343130,
+    "tmpfsBytes": 380928,
+    "controls": [
+      {
+        "commit": "5ead4e7721a7ec489d77232ea2d456022d7f7316",
+        "caseHash": "f1052e371bd8cd1d1501ccc3cb25f12f615217642b5019363aae981a1eb47d63",
+        "pins": {
+          "bundle": "b7ce6685388c6157b0d6dfc445068102c4b2ad4cb5af97072e780db616db9716",
+          "inventory": "18bef85f09b2d43e89f86cc11fe134289791fcc86c90bbbd35828f08a01289ed",
+          "compilerDependencies": "83309e20ffb8f63d6a21d7914a9486d17427906654a37cfd4dc87df717f5de93",
+          "compilerSources": "6deb767aee9988d52934d6af4ab3333b200ba57f12f2b00276d99bf88912c4d8",
+          "gitFiles": "ab2d8220969179c5620bb9552276afea9ac8b588c7b52ee513d66067d30e60d6"
+        }
+      },
+      {
+        "commit": "acae4793b0139be2c0f135b332dc230985f47382",
+        "caseHash": "a100a674a0eb1aadb1e370057a375eab63f6670f786700d6defc0aa251db96a0",
+        "pins": {
+          "bundle": "db2230ad52f9ea67be74c3833843a39018fb05f1f5e72d74ea4a19c1ed915eda",
+          "inventory": "e04816de4742ca97272321b69f90b870a95edf9fcce5ede1003f5e6ec99eeb9b",
+          "compilerDependencies": "de345f14db958f70329096375e4617267a250f903641026324ed94c36de8a156",
+          "compilerSources": "fd3236d0adb4b3e4378677d7c2266582db4e83fa045d7a03b3d33ae8c815aedc",
+          "gitFiles": "54f2ccdb5342b3d599f51cbc24f89c11319504fdba4a3edb375761adb5a11d96"
+        }
+      }
+    ]
+  },
+  "lido": {
+    "providerDirectory": "lido",
+    "sourceId": "source:lido-programme",
+    "adapterVersion": "lido-rails-listing-v2",
+    "host": "www.lido-berlin.de",
+    "adapterExport": "lidoAdapter",
+    "sourceFunction": "collectLidoSource",
+    "targets": [
+      "adapter.ts",
+      "html.ts",
+      "normalize.ts"
+    ],
+    "maxRequests": 11,
+    "graphBytes": 497868,
+    "responseBytes": 190879,
+    "tmpfsBytes": 593920,
+    "controls": [
+      {
+        "commit": "5ead4e7721a7ec489d77232ea2d456022d7f7316",
+        "caseHash": "30e083025be04ae8533f572606104598d4047b09cc59b9ef2a067ad50f3d6dc1",
+        "pins": {
+          "bundle": "5ff5e961695bff227dccc676f41927ad4bcbe54e72e239d19b76880fd74cfa70",
+          "inventory": "0e9b2f0188e67f30621b5ebb02689952729bf393e004b13fec2ec0da572c3268",
+          "compilerDependencies": "4ddec9ecd184c1e7a2fd8e873920888476ef7f2d209879c3625b58695c1a5e71",
+          "compilerSources": "f8c0088717adc339e30533cb93ec3c1ca16078f8932c33f72f2dde3b5db872b8",
+          "gitFiles": "f310d06415ba9c25bd988b7aa5859cd9fc279182eecbc3777f83c49861de21fe"
+        }
+      },
+      {
+        "commit": "e87766bbab593c6f214de262be6c106a1348f093",
+        "caseHash": "8cdecc9815939da3d9c618d522938c82e68b3cbd248b145ee534c78c16b32aac",
+        "pins": {
+          "bundle": "2964ff8e9312e9ed7124a2cae5c9f95a95b8648e76cae7648f8a0e70df58aaa2",
+          "inventory": "73bd5f305cce24cdefdc7951a829bf4495742051d04153576b710231bae2180d",
+          "compilerDependencies": "0c3dd1c2796048c6618b98cf4a7b78717fd9ca5e97041e2ab67e6c19eec6d2db",
+          "compilerSources": "2ed04dd6741ae57b172943b6e53c9d5385239118db2e6451a74698c171095faa",
+          "gitFiles": "ed9a715c0f9e98e683f69200dc7fe6125e0e3f427502f41f46dca396b3b5e3c7"
+        }
+      }
+    ]
+  },
+  "bi-nuu": {
+    "providerDirectory": "bi-nuu",
+    "sourceId": "source:bi-nuu-programme",
+    "adapterVersion": "bi-nuu-programme-v1",
+    "host": "binuu.de",
+    "adapterExport": "biNuuAdapter",
+    "sourceFunction": "collectBiNuuSource",
+    "targets": [
+      "adapter.ts",
+      "literal.ts",
+      "normalize.ts"
+    ],
+    "maxRequests": 33,
+    "graphBytes": 632275,
+    "responseBytes": 75930,
+    "tmpfsBytes": 860160,
+    "controls": [
+      {
+        "commit": "5ead4e7721a7ec489d77232ea2d456022d7f7316",
+        "caseHash": "1195e24b607794788c878e5163b97fb7964231be3b86a7b45af0ed90045b46d4",
+        "pins": {
+          "bundle": "614f2e309c026a68bdc1276537be6df3dd7c4749735515c776ee10cdc49b4ffd",
+          "inventory": "2bdf3f6569f7f89903cbca1cb1c22b7d1519d02856d96c84084ee9bf778809d7",
+          "compilerDependencies": "54ce89cde223a563c7497775fc7daf96126639c7deae7fdd3bb9125ebda1b855",
+          "compilerSources": "0c292d7c3459a5b8c209d9166317d5db6159a1d9314a6d5b27ae4a9f083be742",
+          "gitFiles": "4c52fcdec529685a9351854b0cd4374bafd05f81a0a24bf953e4751c9e869df2"
+        }
+      },
+      {
+        "commit": "acae4793b0139be2c0f135b332dc230985f47382",
+        "caseHash": "2092b6122ef69002986769041689b9d95b85a01b39249b74332fddf7de89e693",
+        "pins": {
+          "bundle": "84e3997a97535f29678e9d632069d0ca89c371331c4303faa65c8c55f5c49f59",
+          "inventory": "bc89db555f6d4393e8ccceae7e8b394086c052670b8f0c7a09e0fe91a7af71fe",
+          "compilerDependencies": "ca77909ae695cc50fca77abafb396d60c226c489007e51a48ee5a068cfeeed14",
+          "compilerSources": "ad89e0720a7e8a60f72a7da41fbe75e5967676df0e16032f41241d4c183da14a",
+          "gitFiles": "ce087d7a164288c5f11310e6ca2e0c01a8206f730dcf6d698c3b995a9a321814"
+        }
+      }
+    ]
+  }
+}

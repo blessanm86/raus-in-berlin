@@ -1,0 +1,117 @@
+{
+  "name": "@raus-in-berlin/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "storybook": "storybook dev --host 127.0.0.1 --port 6006 --no-open --disable-telemetry",
+    "build": "node scripts/build-tokens.mjs --check && astro build",
+    "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
+    "typecheck": "astro check && tsc --project tsconfig.json --noEmit",
+    "test": "pnpm run test:unit && pnpm run test:browser && pnpm run test:a11y",
+    "tokens": "node scripts/build-tokens.mjs",
+    "test:a11y": "vitest run --config vitest.storybook.config.ts",
+    "install-test-browser": "playwright install chromium",
+    "test:unit": "node scripts/verify-build.mjs && node --test scripts/impeccable-filters.test.mjs scripts/date-range.test.mjs scripts/filter-state.test.mjs scripts/programme-batches.test.mjs scripts/display-title.test.mjs scripts/public-events.test.mjs scripts/design-tokens.test.mjs",
+    "test:browser": "node --test scripts/production-filters.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.4",
+    "@base-ui/react": "1.9.0",
+    "@daypicker/react": "10.0.2",
+    "@fontsource-variable/figtree": "5.3.0",
+    "@fontsource/anton": "5.3.0",
+    "@raus-in-berlin/events": "workspace:*",
+    "@rsql/parser": "1.6.0",
+    "astro": "7.4.7",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@storybook/addon-a11y": "10.6.6",
+    "@storybook/addon-docs": "10.6.6",
+    "@storybook/addon-vitest": "10.6.6",
+    "@storybook/react-vite": "10.6.6",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitest/browser": "5.0.5",
+    "@vitest/browser-playwright": "5.0.5",
+    "playwright": "1.63.0",
+    "storybook": "10.6.6",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.6",
+    "vitest": "5.0.5"
+  },
+  "nx": {
+    "projectType": "application",
+    "targets": {
+      "dev": {
+        "cache": false,
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "preview": {
+        "cache": false,
+        "dependsOn": [
+          "build"
+        ]
+      },
+      "storybook": {
+        "cache": false,
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "build-storybook": {
+        "cache": true,
+        "inputs": [
+          "default",
+          "^default"
+        ],
+        "outputs": [
+          "{projectRoot}/storybook-static"
+        ],
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "test": {
+        "cache": false,
+        "dependsOn": [
+          "build"
+        ],
+        "parallelism": false
+      },
+      "test:a11y": {
+        "cache": false,
+        "parallelism": false,
+        "dependsOn": [
+          "^build"
+        ]
+      },
+      "build": {
+        "cache": false
+      },
+      "test:unit": {
+        "cache": false,
+        "dependsOn": [
+          "build"
+        ],
+        "parallelism": false
+      },
+      "test:browser": {
+        "cache": false,
+        "dependsOn": [
+          "build"
+        ],
+        "parallelism": false
+      }
+    }
+  }
+}

@@ -1,0 +1,620 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:prachtwerk-programme",
+      "runId": "run:ble-83-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.prachtwerkberlin.com/live-music-events",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main><h1>PROGRAMM </h1><div class='sk-fb-event' data-embed-id='35219'></div><script src='https://www.sociablekit.com/app/embed/facebook-events/widget.js'></script></main>",
+          "captureHash": "00fc7c9d2ab0843b208c5959405569babda090640241417608c8db39fd8d11a8",
+          "representation": "html"
+        },
+        {
+          "url": "https://data.accentapi.com/feed/35219.json",
+          "status": 200,
+          "contentType": "application/json",
+          "body": "{\"solution_info\":{\"show_feed\":\"true\"},\"settings\":{\"embed_id\":\"35219\",\"fb_page_id\":\"1405876992987330\",\"timezone\":\"Europe/Berlin\",\"predefined_search_keyword\":\"\",\"excluded_posts\":\"9002\",\"post_count\":\"1\"},\"events\":[{\"event_id\":\"1181377007794628\",\"event_time_id\":\"1181377007794628\",\"name\":\"GREG FREEMAN - Berlin, Prachtwerk\",\"start_date_raw\":\"2027-06-14\",\"start_time\":\"8:00 pm\",\"start_time_display\":\"true\",\"end_date_raw\":\"2027-06-14\",\"end_time\":\"8:00 pm\",\"end_time_display\":\"true\",\"html_link\":\"https://www.facebook.com/events/1181377007794628\",\"ticket_uri\":\"https://www.eventim.de/artist/greg-freeman/?affiliate=FKP&fbclid=example\",\"event_status\":\"\"},{\"event_id\":\"1428364746160966\",\"event_time_id\":\"1428364746160966\",\"name\":\"LowSwing All Stars with Lori Lieberman, Reema & Alon Lotringer\",\"start_date_raw\":\"2026-12-06\",\"start_time\":\"7:30 pm\",\"start_time_display\":\"true\",\"end_date_raw\":\"2026-12-06\",\"end_time\":\"7:30 pm\",\"end_time_display\":\"true\",\"html_link\":\"https://www.facebook.com/events/1428364746160966\",\"ticket_uri\":\"https://rausgegangen.de/en/events/lowswing-all-stars-with-lori-lieberman-reema-alon-lotringer-0/?fbclid=example\",\"event_status\":\"\"}]}",
+          "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+          "representation": "json"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "expectedSourceHash": "64286e36896a6a7b3fd701a5ae790932ab26736a51c1f8b74ac9e9d33bd7b291",
+    "accepted": true
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:prachtwerk-programme",
+      "runId": "run:ble-83-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.prachtwerkberlin.com/live-music-events",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main><h1>Programme</h1><div class='sk-fb-event' data-embed-id='35219'></div><script src='https://www.sociablekit.com/app/embed/facebook-events/widget.js'></script></main>",
+          "captureHash": "3ffd452899ad64113420471c3a24530918cc95bab7337deec514114d67b7de8a",
+          "representation": "html"
+        },
+        {
+          "url": "https://data.accentapi.com/feed/35219.json",
+          "status": 200,
+          "contentType": "application/json",
+          "body": "{\"solution_info\":{\"show_feed\":\"true\"},\"settings\":{\"embed_id\":\"35219\",\"fb_page_id\":\"1405876992987330\",\"timezone\":\"Europe/Berlin\",\"predefined_search_keyword\":\"\",\"excluded_posts\":\"9002\",\"post_count\":\"1\"},\"events\":[{\"event_id\":\"9000\",\"name\":\"Two performances\",\"start_date_raw\":\"2026-12-05\",\"start_time_display\":\"true\",\"event_time_id\":\"9002\"},{\"event_id\":\"9000\",\"name\":\"Two performances\",\"start_date_raw\":\"2026-12-05\",\"start_time_display\":\"true\",\"event_time_id\":\"9001\",\"start_time\":\"12:45 am\"},{\"event_id\":\"9000\",\"name\":\"Two performances\",\"start_date_raw\":\"2026-12-05\",\"start_time_display\":\"true\",\"event_time_id\":\"9004\",\"start_time\":\"12:45 pm\",\"event_status\":\"Postponed — new date TBA\"},{\"event_id\":\"9000\",\"name\":\"Two performances\",\"start_date_raw\":\"2026-12-04\",\"start_time_display\":\"true\",\"event_time_id\":\"9003\"},{\"name\":\"Date only\",\"start_date_raw\":\"2028-03-22\",\"ticket_uri\":\"not-a-link\"},{\"event_id\":\"9000\",\"name\":\"Two performances\",\"start_date_raw\":\"2026-12-05\",\"start_time_display\":\"true\",\"event_time_id\":\"9001\",\"start_time\":\"12:45 am\"}]}",
+          "captureHash": "b164579a84d54dfae962311f449172af2ae50c0a7a1a57b53d11ddb8b92394fe",
+          "representation": "json"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "expectedSourceHash": "2b463881a8122f62a216ce27882a0dc2053eb48c208bfc300b5d237f4f56c1b9",
+    "accepted": true
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:prachtwerk-programme",
+      "runId": "run:ble-83-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.prachtwerkberlin.com/live-music-events",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main><h1>PROGRAMM </h1><div class='sk-fb-event' data-embed-id='99999'></div><script src='https://www.sociablekit.com/app/embed/facebook-events/widget.js'></script></main>",
+          "captureHash": "dd3a86fe8f04e3eb5fff244718a3a5f0385174a097bf3e0fa2c598e604ca8957",
+          "representation": "html"
+        }
+      ]
+    },
+    "diagnostics": [
+      "prachtwerk-widget-layout",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "74ac5589e07240d247e931a813b0dcc7f9f5ee7c0e00cc0d138286aa0e3f6c7c",
+    "accepted": false
+  },
+  {
+    "id": "malformed-row-is-visible",
+    "input": {
+      "sourceId": "source:prachtwerk-programme",
+      "runId": "run:ble-83-malformed-row-is-visible",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.prachtwerkberlin.com/live-music-events",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main><h1>PROGRAMM </h1><div class='sk-fb-event' data-embed-id='35219'></div><script src='https://www.sociablekit.com/app/embed/facebook-events/widget.js'></script></main>",
+          "captureHash": "00fc7c9d2ab0843b208c5959405569babda090640241417608c8db39fd8d11a8",
+          "representation": "html"
+        },
+        {
+          "url": "https://data.accentapi.com/feed/35219.json",
+          "status": 200,
+          "contentType": "application/json",
+          "body": "{\"solution_info\":{\"show_feed\":\"true\"},\"settings\":{\"embed_id\":\"35219\",\"fb_page_id\":\"1405876992987330\",\"timezone\":\"Europe/Berlin\",\"predefined_search_keyword\":\"\",\"excluded_posts\":\"9002\",\"post_count\":\"1\"},\"events\":[{\"event_id\":\"1181377007794628\",\"event_time_id\":\"1181377007794628\",\"name\":\"GREG FREEMAN - Berlin, Prachtwerk\",\"start_date_raw\":\"2027-06-14\",\"start_time\":\"8:00 pm\",\"start_time_display\":\"true\",\"end_date_raw\":\"2027-06-14\",\"end_time\":\"8:00 pm\",\"end_time_display\":\"true\",\"html_link\":\"https://www.facebook.com/events/1181377007794628\",\"ticket_uri\":\"https://www.eventim.de/artist/greg-freeman/?affiliate=FKP&fbclid=example\",\"event_status\":\"\"},{\"event_id\":\"1428364746160966\",\"event_time_id\":\"1428364746160966\",\"name\":\"\",\"start_date_raw\":\"2026-12-06\",\"start_time\":\"7:30 pm\",\"start_time_display\":\"true\",\"end_date_raw\":\"2026-12-06\",\"end_time\":\"7:30 pm\",\"end_time_display\":\"true\",\"html_link\":\"https://www.facebook.com/events/1428364746160966\",\"ticket_uri\":\"https://rausgegangen.de/en/events/lowswing-all-stars-with-lori-lieberman-reema-alon-lotringer-0/?fbclid=example\",\"event_status\":\"\"}]}",
+          "captureHash": "2a1568e5f409a95480df1d3a553fd056224e7e1ab0cde33f20c72940e8ddfc3c",
+          "representation": "json"
+        }
+      ]
+    },
+    "diagnostics": [
+      "prachtwerk-required-row-field",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "4f68ee82e2a0500a479f7375c53b3219cc2b2060c3da6bdb3dc17928950da2b2",
+    "accepted": false
+  },
+  {
+    "id": "active-empty",
+    "input": {
+      "sourceId": "source:prachtwerk-programme",
+      "runId": "run:ble-83-active-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.prachtwerkberlin.com/live-music-events",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main><h1>Programme</h1><div class='sk-fb-event' data-embed-id='35219'></div><script src='https://www.sociablekit.com/app/embed/facebook-events/widget.js'></script></main>",
+          "captureHash": "3ffd452899ad64113420471c3a24530918cc95bab7337deec514114d67b7de8a",
+          "representation": "html"
+        },
+        {
+          "url": "https://data.accentapi.com/feed/35219.json",
+          "status": 200,
+          "contentType": "application/json",
+          "body": "{\"solution_info\":{\"show_feed\":\"true\"},\"settings\":{\"embed_id\":\"35219\",\"fb_page_id\":\"1405876992987330\",\"timezone\":\"Europe/Berlin\",\"predefined_search_keyword\":\"\",\"excluded_posts\":\"9002\",\"post_count\":\"1\"},\"events\":[]}",
+          "captureHash": "8e9a615ff65e2c4db21db6774a968dfd29f46bcea5480801d4e42f7573a1cf00",
+          "representation": "json"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "expectedSourceHash": "9a68b68cc55f7995c59c44dcd37b88bf1a78a1ba19a166ccbfddef9a6b981bcd",
+    "accepted": true
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:prachtwerk-programme",
+      "runId": "run:ble-83-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T09:00:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:prachtwerk-programme",
+        "adapterVersion": "prachtwerk-programme-v1",
+        "runId": "run:ble-83-training",
+        "startedAt": "2026-12-05T09:00:00.000Z",
+        "finishedAt": "2026-12-05T09:00:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:prachtwerk-programme",
+            "runId": "run:ble-83-training",
+            "url": "https://data.accentapi.com/feed/35219.json",
+            "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+            "locator": "/events",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-05",
+              "to": null
+            },
+            "locationIds": [
+              "location:prachtwerk"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:prachtwerk-programme",
+                "runId": "run:ble-83-training",
+                "url": "https://data.accentapi.com/feed/35219.json",
+                "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+                "locator": "/events",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://www.prachtwerkberlin.com/live-music-events",
+              "https://data.accentapi.com/feed/35219.json"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 2,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": []
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:d488ffcdde8c79488b33027edd05a12284bf1311c3c4c453d328d26a70cb454d",
+            "identity": {
+              "sourceId": "source:prachtwerk-programme",
+              "occurrenceKey": "native:1181377007794628",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "1181377007794628",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.facebook.com/events/1181377007794628",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.eventim.de/artist/greg-freeman/?affiliate=FKP"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "GREG FREEMAN - Berlin, Prachtwerk",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-06-14",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-06-14T18:00:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": "8:00 pm",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2027-06-14"
+              },
+              "locationIds": [
+                "location:prachtwerk"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:prachtwerk-programme",
+                "runId": "run:ble-83-training",
+                "url": "https://data.accentapi.com/feed/35219.json",
+                "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+                "locator": "/events/0",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "f0c42cb6b9506b0a7bba6dbe3a81dcd5aca3eb96b0be1ef0ab147474b3f190fc",
+            "firstSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedRunId": "run:ble-83-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:af1f0d9465c44e81cd6098ae9562ec959b587ff87a6168438ad2061675d4a9eb",
+            "identity": {
+              "sourceId": "source:prachtwerk-programme",
+              "occurrenceKey": "native:1428364746160966",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "1428364746160966",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.facebook.com/events/1428364746160966",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://rausgegangen.de/en/events/lowswing-all-stars-with-lori-lieberman-reema-alon-lotringer-0/"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "LowSwing All Stars with Lori Lieberman, Reema & Alon Lotringer",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-06",
+                  "localTime": "19:30",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-06T18:30:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "7:30 pm",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2026-12-06"
+              },
+              "locationIds": [
+                "location:prachtwerk"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:prachtwerk-programme",
+                "runId": "run:ble-83-training",
+                "url": "https://data.accentapi.com/feed/35219.json",
+                "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+                "locator": "/events/1",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "c9df8b20acbf9d39907d5f57caa0823414369bdbef427474debe3ce8cada0c9e",
+            "firstSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedRunId": "run:ble-83-training"
+          }
+        ],
+        "diagnostics": []
+      },
+      "responses": [
+        {
+          "url": "https://www.prachtwerkberlin.com/live-music-events",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main><h1>PROGRAMM </h1><div class='sk-fb-event' data-embed-id='35219'></div><script src='https://www.sociablekit.com/app/embed/facebook-events/widget.js'></script></main>",
+          "captureHash": "00fc7c9d2ab0843b208c5959405569babda090640241417608c8db39fd8d11a8",
+          "representation": "html"
+        },
+        {
+          "url": "https://data.accentapi.com/feed/35219.json",
+          "status": 200,
+          "contentType": "application/json",
+          "body": "{\"solution_info\":{\"show_feed\":\"true\"},\"settings\":{\"embed_id\":\"35219\",\"fb_page_id\":\"1405876992987330\",\"timezone\":\"Europe/Berlin\",\"predefined_search_keyword\":\"\",\"excluded_posts\":\"9002\",\"post_count\":\"1\"},\"events\":[{\"event_id\":\"1181377007794628\",\"event_time_id\":\"1181377007794628\",\"name\":\"GREG FREEMAN - Berlin, Prachtwerk\",\"start_date_raw\":\"2027-06-14\",\"start_time\":\"8:00 pm\",\"start_time_display\":\"true\",\"end_date_raw\":\"2027-06-14\",\"end_time\":\"8:00 pm\",\"end_time_display\":\"true\",\"html_link\":\"https://www.facebook.com/events/1181377007794628\",\"ticket_uri\":\"https://www.eventim.de/artist/greg-freeman/?affiliate=FKP&fbclid=example\",\"event_status\":\"\"},{\"event_id\":\"1428364746160966\",\"event_time_id\":\"1428364746160966\",\"name\":\"LowSwing All Stars with Lori Lieberman, Reema & Alon Lotringer\",\"start_date_raw\":\"2026-12-06\",\"start_time\":\"7:30 pm\",\"start_time_display\":\"true\",\"end_date_raw\":\"2026-12-06\",\"end_time\":\"7:30 pm\",\"end_time_display\":\"true\",\"html_link\":\"https://www.facebook.com/events/1428364746160966\",\"ticket_uri\":\"https://rausgegangen.de/en/events/lowswing-all-stars-with-lori-lieberman-reema-alon-lotringer-0/?fbclid=example\",\"event_status\":\"\"}]}",
+          "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+          "representation": "json"
+        }
+      ]
+    },
+    "diagnostics": [],
+    "expectedSourceHash": "b3177d23f0a225ce77405876994d54309b01a60e3641d010b63cd8211e650024",
+    "accepted": true
+  },
+  {
+    "id": "required-response-failure",
+    "input": {
+      "sourceId": "source:prachtwerk-programme",
+      "runId": "run:ble-83-required-response-failure",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T09:00:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:prachtwerk-programme",
+        "adapterVersion": "prachtwerk-programme-v1",
+        "runId": "run:ble-83-training",
+        "startedAt": "2026-12-05T09:00:00.000Z",
+        "finishedAt": "2026-12-05T09:00:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-05",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:prachtwerk-programme",
+            "runId": "run:ble-83-training",
+            "url": "https://data.accentapi.com/feed/35219.json",
+            "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+            "locator": "/events",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-05",
+              "to": null
+            },
+            "locationIds": [
+              "location:prachtwerk"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:prachtwerk-programme",
+                "runId": "run:ble-83-training",
+                "url": "https://data.accentapi.com/feed/35219.json",
+                "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+                "locator": "/events",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://www.prachtwerkberlin.com/live-music-events",
+              "https://data.accentapi.com/feed/35219.json"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 2,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": []
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:d488ffcdde8c79488b33027edd05a12284bf1311c3c4c453d328d26a70cb454d",
+            "identity": {
+              "sourceId": "source:prachtwerk-programme",
+              "occurrenceKey": "native:1181377007794628",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "1181377007794628",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.facebook.com/events/1181377007794628",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.eventim.de/artist/greg-freeman/?affiliate=FKP"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "GREG FREEMAN - Berlin, Prachtwerk",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-06-14",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-06-14T18:00:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": "8:00 pm",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2027-06-14"
+              },
+              "locationIds": [
+                "location:prachtwerk"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:prachtwerk-programme",
+                "runId": "run:ble-83-training",
+                "url": "https://data.accentapi.com/feed/35219.json",
+                "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+                "locator": "/events/0",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "f0c42cb6b9506b0a7bba6dbe3a81dcd5aca3eb96b0be1ef0ab147474b3f190fc",
+            "firstSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedRunId": "run:ble-83-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:af1f0d9465c44e81cd6098ae9562ec959b587ff87a6168438ad2061675d4a9eb",
+            "identity": {
+              "sourceId": "source:prachtwerk-programme",
+              "occurrenceKey": "native:1428364746160966",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "1428364746160966",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://www.facebook.com/events/1428364746160966",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://rausgegangen.de/en/events/lowswing-all-stars-with-lori-lieberman-reema-alon-lotringer-0/"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "LowSwing All Stars with Lori Lieberman, Reema & Alon Lotringer",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-06",
+                  "localTime": "19:30",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-06T18:30:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "7:30 pm",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "2026-12-06"
+              },
+              "locationIds": [
+                "location:prachtwerk"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:prachtwerk-programme",
+                "runId": "run:ble-83-training",
+                "url": "https://data.accentapi.com/feed/35219.json",
+                "captureHash": "10a76deab3f7a2fcf96672f13881f9fb7e154f3c3e9d51bd9033d68bf416f566",
+                "locator": "/events/1",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "c9df8b20acbf9d39907d5f57caa0823414369bdbef427474debe3ce8cada0c9e",
+            "firstSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastSeenAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedAt": "2026-12-05T09:00:00.000Z",
+            "lastConfirmedRunId": "run:ble-83-training"
+          }
+        ],
+        "diagnostics": []
+      },
+      "responses": [
+        {
+          "url": "https://www.prachtwerkberlin.com/live-music-events",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main><h1>PROGRAMM </h1><div class='sk-fb-event' data-embed-id='35219'></div><script src='https://www.sociablekit.com/app/embed/facebook-events/widget.js'></script></main>",
+          "captureHash": "00fc7c9d2ab0843b208c5959405569babda090640241417608c8db39fd8d11a8",
+          "representation": "html"
+        },
+        {
+          "url": "https://data.accentapi.com/feed/35219.json",
+          "status": 403,
+          "contentType": "application/json",
+          "body": "unavailable",
+          "captureHash": "ba691ba042bcedd9a61a36f5969026bc95859dccdc7e47f24e6bce35673baf2f",
+          "representation": "json"
+        }
+      ]
+    },
+    "diagnostics": [
+      "source-http-403",
+      "required-graph-incomplete",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "a284c289232b180fe2a34bc1b864ad9b52ad2025affc54c820160f9dacd19081",
+    "accepted": false
+  }
+]

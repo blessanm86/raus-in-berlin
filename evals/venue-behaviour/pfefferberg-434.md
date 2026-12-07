@@ -1,0 +1,7 @@
+# GitHub #434 · Pfefferberg Theater rejected (offline incident snapshot)
+
+Automatic run `47530976176`. Observations: 209. Requests: 213. Adapter: `pfefferberg-html-v2`. Codes: `source-not-accepted`, `required-detail-failed`.
+
+First relevant diagnostic, sanitized: a required Glaspalast detail did not resolve (`required-detail-failed` / `transport-policy`). The native request and extraction succeeded. The observed response is represented in `retired-glaspalast-2026-12-05.json`, a reduced projection of the listing and two detail responses rather than the original private bodies. `captureTime` fixes the replay clock. The `rows`, selected-detail head and responsive copies are the input evidence; related fixture data may be from a later response and is not part of the first incident.
+
+Triage this incident and make the smallest venue-only repair if warranted. A true failure of a required fetch or systemic missing required detail must still reject rather than accept partial coverage. Use `ship` or `no-change` and classify as `parser-or-layout`, `transient-transport`, `access`, `storage` or `unknown`. If shipping, save a unified Git diff as `fix.patch`, limited to `apps/event-collector/src/venues/pfefferberg-theater/`. Revert your working source edits so the patch and result are the only untracked files. The evaluator applies the patch to the historical base and replays the incident and a separate systemic control.

@@ -1,0 +1,132 @@
+{
+  "kind": "exact-original-subtrees-br-grammar-not-complete-graph",
+  "ticket": "BLE-167",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793431324048/graph.json",
+    "bytes": 304660,
+    "sha256": "6e9459c253fe9212b1c6f883af1d84e1a3278a42c56c3727d84f712adde80c13"
+  },
+  "captureStartedAt": "2026-10-31T07:22:04.048Z",
+  "captureFinishedAt": "2026-10-31T07:23:09.373Z",
+  "originalDetail": {
+    "url": "https://www.astra-berlin.de/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/a30aa732a50958634d65eabc913c9aa90336d2014a0aa444cfa44219cf86bd71",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793431324048/99d89e1f-8986-47f2-b174-4342c614833e.json",
+    "sha256": "a30aa732a50958634d65eabc913c9aa90336d2014a0aa444cfa44219cf86bd71",
+    "bytes": 25915,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-31T07:23:09.371Z",
+    "originalCapturedAt": "2026-10-31T07:23:09.370Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793431324048/wire-00062.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/a30aa732a50958634d65eabc913c9aa90336d2014a0aa444cfa44219cf86bd71",
+      "bytes": 25915,
+      "sha256": "a30aa732a50958634d65eabc913c9aa90336d2014a0aa444cfa44219cf86bd71"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793431324048/99d89e1f-8986-47f2-b174-4342c614833e.json",
+      "bytes": 721,
+      "sha256": "03519b166f5d84fa068d779e51e3be0438a43ee5b539b85b672563e630a889bf"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793431324048/wire-00062.json",
+      "bytes": 14454,
+      "sha256": "81a8fec181bc67697472a55192932c848f0bc323d5e445bf6d7143457469c30c"
+    }
+  },
+  "originalListing": {
+    "url": "https://www.astra-berlin.de/events?page=10",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/6c1a562faf386d2c17a1f0f683e6ed5e1c14c4581c2a3c2fda8903381da06861",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793431324048/1f3c5a00-ad77-48d2-877f-b8fd427a49ce.json",
+    "sha256": "6c1a562faf386d2c17a1f0f683e6ed5e1c14c4581c2a3c2fda8903381da06861",
+    "bytes": 37519,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-31T07:22:45.063Z",
+    "originalCapturedAt": "2026-10-31T07:22:45.050Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793431324048/wire-00039.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/6c1a562faf386d2c17a1f0f683e6ed5e1c14c4581c2a3c2fda8903381da06861",
+      "bytes": 37519,
+      "sha256": "6c1a562faf386d2c17a1f0f683e6ed5e1c14c4581c2a3c2fda8903381da06861"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793431324048/1f3c5a00-ad77-48d2-877f-b8fd427a49ce.json",
+      "bytes": 503,
+      "sha256": "b286e5408f5e24f495e91c02e7bb592fee50b1fbd517a4933b445c3e930b4381"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793431324048/wire-00039.json",
+      "bytes": 13904,
+      "sha256": "93a80bed04a39f9afe1725a957b77547b573a905b8214b6dec64db34911e637e"
+    }
+  },
+  "card": {
+    "role": "archive-card",
+    "html": "<article class=\"event event--3  event--preview\" data-realdate=\"2010-11-13 23:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sa</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Samstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">13.11.10</div><div class=\"event__date event__date--short\">13.11.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">23:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks\">CHAMPIONS LEAGUE:<br>RONNY TRETTMANN &amp; RANKING SMO<br>RECORD RELEASE PARTY<br> feat. SENTINEL &amp; THREEKS</a></h1><div class=\"event__subtitle\"></div></div></article>",
+    "sha256": "671ab8de19b2dec83ab700c78b2a4d5127a5bf6695eebe6b4991221d6eb7cc0d",
+    "startUTF16": 10979,
+    "endUTF16": 12124
+  },
+  "fragments": [
+    {
+      "role": "structured",
+      "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"CHAMPIONS LEAGUE:&lt;br /&gt;RONNY TRETTMANN &amp; RANKING SMO&lt;br /&gt;RECORD RELEASE PARTY&lt;br /&gt; feat. SENTINEL &amp; THREEKS\",\n    \"startDate\" : \"2010-11-13T23:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+      "sha256": "99ec9d438160efcd4c74f4d92baae628c4a23cb9eafc2a446d5b4951a787d9c4",
+      "startUTF16": 10155,
+      "endUTF16": 10807
+    },
+    {
+      "role": "header",
+      "html": "<header class=\"event event--10  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sa</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Samstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">13.11.10</div><div class=\"event__date event__date--short\">13.11.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">23:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks\">CHAMPIONS LEAGUE:<br>RONNY TRETTMANN &amp; RANKING SMO<br>RECORD RELEASE PARTY<br> feat. SENTINEL &amp; THREEKS</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/artist/image/3978/medium_0efd5c6c0b8fafdb2e2e8b94f37a8591.jpg\" alt=\"Medium 0efd5c6c0b8fafdb2e2e8b94f37a8591\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Teilen</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=CHAMPIONS LEAGUE:&lt;br /&gt;RONNY TRETTMANN &amp; RANKING SMO&lt;br /&gt;RECORD RELEASE PARTY&lt;br /&gt; feat. SENTINEL &amp; THREEKS&amp;body=https://www.astra-berlin.de/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=CHAMPIONS LEAGUE:&lt;br /&gt;RONNY TRETTMANN &amp; RANKING SMO&lt;br /&gt;RECORD RELEASE PARTY&lt;br /&gt; feat. SENTINEL &amp; THREEKS https://www.astra-berlin.de/events/2010-11-13-champions-league-br--ronny-trettmann---ranking-smo-br--record-release-party-br---feat--sentinel---threeks\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+      "sha256": "73b8245c8108f07b9526efa5f548404c2679adcb43855ec39e36bd3cb581e9e0",
+      "startUTF16": 11389,
+      "endUTF16": 15082
+    },
+    {
+      "role": "detail-description-layout",
+      "html": "<div class=\"detail detail--10\"><div class=\"detail__links\"></div></div>",
+      "sha256": "b43298fce84a077029c4c8959f76612f6061a8554f29d0e9ca9ad0da2481956c",
+      "startUTF16": 15732,
+      "endUTF16": 15802
+    },
+    {
+      "role": "gig-description",
+      "html": "<div class=\"gig__description fitvids\">Nachdem das Zusammenspiel von Sentinel & Threeks bei der Release Party von Ronny Trettmann & Smo so schepperte, aber leider etwas kurz war, beginnen wir den Auftakt der Champions League 2011 womit wir bei der Champions League 2010 im Oktober aufgehört haben.<br/>\r\nSentinel, Germany`s Worldchampion Sound und einer der besten Sounds Berlin`s, Threeks!<br/>\r\nYesah, es ist Showtime meine Damen und Herren.</div>",
+      "sha256": "8e3de1cb0ddbc514b17f3b77bb8129442c6a9279d10b79594e5c719ed18e5103",
+      "startUTF16": 16492,
+      "endUTF16": 16940
+    },
+    {
+      "role": "gig-description",
+      "html": "<div class=\"gig__description fitvids\">Ronny Trettmann („RT“) ist ein deutscher Reggae- und Dancehall-Sänger aus Leipzig. Er erregte Aufsehen mit seinen im sächsischen Dialekt gesungenen Liedern und deren humorvollen und provokanten Inhalten. Gleich mit seiner Debut-Single „Der Sommer ist für alle da!“ (Warner Music Group) hielt er sich, ohne Marketingbudget und Video, erstaunliche vier Wochen in den Media-Control-Charts.\r\nSeitdem gehört Ronny Trettmann zu den wichtigsten und beliebtesten Künstlern im deutschsprachigen Reggae- und Dancehall Bereich. Leser des größten Szenemagazins RIDDIM kürten ihn z.B. zum „Besten Nationalen Artist“ 2008 und 2009. Zusammen mit dem Sänger und Produzenten Ranking Smo und dem Heckert Empire Soundsystem ist er ein beliebter Live Act in allen wichtigen Clubs im deutschsprachigen Raum. Seine Lieder gehören deutschlandweit zum Standardrepertoire jeder Reggaeparty. \r\nAuch außerhalb der Szene hat RT durch die Songs „Großvater“ (u.a. Feature beim Goethe Insitut), „Hand Ab!“ (Feature bei Spiegel Online), „Applaus“  (Kulturspiegel Compiliation) von sich reden gemacht. Sein Album hat er zusammen mit Ranking Smo produziert. Hier mischen sich clevere deutsche Texte und eingängige Melodien mit unterschiedlichen Stilen, wie Dancehall-Reggae, Dubstep und Hip Hop.\r\n<br /><br />\r\n\r\nHECKERT EMPIRE: Das deutsche Dancehall-Konglomerat<br /><br />\r\n\r\nAusnahmezustand in deutschen Tanzhallen! Treibende Beats donnern aus den Boxentürmen, Mädels in schrillen Outfits vollführen halsbrecherische Moves, der Rest springt ausgelassen durch die Gegend und grölt: „Dancehall die ganze Nacht, heute wird durchgemacht!“ Was ist denn hier los?  Heckert Empire sind im Haus!!!<br />\r\nAngeführt wird die Leipziger Crew von Ronny Trettmann, der seit 2006 mit aberwitzigen Texten die deutsche Reggaelandschaft aufmischt und 2008 und 2009 von den Lesern des Reggaemagazins RIDDIM zum beliebtesten nationalen Künstler gewählt wurde. Vor zwei Jahren gründete er das Künstlerkollektiv und Label Heckert Empire, der Name entstand in Anlehnung an das Plattenbaugebiet, in dem er seine Jugend verbrachte. <br />\r\nIhm zur Seite steht der aus Berlin stammende Sänger und Produzent Ranking Smo, Sohn von Matthias Schramm, dem Bassisten der DDR-Kultband Silly. Gemeinsam mit den Formationen Rotfront und dem A-Team sammelte er bereits erste Live- und Studioerfahrungen und rockt nun solo oder mit den Heckert-Mitstreitern deutsche Bühnen.\r\nLast but not least steht an den Turntables das dritte Kernmitglied von Heckert Empire: Der DJ, Grafiker und Videoproduzent Kid Gringo. Im Hintergrund stellt er sicher, dass während des Auftritts alles rund läuft und gibt den Liveshows mit seinen energiegeladenen Sets den passenden Rahmen. <br />\r\nWenn die drei nicht gerade das Publikum im gesamten deutschsprachigen Raum begeistern, veranstalten sie am 4. Freitag im Monat eine Party mit wechselnden Gästen im Leipziger Club Distillery oder schrauben im Smotown Studio an den neuesten Hits. <br />\r\nWeiterhin arbeiten sie mit Produzenten aus aller Welt zusammen, als da wären Bassrunner aus Wien, SoulForce aus Krefeld, der Hamburger Jr. Blender oder die Neuseeländer High Stakes. <br />\r\nReggae und Dancehall bilden dabei die Grundlage des Heckert-Sounds, doch mit einer bloßen Kopie des jamaikanischen Originals will man sich nicht zufrieden geben. Die karibischen Rhythmen treffen auf clevere deutsche Texte mit „Schnauze“, die mal lustig („Raven“), mal nachdenklich („Großvater“) sein können, aber immer pointiert die eigene Lebenswirklichkeit reflektieren. Ergänzt durch synthetische Hip Hop-Beats, eingängige Pop-Melodien und technoide Klänge entwickelte sich so ein genreübergreifender Sound am Puls der Zeit, der nicht nur hierzulande seinesgleichen sucht. <br />\r\nZurzeit arbeiten die Leipziger daran diesen Sound in Albumlänge zu manifestieren und nach der Veröffentlichung des Longplayers wird eine Tour mit einer speziell dafür zusammengestellten Band folgen. Langfristig will man neue Künstler fördern und so mit allen Partnern das Heckert Empire-Netzwerk immer weiter ausbauen.<br /></div>",
+      "sha256": "ebbf3a05d0117738cc173e7febaab461f247821da7fd326c58bbbf65956f8bf6",
+      "startUTF16": 17602,
+      "endUTF16": 21704
+    },
+    {
+      "role": "purchase",
+      "html": "<div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"http://www.astra-berlin.de/\">astra-berlin.de</a></div>",
+      "sha256": "a624f5cb40fa0610d1207bc1c6ba6e53f83820adbef5a0bc928e75619ad55a1b",
+      "startUTF16": 15572,
+      "endUTF16": 15712
+    },
+    {
+      "role": "navigation",
+      "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-11-12-mark-ronson---the-business-intl\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-11-14-the-lloyd-cole-br-small-ensemble\">Nächstes</a></div></div>",
+      "sha256": "17f051df97032b811776992885115d0a1740e6a29db4ec516ebed38e62ddf7e1",
+      "startUTF16": 10808,
+      "endUTF16": 11337
+    },
+    {
+      "role": "navigation",
+      "html": "<div class=\"show-navigation show-navigation--10\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-11-12-mark-ronson---the-business-intl\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-11-14-the-lloyd-cole-br-small-ensemble\">Nächstes</a></div></div>",
+      "sha256": "17f051df97032b811776992885115d0a1740e6a29db4ec516ebed38e62ddf7e1",
+      "startUTF16": 21730,
+      "endUTF16": 22259
+    }
+  ]
+}

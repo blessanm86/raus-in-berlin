@@ -1,0 +1,114 @@
+name: Main and dispatched web checks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      data-only:
+        description: Rebuild the production site from Blob without rerunning validation lanes (main only)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '37 0,6,12,18 * * *'
+      timezone: 'Etc/UTC'
+
+permissions:
+  contents: read
+
+jobs:
+  # Only native PR runs trigger the privileged replay reporter. Reuse their jobs
+  # for other validation events without publishing a PR workflow_run delivery.
+  validate:
+    if: github.event_name != 'schedule'
+    uses: ./.github/workflows/web-deploy.yml
+    with:
+      data-only: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.data-only }}
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+
+  production-watch:
+    name: Scheduled production release watch
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+    concurrency: web-production-watch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      issues: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.1'
+      - name: Prepare the read-only Blob publication verifier
+        run: |
+          npm install --global pnpm@12.23.0
+          pnpm install --frozen-lockfile
+          NX_DAEMON=false NX_NO_CLOUD=true pnpm exec nx run @raus-in-berlin/events:build --skip-nx-cache
+      - name: Read the Blob checkpoint credential
+        id: blob
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/blob
+          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+      - name: Check public homepage and production release age
+        id: check
+        env:
+          WATCH_BASE_SHA: ${{ github.sha }}
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          VERCEL_BLOB_RETRIES: '2'
+        run: node scripts/ci/public-release.mjs
+      - name: Sync scheduled production release incident
+        if: steps.check.outcome == 'success'
+        env:
+          RELEASE_CHECK_OUTCOME: ${{ steps.check.outcome }}
+          RELEASE_WATCH_STATUS: ${{ steps.check.outputs.status }}
+          RELEASE_WATCH_SHA: ${{ steps.check.outputs.sha }}
+          RELEASE_WATCH_DATA_STATUS: ${{ steps.check.outputs.data-status }}
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          retries: 3
+          script: |
+            const { join } = require('node:path');
+            const { pathToFileURL } = require('node:url');
+            const { syncProductionReleaseIncident } = await import(pathToFileURL(join(process.env.GITHUB_WORKSPACE, 'scripts/collection/incidents.mjs')).href);
+            await syncProductionReleaseIncident({ github, core, context });
+      - name: Read the Dash0 ingest configuration
+        if: ${{ !cancelled() && steps.check.outcome == 'success' && steps.check.outputs.generated-at-ms != '' }}
+        id: telemetry
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/dash0/telemetry
+          optional: DASH0_OTLP_INGEST_TOKEN DASH0_OTLP_ENDPOINT
+      - name: Reject partial Dash0 ingest configuration
+        if: >-
+          steps.telemetry.outcome == 'success' &&
+          ((fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_INGEST_TOKEN != '') !=
+           (fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_ENDPOINT != ''))
+        run: |
+          echo 'Set both Dash0 ingest values in Infisical, or leave both unset to disable telemetry.' >&2
+          exit 1
+      - name: Read the Dash0 dataset
+        if: steps.telemetry.outcome == 'success' && fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_INGEST_TOKEN != ''
+        id: dataset
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/dash0
+          required: DASH0_DATASET
+      - name: Export observed public programme timestamp
+        if: steps.dataset.outcome == 'success'
+        continue-on-error: true
+        env:
+          PUBLIC_GENERATED_AT_MS: ${{ steps.check.outputs.generated-at-ms }}
+          DASH0_OTLP_ENDPOINT: ${{ fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_ENDPOINT }}
+          DASH0_DATASET: ${{ fromJSON(steps.dataset.outputs.values || '{}').DASH0_DATASET }}
+          DASH0_AUTH_TOKEN: ${{ fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_INGEST_TOKEN }}
+        run: node scripts/ci/public-release.mjs --export-publication-gauge

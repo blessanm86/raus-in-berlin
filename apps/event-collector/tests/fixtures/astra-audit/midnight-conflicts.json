@@ -1,0 +1,310 @@
+{
+  "kind": "exact-original-three-midnight-conflicts-not-complete-graph",
+  "ticket": "BLE-166",
+  "supplementGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/graph.json",
+    "bytes": 49055,
+    "sha256": "8cf528219c46390738d7b35fdb3c2d48b5d44d240815d11f48fe401152f94fdc"
+  },
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793391298251/graph.json",
+    "bytes": 256002,
+    "sha256": "9bcf313cb1f9d0590f5e6e353bfbbca2cb4e454d166bff71f46623f34dda674a"
+  },
+  "captureStartedAt": "2026-10-30T20:19:27.330464Z",
+  "captureFinishedAt": "2026-10-30T20:19:30.563356Z",
+  "originalListing": {
+    "url": "https://www.astra-berlin.de/events?page=8",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/ad7c34fbed43678658348420fdac86ff2d3584d42bc2a630b6ac684205e53aef",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793391298251/a43e49c5-63a2-4d23-8681-d04b9bd13779.json",
+    "sha256": "ad7c34fbed43678658348420fdac86ff2d3584d42bc2a630b6ac684205e53aef",
+    "bytes": 36939,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-30T20:16:49.887Z",
+    "originalCapturedAt": "2026-10-30T20:16:49.885Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793391298251/wire-00107.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/ad7c34fbed43678658348420fdac86ff2d3584d42bc2a630b6ac684205e53aef",
+      "bytes": 36939,
+      "sha256": "ad7c34fbed43678658348420fdac86ff2d3584d42bc2a630b6ac684205e53aef"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793391298251/a43e49c5-63a2-4d23-8681-d04b9bd13779.json",
+      "bytes": 501,
+      "sha256": "ae93c7442d3f5769fec828813b277193455d632ef1308bedd3088f8466771c37"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793391298251/wire-00107.json",
+      "bytes": 13899,
+      "sha256": "6b6439bdbefda2a891623f651e07b6f6669ae4aa627b2193eb3870583cd52388"
+    }
+  },
+  "cases": [
+    {
+      "url": "https://www.astra-berlin.de/events/2010-06-26-form-club",
+      "originalDetail": {
+        "url": "https://www.astra-berlin.de/events/2010-06-26-form-club",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-1.body",
+        "bytes": 21004,
+        "sha256": "058c5c456cefa94a9adb27863ca27a511fab34a3c554c121caa540b13e0c6e36",
+        "originalCapturedAt": "2026-10-30T20:19:28.363916Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-1.json",
+        "delivery": "targeted-official-detail-audit",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-1.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-1.body",
+          "bytes": 21004,
+          "sha256": "058c5c456cefa94a9adb27863ca27a511fab34a3c554c121caa540b13e0c6e36"
+        },
+        "headers": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-1.headers",
+          "bytes": 899,
+          "sha256": "a49d9cf41c8025d1533e804b3ae57a63dd5eed6d3653fe3f0284303f95f629df"
+        },
+        "metadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-1.json",
+          "bytes": 14228,
+          "sha256": "4bcaf798564272bdb25ade33b9b9c1cda44aeffdd089e88a8f0fc03c6d70c6df"
+        }
+      },
+      "card": {
+        "role": "archive-card",
+        "html": "<article class=\"event event--2  event--preview\" data-realdate=\"2010-06-27 00:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">26.06.10</div><div class=\"event__date event__date--short\">26.06.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">00:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-06-26-form-club\">FORM CLUB</a></h1><div class=\"event__subtitle\"></div></div></article>",
+        "sha256": "c8be8e27a838410868f39d304bbb863002db59190cd172cf91b8eadfa6ef98a3",
+        "startUTF16": 20327,
+        "endUTF16": 21276
+      },
+      "fragments": [
+        {
+          "role": "structured",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"FORM CLUB\",\n    \"startDate\" : \"2010-06-26T00:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2010-06-26-form-club\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+          "sha256": "098ef43162de5aa8f3043c881a8bf6c3d85a849446dabfaefa47514e7ff64b44",
+          "startUTF16": 9931,
+          "endUTF16": 10361
+        },
+        {
+          "role": "header",
+          "html": "<header class=\"event event--7  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">26.06.10</div><div class=\"event__date event__date--short\">26.06.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">00:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-06-26-form-club\">FORM CLUB</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/672/medium_2bba57fcb1c6ebbbf8666671e2eac743.jpg\" alt=\"Medium 2bba57fcb1c6ebbbf8666671e2eac743\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2010-06-26-form-club\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2010-06-26-form-club\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=FORM CLUB&amp;body=https://www.astra-berlin.de/events/2010-06-26-form-club\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=FORM CLUB https://www.astra-berlin.de/events/2010-06-26-form-club\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+          "sha256": "e74fd868f862ac48a6dae3fb704d73be8a2723501956f3153ed0bf510466f7d2",
+          "startUTF16": 11020,
+          "endUTF16": 13877
+        },
+        {
+          "role": "detail-section",
+          "html": "<div class=\"detail detail--7\"><div class=\"detail__links\"></div></div>",
+          "sha256": "6a900bc5f8fa3c4d631a5c2c39d67f1b497870061774c9b52127a2f2ca151311",
+          "startUTF16": 14527,
+          "endUTF16": 14596
+        },
+        {
+          "role": "gig-description",
+          "html": "<div class=\"gig__description fitvids\">MTC YAW<br/>\r\nSeit 1997 ist MTC Yaw (\"Man They Call Yaw\") Resident-DJ der populärsten Raves in Deutschland (Jungle Mania, dem Boombastic Sound Club in Bremen und One Love).\r\n<br/>\r\nMit dem Remix der Hit-Single \"You Got Me\" von der US-Hip-Hop-Combo \"The Roots\" zeigte er der Öffentlichkeit, dass es in Deutschland sehr wohl guten Drum'n'Bass gibt. Seine Kreativität zeigt immer wieder neue Facetten. So mixt er beispielsweise MC Ferris und Afro auf einen düsteren Jungle-Beat. Nachdem er sich in der Szene etablieren konnte, gründete er 2003 sein eigenes Label \"Form Recording\". Zusammen mit seinem Partner Rollin B veröffentlichte er mehrere 12\"inches und sorgte mit dem Album \"Formagenda\" für Aufsehen in der nationalen und internationalen Szene.\r\n<br/>\r\nAMANING.<br/>\r\nAmaning könnte dem einen oder anderen Junglist in Berlin schon als DJ und Produzent bekannt sein. Seit Anfang des Jahres wohnt der Ex-Londoner nun in unserer Hauptstadt. Zunächst machte er allein durch seine musikalischen und deepen Produktionen auf sich aufmerksam. So veröffentlichte er unter anderem auf METALHEADZ, SOUL:R und RENEGADE, drei der einflussreichsten Drum'n'Bass-Labels.<br/>\r\nMC SOULTRAIN<br/>\r\nJahr für Jahr wird Soutrain als bester Drum'n'Bass MC Deutschlands gewählt. Ohne Zweifel gehört er zu den meistgebuchten Mcs des europäischen Festlandes. Als der \"Marathon Man\" chattet er über Stunden, ohne sich zu wiederholen. Zur zeit arbeitet er an seinem ersten Dancehall Album.</div>",
+          "sha256": "e25d2f7a0b04e05cade2995c1fe3004b4a3dbd0c0fa0a6d8e67bcd0aa71671f9",
+          "startUTF16": 14981,
+          "endUTF16": 16490
+        },
+        {
+          "role": "purchase",
+          "html": "<div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"http://www.astra-berlin.de/\">astra-berlin.de</a></div>",
+          "sha256": "a624f5cb40fa0610d1207bc1c6ba6e53f83820adbef5a0bc928e75619ad55a1b",
+          "startUTF16": 14367,
+          "endUTF16": 14507
+        },
+        {
+          "role": "navigation",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-06-19-mondo-klit-rock-club\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-06-30-melissa-etheridge\">Next</a></div></div>",
+          "sha256": "a3e18f2f44030807ca3f9506ffc3c20cd7bc7afc9292e4592567490a18b708bb",
+          "startUTF16": 10362,
+          "endUTF16": 10857
+        },
+        {
+          "role": "navigation",
+          "html": "<div class=\"show-navigation show-navigation--7\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-06-19-mondo-klit-rock-club\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-06-30-melissa-etheridge\">Next</a></div></div>",
+          "sha256": "a3e18f2f44030807ca3f9506ffc3c20cd7bc7afc9292e4592567490a18b708bb",
+          "startUTF16": 16923,
+          "endUTF16": 17418
+        }
+      ]
+    },
+    {
+      "url": "https://www.astra-berlin.de/events/2010-07-24-form-club",
+      "originalDetail": {
+        "url": "https://www.astra-berlin.de/events/2010-07-24-form-club",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-2.body",
+        "bytes": 21073,
+        "sha256": "f88a00ca63901429fcd2cbb00c6fb44e95807a14550cb6bf6b33a1b4e35860bf",
+        "originalCapturedAt": "2026-10-30T20:19:29.351524Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-2.json",
+        "delivery": "targeted-official-detail-audit",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-2.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-2.body",
+          "bytes": 21073,
+          "sha256": "f88a00ca63901429fcd2cbb00c6fb44e95807a14550cb6bf6b33a1b4e35860bf"
+        },
+        "headers": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-2.headers",
+          "bytes": 899,
+          "sha256": "7450e806ffd390d76ce0d555347e2953503f32ac77dd92b0e07710695790a1d2"
+        },
+        "metadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-2.json",
+          "bytes": 14228,
+          "sha256": "320067265c6abb1a17e55067b5daac5843ecc50a2dd39009270f1029733f694f"
+        }
+      },
+      "card": {
+        "role": "archive-card",
+        "html": "<article class=\"event event--3  event--preview\" data-realdate=\"2010-07-25 00:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">24.07.10</div><div class=\"event__date event__date--short\">24.07.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">00:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-07-24-form-club\">FORM CLUB</a></h1><div class=\"event__subtitle\"></div></div></article>",
+        "sha256": "520f8f987d88236dbaf2c677fc1e2233c44a8f9f51dfd33c46c89092be951644",
+        "startUTF16": 28104,
+        "endUTF16": 29053
+      },
+      "fragments": [
+        {
+          "role": "structured",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"FORM CLUB\",\n    \"startDate\" : \"2010-07-24T00:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2010-07-24-form-club\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+          "sha256": "853eb14b1351f5196eeb583b9c8999615c86a1266b21e9547d68161a484a77d7",
+          "startUTF16": 9932,
+          "endUTF16": 10362
+        },
+        {
+          "role": "header",
+          "html": "<header class=\"event event--9  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sa</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Samstag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">24.07.10</div><div class=\"event__date event__date--short\">24.07.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">00:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-07-24-form-club\">FORM CLUB</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/672/medium_2bba57fcb1c6ebbbf8666671e2eac743.jpg\" alt=\"Medium 2bba57fcb1c6ebbbf8666671e2eac743\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Teilen</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2010-07-24-form-club\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2010-07-24-form-club\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=FORM CLUB&amp;body=https://www.astra-berlin.de/events/2010-07-24-form-club\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=FORM CLUB https://www.astra-berlin.de/events/2010-07-24-form-club\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+          "sha256": "0c5a09f016e627a3b410c70a8a10d041fd7115188c5ef06deffcd9dfae3c9745",
+          "startUTF16": 11052,
+          "endUTF16": 13908
+        },
+        {
+          "role": "detail-section",
+          "html": "<div class=\"detail detail--9\"><div class=\"detail__links\"></div></div>",
+          "sha256": "f5c6b9693d4072b870b7c098a22f9c38ce48d7bbd097a3ad75b15134aacc2a79",
+          "startUTF16": 14558,
+          "endUTF16": 14627
+        },
+        {
+          "role": "gig-description",
+          "html": "<div class=\"gig__description fitvids\">MTC YAW<br/>\r\nSeit 1997 ist MTC Yaw (\"Man They Call Yaw\") Resident-DJ der populärsten Raves in Deutschland (Jungle Mania, dem Boombastic Sound Club in Bremen und One Love).\r\n<br/>\r\nMit dem Remix der Hit-Single \"You Got Me\" von der US-Hip-Hop-Combo \"The Roots\" zeigte er der Öffentlichkeit, dass es in Deutschland sehr wohl guten Drum'n'Bass gibt. Seine Kreativität zeigt immer wieder neue Facetten. So mixt er beispielsweise MC Ferris und Afro auf einen düsteren Jungle-Beat. Nachdem er sich in der Szene etablieren konnte, gründete er 2003 sein eigenes Label \"Form Recording\". Zusammen mit seinem Partner Rollin B veröffentlichte er mehrere 12\"inches und sorgte mit dem Album \"Formagenda\" für Aufsehen in der nationalen und internationalen Szene.\r\n<br/>\r\nAMANING.<br/>\r\nAmaning könnte dem einen oder anderen Junglist in Berlin schon als DJ und Produzent bekannt sein. Seit Anfang des Jahres wohnt der Ex-Londoner nun in unserer Hauptstadt. Zunächst machte er allein durch seine musikalischen und deepen Produktionen auf sich aufmerksam. So veröffentlichte er unter anderem auf METALHEADZ, SOUL:R und RENEGADE, drei der einflussreichsten Drum'n'Bass-Labels.<br/>\r\nMC SOULTRAIN<br/>\r\nJahr für Jahr wird Soutrain als bester Drum'n'Bass MC Deutschlands gewählt. Ohne Zweifel gehört er zu den meistgebuchten Mcs des europäischen Festlandes. Als der \"Marathon Man\" chattet er über Stunden, ohne sich zu wiederholen. Zur zeit arbeitet er an seinem ersten Dancehall Album.</div>",
+          "sha256": "e25d2f7a0b04e05cade2995c1fe3004b4a3dbd0c0fa0a6d8e67bcd0aa71671f9",
+          "startUTF16": 15012,
+          "endUTF16": 16521
+        },
+        {
+          "role": "purchase",
+          "html": "<div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"http://www.astra-berlin.de/\">astra-berlin.de</a></div>",
+          "sha256": "a624f5cb40fa0610d1207bc1c6ba6e53f83820adbef5a0bc928e75619ad55a1b",
+          "startUTF16": 14398,
+          "endUTF16": 14538
+        },
+        {
+          "role": "navigation",
+          "html": "<div class=\"show-navigation show-navigation--9\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-07-24-emergenza-festival-br-ost---deutschland---finale-n-2\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-08-28-form-club\">Nächstes</a></div></div>",
+          "sha256": "d622837ba364e1c4b52d363fbc2dc52ca49e6521573258bbaf0b85b9a6c88741",
+          "startUTF16": 10363,
+          "endUTF16": 10889
+        },
+        {
+          "role": "navigation",
+          "html": "<div class=\"show-navigation show-navigation--9\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-07-24-emergenza-festival-br-ost---deutschland---finale-n-2\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-08-28-form-club\">Nächstes</a></div></div>",
+          "sha256": "d622837ba364e1c4b52d363fbc2dc52ca49e6521573258bbaf0b85b9a6c88741",
+          "startUTF16": 16957,
+          "endUTF16": 17483
+        }
+      ]
+    },
+    {
+      "url": "https://www.astra-berlin.de/events/2010-08-28-form-club",
+      "originalDetail": {
+        "url": "https://www.astra-berlin.de/events/2010-08-28-form-club",
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-3.body",
+        "bytes": 20956,
+        "sha256": "22439d3e82b7b90d58cf589dfc9cc61e3f6fd235b7d2ee33457c47e72e6fe0c0",
+        "originalCapturedAt": "2026-10-30T20:19:30.561314Z",
+        "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-3.json",
+        "delivery": "targeted-official-detail-audit",
+        "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-3.json",
+        "body": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-3.body",
+          "bytes": 20956,
+          "sha256": "22439d3e82b7b90d58cf589dfc9cc61e3f6fd235b7d2ee33457c47e72e6fe0c0"
+        },
+        "headers": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-3.headers",
+          "bytes": 899,
+          "sha256": "69549ca6cf381fb895119e6c20a54f85f9fc80bfb7545d34eba692e6052879f1"
+        },
+        "metadata": {
+          "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/ble166-form-club-audit-1793391567330/wire-3.json",
+          "bytes": 14227,
+          "sha256": "1483418203b22e7763d83c81764d2689df3fd01740e1a2d4646584da36149ac5"
+        }
+      },
+      "card": {
+        "role": "archive-card",
+        "html": "<article class=\"event event--4  event--preview\" data-realdate=\"2010-08-29 00:00:00 +0200\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">28.08.10</div><div class=\"event__date event__date--short\">28.08.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">00:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-08-28-form-club\">FORM CLUB</a></h1><div class=\"event__subtitle\"></div></div></article>",
+        "sha256": "e839197b0ae30d492a0d77579f91343122cc41276902814c56b1f9d8351fe270",
+        "startUTF16": 29053,
+        "endUTF16": 30002
+      },
+      "fragments": [
+        {
+          "role": "structured",
+          "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"FORM CLUB\",\n    \"startDate\" : \"2010-08-28T00:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2010-08-28-form-club\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+          "sha256": "1990a9945c2cc607b0ae42d20cea426e50320c3548e5dc48123e8d2d9556b025",
+          "startUTF16": 9931,
+          "endUTF16": 10361
+        },
+        {
+          "role": "header",
+          "html": "<header class=\"event event--1  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Sat</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Saturday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">28.08.10</div><div class=\"event__date event__date--short\">28.08.</div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">00:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Party @ Foyer</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2010-08-28-form-club\">FORM CLUB</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/party/image/672/medium_2bba57fcb1c6ebbbf8666671e2eac743.jpg\" alt=\"Medium 2bba57fcb1c6ebbbf8666671e2eac743\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2010-08-28-form-club\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2010-08-28-form-club\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=FORM CLUB&amp;body=https://www.astra-berlin.de/events/2010-08-28-form-club\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=FORM CLUB https://www.astra-berlin.de/events/2010-08-28-form-club\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+          "sha256": "144627ab1ce93fc928f36c763411e1594fb7993f1fca6344ec81cdad383ad561",
+          "startUTF16": 10996,
+          "endUTF16": 13853
+        },
+        {
+          "role": "detail-section",
+          "html": "<div class=\"detail detail--1\"><div class=\"detail__links\"></div></div>",
+          "sha256": "c4598a09c643f58fe3c483fe3cff661a31a79eeabc8d02b7d9af4baf4cfa3776",
+          "startUTF16": 14503,
+          "endUTF16": 14572
+        },
+        {
+          "role": "gig-description",
+          "html": "<div class=\"gig__description fitvids\">MTC YAW<br/>\r\nSeit 1997 ist MTC Yaw (\"Man They Call Yaw\") Resident-DJ der populärsten Raves in Deutschland (Jungle Mania, dem Boombastic Sound Club in Bremen und One Love).\r\n<br/>\r\nMit dem Remix der Hit-Single \"You Got Me\" von der US-Hip-Hop-Combo \"The Roots\" zeigte er der Öffentlichkeit, dass es in Deutschland sehr wohl guten Drum'n'Bass gibt. Seine Kreativität zeigt immer wieder neue Facetten. So mixt er beispielsweise MC Ferris und Afro auf einen düsteren Jungle-Beat. Nachdem er sich in der Szene etablieren konnte, gründete er 2003 sein eigenes Label \"Form Recording\". Zusammen mit seinem Partner Rollin B veröffentlichte er mehrere 12\"inches und sorgte mit dem Album \"Formagenda\" für Aufsehen in der nationalen und internationalen Szene.\r\n<br/>\r\nAMANING.<br/>\r\nAmaning könnte dem einen oder anderen Junglist in Berlin schon als DJ und Produzent bekannt sein. Seit Anfang des Jahres wohnt der Ex-Londoner nun in unserer Hauptstadt. Zunächst machte er allein durch seine musikalischen und deepen Produktionen auf sich aufmerksam. So veröffentlichte er unter anderem auf METALHEADZ, SOUL:R und RENEGADE, drei der einflussreichsten Drum'n'Bass-Labels.<br/>\r\nMC SOULTRAIN<br/>\r\nJahr für Jahr wird Soutrain als bester Drum'n'Bass MC Deutschlands gewählt. Ohne Zweifel gehört er zu den meistgebuchten Mcs des europäischen Festlandes. Als der \"Marathon Man\" chattet er über Stunden, ohne sich zu wiederholen. Zur zeit arbeitet er an seinem ersten Dancehall Album.</div>",
+          "sha256": "e25d2f7a0b04e05cade2995c1fe3004b4a3dbd0c0fa0a6d8e67bcd0aa71671f9",
+          "startUTF16": 14957,
+          "endUTF16": 16466
+        },
+        {
+          "role": "purchase",
+          "html": "<div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"http://www.astra-berlin.de/\">astra-berlin.de</a></div>",
+          "sha256": "a624f5cb40fa0610d1207bc1c6ba6e53f83820adbef5a0bc928e75619ad55a1b",
+          "startUTF16": 14343,
+          "endUTF16": 14483
+        },
+        {
+          "role": "navigation",
+          "html": "<div class=\"show-navigation show-navigation--1\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-07-24-form-club\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-09-10-eels\">Next</a></div></div>",
+          "sha256": "afc609a7ac9c88085adc55829828cf4325816e1405f658f05eea972fee1e6d20",
+          "startUTF16": 10362,
+          "endUTF16": 10833
+        },
+        {
+          "role": "navigation",
+          "html": "<div class=\"show-navigation show-navigation--1\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2010-07-24-form-club\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2010-09-10-eels\">Next</a></div></div>",
+          "sha256": "afc609a7ac9c88085adc55829828cf4325816e1405f658f05eea972fee1e6d20",
+          "startUTF16": 16899,
+          "endUTF16": 17370
+        }
+      ]
+    }
+  ]
+}

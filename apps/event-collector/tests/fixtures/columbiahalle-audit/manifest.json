@@ -1,0 +1,67 @@
+{
+  "kind": "controlled-subset-envelope-around-exact-source-DOM-projections",
+  "scope": "Development required-field projections only; optional biographies omitted, so no description-equivalence or complete programme/independent quality claim",
+  "path": "apps/event-collector/tests/fixtures/columbiahalle-audit/source-projections.json",
+  "sha256": "e242a01ddf6ef4c5bc882896ed7b3af900471f197b87d054836d2f16c5baa3e4",
+  "bytes": 86700,
+  "sourceRootSha256": {
+    "de": "9330925ebc2ce1cf401ae81dc0e6ab8e52256586201190fa8bb5a444aa62cae7",
+    "en": "58507c33d074ed83b000769781cbcef1571205c65437ba32197d12eebde068cf"
+  },
+  "selectedNativeIds": [
+    "9766",
+    "9755",
+    "9683",
+    "7314",
+    "9690",
+    "9691",
+    "9758",
+    "9774",
+    "9792",
+    "9795",
+    "9794",
+    "9687"
+  ],
+  "sourceInputs": [
+    {
+      "url": "https://www.columbiahalle.berlin/veranstaltungen.html",
+      "sha256": "9330925ebc2ce1cf401ae81dc0e6ab8e52256586201190fa8bb5a444aa62cae7",
+      "bytes": 292400,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T06:51:06.835Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.columbiahalle.berlin/events.html",
+      "sha256": "58507c33d074ed83b000769781cbcef1571205c65437ba32197d12eebde068cf",
+      "bytes": 290538,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T06:51:07.184Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.columbiahalle.berlin/kontakt.html",
+      "sha256": "2d4ca27a8cdb8e77dbbe81e22a866c23d9ac0be94f48631ec63ba9fe42e10e34",
+      "bytes": 20904,
+      "contentType": "text/html; charset=UTF-8",
+      "capturedAt": "2026-11-16T06:51:07.288Z",
+      "requestAccept": "text/html"
+    },
+    {
+      "url": "https://www.columbiahalle.berlin/veranstaltung/saint-levant.html",
+      "sha256": "780105882b6efdb88139b7bad1b1bdc492fa7d8eeb0c014ced56d416c38c3986",
+      "bytes": 468,
+      "contentType": "text/calendar; charset=utf-8",
+      "capturedAt": "2026-11-16T06:51:07.541Z",
+      "requestAccept": "application/json,text/html,text/plain;q=0.9"
+    },
+    {
+      "url": "https://www.columbiahalle.berlin/veranstaltung/sidos-weihnachtsshow-2026-5.html",
+      "sha256": "70ff705c58f9b704852b569212fcd0522f809a4c8a179b424cdccbd79f83fc5c",
+      "bytes": 1118,
+      "contentType": "text/calendar; charset=utf-8",
+      "capturedAt": "2026-11-16T06:51:07.718Z",
+      "requestAccept": "application/json,text/html,text/plain;q=0.9"
+    }
+  ]
+}

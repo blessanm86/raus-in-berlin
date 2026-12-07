@@ -1,0 +1,211 @@
+{
+  "kind": "badehaus-source-derived-projections-v1",
+  "sourceCaptureDate": "2026-10-30",
+  "trainingUse": "Selected positive fields are development regression cases, not independent quality holdout.",
+  "entries": [
+    {
+      "slug": "campa-record-release",
+      "url": "https://badehaus-berlin.com/events/campa-record-release/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/campa-record-release.html",
+      "sha256": "b9fe7fe61c2288e75a4bf9e4869070063de462fe76f54420e624bbeb6386b45f",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/013.body",
+        "sha256": "0444ced3b7e5f8f9484b11f900ceae421ba1bcae9bb0489aba635f5dececb6cd",
+        "bytes": 122224
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "anna-erhard",
+      "url": "https://badehaus-berlin.com/events/anna-erhard/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/anna-erhard.html",
+      "sha256": "fba053aa9d67d4ec1da61d025000846667aca78d68cbd9949d305e69482ce37b",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/006.body",
+        "sha256": "50b04c35c096f05bfdb10516a115a059cd4b868ebd0cb227e6d412395fb0e965",
+        "bytes": 121604
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "darlin",
+      "url": "https://badehaus-berlin.com/events/darlin/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/darlin.html",
+      "sha256": "8ac04d02b9ab3c58b2e2f89635c6512485286fa39734cf5616519069f99493ea",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/018.body",
+        "sha256": "fcdecbaff47368e259880d1919ce0adc9430655d14db07d95c2e53f4293ca3b7",
+        "bytes": 121252
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "pubquiz-with-simply-quiz-191",
+      "url": "https://badehaus-berlin.com/events/pubquiz-with-simply-quiz-191/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/pubquiz-with-simply-quiz-191.html",
+      "sha256": "117bbfdb7dbffcbae88cd5dbe55d018ccbbde6a66b8aa8ae215b0a17041f3b8d",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/059.body",
+        "sha256": "29de32f3ff2e2112fdc5e74f7d379c2ff72b614edf508b82a203bda5200dd210",
+        "bytes": 120542
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "atr-party-3",
+      "url": "https://badehaus-berlin.com/events/atr-party-3/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/atr-party-3.html",
+      "sha256": "3ecc0283599fad4a8509d12f84c647df3d4dfa7a48b75b090014f59d66ca920f",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/009.body",
+        "sha256": "eb77ce0a2187179c9207b92a1be9a0d4525deb6b063afe08c95dc60d8df8a70d",
+        "bytes": 120372
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "call-me-maybe-2000s-2010s-pop-party-10",
+      "url": "https://badehaus-berlin.com/events/call-me-maybe-2000s-2010s-pop-party-10/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/call-me-maybe-2000s-2010s-pop-party-10.html",
+      "sha256": "e58865842711f515def9adbe6443b2c0bdce3898b31270a9e01f080e810c011f",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/012.body",
+        "sha256": "3f7e4e34df9e5dab0a34c1ee6d7afc0c83708b701d1bfe05d493562fecc1ee29",
+        "bytes": 123848
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "emelie-trahan",
+      "url": "https://badehaus-berlin.com/events/emelie-trahan/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/emelie-trahan.html",
+      "sha256": "3215bcd802d3c1d216924c0de9ceb161ab82b690a97202b1d383e247a2771bf3",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/023.body",
+        "sha256": "7560e44f32bca1e211237a78c836330065778aa243079f1a7cf47be2bcd9a907",
+        "bytes": 121996
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "freak-on-a-leash-unleashed-27",
+      "url": "https://badehaus-berlin.com/events/freak-on-a-leash-unleashed-27/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/freak-on-a-leash-unleashed-27.html",
+      "sha256": "60091a6f5111a02d1944252f193521b8d7cbf0cca41b9443dc1c5f0f26def370",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/030.body",
+        "sha256": "6e17fe0917c85e7d3297a763b0b21a3804cc66101d2a22b1bb63fbd7057a854c",
+        "bytes": 122343
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "the-swag-jam-133",
+      "url": "https://badehaus-berlin.com/events/the-swag-jam-133/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/the-swag-jam-133.html",
+      "sha256": "d48fc656490e5e45256adbd2e78090c6cc7c24a56fd5ce229ce4c937263cd048",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/077.body",
+        "sha256": "de283185f45f5fda43c23762e508bd01d17024e61faf2ff60a49e3603bad4652",
+        "bytes": 121934
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "tir-nan-og-born-to-folk",
+      "url": "https://badehaus-berlin.com/events/tir-nan-og-born-to-folk/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/tir-nan-og-born-to-folk.html",
+      "sha256": "e01596658148c771bc5287eaf9c0664593767e286d734fdb01ba8fd22101591a",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/078.body",
+        "sha256": "d1a60f708a4dc92698154d4020b5f7ac11664f6c13dab7edaf0438ab4a539140",
+        "bytes": 123199
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "yosho",
+      "url": "https://badehaus-berlin.com/events/yosho/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/yosho.html",
+      "sha256": "3781b410889d6b6fda5fea81cb87a406c9ec3ae7e0ed883a30d44524b5396f86",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/089.body",
+        "sha256": "1a5089c2793683a32d92f5b86fc25ed6a74ebcd32eed930e5a9fd954013d0a76",
+        "bytes": 123709
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "atlas-2",
+      "url": "https://badehaus-berlin.com/events/atlas-2/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/atlas-2.html",
+      "sha256": "f7fa58ec41809938ca8c3b4742989def408a1f9a5b254a26fa84183cb0cdaae8",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/008.body",
+        "sha256": "07851c4d9f0d73cfd3ad8c0ac9e6cfca01ca1cac905392a753221ba116391ba4",
+        "bytes": 121883
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "antje-schomaker",
+      "url": "https://badehaus-berlin.com/events/antje-schomaker/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/antje-schomaker.html",
+      "sha256": "d66ad94dbf0d082a4c4673913ba7f962316c53722f8da0fe7a2905272f521f29",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/007.body",
+        "sha256": "d61a1d686fa19ccd388cc3f08b544f0fb8f3248cfef708e2fb5095a4f80aa0f4",
+        "bytes": 123188
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "joel-sarakula-2",
+      "url": "https://badehaus-berlin.com/events/joel-sarakula-2/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/joel-sarakula-2.html",
+      "sha256": "0beae88a4adc9b552fa2a46637e92fb39f6d42fc5002dab968eab1a4dd951353",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/038.body",
+        "sha256": "2687141e714c137765f288120edf6936109b2bd8e28e176b27e07b3e5ebd88da",
+        "bytes": 121881
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "max-grimm-3",
+      "url": "https://badehaus-berlin.com/events/max-grimm-3/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/max-grimm-3.html",
+      "sha256": "0ae23877d9355869498520449e9dca08db66c1d8e7a8c4b62aae615519971e32",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/049.body",
+        "sha256": "581717ae78367814998e867cc95de74d5538237f64b21ccef0807f879aa61f7e",
+        "bytes": 120803
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "paula-paula-2",
+      "url": "https://badehaus-berlin.com/events/paula-paula-2/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/paula-paula-2.html",
+      "sha256": "2ec9e76486089c8306be05a06c2ace29bdb62793bffc162e50f78f5c15048459",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/055.body",
+        "sha256": "42f5ab6e2317d095972ab2c5256501e0931407fdba28ed3175210e77b2d2eba0",
+        "bytes": 121576
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    },
+    {
+      "slug": "paula-paula-zusatzshow",
+      "url": "https://badehaus-berlin.com/events/paula-paula-zusatzshow/",
+      "path": "apps/event-collector/tests/fixtures/badehaus/paula-paula-zusatzshow.html",
+      "sha256": "55cac75cdd54c1e6b68b2a3c06ef85b03c511b2fbb8e2cc29a798f1abf2038a9",
+      "sourceBody": {
+        "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/audit/badehaus-2026-10-30/full-graph/056.body",
+        "sha256": "6763702b3c5ca55980c0372f3a145be438359c652eadae366f4bc2fa8af952ad",
+        "bytes": 121932
+      },
+      "transformation": "Source-derived DOM projection: canonical/category anchors + native event wrapper; remove images, iframes and scripts; htmlparser2 entity decode/domutils serialization; strip trailing formatting whitespace. No fabricated event fields."
+    }
+  ]
+}

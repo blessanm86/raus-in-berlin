@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "official-safe-projections-plus-derived-DOM-presence",
+  "records": [
+    {
+      "response": "october",
+      "url": "https://www.kesselhaus.net/de/calendar?part=2026-10",
+      "captureHash": "5dcdfdc3c941a13fa90c26f6c0914367163ea79b22cc9b69085db807f4f9c76f",
+      "bytes": 1465502,
+      "id": "-OoeTDN3XewVIB_qOv1o",
+      "copyPointer": "store.a209581147520s.doc:/events//-OoeTDN3XewVIB_qOv1o/copy/current",
+      "revision": "2026-09-09T13:10:37.303Z",
+      "basePointer": "store.a209581147520s.doc:/events//-OoeTDN3XewVIB_qOv1o/meta:base/2026-09-09T13:10:37.303Z",
+      "base": {
+        "notes": [],
+        "venue": "/venues//kesselhaus",
+        "start": "2026-10-02T18:00:00.000Z",
+        "active": false,
+        "type": "/categories//event-types//subs//concert"
+      },
+      "de": {
+        "title": "DJ Seinfeld ",
+        "pretitle": "‘If This Is It’ LIVE"
+      },
+      "queryPointer": "store.a209581147520s.doc:/events/content$query/partly|asc|{\"filter\":{\"start\":{\"from\":\"2026-10\",\"to\":\"2026-11\"}},\"limit\":500}",
+      "queryResult": {
+        "id": "-OoeTDN3XewVIB_qOv1o",
+        "doc": {
+          "stamp": "2026-09-09T13:10:37.303Z",
+          "start": "2026-10-02T18:00:00.000Z",
+          "topics": [
+            "/categories//event-topics//subs//concerts",
+            "/categories//event-topics//subs//festivals",
+            "/categories//event-topics//subs//international",
+            "/categories//event-topics//subs//-OHwH9o0-EU1q7CXyl23"
+          ]
+        },
+        "urlid": "/events//-OoeTDN3XewVIB_qOv1o",
+        "stamp": "current",
+        "prove": "2026-09-09T13:10:37.303Z"
+      },
+      "visibleOccurrenceLinkPresent": false
+    },
+    {
+      "response": "archive-2025",
+      "url": "https://www.kesselhaus.net/de/calendar?part=2025-10",
+      "captureHash": "354fe3aaa492fc1eef5a5f3a055c0b6bc16bb2faaa3c267ec0cc91a7d8051cfd",
+      "bytes": 1324610,
+      "id": "-OZJx-KUmUlJqhE6S2a7",
+      "copyPointer": "store.a209581147520s.doc:/events//-OZJx-KUmUlJqhE6S2a7/copy/current",
+      "revision": "2025-09-08T13:18:36.631Z",
+      "basePointer": "store.a209581147520s.doc:/events//-OZJx-KUmUlJqhE6S2a7/meta:base/2025-09-08T13:18:36.631Z",
+      "base": {
+        "type": "/categories//event-types//subs//concert",
+        "venue": "/venues//kesselhaus",
+        "start": "2025-10-02T19:00:00.000Z",
+        "active": false,
+        "notes": []
+      },
+      "de": {
+        "title": "Fousheé",
+        "pretitle": "TRAUMA pres.",
+        "subtitle": "Elias Rønnenfelt, Fine, Bill Kouligas"
+      },
+      "queryPointer": "store.a209581147520s.doc:/events/content$query/partly|asc|{\"filter\":{\"start\":{\"from\":\"2025-10\",\"to\":\"2025-11\"}},\"limit\":500}",
+      "queryResult": {
+        "id": "-OZJx-KUmUlJqhE6S2a7",
+        "doc": {
+          "stamp": "2025-09-08T13:18:36.631Z",
+          "start": "2025-10-02T19:00:00.000Z",
+          "topics": [
+            "/categories//event-topics//subs//concerts",
+            "/categories//event-topics//subs//festivals",
+            "/categories//event-topics//subs//international",
+            "/categories//event-topics//subs//highlights"
+          ]
+        },
+        "urlid": "/events//-OZJx-KUmUlJqhE6S2a7",
+        "stamp": "current",
+        "prove": "2025-09-08T13:18:36.631Z"
+      },
+      "visibleOccurrenceLinkPresent": false
+    }
+  ],
+  "clientFilter": {
+    "response": "main-js",
+    "captureHash": "2dc494a47bf8469ae02c0021b19937599416cef30b6a47a8fed23d8b92fc8fc7",
+    "start": 1702068,
+    "end": 1702158,
+    "exact": "active:{field:\"$doc.active\",operation:\"==\",value:!0,exec:\"client\"}},m._filtering_);let v,b"
+  },
+  "disabledChild": {
+    "response": "archive-2002",
+    "captureHash": "84698ecc2b2b57791bc69b99b2b194e1264176c75965a90ca059892233d34246",
+    "start": 200449,
+    "end": 200869,
+    "exact": "href=\"/de/calendar?part=2002-01\" tabindex=\"0\" aria-disabled=\"false\"><span class=\"mat-button-wrapper\"><!----><div _ngcontent-sc19=\"\" class=\"item month disabled ng-star-inserted\" classname=\"item month   disabled\">Januar</div><!----></span><div class=\"mat-button-ripple mat-ripple\" matripple=\"\"></div><div class=\"mat-button-focus-overlay\"></div></a><!----><!----><!----><!----><!----><!----><!----></snap-link-raw><!----><s"
+  }
+}

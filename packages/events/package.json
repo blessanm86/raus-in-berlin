@@ -1,0 +1,29 @@
+{
+  "name": "@raus-in-berlin/events",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build tsconfig.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit --composite false --incremental false && tsc --project tsconfig.test.json",
+    "test": "vitest run --config ../../vitest.config.mts"
+  },
+  "nx": {
+    "targets": {
+      "test": {
+        "dependsOn": [
+          "build"
+        ]
+      }
+    }
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

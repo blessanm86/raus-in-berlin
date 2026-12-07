@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbiahalle"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/adapter.ts",
+          "sourceHash": "cbf8f518d203a29be65edaae5657300c38cc6167aa24c327c01e1ba12b69dd12"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/normalize.ts",
+          "sourceHash": "188d7209a0dd726cf1b8416cac63f343025c3b47c56ded5c67b7b02963b21fe0"
+        }
+      ],
+      "replayTest": "tests/columbiahalle-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbiahalle-audit/relocation.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbiahalle"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/adapter.ts",
+          "sourceHash": "69a898731cd6af0aabb7ed7b2d46f76c1e8e3950c21885c3f4e49f699b6bad81"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/html.ts",
+          "sourceHash": "7283827c20261c9a421632030f2be18d5ca6393aae74123d560e4450ff8bb23d"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/normalize.ts",
+          "sourceHash": "cba6dec4472ba4746b59fbd220e56c8543c22faaca42602386140db2dc0f03f0"
+        }
+      ],
+      "replayTest": "tests/columbiahalle-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbiahalle-audit/unknown-badge.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbiahalle"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/adapter.ts",
+          "sourceHash": "a6aaea392b90f830841993060d301912e55bb6ba3a0170200a7cb3df2b01de50"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/normalize.ts",
+          "sourceHash": "3b9b5270a0872360f584f6502b0eb14792584a51f8069c153d0aa341c734dd2e"
+        }
+      ],
+      "replayTest": "tests/columbiahalle-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbiahalle-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbiahalle"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/adapter.ts",
+          "sourceHash": "1f9ae8cfd58430649b3d9fd2127cebb559bcdbfaef20485206439bed8aae1de4"
+        }
+      ],
+      "replayTest": "tests/columbiahalle-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbiahalle-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbiahalle"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/adapter.ts",
+          "sourceHash": "0deb59c3903d6dce6f31434fde000f42fdf8eaa011f7fabc7603f89dac888b0b"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/normalize.ts",
+          "sourceHash": "72a594fe0667ebd889d4f5c31464815d52f39d7b6891c83b52d1b770fd82e662"
+        }
+      ],
+      "replayTest": "tests/columbiahalle-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbiahalle-audit/missing-title.json"
+    }
+  ]
+}

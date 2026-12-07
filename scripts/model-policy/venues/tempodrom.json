@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "model-output",
+      "providerId": "provider:tempodrom",
+      "baselineCommit": "ff0327bc6ae54aca0847140969da562415922320",
+      "baselineHash": "bd721d7159763419b8ddd2c64d55d9f8a8cbf4636080cdfa4522e02932c4c18e",
+      "artifactHash": "f13d3ab2c69e74f216c0b90fec0f59de44df37cd0420f4396139882002f0a764",
+      "attemptReceiptHash": "f9d20244a0b36401a2f62cd971c0e94b401159173e385bf7ca304c44002abe58",
+      "replayEvidenceHash": "8adaec1a122699ec9adeda85ff74b40cae46c3eb2d9ca86ba138021854bca1cd",
+      "reviewHash": "41f027f9bc18987be585b496bb66ae6ecc8fb46384eb7c5d9af980395e0764a9",
+      "providerDirectories": ["tempodrom"]
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "6176acf261e0e61373f2d3d9506a41306fa3fa8d098864be8cdcb1a95cef14f1"
+        }
+      ],
+      "replayTest": "tests/tempodrom-adapter.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/chained-reschedule.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
+          "sourceHash": "78f75739a5aa1ef7b16192befd62a024c05e64ae121faa432303ae85bc87be84"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/html.ts",
+          "sourceHash": "e4e2ab07fb786d220d498695dc7f4e3b5082effcbda99c4588f16d5625d92529"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "e8841b8c1ca6456eac38d0ec46067c9fecbbc193b8b46a0ac817ca41da2d1464"
+        }
+      ],
+      "replayTest": "tests/tempodrom-adapter.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/unknown-badge.html"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
+          "sourceHash": "fd2daccbbb80544c6a950832b59faa765db8d1fd4a46b7fe5440aaa151b5c101"
+        }
+      ],
+      "replayTest": "tests/tempodrom-adapter.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/continuous-range.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
+          "sourceHash": "9e10ac4be1d158dba27f4df8b4163f32795a5c8d0807143eb634c188654fd108"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "6fb4c3a64ab5626aeffba68ff9ee25c169f9a7da8a7bea8abbd3be5159d91407"
+        }
+      ],
+      "replayTest": "tests/tempodrom-adapter.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/untitled-performance.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
+          "sourceHash": "45afb022859e11a980825a9d53e126d776bef8174827178a40ea069974812552"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "66a3572505f6f1ed4a501a5c75b1edacd44a8e05a9b7dbb49ab71a6e0d46bf7c"
+        }
+      ],
+      "replayTest": "tests/tempodrom-adapter.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/untitled-performance.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/definition.ts",
+          "sourceHash": "7630026a5e4d14e969b2ce1ed2ddc8ce1bfd992b8bd538817830d9c8ea96095f"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "a8af2c9ab35411927f97abc49a5b580f1ad6a279ca671b5be4206345650c120e"
+        }
+      ],
+      "replayTest": "tests/tempodrom-acceptance.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/room-labels.json",
+      "registryChange": {
+        "beforeRegistrySha256": "96faa5f973768a27a619fe06ae4c9ca9afab4b863d19bf84c1cbe54b3b8b2adc",
+        "afterRegistrySha256": "b07656458aaba4012349ee74a6376888053e848b498dc2ca9f75d474403cf3b1",
+        "deltaSha256": "b08dbb3829a4df0b95baea956e40591d74a4022c7fe45ba1b5e336b9ba31814f"
+      }
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/definition.ts",
+          "sourceHash": "5cc8a09502436af16372090a2b5a6f2b033bc6090b55681bf18816bf91132447"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "66a3572505f6f1ed4a501a5c75b1edacd44a8e05a9b7dbb49ab71a6e0d46bf7c"
+        }
+      ],
+      "replayTest": "tests/tempodrom-acceptance.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/rollback-missing-room.json",
+      "registryChange": {
+        "beforeRegistrySha256": "b07656458aaba4012349ee74a6376888053e848b498dc2ca9f75d474403cf3b1",
+        "afterRegistrySha256": "96faa5f973768a27a619fe06ae4c9ca9afab4b863d19bf84c1cbe54b3b8b2adc",
+        "deltaSha256": "e89853df08237b34ce499c79fcc55171754d08f19b04d3684d2805a60eeb6566"
+      }
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/definition.ts",
+          "sourceHash": "7630026a5e4d14e969b2ce1ed2ddc8ce1bfd992b8bd538817830d9c8ea96095f"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "a8af2c9ab35411927f97abc49a5b580f1ad6a279ca671b5be4206345650c120e"
+        }
+      ],
+      "replayTest": "tests/tempodrom-acceptance.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/room-fallback-reland.json",
+      "registryChange": {
+        "beforeRegistrySha256": "96faa5f973768a27a619fe06ae4c9ca9afab4b863d19bf84c1cbe54b3b8b2adc",
+        "afterRegistrySha256": "b07656458aaba4012349ee74a6376888053e848b498dc2ca9f75d474403cf3b1",
+        "deltaSha256": "b08dbb3829a4df0b95baea956e40591d74a4022c7fe45ba1b5e336b9ba31814f"
+      }
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["tempodrom"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
+          "sourceHash": "8c5b570b4f90df1c4e1b17ff8b36fbd186f73f849815bea5d5353aa83374cf58"
+        },
+        {
+          "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
+          "sourceHash": "bded604e35801dcb5fe2e15cfa9182d7e0ce44e849f1b119237ba5223dfbca21"
+        }
+      ],
+      "replayTest": "tests/tempodrom-adapter.test.ts",
+      "replayFixture": "tests/fixtures/tempodrom/detail-crawl-replay.json"
+    }
+  ]
+}

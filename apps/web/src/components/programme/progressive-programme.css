@@ -1,0 +1,99 @@
+.wg-progressive {
+  --programme-progress-height: 3.5rem;
+}
+.wg-list-progress {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  height: var(--programme-progress-height);
+  margin-inline: calc(-1 * var(--programme-inline-gutter, 0px));
+  padding: 12px var(--programme-inline-gutter, 0px);
+  background: var(--color-surface-page);
+  color: var(--color-text-secondary);
+  font: var(--type-caption);
+  letter-spacing: var(--type-caption-tracking);
+}
+.wg-progress-track {
+  display: block;
+  height: 3px;
+  background: var(--color-border-subtle);
+  overflow: hidden;
+}
+.wg-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-text-primary);
+  transform-origin: left center;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wg-list-progress progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-progress-fill {
+    transition: none;
+  }
+}
+.wg-progressive--metered .wg-calendar {
+  top: calc(var(--programme-progress-height) + 16px);
+}
+.wg-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px 0;
+}
+.wg-load-more [role='status']:empty {
+  margin-bottom: -8px;
+}
+.wg-load-more a {
+  color: inherit;
+  text-decoration: underline;
+}
+.wg-load-more button {
+  font: var(--type-label);
+  color: var(--color-text-primary);
+  background: var(--color-surface-control);
+  border: 1px solid var(--color-border-control);
+  border-radius: 3px;
+  min-height: 44px;
+  padding: 10px 20px;
+}
+.wg-load-more button:hover {
+  background: var(--color-surface-control-hover);
+}
+@media (max-width: 650px) {
+  .wg-progressive--metered .wg-calendar {
+    top: var(--programme-progress-height);
+  }
+}
+
+@media (forced-colors: active) {
+  .wg-progress-track {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+  .wg-progress-fill {
+    background: Highlight;
+  }
+}
+/* At zoomed/short heights, give reading space back instead of stacking sticky bars. */
+@media (max-height: 30rem) {
+  .wg-progressive .wg-list-progress,
+  .wg-progressive .wg-calendar {
+    position: static;
+  }
+}

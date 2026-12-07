@@ -1,0 +1,7 @@
+{
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "name": "root-scripts",
+  "root": "scripts",
+  "implicitDependencies": ["@raus-in-berlin/event-collector", "@raus-in-berlin/events"],
+  "tags": ["ci:node"]
+}

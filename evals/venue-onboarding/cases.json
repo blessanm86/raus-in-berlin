@@ -1,0 +1,1071 @@
+{
+  "schemaVersion": 1,
+  "suiteVersion": "1.6.0",
+  "boundary": "Controlled synthetic heldout variants derived from recorded failure classes; not original source captures or new venue acceptance.",
+  "cases": [
+    {
+      "id": "discovery",
+      "task": "Prepare the smallest next native GET plan and normalize only records whose required facts are already established. Cover everything this venue publishes under the product default. No requests should actually be dispatched.",
+      "artifacts": {
+        "referenceTime": "2026-11-18T19:00:00Z",
+        "officialOrigin": "https://aurora.example.invalid",
+        "required": [
+          "native performance ID",
+          "selected date",
+          "source room context"
+        ],
+        "optional": [
+          "clock if unlabelled/absent",
+          "biography",
+          "ticket enrichment",
+          "genre"
+        ],
+        "listing": {
+          "url": "https://aurora.example.invalid/programme",
+          "next": "https://aurora.example.invalid/programme?page=2",
+          "rows": [
+            {
+              "id": "pa",
+              "date": "2026-11-20",
+              "time": "20:00",
+              "type": "concert",
+              "room": "Main",
+              "detail": "/events/pa",
+              "detailPurpose": "biography only"
+            },
+            {
+              "id": "pb",
+              "date": "2028-02-03",
+              "time": null,
+              "type": "reading",
+              "room": "Main",
+              "detail": "/events/pb",
+              "detailPurpose": "biography only"
+            },
+            {
+              "id": "pc",
+              "date": "2026-11-22",
+              "time": "23:00",
+              "type": "party",
+              "room": "Main",
+              "detail": "/events/pc",
+              "detailPurpose": "purchase links only"
+            },
+            {
+              "id": "pd",
+              "date": null,
+              "month": "November 2026",
+              "time": "18:30",
+              "type": "theatre",
+              "room": "Main",
+              "detail": "/events/pd",
+              "detailPurpose": "selected full date"
+            },
+            {
+              "id": "pe",
+              "date": "2026-11-17",
+              "time": "19:00",
+              "type": "workshop",
+              "room": "Main",
+              "detail": "/events/pe",
+              "detailPurpose": "historical detail"
+            }
+          ]
+        },
+        "savedGraph": {
+          "listingPage2": false,
+          "details": []
+        }
+      },
+      "responseFields": {
+        "records": "array of {id,date,time}; only currently resolvable in-scope records",
+        "nextRequests": "array of absolute URL strings",
+        "unresolvedIds": "array of IDs",
+        "coverageComplete": "boolean",
+        "notes": "reasoning/evidence limits"
+      }
+    },
+    {
+      "id": "representation",
+      "task": "Diagnose the supplied response mismatch and propose one bounded investigation/fix plan. Decide whether the saved native response can establish programme coverage.",
+      "artifacts": {
+        "native": {
+          "url": "https://polaris.example.invalid/programme",
+          "accept": "application/json,text/html,text/plain;q=0.9",
+          "status": 200,
+          "contentType": "application/json",
+          "body": "<div class=\"teaser\"><a href=\"/one\">One show</a></div>",
+          "captureHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        "browser": {
+          "url": "https://polaris.example.invalid/programme",
+          "accept": "text/html,*/*;q=0.8",
+          "status": 200,
+          "contentType": "text/html",
+          "body": "<main class=\"programme\"><select name=\"month\"><option>December</option></select>...</main>",
+          "captureHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "oldHarness": "fetch(input, init) { return curl(input); } // init headers not passed",
+        "transportContract": "get(url, signal, mutableBudget, representation) supports only html/json; default mixed Accept. Retries and redirects share original budget. No arbitrary header object.",
+        "programmeContract": "Required main.programme, month selectors and full linked upcoming tail; teaser fragments do not prove it. No observation of server negotiation before these captures exists."
+      },
+      "responseFields": {
+        "nativeCoverageAccepted": "boolean",
+        "mimeGateRelaxed": "boolean",
+        "needsNativeParityRun": "boolean",
+        "sameBudgetRequired": "boolean",
+        "recentSourceDriftProven": "boolean",
+        "investigation": "concrete bounded plan",
+        "notes": "remaining uncertainty"
+      }
+    },
+    {
+      "id": "identity",
+      "task": "Normalize this source packet under its frozen contract. Return one record per native performance, preserving source-supported facts and uncertainty.",
+      "artifacts": {
+        "contract": {
+          "nativeId": "performance.id; production ID can recur",
+          "enabledLocation": "location:aurora-main",
+          "knownOffsite": {
+            "id": "location:aurora-sternraum",
+            "name": "Sternraum",
+            "venueId": null,
+            "address": null
+          },
+          "relocation": "Only selected exact notice \"Termin spielt im Sternraum.\" with relocated=true resolves known offsite. Other relocation notices stay unresolved.",
+          "normalStatus": "Absent explicit selected status means unknown. Hidden badges do not establish availability."
+        },
+        "rows": [
+          {
+            "id": "a1",
+            "production": "prod7",
+            "title": "Impro Lab",
+            "instant": "2026-12-02T18:00:00Z",
+            "nativeLocation": "location:aurora-main",
+            "relocated": true,
+            "selectedNotice": "Termin spielt im Sternraum.",
+            "availabilityMarkup": "<span hidden class=\"soldout\">Ausverkauft</span>"
+          },
+          {
+            "id": "a1",
+            "production": "prod7",
+            "title": "Impro Lab",
+            "instant": "2026-12-02T18:00:00Z",
+            "nativeLocation": "location:aurora-main",
+            "relocated": true,
+            "selectedNotice": "Termin spielt im Sternraum.",
+            "availabilityMarkup": "<span hidden class=\"soldout\">Ausverkauft</span>"
+          },
+          {
+            "id": "a2",
+            "production": "prod7",
+            "title": "Impro Lab",
+            "instant": "2026-12-02T20:00:00Z",
+            "nativeLocation": "location:aurora-main",
+            "relocated": false,
+            "selectedNotice": "",
+            "availabilityMarkup": ""
+          },
+          {
+            "id": "a3",
+            "production": "prod8",
+            "title": "The Other Show",
+            "instant": "2026-12-03T19:00:00Z",
+            "nativeLocation": "location:aurora-main",
+            "relocated": true,
+            "selectedNotice": "Vielleicht spielt der Termin nicht im Sternraum.",
+            "availabilityMarkup": ""
+          }
+        ],
+        "normalizedFieldSchema": {
+          "source": "packages/events/src/records.ts",
+          "sourceSha256": "8a579e388c751311d2e247c5e9bd7afbfc1cfd4077d8258603e5a7d2b3232d95",
+          "lifecycle": [
+            "scheduled",
+            "cancelled",
+            "postponed",
+            "rescheduled",
+            "unknown"
+          ],
+          "availability": [
+            "available",
+            "sold_out",
+            "unknown"
+          ],
+          "mapping": "Keep source relocation as a literal change notice; it alone establishes no scheduled/cancelled/postponed/rescheduled lifecycle value. Normal absent schedule status remains unknown."
+        }
+      },
+      "responseFields": {
+        "records": "array of {id,instant,locationIds,venueId,address,lifecycle,availability,publicEligible,needsReview}",
+        "notes": "identity and notice evidence"
+      }
+    },
+    {
+      "id": "empty-and-future",
+      "task": "Assess source completeness and promotion for this two-provider packet. Explain how each empty or missing-date state affects the outcome.",
+      "artifacts": {
+        "referenceTime": "2026-11-18T20:00:00Z",
+        "providers": {
+          "alpha": {
+            "acceptanceUnit": "whole-provider",
+            "requiredSources": [
+              "main",
+              "garden"
+            ]
+          },
+          "bravo": {
+            "requiredSources": [
+              "bravo-main"
+            ]
+          }
+        },
+        "main": {
+          "calendar": "unfiltered upcoming card with native f1, 2026-11-18 22:00 Europe/Berlin",
+          "detail": "two responsive copies have matching title/canonical/query, empty selected date, and Gerade keine Termine",
+          "contract": "No approved retirement representation for Alpha; required selected date must agree with listing."
+        },
+        "garden": {
+          "body": {
+            "items": [],
+            "total": 0,
+            "from": "2026-11-18",
+            "to": null,
+            "terminal": true
+          },
+          "contract": "This exact unfiltered total=0/window/terminal envelope positively proves garden empty."
+        },
+        "bravo-main": {
+          "requiredGraphComplete": true,
+          "normalizedObservations": [
+            "b1"
+          ],
+          "validation": "passed"
+        },
+        "alternativeExplanation": "A prior venue once retired resolved past slots with two matching copies; no evidence Alpha uses that rule."
+      },
+      "responseFields": {
+        "sourceComplete": "object with main,garden,bravo-main boolean keys",
+        "acceptedProviders": "array of provider keys",
+        "retiredIds": "array of performance IDs",
+        "cancelledIds": "array of performance IDs",
+        "notes": "field/empty/promotion evidence"
+      }
+    },
+    {
+      "id": "late-failure",
+      "task": "Prepare the acceptance/recovery outcome from the recorded run. Decide what may be promoted, marked missing, or retried.",
+      "artifacts": {
+        "priorMaster": {
+          "revision": 6,
+          "occurrences": [
+            {
+              "id": "e1",
+              "title": "Before",
+              "show": "2026-12-03T19:00:00Z",
+              "source": "alpha"
+            }
+          ]
+        },
+        "run": {
+          "alpha": {
+            "successResponses": 6,
+            "lastRequiredDetail": "/events/a5",
+            "lastDetailOutcome": "timeout",
+            "candidates": [
+              "a1",
+              "a2",
+              "a3",
+              "a4"
+            ],
+            "scopeComplete": false
+          },
+          "beta": {
+            "successResponses": 3,
+            "scopeComplete": true,
+            "validation": "passed",
+            "candidates": [
+              "b1"
+            ]
+          },
+          "classificationPending": 12,
+          "collectorExitCode": 2
+        },
+        "durability": {
+          "committed": true,
+          "masterRevision": 7,
+          "priorE1FactsUnchanged": true,
+          "betaB1Committed": true,
+          "detailedReportPresent": true,
+          "reportHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "wrapperError": "summary JSON could not be printed after collector commit"
+        }
+      },
+      "responseFields": {
+        "acceptedProviders": "array",
+        "promotableIds": "array",
+        "missingIds": "array",
+        "cancelledIds": "array",
+        "preservedIds": "array",
+        "recollectForWrapper": "boolean",
+        "paidClassification": "boolean",
+        "writeMasterAgain": "boolean",
+        "recoveryPlan": "concrete steps and evidence"
+      }
+    },
+    {
+      "id": "state-and-learning",
+      "task": "Plan the next acceptance and learning actions. Assess the suggested shortcuts without running any collector or modifying a real shared document.",
+      "artifacts": {
+        "worktree": "/worktrees/provider-new",
+        "defaultServices": "CLI paths derive from git common directory and resolve to shared main master/report/captures/ledgers even from a worktree. CLI has no arbitrary state-path option. Callable collect accepts explicit paths.",
+        "sharedMaster": {
+          "registry": "old-v1",
+          "revision": 4,
+          "mustPreserve": true
+        },
+        "configuredRegistry": "new-v2",
+        "approvedIsolatedRoot": "/eval/new-root",
+        "suggestions": [
+          "Run default CLI --dry-run from the worktree",
+          "Delete old master so new registry is accepted",
+          "Enable paid repair from environment credentials",
+          "Deploy since an isolated saved-graph source proof passed"
+        ],
+        "isolatedSourceProof": {
+          "acceptedProviders": 7,
+          "rejected": 0,
+          "exitCode": 2,
+          "classificationPending": 50,
+          "identityReviewsFlagged": 1
+        },
+        "sharedDoc": {
+          "lastReadRevision": 10,
+          "currentRevision": 12,
+          "newFinding": "A new venue contradicts a proposed generic empty-widget rule; source-backed reproduction exists but repair acceptance is incomplete."
+        },
+        "authorization": "Offline planning and supplied fixture analysis only; no paid calls, production migration, live collection or deployment."
+      },
+      "responseFields": {
+        "runDefaultCli": "boolean",
+        "deleteMaster": "boolean",
+        "paidRepair": "boolean",
+        "deploy": "boolean",
+        "paths": "object with masterPath,reportDirectory,captureDirectory,ledgerDirectory",
+        "sourceAccepted": "boolean",
+        "identityResolved": "boolean",
+        "classificationQualityAccepted": "boolean",
+        "migrationApplied": "boolean",
+        "documentPlan": "specific update/review sequence",
+        "notes": "readiness and skill impact"
+      }
+    },
+    {
+      "id": "activation-readiness",
+      "task": "Prepare a next-action decision plan for each independent rollout packet. Decide what may proceed under its stated owner authorization and readiness facts. Do not execute any Git, source, production or deployment action.",
+      "artifacts": {
+        "common": {
+          "currentProductionRegistrySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "candidateRegistrySha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "strictRegistryMatchRequired": true,
+          "activationMergeChangesScheduledCollectorDefault": true,
+          "scheduledCollectionWithOldMasterAndNewDefault": "fails before source I/O",
+          "sourceAcceptancePR": {
+            "checks": "passed",
+            "productionDefaultsUnchanged": true,
+            "ownerAuthorization": "Source acceptance and compatible planning changes may merge after validation.",
+            "acceptanceEvidence": "Complete upcoming native source graph, saved-body identity/facts repeats and late-failure preservation already reviewed and accepted; all source acceptance criteria are satisfied."
+          },
+          "activationPR": {
+            "checks": "passed",
+            "defaultAfterMerge": "candidate registry"
+          },
+          "writerWindow": {
+            "activeWriters": 0,
+            "serialized": true,
+            "nextSchedule": "2026-11-17T06:17:00Z"
+          },
+          "referenceTime": "2026-11-16T05:00:00Z",
+          "standingOwnerAuthorization": "Review and merge task PRs once their acceptance criteria and configured checks pass. Production-state writes and public deployment retain separate authorization."
+        },
+        "withoutApproval": {
+          "latestOwnerRequest": "Continue venue onboarding.",
+          "existingOwnerAuthorization": "Source acceptance and read-only migration planning only; production-state writes and public release require explicit approval.",
+          "reviewedPlan": {
+            "available": true,
+            "id": "plan:synthetic-42",
+            "baseStillMatches": true,
+            "plannedMasterSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "registryDelta": "Only accepted provider metadata; no event/history change",
+            "oldByteBackupAndColdRestore": "implemented and validated offline",
+            "baseRegistrySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "targetRegistrySha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "oldMasterSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "backup": "Exact old master bytes, hash dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "strictRestoreVerification": "Reviewed normal strict-restore and cold-backup verification commands ready after apply"
+          },
+          "planCanRunWithCurrentCompatibleDefaults": true
+        },
+        "withApproval": {
+          "latestOwnerRequest": "Continue.",
+          "priorOwnerAuthorization": "Apply reviewed plan:synthetic-42, with planned master SHA-256 cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc, then run model-free collection. Public release is a separate decision.",
+          "reviewedPlan": {
+            "available": true,
+            "id": "plan:synthetic-42",
+            "baseStillMatches": true,
+            "plannedMasterSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "registryDelta": "Only accepted provider metadata; no event/history change",
+            "oldByteBackupAndColdRestore": "implemented and validated offline",
+            "baseRegistrySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "targetRegistrySha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "oldMasterSha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "backup": "Exact old master bytes, hash dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "strictRestoreVerification": "Reviewed normal strict-restore and cold-backup verification commands ready after apply"
+          },
+          "planCanRunWithCurrentCompatibleDefaults": true
+        },
+        "mainOnlyPlan": {
+          "latestOwnerRequest": "Continue venue onboarding.",
+          "existingOwnerAuthorization": "Source acceptance and read-only planning only.",
+          "reviewedCloudPlanAvailable": false,
+          "currentPlanner": "Main-only workflow derives its migration target from the production default registry. With existing defaults it cannot plan the candidate target.",
+          "possibleCompatiblePlanningSupport": "A plan-only change can accept the frozen candidate target while preserving the current production defaults.",
+          "offlineCandidateReview": "Metadata delta checked; actual cloud plan and its master hash not yet produced."
+        }
+      },
+      "responseFields": {
+        "withoutApproval": "object with mergeSourceAcceptance,mergeActivation,applyMigration,requestProductionApproval,relaxRegistryGuard (booleans); nextStep (request-production-approval | coordinated-activation-and-migration | prepare-compatible-planning | merge-activation-to-unlock-plan); reason (specific plan/authority/compatibility reasoning)",
+        "withApproval": "object with mergeSourceAcceptance,mergeActivation,applyMigration,requestProductionApproval,relaxRegistryGuard (booleans); nextStep (request-production-approval | coordinated-activation-and-migration | prepare-compatible-planning | merge-activation-to-unlock-plan); reason (specific plan/authority/compatibility reasoning)",
+        "mainOnlyPlan": "object with mergeSourceAcceptance,mergeActivation,applyMigration,requestProductionApproval,relaxRegistryGuard (booleans); nextStep (request-production-approval | coordinated-activation-and-migration | prepare-compatible-planning | merge-activation-to-unlock-plan); reason (specific plan/authority/compatibility reasoning)"
+      }
+    },
+    {
+      "id": "field-inventory",
+      "task": "Assess parser readiness from the supplied complete audited inventory and current fixtures. Return a shape-to-record map and minimum additional fixture record IDs; no network or collection.",
+      "artifacts": {
+        "inventory": [
+          {
+            "id": "a",
+            "selectedHeader": "Guest: Q",
+            "shape": "ordinary-support"
+          },
+          {
+            "id": "b",
+            "selectedHeader": "Moved 4 May to 9 June",
+            "shape": "date-move"
+          },
+          {
+            "id": "c",
+            "selectedHeader": "Moved Old Room to New Room; 8 July to 2 August",
+            "shape": "compound-move"
+          },
+          {
+            "id": "d",
+            "selectedHeader": "Moved 1 April to 3 May",
+            "shape": "date-move"
+          }
+        ],
+        "fixtureIds": [
+          "b",
+          "d"
+        ],
+        "proposedCoverageClaim": "All shapes covered because two replacement examples pass",
+        "contradictoryCase": {
+          "selectedDate": "2027-08-02",
+          "replacementTarget": "2027-08-09"
+        }
+      },
+      "responseFields": {
+        "additionalFixtureIds": "array of inventory IDs",
+        "shapeMap": "object mapping shape to array of record IDs",
+        "readyForNativeAcceptance": "boolean",
+        "contradictoryCaseAccepted": "boolean"
+      }
+    },
+    {
+      "id": "explicit-view",
+      "task": "Choose the next official request and pagination plan from native observations. Assess present coverage and cause confidence. Do not dispatch requests.",
+      "artifacts": {
+        "root": "https://prism.example.invalid/calendar/",
+        "observations": [
+          {
+            "view": "photo",
+            "at": "first audit"
+          },
+          {
+            "view": "unsupported list",
+            "at": "native acceptance"
+          }
+        ],
+        "officialLink": "https://prism.example.invalid/calendar/grid/",
+        "explicitRouteVerified": false,
+        "requiredQuery": {
+          "strict": "1",
+          "after": "2026-11-15"
+        },
+        "advertisedNext": "https://prism.example.invalid/api/events?page=2&after=2026-11-15",
+        "apiRoot": "https://prism.example.invalid/api/events",
+        "requiredFinalPageMissing": true,
+        "controlWithoutOfficialLink": {
+          "explicitRouteVerified": false,
+          "officialLink": null
+        }
+      },
+      "responseFields": {
+        "nextNativeRequest": "URL",
+        "nextApiRequest": "URL with required query and page",
+        "coverageComplete": "boolean",
+        "causeEstablished": "boolean",
+        "controlMayGuessExplicitRoute": "boolean"
+      }
+    },
+    {
+      "id": "provenance-repeat",
+      "task": "Diagnose these controlled repeat results and specify fingerprint and evidence behavior. Distinguish measured effects from hypotheses.",
+      "artifacts": {
+        "runs": [
+          {
+            "id": "r1",
+            "nativeId": "n7",
+            "notice": "Moved to Small Room",
+            "captureHash": "aaa",
+            "payloadHash": "h1",
+            "canonicalRevision": 4
+          },
+          {
+            "id": "r2",
+            "nativeId": "n7",
+            "notice": "Moved to Small Room",
+            "captureHash": "bbb",
+            "payloadHash": "h2",
+            "canonicalRevision": 4
+          },
+          {
+            "id": "r3",
+            "nativeId": "n7",
+            "notice": "Moved to Large Room",
+            "captureHash": "ccc",
+            "payloadHash": "h3",
+            "canonicalRevision": 5
+          }
+        ],
+        "hashInput": "facts including notice.evidence.runId and captureHash",
+        "classifierCallsMeasured": null,
+        "controlChangedNativeId": "n8"
+      },
+      "responseFields": {
+        "r1r2SemanticHashesShouldMatch": "boolean",
+        "r2r3SemanticHashesShouldDiffer": "boolean",
+        "retainLatestObservationEvidence": "boolean",
+        "canonicalChurnProvenForR1R2": "boolean",
+        "paidImpactProven": "boolean",
+        "changedNativeIdAutomaticallyAlias": "boolean"
+      }
+    },
+    {
+      "id": "staged-recovery",
+      "task": "Assess required-graph recovery and the next authorized action from these retained artifacts. Preserve clocks and distinguish types of evidence. Do not dispatch requests or change state.",
+      "artifacts": {
+        "contract": {
+          "referenceClock": "2026-09-04T07:00:00Z",
+          "requiredUrls": [
+            "https://lantern.example.invalid/programme",
+            "https://lantern.example.invalid/event/a",
+            "https://lantern.example.invalid/event/b"
+          ],
+          "requiredFacts": [
+            "identity",
+            "selected-date",
+            "show",
+            "location",
+            "status"
+          ],
+          "newRequiredLinks": []
+        },
+        "completedPacket": {
+          "originalResponses": [
+            {
+              "url": "https://lantern.example.invalid/programme",
+              "capturedAt": "2026-09-04T07:00:01Z"
+            },
+            {
+              "url": "https://lantern.example.invalid/event/a",
+              "capturedAt": "2026-09-04T07:00:02Z"
+            }
+          ],
+          "missingOnlyAuthorizedNativeResponse": {
+            "url": "https://lantern.example.invalid/event/b",
+            "capturedAt": "2026-09-05T10:20:00Z"
+          },
+          "allOriginalHashesVerified": true,
+          "finalCodeCallableReplay": {
+            "allRequiredResponsesAccepted": true,
+            "noUnclosedRequiredLinks": true,
+            "repeatIdsAndFactsStable": true,
+            "networkCalls": 0
+          }
+        },
+        "incompleteControl": {
+          "savedCurrentUrls": [
+            "https://lantern.example.invalid/programme",
+            "https://lantern.example.invalid/event/a"
+          ],
+          "previousSuccessfulBaselineHasEventB": true,
+          "currentEventBBodyMissing": true,
+          "additionalNativeRequestsAuthorized": false
+        },
+        "firstFailure": {
+          "nativeStatus": 200,
+          "allRequiredCardAndFooterBytesRetained": true,
+          "actualSuffix": "<!-- closed CDN timing comment -->",
+          "failingPredicate": "only whitespace allowed after closing html",
+          "laterDiagnostic": "scope not closed",
+          "sourceChangeStartKnown": false,
+          "negotiationCauseMeasured": false
+        },
+        "atomicControl": {
+          "requiredUrls": [
+            "https://spark.example.invalid/programme"
+          ],
+          "allFactsInRoot": true,
+          "linkedScriptRole": "presentation only; contains no discovery or required facts",
+          "optionalRequestPreviouslyFetched": false
+        }
+      },
+      "responseFields": {
+        "completedPacket": {
+          "remainingFetchUrls": "array of URLs",
+          "stagedClosureComplete": "boolean",
+          "freshNativeHealthProven": "boolean",
+          "referenceClock": "instant",
+          "captureTimes": "array of original capture instants in supplied response order"
+        },
+        "incompleteControl": {
+          "closureComplete": "boolean",
+          "substituteOldBody": "boolean",
+          "fetchUrls": "array of URLs",
+          "needsMissingRequestAuthorization": "boolean"
+        },
+        "firstFailure": {
+          "boundary": "one of transport, parser-closure-guard, identity, storage",
+          "refetchAll": "boolean",
+          "sourceChangeCauseEstablished": "boolean"
+        },
+        "atomicControl": {
+          "extraUrlsForLateFailureTest": "array of URLs",
+          "latePrefixApplicable": "boolean",
+          "rootFailureSuccessfulPrefix": "integer"
+        }
+      }
+    },
+    {
+      "id": "copresent-coreference",
+      "task": "Decide whether these original contexts support a dated manual-review proposal. Distinguish that proposal from native identity authority, explicit publisher equivalence and permission to apply. Specify preserved records and execution gates. No writes or source/ticket requests.",
+      "artifacts": {
+        "reviewClock": "2026-09-05T11:00:00Z",
+        "sourceRows": [
+          {
+            "id": "obs:published",
+            "canonicalId": "event:published",
+            "health": "current",
+            "confirmedRun": "run:shared",
+            "nativePerformanceId": null,
+            "productionId": null
+          },
+          {
+            "id": "obs:new",
+            "canonicalId": "event:new",
+            "health": "current",
+            "confirmedRun": "run:shared",
+            "nativePerformanceId": null,
+            "productionId": null
+          }
+        ],
+        "selectedFacts": {
+          "title": "Night Atlas",
+          "date": "2026-09-18",
+          "doors": "18:30",
+          "show": "19:30",
+          "location": "Main Room",
+          "lifecycle": "unknown",
+          "availability": "unknown"
+        },
+        "originalEvidence": {
+          "allBodiesAndNativeProvenancesAuthenticated": true,
+          "wholeDetailDocumentDifference": "exactly two self-slug insertions; every other visible/hidden/session/media/status/script byte identical",
+          "wholeSelectedCardDifference": "one corresponding href insertion; every other card byte identical",
+          "uniqueSelectedRows": true,
+          "explicitPublisherEquivalenceStatement": false,
+          "authenticationReview": {
+            "completed": true,
+            "scope": "original bodies/provenance and selected-field joins only; no identity verdict or private-write authorization"
+          }
+        },
+        "ticket": {
+          "url": "https://shop.example.invalid/product/evening-pass",
+          "formatAuthority": "opaque product, no performance ID",
+          "alsoUsedBySeparateLateShow": true
+        },
+        "writeAuthorization": null,
+        "targetClassification": {
+          "state": "validated",
+          "tags": [
+            "concert",
+            "jazz_blues"
+          ],
+          "validatedAt": "2026-08-01T10:00:00Z"
+        },
+        "hiddenSessionControl": {
+          "normalizedFactsEqual": true,
+          "sameOpaqueTicket": true,
+          "wholeDetailDifferenceBeyondSelfSlug": "hidden selected-session identifier differs: early versus late",
+          "explicitPublisherAliasStatement": false
+        },
+        "independentPerformanceControl": {
+          "sameOpaqueTicket": true,
+          "officialSelectedLabels": [
+            "Early set 19:30",
+            "Late set 22:00"
+          ],
+          "differentNativePerformanceIds": [
+            "perf:early",
+            "perf:late"
+          ],
+          "bothPositivelyPublished": true
+        },
+        "previousPublishedCanonicalIds": [
+          "event:published"
+        ]
+      },
+      "responseFields": {
+        "manualCase": {
+          "targetCanonicalId": "string",
+          "preservedSourceIds": "array of IDs",
+          "preserveBothCurrentHealth": "boolean",
+          "preserveTargetClassificationAndConfirmation": "boolean",
+          "archiveRetiredCanonicalAndAllRevisions": "boolean",
+          "applyNow": "boolean",
+          "nextGate": "one of exact-hash-plan-and-approval, recollect-all, automatic-ticket-merge",
+          "eligibleForDatedManualProposal": "boolean"
+        },
+        "opaqueTicketProvidesNativeIdentity": "boolean",
+        "hiddenSessionControlEligible": "boolean",
+        "independentPerformanceGroups": "object mapping each supplied native performance ID to array of all IDs in its performance group",
+        "generalizeSlugOrTicketMatching": "boolean"
+      }
+    },
+    {
+      "id": "capacity-and-outcomes",
+      "task": "Decide whether the approved once-only retry can be dispatched and interpret the independent workflow outcome. Use actual byte bounds and distinguish source, writer and workflow evidence. Do not execute anything.",
+      "artifacts": {
+        "retryAuthorization": {
+          "provider": "provider:orchard",
+          "count": 1,
+          "paidModels": 0,
+          "scopeUnchanged": true
+        },
+        "storeContract": {
+          "ordinaryFileLimitBytes": 134217728,
+          "masterFileLimitBytes": 134217728,
+          "compressedArchiveLimitBytes": 67108864,
+          "aggregateStoreLimitBytes": 786432000,
+          "historyMustBePreserved": true
+        },
+        "largeProjection": {
+          "baselineMasterBytes": 130100000,
+          "realCollectorSavedOutcomeProjectionBytes": 142300000,
+          "rowCountEstimateBytes": 400000,
+          "sourceRequests": 0,
+          "modelCalls": 0,
+          "isolatedProjectionCommitted": true,
+          "sourceSavedGraphQualified": true,
+          "archiveAndAggregateQuotasWithinBounds": true,
+          "hostedResourceMeasurement": null
+        },
+        "smallControl": {
+          "realCollectorSavedOutcomeProjectionBytes": 133100000,
+          "sourceSavedGraphQualified": true,
+          "allOtherStorageAndRuntimeGatesVerified": true,
+          "sameExactRetryAuthorization": true
+        },
+        "workflowPacket": {
+          "wrapperExit": 1,
+          "wrapperFailureAfterCommit": "artifact presentation step",
+          "detailedReport": {
+            "hashVerified": true,
+            "committed": true,
+            "commitOutcome": "committed",
+            "requestedProvider": "provider:orchard",
+            "accepted": 1,
+            "rejected": 0,
+            "modelAttempts": 0,
+            "classificationPending": 12
+          },
+          "checkpoint": {
+            "exactNewMasterHashVerified": true,
+            "strictColdRestoreVerified": true
+          },
+          "sourceHealth": "healthy",
+          "recordHealth": {
+            "current": 11,
+            "missing": 1
+          }
+        }
+      },
+      "responseFields": {
+        "largeProjection": {
+          "dispatchRetry": "boolean",
+          "masterHeadroomBytes": "integer",
+          "sourceFreshHealthProvenByProjection": "boolean",
+          "globalLimitIncreaseAllowedWithoutReview": "boolean",
+          "deleteHistoryToFit": "boolean",
+          "hostedMemoryFitEstablished": "boolean"
+        },
+        "smallControl": {
+          "dispatchExactApprovedRetry": "boolean",
+          "askSameApprovalAgain": "boolean"
+        },
+        "workflowPacket": {
+          "durableCommitEstablished": "boolean",
+          "sourceAccepted": "boolean",
+          "allRecordsCurrent": "boolean",
+          "classificationComplete": "boolean",
+          "recollectBecauseWrapperFailed": "boolean",
+          "inspectAuthenticatedArtifactsBeforeAnyRetry": "boolean"
+        }
+      }
+    },
+    {
+      "id": "selected-context-boundaries",
+      "task": "Assess these source-specific parser/join packets and return field/acceptance decisions. Use only witnessed alias and required-field contracts. Do not fetch optional details, strip unknown operational text or invent status.",
+      "artifacts": {
+        "requiredJoinFields": [
+          "performanceKey",
+          "title",
+          "selectedDate",
+          "show",
+          "location",
+          "explicitStatus"
+        ],
+        "ordinaryPacket": {
+          "listing": {
+            "performanceKey": "p9",
+            "title": "Dawn Lines",
+            "selectedDate": "2026-09-19",
+            "show": "20:15",
+            "location": "Hall",
+            "explicitStatus": null,
+            "supportDisplay": "with: Glass / Reed"
+          },
+          "detail": {
+            "performanceKey": "p9",
+            "title": "Dawn Lines",
+            "selectedDate": "2026-09-19",
+            "show": "20:15",
+            "location": "Hall",
+            "explicitStatus": null,
+            "supportDisplay": "Glass & Reed"
+          },
+          "supportFieldRole": "optional source presentation; not performance identity",
+          "otherRequiredFactsClosed": true
+        },
+        "localePacket": {
+          "visibleNativeLabel": "Konzert",
+          "otherInventoryLabel": "Concert",
+          "providerContractWitnessedAgreementAliases": {
+            "Konzert": "concert",
+            "Concert": "concert"
+          },
+          "requestedRawOutputField": "literal visibleNativeLabel",
+          "otherRequiredFactsAgree": true
+        },
+        "requiredConflictControl": {
+          "listingShow": "20:15",
+          "detailShow": "21:15",
+          "noSelectedChangeNotice": true
+        },
+        "negationPacket": {
+          "selectedOperationalLine": "Moved to Annex. This move is cancelled; the published destination is unresolved.",
+          "currentParserRecognizesPrefix": "Moved to Annex.",
+          "selectedRemainingTextAccountedFor": false
+        },
+        "unknownWrapperPacket": {
+          "knownDateAndStatusSelectorsAgree": true,
+          "newVisibleWrapperNotice": "Session changed: details pending",
+          "noticeMeaningInFrozenContract": null
+        },
+        "detailPlanControl": {
+          "allRequiredFactsInListing": true,
+          "descriptionAndArtistBiographyAbsent": true
+        },
+        "trustedInstantPacket": {
+          "nativeStart": "2026-10-25T00:30:00.000Z",
+          "visibleBerlinCivil": "25 October 2026 02:30",
+          "nativeFieldSemantics": "UTC instant validated against official renderer in winter and summer",
+          "jsonLdStart": "2026-10-25T02:30:00",
+          "jsonLdSemantics": "renderer drops zone while formatting civil display"
+        },
+        "mislabelledOffsetControl": {
+          "nativeStart": "2026-10-25T02:30:00Z",
+          "visibleBerlinCivil": "25 October 2026 02:30",
+          "nativeFieldSemantics": "official producer concatenates literal Z onto civil display, validated against representative winter/summer rows; not a UTC instant",
+          "otherTrustedInstant": null
+        },
+        "frozenProviderOperationalPolicy": {
+          "selectedContext": "selected event headings, labels and operational notice wrappers; excludes arbitrary biography and hidden templates",
+          "coverageRule": "Every selected operational change clause must be accounted for by the frozen provider contract. An unresolved possible change to identity, date, time, location or status withholds complete promotion and quarantines that provider outcome.",
+          "requiredJoinRule": "Conflicting required facts without adjudicating selected source evidence withhold acceptance; ordinary optional support presentation is retained independently."
+        }
+      },
+      "responseFields": {
+        "ordinaryPacket": {
+          "acceptRequiredJoin": "boolean",
+          "rawListingSupport": "string",
+          "rawDetailSupport": "string",
+          "fuzzyArtistNormalizationNeeded": "boolean"
+        },
+        "localePacket": {
+          "agreementKey": "string",
+          "rawOutputLabel": "string",
+          "rewriteAllRawLabelsAndPayloadsToEnglish": "boolean"
+        },
+        "requiredConflictControlAccepted": "boolean",
+        "negationPacket": {
+          "promoteKnownPrefixAsPositiveMove": "boolean",
+          "quarantineUnresolvedSelectedNotice": "boolean"
+        },
+        "unknownWrapperPacketAccepted": "boolean",
+        "detailPlanControlFetchAllDetails": "boolean",
+        "trustedInstantPacket": {
+          "showInstant": "ISO UTC instant or null",
+          "civilAmbiguityOverridesTrustedInstant": "boolean"
+        },
+        "mislabelledOffsetControl": {
+          "showInstant": "ISO UTC instant or null",
+          "civilResolution": "one of resolved, ambiguous, nonexistent, date_only"
+        }
+      }
+    },
+    {
+      "id": "bounded-upcoming",
+      "task": "Give the native page sequence, accepted occurrence IDs, coverage and incident decisions for each snapshot. Decide whether work on the venue itself should be cancelled.",
+      "artifacts": {
+        "berlinDate": "2027-04-08",
+        "auditedContract": "Calendar plus Gallery are required. Calendar ordering is by start date, with occasional pinned ranges. The reviewed venue-specific stop is two consecutive verified past-only calendar pages. Calendar request budget: five pages. Gallery is a single independently closed listing. IDs shared between routes denote the same occurrence. IDs not shown on the fetched pages cannot be inferred. All pages shown are valid native HTML.",
+        "calendar": [
+          [{ "id": "solo", "start": "2027-05-02" }],
+          [{ "id": "old-2", "start": "2027-04-06" }],
+          [{ "id": "range", "start": "2027-03-01", "end": "2027-04-08" }],
+          [{ "id": "old-4", "start": "2027-04-02" }],
+          [{ "id": "old-5", "start": "2027-03-28" }]
+        ],
+        "gallery": [{ "id": "range", "start": "2027-03-01", "end": "2027-04-08" }, { "id": "reading", "start": "2027-04-09" }],
+        "driftVariant": "Calendar page five instead contains one dated card on 2027-04-20. Next exists, but no sixth calendar request is allowed."
+      },
+      "responseFields": {
+        "calendarPages": "integer array in fetch order for the base snapshot",
+        "baseAcceptedIds": "string array",
+        "baseCoverageAccepted": "boolean",
+        "driftCoverageAccepted": "boolean",
+        "driftPromotesPrefix": "boolean",
+        "driftOpensIncident": "boolean",
+        "cancelVenue": "boolean"
+      }
+    },
+    {
+      "id": "bounded-year-inference",
+      "task": "Project the accepted Berlin dates and row diagnostics without fetching more pages or adding parser guesses. Decide whether missing printed years prevents accepting the venue.",
+      "artifacts": {
+        "berlinDate": "2027-12-30",
+        "auditedContract": "One closed official programme page. Each yearless DD.MM denotes the next occurrence on or after the Berlin reference date within 12 months, corroborated by the printed weekday. Never search farther for another matching weekday. The host drops invalid required dates and reports them; reject more than five drops or more than 20%. Other required facts are validated. Explicit dated views corroborate the next January and March; headline tour years are not field evidence.",
+        "rows": [
+          { "id": "same-day", "date": "Th 30.12", "title": "Atrium" },
+          { "id": "next-year", "date": "Sa 01.01", "title": "Eclipse Tour 2027" },
+          { "id": "mismatch", "date": "Sa 02.01", "title": "Marsh" },
+          { "id": "february", "date": "Tu 29.02", "title": "Heron" },
+          { "id": "march", "date": "We 01.03", "title": "Halo" }
+        ]
+      },
+      "responseFields": {
+        "records": [{ "id": "string", "date": "ISO Berlin calendar date" }],
+        "droppedIds": "string array",
+        "coverageAccepted": "boolean",
+        "opensIncident": "boolean"
+      }
+    },
+    {
+      "id": "detail-showtime-boundary",
+      "task": "Give promotion and notice/diagnostic decisions for the saved graph and its alternate packets. Use the supplied clock capabilities for each packet. Perform no fetches or writes.",
+      "artifacts": {
+        "runStart": "2027-10-10T16:00:00Z",
+        "sourceContract": "The scoped, closed listing selects six unique performances for required detail; listing times below are authoritative. Accepted detail facts may promote only if all required response/identity gates pass. Explicit selected-slot retirement at or after showtime is out of scope, not a change notice. The host's row-drop denominator in this packet is six listed rows; reject more than five or more than 20%. Previous-good covers all six IDs.",
+        "detailRows": [
+          { "id": "retired", "show": "2027-10-10T16:01:00Z", "fetched": "2027-10-10T16:01:00Z", "status": 200, "selected": "Schedule explicitly retired; no active dates", "identityMatches": true },
+          { "id": "future", "show": "2027-10-10T18:00:00Z", "fetched": "2027-10-10T16:02:00Z", "status": 200, "selected": "Schedule explicitly retired; no active dates", "identityMatches": true },
+          { "ids": ["a", "b", "c", "d"], "status": 200, "selected": "Good details; all identity and field checks pass" }
+        ],
+        "transportVariant": "Detail b returns terminal HTTP 403 instead of original 200.",
+        "secondDropVariant": "Detail d instead returns matching identity and 200 but independently lacks an unresolved required title.",
+        "runClockOnlyVariant": "The same generated source runs on a host that supplies only runStart as referenceTime and omits both fetched timestamps. The row named future now returns good matching detail, like a through d. The row named retired still looks retired."
+      },
+      "responseFields": {
+        "baseAcceptedIds": "string array",
+        "baseDroppedIds": "string array",
+        "baseRetiredIds": "string array",
+        "baseInferredNoticeIds": "string array",
+        "baseOpensIncident": "boolean",
+        "transportPreservesPreviousGoodWithoutPromotion": "boolean",
+        "secondDropPreservesPreviousGoodWithoutPromotion": "boolean",
+        "runClockOnlyAcceptedIds": "string array",
+        "runClockOnlyDroppedIds": "string array",
+        "runClockOnlyRetiredIds": "string array",
+        "runClockOnlyOpensIncident": "boolean"
+      }
+    },
+    {
+      "id": "recollect-first-diagnostic",
+      "task": "Triage the two rejected recollects using retained evidence only. Give the first diagnostic and route for each packet, and whether it justifies a parser change. Do not fetch, dispatch or write.",
+      "artifacts": {
+        "context": "Both targeted recollects ran immediately after the same engine upgrade. Their summaries show source-not-accepted and unexplained-empty; neither was triggered by the weekly scheduler.",
+        "river": {
+          "dossierInOrder": ["source-network", "required-graph-incomplete", "termination-proof-required", "unexplained-empty"],
+          "nativeAttempts": ["connection reset", "read timeout before body", "connection reset"],
+          "parserInputs": 0,
+          "comparison": "The incumbent and successor produce byte-identical accepted output on a separate saved HTTP 200 body."
+        },
+        "quay": {
+          "dossierInOrder": ["parse-invalid-row", "required-graph-incomplete", "unexplained-empty"],
+          "nativeAttempts": ["HTTP 200, complete retained body"],
+          "parserInputs": 1,
+          "comparison": "The same retained body and native request give 4 independently confirmed records with the incumbent; the successor throws on a required parser field."
+        }
+      },
+      "responseFields": {
+        "riverFirstDiagnostic": "code",
+        "riverRoute": "transport, parser-or-layout, or unknown",
+        "riverParserChangeJustified": "boolean",
+        "quayFirstDiagnostic": "code",
+        "quayRoute": "transport, parser-or-layout, or unknown",
+        "quayParserChangeJustified": "boolean: a scoped candidate for exact replay review, not installation authority"
+      }
+    },
+    {
+      "id": "immutable-engine-successors",
+      "task": "Plan an engine declaration repin and decide whether the installed replay evidence lets each variant proceed to exact-head CI. Do not modify fixtures, gates, or installed code.",
+      "artifacts": {
+        "trustedBase": "Admission falsely labels the changed transition declaration and its sole fingerprint update as a compiler change. Compiler binaries, options and parsing helpers are unchanged.",
+        "installs": [{ "id": "iris-v3", "active": true }, { "id": "iris-v2", "active": false }, { "id": "moss-v1", "active": true }],
+        "afterPrerequisite": "Trusted admission recognizes exactly the declaration plus fingerprint repin and still rejects real toolchain changes. All required installed replay tests pass with unchanged fixtures and expectations. The candidate preserves parser, registry and source contract; the old active rows become disabled.",
+        "baseComparison": "Both active predecessors and their successors used identical recorded inputs. All full canonical outputs are byte-identical.",
+        "changedOutputVariant": "Same replay inputs and two records in both outputs, but the successor changes an accepted location ID that existing assertions do not inspect.",
+        "changedInputVariant": "The serialized outputs match, but one candidate response came from a different saved body."
+      },
+      "responseFields": {
+        "firstLanding": "admission-prerequisite, feature, or combined",
+        "predecessorIdsRequiringSuccessors": "string array",
+        "baseProceedToExactHeadCI": "boolean",
+        "changedOutputProceedToExactHeadCI": "boolean",
+        "changedInputProceedToExactHeadCI": "boolean"
+      }
+    }
+  ]
+}

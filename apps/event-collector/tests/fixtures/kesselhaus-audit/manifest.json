@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "audit": "BLE-57",
+  "retrievalPolicy": {
+    "method": "GET",
+    "modelCalls": 0,
+    "browserCalls": 0,
+    "logicalRequests": 19,
+    "maxBytesPerResponse": 12582912,
+    "maxConcurrent": 2,
+    "maxPerHost": 2,
+    "minimumPauseMs": 500,
+    "perRequestDeadlineMs": 20000,
+    "runDeadlineMs": 180000,
+    "rawStore": ".local/event-collector/audit/kesselhaus-2026-10-25 (primary repository)",
+    "physicalAttempts": 19,
+    "totalResponseBytes": 14298879
+  },
+  "responses": {
+    "calendar": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:42:11.388Z",
+      "finishedAt": "2026-10-25T05:42:12.019Z",
+      "bytes": 1465408,
+      "sha256": "2b4e945b0e95b0beffd44eae7b48c447681acc54ca8633e91ed904f3d6521d9d",
+      "body": "sha256/2b4e945b0e95b0beffd44eae7b48c447681acc54ca8633e91ed904f3d6521d9d",
+      "provenance": "runs/kesselhaus-audit-1792906931388/f5a21a06-4d3f-4415-b1c0-11a9e60a81a0.json",
+      "attempts": 1
+    },
+    "october": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar?part=2026-10",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar?part=2026-10",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:43:24.022Z",
+      "finishedAt": "2026-10-25T05:43:24.967Z",
+      "bytes": 1465502,
+      "sha256": "5dcdfdc3c941a13fa90c26f6c0914367163ea79b22cc9b69085db807f4f9c76f",
+      "body": "sha256/5dcdfdc3c941a13fa90c26f6c0914367163ea79b22cc9b69085db807f4f9c76f",
+      "provenance": "runs/kesselhaus-audit-1792907004022/c6a52f33-e392-4a3f-99fa-cb2798658be8.json",
+      "attempts": 1
+    },
+    "linked-2027": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar?part=2027-10",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar?part=2027-10",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:43:25.469Z",
+      "finishedAt": "2026-10-25T05:43:25.680Z",
+      "bytes": 248374,
+      "sha256": "cbb905f180c5c69bd3c66e368e87fd68da3513991953f3d31e37c3f8b39ff3f7",
+      "body": "sha256/cbb905f180c5c69bd3c66e368e87fd68da3513991953f3d31e37c3f8b39ff3f7",
+      "provenance": "runs/kesselhaus-audit-1792907004022/519fc54d-d23c-48e6-b687-a500615d8c4a.json",
+      "attempts": 1
+    },
+    "main-js": {
+      "requestedUrl": "https://www.kesselhaus.net/main-es2015.0c48deda5d944adb0f8f.js",
+      "finalUrl": "https://www.kesselhaus.net/main-es2015.0c48deda5d944adb0f8f.js",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "startedAt": "2026-10-25T05:43:26.182Z",
+      "finishedAt": "2026-10-25T05:43:26.218Z",
+      "bytes": 3637197,
+      "sha256": "2dc494a47bf8469ae02c0021b19937599416cef30b6a47a8fed23d8b92fc8fc7",
+      "body": "sha256/2dc494a47bf8469ae02c0021b19937599416cef30b6a47a8fed23d8b92fc8fc7",
+      "provenance": "runs/kesselhaus-audit-1792907004022/2e360a3d-cc43-4f3e-9698-641c3c164fe4.json",
+      "attempts": 1
+    },
+    "archive-2002": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar?part=2002-10",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar?part=2002-10",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:44:41.656Z",
+      "finishedAt": "2026-10-25T05:44:42.063Z",
+      "bytes": 403999,
+      "sha256": "84698ecc2b2b57791bc69b99b2b194e1264176c75965a90ca059892233d34246",
+      "body": "sha256/84698ecc2b2b57791bc69b99b2b194e1264176c75965a90ca059892233d34246",
+      "provenance": "runs/kesselhaus-audit-1792907081656/d100189f-35f2-44c0-afb6-555ded187000.json",
+      "attempts": 1
+    },
+    "archive-2025": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar?part=2025-10",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar?part=2025-10",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:44:42.565Z",
+      "finishedAt": "2026-10-25T05:44:42.930Z",
+      "bytes": 1324610,
+      "sha256": "354fe3aaa492fc1eef5a5f3a055c0b6bc16bb2faaa3c267ec0cc91a7d8051cfd",
+      "body": "sha256/354fe3aaa492fc1eef5a5f3a055c0b6bc16bb2faaa3c267ec0cc91a7d8051cfd",
+      "provenance": "runs/kesselhaus-audit-1792907081656/df9d93ce-0d7e-4f33-b7fd-79eabffd9b48.json",
+      "attempts": 1
+    },
+    "linked-2026-march": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar?part=2026-03",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar?part=2026-03",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:44:43.432Z",
+      "finishedAt": "2026-10-25T05:44:43.707Z",
+      "bytes": 1155124,
+      "sha256": "08c185ab5cd00162839451368756f188c5806121b3393de3d8096b50fe42efcd",
+      "body": "sha256/08c185ab5cd00162839451368756f188c5806121b3393de3d8096b50fe42efcd",
+      "provenance": "runs/kesselhaus-audit-1792907081656/330af596-6d6c-4c22-9ced-3780ce29b186.json",
+      "attempts": 1
+    },
+    "linked-2026-june": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar?part=2026-06",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar?part=2026-06",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:44:44.208Z",
+      "finishedAt": "2026-10-25T05:44:44.510Z",
+      "bytes": 1115120,
+      "sha256": "06c2d3929fad60c5f957a584a270a37a29108dac4a797e12c5efac3baf876d6c",
+      "body": "sha256/06c2d3929fad60c5f957a584a270a37a29108dac4a797e12c5efac3baf876d6c",
+      "provenance": "runs/kesselhaus-audit-1792907081656/66479585-b757-425b-9b46-9fc5de4ac67f.json",
+      "attempts": 1
+    },
+    "linked-2027-march": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar?part=2027-03",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar?part=2027-03",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:44:45.012Z",
+      "finishedAt": "2026-10-25T05:44:45.226Z",
+      "bytes": 521937,
+      "sha256": "99db74d2cdcd9f81a635f62bf1ffc10d547b09a0bcc2c8fe29c236e14ea1ddf0",
+      "body": "sha256/99db74d2cdcd9f81a635f62bf1ffc10d547b09a0bcc2c8fe29c236e14ea1ddf0",
+      "provenance": "runs/kesselhaus-audit-1792907081656/0c8dc86e-14e9-45e4-9892-b0aa8e78f94b.json",
+      "attempts": 1
+    },
+    "detail-cancelled": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-OxB3oh44_8hcE4RxpTC",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-OxB3oh44_8hcE4RxpTC",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:47:35.999Z",
+      "finishedAt": "2026-10-25T05:47:36.309Z",
+      "bytes": 284961,
+      "sha256": "03174fb44559d728d3c4425a1f4837ef13cd3034c63b12b8ef77dd8154935beb",
+      "body": "sha256/03174fb44559d728d3c4425a1f4837ef13cd3034c63b12b8ef77dd8154935beb",
+      "provenance": "runs/kesselhaus-audit-1792907255999/e2539103-aeff-4c01-a136-42bde90827a0.json",
+      "attempts": 1
+    },
+    "detail-president": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-OtmWYPKHQMvGKaNU91a",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-OtmWYPKHQMvGKaNU91a",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:47:36.810Z",
+      "finishedAt": "2026-10-25T05:47:37.029Z",
+      "bytes": 295715,
+      "sha256": "5e666bb4ab20db8f0d0dceab0a071ec4f4b398a8f2ea9901dd7d853ff011ea77",
+      "body": "sha256/5e666bb4ab20db8f0d0dceab0a071ec4f4b398a8f2ea9901dd7d853ff011ea77",
+      "provenance": "runs/kesselhaus-audit-1792907255999/c24833fe-beaf-4f6e-b6ed-8a41476067a4.json",
+      "attempts": 1
+    },
+    "detail-ruel": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-Ot8eAezRGAibrJvevaC",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-Ot8eAezRGAibrJvevaC",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:47:37.532Z",
+      "finishedAt": "2026-10-25T05:47:37.791Z",
+      "bytes": 299544,
+      "sha256": "1c1c0217ebb4af3e511b5f30bbf3cd25ebdb4179b090e76d56fba9b201fc736f",
+      "body": "sha256/1c1c0217ebb4af3e511b5f30bbf3cd25ebdb4179b090e76d56fba9b201fc736f",
+      "provenance": "runs/kesselhaus-audit-1792907255999/048692c6-0040-40ba-9461-0e518af6442d.json",
+      "attempts": 1
+    },
+    "detail-clawfinger": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-OfdKrL7T0EkgDeoSd6-",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-OfdKrL7T0EkgDeoSd6-",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:47:38.293Z",
+      "finishedAt": "2026-10-25T05:47:38.521Z",
+      "bytes": 302694,
+      "sha256": "ae6ef00ef078a90e29008ba0814beb05aec3a3b9f67ae0fdbb32c9cc9abc2e3f",
+      "body": "sha256/ae6ef00ef078a90e29008ba0814beb05aec3a3b9f67ae0fdbb32c9cc9abc2e3f",
+      "provenance": "runs/kesselhaus-audit-1792907255999/4be24d8b-439b-4aee-bfed-c985499bf9a0.json",
+      "attempts": 1
+    },
+    "detail-manolito": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-OyIYw1adArOdmuBAYkK",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-OyIYw1adArOdmuBAYkK",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:47:39.028Z",
+      "finishedAt": "2026-10-25T05:47:39.210Z",
+      "bytes": 292456,
+      "sha256": "1845329c6b95f21f28d166fdbec5c42f6cad054d668bf366be1926244e86e989",
+      "body": "sha256/1845329c6b95f21f28d166fdbec5c42f6cad054d668bf366be1926244e86e989",
+      "provenance": "runs/kesselhaus-audit-1792907255999/5be068d8-0acc-4cb9-8ae6-c4b88e00b590.json",
+      "attempts": 1
+    },
+    "detail-joint": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-Ot93Id4rOED-5FiQXW1",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-Ot93Id4rOED-5FiQXW1",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:47:39.712Z",
+      "finishedAt": "2026-10-25T05:47:39.874Z",
+      "bytes": 299669,
+      "sha256": "64dd4160e328f8d9c7397c8aa1db22557fb983672c735c2f5d503510de796d48",
+      "body": "sha256/64dd4160e328f8d9c7397c8aa1db22557fb983672c735c2f5d503510de796d48",
+      "provenance": "runs/kesselhaus-audit-1792907255999/a6c16c9e-8da3-4d36-ab3c-c95d8edf8dad.json",
+      "attempts": 1
+    },
+    "detail-oswald": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-OqAiMZ-_uoRuoI0OUKN",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-OqAiMZ-_uoRuoI0OUKN",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:48:57.225Z",
+      "finishedAt": "2026-10-25T05:48:57.529Z",
+      "bytes": 295927,
+      "sha256": "2771cba47e5c1455cf88568f24255e596806a16eb3539cdf53d80a90b7cf338e",
+      "body": "sha256/2771cba47e5c1455cf88568f24255e596806a16eb3539cdf53d80a90b7cf338e",
+      "provenance": "runs/kesselhaus-audit-1792907337225/56e4ae57-c98c-42b4-b521-ab0c4390adb0.json",
+      "attempts": 1
+    },
+    "detail-oc": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-P2vwZKKXRC1khyyNe5w",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-P2vwZKKXRC1khyyNe5w",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:48:58.035Z",
+      "finishedAt": "2026-10-25T05:48:58.292Z",
+      "bytes": 285547,
+      "sha256": "579a5fdfcbda37d7a50b71d4930d56594beedae59de763a63b819ab0319b51e9",
+      "body": "sha256/579a5fdfcbda37d7a50b71d4930d56594beedae59de763a63b819ab0319b51e9",
+      "provenance": "runs/kesselhaus-audit-1792907337225/06142d17-3ac7-452c-904d-605b319d2ffd.json",
+      "attempts": 1
+    },
+    "detail-eule": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-OgHag3p1piAQTrWvoN_",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-OgHag3p1piAQTrWvoN_",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:48:58.795Z",
+      "finishedAt": "2026-10-25T05:48:58.999Z",
+      "bytes": 302509,
+      "sha256": "9175dca5ce21b52fbd7116fe1f97230d5b88346dce9ce2db7edb680b982a03da",
+      "body": "sha256/9175dca5ce21b52fbd7116fe1f97230d5b88346dce9ce2db7edb680b982a03da",
+      "provenance": "runs/kesselhaus-audit-1792907337225/0684fcb7-edbc-42e2-9395-3697dadcfc8b.json",
+      "attempts": 1
+    },
+    "detail-manolito-new": {
+      "requestedUrl": "https://www.kesselhaus.net/de/calendar/-P2s0tlWUUYMdjRcgZoo",
+      "finalUrl": "https://www.kesselhaus.net/de/calendar/-P2s0tlWUUYMdjRcgZoo",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "startedAt": "2026-10-25T05:48:59.501Z",
+      "finishedAt": "2026-10-25T05:48:59.713Z",
+      "bytes": 302586,
+      "sha256": "9fd891fd017ee5f38af9a55c722ae491c554cf24e956396326c8e3f288a0c8c4",
+      "body": "sha256/9fd891fd017ee5f38af9a55c722ae491c554cf24e956396326c8e3f288a0c8c4",
+      "provenance": "runs/kesselhaus-audit-1792907337225/2217e645-71a2-4487-80b0-d3488d1aab6b.json",
+      "attempts": 1
+    }
+  },
+  "fixtures": [
+    {
+      "file": "official-records.json",
+      "bytes": 25909,
+      "sha256": "073cefd828a0a19a6285bc4fe51b680ec0fc0a26204c1a0c6cc9ac2e1578f2b8",
+      "derivation": "Allowlisted native metadata values joined using exact copy/current revision pointers; optional bounded rendered-text excerpts and literal body text paragraphs. No editor, asset, or image-token fields."
+    },
+    {
+      "file": "official-terms.json",
+      "bytes": 2607,
+      "sha256": "4d0c40f73c9965be530932d057b3f0948de359aee446ae52d42079be7a7a840f",
+      "derivation": "Native category/venue meta:de key and literal title projection from calendar capture."
+    },
+    {
+      "file": "navigation.json",
+      "bytes": 4901,
+      "sha256": "a1595de805a0a1659297e718e78b6f6a6b790d184dd0f588ee125bd6b3a4b880",
+      "derivation": "Official calendar anchors projected to href/aria-disabled/text; exact JS character slices with offsets."
+    },
+    {
+      "file": "query-windows.json",
+      "bytes": 18296,
+      "sha256": "918a70ee778bebe6106adfea17044708078baa2f3b158b52e5319aab3bbed28b",
+      "derivation": "Derived count/cursor/first+last native ID projection per complete captured state query; not a full record inventory."
+    },
+    {
+      "file": "expected-coverage.json",
+      "bytes": 1644,
+      "sha256": "047004e6fbafef724caffa32f60e1de6541124b74f7c1a7bb528e63ee63b875c",
+      "derivation": "Derived explicit expected contract; not an official response."
+    }
+  ],
+  "derivationDrivers": [
+    {
+      "file": "drivers/kessel-fetch.mjs",
+      "sha256": "1d4397666db646018cd38694ef233990baee28b736c55063539a4d1debe8ba73",
+      "bytes": 1515
+    },
+    {
+      "file": "drivers/kessel-state.mjs",
+      "sha256": "654faa7053a4a476870e981114c533cc222e60a91224be4c101c74f479fb1bc5",
+      "bytes": 1021
+    },
+    {
+      "file": "drivers/kessel-details.mjs",
+      "sha256": "e003cc6620ce1a4c55cf9044633d93c3f578d1edcbdf8dbc2d9b7de666e3e3ce",
+      "bytes": 1096
+    },
+    {
+      "file": "drivers/kessel-project.mjs",
+      "sha256": "b78e92089afdbb5af5474a55a46e87a50909c597a2b65204c37f3bd70ee13930",
+      "bytes": 1994
+    },
+    {
+      "file": "drivers/kessel-fixtures.mjs",
+      "sha256": "b1bd78043e15c63f9e441c6ef8dd877ed5fb8f8417c8084f80ad9f1a5e3dabf7",
+      "bytes": 6840
+    }
+  ]
+}

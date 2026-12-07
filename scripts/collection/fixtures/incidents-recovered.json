@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    { "providerId": "provider:evening", "venueId": "venue:example-hall", "accepted": true, "codes": [], "observations": 21, "requests": 9 },
+    { "providerId": "provider:matinee", "venueId": "venue:example-hall", "accepted": false, "codes": ["field-regression"], "observations": 31, "requests": 5 }
+  ]
+}

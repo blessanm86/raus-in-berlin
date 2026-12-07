@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    { "providerId": "provider:evening", "venueId": "venue:example-hall", "accepted": false, "codes": ["scope-unproven", "request-cap"], "observations": 7, "requests": 19 },
+    { "providerId": "provider:matinee", "venueId": "venue:example-hall", "accepted": true, "codes": [], "observations": 31, "requests": 4 },
+    { "providerId": "provider:studio", "venueId": "venue:example-studio", "accepted": false, "codes": ["unexplained-empty"], "observations": 0, "requests": 2 }
+  ]
+}

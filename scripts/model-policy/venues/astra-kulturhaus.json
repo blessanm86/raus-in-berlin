@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "coordinator",
+      "change": "behavior-preserving",
+      "providerDirectories": [
+        "astra-kulturhaus",
+        "badehaus",
+        "bi-nuu",
+        "cassiopeia",
+        "columbia-theater",
+        "columbiahalle",
+        "comedy-cafe-berlin",
+        "gretchen",
+        "heimathafen-neukoelln",
+        "kesselhaus",
+        "lido",
+        "pfefferberg-theater",
+        "privatclub",
+        "schokoladen",
+        "tempodrom"
+      ],
+      "replayEvidenceHash": "7c710a156e76310e40e8cc3d47b177068f5a5cab630a643d4e7acec9f5fdf1ed",
+      "reviewHash": "390415265273e632de6dad0e70509754737d734eeef684190aac77ccfdfa0b3c"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["astra-kulturhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/adapter.ts",
+          "sourceHash": "48fa74e449fc7c1af334b58dd5b7db45a8525bd5b30f9e174d052d17cff08f62"
+        },
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/normalize.ts",
+          "sourceHash": "d67e9695a346f07e56d61875983cbf9f1649278b93b7d6b354dfac4bb617c1a7"
+        },
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/upcoming.ts",
+          "sourceHash": "d9f9d29c135cead971a6f77352da534e90febd4c387f642d91cdad3eb63fcc29"
+        }
+      ],
+      "replayTest": "tests/astra-adapter.test.ts",
+      "replayFixture": "tests/fixtures/astra-audit/missing-row-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["astra-kulturhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/adapter.ts",
+          "sourceHash": "bc5e2357c4aa4432f5a16212b1ba2fc56c5a3e19abce26795c86deb2a6677275"
+        },
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/normalize.ts",
+          "sourceHash": "46c9261671c67da21a96823c5a3e538a32c1fd5f216b7b5b13e544b5272e3d53"
+        },
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/upcoming.ts",
+          "sourceHash": "743cd600d9a2c2c617caf6fefc5a66d262b9edada18eb1de1d252d23e182d662"
+        }
+      ],
+      "replayTest": "tests/astra-adapter.test.ts",
+      "replayFixture": "tests/fixtures/astra-audit/missing-row-title.json"
+    },
+    {
+      "origin": "coordinator",
+      "change": "behavior-preserving",
+      "providerDirectories": [
+        "astra-kulturhaus",
+        "badehaus",
+        "bi-nuu",
+        "cassiopeia",
+        "columbia-theater",
+        "columbiahalle",
+        "comedy-cafe-berlin",
+        "gretchen",
+        "heimathafen-neukoelln",
+        "kesselhaus",
+        "lido",
+        "pfefferberg-theater",
+        "privatclub",
+        "schokoladen"
+      ],
+      "replayEvidenceHash": "6b4492fbac668efa2d6be476d9ca1ce20cf3dbbc1524edce4d211d808f4dce2a",
+      "reviewHash": "2266785a0a994f15352a02e0e8ced9ffbc7aba1c9130fd03e01ba5585b32b083"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["astra-kulturhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/adapter.ts",
+          "sourceHash": "c91e9a7fddaf1a6d47d0faca3f248f9753f7c80bef1744dac76958efb57c42a5"
+        },
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/normalize.ts",
+          "sourceHash": "1c6dea4874fb3b4e99f50f69e80b76e9d817d53770b8bb27d75bd5fd33a27ae2"
+        },
+        {
+          "path": "apps/event-collector/src/venues/astra-kulturhaus/upcoming.ts",
+          "sourceHash": "b378e4ae2d5bd304b2d941f3733d2e2bbfb12f7e1d7311b358ab35c9a0b3be34"
+        }
+      ],
+      "replayTest": "tests/astra-adapter.test.ts",
+      "replayFixture": "tests/fixtures/astra-audit/detail-crawl-replay.json"
+    }
+  ]
+}

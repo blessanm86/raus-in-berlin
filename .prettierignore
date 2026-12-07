@@ -1,0 +1,50 @@
+# Local evidence and tool output (ordinary ignored files also follow .gitignore).
+/.amp/
+
+# Canonical output, immutable generated packages and pinned upstream references.
+/pnpm-lock.yaml
+/.agents/skills/impeccable/
+/apps/event-collector/src/generated-venues/
+/apps/event-collector/src/maintenance/generated-adapter-template.json
+/apps/web/.storybook/reference/
+/apps/web/src/styles/tokens.css
+
+# Retained inputs, reviewed receipts and evidence; formatting is not data migration.
+/apps/event-collector/acceptance/legacy-native-control-profiles.json
+/apps/event-collector/evals/classification-review/v1/
+/scripts/checkpoints/migrations/
+/docs/ci/test-fault-results.json
+/evals/classification/development.json
+/evals/venue-onboarding/cases.json
+/evals/venue-onboarding/rubric.json
+/evals/venue-onboarding/routing-cases.json
+/evals/venue-onboarding/routing-rubric.json
+/evals/venue-onboarding/routing-plan.json
+/evals/venue-onboarding/routing-held-out-cases.json
+/evals/venue-onboarding/routing-held-out-rubric.json
+/evals/venue-onboarding/routing-held-out-plan.json
+/scripts/model-policy/venues/
+**/fixtures/
+
+# BLE-410: only replay-qualified legacy provider directories enter the formatter.
+# Keep registry/candidate modules, new providers, and Tempodrom (BLE-433) excluded.
+/apps/event-collector/src/venues/*
+!/apps/event-collector/src/venues/astra-kulturhaus/
+!/apps/event-collector/src/venues/badehaus/
+!/apps/event-collector/src/venues/bi-nuu/
+!/apps/event-collector/src/venues/cassiopeia/
+!/apps/event-collector/src/venues/columbia-theater/
+!/apps/event-collector/src/venues/columbiahalle/
+!/apps/event-collector/src/venues/comedy-cafe-berlin/
+!/apps/event-collector/src/venues/gretchen/
+!/apps/event-collector/src/venues/heimathafen-neukoelln/
+!/apps/event-collector/src/venues/kesselhaus/
+!/apps/event-collector/src/venues/lido/
+!/apps/event-collector/src/venues/pfefferberg-theater/
+!/apps/event-collector/src/venues/privatclub/
+!/apps/event-collector/src/venues/schokoladen/
+
+# Compiler manifest and tsconfigs require separate toolchain qualification.
+/apps/event-collector/src/maintenance/compiler-pin.ts
+/apps/event-collector/tsconfig.json
+/tsconfig.base.json

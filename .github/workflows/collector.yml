@@ -1,0 +1,361 @@
+name: Collect and publish public events
+run-name: >-
+  ${{ github.event.schedule == '0 8 * * 0' && 'Weekly collection (GitHub)' ||
+      (github.event_name == 'schedule' && 'Collection retry sweep') ||
+      (inputs.mode == 'collect-and-publish' && inputs.venue == '' && !inputs.defer_publication &&
+        inputs.transient_retry_for == '' && inputs.baseline_fingerprint == '' && inputs.baseline_note == '' &&
+        (inputs.vercel_weekly && 'Weekly collection (Vercel)' || 'Full collection (manual)')) ||
+      'Other collector operation' }}
+
+on:
+  schedule:
+    - cron: '0 8 * * 0'
+      timezone: 'Europe/Berlin'
+    # Retry-only sweeps cover delayed Sunday runs without keeping a runner waiting.
+    - cron: '30 14-22/2 * * 0'
+      timezone: 'Europe/Berlin'
+    - cron: '30 6,18 * * 1-6'
+      timezone: 'Europe/Berlin'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Operation (no paid models or automatic repair)
+        type: choice
+        default: collect-and-publish
+        options: [collect-and-publish, verify-state, rollback-publication]
+      expected_publication_key:
+        description: Current Blob content key from the last publication (rollback only)
+        type: string
+        default: ''
+      venue:
+        description: Optional enabled venue ID for collection; blank means all venues
+        type: string
+        default: ''
+      baseline_fingerprint:
+        description: Exact fingerprint from a pending incident (main and an explicit venue only; requires baseline_note)
+        type: string
+        default: ''
+      baseline_note:
+        description: Review rationale (requires baseline_fingerprint; do not enter credentials or secrets)
+        type: string
+        default: ''
+      defer_publication:
+        description: Checkpoint only (do not publish to Blob)
+        type: boolean
+        default: false
+      transient_retry_for:
+        description: Internal provider ID for an automatic venue-only transient retry
+        type: string
+        default: ''
+      vercel_weekly:
+        description: Internal marker for the Vercel weekly schedule
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collector-private-state
+  queue: max # Several retries may be due at once; do not replace pending runs.
+
+env:
+  CI: 'true'
+  NX_DAEMON: 'false'
+  NX_NO_CLOUD: 'true'
+  VERCEL_BLOB_RETRIES: '0'
+
+jobs:
+  weekly-trigger:
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event.schedule == '0 8 * * 0' ||
+      (github.event_name == 'workflow_dispatch' && inputs.vercel_weekly && inputs.mode == 'collect-and-publish' &&
+       inputs.venue == '' && !inputs.defer_publication && inputs.transient_retry_for == '' &&
+       inputs.baseline_fingerprint == '' && inputs.baseline_note == ''))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      proceed: ${{ steps.guard.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: scripts/collection/weekly-collection.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        with:
+          script: |
+            const { pathToFileURL } = require('node:url');
+            const { join } = require('node:path');
+            const { berlinWeekStart, findWeeklyCollection } = await import(pathToFileURL(join(process.env.GITHUB_WORKSPACE, 'scripts/collection/weekly-collection.mjs')).href);
+            const existing = await findWeeklyCollection({
+              token: process.env.GH_TOKEN,
+              since: berlinWeekStart(Date.now()),
+              currentRunId: context.runId,
+            });
+            core.info(existing ? `weekly-collection-skipped: existing run ${existing}` : 'weekly-collection-proceed');
+            core.setOutput('proceed', !existing);
+
+  collect:
+    needs: weekly-trigger
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.weekly-trigger.outputs.proceed == 'true' ||
+       (github.event_name == 'workflow_dispatch' && !inputs.vercel_weekly && inputs.mode != 'rollback-publication' &&
+        (inputs.transient_retry_for == '' || (github.actor == 'github-actions[bot]' && github.run_attempt == '1'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      publish: ${{ steps.collect.outputs.publish }}
+      storage-or-publication-failed: ${{ steps.collect.outputs.storage-or-publication-failed }}
+      failure-code: ${{ steps.collect.outputs.failure-code }}
+      incident-summary: ${{ steps.incident-summary.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - run: npm install --global pnpm@12.23.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
+      - name: Verify offline state/publication safeguards
+        run: node --test scripts/checkpoints/store.test.mjs scripts/checkpoints/objects.test.mjs scripts/checkpoints/object-evidence.test.mjs scripts/checkpoints/object-gc.test.mjs scripts/checkpoints/object-migration.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs scripts/collection/publication.test.mjs scripts/collection/diagnostics.test.mjs scripts/collection/identity-review.test.mjs scripts/collection/source-run.test.mjs
+      - name: Prepare pinned transition image without collection credentials
+        id: transition-image
+        if: (inputs.mode || 'collect-and-publish') == 'collect-and-publish'
+        continue-on-error: true # Service startup checks the local image; unavailable generated venues are quarantined.
+        run: |
+          active=$(jq -r 'any(.[]; .active)' apps/event-collector/dist/generated-venues/catalog.json)
+          if [[ "$active" == true ]]; then
+            image=$(node --input-type=module -e 'import { HOSTED_TRANSITION_IMAGE } from "./apps/event-collector/dist/maintenance/hosted-transition.js"; console.log(HOSTED_TRANSITION_IMAGE)')
+            /usr/bin/docker --host unix:///var/run/docker.sock pull --platform linux/amd64 "$image"
+            printf 'image=%s\n' "$image" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Warm pinned transition image without collection credentials
+        if: steps.transition-image.outputs.image != ''
+        continue-on-error: true # Best effort; the real collection keeps its own isolation checks.
+        env:
+          TRANSITION_IMAGE: ${{ steps.transition-image.outputs.image }}
+        run: |
+          status=0
+          for start in first second; do
+            TIMEFORMAT="transition image $start start: %3R s"
+            time timeout --kill-after=3s 30s /usr/bin/docker --host unix:///var/run/docker.sock run \
+              --rm --pull=never --network none --platform linux/amd64 "$TRANSITION_IMAGE" node -e 0 || status=1
+          done
+          exit "$status"
+      - name: Read the Blob checkpoint credential
+        id: blob
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/blob
+          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+      - name: Read the collector switches
+        id: flags
+        continue-on-error: true # Unavailable switches must not enable garbage collection.
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/flags
+          optional: COLLECTOR_STORAGE_RETENTION_ENABLED
+      - name: Read the Dash0 ingest configuration
+        id: telemetry
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/dash0/telemetry
+          optional: DASH0_OTLP_INGEST_TOKEN DASH0_OTLP_ENDPOINT
+      - name: Check that the optional Dash0 configuration is complete
+        env:
+          DASH0_OTLP_INGEST_TOKEN: ${{ fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_INGEST_TOKEN }}
+          DASH0_OTLP_ENDPOINT: ${{ fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_ENDPOINT }}
+        run: |
+          if [[ -n "$DASH0_OTLP_INGEST_TOKEN" && -z "$DASH0_OTLP_ENDPOINT" || -z "$DASH0_OTLP_INGEST_TOKEN" && -n "$DASH0_OTLP_ENDPOINT" ]]; then
+            echo 'Set both Dash0 ingest values in Infisical, or leave both unset to disable telemetry.' >&2
+            exit 1
+          fi
+      - name: Read the Dash0 dataset
+        if: fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_INGEST_TOKEN != ''
+        id: dataset
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/dash0
+          required: DASH0_DATASET
+      - name: Restore, collect and checkpoint before public export
+        id: collect
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          COLLECTION_MODE: ${{ inputs.mode || 'collect-and-publish' }}
+          COLLECTION_VENUE: ${{ inputs.venue || '' }}
+          COLLECTION_DEFER_PUBLICATION: ${{ inputs.defer_publication }}
+          COLLECTION_TRANSIENT_RETRY_FOR: ${{ inputs.transient_retry_for || '' }}
+          STORAGE_RETENTION_ACTIVE: ${{ steps.flags.outcome == 'success' && fromJSON(steps.flags.outputs.values || '{}').COLLECTOR_STORAGE_RETENTION_ENABLED || 'false' }}
+          COLLECTION_SCHEDULE: ${{ github.event.schedule }}
+          COLLECTION_WEEKLY: ${{ needs.weekly-trigger.outputs.proceed }}
+          # Optional Dash0 OTLP export, enabled only when both Infisical ingest values are configured.
+          # Allowlisted signals only (see apps/event-collector/src/observability/DASH0.md); export failures never change the run outcome.
+          WGB_TELEMETRY_ENABLED: ${{ steps.dataset.outcome == 'success' && 'true' || 'false' }}
+          OTEL_EXPORTER_OTLP_ENDPOINT: ${{ fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_ENDPOINT }}
+          OTEL_EXPORTER_OTLP_HEADERS: ${{ steps.dataset.outcome == 'success' && format('Authorization=Bearer%20{0},Dash0-Dataset={1}', fromJSON(steps.telemetry.outputs.values || '{}').DASH0_OTLP_INGEST_TOKEN, fromJSON(steps.dataset.outputs.values || '{}').DASH0_DATASET) || '' }}
+          # Remote backend from a hosted runner: 1.5 s per export; shutdown budget must be >= 4 * timeout + 100 ms.
+          OTEL_EXPORTER_OTLP_TIMEOUT: '1500'
+          WGB_TELEMETRY_SHUTDOWN_TIMEOUT_MS: '8000'
+        run: node scripts/collection/run.mjs
+      - name: Save a failed GC fence in private Blob storage only
+        if: always() && steps.collect.outcome == 'failure'
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+        run: node scripts/checkpoints/workflow-receipts.mjs collection
+      - name: Transfer sanitized incident summary
+        id: incident-summary
+        if: always() && !cancelled() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect-and-publish'))
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: collection-incidents-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/collection-incidents/summary.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  rollback-blob:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback-publication'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - run: npm install --global pnpm@12.23.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec nx run @raus-in-berlin/events:build --skip-nx-cache
+      - name: Read the Blob checkpoint credential
+        id: blob
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/blob
+          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+      - name: Swap the reviewed current and previous Blob publications
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+          EXPECTED_PUBLICATION_KEY: ${{ inputs.expected_publication_key }}
+        run: node scripts/collection/blob-publication.mjs rollback "$EXPECTED_PUBLICATION_KEY"
+
+  deploy-blob:
+    needs: [collect, rollback-blob]
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && ((needs.collect.result == 'success' && needs.collect.outputs.publish == 'true') || needs.rollback-blob.result == 'success')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the trusted main web deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run web-main.yml --repo "$GITHUB_REPOSITORY" --ref main -f data-only=true
+
+  incidents:
+    needs: [collect, deploy-blob]
+    # Approval dispatches need an artifact: a committed outcome or a comment-only replacement fingerprint.
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && needs.collect.result != 'skipped' && (github.event.schedule == '0 8 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect-and-publish' && ((inputs.baseline_fingerprint == '' && inputs.baseline_note == '' && inputs.transient_retry_for == '') || needs.collect.outputs.incident-summary != '')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        id: checkout
+        with:
+          ref: refs/heads/main
+          sparse-checkout: |
+            scripts/collection/incidents.mjs
+            scripts/collection/incident-triage.mjs
+            scripts/collection/incident-evidence.mjs
+            scripts/collection/weekly-collection.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Download only the sanitized summary from this run
+        if: needs.collect.outputs.incident-summary != ''
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          artifact-ids: ${{ needs.collect.outputs.incident-summary }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/collection-incidents
+      - name: Sync incident issues
+        if: always() && !cancelled() && steps.checkout.outcome == 'success'
+        env:
+          COLLECTION_MODE: ${{ inputs.mode }}
+          COLLECTION_VENUE: ${{ inputs.venue }}
+          COLLECTION_WEEKLY: ${{ inputs.vercel_weekly }}
+          COLLECT_RESULT: ${{ needs.collect.result }}
+          COLLECTION_PUBLISH: ${{ needs.collect.outputs.publish }}
+          COLLECTION_FAILURE_CODE: ${{ needs.collect.outputs.failure-code }}
+          STORAGE_OR_PUBLICATION_FAILED: ${{ needs.collect.outputs.storage-or-publication-failed }}
+          DEPLOY_RESULT: ${{ needs.deploy-blob.result }}
+          INCIDENT_SUMMARY_ID: ${{ needs.collect.outputs.incident-summary }}
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          retries: 3
+          script: |
+            const { join } = require('node:path');
+            const { pathToFileURL } = require('node:url');
+            const { syncIncidents } = await import(pathToFileURL(join(process.env.GITHUB_WORKSPACE, 'scripts/collection/incidents.mjs')).href);
+            await syncIncidents({ github, core, context });
+
+  transient-retries:
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '30 14-22/2 * * 0' || github.event.schedule == '30 6,18 * * 1-6')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        id: checkout
+        with:
+          ref: refs/heads/main
+          sparse-checkout: |
+            scripts/collection/incidents.mjs
+            scripts/collection/incident-triage.mjs
+            scripts/collection/incident-evidence.mjs
+            scripts/collection/weekly-collection.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Dispatch due collection retries
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          retries: 3
+          script: |
+            const { join } = require('node:path');
+            const { pathToFileURL } = require('node:url');
+            const { dispatchTransientRetries } = await import(pathToFileURL(join(process.env.GITHUB_WORKSPACE, 'scripts/collection/incidents.mjs')).href);
+            await dispatchTransientRetries({ github, core, context });
+      - name: Check for a missing weekly scheduled collection
+        if: always() && !cancelled() && steps.checkout.outcome == 'success' && github.event.schedule == '30 14-22/2 * * 0'
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          retries: 3
+          script: |
+            const { join } = require('node:path');
+            const { pathToFileURL } = require('node:url');
+            const { checkScheduledCollection } = await import(pathToFileURL(join(process.env.GITHUB_WORKSPACE, 'scripts/collection/incidents.mjs')).href);
+            await checkScheduledCollection({ github, core, context });

@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "derivation": "Allowlisted exact official current month query/copy/base/localized fields. One source text node is projected in source order into a labelled synthetic body/list and typed Firestore wrapper. Not a complete programme response or raw document. Original raw hashes and exact document identity retained; no creator/changer/account/asset-token configuration. Stale HTML copy/base/localized values are an additional exact allowlisted official projection; its test body wrapper is explicitly synthetic, never source prose evidence.",
+  "id": "-O_w7FIQNuolYw7XNStq",
+  "month": {
+    "sha256": "a4090c6bb973b0b2178411728056f97df73cf18df822df73bc152acbcc09325e",
+    "bytes": 1421589,
+    "url": "https://www.kesselhaus.net/de/calendar?part=2026-09",
+    "prefix": "store.a209581147520s.doc:/events//-O_w7FIQNuolYw7XNStq",
+    "querySuffix": "/events/content$query/partly|asc|{\"filter\":{\"start\":{\"from\":\"2026-09\",\"to\":\"2026-10\"}},\"limit\":500}",
+    "queryRecord": {
+      "id": "-O_w7FIQNuolYw7XNStq",
+      "urlid": "/events//-O_w7FIQNuolYw7XNStq",
+      "stamp": "current",
+      "prove": "2026-09-07T10:22:48.185Z",
+      "doc": {
+        "start": "2026-09-12T18:00:00.000Z",
+        "active": true
+      }
+    },
+    "copy": {
+      "stamp": "2026-09-07T10:22:48.185Z",
+      "meta": {
+        "base": "2026-09-07T10:22:48.185Z",
+        "de": "2026-09-07T10:22:48.185Z"
+      },
+      "body": {
+        "de": "2026-09-07T10:22:48.185Z"
+      }
+    },
+    "base": {
+      "start": "2026-09-12T18:00:00.000Z",
+      "active": true,
+      "venue": "/venues//kesselhaus",
+      "type": "/categories//event-types//subs//concert",
+      "topics": [
+        "/categories//event-topics//subs//concerts",
+        "/categories//event-topics//subs//world",
+        "/categories//event-topics//subs//international",
+        "/categories//event-topics//subs//party",
+        "/categories//event-topics//subs//highlights"
+      ],
+      "notes": [],
+      "tickets": [
+        {
+          "A": "36",
+          "text": "/texts//event-texts//subs//-NEqV01ZDTDWVuiselq2",
+          "type": "/categories//pos//subs//ticket",
+          "seating": "/categories//seating//subs//none",
+          "label": {
+            "pretitle": "Ticket Button",
+            "title": "36 Euro plus Gebühren",
+            "subtitle": "Stehplatz",
+            "icon": "smart_button"
+          }
+        },
+        {
+          "A": "36",
+          "text": "/texts//event-texts//subs//-NEqV01ZDTDWVuiselq2",
+          "type": "/categories//pos//subs//eventbrite",
+          "url": "https://www.eventbrite.de/e/x-perience-30-y-x-p-the-annual-party-tickets-1709801906529?aff=oddtdtcreator",
+          "label": {
+            "pretitle": "Eventbrite",
+            "title": "36 Euro plus Gebühren",
+            "icon": "language"
+          }
+        },
+        {
+          "A": "36",
+          "text": "/texts//event-texts//subs//-NEqV01ZDTDWVuiselq2",
+          "type": "/categories//pos//subs//eventim",
+          "url": "https://www.eventim.de/noapp/event/x-perience-30-y-x-p-the-annual-party-kesselhaus-in-der-kulturbrauerei-20677119/?affiliate=CGF&utm_campaign=Consense+GmbH&utm_source=CGF&utm_medium=dp",
+          "label": {
+            "pretitle": "Eventim",
+            "title": "36 Euro plus Gebühren",
+            "icon": "language"
+          }
+        }
+      ]
+    },
+    "localized": {
+      "title": "X-Perience",
+      "pretitle": "30-Y-X-P – The Legendary Annual Berlin Show x Miami Dark 2026",
+      "subtitle": "Support: Paula Stellar"
+    }
+  },
+  "api": {
+    "sha256": "d839797eeb25d3278f2141ec97ccd88278eb55a46a4e0d3c999203632709f316",
+    "bytes": 49296,
+    "url": "https://firestore.googleapis.com/v1/projects/kessel-europe/databases/(default)/documents/books/events/pages/-O_w7FIQNuolYw7XNStq/body:de/2026-09-07T10:22:48.185Z",
+    "name": "projects/kessel-europe/databases/(default)/documents/books/events/pages/-O_w7FIQNuolYw7XNStq/body:de/2026-09-07T10:22:48.185Z",
+    "createTime": "2026-09-07T10:22:49.772949Z",
+    "updateTime": "2026-09-07T10:22:49.772949Z"
+  },
+  "projectedDocument": {
+    "name": "projects/kessel-europe/databases/(default)/documents/books/events/pages/-O_w7FIQNuolYw7XNStq/body:de/2026-09-07T10:22:48.185Z",
+    "createTime": "2026-09-07T10:22:49.772949Z",
+    "updateTime": "2026-09-07T10:22:49.772949Z",
+    "fields": {
+      "content": {
+        "mapValue": {
+          "fields": {
+            "type": {
+              "stringValue": "list"
+            },
+            "data": {
+              "mapValue": {
+                "fields": {
+                  "items": {
+                    "arrayValue": {
+                      "values": [
+                        {
+                          "mapValue": {
+                            "fields": {
+                              "type": {
+                                "stringValue": "text"
+                              },
+                              "data": {
+                                "mapValue": {
+                                  "fields": {
+                                    "desc": {
+                                      "stringValue": "X-Perience starten mit neuer Sängerin VEERLE und „Miami Dark“ in ein neues Kapitel. Support kommt von Paula Stellar.\n\n30 Jahre nach ihrem internationalen Durchbruch erfinden sich X-Perience neu. Am 12. September 2026 kehrt die Berliner Synthiepop-Band mit ihrer traditionellen Annual Party ins Kesselhaus der Kulturbrauerei zurück. Doch dieses Mal ist vieles anders: Mit der neuen Sängerin VEERLE, neuen Songs und dem neuen Live-Konzept „Miami Dark“ schlägt die Band ein neues Kapitel ihrer Geschichte auf.\n\nNach dem Ausstieg der langjährigen Sängerin Claudia Uhle haben die X-Perience-Gründer Matthias Uhle und Alexander Kaiser die Live-Band für 2026 neu aufgestellt. Im Zentrum steht VEERLE – eine junge neue Stimme, die den charakteristischen Sound von X-Perience nicht kopieren, sondern in die Gegenwart und Zukunft führen soll.\n\nDas neue Konzept trägt den Titel „Miami Dark“. Es ist kein reiner Nostalgie-Abend, sondern verbindet die großen X-Perience-Hits mit neuen Songs, überraschenden Cover-Reworks und Mash-ups. Klassiker aus den 80er- und 90er-Jahren, Eurodance, Pop und moderne elektronische Sounds treffen dabei auf die musikalische DNA der Band.\n\n„A Neverending Dream“, „Magic Fields“, Songs aus den erfolgreichen Alben „555“ und „We Travel the World“ und neues Material stehen damit nicht einfach nebeneinander. Sie werden Teil einer neuen Live-Dramaturgie, die Bekanntes neu interpretiert und den Sound von X-Perience weiterentwickelt.\n\nDabei bleibt die Band ihrem elektronischen Fundament treu: Synthiepop trifft auf Dark Electronica, moderne EDM-Elemente und eine cineastische Klang- und Bildwelt. Die Show entwickelt sich von den bekannten Hits über überraschende Neuinterpretationen bis zum großen euphorischen Finale.\n\n„Du denkst, Du kennst uns. Aber so hast du uns noch nicht erlebt.“\n\nDieser Satz aus dem neuen „Miami Dark“-Konzept bringt den Abend auf den Punkt.\n\nGleichzeitig gibt es 2026 einen besonderen Grund zum Feiern: Vor 30 Jahren erschienen der Mega-Hit „A Neverending Dream“ und das Debütalbum „Magic Fields“. Der Song wurde zu einem der großen deutschen Synthiepop-Hits der 1990er-Jahre und machte X-Perience weit über Deutschland hinaus bekannt.\n\nDrei Jahrzehnte später blickt die Band jedoch nicht nur zurück. Parallel zur neuen Live-Formation arbeitet X-Perience an einem neuen Album. Die Annual Party im Kesselhaus wird damit zur Verbindung zwischen Vergangenheit und Zukunft: 30 Jahre X-Perience – und gleichzeitig der Beginn einer neuen Ära.\n\nNeue Stimme. Neue Songs. Neuer Look. Miami Dark.\n\nSuported von Paula Stellar. Die 23-jährige Indie-Pop-Künstlerin aus Berlin mit internatio-nal geprägtem, cinematischem Sound und klarer Radio- und Streaming-Entwicklung er-reichte 2025 mit Room 109 Platz #81 der deutschen Airplay-Charts, gefolgt von Pretty Pretty Lies mit einem Peak auf #46 Airplay. Mit der Single Lucky Girl wurde sie in der New Music Friday US platziert; mit LOVESICK folgte 2026 Platz #60 und damit die kon-sequente Fortsetzung ihres Weges im deutschen Radio.\n\nAktuell steht Girl My Age im Fokus, der offizielle Titelsong zum deutschen Kinofilm Adams Acht (Majestic Films, Kinostart 17.09.2026). Am 11.09.2026 erscheint die Girl My Age – Adams Acht Movie Version; im Film ist Paula neben einer schauspielerischen Rolle mit einer eigenen Gesangsszene präsent und wird im Abspann geführt. Bereits zuvor steuerte sie für den französischen Kinofilm „C’est quoi l’amour?“ den offiziellen Titelsong bei.\nIhre Radio- und Streaming-Entwicklung wird zunehmend von TV-Präsenz begleitet, un-ter anderem mit einem Auftritt im ZDF Morgenmagazin sowie einem Feature bei Brisant (ARD) rund um die Filmpremiere.\n\nLive überzeugt sie mit emotionaler Nähe, klarer Bühnenpräsenz und einem modernen Indie-Pop-Setup. 2026 liegt der Fokus auf dem gezielten Ausbau des Live-Segments.\n \n"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "mapValue": {
+                            "fields": {
+                              "type": {
+                                "stringValue": "text"
+                              },
+                              "data": {
+                                "mapValue": {
+                                  "fields": {
+                                    "desc": {
+                                      "stringValue": "#### Präsentiert von: "
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "_saved_": {
+        "stringValue": "2026-09-07T10:22:49.726Z"
+      }
+    }
+  },
+  "expected": {
+    "title": "X-Perience",
+    "show": "2026-09-12T18:00:00.000Z",
+    "room": "location:kesselhaus",
+    "sourceProseSHA256": "f18857452fff52ee43d9f0a23f177f80fd81fc0687b3c6821e5cdc62e89e1998"
+  },
+  "staleHtml": {
+    "sha256": "3e8de8b6cae33ef9adedfc1a51828a63f8b8d87470da4fda9756af77bb15577f",
+    "bytes": 315953,
+    "prefix": "store.a209581147520s.doc:/events//-O_w7FIQNuolYw7XNStq",
+    "copy": {
+      "stamp": "2026-09-07T10:22:45.640Z",
+      "meta": {
+        "base": "2026-09-07T10:22:45.640Z",
+        "de": "2026-09-07T10:22:45.640Z"
+      },
+      "body": {
+        "de": "2026-09-07T10:22:45.640Z"
+      }
+    },
+    "base": {
+      "start": "2026-09-12T18:00:00.000Z",
+      "active": true,
+      "venue": "/venues//kesselhaus",
+      "type": "/categories//event-types//subs//concert",
+      "topics": [
+        "/categories//event-topics//subs//concerts",
+        "/categories//event-topics//subs//world",
+        "/categories//event-topics//subs//international",
+        "/categories//event-topics//subs//party",
+        "/categories//event-topics//subs//highlights"
+      ],
+      "notes": [],
+      "tickets": [
+        {
+          "A": "36",
+          "text": "/texts//event-texts//subs//-NEqV01ZDTDWVuiselq2",
+          "type": "/categories//pos//subs//ticket",
+          "seating": "/categories//seating//subs//none",
+          "label": {
+            "pretitle": "Ticket Button",
+            "title": "36 Euro plus Gebühren",
+            "subtitle": "Stehplatz",
+            "icon": "smart_button"
+          }
+        },
+        {
+          "A": "36",
+          "text": "/texts//event-texts//subs//-NEqV01ZDTDWVuiselq2",
+          "type": "/categories//pos//subs//eventbrite",
+          "url": "https://www.eventbrite.de/e/x-perience-30-y-x-p-the-annual-party-tickets-1709801906529?aff=oddtdtcreator",
+          "label": {
+            "pretitle": "Eventbrite",
+            "title": "36 Euro plus Gebühren",
+            "icon": "language"
+          }
+        },
+        {
+          "A": "36",
+          "text": "/texts//event-texts//subs//-NEqV01ZDTDWVuiselq2",
+          "type": "/categories//pos//subs//eventim",
+          "url": "https://www.eventim.de/noapp/event/x-perience-30-y-x-p-the-annual-party-kesselhaus-in-der-kulturbrauerei-20677119/?affiliate=CGF&utm_campaign=Consense+GmbH&utm_source=CGF&utm_medium=dp",
+          "label": {
+            "pretitle": "Eventim",
+            "title": "36 Euro plus Gebühren",
+            "icon": "language"
+          }
+        }
+      ]
+    },
+    "localized": {
+      "title": "X-Perience",
+      "pretitle": "30-Y-X-P – The Legendary Annual Berlin Show x Miami Dark 2026",
+      "subtitle": "Support: Paula Stellar"
+    }
+  }
+}

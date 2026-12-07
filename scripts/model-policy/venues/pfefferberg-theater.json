@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["pfefferberg-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/html.ts",
+          "sourceHash": "50241e6d5bb7221c1e19a127b5426eecb2b93f03bb0a92de28f746ca6d6d239c"
+        }
+      ],
+      "replayTest": "tests/pfefferberg-adapter.test.ts",
+      "replayFixture": "tests/fixtures/pfefferberg-audit/underscore-occurrence.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["pfefferberg-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/adapter.ts",
+          "sourceHash": "f057a71ea5203f352668f5725e1444852384045adf62bfb3979480e02ad6e81d"
+        },
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/html.ts",
+          "sourceHash": "b0aac6d7597c451c19bd8a6ef97cd93154681732fd8fa2e12e9668f9dd685cc1"
+        },
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/normalize.ts",
+          "sourceHash": "6d75f22f011ef5bab967f55353e51aa96d7303b63c7d2892cb2ecab4b3d53516"
+        }
+      ],
+      "replayTest": "tests/pfefferberg-adapter.test.ts",
+      "replayFixture": "tests/fixtures/pfefferberg-audit/unknown-badge.html"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["pfefferberg-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/adapter.ts",
+          "sourceHash": "34c7b7e88d0f53e442950562b2ed42bfbe3c72f1c49e44102245d8cb2236de97"
+        },
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/normalize.ts",
+          "sourceHash": "d9f1d5bdccabdb067efa50a151eebfba4b57b650847a2d7ef65527d3c10fb2ae"
+        }
+      ],
+      "replayTest": "tests/pfefferberg-adapter.test.ts",
+      "replayFixture": "tests/fixtures/pfefferberg-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["pfefferberg-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/adapter.ts",
+          "sourceHash": "7fbbfe53f910bb8041e4671fe69866487d2cd01982c9ba07f3422032e09a6e41"
+        },
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/html.ts",
+          "sourceHash": "6f11b7ba4eae5a9ae366f6224b48c2416f731541e628d5627ee55173e3249ed6"
+        },
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/normalize.ts",
+          "sourceHash": "2be9955cdba7c72c1dfb110f8f27815d7a919d22b68e8334948a9542f4f19c4d"
+        }
+      ],
+      "replayTest": "tests/pfefferberg-adapter.test.ts",
+      "replayFixture": "tests/fixtures/pfefferberg-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["pfefferberg-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/adapter.ts",
+          "sourceHash": "466ee29620f7574b38612cf18d6fab671c8a23617d9a5b80ff6b75bb0f7f0226"
+        },
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/normalize.ts",
+          "sourceHash": "5595c077e214d627a55304a89bea698ab975a85168c3b884f086143b4c8758fa"
+        }
+      ],
+      "replayTest": "tests/pfefferberg-adapter.test.ts",
+      "replayFixture": "tests/fixtures/pfefferberg-audit/retired-glaspalast-2026-12-05.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["pfefferberg-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/adapter.ts",
+          "sourceHash": "edae203d737c146932aaa250348e72b4644a44c3f5ba4ba82dbda50f7dec5794"
+        },
+        {
+          "path": "apps/event-collector/src/venues/pfefferberg-theater/normalize.ts",
+          "sourceHash": "f94b4df57a938233e5554638421e56f2a19783b8f9bf1483ffd0b4cb805feac9"
+        }
+      ],
+      "replayTest": "tests/pfefferberg-adapter.test.ts",
+      "replayFixture": "tests/fixtures/pfefferberg-audit/retired-glaspalast-2026-12-05.json"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "kind": "exact-original-subtrees-empty-detail-not-complete-graph",
+  "ticket": "BLE-164",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793390585028/graph.json",
+    "bytes": 37644,
+    "sha256": "8a682e9a4b3c4c804e97dd0a4422b22ac04d8a31b7011e5787476ee04319b9a0"
+  },
+  "captureStartedAt": "2026-10-30T20:03:05.028Z",
+  "captureFinishedAt": "2026-10-30T20:03:09.458Z",
+  "originalDetail": {
+    "url": "https://www.astra-berlin.de/events/2026-11-23-11freunde-kneipenquiz",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/4a2b7edc11cfe350c81c3631d80b993899c8d76f2a81194c184bea472c30954d",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390585028/08a29585-ab2e-40e0-925d-272364799bf6.json",
+    "sha256": "4a2b7edc11cfe350c81c3631d80b993899c8d76f2a81194c184bea472c30954d",
+    "bytes": 19272,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-30T20:03:09.454Z",
+    "originalCapturedAt": "2026-10-30T20:03:09.451Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793390585028/wire-00004.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/4a2b7edc11cfe350c81c3631d80b993899c8d76f2a81194c184bea472c30954d",
+      "bytes": 19272,
+      "sha256": "4a2b7edc11cfe350c81c3631d80b993899c8d76f2a81194c184bea472c30954d"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390585028/08a29585-ab2e-40e0-925d-272364799bf6.json",
+      "bytes": 553,
+      "sha256": "7150f834bede47350a572fc8db62aa317ab426a4b732af12836479aed8ef19c6"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793390585028/wire-00004.json",
+      "bytes": 14033,
+      "sha256": "35b43321d1c0b2d210c585d2124c2f17a0e589fc161426cd42a07f30e491539d"
+    }
+  },
+  "originalHome": {
+    "url": "https://www.astra-berlin.de/",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390585028/661f8dbb-1dd6-484d-9e5a-098972ab9808.json",
+    "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "bytes": 82054,
+    "delivery": "verified-saved-original",
+    "deliveredAt": "2026-10-30T20:03:05.053Z",
+    "originalCapturedAt": "2026-10-30T01:40:25.305Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+      "bytes": 82054,
+      "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793390585028/661f8dbb-1dd6-484d-9e5a-098972ab9808.json",
+      "bytes": 475,
+      "sha256": "bcc1f64592861fa7cb442f0b06abda302b022aa88b0b95062cacaf2471db7cf7"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+      "bytes": 13840,
+      "sha256": "2846e32b29e29cd047834039c75d60fd6a67fc01bdc0f9ff5b50eec0d3a3272e"
+    }
+  },
+  "card": {
+    "role": "home-card",
+    "html": "<article class=\"event event--6 event--has-new  event--preview\" data-realdate=\"2026-11-23 19:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__new\">New</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Mon</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Monday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">23.11.26</div><div class=\"event__date event__date--short\">23.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Pub quiz</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-23-11freunde-kneipenquiz\">11FREUNDE KNEIPENQUIZ</a></h1><div class=\"event__subtitle\"></div></div></article>",
+    "sha256": "1216f8fae34f80fd793756824afc9ce238beed77e4839edeb5269635a2c51f8d",
+    "startUTF16": 31398,
+    "endUTF16": 32546
+  },
+  "fragments": [
+    {
+      "role": "structured",
+      "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"\",\n    \"name\": \"11FREUNDE KNEIPENQUIZ\",\n    \"startDate\" : \"2026-11-23T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-11-23-11freunde-kneipenquiz\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>",
+      "sha256": "9d2a1eb65cb10150f2117521ee449951e0be147cbebc2c9540f1c267ef516ff2",
+      "startUTF16": 9956,
+      "endUTF16": 10410
+    },
+    {
+      "role": "header",
+      "html": "<header class=\"event event--6 event--has-new  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__new\">Neu</div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Mo</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Montag</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">23.11.26</div><div class=\"event__date event__date--short\">23.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Einlass</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Kneipenquiz</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-23-11freunde-kneipenquiz\">11FREUNDE KNEIPENQUIZ</a></h1><div class=\"event__subtitle\"></div></div><div class=\"event__right-col\"></div><div class=\"share\"><div class=\"share__label\">Teilen</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-11-23-11freunde-kneipenquiz\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-11-23-11freunde-kneipenquiz\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=11FREUNDE KNEIPENQUIZ&amp;body=https://www.astra-berlin.de/events/2026-11-23-11freunde-kneipenquiz\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=11FREUNDE KNEIPENQUIZ https://www.astra-berlin.de/events/2026-11-23-11freunde-kneipenquiz\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>",
+      "sha256": "8cd62675cc2a377184dffb5c8d9271da3660c8e555060e0d0c4f90e6d4b26a24",
+      "startUTF16": 11056,
+      "endUTF16": 13921
+    },
+    {
+      "role": "empty-detail-layout",
+      "html": "<div class=\"detail detail--6\"><div class=\"detail__links\"></div></div>",
+      "sha256": "b32d372ac5186620fba8a3cbf8f43a42d0fc72e149680ef5c4780cb4221e9f67",
+      "startUTF16": 14753,
+      "endUTF16": 14822
+    },
+    {
+      "role": "purchase",
+      "html": "<div class=\"purchase-option\"><a class=\"purchase-option__button\" target=\"_blank\" href=\"https://shop.11freunde.de/11freunde-kneipenquiz-berlin-oktober-2026.html\">shop.11freunde.de</a></div>",
+      "sha256": "6718f3cda162fc61728c3e34a622d09f93b8389e663c13076829e5cb31fbd965",
+      "startUTF16": 14546,
+      "endUTF16": 14733
+    },
+    {
+      "role": "navigation",
+      "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-21-mc-bomber\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-24-erra---currents\">Nächstes</a></div></div>",
+      "sha256": "a8eff99bedc168189ee4b0b405a254738961e80fcd9be7aa037741a925aae7bf",
+      "startUTF16": 10411,
+      "endUTF16": 10900
+    },
+    {
+      "role": "navigation",
+      "html": "<div class=\"show-navigation show-navigation--6\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-21-mc-bomber\">Vorheriges</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">Alle</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-24-erra---currents\">Nächstes</a></div></div>",
+      "sha256": "a8eff99bedc168189ee4b0b405a254738961e80fcd9be7aa037741a925aae7bf",
+      "startUTF16": 15208,
+      "endUTF16": 15697
+    }
+  ]
+}

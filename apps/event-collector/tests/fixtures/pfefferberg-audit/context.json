@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "contexts": [
+    {
+      "kind": "navigation",
+      "url": "https://pfefferberg-theater.de/",
+      "sourceSHA256": "7a73f0362b4a7c41bf55154c6f3749b3d2d9a96834fe361698242533965196bb",
+      "startUTF16": 6081,
+      "endUTF16": 6476,
+      "html": "<li class=\"has-dropdown\"><a class=\"\">Spielplan</a><ul class=\"dropdown\"><li><a class=\"\" href=\"/spielplan/kalender/\" ><span>Theatersaal</span></a></li><li><a class=\"\" href=\"/spielplan/maerchenimglaspalast26_27/\" ><span>Märchen im Glaspalast</span></a></li><li><a class=\"\" href=\"/spielplan/sonderveranstaltungen/\" ><span>Sonderveranstaltungen</span></a></li><li class=\"spacer\">&nbsp;</li></ul></li>",
+      "sha256": "335d0e7bbb561175495d570545359a70e83c2f9355b4f216bf777cda56f314f5"
+    },
+    {
+      "kind": "location",
+      "url": "https://pfefferberg-theater.de/maerchenimglaspalast/",
+      "sourceSHA256": "838e082029eba5475ff414a26935745db3c93fc0cd423c1fe1b7ecdc8a80c007",
+      "startUTF16": 21450,
+      "endUTF16": 21933,
+      "html": "<p>Der Glaspalast auf dem Pfefferberg – im Außenbereich vor unserem Theatereingang – lädt mit seinem gläsernen Aussehen zu besonderen Theaterevents ein. Von November bis Februar wird er zur wahren Märchenschatzkammer! Etwa 100 Personen fasst der gläserne und stimmungsvolle Pavillon. Inklusive einer Bar und urigen Holzmöbeln wird der Glaspalast in der Winterzeit zu einem kuschligen Plätzchen.<br /><br />\nDer Glaspalast kann auch für exklusive Veranstaltungen gemietet werden. </p>",
+      "sha256": "0fa31c0513656c03800706598e830c533c5963bbc1e063a149247df2fe4a3012"
+    },
+    {
+      "kind": "pdfLink",
+      "url": "https://pfefferberg-theater.de/maerchenimglaspalast/",
+      "sourceSHA256": "838e082029eba5475ff414a26935745db3c93fc0cd423c1fe1b7ecdc8a80c007",
+      "startUTF16": 14091,
+      "endUTF16": 14655,
+      "html": "<a class=\"containerlink\" href=\"/site/assets/files/30105/marchenspielplan_november_2026.pdf\" target=\"_blank\"><div class=\"row big\"><div class=\"large-3 large-offset-1 medium-3 medium-offset-1 small-3 small-offset-1 columns\"><p><i class=\"amt-icon icon-download-big\"></i></p></div><div class=\"large-14 medium-14 small-14 columns\"><p class=\"dlname\">Download Märchenspielplan NOVEMBER 2026</p></div><div class=\"large-4 large-offset-1 medium-4 medium-offset-1 small-4 small-offset-1 columns text-right end\"><p class=\"dldata\">PDF&nbsp;&ndash;&nbsp;2 MB</h4></div></div></a>",
+      "sha256": "667aee8313e03bf9bba38a9b1e8b0ea7cd08a09e93e90302da2d957c0a980515"
+    },
+    {
+      "kind": "controller",
+      "url": "https://pfefferberg-theater.de/site/templates/scripts/events.js",
+      "sourceSHA256": "95371ce1a8f24898a7a2a8f88922c528e4895880ff786de07074062734820947",
+      "startUTF16": 3848,
+      "endUTF16": 4542,
+      "html": "function set_month(element) {\n  var year = element.data(\"year\");\n  var month = element.data(\"month\");\n  $('.month-switch').hide();\n  $('#month-switch-'+year+\"-\"+month).show();\n\n  scroll_to_target($('.eventyear-'+year+'.eventmonth-'+month+':visible:first'));\n\n  // scroll in calendar to the start of this month\n  var target = $('#day-month-start-'+year+'-'+month+':visible:first');\n  if ( target.length ) {\n//    $('.calday-scroller ul').animate({scrollLeft: target.position().left}, 500);\n    var old_pos = $(\".calday-scroller ul\").position().left;\n    var new_pos = -(target.position().left);\n    $(\".calday-scroller ul\").css({\"left\":old_pos+\"px\"}).animate({\"left\":new_pos+\"px\"}, 400);\n  }\n}\n\n",
+      "sha256": "918178eec3c4cbe98bb8ea6d33bbc7b8b744991ebd1cbfd77ab145c984538017"
+    },
+    {
+      "kind": "controller",
+      "url": "https://pfefferberg-theater.de/site/templates/scripts/events.js",
+      "sourceSHA256": "95371ce1a8f24898a7a2a8f88922c528e4895880ff786de07074062734820947",
+      "startUTF16": 5592,
+      "endUTF16": 6808,
+      "html": "function eval_combined_selects() {\n  if (all_combined_selects_empty()) {\n    $(\".event\").show();\n  } else {\n    // traverse all event dates\n    $(\".event\").each(function() {\n      var eventblock = $(this);\n      var visible = true;\n      // eval cat selects\n      $(\"select.cat-select\").each(function() {\n        if ( $(this).val() != \"\") { // something selected\n          if ( !(eventblock.hasClass(\"eventcat-\"+$(this).val())) ) {\n            visible = false;\n          }\n        }\n      });\n      // eval hour select\n      if ($(\"select#event-hour\").val()) { // something selected\n        if ( !(eventblock.hasClass(\"eventhour-\"+$(\"select#event-hour\").val())) ) {\n          visible = false;\n        }\n      }\n      // eval the searchbox for quali\n      if ($(\"#ftterm\").val()) {\n        let sResults = searchEngine.search($(\"#ftterm\").val());\n        resultIds = getFtResultIds(sResults);\n        if (!(resultIds.includes(eventblock.data(\"searchid\")))) {\n          visible = false;\n        }\n      }\n      // show or hide this event date based on evals\n      if (visible) { eventblock.show(); }\n      else { eventblock.hide(); }\n    });\n  }\n}\n // return true if all combined selects (cats and hour) are unselected\n",
+      "sha256": "c6a80b94cdffd36e9ae487c5f5263e9de7cda2a91a1c3ce3cf4a8f8d88dd4640"
+    }
+  ]
+}

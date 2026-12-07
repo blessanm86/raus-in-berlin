@@ -1,0 +1,50 @@
+name: Read production CI values
+description: Fetch only the requested Infisical values as masked step outputs, not as job-wide environment variables.
+inputs:
+  path:
+    description: Folder under /ci in the CI Prod project
+    required: true
+  required:
+    description: Space-separated keys that must be present and nonempty
+    default: ''
+  optional:
+    description: Space-separated keys that may be absent or empty
+    default: ''
+outputs:
+  values:
+    description: JSON object containing only the requested keys
+    value: ${{ steps.read.outputs.values }}
+runs:
+  using: composite
+  steps:
+    - id: temp
+      shell: bash
+      run: |
+        dir=$(mktemp -d "$GITHUB_WORKSPACE/.infisical.XXXXXXXX")
+        echo "path=/${dir##*/}/values" >> "$GITHUB_OUTPUT"
+    - uses: Infisical/secrets-action@d2e351f16c6ca20d17c85e6c992e04bdeb64e87d # v1.0.18
+      with:
+        method: oidc
+        oidc-audience: https://github.com/blessanm86/raus-in-berlin
+        identity-id: 5edfb495-b76a-4a55-858d-b3b2f0d60b78
+        project-id: 508eadbc-c36b-4dec-b76e-4c678ab2c189
+        env-slug: prod
+        secret-path: ${{ inputs.path }}
+        secret-name: ${{ inputs.optional == '' && !contains(inputs.required, ' ') && inputs.required || '' }}
+        include-imports: 'false'
+        export-type: file
+        file-output-path: ${{ steps.temp.outputs.path }}
+    - id: read
+      shell: bash
+      env:
+        VALUES_PATH: ${{ steps.temp.outputs.path }}
+        REQUIRED_KEYS: ${{ inputs.required }}
+        OPTIONAL_KEYS: ${{ inputs.optional }}
+      run: node "$GITHUB_ACTION_PATH/read.mjs"
+    - if: always() && steps.temp.outputs.path != ''
+      shell: bash
+      env:
+        VALUES_PATH: ${{ steps.temp.outputs.path }}
+      run: |
+        rm -f -- "$GITHUB_WORKSPACE$VALUES_PATH"
+        rmdir -- "$GITHUB_WORKSPACE${VALUES_PATH%/values}"

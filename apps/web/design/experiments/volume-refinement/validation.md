@@ -1,0 +1,14 @@
+# Validation — 8 November 2026
+
+Base: `b9248ce4c3b569905c09be655e2144572720111f`, merged After Dark experiment. Same user-authorized task branch and Orca worktree; Linear remains skipped at the user's request.
+
+- Frontend production build passed: five static routes. Typecheck passed with zero errors, warnings or hints across 32 files.
+- `pnpm --filter @was-geht-berlin/web test` passed: three date-boundary tests and expanded output checks. Each refinement includes all 150 sorted fictional events in initial HTML, exactly fifty per day, three semantic date groups, one H1 and no hydration or inline event handlers. Ticket mode renders 150 original EventCard articles; row mode renders none. Fixture IDs are unique.
+- Every experiment uses identical shared filtering source: 1,775 bytes of local modules per route. Date context is CSS-only; no new script, observer, scroll handler or dependency. Original homepage retains eight initial HTML events and zero browser JavaScript. Both earlier programme routes retain fourteen events and their earlier appearances. Original frozen reference SHA-256 checks pass.
+- Storybook build passed, including desktop/mobile variants for both refinements and an empty-ticket state. Existing large development-tool chunk warnings remain outside the production app.
+- Native Safari desktop and Storybook 390×844 mobile: in both appearances, scrolling deep into the first fifty-event day retains Friday 30; scrolling into the next group replaces it with Saturday 31. After Dark filtered to Today has fifty events and keeps Friday during three pages of mobile scrolling. Ticket Wall Today + Comedy returns nine events. Native date activation uses 30 October; keyboard selection of 5 November gives zero; Show all events restores 150.
+- Batched inspection caught ticket notches peeking at the edges of the sticky strip. Its opaque width was expanded by 6px each side; all six authoritative Ticket Wall top/mid/next viewport captures were refreshed and confirmed clean.
+- Impeccable detector ran once on the changed UI and returned `[]`; no second detector run. Fresh finish reviewer inspected fifteen authoritative captures and returned `ship`, no material fixes. Source contrast checks passed for the scoped text pairs. [Review](review.md) records the scope and distinction between independently inspected evidence and parent-reported checks.
+- Captures are ignored under `apps/web/.impeccable/review/volume/`. They cover specified viewports and scroll positions, not a full-page automated audit or all browsers. No paid model/image work, raster assets, live collection or deployment.
+
+The change is frontend-only: no backend code, root dependencies, lockfile or shared contracts changed. Relevant frontend tests were rerun; the previously passing collector suite was not repeated for these scoped presentation changes.

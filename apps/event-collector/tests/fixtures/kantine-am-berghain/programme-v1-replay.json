@@ -1,0 +1,248 @@
+[
+  {
+    "id": "duplicates-and-distinct-performances",
+    "split": "training",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-duplicates-and-distinct-performances",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1><a class=\"bg-clip-padding\" href=\"/en/event/321/\"><p>Sunday <span class=\"font-bold\">05.12.2026</span> doors 19:30 start 20:15</p><h2>MØSTER! &amp; friends</h2><h3>Kantine am Berghain</h3></a><a class=\"bg-clip-padding\" href=\"/en/event/321/\"><p>Sunday <span class=\"font-bold\">05.12.2026</span> doors 19:30 start 20:15</p><h2>MØSTER! &amp; friends</h2><h3>Kantine am Berghain</h3></a><a class=\"bg-clip-padding\" href=\"/en/event/322/\"><p>Sunday <span class=\"font-bold\">07.12.2026</span> start 18:00</p><h2>MØSTER! &amp; friends</h2><h3>Kantine am Berghain</h3></a></main></div></div></body></html>",
+          "captureHash": "ec5fc9b10fd2a3fe5859202a7dc805b1811cfed5cfa611eb71cd34ab628750cb",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": true,
+    "diagnostics": [],
+    "expectedSourceHash": "af808a45538d90835b37c1095b2ec4ccbf208ade8c4bad6db7873fc64f961035"
+  },
+  {
+    "id": "required-and-optional-field-tiers",
+    "split": "held-out",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-required-and-optional-field-tiers",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1><a class=\"bg-clip-padding\" href=\"/en/event/351/\"><p>Sunday <span class=\"font-bold\">15.05.2027</span> doors 19:00 start 20:00</p><h2>Mykki Blanco - Rescheduled Show</h2><h3>Kantine am Berghain</h3></a><a class=\"bg-clip-padding\" href=\"/en/event/352/\"><p>Sunday <span class=\"font-bold\">31.02.2027</span> start 19:00</p><h2>Unparseable date</h2><h3>Kantine am Berghain</h3></a><a class=\"bg-clip-padding\"><p>Sunday <span class=\"font-bold\">16.10.2027</span></p><h2>No listed time or link</h2></a><a class=\"bg-clip-padding\" href=\"/en/event/351/\"><p>Sunday <span class=\"font-bold\">15.05.2027</span> doors 19:00 start 20:00</p><h2>Mykki Blanco - Rescheduled Show</h2><h3>Kantine am Berghain</h3></a><a class=\"bg-clip-padding\" href=\"/en/event/322/\"><p>Sunday <span class=\"font-bold\">07.12.2026</span> start 18:00</p><h2>MØSTER! &amp; friends</h2><h3>Kantine am Berghain</h3></a><a class=\"bg-clip-padding\" href=\"/en/event/321/\"><p>Sunday <span class=\"font-bold\">05.12.2026</span> doors 19:30 start 20:15</p><h2>MØSTER! &amp; friends</h2><h3>Kantine am Berghain</h3></a></main></div></div></body></html>",
+          "captureHash": "703e2b9f11366d4dc547e6bf0bd8eaa19ac752424a611e81e590959661e81b32",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": true,
+    "diagnostics": [
+      "unrecognized-status-notice",
+      "row-dropped-missing-date",
+      "event-url-fallback",
+      "room-fallback",
+      "unrecognized-status-notice"
+    ],
+    "expectedSourceHash": "ca4e838f61efcad17b28c7c0b9de370eb5370d211f58fb1fd4575039b04efd0b"
+  },
+  {
+    "id": "bounded-inclusive",
+    "split": "previous-good",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-bounded-inclusive",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2028-04-09",
+        "to": "2028-04-09"
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1><a class=\"bg-clip-padding\" href=\"/en/event/380/\"><p>Sunday <span class=\"font-bold\">08.04.2028</span> start 23:45</p><h2>Past date</h2><h3>Kantine am Berghain</h3></a><a class=\"bg-clip-padding\" href=\"/en/event/381/\"><p>Sunday <span class=\"font-bold\">09.04.2028</span> start 19:15</p><h2>Future date</h2><h3>Kantine am Berghain</h3></a></main></div></div></body></html>",
+          "captureHash": "e8e0443c903bf7d03380dc984657cf18a8c72a4c936b6ef58a8f73bea0195beb",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": true,
+    "diagnostics": [],
+    "expectedSourceHash": "1453b802f1264c394e80e40f94a93a69690d99ffaf3b570a41349e3be1e9073f"
+  },
+  {
+    "id": "truncated-tail",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-truncated-tail",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1><a class=\"bg-clip-padding\" href=\"/en/event/321/\"><p>Sunday <span class=\"font-bold\">05.12.2026</span> doors 19:30 start 20:15</p><h2>MØSTER! &amp; friends</h2><h3>Kantine am Berghain</h3></a></div></div></body></html>",
+          "captureHash": "0ba3aeb76627a69cf7cd409ddb8c1b930e8c8b5b6f031f7f8f4c5c8278574099",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": false,
+    "diagnostics": [
+      "kantine-programme-tail",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "0df7844d499a767d06c5d5809e59db8b5f862dbf809a1381a7e814c914957529"
+  },
+  {
+    "id": "unexpected-continuation",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-unexpected-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1><a class=\"bg-clip-padding\" href=\"/en/event/321/\"><p>Sunday <span class=\"font-bold\">05.12.2026</span> doors 19:30 start 20:15</p><h2>MØSTER! &amp; friends</h2><h3>Kantine am Berghain</h3></a><a rel=\"next\" href=\"?page=2\">Next</a></main></div></div></body></html>",
+          "captureHash": "557e9f8b1dd8b8d0925ec66fbd638414511e2e8f80510674c73a1d3b8d5c4b0c",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": false,
+    "diagnostics": [
+      "kantine-programme-continuation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "98ee42716eb17b078221de1b5ec1a82d39c90233b44991207dc15a3f8ba77c38"
+  },
+  {
+    "id": "other-room",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-other-room",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1><a class=\"bg-clip-padding\" href=\"/en/event/321/\"><p>Sunday <span class=\"font-bold\">05.12.2026</span> doors 19:30 start 20:15</p><h2>MØSTER! &amp; friends</h2><h3>Halle</h3></a></main></div></div></body></html>",
+          "captureHash": "c464bfb39f532c336aa623060621fe9b3b933121aee6a39677a33c8c0a602c76",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": false,
+    "diagnostics": [
+      "kantine-unexpected-room",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "4ce70ebb813ada9e33b3baef9cec9bb56bbff4276106b5c3488b56287aeb0c95"
+  },
+  {
+    "id": "unproven-empty",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-unproven-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1></main></div></div></body></html>",
+          "captureHash": "3058a9b6fe0c43d98f7b1403a006ed328243b1331a692033a2370041e344779b",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": false,
+    "diagnostics": [
+      "kantine-unproven-empty",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedSourceHash": "c0ffb0ab8167cb20a118ef12890ba3e6d93ffddd92a0f735d7d891913adeccd7"
+  },
+  {
+    "id": "bounded-known-empty",
+    "split": "training",
+    "input": {
+      "sourceId": "source:kantine-am-berghain-programme",
+      "runId": "run:ble80-bounded-known-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2028-04-10",
+        "to": "2028-04-10"
+      },
+      "referenceTime": "2026-12-05T13:51:40.028Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://berghain.berlin/en/program/kantine-am-berghain/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html lang=\"en\"><body><div><div><main><figure></figure><nav><a href=\"/en/program/\">Club</a><a class=\"text-white\" href=\"/en/program/kantine-am-berghain/\">Kantine</a><a href=\"/en/program/halle/\">Halle</a><a href=\"/en/program/archive/\">All Months</a></nav><h1>Program Kantine am Berghain</h1><a class=\"bg-clip-padding\" href=\"/en/event/381/\"><p>Sunday <span class=\"font-bold\">09.04.2028</span> start 19:15</p><h2>Future date</h2><h3>Kantine am Berghain</h3></a></main></div></div></body></html>",
+          "captureHash": "b33471bc70f4d4fe5e4915f12d49dac11761718cd760c06a77bc1009d9fa0a34",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": true,
+    "diagnostics": [],
+    "expectedSourceHash": "e1c9e046b9a4f7b79b616cee421831084ef725cff640ae2871945f3cffbe0add"
+  }
+]

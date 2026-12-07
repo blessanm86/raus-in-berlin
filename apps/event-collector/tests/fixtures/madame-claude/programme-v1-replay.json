@@ -1,0 +1,427 @@
+[
+  {
+    "id": "paged-programme",
+    "split": "previous-good",
+    "input": {
+      "runId": "run:ble91-paged-programme",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><div class=\"entries\"><article id=\"post-17315\" class=\"entry-card event type-event\"></article><article id=\"post-17251\" class=\"entry-card event type-event\"></article><article id=\"post-17254\" class=\"entry-card event type-event\"></article><article id=\"post-17528\" class=\"entry-card event type-event\"></article><article id=\"post-17455\" class=\"entry-card event type-event\"></article><article id=\"post-17351\" class=\"entry-card event type-event\"></article><article id=\"post-17327\" class=\"entry-card event type-event\"></article><article id=\"post-17031\" class=\"entry-card event type-event\"></article><article id=\"post-17262\" class=\"entry-card event type-event\"></article><article id=\"post-17518\" class=\"entry-card event type-event\"></article><article id=\"post-17452\" class=\"entry-card event type-event\"></article><article id=\"post-17332\" class=\"entry-card event type-event\"></article><article id=\"post-17335\" class=\"entry-card event type-event\"></article><article id=\"post-17481\" class=\"entry-card event type-event\"></article><article id=\"post-17503\" class=\"entry-card event type-event\"></article><article id=\"post-17506\" class=\"entry-card event type-event\"></article><article id=\"post-17465\" class=\"entry-card event type-event\"></article><article id=\"post-17478\" class=\"entry-card event type-event\"></article><article id=\"post-17315\" class=\"entry-card event type-event\"></article></div></main><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "54fe57fbfcdf0de90d63eb005d4739e20bc09e4fab845b3925020001caf9aec3",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=1&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[{\"id\":17315,\"date\":\"2026-12-07T20:00:00\",\"link\":\"https://madameclaude.de/event/corrado-maria-de-santis-festa-da-purificacao-ekpyrotic-dj-troy-mytea/\",\"title\":{\"rendered\":\"Corrado Maria De Santis + Festa da Purificação + eKPYrotic + DJ Troy Mytea\"},\"acf\":{\"event_date\":\"2026-12-07 20:00:00\",\"event_card_title\":\"Corrado Maria De Santis + Festa da Purificação + eKPYrotic + DJ Troy Mytea \",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17251,\"date\":\"2026-12-09T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-169/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2026-12-09 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17254,\"date\":\"2026-12-10T20:00:00\",\"link\":\"https://madameclaude.de/event/open-mic-l-j-fox-m-love-dj-set-4/\",\"title\":{\"rendered\":\"Open Mic L. J. Fox + M Love (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-10 20:00:00\",\"event_card_title\":\"Open Mic L. J. Fox + M Love (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17528,\"date\":\"2026-12-11T19:00:00\",\"link\":\"https://madameclaude.de/event/flip-flap-christmas-special/\",\"title\":{\"rendered\":\"FLIP-FLAP &#8211; Christmas Special\"},\"acf\":{\"event_date\":\"2026-12-11 19:00:00\",\"event_card_title\":\"FLIP-FLAP - Christmas Special\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17455,\"date\":\"2026-12-12T21:00:00\",\"link\":\"https://madameclaude.de/event/aengellll-dj-set-2/\",\"title\":{\"rendered\":\"Ængellll (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-12 21:00:00\",\"event_card_title\":\"Ængellll (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17351,\"date\":\"2026-12-14T20:00:00\",\"link\":\"https://madameclaude.de/event/hannes-buder-the-italian-brotherhood-ombra-kapno-alexz-grieco-poko-cox-dj-set/\",\"title\":{\"rendered\":\"Hannes Buder &#038; The Italian Brotherhood + Ombra + Kapno &#038; Alexz Grieco  + Poko Cox (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-14 20:00:00\",\"event_card_title\":\"Hannes Buder & The Italian Brotherhood + Ombra + Kapno & Alexz Grieco  + Poko Cox (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17327,\"date\":\"2026-12-16T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-170/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2026-12-16 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17031,\"date\":\"2026-12-17T20:30:00\",\"link\":\"https://madameclaude.de/event/shorties-films-screening-31-tony-garagist-dj-set/\",\"title\":{\"rendered\":\"SHORTIES FILMS SCREENING #31 + Tony Garagist (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-17 20:30:00\",\"event_card_title\":\"SHORTIES FILMS SCREENING #31 + Tony Garagist (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17262,\"date\":\"2026-12-18T19:00:00\",\"link\":\"https://madameclaude.de/event/343-labs-live-electronic-showcase/\",\"title\":{\"rendered\":\"343 Labs Live Electronic Showcase\"},\"acf\":{\"event_date\":\"2026-12-18 19:00:00\",\"event_card_title\":\"343 Labs Live Electronic Showcase \",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17518,\"date\":\"2026-12-28T21:00:00\",\"link\":\"https://madameclaude.de/event/hotaru-mirco-magnani-valentina-bardazzijurassique-parque-dj-set/\",\"title\":{\"rendered\":\"HOTARU + Mirco Magnani &#038; Valentina Bardazzi + Jurassique Parque (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-28 21:00:00\",\"event_card_title\":\"HOTARU + Mirco Magnani & Valentina Bardazzi + Jurassique Parque (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}}]",
+          "captureHash": "255dc783b228807e20758a09e61157173d4acd89fc8d13319a50e84cd1d234e7",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "18",
+            "x-wp-totalpages": "2",
+            "link": "<https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=2&_fields=id%2Cdate%2Clink%2Ctitle%2Cacf.event_date%2Cacf.event_card_title%2Cacf.event_doors_time%2Cacf.event_status%2Cacf.event_tickets_url>; rel=\"next\""
+          }
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=2&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[{\"id\":17452,\"date\":\"2026-12-30T21:00:00\",\"link\":\"https://madameclaude.de/event/troy-mytea-dj-set-2/\",\"title\":{\"rendered\":\"Troy Mytea (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-30 21:00:00\",\"event_card_title\":\"Troy Mytea (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17332,\"date\":\"2027-01-01T21:00:00\",\"link\":\"https://madameclaude.de/event/oberst-panizza-dj-set-9/\",\"title\":{\"rendered\":\"Oberst Panizza (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-01 21:00:00\",\"event_card_title\":\"Oberst Panizza (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17335,\"date\":\"2027-01-02T21:00:00\",\"link\":\"https://madameclaude.de/event/khanh-dj-set/\",\"title\":{\"rendered\":\"Khanh (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-02 21:00:00\",\"event_card_title\":\"Khanh (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17481,\"date\":\"2027-01-04T20:00:00\",\"link\":\"https://madameclaude.de/event/luca-atzori-mica-bloom-amy-her-quiet-experiments-poko-cox-dj-set/\",\"title\":{\"rendered\":\"Luca Atzori + Mica Bloom + Amy &#038; Her Quiet Experiments + Poko Cox (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-04 20:00:00\",\"event_card_title\":\"Luca Atzori + Mica Bloom + Amy & Her Quiet Experiments + Poko Cox (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17503,\"date\":\"2027-01-06T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-171/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2027-01-06 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17506,\"date\":\"2027-01-08T21:00:00\",\"link\":\"https://madameclaude.de/event/adam-frost-mattam-emmanuelle-5-dj-set/\",\"title\":{\"rendered\":\"ADAM FROST + MATTAM + EMMANUELLE 5 (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-08 21:00:00\",\"event_card_title\":\"ADAM FROST + MATTAM + EMMANUELLE 5 (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17465,\"date\":\"2027-01-11T20:00:00\",\"link\":\"https://madameclaude.de/event/hatipoglu-x-sarigol-duo-peter-cusack-filipe-moreno-forrest-gimp-dj-set/\",\"title\":{\"rendered\":\"Hatipoğlu X Sarıgöl Duo + Peter Cusack + Filipe Moreno + Forrest Gimp (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-11 20:00:00\",\"event_card_title\":\"Hatipoğlu X Sarıgöl Duo + Peter Cusack + Filipe Moreno + Forrest Gimp (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17478,\"date\":\"2027-01-14T20:00:00\",\"link\":\"https://madameclaude.de/event/open-mic-l-j-fox-gerardo-moncada-dj-set-2/\",\"title\":{\"rendered\":\"Open Mic L. J. Fox + Gerardo Moncada (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-14 20:00:00\",\"event_card_title\":\"Open Mic L. J. Fox + Gerardo Moncada (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}}]",
+          "captureHash": "08c7e94d5e73a0c684c30cbf9c8b9327d86d131ba0c977d71d8912232199f7bd",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "18",
+            "x-wp-totalpages": "2"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "expectedSourceHash": "a4714dba703c539b45cb1b322304f85c469b29a258ea8aa8391b439a5c22231d",
+    "diagnostics": [],
+    "expectedIds": [
+      "post-17031",
+      "post-17251",
+      "post-17254",
+      "post-17262",
+      "post-17315",
+      "post-17327",
+      "post-17332",
+      "post-17335",
+      "post-17351",
+      "post-17452",
+      "post-17455",
+      "post-17465",
+      "post-17478",
+      "post-17481",
+      "post-17503",
+      "post-17506",
+      "post-17518",
+      "post-17528"
+    ]
+  },
+  {
+    "id": "midnight-and-fallback",
+    "split": "training",
+    "input": {
+      "runId": "run:ble91-midnight-and-fallback",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><div class=\"entries\"><article id=\"post-80\" class=\"entry-card event type-event\"></article></div></main><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "0a08317b0daacdcd8cf77569255628dabe31281ee46b2a63c61f8415902f68e3",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=1&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[{\"id\":80,\"date\":\"2026-12-06T00:00:00\",\"title\":{\"rendered\":\"News &amp; Music\"},\"acf\":{\"event_status\":\"Cancelled\"}},{\"id\":81,\"date\":\"2027-06-01T21:00:00\",\"link\":\"https://madameclaude.de/event/two/\",\"title\":{\"rendered\":\"Two\"},\"acf\":{\"event_card_title\":\"Two\",\"event_date\":\"2027-06-01 21:00:00\",\"event_doors_time\":\"19:00\"}}]",
+          "captureHash": "372bd9357bf613646801b1c306750e422d00a5c323051c6b8926bbd95dee6e45",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "2",
+            "x-wp-totalpages": "1"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "expectedSourceHash": "3667dc96924ca4267af9ee37d782c17efec04284717ecc5003b1ca419957b4ad",
+    "diagnostics": [
+      "event-url-fallback"
+    ],
+    "expectedIds": [
+      "post-80",
+      "post-81"
+    ]
+  },
+  {
+    "id": "affirmative-empty",
+    "split": "held-out",
+    "input": {
+      "runId": "run:ble91-affirmative-empty",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><h1 class=\"page-title\">Nothing yet here.</h1></main><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "e53590e7fcb761e9ea3a1f908f0bfda1cd1417736b8fe9a3cbcf3004c5bcb438",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=1&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[]",
+          "captureHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "0",
+            "x-wp-totalpages": "0"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "expectedSourceHash": "da564ed4bc91cfb1b75138aa0ccef82250364062f64dd03d5c2149a22332ec4a",
+    "diagnostics": [],
+    "expectedIds": []
+  },
+  {
+    "id": "truncated-html",
+    "split": "changed-layout",
+    "input": {
+      "runId": "run:ble91-truncated-html",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><div class=\"entries\"><article id=\"post-80\" class=\"entry-card event type-event\"></article></div><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "63ed96780c104a507b38c81a4226ad597d52e41a5cc931e3cecb3d8d06f400f3",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        }
+      ]
+    },
+    "accepted": false,
+    "expectedSourceHash": "62cdbf97baeb1bef55da2bde338d12252861a3953891746d41f48fba0a51c9a2",
+    "diagnostics": [
+      "madame-claude-programme-layout",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedIds": []
+  },
+  {
+    "id": "false-empty",
+    "split": "changed-layout",
+    "input": {
+      "runId": "run:ble91-false-empty",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><div class=\"entries\"><article id=\"post-80\" class=\"entry-card event type-event\"></article></div></main><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "0a08317b0daacdcd8cf77569255628dabe31281ee46b2a63c61f8415902f68e3",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=1&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[]",
+          "captureHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "0",
+            "x-wp-totalpages": "0"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "expectedSourceHash": "82c691b446ae400f39e20c14bc08f7884f3b7169e7f1ec9dba59e0ac4d4b8b32",
+    "diagnostics": [
+      "madame-claude-programme-api-mismatch",
+      "termination-proof-required",
+      "unexplained-empty"
+    ],
+    "expectedIds": []
+  },
+  {
+    "id": "final-http-failure",
+    "split": "changed-layout",
+    "input": {
+      "runId": "run:ble91-final-http-failure",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><div class=\"entries\"><article id=\"post-17315\" class=\"entry-card event type-event\"></article><article id=\"post-17251\" class=\"entry-card event type-event\"></article><article id=\"post-17254\" class=\"entry-card event type-event\"></article><article id=\"post-17528\" class=\"entry-card event type-event\"></article><article id=\"post-17455\" class=\"entry-card event type-event\"></article><article id=\"post-17351\" class=\"entry-card event type-event\"></article><article id=\"post-17327\" class=\"entry-card event type-event\"></article><article id=\"post-17031\" class=\"entry-card event type-event\"></article><article id=\"post-17262\" class=\"entry-card event type-event\"></article><article id=\"post-17518\" class=\"entry-card event type-event\"></article><article id=\"post-17452\" class=\"entry-card event type-event\"></article><article id=\"post-17332\" class=\"entry-card event type-event\"></article><article id=\"post-17335\" class=\"entry-card event type-event\"></article><article id=\"post-17481\" class=\"entry-card event type-event\"></article><article id=\"post-17503\" class=\"entry-card event type-event\"></article><article id=\"post-17506\" class=\"entry-card event type-event\"></article><article id=\"post-17465\" class=\"entry-card event type-event\"></article><article id=\"post-17478\" class=\"entry-card event type-event\"></article><article id=\"post-17315\" class=\"entry-card event type-event\"></article></div></main><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "54fe57fbfcdf0de90d63eb005d4739e20bc09e4fab845b3925020001caf9aec3",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=1&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[{\"id\":17315,\"date\":\"2026-12-07T20:00:00\",\"link\":\"https://madameclaude.de/event/corrado-maria-de-santis-festa-da-purificacao-ekpyrotic-dj-troy-mytea/\",\"title\":{\"rendered\":\"Corrado Maria De Santis + Festa da Purificação + eKPYrotic + DJ Troy Mytea\"},\"acf\":{\"event_date\":\"2026-12-07 20:00:00\",\"event_card_title\":\"Corrado Maria De Santis + Festa da Purificação + eKPYrotic + DJ Troy Mytea \",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17251,\"date\":\"2026-12-09T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-169/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2026-12-09 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17254,\"date\":\"2026-12-10T20:00:00\",\"link\":\"https://madameclaude.de/event/open-mic-l-j-fox-m-love-dj-set-4/\",\"title\":{\"rendered\":\"Open Mic L. J. Fox + M Love (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-10 20:00:00\",\"event_card_title\":\"Open Mic L. J. Fox + M Love (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17528,\"date\":\"2026-12-11T19:00:00\",\"link\":\"https://madameclaude.de/event/flip-flap-christmas-special/\",\"title\":{\"rendered\":\"FLIP-FLAP &#8211; Christmas Special\"},\"acf\":{\"event_date\":\"2026-12-11 19:00:00\",\"event_card_title\":\"FLIP-FLAP - Christmas Special\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17455,\"date\":\"2026-12-12T21:00:00\",\"link\":\"https://madameclaude.de/event/aengellll-dj-set-2/\",\"title\":{\"rendered\":\"Ængellll (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-12 21:00:00\",\"event_card_title\":\"Ængellll (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17351,\"date\":\"2026-12-14T20:00:00\",\"link\":\"https://madameclaude.de/event/hannes-buder-the-italian-brotherhood-ombra-kapno-alexz-grieco-poko-cox-dj-set/\",\"title\":{\"rendered\":\"Hannes Buder &#038; The Italian Brotherhood + Ombra + Kapno &#038; Alexz Grieco  + Poko Cox (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-14 20:00:00\",\"event_card_title\":\"Hannes Buder & The Italian Brotherhood + Ombra + Kapno & Alexz Grieco  + Poko Cox (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17327,\"date\":\"2026-12-16T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-170/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2026-12-16 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17031,\"date\":\"2026-12-17T20:30:00\",\"link\":\"https://madameclaude.de/event/shorties-films-screening-31-tony-garagist-dj-set/\",\"title\":{\"rendered\":\"SHORTIES FILMS SCREENING #31 + Tony Garagist (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-17 20:30:00\",\"event_card_title\":\"SHORTIES FILMS SCREENING #31 + Tony Garagist (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17262,\"date\":\"2026-12-18T19:00:00\",\"link\":\"https://madameclaude.de/event/343-labs-live-electronic-showcase/\",\"title\":{\"rendered\":\"343 Labs Live Electronic Showcase\"},\"acf\":{\"event_date\":\"2026-12-18 19:00:00\",\"event_card_title\":\"343 Labs Live Electronic Showcase \",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17518,\"date\":\"2026-12-28T21:00:00\",\"link\":\"https://madameclaude.de/event/hotaru-mirco-magnani-valentina-bardazzijurassique-parque-dj-set/\",\"title\":{\"rendered\":\"HOTARU + Mirco Magnani &#038; Valentina Bardazzi + Jurassique Parque (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-28 21:00:00\",\"event_card_title\":\"HOTARU + Mirco Magnani & Valentina Bardazzi + Jurassique Parque (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}}]",
+          "captureHash": "255dc783b228807e20758a09e61157173d4acd89fc8d13319a50e84cd1d234e7",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "18",
+            "x-wp-totalpages": "2",
+            "link": "<https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=2&_fields=id%2Cdate%2Clink%2Ctitle%2Cacf.event_date%2Cacf.event_card_title%2Cacf.event_doors_time%2Cacf.event_status%2Cacf.event_tickets_url>; rel=\"next\""
+          }
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=2&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "{}",
+          "captureHash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "status": 503,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "18",
+            "x-wp-totalpages": "2"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "expectedSourceHash": "df545190d8a11ed96654224b7f68c70a71dfea4509a098d3cd4975173ac0364a",
+    "diagnostics": [
+      "source-http-503",
+      "required-graph-incomplete",
+      "termination-proof-required"
+    ],
+    "expectedIds": [
+      "post-17031",
+      "post-17251",
+      "post-17254",
+      "post-17262",
+      "post-17315",
+      "post-17327",
+      "post-17351",
+      "post-17455",
+      "post-17518",
+      "post-17528"
+    ]
+  },
+  {
+    "id": "duplicate-page-boundary",
+    "split": "changed-layout",
+    "input": {
+      "runId": "run:ble91-duplicate-page-boundary",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><div class=\"entries\"><article id=\"post-17315\" class=\"entry-card event type-event\"></article><article id=\"post-17251\" class=\"entry-card event type-event\"></article><article id=\"post-17254\" class=\"entry-card event type-event\"></article><article id=\"post-17528\" class=\"entry-card event type-event\"></article><article id=\"post-17455\" class=\"entry-card event type-event\"></article><article id=\"post-17351\" class=\"entry-card event type-event\"></article><article id=\"post-17327\" class=\"entry-card event type-event\"></article><article id=\"post-17031\" class=\"entry-card event type-event\"></article><article id=\"post-17262\" class=\"entry-card event type-event\"></article><article id=\"post-17518\" class=\"entry-card event type-event\"></article><article id=\"post-17452\" class=\"entry-card event type-event\"></article><article id=\"post-17332\" class=\"entry-card event type-event\"></article><article id=\"post-17335\" class=\"entry-card event type-event\"></article><article id=\"post-17481\" class=\"entry-card event type-event\"></article><article id=\"post-17503\" class=\"entry-card event type-event\"></article><article id=\"post-17506\" class=\"entry-card event type-event\"></article><article id=\"post-17465\" class=\"entry-card event type-event\"></article><article id=\"post-17478\" class=\"entry-card event type-event\"></article><article id=\"post-17315\" class=\"entry-card event type-event\"></article></div></main><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "54fe57fbfcdf0de90d63eb005d4739e20bc09e4fab845b3925020001caf9aec3",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=1&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[{\"id\":17315,\"date\":\"2026-12-07T20:00:00\",\"link\":\"https://madameclaude.de/event/corrado-maria-de-santis-festa-da-purificacao-ekpyrotic-dj-troy-mytea/\",\"title\":{\"rendered\":\"Corrado Maria De Santis + Festa da Purificação + eKPYrotic + DJ Troy Mytea\"},\"acf\":{\"event_date\":\"2026-12-07 20:00:00\",\"event_card_title\":\"Corrado Maria De Santis + Festa da Purificação + eKPYrotic + DJ Troy Mytea \",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17251,\"date\":\"2026-12-09T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-169/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2026-12-09 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17254,\"date\":\"2026-12-10T20:00:00\",\"link\":\"https://madameclaude.de/event/open-mic-l-j-fox-m-love-dj-set-4/\",\"title\":{\"rendered\":\"Open Mic L. J. Fox + M Love (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-10 20:00:00\",\"event_card_title\":\"Open Mic L. J. Fox + M Love (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17528,\"date\":\"2026-12-11T19:00:00\",\"link\":\"https://madameclaude.de/event/flip-flap-christmas-special/\",\"title\":{\"rendered\":\"FLIP-FLAP &#8211; Christmas Special\"},\"acf\":{\"event_date\":\"2026-12-11 19:00:00\",\"event_card_title\":\"FLIP-FLAP - Christmas Special\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17455,\"date\":\"2026-12-12T21:00:00\",\"link\":\"https://madameclaude.de/event/aengellll-dj-set-2/\",\"title\":{\"rendered\":\"Ængellll (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-12 21:00:00\",\"event_card_title\":\"Ængellll (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17351,\"date\":\"2026-12-14T20:00:00\",\"link\":\"https://madameclaude.de/event/hannes-buder-the-italian-brotherhood-ombra-kapno-alexz-grieco-poko-cox-dj-set/\",\"title\":{\"rendered\":\"Hannes Buder &#038; The Italian Brotherhood + Ombra + Kapno &#038; Alexz Grieco  + Poko Cox (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-14 20:00:00\",\"event_card_title\":\"Hannes Buder & The Italian Brotherhood + Ombra + Kapno & Alexz Grieco  + Poko Cox (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17327,\"date\":\"2026-12-16T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-170/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2026-12-16 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17031,\"date\":\"2026-12-17T20:30:00\",\"link\":\"https://madameclaude.de/event/shorties-films-screening-31-tony-garagist-dj-set/\",\"title\":{\"rendered\":\"SHORTIES FILMS SCREENING #31 + Tony Garagist (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-17 20:30:00\",\"event_card_title\":\"SHORTIES FILMS SCREENING #31 + Tony Garagist (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17262,\"date\":\"2026-12-18T19:00:00\",\"link\":\"https://madameclaude.de/event/343-labs-live-electronic-showcase/\",\"title\":{\"rendered\":\"343 Labs Live Electronic Showcase\"},\"acf\":{\"event_date\":\"2026-12-18 19:00:00\",\"event_card_title\":\"343 Labs Live Electronic Showcase \",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17518,\"date\":\"2026-12-28T21:00:00\",\"link\":\"https://madameclaude.de/event/hotaru-mirco-magnani-valentina-bardazzijurassique-parque-dj-set/\",\"title\":{\"rendered\":\"HOTARU + Mirco Magnani &#038; Valentina Bardazzi + Jurassique Parque (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-28 21:00:00\",\"event_card_title\":\"HOTARU + Mirco Magnani & Valentina Bardazzi + Jurassique Parque (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}}]",
+          "captureHash": "255dc783b228807e20758a09e61157173d4acd89fc8d13319a50e84cd1d234e7",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "18",
+            "x-wp-totalpages": "2",
+            "link": "<https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=2&_fields=id%2Cdate%2Clink%2Ctitle%2Cacf.event_date%2Cacf.event_card_title%2Cacf.event_doors_time%2Cacf.event_status%2Cacf.event_tickets_url>; rel=\"next\""
+          }
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=2&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[{\"id\":17518,\"date\":\"2026-12-28T21:00:00\",\"link\":\"https://madameclaude.de/event/hotaru-mirco-magnani-valentina-bardazzijurassique-parque-dj-set/\",\"title\":{\"rendered\":\"HOTARU + Mirco Magnani &#038; Valentina Bardazzi + Jurassique Parque (DJ-Set)\"},\"acf\":{\"event_date\":\"2026-12-28 21:00:00\",\"event_card_title\":\"HOTARU + Mirco Magnani & Valentina Bardazzi + Jurassique Parque (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17332,\"date\":\"2027-01-01T21:00:00\",\"link\":\"https://madameclaude.de/event/oberst-panizza-dj-set-9/\",\"title\":{\"rendered\":\"Oberst Panizza (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-01 21:00:00\",\"event_card_title\":\"Oberst Panizza (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17335,\"date\":\"2027-01-02T21:00:00\",\"link\":\"https://madameclaude.de/event/khanh-dj-set/\",\"title\":{\"rendered\":\"Khanh (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-02 21:00:00\",\"event_card_title\":\"Khanh (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17481,\"date\":\"2027-01-04T20:00:00\",\"link\":\"https://madameclaude.de/event/luca-atzori-mica-bloom-amy-her-quiet-experiments-poko-cox-dj-set/\",\"title\":{\"rendered\":\"Luca Atzori + Mica Bloom + Amy &#038; Her Quiet Experiments + Poko Cox (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-04 20:00:00\",\"event_card_title\":\"Luca Atzori + Mica Bloom + Amy & Her Quiet Experiments + Poko Cox (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17503,\"date\":\"2027-01-06T20:30:00\",\"link\":\"https://madameclaude.de/event/music-quiz-171/\",\"title\":{\"rendered\":\"Music Quiz\"},\"acf\":{\"event_date\":\"2027-01-06 20:30:00\",\"event_card_title\":\"Music Quiz\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17506,\"date\":\"2027-01-08T21:00:00\",\"link\":\"https://madameclaude.de/event/adam-frost-mattam-emmanuelle-5-dj-set/\",\"title\":{\"rendered\":\"ADAM FROST + MATTAM + EMMANUELLE 5 (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-08 21:00:00\",\"event_card_title\":\"ADAM FROST + MATTAM + EMMANUELLE 5 (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17465,\"date\":\"2027-01-11T20:00:00\",\"link\":\"https://madameclaude.de/event/hatipoglu-x-sarigol-duo-peter-cusack-filipe-moreno-forrest-gimp-dj-set/\",\"title\":{\"rendered\":\"Hatipoğlu X Sarıgöl Duo + Peter Cusack + Filipe Moreno + Forrest Gimp (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-11 20:00:00\",\"event_card_title\":\"Hatipoğlu X Sarıgöl Duo + Peter Cusack + Filipe Moreno + Forrest Gimp (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}},{\"id\":17478,\"date\":\"2027-01-14T20:00:00\",\"link\":\"https://madameclaude.de/event/open-mic-l-j-fox-gerardo-moncada-dj-set-2/\",\"title\":{\"rendered\":\"Open Mic L. J. Fox + Gerardo Moncada (DJ-Set)\"},\"acf\":{\"event_date\":\"2027-01-14 20:00:00\",\"event_card_title\":\"Open Mic L. J. Fox + Gerardo Moncada (DJ-Set)\",\"event_doors_time\":\"19:00:00\",\"event_status\":\"Scheduled\",\"event_tickets_url\":\"\"}}]",
+          "captureHash": "9ccbb3710b0db0701cd389e346515d951e71f32b42b6a2b47ce942629983015b",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "18",
+            "x-wp-totalpages": "2"
+          }
+        }
+      ]
+    },
+    "accepted": false,
+    "expectedSourceHash": "06ee45eca21a740d8c4ff067affd3f0afd2ae3d48e9ebf965c62642d7015e91c",
+    "diagnostics": [
+      "madame-claude-duplicate-or-missing-id",
+      "termination-proof-required"
+    ],
+    "expectedIds": [
+      "post-17031",
+      "post-17251",
+      "post-17254",
+      "post-17262",
+      "post-17315",
+      "post-17327",
+      "post-17351",
+      "post-17455",
+      "post-17518",
+      "post-17528"
+    ]
+  },
+  {
+    "id": "accepted-date-drop",
+    "split": "previous-good",
+    "input": {
+      "runId": "run:ble91-accepted-date-drop",
+      "sourceId": "source:madame-claude-programme",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://madameclaude.de/events/",
+          "body": "<html><head><link rel=\"https://api.w.org/\" href=\"https://madameclaude.de/wp-json/\" /></head><body class=\"archive post-type-archive-event\"><main id=\"main\"><div class=\"entries\"><article id=\"post-80\" class=\"entry-card event type-event\"></article><article id=\"post-81\" class=\"entry-card event type-event\"></article><article id=\"post-82\" class=\"entry-card event type-event\"></article><article id=\"post-83\" class=\"entry-card event type-event\"></article><article id=\"post-84\" class=\"entry-card event type-event\"></article><article id=\"post-85\" class=\"entry-card event type-event\"></article></div></main><footer id=\"footer\"></footer></body></html>",
+          "captureHash": "b8964043af35fda0499e7fe312829b86f1d2df342493069b3982d01b916dc4ac",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html"
+        },
+        {
+          "url": "https://madameclaude.de/wp-json/wp/v2/event?after=2026-12-05T23%3A59%3A59&orderby=date&order=asc&per_page=10&page=1&_fields=id,date,link,title,acf.event_date,acf.event_card_title,acf.event_doors_time,acf.event_status,acf.event_tickets_url",
+          "body": "[{\"id\":80,\"date\":\"2026-12-06T00:00:00\",\"title\":{\"rendered\":\"News &amp; Music\"},\"acf\":{\"event_status\":\"Cancelled\"}},{\"id\":81,\"date\":\"2027-06-01T21:00:00\",\"link\":\"https://madameclaude.de/event/two/\",\"title\":{\"rendered\":\"Two\"},\"acf\":{\"event_card_title\":\"Two\",\"event_date\":\"2027-06-02 21:00:00\",\"event_doors_time\":\"19:00\"}},{\"id\":82,\"date\":\"2027-06-01T21:00:00\",\"link\":\"https://madameclaude.de/event/two/\",\"title\":{\"rendered\":\"Two\"},\"acf\":{\"event_card_title\":\"Two\",\"event_date\":\"2027-06-01 21:00:00\",\"event_doors_time\":\"19:00\"}},{\"id\":83,\"date\":\"2027-06-01T21:00:00\",\"link\":\"https://madameclaude.de/event/two/\",\"title\":{\"rendered\":\"Two\"},\"acf\":{\"event_card_title\":\"Two\",\"event_date\":\"2027-06-01 21:00:00\",\"event_doors_time\":\"19:00\"}},{\"id\":84,\"date\":\"2027-06-01T21:00:00\",\"link\":\"https://madameclaude.de/event/two/\",\"title\":{\"rendered\":\"Two\"},\"acf\":{\"event_card_title\":\"Two\",\"event_date\":\"2027-06-01 21:00:00\",\"event_doors_time\":\"19:00\"}},{\"id\":85,\"date\":\"2027-06-01T21:00:00\",\"link\":\"https://madameclaude.de/event/two/\",\"title\":{\"rendered\":\"Two\"},\"acf\":{\"event_card_title\":\"Two\",\"event_date\":\"2027-06-01 21:00:00\",\"event_doors_time\":\"19:00\"}}]",
+          "captureHash": "adc372067ab1a7194dde2f4ae884ae25080b0cb1740ee743c2bf30fcb7701455",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "safePaginationHeaders": {
+            "x-wp-total": "6",
+            "x-wp-totalpages": "1"
+          }
+        }
+      ]
+    },
+    "accepted": true,
+    "expectedSourceHash": "5b0e610797abf3fc74133e268ba39eedfd1cae12909b1e45e7a164f921aa2e6d",
+    "diagnostics": [
+      "event-url-fallback",
+      "row-dropped-missing-date"
+    ],
+    "expectedIds": [
+      "post-80",
+      "post-82",
+      "post-83",
+      "post-84",
+      "post-85"
+    ]
+  }
+]

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "providerDirectories": ["schokoladen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/adapter.ts",
+          "sourceHash": "bebece4b97f0c9a3201324fc10fe3df10060411f78fa6ec79895f8ab352836f5"
+        },
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/normalize.ts",
+          "sourceHash": "ef38f420aeef8d4985be3731c1a3f8d7f4cd4869381ac6596125c5467fd27714"
+        }
+      ],
+      "replayTest": "tests/schokoladen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/schokoladen-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["schokoladen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/adapter.ts",
+          "sourceHash": "84b9b24d3022e4d44a57ddc183626f1638c0cba76c2763780ab70e37c1a74bef"
+        },
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/normalize.ts",
+          "sourceHash": "b319e832a6bb5c2d9d689108321f3b12edfc35684fada95ca495d4783e820616"
+        }
+      ],
+      "replayTest": "tests/schokoladen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/schokoladen-audit/missing-clock.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["schokoladen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/adapter.ts",
+          "sourceHash": "ea9645b5c10d40972e24b25e3e114c4e46c0d78e44d7f5650469bc3a739ec52f"
+        },
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/normalize.ts",
+          "sourceHash": "0e36b3396687d7c94e8f0fefc089a60303f5eabc962b361fdabac4897c642302"
+        }
+      ],
+      "replayTest": "tests/schokoladen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/schokoladen-audit/missing-clock.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["schokoladen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/adapter.ts",
+          "sourceHash": "7ef63f7e467277cc4a5f600c2b5d804e6f77f6afcc23a9d71c974685f5f0e479"
+        }
+      ],
+      "replayTest": "tests/schokoladen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/schokoladen-audit/missing-clock.json"
+    }
+  ]
+}

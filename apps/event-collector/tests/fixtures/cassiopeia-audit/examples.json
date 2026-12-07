@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 1,
+  "source": "Selected untouched fragments from current full official detail captures; offsets are JavaScript UTF-16 string positions, not bytes.",
+  "examples": [
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/bambule-bln-111637350",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/bambule-bln-111637350",
+        "sourceSHA256": "c15a652afbe6293489319e1f4b7ac6eeae4322918ab4969e12e142d2c84dac32",
+        "title": "BAMBULE BLN",
+        "date": "2026-10-24",
+        "show": "22:00",
+        "doors": "22:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Party",
+        "genre": "Pop, Hip Hop, House",
+        "ticketURL": "https://bambulebln.ticket.io/",
+        "activeFlags": []
+      },
+      "fragments": [
+        {
+          "startUTF16": 11143,
+          "endUTF16": 11208,
+          "html": "<h1 class=\"event-date dark event word-break-all\">BAMBULE BLN</h1>",
+          "sha256": "559802bb0a7fce724cf19df663b5db212ab05b5391382c1b0c281ac196ee4dd0"
+        },
+        {
+          "startUTF16": 11598,
+          "endUTF16": 11847,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">24</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">10</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2026</div></div>",
+          "sha256": "f7d26a06c4072fb87a06a83e0475ae4a906c0646fb5d017b466c8ac1dd193e6c"
+        },
+        {
+          "startUTF16": 13495,
+          "endUTF16": 13618,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">22:00</div></div>",
+          "sha256": "a1118cac97846893fa12fe3812764f4842926eaa7e7a978f4e76afee0be98684"
+        },
+        {
+          "startUTF16": 13326,
+          "endUTF16": 13450,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">22:00</div></div>",
+          "sha256": "73f56fd036376fcf35e23a9231aa049ab7cdd9b61de9341d6682fc05aa85893f"
+        },
+        {
+          "startUTF16": 12697,
+          "endUTF16": 12804,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "8bb5d2976b990a6ecfce0ee527c1a1a7d410e4b8ed880e5bcf08f544d950e69b"
+        },
+        {
+          "startUTF16": 12804,
+          "endUTF16": 12911,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 12962,
+          "endUTF16": 13008,
+          "html": "<div class=\"subheading invert gap\">Party</div>",
+          "sha256": "a0fe493732628ff07231c59ee6bc75b94a36e59e409d9d3987de12fe89bf3377"
+        },
+        {
+          "startUTF16": 13008,
+          "endUTF16": 13088,
+          "html": "<div class=\"subheading invert event-mobile line-clamp\">Pop, Hip Hop, House</div>",
+          "sha256": "0ad07513ad386055e939816cd2d61c3fdd61eeb3900b31678f734f068e4096f0"
+        },
+        {
+          "startUTF16": 14040,
+          "endUTF16": 14099,
+          "html": "<div class=\"paragraph events\">80S, 90S, 00S &amp; POP</div>",
+          "sha256": "53c12cb51fbe9860a6596a7e76dc8c53b36f301060fe7db1a9a3acbaa5ec09e1"
+        }
+      ],
+      "descriptionTexts": [
+        "80S, 90S, 00S & POP"
+      ]
+    },
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/my-first-time-111631647",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/my-first-time-111631647",
+        "sourceSHA256": "c50cd30b9ca08e5771a1d0007ef197a750d26c475def369743193aeec7d0cecb",
+        "title": "My First Time",
+        "date": "2026-11-01",
+        "show": "20:00",
+        "doors": "19:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Konzert",
+        "genre": "Post Punk",
+        "ticketURL": "https://www.eventim.de/noapp/event/my-first-time-cassiopeia-21880798/?affiliate=SZ3&utm_campaign=SzeneTickets+GmbH&utm_source=SZ3&utm_medium=dp",
+        "activeFlags": [
+          "Cancelled"
+        ]
+      },
+      "fragments": [
+        {
+          "startUTF16": 11171,
+          "endUTF16": 11238,
+          "html": "<h1 class=\"event-date dark event word-break-all\">My First Time</h1>",
+          "sha256": "1850d2f22902954fccd002665d96b35f7300e9570f93f0a6cca61e85cc912425"
+        },
+        {
+          "startUTF16": 11754,
+          "endUTF16": 12003,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">01</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">11</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2026</div></div>",
+          "sha256": "031d52ec84c176856dd6580d1fb1c822aacc9a0fac3fcb4ab1ce2c683479060e"
+        },
+        {
+          "startUTF16": 13599,
+          "endUTF16": 13722,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">20:00</div></div>",
+          "sha256": "060c788c2f65b1cb4b41bf71f1a845b7f8ad6accdd83667950304ec54047c9a1"
+        },
+        {
+          "startUTF16": 13430,
+          "endUTF16": 13554,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">19:00</div></div>",
+          "sha256": "40b6d36e7cfaed92aa99e107725f48026cd490fd546c41d62bad35efb20c5f28"
+        },
+        {
+          "startUTF16": 12839,
+          "endUTF16": 12924,
+          "html": "<div class=\"event-detail sold-out\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "6cbaa8ed56a457201ce66043cfca274338a756001ea961e108d2f1ac98b3530d"
+        },
+        {
+          "startUTF16": 12924,
+          "endUTF16": 13031,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 13082,
+          "endUTF16": 13130,
+          "html": "<div class=\"subheading invert gap\">Konzert</div>",
+          "sha256": "1362a5c181439503ca1a1895cc25fd7e0561ee51982013fea9c5479ec9e477b4"
+        },
+        {
+          "startUTF16": 13130,
+          "endUTF16": 13200,
+          "html": "<div class=\"subheading invert event-mobile line-clamp\">Post Punk</div>",
+          "sha256": "c8293bea0da89da6937764f2db49f079eb53a01fc073fa339b5e6fc1c72347e6"
+        },
+        {
+          "startUTF16": 14144,
+          "endUTF16": 14209,
+          "html": "<div class=\"paragraph events\">präsentiert von Trinity Music</div>",
+          "sha256": "cec49b29c25a3a8164b2b1da7d82282fed68c8dfe4e1692870c868c1ba7081c5"
+        }
+      ],
+      "descriptionTexts": [
+        "präsentiert von Trinity Music"
+      ]
+    },
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/earth-crisis-111634372",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/earth-crisis-111634372",
+        "sourceSHA256": "ab0d0dc503db0f2711000cd9ba732a2573fd30b292cf78b403a08da613c7df4e",
+        "title": "Earth Crisis",
+        "date": "2026-11-18",
+        "show": "19:30",
+        "doors": "19:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Konzert",
+        "genre": "Straight Edge Hardcore",
+        "ticketURL": "https://liveembassy.ticket.io/xXgamwC0",
+        "activeFlags": []
+      },
+      "fragments": [
+        {
+          "startUTF16": 11166,
+          "endUTF16": 11233,
+          "html": "<h1 class=\"event-date dark event word-break-all\"> Earth Crisis</h1>",
+          "sha256": "f875ef404ffed5728211504e42271cd54ede40f3fe8feec5c39fe6cc9f155b4b"
+        },
+        {
+          "startUTF16": 11632,
+          "endUTF16": 11881,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">18</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">11</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2026</div></div>",
+          "sha256": "60fbf41a772c2814d7f04d9e0f5c9586e76d5819c31fe2c01d6ed2f5ef922a4c"
+        },
+        {
+          "startUTF16": 13536,
+          "endUTF16": 13659,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">19:30</div></div>",
+          "sha256": "338b2ab581d1195cb83b014f27814b7fcbe5a0a224a97b001a7e9e4985b7cd66"
+        },
+        {
+          "startUTF16": 13367,
+          "endUTF16": 13491,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">19:00</div></div>",
+          "sha256": "40b6d36e7cfaed92aa99e107725f48026cd490fd546c41d62bad35efb20c5f28"
+        },
+        {
+          "startUTF16": 12728,
+          "endUTF16": 12835,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "8bb5d2976b990a6ecfce0ee527c1a1a7d410e4b8ed880e5bcf08f544d950e69b"
+        },
+        {
+          "startUTF16": 12835,
+          "endUTF16": 12942,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 12993,
+          "endUTF16": 13041,
+          "html": "<div class=\"subheading invert gap\">Konzert</div>",
+          "sha256": "1362a5c181439503ca1a1895cc25fd7e0561ee51982013fea9c5479ec9e477b4"
+        },
+        {
+          "startUTF16": 13041,
+          "endUTF16": 13124,
+          "html": "<div class=\"subheading invert event-mobile line-clamp\">Straight Edge Hardcore</div>",
+          "sha256": "85299393d9913cb5acc55aabb71ac3989fc5107e9ebac647db75ed36a7e7fe2e"
+        },
+        {
+          "startUTF16": 14081,
+          "endUTF16": 14145,
+          "html": "<div class=\"paragraph events\">Support: Moral Law &amp; TBA</div>",
+          "sha256": "9e7630c72efbd60f182a9f9c77214c2e659ccbd6f6c470e1da3d82ed5b612161"
+        }
+      ],
+      "descriptionTexts": [
+        "Support: Moral Law & TBA"
+      ]
+    },
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233",
+        "sourceSHA256": "f87935405fb6df9944e864a79ec1a3fe5a95817928452b054915cae05c4de8dc",
+        "title": "C.O.F.F.I.N.",
+        "date": "2026-11-30",
+        "show": "20:00",
+        "doors": "19:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Konzert",
+        "genre": "Punk, Rock",
+        "ticketURL": "https://www.eventim.de/noapp/event/c-o-f-f-i-n-cassiopeia-21735575",
+        "activeFlags": []
+      },
+      "fragments": [
+        {
+          "startUTF16": 11113,
+          "endUTF16": 11179,
+          "html": "<h1 class=\"event-date dark event word-break-all\">C.O.F.F.I.N.</h1>",
+          "sha256": "6acd275e80a023e9cc60724cb90ecf43c5891b2e789c6568bb1b0ced172d76a5"
+        },
+        {
+          "startUTF16": 11606,
+          "endUTF16": 11855,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">30</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">11</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2026</div></div>",
+          "sha256": "b702b903c8ae79a68f008a9f25db53081458f3384b5a37f27f5b3f76d3477742"
+        },
+        {
+          "startUTF16": 13476,
+          "endUTF16": 13599,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">20:00</div></div>",
+          "sha256": "060c788c2f65b1cb4b41bf71f1a845b7f8ad6accdd83667950304ec54047c9a1"
+        },
+        {
+          "startUTF16": 13307,
+          "endUTF16": 13431,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">19:00</div></div>",
+          "sha256": "40b6d36e7cfaed92aa99e107725f48026cd490fd546c41d62bad35efb20c5f28"
+        },
+        {
+          "startUTF16": 12692,
+          "endUTF16": 12799,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "8bb5d2976b990a6ecfce0ee527c1a1a7d410e4b8ed880e5bcf08f544d950e69b"
+        },
+        {
+          "startUTF16": 12799,
+          "endUTF16": 12906,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 12957,
+          "endUTF16": 13005,
+          "html": "<div class=\"subheading invert gap\">Konzert</div>",
+          "sha256": "1362a5c181439503ca1a1895cc25fd7e0561ee51982013fea9c5479ec9e477b4"
+        },
+        {
+          "startUTF16": 13005,
+          "endUTF16": 13076,
+          "html": "<div class=\"subheading invert event-mobile line-clamp\">Punk, Rock</div>",
+          "sha256": "8ffe7c0dedf9cc800a229929e41d6be865d685bb268deffe60d78df56ed7c09f"
+        },
+        {
+          "startUTF16": 14021,
+          "endUTF16": 14069,
+          "html": "<div class=\"paragraph events\">Support: TBA</div>",
+          "sha256": "4ce988fb3a67c83817f374b8d466b84a902b56392c5c1ab2c643d5648660d3a5"
+        }
+      ],
+      "descriptionTexts": [
+        "Support: TBA"
+      ]
+    },
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233-2e954",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/c-o-f-f-i-n-111630233-2e954",
+        "sourceSHA256": "a843c32296723628791ac4b38b921f4d291427f33a09f77a8aebec77c0cd6ab3",
+        "title": "C.O.F.F.I.N.",
+        "date": "2026-11-30",
+        "show": "20:00",
+        "doors": "19:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Konzert",
+        "genre": "Punk, Rock",
+        "ticketURL": "https://www.eventim.de/noapp/event/c-o-f-f-i-n-cassiopeia-21735575",
+        "activeFlags": []
+      },
+      "fragments": [
+        {
+          "startUTF16": 11131,
+          "endUTF16": 11197,
+          "html": "<h1 class=\"event-date dark event word-break-all\">C.O.F.F.I.N.</h1>",
+          "sha256": "6acd275e80a023e9cc60724cb90ecf43c5891b2e789c6568bb1b0ced172d76a5"
+        },
+        {
+          "startUTF16": 11624,
+          "endUTF16": 11873,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">30</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">11</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2026</div></div>",
+          "sha256": "b702b903c8ae79a68f008a9f25db53081458f3384b5a37f27f5b3f76d3477742"
+        },
+        {
+          "startUTF16": 13494,
+          "endUTF16": 13617,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">20:00</div></div>",
+          "sha256": "060c788c2f65b1cb4b41bf71f1a845b7f8ad6accdd83667950304ec54047c9a1"
+        },
+        {
+          "startUTF16": 13325,
+          "endUTF16": 13449,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">19:00</div></div>",
+          "sha256": "40b6d36e7cfaed92aa99e107725f48026cd490fd546c41d62bad35efb20c5f28"
+        },
+        {
+          "startUTF16": 12710,
+          "endUTF16": 12817,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "8bb5d2976b990a6ecfce0ee527c1a1a7d410e4b8ed880e5bcf08f544d950e69b"
+        },
+        {
+          "startUTF16": 12817,
+          "endUTF16": 12924,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 12975,
+          "endUTF16": 13023,
+          "html": "<div class=\"subheading invert gap\">Konzert</div>",
+          "sha256": "1362a5c181439503ca1a1895cc25fd7e0561ee51982013fea9c5479ec9e477b4"
+        },
+        {
+          "startUTF16": 13023,
+          "endUTF16": 13094,
+          "html": "<div class=\"subheading invert event-mobile line-clamp\">Punk, Rock</div>",
+          "sha256": "8ffe7c0dedf9cc800a229929e41d6be865d685bb268deffe60d78df56ed7c09f"
+        },
+        {
+          "startUTF16": 14039,
+          "endUTF16": 14089,
+          "html": "<div class=\"paragraph events\">Support: Klavo</div>",
+          "sha256": "de54da08cab3617d1b3a861bfe4e30039853ed39b476d133bad79b077f8f8e4c"
+        }
+      ],
+      "descriptionTexts": [
+        "Support: Klavo"
+      ]
+    },
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/quizcarraldo-111688436",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/quizcarraldo-111688436",
+        "sourceSHA256": "6826b225af4bc5536fd73eb82d306213049b1238516599d046edae302741af90",
+        "title": "Quizcarraldo",
+        "date": "2026-12-02",
+        "show": "19:30",
+        "doors": "19:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Sonstiges",
+        "genre": "Kneipenquiz",
+        "ticketURL": "https://shop.weeztix.com/3fa9ac5a-d1e6-11eb-b3c4-9e36bf7d673e/events?shop_code=d2jegrdk",
+        "activeFlags": []
+      },
+      "fragments": [
+        {
+          "startUTF16": 11607,
+          "endUTF16": 11673,
+          "html": "<h1 class=\"event-date dark event word-break-all\">Quizcarraldo</h1>",
+          "sha256": "3f1ffb41822017ef2dabf7c5ebe0b8af3243110744f85bfd387abda6c802dcdb"
+        },
+        {
+          "startUTF16": 12121,
+          "endUTF16": 12370,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">02</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">12</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2026</div></div>",
+          "sha256": "5dcec2e3064f5abbd3aa434069cde0a80160cf700c3305adea5674d17ac44a13"
+        },
+        {
+          "startUTF16": 14012,
+          "endUTF16": 14135,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">19:30</div></div>",
+          "sha256": "338b2ab581d1195cb83b014f27814b7fcbe5a0a224a97b001a7e9e4985b7cd66"
+        },
+        {
+          "startUTF16": 13843,
+          "endUTF16": 13967,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">19:00</div></div>",
+          "sha256": "40b6d36e7cfaed92aa99e107725f48026cd490fd546c41d62bad35efb20c5f28"
+        },
+        {
+          "startUTF16": 13222,
+          "endUTF16": 13329,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "8bb5d2976b990a6ecfce0ee527c1a1a7d410e4b8ed880e5bcf08f544d950e69b"
+        },
+        {
+          "startUTF16": 13329,
+          "endUTF16": 13436,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 13487,
+          "endUTF16": 13537,
+          "html": "<div class=\"subheading invert gap\">Sonstiges</div>",
+          "sha256": "b2cacbb972b531cfbc65c685caf7db52872e8f36825309b2b102a22b21011ebc"
+        },
+        {
+          "startUTF16": 13537,
+          "endUTF16": 13609,
+          "html": "<div class=\"subheading invert event-mobile line-clamp\">Kneipenquiz</div>",
+          "sha256": "db706bfce9bcaa9440a2c7dda4197863adb9d6b27a16ef96e7355dc20190af98"
+        },
+        {
+          "startUTF16": 14557,
+          "endUTF16": 14769,
+          "html": "<div class=\"paragraph events\">Quizcarraldo – Das fabelhaft-fantasievolle Kneipenquiz für Besserwisser und solche, die es werden wollen. Trefft euer Team bei einem kühlen Getränk und lasst die Köpfe rauchen.</div>",
+          "sha256": "5747b810176de12d5b4d25f9857774582c69c5d2f13c206d23153744d506044c"
+        }
+      ],
+      "descriptionTexts": [
+        "Quizcarraldo – Das fabelhaft-fantasievolle Kneipenquiz für Besserwisser und solche, die es werden wollen. Trefft euer Team bei einem kühlen Getränk und lasst die Köpfe rauchen."
+      ]
+    },
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/empire-of-giants-jahresabschluss",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/empire-of-giants-jahresabschluss",
+        "sourceSHA256": "bbf06fb5ebb94c682a7ec54e9422a0a471b94d6079897e98a6c424456cd0e0a4",
+        "title": "Empire Of Giants Jahresabschluss",
+        "date": "2026-12-04",
+        "show": "20:00",
+        "doors": "19:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Konzert",
+        "genre": "Metalcore",
+        "ticketURL": "https://www.universe.com/events/eog-friends-jahresabschluss-tickets-RQD4YN",
+        "activeFlags": []
+      },
+      "fragments": [
+        {
+          "startUTF16": 11195,
+          "endUTF16": 11281,
+          "html": "<h1 class=\"event-date dark event word-break-all\">Empire Of Giants Jahresabschluss</h1>",
+          "sha256": "bf70d97eba45105646e89b0d0bb3bdf58545043feeb59e24e2ee17e46b045c65"
+        },
+        {
+          "startUTF16": 11716,
+          "endUTF16": 11965,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">04</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">12</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2026</div></div>",
+          "sha256": "caaf6b9906b96ddccef47472dba09564e5577b96fe595c44f2abb792544f063f"
+        },
+        {
+          "startUTF16": 13629,
+          "endUTF16": 13752,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">20:00</div></div>",
+          "sha256": "060c788c2f65b1cb4b41bf71f1a845b7f8ad6accdd83667950304ec54047c9a1"
+        },
+        {
+          "startUTF16": 13460,
+          "endUTF16": 13584,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">19:00</div></div>",
+          "sha256": "40b6d36e7cfaed92aa99e107725f48026cd490fd546c41d62bad35efb20c5f28"
+        },
+        {
+          "startUTF16": 12847,
+          "endUTF16": 12954,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "8bb5d2976b990a6ecfce0ee527c1a1a7d410e4b8ed880e5bcf08f544d950e69b"
+        },
+        {
+          "startUTF16": 12954,
+          "endUTF16": 13061,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 13112,
+          "endUTF16": 13160,
+          "html": "<div class=\"subheading invert gap\">Konzert</div>",
+          "sha256": "1362a5c181439503ca1a1895cc25fd7e0561ee51982013fea9c5479ec9e477b4"
+        },
+        {
+          "startUTF16": 13160,
+          "endUTF16": 13230,
+          "html": "<div class=\"subheading invert event-mobile line-clamp\">Metalcore</div>",
+          "sha256": "6f17dbb3883b2d751c09910b798f090ead2f5cd46970fe1e24fecfad4753260a"
+        },
+        {
+          "startUTF16": 14174,
+          "endUTF16": 14222,
+          "html": "<div class=\"paragraph events\">Support: TBA</div>",
+          "sha256": "4ce988fb3a67c83817f374b8d466b84a902b56392c5c1ab2c643d5648660d3a5"
+        }
+      ],
+      "descriptionTexts": [
+        "Support: TBA"
+      ]
+    },
+    {
+      "expected": {
+        "url": "https://www.cassiopeia-berlin.de/event/matze-rossi-band-111664365",
+        "canonicalURL": "https://cassiopeia-berlin.de/event/matze-rossi-band-111664365",
+        "sourceSHA256": "26f6c8d52bb860714df67540244e03b236c30888c911b766cd77a1fb0d73a984",
+        "title": "Matze Rossi & Band",
+        "date": "2027-02-25",
+        "show": "20:00",
+        "doors": "19:00",
+        "venue": "Cassiopeia Berlin",
+        "category": "Konzert",
+        "genre": null,
+        "ticketURL": "https://tickets.loft.de/event/matze-rossi-band-gjouk8",
+        "activeFlags": []
+      },
+      "fragments": [
+        {
+          "startUTF16": 11240,
+          "endUTF16": 11316,
+          "html": "<h1 class=\"event-date dark event word-break-all\">Matze Rossi &amp; Band</h1>",
+          "sha256": "c7973ee8373178a49b9f7db8ca1310a80f6acd6abd1c665a4bd7a650f5c0f531"
+        },
+        {
+          "startUTF16": 11730,
+          "endUTF16": 11979,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert\">25</div><div class=\"subheading invert\">.</div><div class=\"subheading invert\">02</div><div class=\"subheading invert\">.</div><div class=\"subheading invert event-mobile opposite\">2027</div></div>",
+          "sha256": "63b7b663dc3901f4da15b47215e1fac2f7829edfc995b3d12fda988d47582501"
+        },
+        {
+          "startUTF16": 13703,
+          "endUTF16": 13826,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Beginn</div><div class=\"subheading invert\">20:00</div></div>",
+          "sha256": "060c788c2f65b1cb4b41bf71f1a845b7f8ad6accdd83667950304ec54047c9a1"
+        },
+        {
+          "startUTF16": 13534,
+          "endUTF16": 13658,
+          "html": "<div class=\"date-wrapper\"><div class=\"subheading invert first\">Einlass</div><div class=\"subheading invert\">19:00</div></div>",
+          "sha256": "40b6d36e7cfaed92aa99e107725f48026cd490fd546c41d62bad35efb20c5f28"
+        },
+        {
+          "startUTF16": 12905,
+          "endUTF16": 13012,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Cancelled</div></div>",
+          "sha256": "8bb5d2976b990a6ecfce0ee527c1a1a7d410e4b8ed880e5bcf08f544d950e69b"
+        },
+        {
+          "startUTF16": 13012,
+          "endUTF16": 13119,
+          "html": "<div class=\"event-detail sold-out w-condition-invisible\"><div class=\"event-text dark\">Sold-Out </div></div>",
+          "sha256": "ad588f04eff9af2d36a0dc614bcf6e620a9effb656075498177819ea8024fe30"
+        },
+        {
+          "startUTF16": 13170,
+          "endUTF16": 13218,
+          "html": "<div class=\"subheading invert gap\">Konzert</div>",
+          "sha256": "1362a5c181439503ca1a1895cc25fd7e0561ee51982013fea9c5479ec9e477b4"
+        },
+        {
+          "startUTF16": 13218,
+          "endUTF16": 13296,
+          "html": "<div class=\"subheading invert event-mobile line-clamp w-dyn-bind-empty\"></div>",
+          "sha256": "e5948051d739e447f4d6096b558915dc00534e5f7074a38fb45f0f5e03cc2658"
+        },
+        {
+          "startUTF16": 14248,
+          "endUTF16": 14325,
+          "html": "<div class=\"paragraph events\">Solange wir singen, ist es für immer Tour</div>",
+          "sha256": "ca7f0ccbef7cb319e77ca33ed8f086d7b349127ea4badf935566f874fdd20883"
+        }
+      ],
+      "descriptionTexts": [
+        "Solange wir singen, ist es für immer Tour"
+      ]
+    }
+  ]
+}

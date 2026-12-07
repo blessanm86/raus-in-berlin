@@ -1,0 +1,609 @@
+{
+  "schemaVersion": 1,
+  "auditDate": "2026-10-24",
+  "retrievalPolicy": {
+    "mode": "read-only official GET",
+    "maxConcurrency": 1,
+    "delayMs": 500,
+    "requestTimeoutSeconds": 20,
+    "responseByteCap": 2000000,
+    "modelCalls": 0
+  },
+  "responses": {
+    "archive": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/archiv/",
+      "finalUrl": "https://heimathafen-neukoelln.de/archiv/",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:13.546879+00:00",
+      "bytes": 145521,
+      "sha256": "de3d58317cd8487f322c5a82a20fb2c95bf2a273d849554f51598eb5deab3d76",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:13 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/pages/67>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://heimathafen-neukoelln.de/?p=67>; rel=shortlink"
+      }
+    },
+    "categories": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_cat?per_page=100&page=1",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_cat?per_page=100&page=1",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:10.176859+00:00",
+      "bytes": 7491,
+      "sha256": "1d0c19f8e93b60c9f1bd8d8c2591ee3ecff3d8a0684ab9e6dd603e728b18051d",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:10 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\"",
+        "X-WP-Total": "10",
+        "X-WP-TotalPages": "1"
+      }
+    },
+    "common-js": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-content/themes/heimathafen/library/js/common.js",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-content/themes/heimathafen/library/js/common.js",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:03:25.480875+00:00",
+      "bytes": 6428,
+      "sha256": "71cef96a36a36e52b9eab1f35531faa4f8a185823f7519cd3bd6d83b2587f30f",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:03:25 GMT",
+        "Content-Type": "application/javascript"
+      }
+    },
+    "events-1": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=1&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=1&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:00:58.478425+00:00",
+      "bytes": 945896,
+      "sha256": "7a800b468bd4b0448d198beeb3bb7908521fca52d811eb1d3bc9b23dfeb32057",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:00:58 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "433",
+        "X-WP-TotalPages": "5",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=2&per_page=100>; rel=\"next\""
+      }
+    },
+    "events-2": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=2&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=2&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:01:09.240689+00:00",
+      "bytes": 902142,
+      "sha256": "e66f638f7594b3de066af7a2a7377f5e4d27ef0dd61b0d7abedc6602d0c0d50d",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:01:09 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "433",
+        "X-WP-TotalPages": "5",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=1&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=3&per_page=100>; rel=\"next\""
+      }
+    },
+    "events-3": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=3&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=3&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:01:10.585592+00:00",
+      "bytes": 1078603,
+      "sha256": "ad4e27a3a2dd877e8cd485d51e800dc440dd2cc7520501f0b8e9e3383f62c1e7",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:01:10 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "433",
+        "X-WP-TotalPages": "5",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=2&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=4&per_page=100>; rel=\"next\""
+      }
+    },
+    "events-4": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=4&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=4&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:01:11.919874+00:00",
+      "bytes": 1017298,
+      "sha256": "f41ee878fbaf85171ecf4672cf5024a961a00f19d281f1f37e32a47ece104067",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:01:11 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "433",
+        "X-WP-TotalPages": "5",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=3&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=5&per_page=100>; rel=\"next\""
+      }
+    },
+    "events-5": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=5&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=5&_fields=id,date,modified,slug,link,title,acf,categories,tags",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:01:13.098416+00:00",
+      "bytes": 417069,
+      "sha256": "39045d551545efec1652f79f86467c1e7e2da2aeb9cfd40634bcedce4b28a219",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:01:12 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "433",
+        "X-WP-TotalPages": "5",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events?page=4&per_page=100>; rel=\"prev\""
+      }
+    },
+    "events-6": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=6",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events?per_page=100&page=6",
+      "status": 400,
+      "capturedAt": "2026-10-24T10:02:11.826819+00:00",
+      "bytes": 169,
+      "sha256": "2c7861cf5f2fe5708118b2ff5abb85929873e859b4ec91edcf14ed289a59e4d4",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:11 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\""
+      }
+    },
+    "florence": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/events/florence-road/",
+      "finalUrl": "https://heimathafen-neukoelln.de/events/florence-road/",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:07.669156+00:00",
+      "bytes": 156515,
+      "sha256": "4d70ec7344abbc01196bee174c56be918c9b45b27494e7e30958585a735760db",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:07 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events/31375>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://heimathafen-neukoelln.de/?p=31375>; rel=shortlink"
+      }
+    },
+    "hausinfos": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/service/hausinfos/",
+      "finalUrl": "https://heimathafen-neukoelln.de/service/hausinfos/",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:12.665855+00:00",
+      "bytes": 144609,
+      "sha256": "2a5f6067b2c6039fb4deff2240457c271fb8a40b2d93833a10c9d9d7e0c58f72",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:12 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/pages/16304>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://heimathafen-neukoelln.de/?p=16304>; rel=shortlink"
+      }
+    },
+    "home-js": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-content/themes/heimathafen/library/js/home.js",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-content/themes/heimathafen/library/js/home.js",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:06.790918+00:00",
+      "bytes": 24888,
+      "sha256": "9fc55df5520b636bfe2fb8958aaf7da693e47128b7d54668525a6d98f2d3ea6f",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:06 GMT",
+        "Content-Type": "application/javascript"
+      }
+    },
+    "home": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/",
+      "finalUrl": "https://heimathafen-neukoelln.de/",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:00:56.401323+00:00",
+      "bytes": 151797,
+      "sha256": "84438b836317b9ddf03f47f88a272fcc9d1a3ee8b90af65da0ee893f02df6a24",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:00:56 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/pages/50>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://heimathafen-neukoelln.de/>; rel=shortlink"
+      }
+    },
+    "liberty": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/events/liberty-cruise/",
+      "finalUrl": "https://heimathafen-neukoelln.de/events/liberty-cruise/",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:08.532351+00:00",
+      "bytes": 168901,
+      "sha256": "0b517ca3da1eae2001f2597780682dc288ab8ceff564cbd5b2ec2d1753f69e40",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:08 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events/31264>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://heimathafen-neukoelln.de/?p=31264>; rel=shortlink"
+      }
+    },
+    "no-performance-detail": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/events/berlin-magic-festival/",
+      "finalUrl": "https://heimathafen-neukoelln.de/events/berlin-magic-festival/",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:03:08.611454+00:00",
+      "bytes": 151760,
+      "sha256": "00810b548f7d5ab18b18cf3faff8f6c24ad4a10d91aaad92c7ca3de5138766bc",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:03:08 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events/29475>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://heimathafen-neukoelln.de/?p=29475>; rel=shortlink"
+      }
+    },
+    "schedule-months": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/heimat/events/schedule/months",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/heimat/events/schedule/months",
+      "status": 404,
+      "capturedAt": "2026-10-24T10:03:07.011044+00:00",
+      "bytes": 148,
+      "sha256": "592f147d12ad55458f18ae84c27258d8ada31eb1da44db2ee97b1ffe988e810b",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:03:06 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\""
+      }
+    },
+    "schedule-october": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/heimat/events/schedule/0/0/2026/10",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/heimat/events/schedule/0/0/2026/10",
+      "status": 404,
+      "capturedAt": "2026-10-24T10:03:07.768605+00:00",
+      "bytes": 148,
+      "sha256": "592f147d12ad55458f18ae84c27258d8ada31eb1da44db2ee97b1ffe988e810b",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:03:07 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\""
+      }
+    },
+    "scripts-js": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-content/themes/heimathafen/library/js/scripts.js",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-content/themes/heimathafen/library/js/scripts.js",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:03:26.079176+00:00",
+      "bytes": 1976,
+      "sha256": "be745dba32b83b84eeb8b09017f2372f920fd1e7d7359cc3b0d9bf60b0a927b7",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:03:26 GMT",
+        "Content-Type": "application/javascript"
+      }
+    },
+    "tags-2": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=2",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=2",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:28.420315+00:00",
+      "bytes": 69277,
+      "sha256": "c1f1c349c049f07933e2875364620a569183de142cf629dccb0be9aaba89801e",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:28 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "571",
+        "X-WP-TotalPages": "6",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=1&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=3&per_page=100>; rel=\"next\""
+      }
+    },
+    "tags-3": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=3",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=3",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:29.279045+00:00",
+      "bytes": 69295,
+      "sha256": "9ac05fd87f0e9e1540bf7f27aeae69844dd1e783a575d0aa2165970ec065428a",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:29 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "571",
+        "X-WP-TotalPages": "6",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=2&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=4&per_page=100>; rel=\"next\""
+      }
+    },
+    "tags-4": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=4",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=4",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:30.166353+00:00",
+      "bytes": 68450,
+      "sha256": "10533a99444238ee2b0f805f3c48bdcc7ee964b21bbd1813eedefeee14b22a4b",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:30 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "571",
+        "X-WP-TotalPages": "6",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=3&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=5&per_page=100>; rel=\"next\""
+      }
+    },
+    "tags-5": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=5",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=5",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:31.070560+00:00",
+      "bytes": 69305,
+      "sha256": "251c7b86d773dc3fa0ef08819e1362dce82121c8447a004bc8ed85560653e859",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:31 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "571",
+        "X-WP-TotalPages": "6",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=4&per_page=100>; rel=\"prev\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=6&per_page=100>; rel=\"next\""
+      }
+    },
+    "tags-6": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=6",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=6",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:31.951066+00:00",
+      "bytes": 49059,
+      "sha256": "cb6009f0b854bc07d7e9f18d21e0955f7f1e77664cc353515e7f37327fd1748f",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:31 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "571",
+        "X-WP-TotalPages": "6",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=5&per_page=100>; rel=\"prev\""
+      }
+    },
+    "tags": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=1",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?per_page=100&page=1",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:11.057876+00:00",
+      "bytes": 69658,
+      "sha256": "93de3bb3ebb75f46ff2996c4d9b78648362fa26fff9aaa56fc6fd3095628dea2",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:10 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "X-WP-Total": "571",
+        "X-WP-TotalPages": "6",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/wp/v2/events_tag?page=2&per_page=100>; rel=\"next\""
+      }
+    },
+    "types": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/types",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/types",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:00:57.146262+00:00",
+      "bytes": 10349,
+      "sha256": "e4fb44201a974de486fedb58abd10417e901f5c06e84b6471ec87a05aeec94ef",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:00:57 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\""
+      }
+    },
+    "whole-house": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/events/boheme-sauvage-no-142/",
+      "finalUrl": "https://heimathafen-neukoelln.de/events/boheme-sauvage-no-142/",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:02:09.391534+00:00",
+      "bytes": 154929,
+      "sha256": "d62843497df9497023af3dafb95c91fee12ddcf62b1e75e2e2728ab2e0b4cce4",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:02:09 GMT",
+        "Content-Type": "text/html; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\", <https://heimathafen-neukoelln.de/wp-json/wp/v2/events/31397>; rel=\"alternate\"; title=\"JSON\"; type=\"application/json\", <https://heimathafen-neukoelln.de/?p=31397>; rel=shortlink"
+      }
+    },
+    "widget-months": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/heimat/events/schedule/months",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/heimat/events/schedule/months",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:03:38.412672+00:00",
+      "bytes": 4030,
+      "sha256": "7b1fd802102daf07fdc60da3f4ba34c98a634ea52fba28b9971869d85782c24f",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:03:38 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\""
+      }
+    },
+    "widget-october": {
+      "requestedUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/heimat/events/schedule/0/0/2026/10",
+      "finalUrl": "https://heimathafen-neukoelln.de/wp-json/wp/v2/heimat/events/schedule/0/0/2026/10",
+      "status": 200,
+      "capturedAt": "2026-10-24T10:03:39.446347+00:00",
+      "bytes": 17539,
+      "sha256": "e41f369786df1fac38c07122fce3fd82b734754c30ca6e4eec78f44adbf8315f",
+      "headers": {
+        "Date": "Sat, 24 Oct 2026 10:03:39 GMT",
+        "Content-Type": "application/json; charset=UTF-8",
+        "Link": "<https://heimathafen-neukoelln.de/wp-json/>; rel=\"https://api.w.org/\""
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "file": "official-records.json",
+      "sha256": "4bca7c3113de6e8a17f816838236f62fcc1238807a3612e0984de9a5de85eea1",
+      "bytes": 31119,
+      "derivation": [
+        {
+          "response": "events-1",
+          "jsonPointer": "/4",
+          "postId": 31375,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-1",
+          "jsonPointer": "/10",
+          "postId": 31264,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-1",
+          "jsonPointer": "/2",
+          "postId": 31397,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-1",
+          "jsonPointer": "/20",
+          "postId": 31129,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-3",
+          "jsonPointer": "/17",
+          "postId": 27248,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-1",
+          "jsonPointer": "/39",
+          "postId": 30785,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-5",
+          "jsonPointer": "/30",
+          "postId": 1381,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-1",
+          "jsonPointer": "/42",
+          "postId": 30748,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-2",
+          "jsonPointer": "/36",
+          "postId": 28973,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-4",
+          "jsonPointer": "/50",
+          "postId": 17194,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-2",
+          "jsonPointer": "/6",
+          "postId": 29475,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        },
+        {
+          "response": "events-3",
+          "jsonPointer": "/75",
+          "postId": 25466,
+          "projection": "id,date,modified,link,title,events_cat,events_tag,acf.event_performances/event_note/event_text_fields/event_prices; selected values unchanged"
+        }
+      ]
+    },
+    {
+      "file": "official-terms.json",
+      "sha256": "2f3c4b3224f792375fe7c09d0109279a8dba4b85f1c9b2c24d2c985c90cf4127",
+      "bytes": 6657,
+      "derivation": {
+        "projection": "Only referenced category/tag IDs; id/name/slug unchanged; origin identifies full response element"
+      }
+    },
+    {
+      "file": "widget-months.json",
+      "sha256": "812f821e6e62d814bdfabd9f95c54c4710aeaafa6dbdf5cc58035d3aea955379",
+      "bytes": 221,
+      "derivation": {
+        "response": "widget-months",
+        "jsonPointer": "",
+        "projection": "JSON formatting only"
+      }
+    },
+    {
+      "file": "widget-october.json",
+      "sha256": "3e2fde24d6e953e0f84a4166a0100f09fd961baa3f07b405e75a629960a4e5d0",
+      "bytes": 2568,
+      "derivation": {
+        "response": "widget-october",
+        "projection": "Selected keys unchanged for every returned row; raw widget response retained ignoredlocal"
+      }
+    },
+    {
+      "file": "florence-detail-excerpt.html",
+      "sha256": "cb1a9cc6b31068e5f2977c9116aba8d63f30b60505e4899012e2acdb2248d58c",
+      "bytes": 3562,
+      "derivation": {
+        "response": "florence",
+        "startCharacter": 97272,
+        "endCharacter": 100832,
+        "projection": "Exact contiguous HTML substring; may end mid-component; not complete page/coverage"
+      }
+    },
+    {
+      "file": "liberty-detail-excerpt.html",
+      "sha256": "2473c71f3dfeb97b3b10116f0d21f29af3a99854795e00c198d1c6d73f38298c",
+      "bytes": 4200,
+      "derivation": {
+        "response": "liberty",
+        "startCharacter": 99764,
+        "endCharacter": 103964,
+        "projection": "Exact contiguous HTML substring; may end mid-component; not complete page/coverage"
+      }
+    },
+    {
+      "file": "whole-house-detail-excerpt.html",
+      "sha256": "015435093e79c44f1a2085a156ed9e202c33d68625247f71fc27f2d25287f842",
+      "bytes": 1668,
+      "derivation": {
+        "response": "whole-house",
+        "startCharacter": 97534,
+        "endCharacter": 99200,
+        "projection": "Exact contiguous HTML substring; may end mid-component; not complete page/coverage"
+      }
+    },
+    {
+      "file": "wp-terminal-error.json",
+      "sha256": "2c7861cf5f2fe5708118b2ff5abb85929873e859b4ec91edcf14ed289a59e4d4",
+      "bytes": 169,
+      "derivation": {
+        "response": "events-6",
+        "projection": "Exact response bytes"
+      }
+    },
+    {
+      "file": "expected-coverage.json",
+      "sha256": "c9d3e5b70b35173545be670edaba16d6e3cbdc2741c803e50380389c745ab956",
+      "bytes": 7420,
+      "derivation": {
+        "projection": "Derived audit assertions/aggregate counts, NOT an official response or parser output"
+      }
+    },
+    {
+      "file": "umbrella-child-links.json",
+      "sha256": "8cf5ac6881b0924180e12fbd4bf4b44ea31296fa44dfb338b64767c329213c66",
+      "bytes": 1326,
+      "derivation": {
+        "response": "no-performance-detail",
+        "projection": "All distinct official child /events/berlin-magic-festival-* hrefs plus post ID/performance count cross-reference from fully captured REST inventory; derived cross-reference NOT native API fields"
+      }
+    },
+    {
+      "file": "official-identity-edge-records.json",
+      "sha256": "1d1b80e13f5df5729d6c43d525e3cebd9bfa484528ccc056be9a46ac7816af9e",
+      "bytes": 14834,
+      "derivation": {
+        "projection": "Selected unchanged post/taxonomy/ACF fields; no synthetic event/date/identity values. Additional identity-edge evidence derived offline from the already retained official response bodies.",
+        "origins": [
+          {
+            "response": "events-2",
+            "jsonPointer": "/21",
+            "postId": 29197
+          },
+          {
+            "response": "events-3",
+            "jsonPointer": "/34",
+            "postId": 26918
+          },
+          {
+            "response": "events-3",
+            "jsonPointer": "/35",
+            "postId": 26894
+          },
+          {
+            "response": "events-4",
+            "jsonPointer": "/77",
+            "postId": 16297
+          },
+          {
+            "response": "events-5",
+            "jsonPointer": "/0",
+            "postId": 14135
+          }
+        ]
+      }
+    },
+    {
+      "file": "official-identity-edge-terms.json",
+      "sha256": "fdd4e399d227bd4b8fa6b99f4e6bb1a05cba4ef28ce9e01d796f1bfb6118f2a4",
+      "bytes": 1765,
+      "derivation": {
+        "projection": "Selected unchanged referenced taxonomy ID/name/slug fields; origin points to retained official response, no inferred labels."
+      }
+    }
+  ]
+}

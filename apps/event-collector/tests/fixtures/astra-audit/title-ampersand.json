@@ -1,0 +1,118 @@
+{
+  "kind": "exact-original-subtrees-ampersand-not-complete-graph",
+  "ticket": "BLE-161",
+  "failedGraph": {
+    "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793345886859/graph.json",
+    "bytes": 26178,
+    "sha256": "f16338c3751b47fba81e0acfac9e15500f2f199c61dd6a3107aeb69cfd4a600b"
+  },
+  "captureStartedAt": "2026-10-30T07:38:06.859Z",
+  "captureFinishedAt": "2026-10-30T07:38:08.686Z",
+  "originalDetail": {
+    "url": "https://www.astra-berlin.de/events/2026-11-04-brian-fallon---the-painkillers",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/8ed987cfe2ea71f4b5cf864d27c2e8b633685a3b2464a12f78e78654e3dc77b2",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793345886859/380edb19-e06f-4cae-b74d-4a1db8861fca.json",
+    "sha256": "8ed987cfe2ea71f4b5cf864d27c2e8b633685a3b2464a12f78e78654e3dc77b2",
+    "bytes": 23020,
+    "delivery": "live-official-GET",
+    "deliveredAt": "2026-10-30T07:38:08.683Z",
+    "originalCapturedAt": "2026-10-30T07:38:08.676Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793345886859/wire-00001.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/8ed987cfe2ea71f4b5cf864d27c2e8b633685a3b2464a12f78e78654e3dc77b2",
+      "bytes": 23020,
+      "sha256": "8ed987cfe2ea71f4b5cf864d27c2e8b633685a3b2464a12f78e78654e3dc77b2"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793345886859/380edb19-e06f-4cae-b74d-4a1db8861fca.json",
+      "bytes": 571,
+      "sha256": "c2f12a2b932fc75b04c85062b3d27a23741313e0c60b4077223a40ed87dd93ac"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793345886859/wire-00001.json",
+      "bytes": 14078,
+      "sha256": "27576b106729604ca826eb753a77dff074b8c74deb28965b373f55aec9dbfeeb"
+    }
+  },
+  "originalHome": {
+    "url": "https://www.astra-berlin.de/",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "bodyPath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "provenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793345886859/ebf96e60-bea1-42f7-aad2-430c9b78a5c9.json",
+    "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+    "bytes": 82054,
+    "delivery": "verified-saved-original",
+    "deliveredAt": "2026-10-30T07:38:07.068Z",
+    "originalCapturedAt": "2026-10-30T01:40:25.305Z",
+    "originalProvenancePath": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+    "body": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/sha256/f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2",
+      "bytes": 82054,
+      "sha256": "f19e993831d13439699cb809aa46c59a918c8c1f3741da648e1de6fd7c0465a2"
+    },
+    "provenance": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/captures/runs/astra-capture-1793345886859/ebf96e60-bea1-42f7-aad2-430c9b78a5c9.json",
+      "bytes": 475,
+      "sha256": "9e48be6212a991f155318d2cda9b491967b0706549bb404fc55195e53e0de551"
+    },
+    "originalWireMetadata": {
+      "path": "/Users/bmathew/Desktop/repos/was-geht-berlin/.local/event-collector/acceptance/astra-kulturhaus-2026-10-30/astra-capture-1793324424040/wire-00001.json",
+      "bytes": 13840,
+      "sha256": "2846e32b29e29cd047834039c75d60fd6a67fc01bdc0f9ff5b50eec0d3a3272e"
+    }
+  },
+  "card": {
+    "role": "event",
+    "startUTF16": 19808,
+    "endUTF16": 20995,
+    "sha256": "a641edffb02002a46bce248ef7a6819a01970be70d5fb3fe1c2f8c39520a0672",
+    "html": "<article class=\"event event--6  event--preview\" data-realdate=\"2026-11-04 19:00:00 +0100\"><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">04.11.26</div><div class=\"event__date event__date--short\">04.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-04-brian-fallon---the-painkillers\">BRIAN FALLON &amp; THE PAINKILLERS</a></h1><div class=\"event__subtitle\">„Not Bad for New Jersey Tour\"\r<br>+ Special Guest: CHRIS FARREN</div></div></article>"
+  },
+  "fragments": [
+    {
+      "role": "jsonLd",
+      "startUTF16": 9977,
+      "endUTF16": 10463,
+      "sha256": "67faa763f6cc37947631886479bb03147abf827714df9dd57dba5e40c5da2acd",
+      "html": "<script type='application/ld+json'>\n  {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"MusicEvent\",\n    \"name\": \"BRIAN FALLON &amp; THE PAINKILLERS\",\n    \"startDate\" : \"2026-11-04T20:00:00+00:00\",\n    \"url\" : \"https://www.astra-berlin.de/events/2026-11-04-brian-fallon---the-painkillers\",\n    \"location\" : {\n      \"@type\" : \"Place\",\n      \"sameAs\" : \"https://www.astra-berlin.de\",\n      \"name\" : \"Astra Berlin\",\n      \"address\" : \"Revaler Str. 99, 10245 Berlin\"\n    }\n  }\n</script>"
+    },
+    {
+      "role": "show-navigation",
+      "startUTF16": 10464,
+      "endUTF16": 10975,
+      "sha256": "c0889ba24582a79c037dd17cef66c5b086c3b297b87b92731aaa8a75d8b8da07",
+      "html": "<div class=\"show-navigation show-navigation--1\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-02-40-years-of-fuckin--up---movie-screening\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-06-die-verlierer\">Next</a></div></div>"
+    },
+    {
+      "role": "event",
+      "startUTF16": 11130,
+      "endUTF16": 14307,
+      "sha256": "16937bed280522c92469004828e3550ba8c859a2bb88c2f0f3d3ce2d31740667",
+      "html": "<header class=\"event event--1  event--teaser event--header\"><div class=\"event__overlay\"></div><div class=\"animation\"><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div><div class=\"animation__box\"></div></div><div class=\"event__border\"></div><div class=\"event__left-col\"><div class=\"event__day event__day--short\"><div class=\"event__label\">Wed</div><div class=\"event__separator\"></div></div><div class=\"event__day event__day--full\"><div class=\"event__label\">Wednesday</div><div class=\"event__separator\"></div></div><div class=\"event__date event__date--full\">04.11.26</div><div class=\"event__date event__date--short\">04.11.</div><div class=\"event__time event__time--doors\"><div class=\"event__time-label\">Doors</div><div class=\"event__time-value\">19:00</div></div><div class=\"event__time event__time--start\"><div class=\"event__time-label\">Start</div><div class=\"event__time-value\">20:00</div></div></div><div class=\"event__middle-col\"><div class=\"event__kind\"><div class=\"event__label\">Concert</div><div class=\"event__separator\"></div></div><h1 class=\"event__title\"><a class=\"event__title-link\" href=\"/events/2026-11-04-brian-fallon---the-painkillers\">BRIAN FALLON &amp; THE PAINKILLERS</a></h1><div class=\"event__subtitle\">„Not Bad for New Jersey Tour\"\r<br>+ Special Guest: CHRIS FARREN</div></div><div class=\"event__right-col\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13118/medium_image.png\" alt=\"Medium image\" /><div class=\"image__overlay\"></div></div></div><div class=\"share\"><div class=\"share__label\">Share</div><a class=\"share__link\" target=\"_blank\" href=\"https://www.facebook.com/sharer.php?u=https://www.astra-berlin.de/events/2026-11-04-brian-fallon---the-painkillers\"><svg class=\"share__icon share__icon--facebook\" preserveAspectRatio=\"xMinYMax slice\" viewBox=\"0 0 30 36\"><use xlink:href=\"#facebook\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"https://plus.google.com/share?url=https://www.astra-berlin.de/events/2026-11-04-brian-fallon---the-painkillers\"><svg class=\"share__icon share__icon--google_plus\"><use xlink:href=\"#google_plus\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"mailto:?subject=BRIAN FALLON &amp; THE PAINKILLERS&amp;body=https://www.astra-berlin.de/events/2026-11-04-brian-fallon---the-painkillers\"><svg class=\"share__icon share__icon--mail\"><use xlink:href=\"#mail\"></use></svg></a><a class=\"share__link\" target=\"_blank\" href=\"whatsapp://send?text=BRIAN FALLON &amp; THE PAINKILLERS https://www.astra-berlin.de/events/2026-11-04-brian-fallon---the-painkillers\"><svg class=\"share__icon share__icon--whatsapp\"><use xlink:href=\"#whats_app\"></use></svg></a></div></header>"
+    },
+    {
+      "role": "detail__description",
+      "startUTF16": 14603,
+      "endUTF16": 14894,
+      "sha256": "92ae6ebb62f7774d0c74155713efeeb535b5d46e6782d4067243b61f92f1c5fb",
+      "html": "<div class=\"detail__description detail__description--no-description\"><div class=\"image\"><img class=\"image__src\" src=\"https://kulturhaeuser-production.s3.eu-central-1.amazonaws.com/uploads/event/image/13118/medium_image.png\" alt=\"Medium image\" /><div class=\"image__overlay\"></div></div></div>"
+    },
+    {
+      "role": "gig__description",
+      "startUTF16": 15806,
+      "endUTF16": 18500,
+      "sha256": "6091f35895d0a9fd7f75d216f97a1f3fc8a6f4887c9cbb3cc3a20cf5fa9e0cd5",
+      "html": "<div class=\"gig__description fitvids\"><p>Manche Musiker*innen altern in Würde, indem sie leiser werden. Sie wählen den Rückzug ins Akustische, drosseln das Tempo und blicken altersweise auf das eigene Werk. Und dann gibt es Brian Fallon. Der Frontmann der PunkrockInstitution The Gaslight Anthem macht auf seinem fünften Soloalbum „Not Bad for New Jersey“ genau das Gegenteil: Er dreht die Verstärker auf. Fallon feiert die Rückkehr zur ungestümen Romantik jener Rocksongs, die ihn als Jugendlichen prägten. Es ist eine Hommage an die Unvernunft sowie an Figuren, die zu viel riskieren und bedingungslos lieben. Musikalisch schlägt sich das in einer rasanten Mischung aus PowerPop und Heartland-Rock nieder. Produziert von Butch Walker und größtenteils live in der Nähe von Nashville eingespielt, verweigert sich die Platte jeder zynischen Abgeklärtheit. Stattdessen regiert die pure, raue Energie, unterstützt von hochkarätigen Gästen wie Brandon Flowers (The Killers) oder Def-Leppard-Gitarrist Phil Collen. Diese kompromisslose Leidenschaft entfaltet ihre wahre Kraft dort, wo Fallons Musik seit jeher zu Hause ist: auf der Bühne. Live-Konzerte sind für den Songwriter aus New Jersey keine bloße Pflichtübung, sondern das eigentliche Zentrum seines Schaffens. Wenn Fallon mit seiner Reibeisenstimme vor das Publikum tritt, überträgt sich die Dynamik der LiveAufnahmen direkt in den Saal. Seine Tourneen leben von diesem kollektiven Moment des Ausbrechens, in dem die Grenze zwischen Band und Publikum verschwindet. Es geht um das gemeinsame Erleben von Songs, die vom Scheitern und Wiederaufstehen erzählen, Hymnen für die Außenseiter*innen, die trotz aller Rückschläge weitermachen. Auf der Bühne wird diese geteilte Melancholie zu einer feierlichen Euphorie. Das Album reflektiert diese Live-Energie perfekt. Der wuchtige Titelsong blickt fast ungläubig auf das eigene Überleben zurück, während das mit Brandon Flowers geschriebene „Love at the End of the World“ ganz ohne Refrain auskommt und eine hypnotische Dringlichkeit entwickelt. Selbst ein rasanter Punk-Song über den Ramones-Bassisten Dee Dee Ramone fügt sich nahtlos in das Bild eines Künstlers, der lieber mit Vollgas scheitert, als auf Nummer sicher zu gehen. Fallon sucht in seinen Texten bewusst die Geschichten derer, die am Ende nicht triumphieren, aber es mit einer brennenden Leidenschaft versucht haben. Wer diese ungezähmte Hingabe selbst erleben möchte, muss nicht mehr lange warten. Im Herbst 2026 kommt Brian Fallon für vier exklusive Konzerte nach Deutschland.<br><br></p><p><iframe width=\"500\" height=\"281\" src=\"//www.youtube.com/embed/1uyTONAlPm8\" frameborder=\"0\" allowfullscreen=\"\"></iframe></p><p><br></p></div>"
+    },
+    {
+      "role": "show-navigation",
+      "startUTF16": 18890,
+      "endUTF16": 19401,
+      "sha256": "c0889ba24582a79c037dd17cef66c5b086c3b297b87b92731aaa8a75d8b8da07",
+      "html": "<div class=\"show-navigation show-navigation--1\"><div class=\"show-navigation__item show-navigation__item--previous\"><a class=\"show-navigation__link\" href=\"/events/2026-11-02-40-years-of-fuckin--up---movie-screening\">Previous</a></div><div class=\"show-navigation__item show-navigation__item--overview\"><a class=\"show-navigation__link\" href=\"/\">All</a></div><div class=\"show-navigation__item show-navigation__item--next\"><a class=\"show-navigation__link\" href=\"/events/2026-11-06-die-verlierer\">Next</a></div></div>"
+    }
+  ]
+}

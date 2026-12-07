@@ -1,0 +1,10 @@
+# These exact official-source excerpts intentionally retain original whitespace.
+apps/event-collector/tests/fixtures/heimathafen-audit/florence-detail-excerpt.html -whitespace
+apps/event-collector/tests/fixtures/heimathafen-audit/liberty-detail-excerpt.html -whitespace
+apps/event-collector/tests/fixtures/heimathafen-audit/whole-house-detail-excerpt.html -whitespace
+
+# BLE-330: offline replay reads exact bytes copied from the historical corpus.
+apps/event-collector/tests/fixtures/historical-benchmark/** -text -whitespace
+
+# Pinned third-party tool distribution: retain upstream bytes, including CRLF.
+.agents/skills/impeccable/** linguist-vendored -whitespace

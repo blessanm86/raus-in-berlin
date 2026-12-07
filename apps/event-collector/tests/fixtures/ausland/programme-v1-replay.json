@@ -1,0 +1,1984 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">5106,5053,5089,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/caroline-cecilia-tallone-ju-raym-chiseling-clouds\"><h2>Listing headline</h2></a></section><section class=\"event grid-item listitem\"><div class=\"gallery\"><a itemprop=\"url\" href=\"/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug\"></a></div><a itemprop=\"url\" href=\"/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug\"><h2>Listing headline</h2></a></section></div></div></body></html>",
+          "captureHash": "3c217cd8775b104eb2c1d4509a8bd5c68d4a0f3a20aecf87d3fa836f1fe05aec",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4698,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div><!-- training --></body></html>",
+          "captureHash": "8ddd73bd2e33319000d7dd80150f1d3dd04f9edc57b74a79289ef8031a5e6254",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Wednesday, 09 December, 2026 - 20:00</p><h2>Caroline Cecilia Tallone + Ju Ray&#x27;m // Chiseling Clouds</h2><p><br>Open : 20:00&nbsp;<br>Start : 20:30</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/caroline-cecilia-tallone-ju-raym-chiseling-clouds</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5106</span></body></html>",
+          "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Saturday, 12 December, 2026 - 10:00</p><h2>Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return</h2><p><strong>A Two-Day Workshop: 12 &amp; 13 December 2026</strong></p><p>10:00 am – 3:30 pm each day, including a break</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5053</span></body></html>",
+          "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 23 April, 2027 - 10:11</p><h2>Contriva / Chessie</h2><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/contriva-chessie-3</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5089</span></body></html>",
+          "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-training",
+      "startedAt": "2026-12-06T19:16:00.000Z",
+      "finishedAt": "2026-12-06T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ausland-programme",
+          "runId": "run:ausland-training",
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+          "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+          "locator": "#currentevent=5089",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 5,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+              "locator": "#currentevent=5089",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-training",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+                  "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+                  "locator": "#currentevent=5106;date=2026-12-09",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-training",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+                  "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+                  "locator": "#currentevent=5053;date=2026-12-12",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-training",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+                  "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+                  "locator": "#currentevent=5053;date=2026-12-13",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-training",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+                  "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+                  "locator": "#currentevent=5089;date=2027-04-23",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:84cfdbbcc6c51738c38e7bdfe90d579a65003504e6a307fae7220a784028dc7d",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5053-2026-12-12",
+            "nativePerformanceId": "5053-2026-12-12",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "10:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-12T09:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-12",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-12T14:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "Saturday, 12 December, 2026 - 10:00"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-12",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0ee7abffffe6aebfef6a54016add0d0c41aaf1b16c1d228cc27dbbfa16179ab7",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:ef49dbcf59add8d6a8e73eeace9c3eee3931260a04a6b92685ebd5af4b18d9e0",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5053-2026-12-13",
+            "nativePerformanceId": "5053-2026-12-13",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-13",
+                "localTime": "10:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-13T09:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-13",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-13T14:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "A Two-Day Workshop: 12 & 13 December 2026"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-13",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "297a9648b041e2af38b9477ea9dba8f2d6e4e663f6f59d9986bb752313eb086a",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a7e8869f639ba7892e1629e21471e2c1ce49e244f2ec2cd9a20482cb7b79c41f",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5089-2027-04-23",
+            "nativePerformanceId": "5089-2027-04-23",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/contriva-chessie-3",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Contriva / Chessie",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-23",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Friday, 23 April, 2027 - 10:11"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+              "locator": "#currentevent=5089;date=2027-04-23",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e63881e0b697fa596165672f5b6ce44d958bb3e954228eff14e3db0d8e2e0dc4",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a37d189067e21d4dfc604dc3c00e24ba7d6cffbbfe3e758f34e8c13073518c70",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5106-2026-12-09",
+            "nativePerformanceId": "5106-2026-12-09",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/caroline-cecilia-tallone-ju-raym-chiseling-clouds",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Caroline Cecilia Tallone + Ju Ray'm // Chiseling Clouds",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T19:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Start : 20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Open : 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Wednesday, 09 December, 2026 - 20:00"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+              "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+              "locator": "#currentevent=5106;date=2026-12-09",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6c6c3ad5888d9cad93d4e64dc32cd0f6acb14bd91c909d44c8bacd4792dfa565",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+              "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+              "locator": "#currentevent=5106;date=2026-12-09",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-12",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-13",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-training",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+              "locator": "#currentevent=5089;date=2027-04-23",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-10",
+        "to": "2026-12-11"
+      },
+      "referenceTime": "2026-12-06T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4867,4802,</span><section class=\"event grid-item listitem\"><div class=\"gallery\"><a itemprop=\"url\" href=\"/event/wonderska-jopa-jotakin\"></a></div><a itemprop=\"url\" href=\"/event/wonderska-jopa-jotakin\"><h2>Listing headline</h2></a></section><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/merve-salgar-zeynep-ayse-hatipoglu-elif-guelin-soguksu\"><h2>Listing headline</h2></a></section></div></div></body></html>",
+          "captureHash": "4da7b52382775243991ca90f48947d4948eec344664af5a7c00d58ac4d028236",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4698,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div><!-- held-out --></body></html>",
+          "captureHash": "e174d3af7cbc85eeb633bcff5f42817f62e3e9f60d0250b3b5bb5960445f0002",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4867",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 11 December, 2026 - 20:00</p><h2>Merve Salgar + Zeynep Ayşe Hatipoğlu // Elif Gülin Soğuksu</h2><p>Cancelled: artist illness<br>Start 20:30</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/merve-salgar-zeynep-ayse-hatipoglu-elif-guelin-soguksu</span></div></div></article><span class=\"invisible\" id=\"currentevent\">4867</span></body></html>",
+          "captureHash": "57c733f84017b0a6a33aa78ca06169ecd65ceb610c2de9a9fb57494e9e23de54",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4802",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Thursday, 10 December, 2026 - 19:00</p><h2>Wonderska || Jopa Jotakin</h2><p>doors 19:30m, music/content 20h</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/wonderska-jopa-jotakin</span></div></div></article><span class=\"invisible\" id=\"currentevent\">4802</span></body></html>",
+          "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-held-out",
+      "startedAt": "2026-12-06T19:16:00.000Z",
+      "finishedAt": "2026-12-06T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-10",
+        "to": "2026-12-11"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ausland-programme",
+          "runId": "run:ausland-held-out",
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4802",
+          "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+          "locator": "#currentevent=4802",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-10",
+            "to": "2026-12-11"
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-held-out",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4802",
+              "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+              "locator": "#currentevent=4802",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4867",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4802"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-held-out",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4867",
+                  "captureHash": "57c733f84017b0a6a33aa78ca06169ecd65ceb610c2de9a9fb57494e9e23de54",
+                  "locator": "#currentevent=4867;date=2026-12-11",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-held-out",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4802",
+                  "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+                  "locator": "#currentevent=4802;date=2026-12-10",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:70c457056ad250c861245d21664ed0782d15f63fb7dca348593967fe505cb902",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:4802-2026-12-10",
+            "nativePerformanceId": "4802-2026-12-10",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/wonderska-jopa-jotakin",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Wonderska || Jopa Jotakin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "doors 19:30m, music/content 20h",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-10",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-10T18:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "doors 19:30m, music/content 20h",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Thursday, 10 December, 2026 - 19:00"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-held-out",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4802",
+              "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+              "locator": "#currentevent=4802;date=2026-12-10",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1f2fcb2c520f0e15c6d995181818edbd3478cc24ba14b80f2845e44e4d2deae1",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d9d02ddd7bda9f1d1c0622f16206fc138a53b01f7160eb5f9149ae2db41cd217",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:4867-2026-12-11",
+            "nativePerformanceId": "4867-2026-12-11",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/merve-salgar-zeynep-ayse-hatipoglu-elif-guelin-soguksu",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Merve Salgar + Zeynep Ayşe Hatipoğlu // Elif Gülin Soğuksu",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-11T19:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Start 20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Friday, 11 December, 2026 - 20:00"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Cancelled: artist illness",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:ausland-programme",
+                    "runId": "run:ausland-held-out",
+                    "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4867",
+                    "captureHash": "57c733f84017b0a6a33aa78ca06169ecd65ceb610c2de9a9fb57494e9e23de54",
+                    "locator": "#currentevent=4867;date=2026-12-11",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-held-out",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4867",
+              "captureHash": "57c733f84017b0a6a33aa78ca06169ecd65ceb610c2de9a9fb57494e9e23de54",
+              "locator": "#currentevent=4867;date=2026-12-11",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8e761c4397b4c4ff27bd33964c29541a8e36bdd041c1268633b21b13245740e1",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-held-out",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4867",
+              "captureHash": "57c733f84017b0a6a33aa78ca06169ecd65ceb610c2de9a9fb57494e9e23de54",
+              "locator": "#currentevent=4867;date=2026-12-11",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-held-out",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4802",
+              "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+              "locator": "#currentevent=4802;date=2026-12-10",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">5106,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/caroline-cecilia-tallone-ju-raym-chiseling-clouds\"><h2>Listing headline</h2></a></section></div></div><link rel=\"next\" href=\"?page=2\"></body></html>",
+          "captureHash": "5eea858781ee3a6fb9e30e729f26ca3fb0ffffeb778d77fb4f3a67bb766609cf",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-changed-layout",
+      "startedAt": "2026-12-06T19:16:00.000Z",
+      "finishedAt": "2026-12-06T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "ausland-unresolved-continuation",
+              "message": "ausland-unresolved-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-changed-layout",
+                  "url": "https://ausland.berlin/program/all?no_cache=1",
+                  "captureHash": "5eea858781ee3a6fb9e30e729f26ca3fb0ffffeb778d77fb4f3a67bb766609cf",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "ausland-unresolved-continuation",
+          "message": "ausland-unresolved-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-changed-layout",
+              "url": "https://ausland.berlin/program/all?no_cache=1",
+              "captureHash": "5eea858781ee3a6fb9e30e729f26ca3fb0ffffeb778d77fb4f3a67bb766609cf",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4629,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/vinyl-hours-record-club\"><h2>Listing headline</h2></a></section></div></div></body></html>",
+          "captureHash": "6142d1d8c11589cb4b02ed1f1c5da52cb2ac6c191ca91dce830b35ff473a67e9",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4698,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div><!-- previous-good --></body></html>",
+          "captureHash": "7b6c3db2dd939b3f4a962b3c72b5d6a789521e2f2837ff416b2dd9ef1c3b372c",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4629",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Sunday, 06 December, 2026 - 15:00</p><h2>Vinyl Hou(r)s Record Club #06 with Christian Kesten</h2><p><strong>We start at 15:00 and end 19:00</strong><br>This is not a live concert</p><p>Location: ausland<br>Lychener Straße 60</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/vinyl-hours-record-club</span></div></div></article><span class=\"invisible\" id=\"currentevent\">4629</span></body></html>",
+          "captureHash": "f1436069a7145422c51fe3097888c589962030f740383b671319eeb7cc95cf64",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-previous-good",
+      "startedAt": "2026-12-06T19:16:00.000Z",
+      "finishedAt": "2026-12-06T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ausland-programme",
+          "runId": "run:ausland-previous-good",
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4629",
+          "captureHash": "f1436069a7145422c51fe3097888c589962030f740383b671319eeb7cc95cf64",
+          "locator": "#currentevent=4629",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-previous-good",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4629",
+              "captureHash": "f1436069a7145422c51fe3097888c589962030f740383b671319eeb7cc95cf64",
+              "locator": "#currentevent=4629",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4629"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:683be5ff24d67b0bc7c92aed556b695c72a25a89c5e9c27f4ba11fbb7529f495",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:4629-2026-12-06",
+            "nativePerformanceId": "4629-2026-12-06",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/vinyl-hours-record-club",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Vinyl Hou(r)s Record Club #06 with Christian Kesten",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-06",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-06T14:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "We start at 15:00 and end 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-06",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-06T18:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "We start at 15:00 and end 19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "Sunday, 06 December, 2026 - 15:00"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-previous-good",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=4629",
+              "captureHash": "f1436069a7145422c51fe3097888c589962030f740383b671319eeb7cc95cf64",
+              "locator": "#currentevent=4629;date=2026-12-06",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "82013dcda95f5dddd60b5df7e7655267e377c0926a476ba7f340e2a94e18426b",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "outside-bounds",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-outside-bounds",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-24",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">5089,</span></div></div></body></html>",
+          "captureHash": "859518c2e916a185d19485b8cb4ab947c63a3ace18a2e2f42d67ce152ddb9e3f",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4698,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div><!-- outside-bounds --></body></html>",
+          "captureHash": "9a8a29a003b553fb5b747a3d6d551c43e32a5dac26e4675e4a1e8cf76db77d76",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 23 April, 2027 - 10:11</p><h2>Contriva / Chessie</h2><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/contriva-chessie-3</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5089</span></body></html>",
+          "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-outside-bounds",
+      "startedAt": "2026-12-06T19:16:00.000Z",
+      "finishedAt": "2026-12-06T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-04-24",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ausland-programme",
+          "runId": "run:ausland-outside-bounds",
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+          "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+          "locator": "#currentevent=5089",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-04-24",
+            "to": null
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-outside-bounds",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+              "locator": "#currentevent=5089",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-outside-bounds",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+              "locator": "#currentevent=5089",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "wrong-article",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-wrong-article",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "referenceTime": "2026-12-06T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">5106,5089,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/caroline-cecilia-tallone-ju-raym-chiseling-clouds\"><h2>Listing headline</h2></a></section></div></div></body></html>",
+          "captureHash": "bfd3ca09e3a1525c8d493446f1cca5d225450bcac27af94af3076f6fe0fec5b2",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4698,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div><!-- wrong-article --></body></html>",
+          "captureHash": "b059286185ab8c53b1a55cbae7b925cd3b013356c18b3c6118ca4c71b73e16c1",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Wednesday, 09 December, 2026 - 20:00</p><h2>Caroline Cecilia Tallone + Ju Ray&#x27;m // Chiseling Clouds</h2><p><br>Open : 20:00&nbsp;<br>Start : 20:30</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/caroline-cecilia-tallone-ju-raym-chiseling-clouds</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5106</span></body></html>",
+          "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Thursday, 10 December, 2026 - 19:00</p><h2>Wonderska || Jopa Jotakin</h2><p>doors 19:30m, music/content 20h</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/wonderska-jopa-jotakin</span></div></div></article><span class=\"invisible\" id=\"currentevent\">4802</span></body></html>",
+          "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-wrong-article",
+      "startedAt": "2026-12-06T19:16:00.000Z",
+      "finishedAt": "2026-12-06T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": null
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "ausland-article-id",
+              "message": "ausland-article-id",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-wrong-article",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+                  "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-wrong-article",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+                  "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+                  "locator": "#currentevent=5106;date=2026-12-09",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a37d189067e21d4dfc604dc3c00e24ba7d6cffbbfe3e758f34e8c13073518c70",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5106-2026-12-09",
+            "nativePerformanceId": "5106-2026-12-09",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/caroline-cecilia-tallone-ju-raym-chiseling-clouds",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Caroline Cecilia Tallone + Ju Ray'm // Chiseling Clouds",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T19:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Start : 20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Open : 20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Wednesday, 09 December, 2026 - 20:00"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-wrong-article",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+              "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+              "locator": "#currentevent=5106;date=2026-12-09",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6c6c3ad5888d9cad93d4e64dc32cd0f6acb14bd91c909d44c8bacd4792dfa565",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-wrong-article"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "ausland-article-id",
+          "message": "ausland-article-id",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-wrong-article",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "85450d362263d0e1415d632f85ab62f8df11dda919d6a504d34932a0dca985b5",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-wrong-article",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5106",
+              "captureHash": "5e215785f77df6d6896f8909ddd6b0188abffb778485bced97dfbe28ce6e2ccc",
+              "locator": "#currentevent=5106;date=2026-12-09",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "second-day-only",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-second-day-only",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-13",
+        "to": "2026-12-13"
+      },
+      "referenceTime": "2026-12-06T19:16:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">5053,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug\"><h2>Listing headline</h2></a></section></div></div></body></html>",
+          "captureHash": "1828fe226e87bf420cbf55585be145a1619a1d1d59cabb0f2dcf9ca39ed79d02",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4698,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div><!-- second-day-only --></body></html>",
+          "captureHash": "4b34ce1f97d26c567f67cb8d857820112e5e8d7f8868c585cb50de14c9e8967e",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Saturday, 12 December, 2026 - 10:00</p><h2>Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return</h2><p><strong>A Two-Day Workshop: 12 &amp; 13 December 2026</strong></p><p>10:00 am – 3:30 pm each day, including a break</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5053</span></body></html>",
+          "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-06T19:16:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-second-day-only",
+      "startedAt": "2026-12-06T19:16:00.000Z",
+      "finishedAt": "2026-12-06T19:16:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-13",
+        "to": "2026-12-13"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ausland-programme",
+          "runId": "run:ausland-second-day-only",
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+          "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+          "locator": "#currentevent=5053",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-13",
+            "to": "2026-12-13"
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-second-day-only",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-second-day-only",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+                  "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+                  "locator": "#currentevent=5053;date=2026-12-13",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:ef49dbcf59add8d6a8e73eeace9c3eee3931260a04a6b92685ebd5af4b18d9e0",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5053-2026-12-13",
+            "nativePerformanceId": "5053-2026-12-13",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-13",
+                "localTime": "10:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-13T09:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-13",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-13T14:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "A Two-Day Workshop: 12 & 13 December 2026"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-second-day-only",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-13",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "297a9648b041e2af38b9477ea9dba8f2d6e4e663f6f59d9986bb752313eb086a",
+          "firstSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastSeenAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedAt": "2026-12-06T19:16:00.000Z",
+          "lastConfirmedRunId": "run:ausland-second-day-only"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-second-day-only",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5053",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-13",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "archive-carryover",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-archive-carryover",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-13",
+        "to": null
+      },
+      "referenceTime": "2026-12-12T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">5089,</span></div></div></body></html>",
+          "captureHash": "859518c2e916a185d19485b8cb4ab947c63a3ace18a2e2f42d67ce152ddb9e3f",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-12T23:30:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">5053,4698,</span><section class=\"event grid-item listitem\"><div class=\"gallery\"><a itemprop=\"url\" href=\"/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug\"></a></div><a itemprop=\"url\" href=\"/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug\"><p class=\"date\">Saturday, 12 December, 2026 - 10:00</p><h2>Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return</h2></a></section><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div></body></html>",
+          "captureHash": "4e7c23f144991729afd1e2e40be34b23e733cc974089dc618fb75d03ddc4fe7e",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-12T23:30:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 23 April, 2027 - 10:11</p><h2>Contriva / Chessie</h2><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/contriva-chessie-3</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5089</span></body></html>",
+          "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-12T23:30:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Saturday, 12 December, 2026 - 10:00</p><h2>Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return</h2><p><strong>A Two-Day Workshop: 12 &amp; 13 December 2026</strong></p><p>10:00 am – 3:30 pm each day, including a break</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug</span></div></div></article><span class=\"invisible\" id=\"currentevent\">5053</span></body></html>",
+          "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-12T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-archive-carryover",
+      "startedAt": "2026-12-12T23:30:00.000Z",
+      "finishedAt": "2026-12-12T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-13",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ausland-programme",
+          "runId": "run:ausland-archive-carryover",
+          "url": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug?no_cache=1",
+          "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+          "locator": "#currentevent=5053",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-13",
+            "to": null
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-archive-carryover",
+              "url": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug?no_cache=1",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+            "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug?no_cache=1"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-archive-carryover",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+                  "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+                  "locator": "#currentevent=5089;date=2027-04-23",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-archive-carryover",
+                  "url": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug?no_cache=1",
+                  "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+                  "locator": "#currentevent=5053;date=2026-12-13",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:ef49dbcf59add8d6a8e73eeace9c3eee3931260a04a6b92685ebd5af4b18d9e0",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5053-2026-12-13",
+            "nativePerformanceId": "5053-2026-12-13",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Workshop: Visual Sign – Kultur ohne Worte begehen: Nonverbale Kommunikation als künstlerisches Werkzeug | all the rivers return",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-13",
+                "localTime": "10:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-13T09:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-13",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-13T14:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "10:00 am – 3:30 pm each day, including a break",
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "A Two-Day Workshop: 12 & 13 December 2026"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-archive-carryover",
+              "url": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug?no_cache=1",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-13",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "297a9648b041e2af38b9477ea9dba8f2d6e4e663f6f59d9986bb752313eb086a",
+          "firstSeenAt": "2026-12-12T23:30:00.000Z",
+          "lastSeenAt": "2026-12-12T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-12T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ausland-archive-carryover"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a7e8869f639ba7892e1629e21471e2c1ce49e244f2ec2cd9a20482cb7b79c41f",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:5089-2027-04-23",
+            "nativePerformanceId": "5089-2027-04-23",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/contriva-chessie-3",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Contriva / Chessie",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-23",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Friday, 23 April, 2027 - 10:11"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-archive-carryover",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+              "locator": "#currentevent=5089;date=2027-04-23",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e63881e0b697fa596165672f5b6ce44d958bb3e954228eff14e3db0d8e2e0dc4",
+          "firstSeenAt": "2026-12-12T23:30:00.000Z",
+          "lastSeenAt": "2026-12-12T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-12T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ausland-archive-carryover"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-archive-carryover",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=5089",
+              "captureHash": "e7814e70d58eeb94cf1c5fd56be603739d45edce5adc8e3a41f7ec22272d4d16",
+              "locator": "#currentevent=5089;date=2027-04-23",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-archive-carryover",
+              "url": "https://ausland.berlin/event/workshop-visual-sign-kultur-ohne-worte-begehen-nonverbale-kommunikation-als-kuenstlerisches-werkzeug?no_cache=1",
+              "captureHash": "e42aa8c1439ebcda30a7bfbe79ff4301b3876a47ebdcc816aebf380692e3cad2",
+              "locator": "#currentevent=5053;date=2026-12-13",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

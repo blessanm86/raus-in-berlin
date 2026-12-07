@@ -1,0 +1,497 @@
+name: Web checks and deployment
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_call:
+    inputs:
+      data-only:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CI: 'true'
+  NX_DAEMON: 'false'
+  NX_NO_CLOUD: 'true'
+  VERCEL_TELEMETRY_DISABLED: '1'
+  RELEASE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+  WEB_DEPLOY_TARGET: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'production' || 'preview' }}
+
+jobs:
+  # PRs and main pushes select by path; regular dispatches run full validation.
+  changes:
+    name: Select validation lanes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # actions: read lets a main push find a passing PR run of the identical tree (BLE-357).
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      browser: ${{ steps.select.outputs.browser }}
+      node: ${{ steps.select.outputs.node == 'true' || (steps.admission.outputs.replays != '' && steps.admission.outputs.replays != '[]') }}
+      tooling: ${{ steps.select.outputs.tooling }}
+      release: ${{ steps.select.outputs.release }}
+      venue_replays: ${{ steps.admission.outputs.replays }}
+    steps:
+      # Validate using accepted policy before any candidate code executes. Keep
+      # the BLE-358 sparse checkout out of the credential-bearing deploy job.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: github.event_name != 'pull_request' || github.event.pull_request.base.ref == 'main'
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before || 'main' }}
+          path: trusted-policy
+          sparse-checkout: /scripts/model-policy/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        if: github.event_name != 'pull_request' || github.event.pull_request.base.ref == 'main'
+        with:
+          node-version: '26.13.1'
+      # The completion handler binds replay selection to this admission base via the jobs API.
+      - name: Enforce trusted venue admission (${{ github.event.pull_request.base.sha || github.event.before || 'main' }})
+        id: admission
+        if: github.event_name != 'pull_request' || github.event.pull_request.base.ref == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(node trusted-policy/scripts/model-policy/check.mjs --deploy)
+          replays=$(jq -c '.replayTests // []' <<< "$result")
+          echo "$result"
+          echo "replays=$replays" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan new commits for secrets
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          SCAN_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          [[ "$SCAN_BASE" =~ ^[0-9a-f]{40}$ && "$RELEASE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$SCAN_BASE^{commit}"
+          [[ "$(git rev-parse HEAD)" == "$RELEASE_SHA" ]]
+          scan=$(mktemp -d)
+          trap 'rm -rf -- "$scan"' EXIT
+          curl --fail --silent --show-error --location --retry 2 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            -o "$scan/gitleaks.tar.gz"
+          printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb "$scan/gitleaks.tar.gz" |
+            sha256sum --check --strict
+          tar -xzf "$scan/gitleaks.tar.gz" -C "$scan" gitleaks
+          # Apply only the accepted base's exceptions; the candidate cannot self-allowlist.
+          if [[ -n "$(git ls-tree "$SCAN_BASE" -- .gitleaks.toml)" ]]; then
+            git show "$SCAN_BASE:.gitleaks.toml" > "$scan/config.toml"
+          else
+            printf '[extend]\nuseDefault = true\n' > "$scan/config.toml"
+          fi
+          touch "$scan/.gitleaksignore"
+          if ! "$scan/gitleaks" git --redact=100 --ignore-gitleaks-allow \
+            --config "$scan/config.toml" --gitleaks-ignore-path "$scan/.gitleaksignore" \
+            --log-opts="--text --no-textconv --diff-merges=first-parent $SCAN_BASE..$RELEASE_SHA" . >/dev/null 2>&1; then
+            echo '::error::Gitleaks found a potential secret or could not complete. Re-run privately with redaction; do not post findings.'
+            exit 1
+          fi
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - name: Install pinned workspace tools
+        run: npm install --global pnpm@12.23.0
+      - name: Frozen dependency install
+        run: pnpm install --frozen-lockfile
+      - name: Check repository formatting
+        run: pnpm format:check
+      - name: Test venue admission and CI credential boundaries offline
+        run: node --test scripts/model-policy/check.test.mjs scripts/model-policy/admission.test.mjs scripts/ci/infisical.test.mjs
+      - name: Select lanes from changed paths and Nx affected projects
+        id: select
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ env.RELEASE_SHA }}
+          GH_TOKEN: ${{ github.token }}
+          DATA_ONLY: ${{ inputs.data-only }}
+        run: node scripts/ci/select-lanes.mjs
+
+  browser:
+    name: Browser checks
+    needs: changes
+    if: needs.changes.outputs.browser == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Official Microsoft image; package/browser versions are checked before testing.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27
+      options: --init --ipc=host
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - name: Trust this exact container checkout for Git metadata
+        run: git config --global --add safe.directory "$(pwd -P)"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - name: Install pinned workspace tools
+        run: npm install --global pnpm@12.23.0
+      - name: Frozen dependency install
+        run: pnpm install --frozen-lockfile
+      - name: Verify pinned tools and preinstalled Chromium
+        timeout-minutes: 1
+        run: |
+          test "$(node --version)" = "v$(node -p 'require("./package.json").engines.node')"
+          test "$(pnpm --version)" = "$(node -p 'require("./package.json").engines.pnpm')"
+          node apps/web/scripts/verify-ci-browser.mjs
+      - name: Typecheck web
+        run: pnpm exec nx run @raus-in-berlin/web:typecheck --skip-nx-cache
+      - name: Build, verify HTML and run web unit checks
+        run: pnpm exec nx run @raus-in-berlin/web:test:unit --skip-nx-cache
+      - name: Run production browser journeys
+        run: pnpm exec nx run @raus-in-berlin/web:test:browser --excludeTaskDependencies --skip-nx-cache
+      - name: Run full Storybook accessibility matrix
+        run: pnpm exec nx run @raus-in-berlin/web:test:a11y --skip-nx-cache
+      - name: Validate deployment packaging
+        run: node --test scripts/prepare-vercel-output.test.mjs scripts/ci/public-release.test.mjs scripts/collection/weekly-collection.test.mjs
+      - name: Prepare public-only static deployment
+        if: env.WEB_DEPLOY_TARGET == 'preview'
+        run: |
+          node apps/web/scripts/prepare-hosting.mjs
+          node scripts/prepare-vercel-output.mjs "$RUNNER_TEMP/raus-vercel"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: env.WEB_DEPLOY_TARGET == 'preview'
+        with: &static-artifact
+          name: static-deployment
+          path: ${{ runner.temp }}/raus-vercel
+          include-hidden-files: true
+          retention-days: 3
+          if-no-files-found: error
+
+  release:
+    name: Build production release artifact
+    needs: [changes, browser, node]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      needs.changes.result == 'success' && needs.changes.outputs.release == 'true' &&
+      (needs.browser.result == 'success' || needs.browser.result == 'skipped' && needs.changes.outputs.browser != 'true') &&
+      (needs.node.result == 'success' || needs.node.result == 'skipped' && needs.changes.outputs.node != 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - name: Install pinned workspace tools
+        run: npm install --global pnpm@12.23.0
+      - name: Frozen dependency install
+        run: pnpm install --frozen-lockfile
+      - name: Build the public data schema
+        run: pnpm exec nx run @raus-in-berlin/events:build --skip-nx-cache
+      - name: Read the production Blob token
+        id: blob
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/blob
+          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
+      - name: Fetch and validate the current production Blob snapshot
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
+        run: node scripts/collection/blob-publication.mjs stage "$RUNNER_TEMP/public-blob-snapshot"
+      - name: Build and verify the Blob-backed production artifact
+        working-directory: apps/web
+        env:
+          PUBLIC_SNAPSHOT_DIR: ${{ runner.temp }}/public-blob-snapshot
+        run: |
+          pnpm run build
+          node scripts/verify-build.mjs
+      - name: Prepare production deployment
+        run: |
+          node apps/web/scripts/prepare-hosting.mjs
+          node scripts/prepare-vercel-output.mjs "$RUNNER_TEMP/raus-vercel"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: *static-artifact
+
+  node:
+    name: Node checks
+    needs: changes
+    if: needs.changes.outputs.node == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - name: Install pinned workspace tools
+        run: npm install --global pnpm@12.23.0
+      - name: Frozen dependency install
+        run: pnpm install --frozen-lockfile
+      - name: Verify pinned tools
+        run: |
+          test "$(node --version)" = "v$(node -p 'require("./package.json").engines.node')"
+          test "$(pnpm --version)" = "$(node -p 'require("./package.json").engines.pnpm')"
+      - name: Validate workflow sparse checkout imports offline
+        run: node --experimental-vm-modules --disable-warning=ExperimentalWarning --test scripts/ci/sparse-checkout.test.mjs
+      - name: Typecheck collector and events
+        run: pnpm exec nx run-many -t typecheck -p @raus-in-berlin/event-collector @raus-in-berlin/events --skip-nx-cache
+      - name: Validate private checkpoint recovery offline
+        run: node --test scripts/checkpoints/operator-revision.test.mjs scripts/checkpoints/workflow-receipts.test.mjs scripts/checkpoints/store.test.mjs scripts/checkpoints/objects.test.mjs scripts/checkpoints/object-evidence.test.mjs scripts/checkpoints/object-gc.test.mjs
+      - name: Build collector
+        run: pnpm exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
+      - name: Qualify generated transition isolation on hosted Linux
+        run: |
+          image=$(node --input-type=module -e 'import { HOSTED_TRANSITION_IMAGE } from "./apps/event-collector/dist/maintenance/hosted-transition.js"; console.log(HOSTED_TRANSITION_IMAGE)')
+          /usr/bin/docker --host unix:///var/run/docker.sock pull --platform linux/amd64 "$image"
+          env -i PATH="$PATH" HOME="$HOME" node --test scripts/collection/hosted-transition.test.mjs
+      - name: Run required venue replay
+        if: needs.changes.outputs.venue_replays != '' && needs.changes.outputs.venue_replays != '[]'
+        env:
+          VENUE_REPLAYS: ${{ needs.changes.outputs.venue_replays }}
+        run: |
+          replays=$(jq -er '.[]' <<< "$VENUE_REPLAYS")
+          if grep -q -- '-generated-replay\.test\.ts$' <<< "$replays"; then
+            sudo chown "$(id -u)" /var/run/docker.sock
+            image=$(node --input-type=module -e 'import { HOSTED_LEGACY_REPLAY_IMAGE } from "./apps/event-collector/dist/maintenance/isolation.js"; console.log(HOSTED_LEGACY_REPLAY_IMAGE)')
+            /usr/bin/docker --host unix:///var/run/docker.sock pull --platform linux/amd64 "$image"
+          fi
+          while IFS= read -r replay; do
+            [[ "$replay" =~ ^tests/([a-z][a-z0-9-]{0,63})-(generated-replay|adapter|acceptance)\.test\.ts$ ]]
+            if [[ "${BASH_REMATCH[2]}" == generated-replay ]]; then
+              env -i PATH="$PATH" HOME="$HOME" node scripts/collection/compile-installed-venue.mjs "${BASH_REMATCH[1]}" \
+                node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib
+            fi
+            report=$(mktemp)
+            pnpm --filter @raus-in-berlin/event-collector exec vitest run --config ../../vitest.config.mts \
+              --reporter=json --outputFile="$report" "$replay"
+            jq -e --arg path "$(realpath "apps/event-collector/$replay")" \
+              '.success and any(.testResults[]; .name == $path and any(.assertionResults[]; .status == "passed"))' "$report"
+            rm "$report"
+          done <<< "$replays"
+      - name: Run events and collector tests
+        run: |
+          pnpm --filter @raus-in-berlin/events exec vitest run --config ../../vitest.config.mts tests/revision-retention.test.ts
+          pnpm --filter @raus-in-berlin/event-collector exec vitest run --config ../../vitest.config.mts --exclude tests/evalite-compatibility.test.ts
+      - name: Validate publication safeguards and lane selection
+        run: node --test scripts/checkpoints/object-migration.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs scripts/collection/publication.test.mjs scripts/collection/blob-publication.test.mjs scripts/collection/diagnostics.test.mjs scripts/collection/incidents.test.mjs scripts/collection/recollect.test.mjs scripts/collection/identity-review.test.mjs scripts/collection/source-run.test.mjs scripts/checkpoints/registry-migration.test.mjs scripts/checkpoints/registry-migration-v2.test.mjs scripts/ci/select-lanes.test.mjs
+
+  # Reported on every PR and main push, but never a deploy prerequisite.
+  tooling:
+    name: Tooling checks
+    needs: changes
+    if: needs.changes.outputs.tooling == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+          persist-credentials: false
+      - name: Set up Python for offline grading checks
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: package.json
+      - name: Install pinned workspace tools
+        run: npm install --global pnpm@12.23.0
+      - name: Frozen dependency install
+        run: pnpm install --frozen-lockfile
+      - name: Validate skill eval grading offline
+        run: python3 -m unittest discover -s evals/venue-onboarding -p 'test_*.py'
+      - name: Validate Evalite harness compatibility
+        run: |
+          pnpm exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
+          pnpm --filter @raus-in-berlin/event-collector exec vitest run --config ../../vitest.config.mts tests/evalite-compatibility.test.ts
+      - name: Validate classification grading offline
+        run: node --test evals/classification/evaluate.test.mjs
+      - name: Validate venue behaviour scoring offline
+        run: node --test evals/venue-behaviour/score.test.mjs
+
+  # Stable check name. Fails when selection failed or a selected lane did not succeed.
+  result:
+    name: Web validation
+    needs: [changes, browser, node, tooling]
+    if: >-
+      always() && (github.event_name == 'pull_request' || needs.changes.result != 'success' ||
+      needs.browser.result != 'skipped' || needs.node.result != 'skipped' ||
+      needs.tooling.result != 'skipped' || needs.changes.outputs.browser == 'true' ||
+      needs.changes.outputs.node == 'true' || needs.changes.outputs.tooling == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Check selected lanes
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          RESULTS: browser=${{ needs.browser.result }}:${{ needs.changes.outputs.browser }} node=${{ needs.node.result }}:${{ needs.changes.outputs.node }} tooling=${{ needs.tooling.result }}:${{ needs.changes.outputs.tooling }}
+        run: |
+          echo "changes=$CHANGES $RESULTS"
+          [[ "$CHANGES" == success ]] || { echo 'Lane selection or the venue model boundary failed'; exit 1; }
+          status=0
+          for entry in $RESULTS; do
+            lane=${entry%%=*} rest=${entry#*=} result=${rest%%:*} selected=${rest#*:}
+            if [[ "$selected" == true && "$result" != success ]]; then echo "$lane lane: $result"; status=1; fi
+            if [[ "$selected" != true && "$result" != skipped ]]; then echo "$lane lane ran unexpectedly: $result"; status=1; fi
+          done
+          exit $status
+
+  public-release:
+    name: Production public release
+    needs: [changes, deploy]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (needs.changes.result != 'success' || needs.changes.outputs.release == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # Failed/superseded runs still check age, but never upload or sync issues.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          fetch-depth: 0
+          sparse-checkout: |
+            /scripts/ci/public-release.mjs
+            /scripts/ci/select-lanes.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.1'
+      - name: Check public homepage and production release age
+        env:
+          UPLOAD_OUTCOME: ${{ needs.deploy.outputs.upload-outcome }}
+          HOMEPAGE_CHECKSUM: ${{ needs.deploy.outputs.homepage-checksum }}
+        run: node scripts/ci/public-release.mjs
+
+  deploy:
+    name: Vercel deployment
+    needs: [release]
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      needs.release.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    outputs:
+      upload-outcome: ${{ steps.deploy.outcome }}
+      homepage-checksum: ${{ steps.artifact.outputs.homepage-checksum }}
+    # Only the loader from trusted main and this run's validated deployment artifact.
+    steps:
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.13.1'
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: static-deployment
+          path: ${{ runner.temp }}/raus-vercel
+      - name: Check source identity and artifact checksums
+        id: artifact
+        working-directory: ${{ runner.temp }}/raus-vercel
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {appendFile,readFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const release=JSON.parse(await readFile('release.json','utf8'));
+          assert.equal(release.sha,process.env.RELEASE_SHA);
+          assert.equal(release.deploymentTarget,process.env.WEB_DEPLOY_TARGET);
+          assert.match(release.checksums['index.html'],/^[a-f0-9]{64}$/);
+          for(const [file,sha] of Object.entries(release.checksums)) {
+            assert(!file.startsWith('/') && !file.split('/').includes('..'));
+            assert.equal(createHash('sha256').update(await readFile('.vercel/output/static/'+file)).digest('hex'),sha);
+          }
+          for(const [file,sha] of Object.entries(release.functionChecksums)) {
+            assert(file.startsWith('functions/api/weekly-collection.func/') && !file.split('/').includes('..'));
+            assert.equal(createHash('sha256').update(await readFile('.vercel/output/'+file)).digest('hex'),sha);
+          }
+          await appendFile(process.env.GITHUB_OUTPUT,`homepage-checksum=${release.checksums['index.html']}\n`);
+          JS
+      - name: Avoid publishing an outdated main revision
+        id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_REF: ${{ github.ref }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          current=true
+          if [[ "$TARGET_REF" == refs/heads/main ]]; then
+            latest=$(gh api "repos/$REPOSITORY/commits/main" --jq .sha)
+            [[ "$latest" == "$RELEASE_SHA" ]] || current=false
+          fi
+          echo "current=$current" >> "$GITHUB_OUTPUT"
+      - name: Install pinned deployment CLI without deployment credentials
+        if: steps.current.outputs.current == 'true'
+        run: npm install --global vercel@65.14.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        if: steps.current.outputs.current == 'true'
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: /.github/actions/read-infisical/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read the production Vercel token
+        if: steps.current.outputs.current == 'true'
+        id: vercel
+        uses: ./.github/actions/read-infisical
+        with:
+          path: /ci/vercel
+          required: VERCEL_DEPLOY_TOKEN
+      - name: Deploy validated static files
+        if: steps.current.outputs.current == 'true'
+        id: deploy
+        working-directory: ${{ runner.temp }}/raus-vercel
+        env:
+          VERCEL_DEPLOY_TOKEN: ${{ fromJSON(steps.vercel.outputs.values || '{}').VERCEL_DEPLOY_TOKEN }}
+          VERCEL_ORG_ID: team_MgbURZDHQKWDIw8iNcIIKxRN
+          VERCEL_PROJECT_ID: prj_RUc9jM8Caag5eAsImZaUql1gYRkx
+        run: |
+          node --input-type=module <<'JS'
+          import {writeFile} from 'node:fs/promises';
+          await writeFile('.vercel/project.json',JSON.stringify({orgId:process.env.VERCEL_ORG_ID,projectId:process.env.VERCEL_PROJECT_ID}));
+          JS
+          url=$(vercel deploy --prebuilt --yes --prod --token "$VERCEL_DEPLOY_TOKEN" --meta "sourceCommit=$RELEASE_SHA" --meta "githubActionsRunId=$GITHUB_RUN_ID")
+          [[ "$url" =~ ^https://[a-zA-Z0-9.-]+\.vercel\.app$ ]] || { echo 'Unexpected deployment URL'; exit 1; }
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Report Vercel upload outcome
+        if: ${{ !cancelled() }}
+        env:
+          RELEASE_CURRENT: ${{ steps.current.outputs.current }}
+          UPLOAD_OUTCOME: ${{ steps.deploy.outcome }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          case "$UPLOAD_OUTCOME:$RELEASE_CURRENT" in
+            success:*) title='UPLOADED'; reason="[Open deployed website]($DEPLOYMENT_URL)"; annotation='' ;;
+            skipped:false) title='NOT DEPLOYED'; reason='Upload skipped: superseded by a newer revision on main.'; annotation=notice ;;
+            skipped:*) title='NOT DEPLOYED'; reason='The Vercel upload step did not run. See the preceding deployment steps.'; annotation=notice ;;
+            *) title='UPLOAD NOT CONFIRMED'; reason='The upload step did not report success. Check Vercel before assuming nothing deployed.'; annotation=warning ;;
+          esac
+          if [[ -n "$annotation" ]]; then printf '::%s title=%s::%s Release SHA: %s\n' "$annotation" "$title" "$reason" "$RELEASE_SHA"; fi
+          printf '## %s — %s\n\n%s\n\nRelease SHA: `%s`\n' "$title" "$WEB_DEPLOY_TARGET" "$reason" "$RELEASE_SHA" >> "$GITHUB_STEP_SUMMARY"

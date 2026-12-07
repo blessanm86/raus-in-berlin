@@ -1,0 +1,35 @@
+.DS_Store
+.local/
+/.amp/portals/*
+**/__pycache__/
+**/*.pyc
+**/node_modules/
+**/.venv/
+**/.env*
+!**/.env.example
+/agent-research/benchmark/
+
+# TypeScript/Nx build artifacts and local tool configuration
+.nx/
+**/dist/
+/apps/event-collector/src/generated-venues/catalog.json
+/apps/event-collector/src/generated-venues/index.ts
+*.tsbuildinfo
+mise.local.toml
+/.infisical.yaml
+/.infisical.yml
+/.infisical.json
+
+# Local writer locks, staging and retained recovery copies (master/runs remain reviewable)
+data/**/*.lock/
+data/*.tmp
+data/**/*.tmp
+data/*.backup-*.json
+data/**/*.backup-*.json
+data/**/*.lock.recovery/
+data/**/*.lock.retired-*/
+data/**/*.restore-*.json
+
+# Local Vercel project links and isolated static deployment artifact
+.vercel/
+**/dist-hosted/

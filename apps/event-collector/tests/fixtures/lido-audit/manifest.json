@@ -1,0 +1,21 @@
+{
+  "contract": "lido-rails-listing-v1",
+  "kind": "original-selected-fields-in-controlled-complete-subset-envelopes",
+  "source": {
+    "url": "https://www.lido-berlin.de/",
+    "sha256": "ddb24a67c1357aa21f556416e258d50af648ff0b2b7f8fd2e9618a63b7ad5500",
+    "capturedAt": "2026-11-18T18:34:54.577869Z",
+    "locator": "article.event-ticket / filter__month__list / teaser__next-events__wrapper__event",
+    "limitations": "DOM-serialized narrow original-field projections, not complete original response bytes or native discovery proof"
+  },
+  "originalSelectedCards": 14,
+  "expectedOccurrences": 14,
+  "expectedPublicEvents": 11,
+  "detailUrls": [
+    "https://www.lido-berlin.de/events/2026-11-18-kasimir1441",
+    "https://www.lido-berlin.de/events/2027-02-14-alex-sampson",
+    "https://www.lido-berlin.de/events/2027-02-14-alex-sampson-1"
+  ],
+  "evidenceRoot": ".local/ci/ble72/audit",
+  "nativeAcceptance": "separate exact original graph"
+}

@@ -1,0 +1,31 @@
+{
+  "frannz-yearless": {
+    "base": "48f075fc06eab0363586a058c53904deb3bafb68",
+    "brief": "frannz-yearless.md",
+    "result": { "decision": "ship", "classification": null, "files": ["bundle.json"] },
+    "capture": "5bbec9e4e7a39e4dc378bdadee0ebe471f045d14d3820779731c4d0c372ac140",
+    "fullCount": 82
+  },
+  "frannz-447": {
+    "base": "e8669b3689b428ccb8a0068cd80ab7700c7937a3",
+    "brief": "frannz-447.md",
+    "result": { "decision": "no-change", "classification": "transient-transport", "files": [] }
+  },
+  "urban-spree-bounded": {
+    "base": "48f075fc06eab0363586a058c53904deb3bafb68",
+    "brief": "urban-spree-bounded.md",
+    "packet": "urban-spree-captures.json",
+    "result": { "decision": "ship", "files": ["bundle.json"] }
+  },
+  "fluxbau-decline": {
+    "base": "aac2728bf673934e7137cbe9f25641c88752de02",
+    "brief": "fluxbau-decline.md",
+    "packet": "fluxbau-captures.json",
+    "result": { "decision": "decline", "classification": null, "files": [] }
+  },
+  "pfefferberg-434": {
+    "base": "fafc283dc676275d6742ab2c8628895f14a93d86",
+    "brief": "pfefferberg-434.md",
+    "result": { "decision": "ship", "classification": "parser-or-layout", "files": ["fix.patch"] }
+  }
+}

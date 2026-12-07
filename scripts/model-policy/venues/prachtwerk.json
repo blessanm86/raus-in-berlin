@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 2,
+  "transitions": [
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "prachtwerk",
+          "version": "prachtwerk-programme-v1",
+          "bundleHash": "fbc2ad9641324580e7cfdcf7a616c35a7116fd6019616682077f42abcea73b30",
+          "promotionHash": "10c0edbe17c57c3a91201d5c143ddd2304389049f495f491493b960d3c86f34f",
+          "replayEvidenceHash": "b5fbfd5a1674dd2ef336265e01690a66431667cd5359362cf44dc0de1d7ab2f3"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "prachtwerk",
+          "version": "prachtwerk-programme-v2",
+          "bundleHash": "a90421bc84059ba919f28c7af4dab3514f4ec129e27adf5056d3a701ede844ac",
+          "promotionHash": "bad032900d1ec1178123a5f953c4f932771e2c5e5d650153eba97030f37521c4",
+          "replayEvidenceHash": "7f2f18610b55a79b757a816b6c0edf9cd4cb365bb4255e73e17d807e1c3aede2",
+          "replacesPromotionHash": "10c0edbe17c57c3a91201d5c143ddd2304389049f495f491493b960d3c86f34f"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "prachtwerk",
+          "version": "prachtwerk-programme-v3",
+          "bundleHash": "0e45f73e0209db182a5626d6e6ec305701303054477a7103ae57ff332d2be019",
+          "promotionHash": "667e84fa6c82ff4a0a0c0b7576b2ca565ae5ebf6719cfca613f2a5e4407593bb",
+          "replayEvidenceHash": "37f98ecf7b6f4aa0e83cef0e331782e4bc3cfb1e07d6142467cd1068a460c01f",
+          "replacesPromotionHash": "bad032900d1ec1178123a5f953c4f932771e2c5e5d650153eba97030f37521c4"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "prachtwerk",
+          "version": "prachtwerk-programme-v4",
+          "bundleHash": "b737a126f3fbb85cddfa143523a19f4d6cc00cf67971618b900ae8ebe0806cb5",
+          "promotionHash": "550ab15935bee54928e5958b4123013a192b6748fbcd0bd9c8de9341e06da03c",
+          "replayEvidenceHash": "52b103b7a5114e881d20272d191a1d84709c5ebe887f0b62cd84584cf274232d",
+          "replacesPromotionHash": "667e84fa6c82ff4a0a0c0b7576b2ca565ae5ebf6719cfca613f2a5e4407593bb"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "prachtwerk",
+          "version": "prachtwerk-programme-v5",
+          "bundleHash": "fcb6bb8db2c718b38371540d3b2b0b83f7155369e5de225af93870668847f01b",
+          "promotionHash": "3e9c21f82c7fd1482fc302d140341ec0b20440e2e941d385511875cd31aa62e0",
+          "replayEvidenceHash": "cf4efc27e6356f2ce28a4e330ee5a3ec4c7b6943ad94e35c2306e7bb630df7ad",
+          "replacesPromotionHash": "550ab15935bee54928e5958b4123013a192b6748fbcd0bd9c8de9341e06da03c"
+        }
+      ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "prachtwerk",
+          "version": "prachtwerk-programme-v6",
+          "bundleHash": "e402347b3c46a0d169593d297a9d5bbe11f66293672e1cd29216d9a72c80bd60",
+          "promotionHash": "fe658f570f5b0debe039ee4f6384d8ef41985b50fe9dbca1049f08e8a08e7bd7",
+          "replayEvidenceHash": "4c6919575ee3dc69e46f25367a7689bb29be16bafcb740e5a503b99f8a57bac2",
+          "replacesPromotionHash": "3e9c21f82c7fd1482fc302d140341ec0b20440e2e941d385511875cd31aa62e0"
+        }
+      ]
+    }
+  ]
+}

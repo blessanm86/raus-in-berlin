@@ -1,0 +1,1081 @@
+import { mkdtemp, rm, readFile, readdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, expect, it, vi } from 'vitest';
+import {
+  type CollectionReport,
+  type ProviderRegistry,
+  ProviderRegistrySchema,
+  RunIdSchema,
+  SourceOutcomeSchema,
+  resolveBerlinCivilTime,
+} from '@raus-in-berlin/events';
+import { createMaintenanceStore, canonical, digest } from '../src/maintenance/candidates.js';
+import { assertVenueParser } from '../src/maintenance/venue-syntax.js';
+import {
+  VenueBundleResponseSchema,
+  ReplayInputSchema,
+  VenueWorkerBundleResponseSchema,
+} from '../src/maintenance/venue-contract.js';
+import {
+  runVenueMachine,
+  stageVenueEngine,
+  venueEngineHash,
+} from '../src/maintenance/venue-engine.js';
+import {
+  combineGeneratedRegistry,
+  createVenueAdapter,
+  generatedRuntimeContractHash,
+} from '../src/maintenance/venue-runtime.js';
+import {
+  stageVenueParsing,
+  venueParsingClosureHash,
+} from '../src/maintenance/venue-parsing-stage.js';
+import { venueParsingHelpers } from '../src/parsing/venue-helpers.js';
+import { venueHealthRun } from '../src/storage/venue-health.js';
+import { withHostedTransition } from '../src/maintenance/hosted-transition.js';
+import {
+  freezeVenueReplaySuite,
+  replayVenueBundle,
+  VenueReplayReportSchema,
+  graphWrapper,
+} from '../src/maintenance/venue-replay.js';
+import {
+  installationFiles,
+  gitBlobSha,
+  catalogIndex,
+  applyVenueInstallation,
+  planVenueInstallation,
+  reviewVenueInstallation,
+  simulateVenueInstallation,
+} from '../src/maintenance/venue-install.js';
+import { COMPILER_FILES, COMPILER_VERSION } from '../src/maintenance/compiler-pin.js';
+import { ISOLATION_IMAGE, ISOLATION_VERSION } from '../src/maintenance/isolation.js';
+import { orchestrateVenueWorker } from '../src/maintenance/venue-worker.js';
+import {
+  syntheticBundle,
+  syntheticTransition,
+  syntheticWorker,
+  scenarios,
+  scenarioInput,
+  home,
+  now,
+  row,
+  response,
+  expectedObservation,
+} from '../acceptance/fixtures/venue-machine.mjs';
+const dirs: string[] = [];
+afterEach(async () => {
+  await Promise.all(dirs.splice(0).map((d) => rm(d, { recursive: true, force: true })));
+});
+async function setup() {
+  const dir = await mkdtemp(join(tmpdir(), 'ble265-'));
+  dirs.push(dir);
+  const store = createMaintenanceStore(join(dir, '.local/event-collector/maintenance/unit'));
+  const bundle = VenueBundleResponseSchema.parse(syntheticBundle());
+  const bundleHash = await store.put(canonical(bundle));
+  const cases = [];
+  for (const scenario of scenarios()) {
+    const input = ReplayInputSchema.parse(scenarioInput(scenario));
+    SourceOutcomeSchema.parse(scenario.expected.source);
+    cases.push({
+      id: scenario.id,
+      split: scenario.split,
+      productionGroup: scenario.productionGroup,
+      inputHash: await store.put(canonical(input)),
+      expectation: { kind: 'value', value: scenario.expected },
+    });
+  }
+  return {
+    dir,
+    store,
+    bundle,
+    bundleHash,
+    suite: { schemaVersion: 1, kind: 'venue-graph-suite', bundleHash, cases },
+  };
+}
+
+// A trusted synthetic wire fixture, not a venue parser or live qualification.
+const rowParser =
+  'export function transition({state,context,response}) {' +
+  'if ("previous" in context || "runId" in context || "captureHash" in response) throw Error("host metadata leaked");' +
+  'return {state,page:{rows:JSON.parse(response.body),links:[],termination:"source-end",emptyEvidence:false,' +
+  'hydrationMatched:true,scopeProven:true,locationIds:["location:synthetic"],evidenceLocator:"#programme"}};}';
+const rowBundle = VenueBundleResponseSchema.parse({
+  ...syntheticBundle(),
+  format: 'row-facts-v2',
+  parser: { language: 'javascript-module', code: rowParser },
+});
+async function rowGraph(
+  rows: unknown[],
+  previous: unknown = null,
+  runId = 'run:rows',
+  referenceTime = '2026-10-22T10:00:00.000Z',
+) {
+  const source = rowBundle.registry.sources[0]!;
+  const wire = response(home, rows);
+  const input = ReplayInputSchema.parse({
+    sourceId: source.id,
+    runId,
+    referenceTime,
+    scope: { kind: 'all-published' },
+    previous,
+    responses: [wire],
+  });
+  const dir = await mkdtemp(join(tmpdir(), 'row-graph-'));
+  dirs.push(dir);
+  await stageVenueParsing(dir);
+  expect(await stageVenueEngine(dir, venueEngineHash())).toBe(true);
+  await writeFile(join(dir, 'graph.mjs'), graphWrapper(rowParser, rowBundle));
+  const replay = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+    import {createHash} from 'node:crypto';
+    import {parse} from './graph.mjs';
+    console.log(JSON.stringify(await parse({body:process.argv[1],hash:text=>createHash('sha256').update(text).digest('hex')})));
+  `,
+        JSON.stringify(input),
+      ],
+      { cwd: dir, encoding: 'utf8' },
+    ),
+  );
+  return SourceOutcomeSchema.parse(replay.source);
+}
+
+it('builds stable row identity and evidence in the staged graph without delegating clocks or history', async () => {
+  const common = {
+    title: 'Same programme',
+    rawDateText: '25.10.2026',
+    room: 'location:synthetic',
+    eventUrl: '/tour',
+    ticketUrls: ['/tickets'],
+  };
+  const rows = [
+    {
+      ...common,
+      locator: '#matinee',
+      show: { date: '2026-10-25', time: '02:30', rawTimeText: '02:30 Uhr' },
+    },
+    {
+      ...common,
+      locator: '#evening',
+      show: { date: '2026-10-25', time: '20:15' },
+      noticeText: 'Room may change',
+    },
+    {
+      ...common,
+      locator: '#native',
+      nativeId: 'slot-17',
+      show: { date: '2026-10-25', time: null },
+    },
+  ];
+  const prior = await rowGraph(rows);
+  const next = await rowGraph([...rows].reverse(), prior, 'run:repeat', '2026-10-23T10:00:00.000Z');
+  expect(next.status).toBe('success');
+  expect(next.observations).toHaveLength(3);
+  expect(next.observations.map((o) => [o.id, o.payloadHash])).toEqual(
+    prior.observations.map((o) => [o.id, o.payloadHash]),
+  );
+  const [matinee, evening, native] = ['#matinee', '#evening', '#native'].map((locator) =>
+    next.observations.find((o) => o.evidence[0]?.locator === locator)!,
+  );
+  expect(matinee!.facts.schedule.show).toMatchObject({
+    resolution: 'ambiguous',
+    instant: null,
+    offset: null,
+    rawText: '02:30 Uhr',
+  });
+  expect(evening!.facts.schedule.show).toMatchObject({
+    resolution: 'resolved',
+    instant: '2026-10-25T19:15:00.000Z',
+    offset: '+01:00',
+  });
+  expect(native!.identity).toMatchObject({
+    keyStrength: 'native_performance_id',
+    occurrenceKey: 'native:slot-17',
+  });
+  expect(native!.facts.schedule.show).toMatchObject({
+    resolution: 'date_only',
+    localTime: null,
+    instant: null,
+  });
+  expect(evening!.facts.notices[0]).toMatchObject({
+    text: 'Room may change',
+    evidence: [
+      {
+        runId: 'run:repeat',
+        captureHash: digest(JSON.stringify([...rows].reverse())),
+        url: home,
+        locator: '#evening',
+      },
+    ],
+  });
+  expect(evening).toMatchObject({
+    firstSeenAt: '2026-10-22T10:00:00.000Z',
+    lastSeenAt: '2026-10-23T10:00:00.000Z',
+    lastConfirmedRunId: 'run:repeat',
+  });
+  expect(
+    (await rowGraph([{ ...rows[0], payloadHash: 'forged' }])).diagnostics.map((d) => d.code),
+  ).toContain('transition-row-invalid');
+});
+
+it('warns about aggregate optional field loss even when no previous key matches', async () => {
+  const rows = Array.from({ length: 10 }, (_, i) => ({
+    title: `Show ${i}`,
+    locator: `#slot-${i}`,
+    room: 'location:synthetic',
+    nativeId: `previous-${i}`,
+    show: { date: '2026-10-25', time: '20:15' },
+  }));
+  const prior = await rowGraph(rows);
+  expect(prior.status).toBe('success');
+  const next = await rowGraph(
+    rows.map((row, i) => ({
+      ...row,
+      nativeId: `next-${i}`,
+      show: { ...row.show, time: i < 4 ? null : row.show.time },
+    })),
+    prior,
+    'run:regression',
+  );
+  expect(next.observations).toHaveLength(10);
+  expect(next.status).toBe('success');
+  expect(next.diagnostics.map((d) => d.code)).toContain('field-regression-showTime');
+});
+
+it('accepts typing the same retained notice, but not silently removing it', async () => {
+  const row = {
+    title: 'Cancelled performance',
+    locator: '#show',
+    noticeText: 'Abgesagt',
+    nativeId: 'booking',
+    room: 'location:synthetic',
+    eventUrl: '/show',
+    show: { date: '2026-10-25', time: '20:15' },
+  };
+  const previous = await rowGraph([row]);
+  previous.observations[0]!.facts.lifecycle = 'unknown';
+  previous.observations[0]!.facts.notices[0]!.kind = 'other';
+  const typed = await rowGraph([row], previous, 'run:typed');
+  expect(typed.status).toBe('success');
+  expect(typed.observations[0]?.facts.notices[0]).toMatchObject({
+    kind: 'cancellation',
+    text: 'Abgesagt',
+  });
+
+  const lost = await rowGraph([{ ...row, noticeText: null }], previous, 'run:lost');
+  expect(lost.status).toBe('partial');
+  expect(lost.diagnostics.map((d) => d.code)).toContain('critical-field-loss-review');
+});
+
+it.each([
+  [30, 1, 'accepted'],
+  [30, 8, 'quarantined'],
+  [30, 6, 'quarantined'], // Exactly 20%, but over the absolute limit.
+  [9, 2, 'quarantined'], // Below the absolute limit, but over 20%.
+  [25, 5, 'accepted'],
+] as const)(
+  'applies the venue row-drop limit to %i rows with %i bad rows',
+  async (listed, bad, disposition) => {
+    const rows = Array.from({ length: listed }, (_, i) => ({
+      title: i >= 1 && i <= bad ? ' ' : `Show ${i + 1}`,
+      locator: `#show-${i + 1}`,
+      show: { date: '2026-10-25', time: '20:15' },
+      room: 'location:synthetic',
+      eventUrl: `/show-${i + 1}`,
+    }));
+    const body = JSON.stringify(rows);
+    const captureHash = digest(body);
+    const adapter = createVenueAdapter(rowBundle, () => ({
+      state: {},
+      page: {
+        rows,
+        links: [],
+        termination: 'source-end',
+        emptyEvidence: false,
+        hydrationMatched: true,
+        scopeProven: true,
+        locationIds: ['location:synthetic'],
+        evidenceLocator: '#programme',
+      },
+    }));
+    const result = await adapter.collect(
+      { runId: RunIdSchema.parse('run:rows'), scope: { kind: 'all-published' } },
+      {
+        clock: () => now,
+        transport: {
+          async get(url) {
+            return {
+              url,
+              status: 200,
+              body: Buffer.from(body),
+              contentType: 'application/json',
+              attempts: 1,
+              capture: { sha256: captureHash, bodyPath: 'unused', provenancePath: 'unused' },
+            };
+          },
+        },
+      },
+    );
+    expect(result.disposition).toBe(disposition);
+    expect(result.reasons.some(({ code }) => code === 'row-drop-limit-exceeded')).toBe(
+      disposition === 'quarantined',
+    );
+    const source = result.sources[0]!;
+    expect(source.observations).toHaveLength(listed - bad);
+    // Consume the actual JavaScript CLI module through the two report projections used here.
+    type Results = Pick<CollectionReport, 'results'>;
+    const { eventRowsMarkdown, incidentSummary } = await vi.importActual<{
+      eventRowsMarkdown(collection: Results, registry: ProviderRegistry): string;
+      incidentSummary(
+        collection: Results,
+        registry: ProviderRegistry,
+      ): {
+        providers: { droppedRows?: unknown[] }[];
+      };
+    }>('../../../scripts/collection/diagnostics.mjs');
+    expect(eventRowsMarkdown({ results: [result] }, rowBundle.registry)).toContain(
+      `| venue:synthetic | ${listed} | ${listed - bad} | ${bad} |`,
+    );
+    const { providers } = incidentSummary({ results: [result] }, rowBundle.registry);
+    const droppedRows = providers[0]?.droppedRows;
+    expect(droppedRows).toHaveLength(bad);
+    expect(droppedRows?.[0]).toEqual({
+      code: 'row-dropped-missing-title',
+      sourceId: source.sourceId,
+      row: 2,
+      captureHash,
+    });
+    expect(source.diagnostics[0]?.evidence[0]).toMatchObject({
+      captureHash,
+      url: home,
+      locator: 'row:2',
+    });
+  },
+);
+
+it('stages row field fallbacks, invalid optionals and typed literal notices in graph replay', async () => {
+  const row = {
+    title: 'Test performance',
+    show: { date: '2026-10-25', time: '25:15' },
+    ticketUrls: ['javascript:void(0)'],
+  };
+  const source = await rowGraph([
+    { ...row, locator: '#cancelled', nativeId: 'cancelled', noticeText: 'Abgesagt', doors: 'late' },
+    {
+      ...row,
+      locator: '#postponed',
+      nativeId: 'postponed',
+      noticeText: 'Postponed',
+      room: 'location:unknown',
+    },
+    { ...row, locator: '#notice', nativeId: 'notice', noticeText: 'A different arrangement' },
+    { ...row, locator: '#bad-date', show: { date: '2026-02-30', time: null } },
+    { ...row, locator: '#bad-url', eventUrl: 'https://user:pass@official.example/show' },
+  ]);
+  expect(source.status).toBe('success');
+  const [cancelled, notice, postponed] = source.observations;
+  expect(cancelled).toMatchObject({
+    eventUrl: home,
+    ticketUrls: [],
+    facts: {
+      lifecycle: 'cancelled',
+      notices: [{ kind: 'cancellation', text: 'Abgesagt' }],
+      schedule: { show: { localDate: '2026-10-25', localTime: null }, doors: null },
+      locationIds: ['location:synthetic'],
+    },
+  });
+  expect(notice?.facts).toMatchObject({
+    lifecycle: 'unknown',
+    notices: [{ kind: 'other', text: 'A different arrangement' }],
+  });
+  expect(postponed?.facts).toMatchObject({
+    lifecycle: 'postponed',
+    notices: [{ kind: 'postponement', text: 'Postponed' }],
+    locationIds: ['location:synthetic'],
+  });
+  expect(source.diagnostics.map(({ code, evidence }) => [code, evidence[0]?.locator])).toEqual(
+    expect.arrayContaining([
+      ['invalid-show-time', '#cancelled'],
+      ['event-url-fallback', '#cancelled'],
+      ['room-fallback', '#postponed'],
+      ['invalid-doors', '#cancelled'],
+      ['invalid-ticket-url', '#cancelled'],
+      ['unrecognized-status-notice', '#notice'],
+      ['row-dropped-missing-date', 'row:4'],
+      ['row-dropped-missing-event-url', 'row:5'],
+    ]),
+  );
+});
+
+it('same shared engine replays full pagination, future dates, changed layout and previous-good facts', async () => {
+  const bundle = VenueBundleResponseSchema.parse(syntheticBundle());
+  for (const scenario of scenarios()) {
+    const input = ReplayInputSchema.parse(scenarioInput(scenario));
+    const source = bundle.registry.sources[0]!;
+    const output = await runVenueMachine(
+      {
+        source,
+        ...input,
+        contract: {
+          ...bundle.contract.sources[0],
+          initialState: bundle.contract.initialState,
+          stateBytes: bundle.contract.stateBytes,
+        },
+      },
+      syntheticTransition,
+      async (wire) => {
+        const found = input.responses.find((r) => (r.requestedUrl ?? r.url) === wire.url);
+        if (!found) throw Error('missing');
+        return found;
+      },
+      digest,
+    );
+    expect(output).toEqual(scenario.expected);
+    SourceOutcomeSchema.parse((output as { source: unknown }).source);
+  }
+});
+
+it.each([
+  [[1_327_571], 'success', 1, undefined],
+  [[2_097_152], 'success', 1, undefined],
+  [[2_097_153], 'failed', 0, 'response-size-limit'],
+  [Array<number>(4).fill(2_097_152), 'success', 4, undefined],
+  [[...Array<number>(4).fill(2_097_152), 512], 'partial', 4, 'source-body-budget'],
+] as const)(
+  'bounds individual and cumulative UTF-8 response bytes: %j',
+  async (sizes, status, parsedPages, code) => {
+    const bundle = VenueBundleResponseSchema.parse(syntheticBundle());
+    const responses = sizes.map((size, index) => {
+      const page = response(`${home}?page=${index}`, {
+        rows: [row(`show-${index}`, `Show ${index}`)],
+        next: index + 1 < sizes.length ? `${home}?page=${index + 1}` : null,
+      });
+      const padding = size - Buffer.byteLength(page.body);
+      const body = page.body.replace(
+        /}$/,
+        `,"padding":"${'é'.repeat(Math.floor((padding - 13) / 2))}${'x'.repeat((padding - 13) % 2)}"}`,
+      );
+      expect(Buffer.byteLength(body)).toBe(size);
+      return { ...page, body, captureHash: digest(body) };
+    });
+    const input = { ...scenarioInput(scenarios()[0]!), responses };
+    expect(ReplayInputSchema.safeParse(input).success).toBe(code !== 'response-size-limit');
+    const output = (await runVenueMachine(
+      {
+        ...input,
+        source: { ...bundle.registry.sources[0]!, entryUrls: [responses[0]!.url] },
+        contract: {
+          ...bundle.contract.sources[0],
+          initialState: bundle.contract.initialState,
+          stateBytes: bundle.contract.stateBytes,
+        },
+      },
+      (transitionInput, helpers) => {
+        const { response } = transitionInput as { response: { body: string; captureHash: string } };
+        if (helpers.sha256(response.body) !== response.captureHash) throw Error('unexpected-body');
+        return syntheticTransition(transitionInput, helpers);
+      },
+      async ({ url }) => responses.find((page) => page.url === url),
+      digest,
+    )) as { source: unknown };
+    const result = SourceOutcomeSchema.parse(output.source);
+    expect(result.status).toBe(status);
+    expect(result.observations.map((entry) => entry.facts.title)).toEqual(
+      Array.from({ length: parsedPages }, (_, index) => `Show ${index}`),
+    );
+    expect(result.diagnostics[0]?.code).toBe(code);
+  },
+);
+
+it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock'))(
+  'accepts the Zig Zag programme when its complete feed exceeds 2 MiB',
+  async () => {
+    const { replayCases } = await import('../acceptance/venue-acceptance.js');
+    const { generatedProviders } = await import('../src/generated-venues/index.js');
+    const fixture = new URL(
+      './fixtures/zig-zag-jazz-club/programme-v1-replay.json',
+      import.meta.url,
+    );
+    const cases = JSON.parse(await readFile(fixture, 'utf8'));
+    const { input, expected } = cases.find((row: { id: string }) => row.id === 'training');
+    const [response] = input.responses;
+    const body = response.body.replace(/}$/, `,"siteMetadata":"${'é'.repeat(1_100_000)}"}`);
+    const captureHash = digest(body);
+    expect(Buffer.byteLength(body)).toBeGreaterThan(2_097_152);
+    const largeFeed = { ...input, responses: [{ ...response, body, captureHash }] };
+    ReplayInputSchema.parse(largeFeed);
+    const entry = generatedProviders.find((row) => row.slug === 'zig-zag-jazz-club' && row.active);
+    expect(entry).toBeDefined();
+    await replayCases(await entry!.load(), [
+      {
+        id: 'large-feed',
+        input: largeFeed,
+        expected: JSON.parse(
+          JSON.stringify(expected).replaceAll(response.captureHash, captureHash),
+        ),
+      },
+    ]);
+  },
+  20_000,
+);
+
+it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock'))(
+  'round-trips response bytes and hash through hosted frames with Unicode line separators',
+  async () => {
+    const body = 'programme\u2028middle\u2029end' + 'a'.repeat(1_300_000);
+    const result = await withHostedTransition(
+      'export function transition({ response }, helpers) { return { body: response.body, sha256: helpers.sha256(response.body) }; }',
+      AbortSignal.timeout(15_000),
+      (transition) => transition({ response: { body } }),
+    );
+    expect(result).toEqual({ body, sha256: digest(body) });
+  },
+  20_000,
+);
+
+it('registry/source contracts and self-contained module syntax are enforced without running candidate code', () => {
+  expect(() => VenueBundleResponseSchema.parse(syntheticBundle())).not.toThrow();
+  for (const code of [
+    'export function transition(){return fetch("https://outside.invalid");}',
+    'import fs from "node:fs";export function transition(){}',
+    '// @ts-nocheck\nexport function transition(){}',
+    'const x=JSON.parse("{}"); export function transition(){}',
+    'export function transition(){return Math.random();}',
+    'export function transition(){return [].constructor;}',
+  ])
+    expect(() => assertVenueParser(code)).toThrow();
+  expect(() =>
+    assertVenueParser(
+      '/** @param {any} x */ export function transition(x){return {text:"@ts-nocheck",state:x};}',
+    ),
+  ).not.toThrow();
+  const b = syntheticBundle();
+  b.contract.sources[0]!.terminationRule = 'unreviewed';
+  expect(() => VenueBundleResponseSchema.parse(b)).toThrow();
+});
+it('graph validation remains unavailable without actual isolation and never treats it as acceptance', async () => {
+  const f = await setup();
+  const suiteHash = await freezeVenueReplaySuite(f.store, f.suite);
+  const replayHash = await replayVenueBundle(f.store, {
+    bundleHash: f.bundleHash,
+    suiteHash,
+    compilerDirectory: '/not-a-compiler',
+  });
+  const report = await f.store.load(replayHash, VenueReplayReportSchema);
+  expect(report.outcome).toBe('unavailable');
+  expect(report.results).toEqual([]);
+  expect(report.engineHash).toBe(venueEngineHash());
+  expect(report.helperClosureHash).toBe(venueParsingClosureHash());
+});
+
+it('binds every staged runtime file and gives native and staged helpers the same inputs and answers', async () => {
+  const { dir, bundle } = await setup();
+  const staged = join(dir, 'venue-parsing');
+  const actual = await stageVenueParsing(dir);
+  const files = (await readdir(staged, { recursive: true, withFileTypes: true })).filter((file) =>
+    file.isFile(),
+  );
+  const paths = files
+    .map((file) =>
+      join(file.parentPath, file.name)
+        .slice(staged.length + 1)
+        .replaceAll('\\', '/'),
+    )
+    .sort();
+  expect(paths).toEqual(
+    expect.arrayContaining([
+      'venue-helpers.js',
+      'html.js',
+      'primitives.js',
+      'civil-time.js',
+      'package.json',
+      'node_modules/htmlparser2/package.json',
+      'node_modules/domutils/package.json',
+      'node_modules/entities/package.json',
+    ]),
+  );
+  const expected = digest(
+    JSON.stringify(
+      await Promise.all(
+        paths.map(async (path) => ({ path, sha256: digest(await readFile(join(staged, path))) })),
+      ),
+    ),
+  );
+  expect(actual).toBe(expected);
+  expect(venueParsingClosureHash()).toBe(expected);
+  const second = await mkdtemp(join(dir, 'second-'));
+  expect(await stageVenueParsing(second)).toBe(expected);
+  const helpers = venueParsingHelpers(resolveBerlinCivilTime);
+  const date = '2026-10-25',
+    time = '02:30';
+  const isolated = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+  import {venueParsingHelpers} from './venue-parsing/venue-helpers.js';
+  import {resolveBerlinCivilTime} from './venue-parsing/civil-time.js';
+  const helpers=venueParsingHelpers(resolveBerlinCivilTime);
+  console.log(JSON.stringify([helpers.decodeEntities('A&amp;B'),helpers.resolveBerlinCivilTime('${date}','${time}')]));
+ `,
+      ],
+      { cwd: dir, encoding: 'utf8' },
+    ),
+  );
+  expect(isolated).toEqual(['A&B', helpers.resolveBerlinCivilTime(date, time)]);
+
+  const scenario = scenarios()[0]!,
+    input = ReplayInputSchema.parse(scenarioInput(scenario));
+  // Run only the checked-in synthetic transition; this is not Docker capability qualification.
+  expect(await stageVenueEngine(dir, '0'.repeat(64))).toBe(false);
+  expect(await stageVenueEngine(dir, venueEngineHash())).toBe(true);
+  await writeFile(join(dir, 'graph.mjs'), graphWrapper(bundle.parser.code, bundle));
+  const stagedGraph = JSON.parse(
+    execFileSync(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+  import {createHash} from 'node:crypto';
+  import {parse} from './graph.mjs';
+  console.log(JSON.stringify(await parse({body:process.argv[1],hash:text=>createHash('sha256').update(text).digest('hex')})));
+ `,
+        JSON.stringify(input),
+      ],
+      { cwd: dir, encoding: 'utf8' },
+    ),
+  );
+  expect(stagedGraph).toEqual(scenario.expected);
+  const adapter = createVenueAdapter(bundle, syntheticTransition);
+  const result = await adapter.collect(
+    { runId: RunIdSchema.parse(input.runId), scope: input.scope },
+    {
+      clock: () => now,
+      transport: {
+        async get(url) {
+          const found = scenario.responses.find((r) => r.url === url)!;
+          return {
+            url,
+            status: 200,
+            contentType: 'application/json',
+            body: Buffer.from(found.body),
+            attempts: 1,
+            capture: { sha256: found.captureHash, bodyPath: 'unused', provenancePath: 'unused' },
+          };
+        },
+      },
+    },
+  );
+  const registry = combineGeneratedRegistry(
+    { schemaVersion: 1, venues: [], locations: [], sources: [], providers: [] },
+    [bundle],
+  );
+  const version = digest(JSON.stringify([bundle.providerId, bundle.version, expected]));
+  expect(bundle.registry.sources[0]!.adapterVersion).toBe('v1');
+  expect(result.sources[0]).toEqual({ ...stagedGraph.source, adapterVersion: version });
+  expect(
+    venueHealthRun({
+      schemaVersion: 1,
+      registry,
+      results: [result],
+      runId: result.runId,
+      startedAt: now,
+      finishedAt: now,
+    }).providers[0]!.adapterVersions,
+  ).toEqual([version]);
+  const installation = JSON.parse(
+    Object.entries(installationFiles(bundle, 'a'.repeat(64))).find(([path]) =>
+      path.endsWith('/installation.json'),
+    )![1],
+  );
+  expect(installation.helperClosureHash).toBe(expected);
+  expect(installation.runtimeContractHash).toBe(
+    digest(JSON.stringify({ core: installation.runtimeCoreHash, helperClosureHash: expected })),
+  );
+});
+
+it('requalifies an immutable install without changing its effective checkpoint registry', () => {
+  const incumbent = VenueBundleResponseSchema.parse(syntheticBundle());
+  const replacement = { ...incumbent, version: 'v2', registryVersion: incumbent.version };
+  const baseline = ProviderRegistrySchema.parse({
+    schemaVersion: 1,
+    venues: [],
+    locations: [],
+    sources: [],
+    providers: [],
+  });
+  expect(
+    combineGeneratedRegistry(baseline, [VenueBundleResponseSchema.parse(replacement)]),
+  ).toEqual(combineGeneratedRegistry(baseline, [incumbent]));
+  expect(VenueWorkerBundleResponseSchema.safeParse(replacement).success).toBe(false);
+});
+
+it('held-out response overlap and incomplete per-source suites are rejected', async () => {
+  const f = await setup();
+  const bad = structuredClone(f.suite);
+  bad.cases[1]!.inputHash = bad.cases[0]!.inputHash;
+  await expect(freezeVenueReplaySuite(f.store, bad)).rejects.toThrow();
+});
+it('installer projections preserve exact model code and immutable source versions; no synthetic installation enters a checkout', async () => {
+  const bundle = syntheticBundle(),
+    files = installationFiles(bundle, 'a'.repeat(64));
+  expect(files['apps/event-collector/src/generated-venues/synthetic/v1/parser.mjs']).toBe(
+    bundle.parser.code,
+  );
+  expect(
+    JSON.parse(files['apps/event-collector/src/generated-venues/synthetic/v1/bundle.json']!),
+  ).toEqual(bundle);
+  expect(gitBlobSha('hello\n')).toBe('ce013625030ba8dba906f756967f9e9ca394464a');
+  expect(
+    catalogIndex([
+      {
+        slug: 'synthetic',
+        version: 'v1',
+        providerId: bundle.providerId,
+        promotionHash: 'a'.repeat(64),
+        active: false,
+      },
+    ]),
+  ).toContain("load:()=>import('./synthetic/v1/adapter.js')");
+});
+it('a reviewed synthetic install writes an active exact package without activating existing inactive venues or allowing repository apply', async () => {
+  const { dir, store, bundle, bundleHash, suite } = await setup();
+  const { result } = await syntheticWorker({ orchestrateVenueWorker, store, root: dir });
+  expect(result.report.bundleHash).toBe(bundleHash);
+  const suiteHash = await freezeVenueReplaySuite(store, suite);
+  // Model the installer input only. Real compiler/isolation is covered by the opt-in bridge, not this test.
+  const parserHash = digest(bundle.parser.code);
+  const isolation = {
+    verified: true,
+    image: ISOLATION_IMAGE,
+    architecture: 'arm64',
+    version: ISOLATION_VERSION,
+    probes: [{ cleanupConfirmed: true }],
+  };
+  const replayHash = await store.save(VenueReplayReportSchema, {
+    schemaVersion: 1,
+    kind: 'venue-graph-replay',
+    bundleHash,
+    suiteHash,
+    engineHash: venueEngineHash(),
+    runtimeContractHash: generatedRuntimeContractHash(),
+    helperClosureHash: venueParsingClosureHash(),
+    parserHash,
+    wrapperHash: digest(graphWrapper(bundle.parser.code, bundle)),
+    isolation,
+    compilation: {
+      status: 'passed',
+      candidateHash: parserHash,
+      compilerVersion: COMPILER_VERSION,
+      compilerFilesHash: digest(JSON.stringify(COMPILER_FILES)),
+      exitCode: 0,
+      signal: null,
+      error: null,
+    },
+    outcome: 'passed',
+    results: suite.cases.map(({ id, expectation }) => {
+      const hash = digest(canonical(expectation.value));
+      return { id, passed: true, status: 'accepted', expectedHash: hash, actualHash: hash };
+    }),
+  });
+  const baselineRegistryHash = await store.save(ProviderRegistrySchema, {
+    schemaVersion: 1,
+    venues: [],
+    locations: [],
+    sources: [],
+    providers: [],
+  });
+  const reviewInput = {
+    workerReportHash: result.reportHash!,
+    replayHash,
+    baselineRegistryHash,
+    previous: { kind: 'new-provider' },
+    review: {
+      reviewer: 'synthetic-test',
+      kind: 'simulation',
+      reviewedAt: now,
+      evidenceHash: await store.put('synthetic review'),
+      reason: 'Installer fixture only',
+      attestation:
+        'I reviewed this exact worker output, source contract, full graph replay, registry baseline and installation bytes.',
+    },
+  } as const;
+  const replay = await store.load(replayHash, VenueReplayReportSchema);
+  const { helperClosureHash: _, ...archived } = replay;
+  const archivedHash = await store.save(VenueReplayReportSchema, archived);
+  await expect(
+    reviewVenueInstallation(store, { ...reviewInput, replayHash: archivedHash }),
+  ).rejects.toThrow('Exact full graph replay required');
+  const wrongArchitectureHash = await store.save(VenueReplayReportSchema, {
+    ...replay,
+    isolation: { ...isolation, architecture: 'amd64' },
+  });
+  await expect(
+    reviewVenueInstallation(store, { ...reviewInput, replayHash: wrongArchitectureHash }),
+  ).rejects.toThrow('Actual verified isolation/compiler required');
+  const promotionHash = await reviewVenueInstallation(store, reviewInput);
+  const inactive = {
+    slug: 'disabled',
+    version: 'v1',
+    providerId: 'provider:disabled',
+    promotionHash: 'a'.repeat(64),
+    active: false,
+  };
+  const planHash = await planVenueInstallation(store, promotionHash, [inactive]);
+  await expect(applyVenueInstallation(store, planHash, dir)).rejects.toThrow(
+    'Synthetic installation cannot enter a repository',
+  );
+  const checkout = join(dir, '.local/event-collector/maintenance/simulation-checkout');
+  const installed = await simulateVenueInstallation(store, planHash, checkout);
+  expect(installed.active).toBe(true);
+  const root = join(checkout, 'apps/event-collector/src/generated-venues');
+  expect(JSON.parse(await readFile(join(root, 'catalog.json'), 'utf8'))).toEqual([
+    inactive,
+    {
+      slug: 'synthetic',
+      version: 'v1',
+      providerId: 'provider:synthetic',
+      promotionHash,
+      active: true,
+    },
+  ]);
+  expect(await readFile(join(root, 'index.ts'), 'utf8')).toContain(
+    'providerId:"provider:synthetic",active:true',
+  );
+  expect(await readFile(join(root, 'synthetic/v1/parser.mjs'), 'utf8')).toBe(bundle.parser.code);
+  expect(await readFile(join(root, 'synthetic/v1/worker-receipt.json'))).toEqual(
+    await store.blob(result.reportHash!),
+  );
+});
+it('installed runtime uses native mutable transport budgets and preserves explicit request representations', async () => {
+  const bundle = VenueBundleResponseSchema.parse(syntheticBundle()),
+    scenario = scenarios()[0]!;
+  const budgets: unknown[] = [],
+    representations: unknown[] = [];
+  const adapter = createVenueAdapter(bundle, syntheticTransition);
+  const result = await adapter.collect(
+    { runId: 'run:graph' as never, scope: { kind: 'date-bounded', from: '2026-11-20', to: null } },
+    {
+      clock: () => now,
+      transport: {
+        async get(url, _signal, budget, representation) {
+          budgets.push(budget);
+          representations.push(representation);
+          if (!budget) throw Error();
+          budget.remainingRequests--;
+          const found = scenario.responses.find((r) => r.url === url)!;
+          return {
+            url,
+            status: 200,
+            contentType: 'application/json',
+            body: Buffer.from(found.body),
+            attempts: 1,
+            capture: { sha256: found.captureHash, bodyPath: 'unused', provenancePath: 'unused' },
+          };
+        },
+      },
+    },
+  );
+  expect(result.disposition).toBe('accepted');
+  expect(result.sources[0]!.observations.map((o) => o.facts.title)).toEqual([
+    'Training A',
+    'Training B',
+  ]);
+  expect(budgets[0]).toBe(budgets[1]);
+  expect(representations).toEqual(['json', 'json']);
+});
+
+it('reconstructs exact SDK/source receipts and rejects edited bundles', async () => {
+  const f = await setup();
+  const { syntheticWorker } = await import('../acceptance/fixtures/venue-machine.mjs');
+  const { orchestrateVenueWorker } = await import('../src/maintenance/venue-worker.js');
+  const { verifiedVenueWorker } = await import('../src/maintenance/venue-install.js');
+  const worker = await syntheticWorker({ orchestrateVenueWorker, store: f.store, root: f.dir });
+  if (worker.result.report.code !== 'ready-for-validation') {
+    const receipt = worker.result.report.attemptHashes.at(-1);
+    if (receipt) {
+      const r = JSON.parse((await f.store.blob(receipt)).toString());
+      throw Error('Synthetic SDK failure: ' + r.result.error);
+    }
+  }
+  expect(worker.result.report.code).toBe('ready-for-validation');
+  expect(worker.result.report.status).toBe('ready-for-validation');
+  const original = await verifiedVenueWorker(f.store, worker.result.reportHash!);
+  expect(original.report.origin).toBe('synthetic');
+  expect(worker.modelCalls).toBe(2);
+  expect(worker.modelInputs[0]).toContain(
+    'Synthetic source discovery and generated state machine only.',
+  );
+  expect(worker.modelInputs[1]).toContain('Synthetic public discovery');
+  expect(worker.modelInputs.join('')).not.toContain('Held out future programme');
+  const edited = structuredClone(original.bundle);
+  edited.parser.code += '\n// changed after generation';
+  const editedHash = await f.store.put(canonical(edited));
+  const forged = await f.store.put(canonical({ ...original.report, bundleHash: editedHash }));
+  await expect(verifiedVenueWorker(f.store, forged)).rejects.toThrow('Edited or substituted');
+});
+
+it('rejects cycles between separately seeded calendars even when another root has a valid empty termination', async () => {
+  const bundle = VenueBundleResponseSchema.parse(syntheticBundle());
+  const urls = [home + '?A', home + '?B', home + '?C'];
+  const source = { ...bundle.registry.sources[0]!, entryUrls: urls };
+  const fetched: string[] = [];
+  const result = (await runVenueMachine(
+    {
+      source,
+      scope: { kind: 'date-bounded', from: '2026-11-20', to: null },
+      runId: 'run:cycle',
+      referenceTime: now,
+      previous: null,
+      contract: { ...bundle.contract.sources[0], initialState: {}, stateBytes: 1024 },
+    },
+    (input: any) => ({
+      state: {},
+      page: {
+        observations: [],
+        links:
+          input.response.url === urls[2]
+            ? []
+            : [
+                {
+                  url: input.response.url === urls[0] ? urls[1] : urls[0],
+                  kind: 'page',
+                  representation: 'json',
+                  reason: null,
+                },
+              ],
+        termination: input.response.url === urls[2] ? 'explicit-empty' : null,
+        emptyEvidence: input.response.url === urls[2],
+        hydrationMatched: true,
+        scopeProven: true,
+        locationIds: ['location:synthetic'],
+        evidenceLocator: 'cycle-fixture',
+      },
+    }),
+    async (wire) => {
+      fetched.push(wire.url);
+      return { url: wire.url, status: 200, body: wire.url, captureHash: digest(wire.url) };
+    },
+    digest,
+  )) as any;
+  expect(result.source.scopeComplete).toBe(false);
+  expect(result.source.diagnostics.map((d: any) => d.code)).toContain('pagination-loop');
+  expect(fetched).toEqual([urls[0], urls[1]]);
+});
+it('does not let a transition mutate host scope/budget authority or cite unobserved notice evidence', async () => {
+  const bundle = VenueBundleResponseSchema.parse(syntheticBundle()),
+    scenario = scenarios()[0]!,
+    input = scenarioInput(scenario);
+  const source = structuredClone(bundle.registry.sources[0]!);
+  const config = {
+    source,
+    ...input,
+    contract: {
+      ...bundle.contract.sources[0],
+      initialState: bundle.contract.initialState,
+      stateBytes: bundle.contract.stateBytes,
+    },
+  };
+  const get = async (wire: any) => input.responses.find((r) => r.url === wire.url)!;
+  const mutation = (await runVenueMachine(
+    config,
+    (value: any) => {
+      value.context.source.maxRequests = 1000;
+      return {};
+    },
+    get,
+    digest,
+  )) as any;
+  expect(mutation.source.scopeComplete).toBe(false);
+  expect(source.maxRequests).toBe(8);
+  const forged = (await runVenueMachine(
+    config,
+    (value: any, helpers: any) => {
+      const result = syntheticTransition(value, helpers);
+      const ref = {
+        ...result.page.observations[0].evidence[0],
+        url: 'https://official.example/unobserved',
+      };
+      result.page.observations[0].facts.notices = [
+        {
+          kind: 'other',
+          text: 'Unobserved',
+          priorSchedule: null,
+          priorLocationIds: [],
+          replacementOccurrenceId: null,
+          evidence: [ref],
+        },
+      ];
+      return result;
+    },
+    get,
+    digest,
+  )) as any;
+  expect(forged.source.scopeComplete).toBe(false);
+  expect(forged.source.diagnostics.map((d: any) => d.code)).toContain('observation-provenance');
+});
+it('preserves BOM bytes in native response envelopes so capture hashes match graph fixtures', async () => {
+  const { normalizedResponse } = await import('../src/maintenance/venue-runtime.js');
+  const body = Buffer.from('\uFEFF{}');
+  const result = normalizedResponse({
+    url: home,
+    status: 200,
+    contentType: 'application/json',
+    body,
+    attempts: 1,
+    capture: { sha256: digest(body), bodyPath: 'unused', provenancePath: 'unused' },
+  });
+  expect(result.body).toBe('\uFEFF{}');
+  expect(digest(result.body)).toBe(result.captureHash);
+});
+it('retains native HTTP failure evidence and reports physical retry attempts without parsing or accepting the source', async () => {
+  const f = await setup(),
+    bundle = f.bundle;
+  const { SourceTransport } = await import('../src/sources/transport.js');
+  let calls = 0,
+    parses = 0;
+  const transport = new SourceTransport({
+    runId: 'run:graph',
+    allowedHosts: ['official.example'],
+    captureRoot: join(f.dir, 'captures'),
+    maxRequests: 8,
+    now: () => Date.parse(now),
+    sleep: async () => {},
+    fetch: async () => {
+      calls++;
+      return new Response('synthetic maintenance', {
+        status: 503,
+        headers: { 'content-type': 'text/plain' },
+      });
+    },
+  });
+  const adapter = createVenueAdapter(bundle, () => {
+    parses++;
+    return {};
+  });
+  const result = await adapter.collect(
+    { runId: 'run:graph' as never, scope: { kind: 'date-bounded', from: '2026-11-20', to: null } },
+    { transport, clock: () => now },
+  );
+  expect(result.disposition).toBe('quarantined');
+  expect(calls).toBe(3);
+  expect(parses).toBe(0);
+  expect(result.sources[0]!.requestCount).toBe(3);
+  const evidence = result.sources[0]!.diagnostics.find((d) => d.code === 'source-http-503')!
+    .evidence[0]!;
+  expect(evidence.captureHash).toBe(digest('synthetic maintenance'));
+  expect(await readFile(join(f.dir, 'captures/sha256', evidence.captureHash), 'utf8')).toBe(
+    'synthetic maintenance',
+  );
+});

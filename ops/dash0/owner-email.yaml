@@ -1,0 +1,12 @@
+kind: Dash0NotificationChannel
+metadata:
+  name: Raus in Berlin owner email
+  labels:
+    dash0.com/origin: raus-in-berlin-ble347-owner-email
+spec:
+  type: email_v2
+  config:
+    recipients:
+      - __OWNER_EMAIL__
+    plaintext: false
+  frequency: 0s
