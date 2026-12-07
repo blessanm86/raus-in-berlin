@@ -42,8 +42,11 @@ const helpers: VenueHelpers = Object.freeze({
 });
 async function send(line: string) {
   const frame = line.replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-  if (Buffer.byteLength(frame) > 8388608 + Buffer.byteLength('{"value":}')) process.exit(1);
-  if (!process.stdout.write(frame + '\n')) await once(process.stdout, 'drain');
+  const bounded =
+    Buffer.byteLength(frame) > 8388608 + Buffer.byteLength('{"value":}')
+      ? '{"outputLimit":true}'
+      : frame;
+  if (!process.stdout.write(bounded + '\n')) await once(process.stdout, 'drain');
 }
 
 let transition: ((input: unknown, helpers: VenueHelpers) => unknown) | undefined;
@@ -82,7 +85,10 @@ for await (const line of createInterface({ input: process.stdin, crlfDelay: Infi
       await send('{"error":"transition-output-invalid"}');
       continue;
     }
-    if (Buffer.byteLength(result) > 8388608) process.exit(1);
+    if (Buffer.byteLength(result) > 8388608) {
+      await send('{"outputLimit":true}');
+      continue;
+    }
     await send('{"value":' + result + '}');
   }
 }

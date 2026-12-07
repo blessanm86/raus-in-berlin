@@ -195,6 +195,7 @@ export interface CollectResult {
     providerId?: string;
     occurrenceId?: string;
     isolationPhase?: GeneratedTransitionIsolationError['phase'];
+    isolationReason?: GeneratedTransitionIsolationError['reason'];
   }[];
 }
 const digest = (value: unknown) => createHash('sha256').update(stableJson(value)).digest('hex');
@@ -678,7 +679,19 @@ export async function collect(
                     },
                   });
               } catch (error) {
-                if (error instanceof GeneratedTransitionIsolationError) throw error;
+                if (error instanceof GeneratedTransitionIsolationError) {
+                  const code = error.venueScoped
+                    ? `generated-transition-venue-rejected-${error.reason}`
+                    : error.message;
+                  result.diagnostics.push({
+                    code,
+                    providerId: provider.id,
+                    isolationPhase: error.phase,
+                    isolationReason: error.reason,
+                  });
+                  if (!error.venueScoped) throw error;
+                  return rejected(provider.id, code);
+                }
                 // Retain well-shaped candidates separately; raw exception strings/invalid opaque payloads may contain secrets.
                 if (
                   raw &&
@@ -1153,7 +1166,9 @@ export async function collect(
               ...(result.sourceRedirects ? { sourceRedirects: result.sourceRedirects } : {}),
               committed: result.committed,
               commitOutcome: result.commitOutcome,
-              diagnostics: result.diagnostics,
+              diagnostics: result.diagnostics.map(
+                ({ isolationPhase, isolationReason, ...diagnostic }) => diagnostic,
+              ),
               ...(result.telemetry ? { telemetry: result.telemetry } : {}),
               collection: report,
               summary: result.summary,
@@ -1185,19 +1200,23 @@ export async function collect(
     });
   } catch (error) {
     result.exitCode = 1;
-    result.diagnostics.push({
-      code:
-        error instanceof MasterUnknownMetadata
-          ? error.code
-          : error instanceof GeneratedTransitionIsolationError
-            ? error.message
+    if (error instanceof GeneratedTransitionIsolationError) {
+      if (!result.diagnostics.some(({ code }) => code === error.message))
+        result.diagnostics.push({
+          code: error.message,
+          isolationPhase: error.phase,
+          isolationReason: error.reason,
+        });
+    } else {
+      result.diagnostics.push({
+        code:
+          error instanceof MasterUnknownMetadata
+            ? error.code
             : result.committed
               ? 'post-commit-storage-failure'
               : 'input-configuration-or-storage-failure',
-      ...(error instanceof GeneratedTransitionIsolationError
-        ? { isolationPhase: error.phase }
-        : {}),
-    });
+      });
+    }
   } finally {
     if (runHandle)
       endStage(runHandle, {

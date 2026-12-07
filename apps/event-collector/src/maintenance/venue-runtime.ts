@@ -163,6 +163,7 @@ export function createVenueAdapter(
                 signal,
                 (transition) => run(transition, signal),
                 helperHash,
+                deadline,
               )
         ) as { source: unknown };
         // The transition and archived graph fixtures retain the authored source version.

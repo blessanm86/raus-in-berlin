@@ -147,7 +147,7 @@ function fixtureTransport(scenario, requests = []) {
   };
 }
 
-test('scheduled startup quarantines unavailable generated providers, preserves their last good facts and collects legacy', async (t) => {
+test('scheduled collection quarantines unavailable or source-timed-out generated providers while preserving last good facts', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: new Date(now) });
   const root = await mkdtemp(join(tmpdir(), 'ble-runtime-quarantine-'));
   const dist = new URL('../../apps/event-collector/dist/generated-venues/', import.meta.url);
@@ -177,14 +177,15 @@ test('scheduled startup quarantines unavailable generated providers, preserves t
   };
   const scenario = scenarios()[0];
   let loads = 0,
-    requests = [];
+    requests = [],
+    sourceDeadline;
   generatedProviders.push({
     ...entry,
     async load() {
       loads++;
       const wrapper = await import(new URL(`${bundle.slug}/${bundle.version}/adapter.js`, dist));
-      // Exercise the exact installed wrapper before using a trusted fixture function instead of Docker in this test.
       assert.equal(wrapper.adapter.definition.id, bundle.providerId);
+      if (sourceDeadline) return wrapper;
       return { ...wrapper, adapter: createVenueAdapter(wrapper.bundle, syntheticTransition) };
     },
   });
@@ -229,6 +230,13 @@ test('scheduled startup quarantines unavailable generated providers, preserves t
         capture: { sha256: digest(body), bodyPath: 'unused', provenancePath: 'unused' },
       };
     }
+    if (sourceDeadline) {
+      // Expire the host-owned source deadline during the first fetch, with no frame in flight.
+      assert.equal(url, scenario.responses[0].url);
+      sourceDeadline.abort(new DOMException('test source deadline', 'TimeoutError'));
+      assert.equal(signal.reason, sourceDeadline.signal.reason);
+      throw signal.reason;
+    }
     return fixtureTransport(scenario).get(url, signal, budget, representation);
   });
   t.mock.method(console, 'log', () => {});
@@ -243,6 +251,7 @@ test('scheduled startup quarantines unavailable generated providers, preserves t
   }
   offlineExec[promisify.custom] = async (file, args, options) => {
     if (file !== '/usr/bin/docker') return execute(file, args, options);
+    if (sourceDeadline && args[2] !== 'image') return execute(file, args, options);
     assert.deepEqual(args, [
       '--host',
       'unix:///var/run/docker.sock',
@@ -333,9 +342,21 @@ test('scheduled startup quarantines unavailable generated providers, preserves t
     ['generated-engine-mismatch', { runtimeCoreHash: olderCore, engineHash: olderEngine }],
     ['generated-runtime-image-unavailable', {}],
     ['generated-runtime-host-unsupported', {}],
+    ['generated-transition-venue-rejected-source-timeout', {}],
   ];
   for (const [code, overrides] of startupCases)
     await t.test(code ?? 'matching runtime', async (st) => {
+      const timedOut = code === 'generated-transition-venue-rejected-source-timeout';
+      if (timedOut) {
+        sourceDeadline = new AbortController();
+        st.after(() => {
+          sourceDeadline = undefined;
+        });
+        const timeout = AbortSignal.timeout;
+        st.mock.method(AbortSignal, 'timeout', (ms) =>
+          ms === bundle.registry.sources[0].maxDurationMs ? sourceDeadline.signal : timeout(ms),
+        );
+      }
       env.RUNNER_TEMP = await mkdtemp(join(root, 'scheduled-'));
       const blobs = new Map();
       let writes = 0;
@@ -392,11 +413,21 @@ test('scheduled startup quarantines unavailable generated providers, preserves t
         summary.failedProviders,
         code ? [{ providerId: bundle.providerId, codes: [code] }] : [],
       );
-      assert.equal(loads, code === null ? 1 : 0, 'quarantine must not load the wrapper');
+      assert.deepEqual(
+        summary.isolationRejections,
+        timedOut
+          ? [{ providerId: bundle.providerId, phase: 'frame', reason: 'source-timeout' }]
+          : [],
+      );
+      assert.equal(loads, code === null || timedOut ? 1 : 0);
       assert.equal(inspections, code === 'generated-runtime-host-unsupported' ? 0 : 1);
       assert.deepEqual(requests, [
         ...legacyPages.keys(),
-        ...(code === null ? scenario.responses.map((page) => page.url) : []),
+        ...(code === null
+          ? scenario.responses.map((page) => page.url)
+          : timedOut
+            ? [scenario.responses[0].url]
+            : []),
       ]);
       const restored = await validate(
         await readFile(join(env.RUNNER_TEMP, 'collector-state/data/master.json')),
@@ -495,13 +526,13 @@ test('rejects isolate Node or helper mismatch, truncated or oversized frames, an
   );
   await assert.rejects(
     withHostedTransition(harmless, deadline(), (fn) => fn({ body: 'x'.repeat(16777216) })),
-    GeneratedTransitionIsolationError,
+    { reason: 'input-size', venueScoped: true },
   );
   await assert.rejects(
     withHostedTransition('export function transition() { process.exit(0); }', deadline(), (fn) =>
       fn({}),
     ),
-    GeneratedTransitionIsolationError,
+    { reason: 'protocol', venueScoped: false },
   );
   await assert.rejects(
     withHostedTransition(
@@ -509,7 +540,7 @@ test('rejects isolate Node or helper mismatch, truncated or oversized frames, an
       deadline(),
       (fn) => fn({}),
     ),
-    GeneratedTransitionIsolationError,
+    { reason: 'output-size', venueScoped: true },
   );
   const signal = new AbortController();
   await assert.rejects(
@@ -521,7 +552,7 @@ test('rejects isolate Node or helper mismatch, truncated or oversized frames, an
         return fn({});
       },
     ),
-    GeneratedTransitionIsolationError,
+    { reason: 'cancelled', venueScoped: false },
   );
   assert.deepEqual(containers(), before);
 });
@@ -571,12 +602,14 @@ test('a six-second ready reply is allowed, but a six-second transition frame is 
     {
       message: 'generated-transition-isolation-failed',
       phase: 'frame',
+      reason: 'timeout',
+      venueScoped: true,
     },
   );
   assert.deepEqual(containers(), before);
 });
 
-test('a timed-out installed parser cannot change a restored master, private checkpoint, or publication', async (t) => {
+test('a truncated installed parser protocol cannot change a restored master, private checkpoint, or publication', async (t) => {
   const before = containers();
   const root = await mkdtemp(join(tmpdir(), 'ble-transition-checkpoint-'));
   const seed = join(root, 'seed');
@@ -651,13 +684,36 @@ test('a timed-out installed parser cannot change a restored master, private chec
   });
   const writeCount = writes.length;
   const requests = [];
-  bundle.parser.code = 'export async function transition() { return new Promise(() => {}); }';
+  const spawn = childProcess.spawn;
+  t.mock.method(childProcess, 'spawn', (file, args, options) => {
+    if (file !== '/usr/bin/docker' || args[2] !== 'start') return spawn(file, args, options);
+    return spawn(
+      process.execPath,
+      [
+        '--input-type=module',
+        '-e',
+        `
+      import { createInterface } from 'node:readline';
+      for await (const line of createInterface({ input: process.stdin })) {
+        if (typeof JSON.parse(line) === 'string') console.log('{"ready":true}');
+        else { console.log('not a JSON frame'); break; }
+      }
+    `,
+      ],
+      options,
+    );
+  });
+  syncBuiltinESMExports();
+  t.after(() => {
+    t.mock.restoreAll();
+    syncBuiltinESMExports();
+  });
   await assert.rejects(
     runCollection({
       loadServices: () => scopedServices(bundle, requests),
       createStore: () => store,
     }),
-    { message: 'generated-transition-isolation-failed: frame' },
+    { message: `generated-transition-isolation-failed: frame protocol (${bundle.providerId})` },
   );
   assert.equal(
     requests.length,

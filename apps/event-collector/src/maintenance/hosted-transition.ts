@@ -22,10 +22,29 @@ const worker = new URL(
 );
 
 type IsolationPhase = 'create' | 'start' | 'ready' | 'frame' | 'close';
+type IsolationReason =
+  | 'lifecycle'
+  | 'protocol'
+  | 'protocol-output-size'
+  | 'cancelled'
+  | 'source-timeout'
+  | 'timeout'
+  | 'input-size'
+  | 'output-size';
 
 export class GeneratedTransitionIsolationError extends Error {
-  constructor(readonly phase: IsolationPhase) {
+  constructor(
+    readonly phase: IsolationPhase,
+    readonly reason: IsolationReason = 'lifecycle',
+  ) {
     super('generated-transition-isolation-failed');
+  }
+
+  get venueScoped() {
+    return (
+      this.phase === 'frame' &&
+      ['source-timeout', 'timeout', 'input-size', 'output-size'].includes(this.reason)
+    );
   }
 }
 
@@ -64,6 +83,7 @@ export async function withHostedTransition<T>(
   signal: AbortSignal,
   run: (transition: (input: unknown) => Promise<unknown>) => Promise<T>,
   helperHash?: string,
+  sourceDeadline?: AbortSignal,
 ): Promise<T> {
   if (!supportedHost() || signal.aborted) throw new GeneratedTransitionIsolationError('create');
   const prefix = join(tmpdir(), 'ble-transition-');
@@ -153,32 +173,36 @@ export async function withHostedTransition<T>(
       stderrBytes = 0,
       length = 0;
     const chunks: Buffer[] = [];
-    const fail = () => {
-      failure ??= new GeneratedTransitionIsolationError(phase);
+    const fail = (reason: IsolationReason) => {
+      failure ??= new GeneratedTransitionIsolationError(phase, reason);
       pending?.reject(failure);
       pending = undefined;
       child.kill('SIGKILL');
+      return failure;
     };
-    const closed = new Promise<boolean>((resolve) => {
-      child.on('error', fail);
+    const abort = () =>
+      fail(
+        sourceDeadline?.aborted && signal.reason === sourceDeadline.reason
+          ? 'source-timeout'
+          : 'cancelled',
+      );
+    const closed = new Promise<void>((resolve) => {
+      child.on('error', () => fail('lifecycle'));
       child.on('close', (code) => {
-        if (!ending || code !== 0 || pending || length) fail();
-        resolve(!failure);
+        if (!ending || code !== 0 || pending || length) fail('protocol');
+        resolve();
       });
     });
-    child.stdin.on('error', fail);
+    child.stdin.on('error', () => fail('protocol'));
     child.stderr.on('data', (data: Buffer) => {
-      if ((stderrBytes += data.length) > 16 * 1024) fail();
+      if ((stderrBytes += data.length) > 16 * 1024) fail('protocol');
     });
     child.stdout.on('data', (data: Buffer) => {
       if (failure) return;
       const end = data.indexOf(10);
-      if (
-        !pending ||
-        (length += data.length) > outputBytes ||
-        (end >= 0 && end !== data.length - 1)
-      )
-        return fail();
+      if (!pending || (end >= 0 && end !== data.length - 1)) return fail('protocol');
+      // The fixed worker never sends a raw oversized frame; only its bounded limit reply is local.
+      if ((length += data.length) > outputBytes) return fail('protocol-output-size');
       chunks.push(data);
       if (end < 0) return;
       let value: unknown;
@@ -187,7 +211,7 @@ export async function withHostedTransition<T>(
           new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks, length - 1)),
         );
       } catch {
-        return fail();
+        return fail('protocol');
       }
       const request = pending;
       pending = undefined;
@@ -196,14 +220,15 @@ export async function withHostedTransition<T>(
     });
     const exchange = async (value: unknown, timeout = frameMs) => {
       if (failure) throw failure;
-      if (signal.aborted || pending) throw new GeneratedTransitionIsolationError(phase);
+      if (signal.aborted) throw abort();
+      if (pending) throw fail('protocol');
       // Node readline in the isolate also splits literal Unicode line separators.
       const frame =
         JSON.stringify(value)
           .replace(/\u2028/g, '\\u2028')
           .replace(/\u2029/g, '\\u2029') + '\n';
-      if (Buffer.byteLength(frame) > inputBytes) throw new GeneratedTransitionIsolationError(phase);
-      const timer = setTimeout(fail, timeout);
+      if (Buffer.byteLength(frame) > inputBytes) throw fail('input-size');
+      const timer = setTimeout(() => fail('timeout'), timeout);
       try {
         return await new Promise<unknown>((resolve, reject) => {
           pending = { resolve, reject };
@@ -213,48 +238,41 @@ export async function withHostedTransition<T>(
         clearTimeout(timer);
       }
     };
-    signal.addEventListener('abort', fail, { once: true });
+    signal.addEventListener('abort', abort, { once: true });
     try {
       const ready = await exchange(code, startupMs);
-      if (JSON.stringify(ready) !== '{"ready":true}')
-        throw new GeneratedTransitionIsolationError('ready');
+      if (JSON.stringify(ready) !== '{"ready":true}') throw fail('protocol');
+      if (failure) throw failure;
       phase = 'frame';
-      let protocolFailed = false;
       const result = await run(async (input) => {
-        let reply: unknown;
-        try {
-          reply = await exchange(input);
-          if (
-            !reply ||
-            typeof reply !== 'object' ||
-            Object.keys(reply).length !== 1 ||
-            !('value' in reply || ('error' in reply && typeof reply.error === 'string'))
-          )
-            throw new GeneratedTransitionIsolationError('frame');
-        } catch {
-          protocolFailed = true;
-          throw new GeneratedTransitionIsolationError('frame');
-        }
+        const reply = await exchange(input);
+        if (!reply || typeof reply !== 'object' || Object.keys(reply).length !== 1)
+          throw fail('protocol');
+        if ('outputLimit' in reply && reply.outputLimit === true) throw fail('output-size');
         if ('value' in reply) return reply.value;
         // Candidate-level rejection is distinct from failure to run the boundary.
-        throw Error((reply as { error: string }).error);
+        if ('error' in reply && typeof reply.error === 'string') throw Error(reply.error);
+        throw fail('protocol');
       });
-      if (protocolFailed || failure || signal.aborted)
-        throw new GeneratedTransitionIsolationError('frame');
+      if (failure) throw failure;
+      if (signal.aborted) throw abort();
       phase = 'close';
       ending = true;
-      if (JSON.stringify(await exchange(null)) !== '{"closed":true}')
-        throw new GeneratedTransitionIsolationError('close');
+      if (JSON.stringify(await exchange(null)) !== '{"closed":true}') throw fail('protocol');
       child.stdin.end();
-      const timer = setTimeout(fail, frameMs);
+      const timer = setTimeout(() => fail('timeout'), frameMs);
       try {
-        if (!(await closed)) throw new GeneratedTransitionIsolationError('close');
+        await closed;
+        if (failure) throw failure;
       } finally {
         clearTimeout(timer);
       }
       return result;
+    } catch (error) {
+      // The graph may catch transition errors; never return a result after a boundary failure.
+      throw failure ?? error;
     } finally {
-      signal.removeEventListener('abort', fail);
+      signal.removeEventListener('abort', abort);
       child.kill('SIGKILL');
       await closed;
     }
