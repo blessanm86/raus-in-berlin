@@ -103,7 +103,7 @@ export class TransferBudget {
         maxBytes,
         cache ? { ...options, useCache: false } : options,
       );
-      const size = value?.bytes?.length ?? 0;
+      const size = value?.receivedBytes ?? value?.bytes?.length ?? 0;
       if (!integer(size) || size > maxBytes) {
         this.receivedBytes += integer(size) ? size : 0;
         fail('Store exceeded reserved download bound');

@@ -21,7 +21,7 @@ const revisionField = '_r2Revision';
 const status = (error) => error?.$metadata?.httpStatusCode;
 
 export function r2Client(env = process.env, jurisdiction = 'eu') {
-  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = env;
+  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = r2Credentials(env);
   if (
     !/^[a-f0-9]{32}$/.test(R2_ACCOUNT_ID ?? '') ||
     !/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(R2_BUCKET ?? '') ||
@@ -40,11 +40,23 @@ export function r2Client(env = process.env, jurisdiction = 'eu') {
   });
 }
 
+function r2Credentials(env = process.env) {
+  if (!Object.hasOwn(env, 'PRIVATE_STORAGE_R2')) return env;
+  try {
+    const credentials = JSON.parse(env.PRIVATE_STORAGE_R2);
+    if (!credentials || typeof credentials !== 'object' || Array.isArray(credentials))
+      throw Error();
+    return credentials;
+  } catch {
+    throw Error('Invalid private R2 configuration');
+  }
+}
+
 // Production and copy have different fixed ceilings. Count requests before send,
 // including failures; disable SDK retries so a request cannot bypass accounting.
 export function privateR2Store({
   client = r2Client(),
-  bucket = process.env.R2_BUCKET,
+  bucket = r2Credentials().R2_BUCKET,
   limits = { put: 256, list: 100, delete: 1024 },
   readOnly = false,
   rawCopy = false,
@@ -54,6 +66,7 @@ export function privateR2Store({
     writtenBytes = 0,
     budgetExceeded;
   async function send(kind, Command, input) {
+    if (budgetExceeded && ['put', 'list', 'delete'].includes(kind)) throw Error(budgetExceeded);
     if (operations[kind] >= (limits[kind] ?? Infinity)) {
       budgetExceeded ??= `r2-${kind}-budget-exceeded`;
       throw Error(budgetExceeded);
@@ -142,7 +155,7 @@ export function privateR2Store({
             bytes = Buffer.from(JSON.stringify(logical) + (bytes.at(-1) === 10 ? '\n' : ''));
           }
         }
-        return { bytes, etag: result.ETag };
+        return { bytes, receivedBytes: size, etag: result.ETag };
       } catch (error) {
         if (status(error) === 404) return null;
         throw Error('Private R2 read failed');

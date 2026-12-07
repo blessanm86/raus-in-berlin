@@ -109,17 +109,16 @@ export function assessPublishedData(live, expected, pointerWrittenAt, now) {
 
 async function watchPublishedData(live, now) {
   try {
-    const [{ head }, { privateBlobReader }, publication] = await Promise.all([
-      import('@vercel/blob'),
-      import('../checkpoints/vercel.mjs'),
+    const [{ privateStorage }, publication] = await Promise.all([
+      import('../checkpoints/private-storage.mjs'),
       import('../collection/blob-publication.mjs'),
     ]);
-    const store = publication.withBlobReadRetries(privateBlobReader());
+    const store = publication.withBlobReadRetries(privateStorage({ readOnly: true }));
     const pointer = await publication.readPublicationPointer(store);
     if (!pointer) return 'unknown';
     const { snapshot } = await publication.readBlobPublication(store, pointer);
-    const metadata = await head('public-programme/v1/latest.json');
-    if (metadata.etag !== pointer.etag.replace(/^W\//, '')) return 'unknown';
+    const metadata = await store.head('public-programme/v1/latest.json');
+    if (metadata?.etag !== pointer.etag.replace(/^W\//, '')) return 'unknown';
     return assessPublishedData(live, snapshot.generatedAt, metadata.uploadedAt.getTime(), now);
   } catch {
     // SDK errors may include credentialed URLs. Unknown evidence never clears an incident.

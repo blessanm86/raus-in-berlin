@@ -356,7 +356,7 @@ test('the existing schedule runs one trusted, non-deploy watch with the only iss
   assert.doesNotMatch(watch, /needs:|VERCEL_DEPLOY_TOKEN|\b(?:secrets|vars)\./);
   assert.match(
     watch,
-    /BLOB_READ_WRITE_TOKEN: \$\{\{ fromJSON\(steps\.blob\.outputs\.values \|\| '\{\}'\)\.VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN \}\}/,
+    /path: \/ci\/storage[\s\S]*PRIVATE_STORAGE_BACKEND: r2\s+PRIVATE_STORAGE_R2: \$\{\{ steps\.storage\.outputs\.values \}\}/,
   );
   assert.match(watch, /RELEASE_WATCH_DATA_STATUS: \$\{\{ steps\.check\.outputs\.data-status \}\}/);
   const [incident, exporter] = watch.split(
@@ -373,7 +373,7 @@ test('the existing schedule runs one trusted, non-deploy watch with the only iss
     exporter,
     /continue-on-error: true\n[\s\S]*run: node scripts\/ci\/public-release\.mjs --export-publication-gauge/,
   );
-  assert.doesNotMatch(exporter, /BLOB_READ_WRITE_TOKEN|RELEASE_WATCH_/);
+  assert.doesNotMatch(exporter, /BLOB_READ_WRITE_TOKEN|PRIVATE_STORAGE_R2|RELEASE_WATCH_/);
   assert.equal([...(wrapper + workflow).matchAll(/issues: write/g)].length, 1);
   assert.match(
     annotate,

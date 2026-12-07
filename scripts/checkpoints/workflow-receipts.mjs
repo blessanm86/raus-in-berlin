@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { privateBlobStore } from './vercel.mjs';
+import { privateStorage } from './private-storage.mjs';
 
 const limit = 16 * 1024 ** 2;
 const receiptId = /^[1-9]\d{0,19}\/[1-9]\d{0,8}$/;
@@ -54,7 +54,7 @@ export async function workflowReceipts(store, command, env) {
 
 if (import.meta.main) {
   try {
-    await workflowReceipts(privateBlobStore(), process.argv[2], process.env);
+    await workflowReceipts(privateStorage(), process.argv[2], process.env);
   } catch {
     console.error('Private receipt operation failed. Do not release or retry a fence implicitly.');
     process.exitCode = 1;

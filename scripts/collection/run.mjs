@@ -23,7 +23,7 @@ import {
   validateMaster as validateCheckpointMaster,
 } from '../checkpoints/cli.mjs';
 import { additiveRegistryChange } from '../checkpoints/registry-delta.mjs';
-import { privateBlobStore } from '../checkpoints/vercel.mjs';
+import { privateStorage } from '../checkpoints/private-storage.mjs';
 import {
   CheckpointUnknownMetadata,
   checkpointFileLimit,
@@ -155,7 +155,7 @@ function isolationStop(phase) {
 
 export async function runCollection({
   loadServices = defaultServices,
-  createStore = privateBlobStore,
+  createStore = privateStorage,
 } = {}) {
   // Opt-in OTLP export (WGB_TELEMETRY_ENABLED=true); absent/false keeps telemetry off.
   // Snapshot before any other work, as the CLI does. Only fixed diagnostic codes reach stderr.
@@ -237,16 +237,39 @@ export async function runCollection({
         return code;
       } finally {
         const { cacheHits, cacheBytes, blobBytes } = budget.summary();
+        const usage = failureContext.store?.usage?.();
         emitSignal(
           telemetryServices.telemetry,
           { stage: 'checkpoint-transfer' },
-          { outcome },
+          {
+            outcome,
+            ...(usage?.budgetExceeded ? { code: usage.budgetExceeded, error: 'storage' } : {}),
+          },
           {
             cacheHits,
             cacheBytes,
             blobBytes,
+            ...(usage
+              ? {
+                  r2ReadBytes: usage.readBytes,
+                  r2WrittenBytes: usage.writtenBytes,
+                  r2GetOperations: usage.operations.get,
+                  r2HeadOperations: usage.operations.head,
+                  r2PutOperations: usage.operations.put,
+                  r2ListOperations: usage.operations.list,
+                  r2DeleteOperations: usage.operations.delete,
+                }
+              : {}),
           },
         );
+        if (usage) {
+          const line = `R2 collection usage: ${JSON.stringify(usage)}`;
+          console.log(line);
+          if (process.env.GITHUB_STEP_SUMMARY)
+            await writeFile(process.env.GITHUB_STEP_SUMMARY, `\n${line}\n`, { flag: 'a' }).catch(
+              () => console.error('r2-usage-summary-write-failed'),
+            );
+        }
       }
     },
   );
@@ -269,6 +292,7 @@ async function runCheckpointedCollection({
 }) {
   process.env.VERCEL_BLOB_RETRIES = '0';
   const store = withBlobReadRetries(createStore());
+  failureContext.store = store;
   const operationNow = services.clock();
   let base = await readLatestObjects(store, { budget });
   if (!base)
@@ -599,6 +623,8 @@ async function runCheckpointedCollection({
   };
   await mkdir(output, { mode: 0o700 });
   async function finish(status) {
+    const storageUsage = store.usage?.();
+    if (storageUsage?.budgetExceeded) throw Error(storageUsage.budgetExceeded);
     // Scheduled collection only, after checkpoint save and outside public provenance.
     if (
       result &&
@@ -612,6 +638,7 @@ async function runCheckpointedCollection({
     }
     summary.status = status;
     summary.transfer = budget.summary();
+    if (storageUsage) summary.r2 = storageUsage;
     await writeFile(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', {
       mode: 0o600,
     });
@@ -786,6 +813,7 @@ if (import.meta.main)
           await writeTransferFailure({
             ...failureContext,
             maintenanceFence: error.maintenanceFence,
+            r2: failureContext.store?.usage?.(),
           });
         } catch {
           /* Preserve failure without leaking SDK errors. */

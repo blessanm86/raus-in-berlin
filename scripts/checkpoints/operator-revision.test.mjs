@@ -37,6 +37,11 @@ test('only exact dispatcher or reviewed ancestor can supply operator code', asyn
     pinned: false,
   });
   assert.equal(resolveOperatorRevision({ ...context, requestedSha: old }).operatorSha, old);
+  assert.throws(
+    () => resolveOperatorRevision({ ...context, requestedSha: old, backend: 'r2' }),
+    /predates R2 support/,
+  );
+  assert.equal(resolveOperatorRevision({ ...context, backend: 'r2' }).operatorSha, current);
   for (const mode of ['verify-state', 'gc-apply', 'gc-plan', 'evidence-export', 'migration-plan'])
     assert.throws(
       () => resolveOperatorRevision({ ...context, requestedSha: old, mode }),

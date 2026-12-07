@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { exportObjectEvidence } from './object-evidence.mjs';
-import { privateBlobStore } from './vercel.mjs';
+import { privateStorage } from './private-storage.mjs';
 import { sha256 } from './store.mjs';
 import { TransferBudget, readLatestObjects, planObjectGarbageCollection } from './objects.mjs';
 import { migrateObjectStorage } from './object-migration.mjs';
@@ -30,7 +30,7 @@ export async function runMaintenance(env = process.env) {
   );
   // The pinned SDK performs one GET per call. Disable SDK control-API retries too.
   process.env.VERCEL_BLOB_RETRIES = '0';
-  const store = privateBlobStore();
+  const store = privateStorage();
   let result;
   try {
     let reviewed = null;
@@ -127,6 +127,8 @@ export async function runMaintenance(env = process.env) {
     throw Error(
       'Storage maintenance stopped; inspect private receipt. No automatic retry or fence release.',
     );
+  } finally {
+    if (store.usage) console.log('R2 maintenance usage:', JSON.stringify(store.usage()));
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)

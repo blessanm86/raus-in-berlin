@@ -130,11 +130,18 @@ test('private Blob CAS accepts a current weak read ETag, not a stale one', async
     const key = 'collector/v2/objects/offline.gz';
     const metadataPath = `/api/blob?${new URLSearchParams({ url: key })}`;
     const mock = agent.get(api);
-    mock.intercept({ method: 'GET', path: metadataPath }).reply(200, { size: 381 });
+    const uploadedAt = '2026-12-07T04:00:00.000Z';
+    mock
+      .intercept({ method: 'GET', path: metadataPath })
+      .reply(200, { size: 381, etag: '"storage-revision"', uploadedAt });
     mock
       .intercept({ method: 'GET', path: metadataPath })
       .reply(404, { error: { code: 'not_found' } });
-    assert.deepEqual(await store.head(key), { size: 381 });
+    assert.deepEqual(await store.head(key), {
+      size: 381,
+      etag: '"storage-revision"',
+      uploadedAt: new Date(uploadedAt),
+    });
     assert.equal(await store.head(key), null);
   });
 

@@ -283,14 +283,14 @@ test('PR validation has no production credentials and deployment only uses the t
   );
   assert.match(
     release,
-    /required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN\s+- name: Fetch and validate the current production Blob snapshot\s+env:\s+BLOB_READ_WRITE_TOKEN: \$\{\{ fromJSON\(steps\.blob\.outputs\.values \|\| '\{\}'\)\.VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN \}\}/,
+    /path: \/ci\/storage\s+required: R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET\s+- name: Fetch and validate the current production R2 snapshot\s+env:\s+PRIVATE_STORAGE_BACKEND: r2\s+PRIVATE_STORAGE_R2: \$\{\{ steps\.storage\.outputs\.values \}\}/,
   );
   assert.match(
     job,
     /required: VERCEL_DEPLOY_TOKEN\s+- name: Deploy validated static files\s+if: steps\.current\.outputs\.current == 'true'\s+[\s\S]*?env:\s+VERCEL_DEPLOY_TOKEN: \$\{\{ fromJSON\(steps\.vercel\.outputs\.values \|\| '\{\}'\)\.VERCEL_DEPLOY_TOKEN \}\}/,
   );
   assert.doesNotMatch(release, /VERCEL_DEPLOY_TOKEN/);
-  assert.doesNotMatch(job, /BLOB_READ_WRITE_TOKEN/);
+  assert.doesNotMatch(job, /BLOB_READ_WRITE_TOKEN|PRIVATE_STORAGE_R2/);
   assert.match(
     select,
     /ref: \$\{\{ github\.event\.pull_request\.base\.sha \|\| github\.event\.before \|\| 'main' \}\}/,

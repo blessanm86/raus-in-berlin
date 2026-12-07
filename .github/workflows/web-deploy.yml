@@ -206,20 +206,21 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Build the public data schema
         run: pnpm exec nx run @raus-in-berlin/events:build --skip-nx-cache
-      - name: Read the production Blob token
-        id: blob
+      - name: Read the private R2 credentials
+        id: storage
         uses: ./.github/actions/read-infisical
         with:
-          path: /ci/blob
-          required: VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN
-      - name: Fetch and validate the current production Blob snapshot
+          path: /ci/storage
+          required: R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET
+      - name: Fetch and validate the current production R2 snapshot
         env:
-          BLOB_READ_WRITE_TOKEN: ${{ fromJSON(steps.blob.outputs.values || '{}').VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN }}
-        run: node scripts/collection/blob-publication.mjs stage "$RUNNER_TEMP/public-blob-snapshot"
-      - name: Build and verify the Blob-backed production artifact
+          PRIVATE_STORAGE_BACKEND: r2
+          PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
+        run: node scripts/collection/blob-publication.mjs stage "$RUNNER_TEMP/public-r2-snapshot"
+      - name: Build and verify the R2-backed production artifact
         working-directory: apps/web
         env:
-          PUBLIC_SNAPSHOT_DIR: ${{ runner.temp }}/public-blob-snapshot
+          PUBLIC_SNAPSHOT_DIR: ${{ runner.temp }}/public-r2-snapshot
         run: |
           pnpm run build
           node scripts/verify-build.mjs

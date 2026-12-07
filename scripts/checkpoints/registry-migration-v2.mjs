@@ -24,7 +24,7 @@ import {
   restoreObjectPaths,
   saveObjectCheckpoint,
 } from './objects.mjs';
-import { privateBlobReader, privateBlobStore } from './vercel.mjs';
+import { privateStorage } from './private-storage.mjs';
 
 const HASH = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{40}$/;
@@ -473,7 +473,7 @@ async function main(env = process.env) {
         masterRevision: Number(env.REGISTRY_MASTER_REVISION),
       },
       root: join(env.RUNNER_TEMP, 'registry-migration-v2'),
-      store: mode === 'plan' ? privateBlobReader() : privateBlobStore(),
+      store: privateStorage({ readOnly: mode === 'plan' }),
       onCheck(check) {
         failedCheck = check;
       },
