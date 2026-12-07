@@ -1,0 +1,1220 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:orwohaus-programme",
+      "runId": "run:orwohaus-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "6e80a1dba4ff8535be69093f26eb6d590a9ee822b4ba74b40ab9ea5edcf68f47",
+          "body": "<html><body><div class=\"em pixelbones em-list em-events-list\" id=\"em-events-list-1\" data-view-id=\"1\"><table class=\"events-table\"><thead><tr><th>Datum/Zeit</th><th>Veranstaltung</th></tr></thead><tbody>\n<tr>\n<td>\n19.12.2026<br/>\n21:00 - 23:59\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/jamsession-im-orwohaus-2026-12-19/\">Jamsession im ORWOhaus</a>\n</td>\n</tr>\n<tr>\n<td>\n08.02.2027 - 09.02.2027<br/>\n18:30 - 01:00\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/12299/\">SERIOUS BLACK - Keeper of the Light Tour 2027</a>\n<br/><i>ORWOhaus e.V. &#8211; Showroom 104, Berlin </i>\n</td>\n</tr>\n</tbody></table><div class=\"em-pagination em-ajax\"><span class=\"page-numbers current\">1</span> <a class=\"page-numbers\" href=\"/veranstaltungen/?pno=2\">2</a> <a class=\"next page-numbers\" href=\"/veranstaltungen/?pno=2\">&gt;</a></div></div><aside id=\"text-14\"><h2>Jam-Session im ORWOhaus</h2><p>jeden 2. Samstag | ab 21 Uhr<br>in der Backstage-Bar (1. Etage)</p></aside></body></html>",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+          "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+          "body": "<html><body><div class=\"em pixelbones em-list em-events-list\" id=\"em-events-list-1\" data-view-id=\"1\"><table class=\"events-table\"><thead><tr><th>Datum/Zeit</th><th>Veranstaltung</th></tr></thead><tbody>\n<tr>\n<td>\n24.04.2027<br/>\n21:00 - 23:59\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/jamsession-im-orwohaus-2027-04-24/\">Jamsession im ORWOhaus</a>\n\n</td>\n</tr>\n</tbody></table><div class=\"em-pagination em-ajax\"><a class=\"page-numbers\" href=\"/veranstaltungen/\">1</a> <span class=\"page-numbers current\">2</span></div></div><aside id=\"text-14\"><h2>Jam-Session im ORWOhaus</h2><p>jeden 2. Samstag | ab 21 Uhr<br>in der Backstage-Bar (1. Etage)</p></aside></body></html>",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:orwohaus-programme",
+      "adapterVersion": "orwohaus-programme-v1",
+      "runId": "run:orwohaus-training",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:orwohaus-programme",
+          "runId": "run:orwohaus-training",
+          "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+          "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+          "locator": "#em-events-list-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:orwohaus",
+            "location:orwohaus-showroom-104",
+            "location:orwohaus-backstage-bar",
+            "location:orwohaus-oha"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-training",
+              "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+              "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+              "locator": "#em-events-list-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.orwohaus.de/veranstaltungen/",
+            "https://www.orwohaus.de/veranstaltungen/?pno=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:18f386bf023f59587874a70f613130e477747b47a7117485f561be899e749ba2",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/12299/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/12299/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SERIOUS BLACK - Keeper of the Light Tour 2027",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-08",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-08T17:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-02-09",
+                "localTime": "01:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-09T00:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "08.02.2027 - 09.02.2027 18:30 - 01:00"
+            },
+            "locationIds": [
+              "location:orwohaus-showroom-104"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-training",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "6e80a1dba4ff8535be69093f26eb6d590a9ee822b4ba74b40ab9ea5edcf68f47",
+              "locator": "/events/12299/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "56700400cbc5470ed97bd30193ae15addcb7a91aacf8a3caa17db376795adc24",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:63c57e0159c0892b63d30532b915240ef9dc7f26f9e37f304da89900eaea3d03",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2026-12-19/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2026-12-19/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jamsession im ORWOhaus",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-19",
+                "localTime": "23:59",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T22:59:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "19.12.2026 21:00 - 23:59"
+            },
+            "locationIds": [
+              "location:orwohaus-backstage-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-training",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "6e80a1dba4ff8535be69093f26eb6d590a9ee822b4ba74b40ab9ea5edcf68f47",
+              "locator": "/events/jamsession-im-orwohaus-2026-12-19/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c0b2990dd6d53a734957dcf1cc0da527e68ccb5d445373f39d78ddd721a40b65",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3849545ac6fdfcfc316daa6b0236d641f3e51740c0f16f82afc6e6420681a5dd",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2027-04-24/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2027-04-24/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jamsession im ORWOhaus",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-24",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-24T19:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-04-24",
+                "localTime": "23:59",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-24T21:59:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "24.04.2027 21:00 - 23:59"
+            },
+            "locationIds": [
+              "location:orwohaus-backstage-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-training",
+              "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+              "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+              "locator": "/events/jamsession-im-orwohaus-2027-04-24/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "46c6f08b093b84bf3e7d6c7e00315101a02a2eefa026316ee5f7cdf514882057",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:orwohaus-programme",
+      "runId": "run:orwohaus-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+          "body": "<html><body><div class=\"em pixelbones em-list em-events-list\" id=\"em-events-list-1\" data-view-id=\"1\"><table class=\"events-table\"><thead><tr><th>Datum/Zeit</th><th>Veranstaltung</th></tr></thead><tbody>\n<tr>\n<td>\n27.05.2027 - 29.05.2027<br/>\n16:00 - 20:00\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/berlin-desecration-fest-3/\">Berlin Desecration Fest</a>\n\n</td>\n</tr>\n<tr>\n<td>\n12.08.2027 - 15.08.2027<br/>\n17:00 - 02:00\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/orwohaus-festival-xx-das-jubilaeum/\">ORWOhaus Festival XX - Das Jubiläum</a>\n\n</td>\n</tr>\n</tbody></table></div><aside id=\"text-14\"><h2>Jam-Session im ORWOhaus</h2><p>jeden 2. Samstag | ab 21 Uhr<br>in der Backstage-Bar (1. Etage)</p></aside></body></html>",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:orwohaus-programme",
+      "adapterVersion": "orwohaus-programme-v1",
+      "runId": "run:orwohaus-held-out",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:orwohaus-programme",
+          "runId": "run:orwohaus-held-out",
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+          "locator": "#em-events-list-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:orwohaus",
+            "location:orwohaus-showroom-104",
+            "location:orwohaus-backstage-bar",
+            "location:orwohaus-oha"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-held-out",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+              "locator": "#em-events-list-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.orwohaus.de/veranstaltungen/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:orwohaus-programme",
+                  "runId": "run:orwohaus-held-out",
+                  "url": "https://www.orwohaus.de/veranstaltungen/",
+                  "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+                  "locator": "/events/berlin-desecration-fest-3/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:orwohaus-programme",
+                  "runId": "run:orwohaus-held-out",
+                  "url": "https://www.orwohaus.de/veranstaltungen/",
+                  "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+                  "locator": "/events/orwohaus-festival-xx-das-jubilaeum/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b1177c5c420cb2426321074bd614cbcb0b81e631850016be156a3675237fca4f",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/berlin-desecration-fest-3/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/berlin-desecration-fest-3/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Berlin Desecration Fest",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-27",
+                "localTime": "16:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-27T14:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-05-29",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-29T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "27.05.2027 - 29.05.2027 16:00 - 20:00"
+            },
+            "locationIds": [
+              "location:orwohaus"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-held-out",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+              "locator": "/events/berlin-desecration-fest-3/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "afa3e689e55b78092540fe44b315438e8ae50163da3d059088816b43fc778f8d",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:6f089f294c1dac6322e078aaa58bedddfa33a368fa391a90e06fd25942997c7d",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/orwohaus-festival-xx-das-jubilaeum/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/orwohaus-festival-xx-das-jubilaeum/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "ORWOhaus Festival XX - Das Jubiläum",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-08-12",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-08-12T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-08-15",
+                "localTime": "02:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-08-15T00:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "12.08.2027 - 15.08.2027 17:00 - 02:00"
+            },
+            "locationIds": [
+              "location:orwohaus"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-held-out",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+              "locator": "/events/orwohaus-festival-xx-das-jubilaeum/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "5bb9215c1a0ee50a9c69ac4aae94e48a535fadd2084400440b06cb0511d0cd4e",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-held-out",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+              "locator": "/events/berlin-desecration-fest-3/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-held-out",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "bf75562453e3885752aaaeea3a6f8d71d469f10f28e3e8bee9b5711418aaa032",
+              "locator": "/events/orwohaus-festival-xx-das-jubilaeum/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:orwohaus-programme",
+      "runId": "run:orwohaus-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2027-01-24"
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+          "body": "<html><body><div class=\"em pixelbones em-list em-events-list\" id=\"em-events-list-1\" data-view-id=\"1\"><table class=\"events-table\"><thead><tr><th>Datum/Zeit</th><th>Veranstaltung</th></tr></thead><tbody>\n<tr><td>15.01.2027</td><td><a href=\"/events/buehnenabend/\">Bühnenabend (Fällt aus)</a></td></tr>\n<tr><td>20.01.2027</td><td>Offener Workshop</td></tr>\n<tr><td>21.01.2027</td><td><a href=\"/events/kammerkonzert/\">Abgesagt: Kammerkonzert</a><br><i>OHA! Veranstaltungshalle</i></td></tr>\n<tr><td>31.02.2027</td><td><a href=\"/events/bad-date/\">Invalid date</a></td></tr>\n<tr><td>25.01.2027</td><td><a href=\"/events/outside-window/\">Outside window</a></td></tr>\n<tr><td>07.12.2026</td><td><a href=\"/events/technik-workshop/\">Technik-Workshop</a><br><i>ORWOhaus, Berlin</i></td></tr>\n</tbody></table></div></body></html>",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:orwohaus-programme",
+      "adapterVersion": "orwohaus-programme-v1",
+      "runId": "run:orwohaus-changed-layout",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2027-01-24"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:orwohaus-programme",
+          "runId": "run:orwohaus-changed-layout",
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+          "locator": "#em-events-list-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2027-01-24"
+          },
+          "locationIds": [
+            "location:orwohaus",
+            "location:orwohaus-showroom-104",
+            "location:orwohaus-backstage-bar",
+            "location:orwohaus-oha"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "#em-events-list-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.orwohaus.de/veranstaltungen/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:orwohaus-programme",
+                  "runId": "run:orwohaus-changed-layout",
+                  "url": "https://www.orwohaus.de/veranstaltungen/",
+                  "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+                  "locator": "/events/buehnenabend/",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:orwohaus-programme",
+                  "runId": "run:orwohaus-changed-layout",
+                  "url": "https://www.orwohaus.de/veranstaltungen/",
+                  "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+                  "locator": "page-1-row-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:orwohaus-programme",
+                  "runId": "run:orwohaus-changed-layout",
+                  "url": "https://www.orwohaus.de/veranstaltungen/",
+                  "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+                  "locator": "page-1-row-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:orwohaus-programme",
+                  "runId": "run:orwohaus-changed-layout",
+                  "url": "https://www.orwohaus.de/veranstaltungen/",
+                  "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+                  "locator": "row:4",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:6b852906f03c8e4916f81989142dce142dcc4a48db9a82b9aa3c781fb09ec329",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "fallback:a7f87e68e18af462f737819f7ee8aaffc2034e7558bea022cc9da003aa055684",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.orwohaus.de/veranstaltungen/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Offener Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-20",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "20.01.2027"
+            },
+            "locationIds": [
+              "location:orwohaus"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "page-1-row-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b47f12109aaac64afe0d109e93d99723098a4db733467a2c19a9fae2a3e42f99",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4e6813e282c4e6ddfab68cbb6f1e09e06572d70437ad366e27707da15df5b7a9",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/buehnenabend/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/buehnenabend/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Bühnenabend",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-15",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "15.01.2027"
+            },
+            "locationIds": [
+              "location:orwohaus"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt — Fällt aus",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:orwohaus-programme",
+                    "runId": "run:orwohaus-changed-layout",
+                    "url": "https://www.orwohaus.de/veranstaltungen/",
+                    "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+                    "locator": "/events/buehnenabend/",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "/events/buehnenabend/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cbbe6539c95d19dde9801f646a36a4d88b6dd4ecc3fc27d801785c153b7fa96b",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:73e797a4be8c28057db95b7c5bc041f71b53d46d4a9564659150ac41babcb805",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/kammerkonzert/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/kammerkonzert/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Kammerkonzert",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-21",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "21.01.2027"
+            },
+            "locationIds": [
+              "location:orwohaus-oha"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:orwohaus-programme",
+                    "runId": "run:orwohaus-changed-layout",
+                    "url": "https://www.orwohaus.de/veranstaltungen/",
+                    "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+                    "locator": "/events/kammerkonzert/",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "/events/kammerkonzert/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "06660ef934942dcf9f9772897cfdcde8dcf3ea19fb1cf7d78b69c67bfde3d5d9",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:8b93add26aee85309998d2bdafb0dc9f432291aa65596a03384daf8e345b6fc4",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/technik-workshop/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/technik-workshop/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Technik-Workshop",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "07.12.2026"
+            },
+            "locationIds": [
+              "location:orwohaus"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "/events/technik-workshop/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "17a8dde6e16c94ce63a1b98947d1d7310ead9383c4b5ed8c4035bf8ca71a2725",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "/events/buehnenabend/",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "page-1-row-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "page-1-row-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-changed-layout",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "86b4e2ac06a837bba7fd4ea3f92c7021d928aa6c71e92c4fe52142fa6616f6c8",
+              "locator": "row:4",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:orwohaus-programme",
+      "runId": "run:orwohaus-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "71152270f7118e8b032c8443a064d9170c3744a11ef076ec0e703a566b0b4419",
+          "body": "<html><body><div class=\"em pixelbones em-list em-events-list\" id=\"em-events-list-1\" data-view-id=\"1\"><table class=\"events-table\"><thead><tr><th>Datum/Zeit</th><th>Veranstaltung</th></tr></thead><tbody>\n<tr>\n<td>\n28.12.2030<br/>\n21:00 - 23:59\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/jamsession-im-orwohaus-2030-12-28/\">Jamsession im ORWOhaus</a>\n\n</td>\n</tr>\n</tbody></table></div><aside id=\"text-14\"><h2>Jam-Session im ORWOhaus</h2><p>jeden 2. Samstag | ab 21 Uhr<br>in der Backstage-Bar (1. Etage)</p></aside></body></html>",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:orwohaus-programme",
+      "adapterVersion": "orwohaus-programme-v1",
+      "runId": "run:orwohaus-previous-good",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:orwohaus-programme",
+          "runId": "run:orwohaus-previous-good",
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "71152270f7118e8b032c8443a064d9170c3744a11ef076ec0e703a566b0b4419",
+          "locator": "#em-events-list-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:orwohaus",
+            "location:orwohaus-showroom-104",
+            "location:orwohaus-backstage-bar",
+            "location:orwohaus-oha"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-previous-good",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "71152270f7118e8b032c8443a064d9170c3744a11ef076ec0e703a566b0b4419",
+              "locator": "#em-events-list-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.orwohaus.de/veranstaltungen/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:8067b69da969016be8611a4af99b3b93611ff1dfaea5edfd61da8f83e4f33bdd",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2030-12-28/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2030-12-28/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jamsession im ORWOhaus",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2030-12-28",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2030-12-28T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2030-12-28",
+                "localTime": "23:59",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2030-12-28T22:59:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "28.12.2030 21:00 - 23:59"
+            },
+            "locationIds": [
+              "location:orwohaus-backstage-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-previous-good",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "71152270f7118e8b032c8443a064d9170c3744a11ef076ec0e703a566b0b4419",
+              "locator": "/events/jamsession-im-orwohaus-2030-12-28/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "88d03e8e224bc7d10d515cc472651227afcc363bdb3231fbc40de786597ac57c",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  }
+]
