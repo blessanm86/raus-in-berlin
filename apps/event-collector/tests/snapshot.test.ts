@@ -54,6 +54,62 @@ describe('public snapshot boundary', () => {
     });
     expect(exported.generatedAt).not.toBe(exported.events[0]?.freshness.lastConfirmedAt);
   });
+  it.each([
+    ['Tir Nan Og – Born to Folk (ABGESAGT)', 'Tir Nan Og – Born to Folk', 'cancelled', 'available'],
+    ['Christian Schottstädt -ausverkauft-', 'Christian Schottstädt', 'scheduled', 'sold_out'],
+    [
+      'SingAlong – Mitsing-Konzert-ausverkauft-',
+      'SingAlong – Mitsing-Konzert',
+      'scheduled',
+      'sold_out',
+    ],
+    ['Sophia Stel – ausverkauft', 'Sophia Stel', 'scheduled', 'sold_out'],
+    [
+      'Sophia Stel – Zusatzshow I – ausverkauft',
+      'Sophia Stel – Zusatzshow I',
+      'scheduled',
+      'sold_out',
+    ],
+    ['AUSVERKAUFT-SOLD OUT A-TRANE', 'A-TRANE', 'scheduled', 'sold_out'],
+    ['[sold out] duesenjaeger + Tremors', 'duesenjaeger + Tremors', 'scheduled', 'sold_out'],
+    ['Canceld!!! New Schlippenbach Trio', 'New Schlippenbach Trio', 'cancelled', 'available'],
+    ['Fällt aus: Jazz Night', 'Jazz Night', 'cancelled', 'available'],
+    ['Jazz Night (verlegt)', 'Jazz Night', 'postponed', 'available'],
+    ['Postponed - Jazz Night (cancelled)', 'Jazz Night', 'cancelled', 'available'],
+    ['Jazz Night – Sold Out – Live Edition', 'Jazz Night – Live Edition', 'scheduled', 'sold_out'],
+    ['Never Cancelled', 'Never Cancelled', 'scheduled', 'available'],
+    [
+      'Cancelled Culture (sold out stories)',
+      'Cancelled Culture (sold out stories)',
+      'scheduled',
+      'available',
+    ],
+    [
+      'Sold-out-of-ideas – die Show fällt aus dem Rahmen',
+      'Sold-out-of-ideas – die Show fällt aus dem Rahmen',
+      'scheduled',
+      'available',
+    ],
+  ])(
+    'projects %s without altering stored title or status',
+    (title, clean, lifecycle, availability) => {
+      const input = master();
+      const event = input.occurrences[0]!;
+      Object.assign(event.facts, { title, lifecycle: 'scheduled', availability: 'available' });
+      event.provenance.push(
+        { field: 'lifecycle', evidence: input.sourceOccurrences[0]!.evidence },
+        { field: 'availability', evidence: input.sourceOccurrences[0]!.evidence },
+      );
+      event.freshness.state = 'stale';
+      const output = snapshot(input).events[0]!;
+      expect(output).toMatchObject({ title: clean, lifecycle, availability });
+      expect(event.facts).toMatchObject({
+        title,
+        lifecycle: 'scheduled',
+        availability: 'available',
+      });
+    },
+  );
   it('uses Berlin local days for date-only and unresolved times at UTC/year/DST boundaries', () => {
     expect(berlinDate('2026-12-31T23:30:00Z')).toBe('2027-01-01');
     expect(berlinDate('2026-10-24T22:30:00Z')).toBe('2026-10-25');
