@@ -38,6 +38,38 @@ const schedule = (value: EventSchedule) => ({
 const newest = (values: (string | null | undefined)[]) =>
   values.filter((v): v is string => v != null).sort((a, b) => Date.parse(b) - Date.parse(a))[0] ??
   null;
+
+const bilingualSoldOut = String.raw`ausverkauft\s*[-–—]\s*sold\s+out`;
+const notice = String.raw`(?:${bilingualSoldOut}|ausverkauft|sold[\s-]+out|abgesagt|fällt\s+aus|cancel(?:led|ed|d)|verlegt|verschoben|postponed)`;
+// Require a delimited label, not just a word at the start or end of a real title.
+const titleNotice = new RegExp(
+  String.raw`\s*(?:\(\s*(${notice})[!.]*\s*\)|\[\s*(${notice})[!.]*\s*\])\s*` +
+    String.raw`|^(${bilingualSoldOut})\s+|^(${notice})[!.]*(?:\s*[–—:]|\s+-|-(?=\s|$)|!(?=\s|$))\s*` +
+    String.raw`|\s*[-–—:]\s*(${notice})[!.]*\s*(?:[-–—]*$|(?=[–—]|-\s))`,
+  'giu',
+);
+function publicTitleStatus({
+  title,
+  lifecycle,
+  availability,
+}: Pick<PublicOccurrence, 'title' | 'lifecycle' | 'availability'>) {
+  const original = title;
+  let changed = false;
+  do {
+    changed = false;
+    title = title.replace(titleNotice, (_match, round, square, bilingual, prefix, dash) => {
+      const label: string = round ?? square ?? bilingual ?? prefix ?? dash;
+      changed = true;
+      if (/^(?:abgesagt|fällt|cancel)/iu.test(label)) lifecycle = 'cancelled';
+      else if (/^(?:ausverkauft|sold)/iu.test(label)) availability = 'sold_out';
+      else if (lifecycle === 'scheduled' || lifecycle === 'unknown') lifecycle = 'postponed';
+      return ' ';
+    });
+    if (changed) title = title.replace(/^[\s–—:-]+|[\s–—:-]+$/gu, '');
+  } while (changed);
+  return { title: title || original, lifecycle, availability };
+}
+
 export function berlinDate(now: string): string {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Europe/Berlin',
@@ -161,16 +193,21 @@ export function exportPublicSnapshot(
       warnings.push('classification-pending');
     if (classificationState === 'invalid') warnings.push('classification-invalid');
     if (!event.facts.locationIds.length) warnings.push('location-unknown');
+    // Interpret labels only at public export, leaving accepted source and replay facts intact.
+    const status = publicTitleStatus(event.facts);
+    const provenance = new Map(event.provenance.map((p) => [p.field, p.evidence]));
+    const titleEvidence = provenance.get('title');
+    if (titleEvidence)
+      for (const field of ['lifecycle', 'availability'] as const)
+        if (status[field] !== event.facts[field]) provenance.set(field, titleEvidence);
     const output: PublicOccurrence = {
       id: event.id,
       aliases: [...event.aliases].sort(),
       kind: event.facts.kind,
-      title: event.facts.title,
+      ...status,
       description: event.facts.description,
       schedule: schedule(event.facts.schedule),
       locationIds: [...event.facts.locationIds].sort(),
-      lifecycle: event.facts.lifecycle,
-      availability: event.facts.availability,
       sourceLabels: [...event.facts.sourceLabels].sort(
         (a, b) => a.field.localeCompare(b.field) || a.value.localeCompare(b.value),
       ),
@@ -191,8 +228,8 @@ export function exportPublicSnapshot(
           replacementOccurrenceId: n.replacementOccurrenceId,
           sources: evidence(n.evidence),
         })),
-      provenance: event.provenance
-        .map((p) => ({ field: p.field, sources: evidence(p.evidence) }))
+      provenance: [...provenance]
+        .map(([field, refs]) => ({ field, sources: evidence(refs) }))
         .sort((a, b) => a.field.localeCompare(b.field)),
       freshness: {
         state: event.freshness.state,
