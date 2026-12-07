@@ -25,6 +25,20 @@
           "replacesPromotionHash": "c1368efe4a12fdb0ed3d11abfbe7aba0bb673b154461a2d6271ae95785f39c14"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/zig-zag-jazz-club/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "zig-zag-jazz-club",
+          "version": "zig-zag-jazz-club-programme-v3",
+          "bundleHash": "d10a056a8d8eed336b10b2d908623fb5e280283b489abb6025cccdd82a311fb8",
+          "promotionHash": "1077453e358c07c355785014c92a7dcbb7a4f9bac835f487d8fb6f1c7bd24f43",
+          "replayEvidenceHash": "b6e55973bacb7129606017a014ee99df98ca5cce0a1840b8dc0866d01713ff17",
+          "replacesPromotionHash": "73d8d3a74e299c9d7d066f68f2807728e17938e311ee12479f28f24d0fc0151c"
+        }
+      ]
     }
   ]
 }
