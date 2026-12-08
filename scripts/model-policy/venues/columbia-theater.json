@@ -99,6 +99,22 @@
       ],
       "replayTest": "tests/columbia-theater-adapter.test.ts",
       "replayFixture": "tests/fixtures/columbia-theater/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbia-theater"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
+          "sourceHash": "0cbb16eb11b052d698cc1f5bb9c597f2c40f876a98e85f86165b5c9a4740a2bb"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "0f37921879205c12ed868060843614ac46c1782c2cb3297b376b1ec1ee405c51"
+        }
+      ],
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/lido-relocation.json"
     }
   ]
 }

@@ -113,7 +113,7 @@ export interface Row {
   title: string;
   subtitle: string | null;
   support: string | null;
-  location: typeof LOCATION;
+  location: typeof LOCATION | null;
   notices: EventFacts['notices'];
   availability: EventFacts['availability'];
   lifecycle: EventFacts['lifecycle'];
@@ -285,7 +285,7 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
       },
       notices: EventFacts['notices'] = [],
       warnings: Diagnostic[] = [];
-    let location = LOCATION;
+    let location: Row['location'] = LOCATION;
     if (!ymd) {
       const drop = droppedRow('missing-date', evidence, index + 1);
       const literals = new Set(
@@ -403,25 +403,17 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
           p.new_link ?? '',
         )?.[1] === date &&
         p.new_link_label === 'https://metropol-berlin.de Website';
-      const frannz =
-        info === 'Das Konzert wurde in den Frannz Club verlegt.' &&
-        !p.status.p &&
-        !p.status.c &&
-        p.new_venue === '' &&
-        p.new_link === '' &&
-        p.new_link_label === 'Neues Event';
-      if (metropol) {
-        location = METROPOL;
-        notices.push({
-          kind: 'relocation',
-          text: info,
-          priorSchedule: null,
-          priorLocationIds: [LOCATION],
-          replacementOccurrenceId: null,
-          evidence: [selected],
-        });
-      } else if (frannz) {
+      const noDestinationLink =
+        p.new_venue === '' && p.new_link === '' && p.new_link_label === 'Neues Event';
+      if (metropol) location = METROPOL;
+      else if (noDestinationLink && info === 'Das Konzert wurde in den Frannz Club verlegt.')
         location = FRANNZ;
+      else if (noDestinationLink && info === 'Das Konzert wurde ins Lido verlegt.') {
+        // Columbia proves the show moved, but does not publish the replacement slot.
+        location = null;
+        warnings.push({ code: 'offsite-relocation', message: info, evidence: [selected] });
+      } else fail('unsupported-relocation');
+      if (location !== null)
         notices.push({
           kind: 'relocation',
           text: info,
@@ -430,7 +422,6 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
           replacementOccurrenceId: null,
           evidence: [selected],
         });
-      } else fail('unsupported-relocation');
     } else if (!combined && (p.new_venue || p.new_link || p.new_link_label))
       fail('unexpected-relocation-fields');
     if (p.status.c) {
@@ -519,7 +510,7 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
       if (update.length !== 1 || clean(update[0]!) !== full)
         fail('placeholder-target-year-conflict');
     } else if (p.status.m && !combined) {
-      if (location === FRANNZ) {
+      if (location === FRANNZ || location === null) {
         if (update.length !== 0) fail('relocation-card-context-conflict');
       } else if (
         update.length !== 1 ||
@@ -608,6 +599,7 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
 }
 export function normalize(row: Row, timestamp: string): SourceOccurrence {
   if (!row.date) return fail('missing-date');
+  if (!row.location) return fail('offsite-relocation');
   const facts: EventFacts = {
     kind: 'performance',
     title: row.title,
