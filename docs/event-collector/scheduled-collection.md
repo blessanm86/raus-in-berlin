@@ -1,13 +1,14 @@
 # Scheduled collection and publication (BLE-171 / BLE-189)
 
 The production Vercel schedule `weekly-collection` targets a private function on
-Sunday at 08:00 Europe/Berlin (07:00 UTC in winter, 06:00 UTC in summer). Allow for
+Wednesday at 08:00 Europe/Berlin (07:00 UTC in winter, 06:00 UTC in summer). Allow for
 Vercel's scheduling jitter. The function has no public URL. It dispatches GitHub
-Actions `collector.yml` on `main` in `collect-and-publish` mode. The GitHub Sunday
-08:00 cron stays enabled as the fallback; the two retry-only crons are unchanged.
+Actions `collector.yml` on `main` in `collect-and-publish` mode. The GitHub fallback
+runs on Wednesday at 09:00 Berlin (08:00 UTC in winter, 07:00 UTC in summer) to
+give Vercel an hour to dispatch first.
 
 Before dispatching, Vercel checks for a pending or started full collection in the
-Berlin week beginning Sunday at 00:00. Both automated paths check again inside
+Berlin week beginning Wednesday at 00:00. Both automated paths check again inside
 the collector's serial workflow group before starting collection. A failed full
 collection that already started still counts; a skipped duplicate, a scoped
 run, a retry sweep, verification or rollback does not. Only attempt one of a
@@ -194,9 +195,9 @@ A dossier reference or rerunning the same Actions run does not count. Use the
 manual `InvestigationSchema` fallback for `unknown`, not to reclassify known
 incidents. The scheduled workflow never invokes repair or model workers.
 
-Retry-only sweeps inspect open transient incidents every two hours on Sunday
+Retry-only sweeps inspect open transient incidents every two hours on Wednesday
 from 14:30 through 22:30 Europe/Berlin (6h30 to 14h30 after the collection slot),
-then at 06:30 and 18:30 Monday through Saturday. Age is measured from the actual
+and at 06:30 and 18:30 on all other days. Age is measured from the actual
 scheduled failure observation, so a delayed collection is retried by the first
 sweep at least 6 hours after it failed. The sweep claims it durably
 before a single venue-only dispatch and records the returned run link. At or
@@ -212,16 +213,16 @@ the last sweep runs before the origin expires.
 
 ### Missing weekly collection (BLE-392)
 
-The same trusted Sunday sweep can check for the Sunday 08:00 Berlin collection
-from six hours after the slot (the first nominal sweep is at 14:30 Sunday).
+The same trusted Wednesday sweep can check for the Wednesday 08:00 Berlin collection
+from six hours after the slot (the first nominal sweep is at 14:30 Wednesday).
 It reads only GitHub Actions metadata for `collector.yml` runs on `main` created
-since Berlin Sunday midnight. The Vercel dispatch, GitHub fallback and a full
+since Berlin Wednesday midnight. The Vercel dispatch, GitHub fallback and a full
 manual publication run count if the first attempt's `collect` job shows a start.
 A started collection that later fails is a run failure, not a missing run.
 Retry-only sweeps, skipped duplicates and other manual dispatches do not count.
 
 The four prior scheduled starts were 9h17m–11h37m late, so clean absence logs
-`scheduled-collection-waiting` until 14 hours after the slot (Sunday 22:00 Berlin).
+`scheduled-collection-waiting` until 14 hours after the slot (Wednesday 22:00 Berlin).
 At or after that cutoff, only clean absence opens or updates the existing
 bot-owned `run-failed` incident with `scheduled-collection-missing` once per
 Berlin slot, without replacing its existing triage. Queued or otherwise waiting
@@ -237,7 +238,7 @@ or deployment-dispatch failure. An incident containing a missing notice stays op
 until a regular first-attempt scheduled full collection succeeds and the deploy
 dispatch succeeds or is affirmatively not required. A manual success, rerun,
 scoped retry, or missing/cancelled result does not close that issue. Detection
-is best effort: if all Sunday sweeps are dropped or none can obtain conclusive
+is best effort: if all Wednesday sweeps are dropped or none can obtain conclusive
 evidence, the check cannot report a miss.
 
 ### Publishing an accepted transient retry (BLE-379)
@@ -286,7 +287,7 @@ No personal GitHub token is copied to CI. Default permissions remain read-only.
 1. In GitHub **Settings → Developer settings → Personal access tokens → Fine-grained tokens**, create `raus-in-berlin-vercel-weekly-collection` with an expiry. Set resource owner `blessanm86`, **Only select repositories → raus-in-berlin**, and repository permission **Actions: Read and write** (default Metadata read only; no other permissions).
 2. In Infisical **Raus In Berlin — CI Prod → prod**, create `/vercel/weekly-collection` and save the token there as `GITHUB_COLLECTION_DISPATCH_TOKEN`. This runtime-only folder is separate from the GitHub CI reader's `/ci/vercel` deployment token.
 3. In Vercel **raus-in-berlin → Settings → Environment Variables**, add the same key as a **Sensitive**, **Production-only** value from Infisical. The project deploys prebuilt output through Actions; do not add the PAT to GitHub Actions, deploy arguments, or Preview/Development. If using an existing Infisical Vercel sync, scope it to this dedicated folder and Production only, and disable secret deletion. Repeat the projection when rotating the Infisical value.
-4. Let the next normal production deployment pick up the variable, or use a separately authorized production redeploy before the next Sunday. In **Observability → Schedules**, filter to **Production** and confirm `weekly-collection`, `0 8 * * 0`, `Europe/Berlin`, and the private function target. Do not fire it to test. Follow up on the first natural execution in Vercel history and the corresponding GitHub workflow. With the variable absent the function logs the missing key and makes no GitHub request.
+4. Let the next normal production deployment pick up the variable, or use a separately authorized production redeploy before the next Wednesday. In **Observability → Schedules**, filter to **Production** and confirm `weekly-collection`, `0 8 * * 3`, `Europe/Berlin`, and the private function target. Do not fire it to test. Follow up on the first natural execution in Vercel history and the corresponding GitHub workflow. With the variable absent the function logs the missing key and makes no GitHub request.
 
 The [private store guard](private-checkpoints.md#cost-failure-and-credential-policy) caps coexistence without deleting history. Checkpoints batch source responses; quota, credential or network failures leave the deployed site intact.
 
@@ -387,7 +388,7 @@ privacy review. The separate scheduled production watch may export public progra
 to Dash0 using the same Infisical telemetry settings; see [monitoring as code](../../ops/dash0/README.md).
 
 The Dash0 heartbeat reads the unlabelled `collector.weekly.start` gauge from the regular
-Sunday `collect` job on `main`, attempt 1 only, after restore and before collection. It is
+Wednesday `collect` job on `main`, attempt 1 only, after restore and before collection. It is
 neither a success marker nor evidence that a missing sample means the job never started.
 Keep using the GitHub missing-run check for Actions evidence. The heartbeat may report no
 signal until the first natural run after rollout; manual and scoped runs do not count.
@@ -411,7 +412,7 @@ provenance). In the configured Dash0 dataset and run time window:
    once for the failed batch. Its absence alone does not establish healthy collection;
    compare the provider outcomes. Verify a failure only when naturally observed; do
    not induce a production write failure.
-4. Compare the `collector.weekly.start` sample time with the Sunday `collect` job's first
+4. Compare the `collector.weekly.start` sample time with the Wednesday `collect` job's first
    attempt and its trace. Record the result in BLE-408.
 
 Record the run/attempt link, timestamp, exact trace ID, dataset and observed signals.

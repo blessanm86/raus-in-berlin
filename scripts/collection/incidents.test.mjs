@@ -152,12 +152,12 @@ function harness({ dispatchFailure = false } = {}) {
     dispatches,
     actions: github.rest.actions,
     async check({
-      at = '2026-11-29T21:00:00Z',
+      at = '2026-12-02T21:00:00Z',
       runId = 800,
       attempt = 1,
       ref = context.ref,
       eventName = 'schedule',
-      schedule = '30 14-22/2 * * 0',
+      schedule = '30 14-22/2 * * 3',
     } = {}) {
       const failures = [],
         infos = [];
@@ -175,7 +175,7 @@ function harness({ dispatchFailure = false } = {}) {
       hours = 6,
       ref = context.ref,
       eventName = 'schedule',
-      schedule = '30 14-22/2 * * 0',
+      schedule = '30 14-22/2 * * 3',
     } = {}) {
       const failures = [];
       time = now + hours * 3_600_000;
@@ -238,7 +238,7 @@ function harness({ dispatchFailure = false } = {}) {
       dossierArtifactId = '',
       privateRepo,
       hours = 0,
-      schedule = '0 8 * * 0',
+      schedule = '0 9 * * 3',
     } = {}) {
       const failures = [];
       time = now + hours * 3_600_000;
@@ -591,7 +591,7 @@ test('public visibility adds only the dossier status to incident messages that w
   );
 });
 
-test('collector keeps the Berlin fallback and only the Sunday sweep checks for absence', async () => {
+test('collector keeps the Berlin fallback and only the Wednesday sweep checks for absence', async () => {
   const workflow = await readFile(
     new URL('../../.github/workflows/collector.yml', import.meta.url),
     'utf8',
@@ -603,11 +603,11 @@ test('collector keeps the Berlin fallback and only the Sunday sweep checks for a
       .map((line) => line.trim())
       .filter((line) => line && !line.startsWith('#')),
     [
-      "- cron: '0 8 * * 0'",
+      "- cron: '0 9 * * 3'",
       "timezone: 'Europe/Berlin'",
-      "- cron: '30 14-22/2 * * 0'",
+      "- cron: '30 14-22/2 * * 3'",
       "timezone: 'Europe/Berlin'",
-      "- cron: '30 6,18 * * 1-6'",
+      "- cron: '30 6,18 * * 0-2,4-6'",
       "timezone: 'Europe/Berlin'",
     ],
   );
@@ -619,9 +619,9 @@ test('collector keeps the Berlin fallback and only the Sunday sweep checks for a
       (byCron[cron] ??= []).push(routes[i]);
   }
   assert.deepEqual(byCron, {
-    '0 8 * * 0': ['weekly-trigger', 'incidents'],
-    '30 14-22/2 * * 0': ['transient-retries'],
-    '30 6,18 * * 1-6': ['transient-retries'],
+    '0 9 * * 3': ['weekly-trigger', 'incidents'],
+    '30 14-22/2 * * 3': ['transient-retries'],
+    '30 6,18 * * 0-2,4-6': ['transient-retries'],
   });
   assert.match(
     routes[routes.indexOf('collect') + 1],
@@ -634,7 +634,7 @@ test('collector keeps the Berlin fallback and only the Sunday sweep checks for a
   const sweep = routes[routes.indexOf('transient-retries') + 1];
   assert.match(
     sweep,
-    /Check for a missing weekly scheduled collection\n +if: .*github.event.schedule == '30 14-22\/2 \* \* 0'/,
+    /Check for a missing weekly scheduled collection\n +if: .*github.event.schedule == '30 14-22\/2 \* \* 3'/,
   );
   assert.match(
     sweep,
@@ -651,23 +651,23 @@ const actionResult = (key, rows, total = rows.length) => ({
   data: { [key]: rows, total_count: total },
 });
 
-test('across both Berlin DST transitions the sweep checks at six hours but reports absence only at fourteen', async () => {
+test('in both Berlin offsets the Wednesday sweep checks at six hours but reports absence only at fourteen', async () => {
   for (const [slot, midnight, beforeEligibility, eligible, beforeCutoff, cutoff] of [
     [
-      '2026-03-29T06:00:00.000Z',
-      '2026-03-28T23:00:00.000Z',
-      '2026-03-29T11:59:59.999Z',
-      '2026-03-29T12:00:00.000Z',
-      '2026-03-29T19:59:59.999Z',
-      '2026-03-29T20:00:00.000Z',
+      '2026-04-01T06:00:00.000Z',
+      '2026-03-31T22:00:00.000Z',
+      '2026-04-01T11:59:59.999Z',
+      '2026-04-01T12:00:00.000Z',
+      '2026-04-01T19:59:59.999Z',
+      '2026-04-01T20:00:00.000Z',
     ],
     [
-      '2026-10-25T07:00:00.000Z',
-      '2026-10-24T22:00:00.000Z',
-      '2026-10-25T12:59:59.999Z',
-      '2026-10-25T13:00:00.000Z',
-      '2026-10-25T20:59:59.999Z',
-      '2026-10-25T21:00:00.000Z',
+      '2026-10-28T07:00:00.000Z',
+      '2026-10-27T23:00:00.000Z',
+      '2026-10-28T12:59:59.999Z',
+      '2026-10-28T13:00:00.000Z',
+      '2026-10-28T20:59:59.999Z',
+      '2026-10-28T21:00:00.000Z',
     ],
   ]) {
     const h = harness();
@@ -691,7 +691,7 @@ test('across both Berlin DST transitions the sweep checks at six hours but repor
       { attempt: 2 },
       { eventName: 'workflow_dispatch' },
       { ref: 'refs/heads/topic' },
-      { schedule: '0 8 * * 0' },
+      { schedule: '0 9 * * 3' },
     ]) {
       assert.deepEqual(await h.check({ at: cutoff, ...override }), { failures: [], infos: [] });
     }
@@ -723,14 +723,14 @@ test('only positive first-attempt collect jobs count as arrival; retry, waiting,
     head_branch: 'main',
     event: 'schedule',
     status: 'completed',
-    created_at: '2026-11-29T18:17:00Z',
+    created_at: '2026-12-02T18:17:00Z',
   };
   const collect = {
     name: 'collect',
     run_id: 799,
     status: 'completed',
     conclusion: 'success',
-    started_at: '2026-11-29T18:37:00Z',
+    started_at: '2026-12-02T18:37:00Z',
   };
   const retry = { ...collect, name: 'transient-retries' };
   const skipped = { ...collect, conclusion: 'skipped' };
@@ -765,7 +765,7 @@ test('only positive first-attempt collect jobs count as arrival; retry, waiting,
     [prior, [collect, retry], 'ambiguous'],
     [prior, [{ ...collect, run_attempt: 2 }], 'ambiguous'],
     [prior, [{ ...collect, run_id: 1 }], 'ambiguous'],
-    [prior, [{ ...collect, started_at: '2026-11-29T18:16:59Z' }], 'ambiguous'],
+    [prior, [{ ...collect, started_at: '2026-12-02T18:16:59Z' }], 'ambiguous'],
     [
       { ...prior, event: 'workflow_dispatch', display_title: 'Weekly collection (Vercel)' },
       [collect],
@@ -777,11 +777,11 @@ test('only positive first-attempt collect jobs count as arrival; retry, waiting,
       'started',
     ],
     [{ ...prior, head_branch: 'topic' }, [collect], 'ambiguous'],
-    [{ ...prior, created_at: '2026-11-28T22:59:59Z' }, [collect], 'ambiguous'],
+    [{ ...prior, created_at: '2026-12-01T22:59:59Z' }, [collect], 'ambiguous'],
   ]) {
     runs = () => actionResult('workflow_runs', [run]);
     jobs = () => actionResult('jobs', attemptJobs);
-    for (const at of ['2026-11-29T19:30:00Z', '2026-11-29T21:30:00Z']) {
+    for (const at of ['2026-12-02T19:30:00Z', '2026-12-02T21:30:00Z']) {
       assert.deepEqual(await h.check({ at }), {
         failures: disposition === 'ambiguous' ? ['scheduled-collection-evidence-ambiguous'] : [],
         infos: disposition === 'waiting' ? ['scheduled-collection-waiting'] : [],
@@ -796,7 +796,7 @@ test('only positive first-attempt collect jobs count as arrival; retry, waiting,
   jobs = () => {
     throw Error('PRIVATE_JOB_API_RESPONSE');
   };
-  assert.deepEqual(await h.check({ at: '2026-11-29T19:30:00Z' }), {
+  assert.deepEqual(await h.check({ at: '2026-12-02T19:30:00Z' }), {
     failures: ['scheduled-collection-evidence-unavailable'],
     infos: [],
   });
@@ -812,7 +812,7 @@ test('only positive first-attempt collect jobs count as arrival; retry, waiting,
 
   runs = () => actionResult('workflow_runs', [prior, { ...prior, id: 800, status: 'in_progress' }]);
   jobs = () => actionResult('jobs', [skipped, retry]);
-  assert.deepEqual(await h.check({ at: '2026-11-29T19:30:00Z' }), {
+  assert.deepEqual(await h.check({ at: '2026-12-02T19:30:00Z' }), {
     failures: [],
     infos: ['scheduled-collection-waiting'],
   });
@@ -1561,11 +1561,11 @@ test('hosted stale approval can refresh only a proven aggregate fingerprint with
 
   // All providers fail or are blocked in these full-collection fixtures: start is not success.
   for (const [job, cron, attempt, marker] of [
-    ['collect', '0 8 * * 0', '1', [1]],
-    ['collect', '30 14-22/2 * * 0', '1', []],
+    ['collect', '0 9 * * 3', '1', [1]],
+    ['collect', '30 14-22/2 * * 3', '1', []],
     ['collect', '', '1', []],
-    ['transient-retries', '0 8 * * 0', '1', []],
-    ['collect', '0 8 * * 0', '2', []],
+    ['transient-retries', '0 9 * * 3', '1', []],
+    ['collect', '0 9 * * 3', '2', []],
   ]) {
     packets.length = 0;
     const temp = await mkdtemp(join(root, 'weekly-start-'));
@@ -2314,7 +2314,7 @@ test('a missing slot is reported once on the owned run-failed incident and only 
     assert.equal(issue.comments.length, existing ? 1 : 0);
     assert.match(
       existing ? issue.comments[0].body : issue.body,
-      /Code: `scheduled-collection-missing`.*2026-11-29[\s\S]*\/runs\/800$/,
+      /Code: `scheduled-collection-missing`.*2026-12-02[\s\S]*\/runs\/800$/,
     );
     assert.deepEqual(human.comments, []);
 
@@ -2327,7 +2327,7 @@ test('a missing slot is reported once on the owned run-failed incident and only 
           event: 'schedule',
           head_branch: 'main',
           status: 'completed',
-          created_at: '2026-11-30T07:12:00Z',
+          created_at: '2026-12-03T07:12:00Z',
         },
       ]);
     h.actions.listJobsForWorkflowRunAttempt = () =>
@@ -2337,20 +2337,20 @@ test('a missing slot is reported once on the owned run-failed incident and only 
           name: 'collect',
           status: 'completed',
           conclusion: 'success',
-          started_at: '2026-11-30T07:32:00Z',
+          started_at: '2026-12-03T07:32:00Z',
         },
       ]);
     const full = { summary: summaryOf() };
     await h.sync({ ...full, runId: 802, deploy: 'failure' });
     assert.match(issue.comments.at(-1).body, /Failed job: `deploy-blob`/);
-    assert.deepEqual(await h.check({ at: '2026-11-30T09:00:00Z', runId: 803 }), {
+    assert.deepEqual(await h.check({ at: '2026-12-03T09:00:00Z', runId: 803 }), {
       failures: [],
       infos: [],
     });
     for (const control of [
       { eventName: 'workflow_dispatch' },
       { attempt: 2 },
-      { schedule: '30 14-22/2 * * 0' },
+      { schedule: '30 14-22/2 * * 3' },
       { deploy: 'cancelled' },
       { deploy: 'skipped', publish: '' },
     ])
@@ -2370,11 +2370,11 @@ test('a missing slot is reported once on the owned run-failed incident and only 
     assert.equal(human.state, 'open');
     assert.deepEqual(h.dispatches, []);
     h.actions.listWorkflowRuns = () => actionResult('workflow_runs', []);
-    assert.deepEqual((await h.check({ at: '2026-11-30T11:00:00Z', runId: 806 })).failures, []);
+    assert.deepEqual((await h.check({ at: '2026-12-03T11:00:00Z', runId: 806 })).failures, []);
     assert.equal(h.records.length, 2, 'same slot is not reported again after closure');
-    assert.deepEqual((await h.check({ at: '2026-12-07T07:00:00Z', runId: 807 })).failures, []);
+    assert.deepEqual((await h.check({ at: '2026-12-10T07:00:00Z', runId: 807 })).failures, []);
     assert.equal(h.records.length, 3);
-    assert.match(h.records[2].body, /scheduled-collection-missing.*2026-12-06/);
+    assert.match(h.records[2].body, /scheduled-collection-missing.*2026-12-09/);
   }
 });
 
@@ -2468,7 +2468,7 @@ test('the production watch deduplicates a stale → unknown → confirmed lifecy
     { eventName: 'push' },
     { eventName: 'workflow_dispatch' },
     { ref: 'refs/heads/topic' },
-    { schedule: '0 8 * * 0' },
+    { schedule: '0 9 * * 3' },
     { status: '' },
     { status: 'stale\nPRIVATE' },
     { sha: 'PRIVATE' },
@@ -2663,7 +2663,7 @@ test('scheduled transient incidents dispatch one publication-eligible retry at s
   const second = failureFor({ codes: ['transport-timeout'] }, 2);
   await sync({ summary: summaryOf(first, second) });
   const priorReads = reads.issues;
-  for (const schedule of ['0 8 * * 0', '17 6 * * 2', '47 12-22/2 * * 2', '47 0,2 * * 3'])
+  for (const schedule of ['0 9 * * 3', '17 6 * * 2', '47 12-22/2 * * 2', '47 0,2 * * 3'])
     await sweep({ schedule });
   for (const options of [{ eventName: 'workflow_dispatch' }, { ref: 'refs/heads/topic' }])
     await sweep(options);
@@ -2719,7 +2719,7 @@ test('an unclaimed transient is still due on a late sweep at 18 hours', async ()
   const summary = summaryOf(failureFor({ codes: ['transport-timeout-429'] }));
   const { records, sync, sweep, dispatches } = harness();
   await sync({ summary });
-  assert.deepEqual(await sweep({ hours: 18, schedule: '30 6,18 * * 1-6' }), []);
+  assert.deepEqual(await sweep({ hours: 18, schedule: '30 6,18 * * 0-2,4-6' }), []);
   assert.deepEqual(await sweep({ hours: 36 }), []);
   assert.equal(dispatches.length, 1);
   assert.match(

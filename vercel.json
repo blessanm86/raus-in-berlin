@@ -11,7 +11,7 @@
   },
   "schedules": {
     "weekly-collection": {
-      "schedule": "0 8 * * 0",
+      "schedule": "0 8 * * 3",
       "timezone": "Europe/Berlin",
       "function": "api/weekly-collection"
     }

@@ -2,7 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { classifyIncident, rowDropCode, triageLabels, validTraceId } from './incident-triage.mjs';
 import { validIncidentFailure } from './incident-evidence.mjs';
-import { berlinWeekStart, manualFullTitle, vercelWeeklyTitle } from './weekly-collection.mjs';
+import {
+  berlinWeekStart,
+  manualFullTitle,
+  vercelWeeklyTitle,
+  weeklyCron,
+  weeklyWeekday,
+} from './weekly-collection.mjs';
 
 const label = 'incident';
 const owned = (item) => item.user?.login === 'github-actions[bot]';
@@ -18,10 +24,9 @@ const ratio = (value) => typeof value === 'number' && value >= 0 && value <= 1;
 const retryClaim = '<!-- collector-transient-retry-claimed -->\n';
 const retryVenue = /^<!-- collector-transient-retry:(venue:[a-z0-9][a-z0-9._-]{0,43}) -->$/m;
 const fullRun = /^<!-- collector-full-run:(retry|observe) -->$/m;
-const weeklyCron = '0 8 * * 0';
 const slotHour = 8;
-const sweepCron = '30 14-22/2 * * 0';
-const lateSweepCron = '30 6,18 * * 1-6';
+const sweepCron = `30 14-22/2 * * ${weeklyWeekday}`;
+const lateSweepCron = `30 6,18 * * 0-${weeklyWeekday - 1},${weeklyWeekday + 1}-6`;
 const watchCron = '37 0,6,12,18 * * *';
 const missingSlot = '<!-- collector-scheduled-collection-missing:';
 const berlin = new Intl.DateTimeFormat('en-CA', {
@@ -225,13 +230,12 @@ function weeklySlot(now) {
   const fields = Object.fromEntries(
     berlin.formatToParts(now).map(({ type, value }) => [type, Number(value)]),
   );
-  const sunday = new Date(Date.UTC(fields.year, fields.month - 1, fields.day, slotHour));
-  const weekday = sunday.getUTCDay();
-  sunday.setUTCDate(sunday.getUTCDate() - (weekday || (fields.hour < slotHour ? 7 : 0)));
-  // 08:00 UTC is still the same Sunday in Berlin. Use the offset on that
-  // Sunday morning, not the offset at the sweep or at Sunday midnight.
-  const hour = Number(berlin.formatToParts(sunday).find((part) => part.type === 'hour').value);
-  return sunday.getTime() - (hour - slotHour) * 3_600_000;
+  const slot = new Date(Date.UTC(fields.year, fields.month - 1, fields.day, slotHour));
+  const daysSinceSlot = (slot.getUTCDay() - weeklyWeekday + 7) % 7;
+  slot.setUTCDate(slot.getUTCDate() - (daysSinceSlot || (fields.hour < slotHour ? 7 : 0)));
+  // Use the Berlin offset on the collection morning rather than at the sweep.
+  const hour = Number(berlin.formatToParts(slot).find((part) => part.type === 'hour').value);
+  return slot.getTime() - (hour - slotHour) * 3_600_000;
 }
 
 async function scheduledCollectionEvidence(github, context, slot, now) {
