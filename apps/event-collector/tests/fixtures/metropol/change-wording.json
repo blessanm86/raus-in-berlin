@@ -1,0 +1,29 @@
+[
+  {
+    "id": "reworded badge and verified new destination",
+    "edits": [
+      {
+        "response": 0,
+        "before": "<span class=\"ev__badge\">Verlegt</span>\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">18:00",
+        "after": "<span class=\"ev__badge\">Programmhinweis</span>\n\t\t\t\t\t\t\t\t\t<span class=\"ev__time\">18:00"
+      },
+      {
+        "response": 2,
+        "before": "Gekaufte Tickets behalten ihre Gültigkeit.",
+        "after": "Infos zum Einlass folgen."
+      }
+    ],
+    "notice": "Verlegt Die Show wird vom Columbia Theater ins Metropol verlegt. Infos zum Einlass folgen. — Programmhinweis"
+  },
+  {
+    "id": "unverified destination drops only its occurrence",
+    "edits": [
+      {
+        "response": 2,
+        "before": "ins Metropol verlegt.",
+        "after": "ins Kesselhaus verlegt."
+      }
+    ],
+    "notice": null
+  }
+]
