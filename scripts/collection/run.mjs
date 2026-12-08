@@ -28,6 +28,7 @@ import {
   CheckpointInventoryError,
   CheckpointUnknownMetadata,
   checkpointFileLimit,
+  reportCaptureIndexPath,
   sha256,
   venueHealthPath,
 } from '../checkpoints/store.mjs';
@@ -320,66 +321,82 @@ async function runCheckpointedCollection({
   const store = withBlobReadRetries(createStore());
   failureContext.store = store;
   const operationNow = services.clock();
-  let base = await readLatestObjects(store, { budget });
+  const checkpointReadBytes = {};
+  async function measureReads(phase, operation) {
+    const before = budget.receivedBytes;
+    try {
+      return await operation();
+    } finally {
+      checkpointReadBytes[phase] =
+        (checkpointReadBytes[phase] ?? 0) + budget.receivedBytes - before;
+    }
+  }
+  let base = await measureReads('authority', () => readLatestObjects(store, { budget }));
   if (!base)
     throw Error('Reviewed v2 storage migration required; no legacy archive restore attempted');
-  const hasHistory =
-    mode === 'collect-and-publish' && base.manifest.files.some((f) => f.path === venueHealthPath);
+  const priorFiles = new Map(base.manifest.files.map((f) => [f.path, f.sha256]));
+  const hasHistory = mode === 'collect-and-publish' && priorFiles.has(venueHealthPath);
   let master, registryAdoption, adoptedBytes;
-  await restoreObjectPaths({
-    store,
-    root,
-    latest: base,
-    paths: ['data/master.json', ...(hasHistory ? [venueHealthPath] : [])],
-    validateMaster: async (bytes) => {
-      master = await parseCheckpointMaster(bytes);
-      if (stableJson(master.registry) === stableJson(services.registry)) return;
-      if (mode === 'collect-and-publish') {
-        // Hosted code comes from admitted main. defaultServices authenticates the
-        // installed graph against this same catalog before opening the store.
-        registryAdoption = await reviewedRegistryChange(
-          master.registry,
-          services.registry,
-          catalog,
-        );
-      }
-      if (!registryAdoption) return validateMaster(bytes); // Existing registry mismatch error.
-      const current = await parseCheckpointMaster(bytes, { writable: true });
-      const registry = services.registry;
-      adoptedBytes = Buffer.from(
-        stableJson({
-          ...current,
-          revision: current.revision + 1,
-          registry,
-          venues: registry.venues,
-          locations: registry.locations,
-        }),
-      );
-      await validateMaster(adoptedBytes, { writable: true });
-    },
-    budget,
-  });
-  let checkpoint = base;
-  const reports = [
-    ...new Set([
-      ...operationReportPaths(master, { mode, now: operationNow, venueId }),
-      ...(mode === 'collect-and-publish'
-        ? pruneMaster(master, operationNow)
-            .dependencies.requiredReportRunIds.map(reportPath)
-            .filter((path) => base.manifest.files.some((f) => f.path === path))
-        : []),
-    ]),
-  ];
-  if (reports.length)
-    await restoreObjectPaths({
+  await measureReads('master', () =>
+    restoreObjectPaths({
       store,
       root,
       latest: base,
-      paths: reports,
-      validateMaster,
+      paths: ['data/master.json'],
+      validateMaster: async (bytes) => {
+        master = await parseCheckpointMaster(bytes);
+        if (stableJson(master.registry) === stableJson(services.registry)) return;
+        if (mode === 'collect-and-publish') {
+          // Hosted code comes from admitted main. defaultServices authenticates the
+          // installed graph against this same catalog before opening the store.
+          registryAdoption = await reviewedRegistryChange(
+            master.registry,
+            services.registry,
+            catalog,
+          );
+        }
+        if (!registryAdoption) return validateMaster(bytes); // Existing registry mismatch error.
+        const current = await parseCheckpointMaster(bytes, { writable: true });
+        const registry = services.registry;
+        adoptedBytes = Buffer.from(
+          stableJson({
+            ...current,
+            revision: current.revision + 1,
+            registry,
+            venues: registry.venues,
+            locations: registry.locations,
+          }),
+        );
+        await validateMaster(adoptedBytes, { writable: true });
+      },
       budget,
-      createRoot: false,
-    });
+    }),
+  );
+  let checkpoint = base;
+  const restore = (paths, phase) =>
+    measureReads(phase, () =>
+      restoreObjectPaths({
+        store,
+        root,
+        latest: base,
+        paths,
+        validateMaster,
+        budget,
+        createRoot: false,
+      }),
+    );
+  if (hasHistory) await restore([venueHealthPath], 'venueHealth');
+  const reports = operationReportPaths(master, { mode, now: operationNow, venueId });
+  if (reports.length)
+    await restore(reports, mode === 'verify-state' ? 'verificationReports' : 'baselineReports');
+  const restoredReports = new Set(reports);
+  if (mode === 'collect-and-publish' && !priorFiles.has(reportCaptureIndexPath)) {
+    const unindexed = pruneMaster(master, operationNow)
+      .dependencies.requiredReportRunIds.map(reportPath)
+      .filter((path) => priorFiles.has(path) && !restoredReports.has(path));
+    if (unindexed.length) await restore(unindexed, 'retentionReports');
+    for (const path of unindexed) restoredReports.add(path);
+  }
   let result, garbageCollection;
   let adoptionWrittenBytes = 0;
   function reportMasterSize(stage, value, fileBytes) {
@@ -412,7 +429,14 @@ async function runCheckpointedCollection({
     );
   }
   async function collectGarbage(latest, minimumBytes) {
-    const receipt = await collectObjectGarbage({ store, latest, budget, minimumBytes });
+    const receipt = await measureReads('garbageCollection', async () =>
+      collectObjectGarbage({
+        store,
+        latest: latest ?? (await readLatestObjects(store, { budget })),
+        budget,
+        minimumBytes,
+      }),
+    );
     if (!receipt) return false;
     garbageCollection ??= { deletedObjects: 0, deletedBytes: 0 };
     garbageCollection.deletedObjects += receipt.deletedKeys.length;
@@ -473,6 +497,7 @@ async function runCheckpointedCollection({
       }
     }
     failureContext.storageOrPublication = false;
+    let reportRestoreError;
     result = await collect(
       {
         ...request,
@@ -480,8 +505,25 @@ async function runCheckpointedCollection({
         sourceMaxRequests: 12000,
         sourceRunTimeoutMs: 900000,
       },
-      telemetryServices,
+      {
+        ...telemetryServices,
+        async restoreReport(runId) {
+          const path = reportPath(runId);
+          if (!priorFiles.has(path) || restoredReports.has(path)) return;
+          try {
+            await restore([path], 'baselineReports');
+            restoredReports.add(path);
+          } catch (error) {
+            reportRestoreError ??= error;
+            throw error;
+          }
+        },
+      },
     );
+    if (reportRestoreError) {
+      failureContext.storageOrPublication = true;
+      throw reportRestoreError;
+    }
     // A strict writer can refuse the restored master before collection performs any I/O.
     if (result.diagnostics.some((diagnostic) => diagnostic.code === unknownMetadata))
       failureContext.failureCode = unknownMetadata;
@@ -542,21 +584,15 @@ async function runCheckpointedCollection({
     );
     await writeFile(historyPath, JSON.stringify(history) + '\n', { mode: 0o600 });
     reportMasterSize('collected', result.master, (await stat(masterPath)).size);
+    if (priorFiles.has(reportCaptureIndexPath))
+      await restore([reportCaptureIndexPath], 'reportCaptureIndex');
     const retained = await retainOperationalState({
       root,
       master: result.master,
       now: services.clock(),
-      priorPaths: base.manifest.files.map((f) => f.path),
-      restoreMissing: (paths) =>
-        restoreObjectPaths({
-          store,
-          root,
-          latest: base,
-          paths,
-          validateMaster,
-          budget,
-          createRoot: false,
-        }),
+      priorPaths: [...priorFiles.keys()],
+      priorFiles,
+      restoreMissing: (paths) => restore(paths, 'retentionReports'),
     });
     let retainedMasterSha256;
     {
@@ -589,6 +625,7 @@ async function runCheckpointedCollection({
       removePaths: retained.removePaths,
       budget,
       reclaimHeadroom,
+      indexRecovery: Boolean(reclaimHeadroom),
       provesNoChange: maySkip
         ? (local) =>
             provesRecollectNoChange({
@@ -638,8 +675,7 @@ async function runCheckpointedCollection({
       }
     }
     try {
-      if (reclaimHeadroom && !saved.skippedBytes)
-        await collectGarbage(await readLatestObjects(store, { budget }));
+      if (reclaimHeadroom && !saved.skippedBytes) await collectGarbage();
     } finally {
       if (
         process.env.GITHUB_REF === 'refs/heads/main' &&
@@ -648,18 +684,20 @@ async function runCheckpointedCollection({
         let dossierKeys;
         if (process.env.COLLECTION_PRIVATE_DOSSIERS === 'true') {
           try {
-            dossierKeys = await writeFailureDossiers({
-              root,
-              directory: join(resolve(temp), 'collection-dossiers'),
-              collection: result.collection,
-              history,
-              master,
-              checkpoint,
-              store,
-              budget,
-              validateMaster,
-              failedRequests: result.failedRequests,
-            });
+            dossierKeys = await measureReads('failureDossiers', () =>
+              writeFailureDossiers({
+                root,
+                directory: join(resolve(temp), 'collection-dossiers'),
+                collection: result.collection,
+                history,
+                master,
+                checkpoint,
+                store,
+                budget,
+                validateMaster,
+                failedRequests: result.failedRequests,
+              }),
+            );
           } catch {
             console.error('failure-dossier-write-failed');
             emitSignal(
@@ -742,6 +780,11 @@ async function runCheckpointedCollection({
     }
     summary.status = status;
     summary.transfer = budget.summary();
+    summary.checkpointReadBytes = {
+      ...checkpointReadBytes,
+      other:
+        budget.receivedBytes - Object.values(checkpointReadBytes).reduce((sum, n) => sum + n, 0),
+    };
     if (storageUsage) summary.r2 = storageUsage;
     await writeFile(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', {
       mode: 0o600,

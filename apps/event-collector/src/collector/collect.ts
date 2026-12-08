@@ -159,6 +159,7 @@ export interface CollectServices {
     fetcher?: import('@openrouter/sdk/lib/http.js').Fetcher;
   };
   writeReport?: typeof writeDetailedReport;
+  restoreReport?: (runId: string) => Promise<void>;
   telemetry?: CollectionSignals;
   onEvent?: (event: CollectionHookEvent) => void | Promise<void>;
 }
@@ -418,6 +419,7 @@ export async function collect(
       const readReport = async (run: Master['runs'][number]) => {
         const cached = reports.get(run.runId);
         if (cached) return cached;
+        await services.restoreReport?.(run.runId);
         const full = await readDetailedCollection(services.paths.reportDirectory, run.runId);
         if (stableJson(summarizeRun(full)) !== stableJson(run))
           throw new Error('Detailed report does not match durable summary');

@@ -14,7 +14,11 @@ import {
   saveObjectCheckpoint,
   planObjectGarbageCollection,
 } from './objects.mjs';
-import { applyObjectGarbageCollection, objectGarbageCollectionPlanSha256 } from './object-gc.mjs';
+import {
+  applyObjectGarbageCollection,
+  collectObjectGarbage,
+  objectGarbageCollectionPlanSha256,
+} from './object-gc.mjs';
 import { summarizeStorageInventory } from './storage-inventory.mjs';
 const now = '2026-01-20T00:00:00.000Z',
   old = '2026-01-01T00:00:00.000Z',
@@ -694,4 +698,70 @@ test('cold collection save and GC fit the collection budget after the observed r
       syntheticMasterAndTenReportBytes: 19385114,
     }),
   );
+});
+
+test('warm collection restores and collects garbage under 32 MiB with 15 MB recovery manifests', async (t) => {
+  const store = largeManifestStore(34000);
+  const parent = await mkdtemp(join(tmpdir(), 'indexed-collection-'));
+  t.after(() => rm(parent, { recursive: true, force: true }));
+  const save = async (n, budget) => {
+    const base = await readLatestObjects(store, { budget }),
+      root = join(parent, `state-${n}`);
+    await restoreObjectPaths({
+      store,
+      root,
+      latest: base,
+      paths: ['data/master.json'],
+      validateMaster,
+      budget,
+    });
+    assert.equal(JSON.parse(await readFile(join(root, 'data/master.json'))).revision, n - 1);
+    await writeFile(
+      join(root, 'data/master.json'),
+      JSON.stringify({ schemaVersion: 1, revision: n }),
+    );
+    await saveObjectCheckpoint({
+      store,
+      root,
+      base,
+      sourceCommit,
+      validateMaster,
+      budget,
+      indexRecovery: true,
+      now: `2026-01-0${n + 1}T00:00:00.000Z`,
+    });
+    return readLatestObjects(store, { budget });
+  };
+  const warmed = await save(5, new TransferBudget(objectPolicy.collectionReadBytes));
+  const bytesBefore = store.receivedBytes;
+  // Two ~15 MB current manifests fit below 32 MiB; a single extra historical GET cannot.
+  const budget = new TransferBudget(32 * 1024 ** 2);
+  const latest = await save(6, budget);
+  const inventory = await store.inventory();
+  const indexed = await planObjectGarbageCollection({
+    store,
+    latest,
+    inventory,
+    budget,
+    useRecoveryIndex: true,
+    now,
+  });
+  const usedBeforeControl = store.receivedBytes - bytesBefore;
+  const cold = await planObjectGarbageCollection({
+    store,
+    latest,
+    inventory,
+    budget: new TransferBudget(96 * 1024 ** 2),
+    now,
+  });
+  assert.deepEqual(indexed, cold);
+  const afterControl = store.receivedBytes;
+  const result = await collectObjectGarbage({ store, latest, budget });
+  assert(result.maintenanceReleased);
+  assert(result.deletedKeys.includes(store.garbage));
+  assert(store.blobs.has(warmed.pointer.manifest.key));
+  assert.deepEqual(new Set(result.deletedKeys), new Set(cold.candidates.map((c) => c.key)));
+  assert.equal(budget.receivedBytes, usedBeforeControl + store.receivedBytes - afterControl);
+  assert(budget.receivedBytes < 32 * 1024 ** 2);
+  t.diagnostic(`wire bytes with indexed GC: ${budget.receivedBytes}`);
 });

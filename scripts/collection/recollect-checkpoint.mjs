@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/report.js';
 import { stableJson, summarizeRun } from '../../apps/event-collector/dist/storage/master.js';
-import { sha256, venueHealthPath } from '../checkpoints/store.mjs';
+import { reportCaptureIndexPath, sha256, venueHealthPath } from '../checkpoints/store.mjs';
 import { berlinDate, reportPath } from './object-paths.mjs';
 
 const masterPath = 'data/master.json';
@@ -171,7 +171,8 @@ export async function provesRecollectNoChange({
       if (saved?.sha256 === file.sha256 && saved.size === file.size) continue;
       // Only artifacts intrinsic to recording this repeat may differ. New capture
       // bodies, ledgers, other run reports and any unrelated files must be saved.
-      if ([masterPath, venueHealthPath, newReportPath].includes(file.path)) continue;
+      if ([masterPath, venueHealthPath, newReportPath, reportCaptureIndexPath].includes(file.path))
+        continue;
       if (!file.path.startsWith(runSidecars) || dirname(file.path) !== runSidecars.slice(0, -1))
         return false;
       const {
