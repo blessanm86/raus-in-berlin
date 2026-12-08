@@ -52,6 +52,14 @@
   margin: auto;
   padding: 0 42px;
 }
+.wg-programme[data-programme] > .wg-shell:has(.wg-home-browse) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.wg-home-browse {
+  flex: 1;
+}
 .wg-skip {
   position: absolute;
   left: 16px;
@@ -388,6 +396,15 @@
   letter-spacing: var(--type-body-tracking);
   color: var(--color-text-list-secondary);
   margin: 0 0 22px;
+}
+.wg-home-browse .wg-empty {
+  padding-block: 20px;
+}
+.wg-home-browse .wg-empty p {
+  margin-block-end: 12px;
+}
+.wg-home-browse .wg-empty [data-genuine-empty] p {
+  margin-block-end: 0;
 }
 .wg-empty button {
   font: var(--type-label);

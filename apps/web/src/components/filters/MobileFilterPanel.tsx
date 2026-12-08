@@ -1,5 +1,5 @@
 import { Dialog } from '@base-ui/react/dialog';
-import { useRef, useState, type ComponentProps } from 'react';
+import { useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
 import { emptyFilters, hasFilters, type FilterState } from '../../lib/filter-state';
 import { ProgrammeFilterControls } from './ProgrammeFilterControls';
 
@@ -24,6 +24,14 @@ export function MobileFilterPanel({
   const [top, setTop] = useState(0);
   const trigger = useRef<HTMLButtonElement>(null);
   const pendingApply = useRef<FilterState | null>(null);
+  useLayoutEffect(() => {
+    if (!open) return;
+    const bar = trigger.current!.closest('.fp-live-bar')!;
+    const update = () => setTop(bar.getBoundingClientRect().bottom);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, [open]);
   const count =
     state.venues.length +
     state.types.length +
@@ -39,10 +47,7 @@ export function MobileFilterPanel({
     <Dialog.Root
       open={open}
       onOpenChange={(next) => {
-        if (next) {
-          setDraft(state);
-          setTop(trigger.current!.closest('.fp-live-bar')!.getBoundingClientRect().bottom);
-        }
+        if (next) setDraft(state);
         onOpenChange(next);
       }}
       onOpenChangeComplete={(next) => {

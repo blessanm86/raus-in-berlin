@@ -112,7 +112,8 @@ test(
       await page.goto(f.origin + '/?q=Example+Hall');
       await requested;
       const initial = page.locator('[data-progressive-initial]');
-      assert.equal(await initial.locator('[data-event-id]:visible').count(), initialCount);
+      assert.equal(await initial.locator('[data-event-id]:visible').count(), 0);
+      await page.locator('.wg-skeleton .wg-day').waitFor();
       const search = page.getByLabel('Search events or venues');
       assert.equal(
         await search.evaluate((input) => {
@@ -249,9 +250,11 @@ test(
       });
       await ready(page, f.origin + fixed);
       assert.equal(await count(page).textContent(), '0 events');
-      assert(await page.getByRole('button', { name: /2031/ }).isVisible());
+      const dateTag = page.getByRole('button', { name: /^Clear date filter: .*2031/ });
+      assert.match(await dateTag.textContent(), /2031/);
       await page.reload();
-      await page.getByRole('button', { name: /2031/ }).waitFor();
+      await dateTag.waitFor();
+      assert.match(await dateTag.textContent(), /2031/);
       assert.equal(await count(page).textContent(), '0 events');
       await ready(page, f.origin + '/?filter=eventType%3D%3Dunsupported');
       await page.getByRole('alert').waitFor();
@@ -299,7 +302,8 @@ test(
       await ready(page, f.origin + '/?when=today');
       const today = await visible(page).count();
       assert(today > 0);
-      assert(await page.getByRole('button', { name: 'Today', exact: true }).isVisible());
+      const todayTag = page.getByRole('button', { name: 'Clear date filter: Today', exact: true });
+      assert.equal((await todayTag.textContent()).trim(), 'Today');
       const next = new Date(`${day}T12:00:00Z`);
       next.setUTCDate(next.getUTCDate() + 1);
       await page.clock.setSystemTime(next);
@@ -312,9 +316,9 @@ test(
         next.toISOString().slice(0, 10),
       );
       assert.equal(new URL(page.url()).searchParams.get('when'), 'today');
-      assert(await page.getByRole('button', { name: 'Today', exact: true }).isVisible());
+      assert(await todayTag.isVisible());
       await page.reload();
-      await page.getByRole('button', { name: 'Today', exact: true }).waitFor();
+      await todayTag.waitFor();
       const dayRecords = await visible(page).evaluateAll((rows) =>
         rows.map((row) => ({ start: row.dataset.eventDay, end: row.dataset.endDay })),
       );
@@ -713,6 +717,7 @@ test(
       await status.getByText('Loading events…').waitFor();
       assert.equal(await count(page).textContent(), '1 event');
       assert.equal(await visible(page).count(), 0);
+      await page.locator('.wg-skeleton .wg-day').waitFor();
       const require = createRequire(import.meta.url);
       const addon = createRequire(require.resolve('@storybook/addon-a11y/package.json'));
       await page.addScriptTag({ path: addon.resolve('axe-core/axe.min.js') });
@@ -1167,6 +1172,109 @@ test(
   },
 );
 test(
+  'long applied tags and classification guidance leave the results and trigger in place',
+  { timeout: 60000 },
+  async () => {
+    const f = await fixture();
+    try {
+      for (const width of [320, 1280]) {
+        const page = await f.browser.newPage({ viewport: { width, height: 900 } });
+        await ready(page, f.origin);
+        const resultsY = () =>
+          page
+            .locator('[data-progressive-shell]')
+            .evaluate((el) => el.getBoundingClientRect().top + window.scrollY);
+        const before = await resultsY();
+        const trigger = await page
+          .getByRole('button', { name: 'Genre', exact: true })
+          .boundingBox();
+        await page.getByRole('button', { name: 'Genre', exact: true }).click();
+        const choices = page.getByRole('dialog').getByRole('checkbox');
+        for (let i = 0; i < 10; i++) await choices.nth(i).click();
+        await apply(page);
+        const selected = await page
+          .getByRole('button', { name: 'Genre 10', exact: true })
+          .boundingBox();
+        assert.equal(selected.width, trigger.width);
+        assert(Math.abs((await resultsY()) - before) < 0.5);
+        const tags = page.getByRole('group', { name: 'Applied filters' }).getByRole('button');
+        assert.equal(await tags.count(), 10);
+        if (width === 320) {
+          const clear = page.getByRole('button', { name: 'Clear all', exact: true });
+          const position = await clear.boundingBox();
+          await tags.last().focus();
+          assert(
+            await tags.last().evaluate((el) => {
+              const r = el.getBoundingClientRect();
+              return el.contains(
+                document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2),
+              );
+            }),
+          );
+          assert.equal((await clear.boundingBox()).x, position.x);
+        }
+        await page.getByRole('button', { name: 'Some events hidden', exact: true }).click();
+        const info = page.getByRole('dialog', { name: 'Some events hidden' });
+        assert(
+          await info.getByText('Some events aren’t labelled yet', { exact: false }).isVisible(),
+        );
+        assert(Math.abs((await resultsY()) - before) < 0.5);
+        await page.close();
+      }
+    } finally {
+      await f.close();
+    }
+  },
+);
+
+test(
+  'resizing open filters to landscape preserves the draft and keeps Apply visible',
+  { timeout: 60000 },
+  async () => {
+    const f = await fixture();
+    const page = await f.browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      for (const name of ['Event type', 'Choose dates']) {
+        await ready(page, f.origin);
+        await page.getByRole('button', { name, exact: true }).click();
+        const dates = name === 'Choose dates';
+        const draft = dates
+          ? page.getByRole('button', { name: 'Today', exact: true })
+          : page.getByRole('checkbox').last();
+        await draft.click();
+        await page.setViewportSize({ width: 844, height: 390 });
+        const applyButton = page.getByRole('button', {
+          name: dates ? 'Apply dates' : /^Show \d+ events?$/,
+        });
+        // No focus, scrolling, or click before the hit test: those can reveal a clipped action.
+        await page.waitForFunction(
+          (selector) => {
+            const button = document.querySelector(selector);
+            if (!button) return false;
+            const { left, top, bottom, width } = button.getBoundingClientRect();
+            return [top + 1, bottom - 1].every((y) =>
+              button.contains(document.elementFromPoint(left + width / 2, y)),
+            );
+          },
+          dates ? '.cd-apply' : '.fp-popup .fp-apply',
+          { timeout: 3000 },
+        );
+        if (dates) assert.equal(await draft.getAttribute('aria-pressed'), 'true');
+        else assert(await draft.isChecked());
+        await applyButton.click();
+        await page.getByRole('dialog').waitFor({ state: 'hidden' });
+        const params = new URL(page.url()).searchParams;
+        if (dates) assert.equal(params.get('when'), 'today');
+        else assert(params.has('filter'));
+        await page.setViewportSize({ width: 390, height: 844 });
+      }
+    } finally {
+      await f.close();
+    }
+  },
+);
+
+test(
   'short-height date and venue popups keep their complete content scrollable',
   { timeout: 60000 },
   async () => {
@@ -1386,7 +1494,7 @@ test(
         await page.keyboard.press('Enter');
         await focused(search);
         await search.fill('Berlin');
-        await page.getByRole('button', { name: 'Remove search: Berlin', exact: true }).focus();
+        await page.getByRole('button', { name: 'Clear search', exact: true }).focus();
         await page.keyboard.press('Enter');
         await focused(search);
         await page.getByRole('button', { name: 'Genre', exact: true }).click();

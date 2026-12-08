@@ -179,8 +179,8 @@ export const DatesAndScopedClearing: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Clear venues' }));
     await userEvent.click(pending(canvasElement, 5));
     expectRows(canvasElement, oracle.today);
-    expect(canvas.getByRole('button', { name: 'Today' })).toBeVisible();
-    await userEvent.click(canvas.getByRole('button', { name: 'Clear date filter' }));
+    expect(canvas.getByRole('button', { name: 'Choose dates 1' })).toBeVisible();
+    await userEvent.click(canvas.getByRole('button', { name: 'Clear date filter: Today' }));
     expectRows(canvasElement, oracle.all);
   },
 };

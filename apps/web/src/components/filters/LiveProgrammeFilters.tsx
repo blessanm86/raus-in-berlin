@@ -223,7 +223,9 @@ export function LiveProgrammeFilters({
   }, [state, listHost, error]);
   useLayoutEffect(() => {
     if (ready) initialList.current?.remove();
-  }, [ready, revision]);
+    if (ready || indexFailed)
+      host.current?.closest('[data-shared-loading]')?.removeAttribute('data-shared-loading');
+  }, [ready, revision, indexFailed]);
   useEffect(() => {
     if (!ready) return;
     const root = host.current!.closest<HTMLElement>('[data-programme]')!;

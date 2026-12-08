@@ -461,17 +461,12 @@
   outline-offset: 3px;
 }
 
-.cd-heading + .cd-picker-body {
-  margin-top: 16px;
-}
-
 @media (max-height: 30rem) {
-  /* Scroll the whole popup when its heading/footer would consume the body. */
   .cd-popup {
     overflow-y: auto;
   }
   .cd-picker-body {
-    overflow: visible;
-    flex-shrink: 0;
+    /* Show the month controls and at least one week before the whole popup must scroll. */
+    min-height: 8rem;
   }
 }

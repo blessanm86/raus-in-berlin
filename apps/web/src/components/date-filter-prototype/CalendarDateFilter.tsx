@@ -1,6 +1,6 @@
 // Adapted from John Polacek's MIT date-range-picker-for-shadcn composition.
 // See UPSTREAM-LICENSE.md and docs in design/calendar-prototype/README.md.
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type Ref } from 'react';
 import {
   Popover,
   PopoverContent,
@@ -65,28 +65,39 @@ export function CalendarDateFilter({
   today,
   maximum,
   portalContainer,
+  appliedTagTrigger,
 }: {
   value: DateFilterValue | undefined;
   onChange: (value: DateFilterValue | undefined) => void;
   today?: string;
   maximum?: string;
   portalContainer?: HTMLElement | null | undefined;
+  appliedTagTrigger?: Ref<HTMLButtonElement>;
 }) {
   const current = today ?? berlinToday();
   const bounds = rangeBounds(current, maximum ?? '9999-12-31');
   const [open, setOpen] = useState(false);
   const [wide, setWide] = useState(false);
+  const [short, setShort] = useState(false);
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [draft, setDraft] = useState<DateRange>({ from: '', to: '' });
   const [draftLabel, setDraftLabel] = useState<string>();
   const [error, setError] = useState('');
   const [month, setMonth] = useState<Date>(() => pickerDate(value?.range.from ?? current));
   useEffect(() => {
-    const query = matchMedia('(min-width: 850px)');
-    const update = () => setWide(query.matches);
+    const wideScreen = matchMedia('(min-width: 850px)');
+    const shortScreen = matchMedia('(max-height: 30rem)');
+    const update = () => {
+      setWide(wideScreen.matches);
+      setShort(shortScreen.matches);
+    };
     update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
+    wideScreen.addEventListener('change', update);
+    shortScreen.addEventListener('change', update);
+    return () => {
+      wideScreen.removeEventListener('change', update);
+      shortScreen.removeEventListener('change', update);
+    };
   }, []);
   const changeOpen = (next: boolean) => {
     if (next) {
@@ -122,11 +133,13 @@ export function CalendarDateFilter({
           <Cross />
         </Close>
       </header>
-      {validDay(draft.from) && (
-        <Description className="cd-selection" aria-live="polite">
-          {validDay(draft.to) ? compactRange(draft, current) : readableDay(draft.from)}
-        </Description>
-      )}
+      <Description className="cd-selection" aria-live="polite">
+        {!validDay(draft.from)
+          ? 'Pick a day or date range'
+          : validDay(draft.to)
+            ? compactRange(draft, current)
+            : readableDay(draft.from)}
+      </Description>
       <div className="cd-picker-body">
         <div className="cd-calendar-area">
           <DayPicker
@@ -201,20 +214,34 @@ export function CalendarDateFilter({
     </>
   );
   return (
-    <div className={value ? 'cd-pill' : 'cd-entry'}>
+    <div className={value && !appliedTagTrigger ? 'cd-pill' : 'cd-entry'}>
       <Root open={open} onOpenChange={changeOpen}>
-        <Trigger className="cd-trigger">
-          {value ? (value.label ?? compactRange(value.range, current)) : 'Choose dates'}
+        <Trigger
+          className={appliedTagTrigger ? 'fp-trigger cd-trigger' : 'cd-trigger'}
+          ref={appliedTagTrigger}
+        >
+          {appliedTagTrigger ? (
+            <>
+              <span className="fp-trigger-label">Choose dates</span>
+              <span className="fp-count">{value ? 1 : ''}</span>
+            </>
+          ) : value ? (
+            (value.label ?? compactRange(value.range, current))
+          ) : (
+            'Choose dates'
+          )}
         </Trigger>
         <PopoverContent
           container={portalContainer ?? host}
           className="cd-popup"
-          positionerProps={{ collisionAvoidance: { side: 'flip', align: 'shift' } }}
+          positionerProps={{
+            collisionAvoidance: { side: short ? 'shift' : 'flip', align: 'shift' },
+          }}
         >
           {panel}
         </PopoverContent>
       </Root>
-      {value && (
+      {value && !appliedTagTrigger && (
         <button
           type="button"
           className="cd-clear"

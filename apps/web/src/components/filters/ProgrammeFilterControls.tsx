@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   CalendarDateFilter,
   type DateFilterValue,
@@ -6,6 +6,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger, PopoverTitle, PopoverClose } from '../ui/popover';
 import { Checkbox } from '../ui/checkbox';
 import { SearchInput } from './SearchInput';
+import { compactRange } from '../../lib/date-range';
 import {
   emptyFilters,
   filterRange,
@@ -46,6 +47,53 @@ function Chevron() {
     </svg>
   );
 }
+
+function AppliedTags({
+  children,
+  action,
+  draft,
+}: {
+  children: ReactNode[];
+  action?: ReactNode;
+  draft: boolean;
+}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const tags = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState(0);
+  const update = () => {
+    const { scrollLeft, scrollWidth, clientWidth } = scroller.current!;
+    setEdges(Number(scrollLeft > 1) + 2 * Number(scrollLeft + clientWidth < scrollWidth - 1));
+  };
+  useLayoutEffect(() => {
+    const observer = new ResizeObserver(update);
+    observer.observe(scroller.current!);
+    observer.observe(tags.current!);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="fp-applied">
+      <div
+        className="fp-tag-window"
+        data-fade-start={Boolean(edges & 1)}
+        data-fade-end={Boolean(edges & 2)}
+      >
+        <div className="fp-tag-scroll" ref={scroller} onScroll={update}>
+          <div
+            className="fp-active"
+            ref={tags}
+            role={children.length ? 'group' : undefined}
+            aria-label={
+              children.length ? (draft ? 'Selected filters' : 'Applied filters') : undefined
+            }
+          >
+            {children}
+          </div>
+        </div>
+      </div>
+      {action}
+    </div>
+  );
+}
 type Facet = 'venues' | 'types' | 'genres';
 export function ProgrammeFilterControls({
   state,
@@ -71,6 +119,7 @@ export function ProgrammeFilterControls({
   panelFooter?: ReactNode;
 }) {
   const searchInput = useRef<HTMLInputElement>(null);
+  const dateTrigger = useRef<HTMLButtonElement>(null);
   const facetButtons = useRef<Partial<Record<Facet, HTMLButtonElement | null>>>({});
   const [draft, setDraft] = useState(state);
   const [open, setOpen] = useState<Facet>();
@@ -80,6 +129,7 @@ export function ProgrammeFilterControls({
   const date: DateFilterValue | undefined = range
     ? { range, ...(state.when ? { label: shortcuts[state.when] } : {}) }
     : undefined;
+  const dateLabel = date && (date.label ?? compactRange(date.range, today));
   const changeDate = (value?: DateFilterValue) => {
     const next: FilterState = { ...state };
     delete next.when;
@@ -141,7 +191,7 @@ export function ProgrammeFilterControls({
         className="fp-trigger"
       >
         <span className="fp-trigger-label">{label}</span>
-        {state[key].length > 0 && <span className="fp-count">{state[key].length}</span>}
+        <span className="fp-count">{state[key].length || ''}</span>
         <Chevron />
       </PopoverTrigger>
       <PopoverContent container={portalHost} className="fp-popup fp-popup--facet">
@@ -208,6 +258,19 @@ export function ProgrammeFilterControls({
         placeholder="Search events or venues"
         onChange={(event) => onChange({ ...state, query: event.target.value }, 'search')}
       />
+      {state.query && (
+        <button
+          type="button"
+          className="fp-search-clear"
+          aria-label="Clear search"
+          onClick={() => {
+            onChange({ ...state, query: '' });
+            searchInput.current?.focus();
+          }}
+        >
+          <Cross />
+        </button>
+      )}
     </div>
   );
   const toolbar = (
@@ -218,6 +281,7 @@ export function ProgrammeFilterControls({
         today={today}
         maximum={maximum}
         portalContainer={panelFooter ? portalHost : undefined}
+        appliedTagTrigger={dateTrigger}
       />
       {facet('types', 'Event type')}
       {facet('genres', 'Genre')}
@@ -226,48 +290,69 @@ export function ProgrammeFilterControls({
   );
   const feedback = (
     <>
-      {Boolean(state.venues.length || state.types.length || state.genres.length || state.query) && (
-        <div
-          className="fp-active"
-          aria-label={panelFooter ? 'Selected filters' : 'Applied filters'}
-        >
-          {(['types', 'genres', 'venues'] as const).flatMap((key) =>
-            state[key].map((id) => (
-              <button
-                type="button"
-                key={`${key}:${id}`}
-                onClick={() => {
-                  onChange({ ...state, [key]: state[key].filter((value) => value !== id) });
-                  facetButtons.current[key]?.focus();
-                }}
-                aria-label={`Remove ${values(key).find((item) => item.id === id)?.label ?? id} filter`}
-              >
-                {values(key).find((item) => item.id === id)?.label ?? id}
-                <Cross />
-              </button>
-            )),
-          )}
-          {state.query && (
+      <AppliedTags
+        draft={Boolean(panelFooter)}
+        action={
+          enhanced &&
+          !panelFooter &&
+          (hasFilters(state) || error) && (
             <button
               type="button"
-              aria-label={`Remove search: ${state.query}`}
+              className="fp-link"
               onClick={() => {
-                onChange({ ...state, query: '' });
+                onChange(emptyFilters());
                 searchInput.current?.focus();
               }}
             >
-              {state.query}
-              <Cross />
+              Clear all
             </button>
-          )}
-        </div>
-      )}
+          )
+        }
+      >
+        {[
+          ...(dateLabel
+            ? [
+                <button
+                  key="date"
+                  type="button"
+                  aria-label={`Clear date filter: ${dateLabel}`}
+                  onClick={() => {
+                    changeDate();
+                    dateTrigger.current?.focus();
+                  }}
+                >
+                  {dateLabel}
+                  <Cross />
+                </button>,
+              ]
+            : []),
+          ...(['types', 'genres', 'venues'] as const).flatMap((key) =>
+            state[key].map((id) => {
+              const label = values(key).find((item) => item.id === id)?.label ?? id;
+              return (
+                <button
+                  key={`${key}:${id}`}
+                  type="button"
+                  aria-label={`Remove ${label} filter`}
+                  onClick={() => {
+                    onChange({ ...state, [key]: state[key].filter((value) => value !== id) });
+                    facetButtons.current[key]?.focus();
+                  }}
+                >
+                  {label}
+                  <Cross />
+                </button>
+              );
+            }),
+          ),
+        ]}
+      </AppliedTags>
       {error && (
         <p role="alert" className="fp-help">
           {error}
         </p>
       )}
-      {Boolean(state.types.length || state.genres.length) && (
+      {panelFooter && Boolean(state.types.length || state.genres.length) && (
         <p className="fp-help">
           Some events aren’t labelled yet and won’t appear with these filters.
         </p>
@@ -302,17 +387,23 @@ export function ProgrammeFilterControls({
           <p role="status" aria-live="polite" aria-atomic="true">
             {error ? 0 : countFor(state)} {(error ? 0 : countFor(state)) === 1 ? 'event' : 'events'}
           </p>
-          {(hasFilters(state) || error) && (
-            <button
-              type="button"
-              className="fp-link"
-              onClick={() => {
-                onChange(emptyFilters());
-                searchInput.current?.focus();
-              }}
-            >
-              Clear all
-            </button>
+          {Boolean(state.types.length || state.genres.length) && (
+            <Popover>
+              <PopoverTrigger className="fp-info-trigger">
+                <span>Some events hidden</span>
+              </PopoverTrigger>
+              <PopoverContent container={portalHost} className="fp-popup fp-info-popup">
+                <div className="fp-popup-heading">
+                  <PopoverTitle className="fp-title">Some events hidden</PopoverTitle>
+                  <PopoverClose className="fp-icon" aria-label="Close filter information">
+                    <Cross />
+                  </PopoverClose>
+                </div>
+                <p className="fp-help">
+                  Some events aren’t labelled yet and won’t appear with these filters.
+                </p>
+              </PopoverContent>
+            </Popover>
           )}
         </div>
       )}

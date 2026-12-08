@@ -59,6 +59,105 @@
 .wg-load-more [role='status']:empty {
   margin-bottom: -8px;
 }
+.wg-loading-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+.wg-skeleton,
+[data-shared-status],
+[data-shared-loading] :is([data-progressive-initial], [data-empty]) {
+  display: none;
+}
+[data-shared-loading] [data-static-summary] {
+  visibility: hidden;
+}
+[data-shared-loading] [data-shared-status],
+[data-shared-loading] .wg-skeleton,
+[data-progressive-shell]:has([data-initial-pending]) .wg-skeleton {
+  display: block;
+}
+[data-initial-pending] .wg-load-more {
+  padding: 0;
+}
+.wg-skeleton {
+  min-block-size: 19rem;
+}
+.wg-skeleton > .wg-day {
+  visibility: hidden;
+  background: var(--color-surface-list);
+  animation: wg-skeleton-reveal 0s 160ms forwards;
+}
+@keyframes wg-skeleton-reveal {
+  to {
+    visibility: visible;
+  }
+}
+.wg-skeleton .wg-event {
+  min-block-size: 5rem;
+}
+.wg-skeleton-title,
+.wg-skeleton-meta,
+.wg-skeleton-time,
+.wg-skeleton-date {
+  display: block;
+  block-size: 0.875rem;
+  border-radius: 3px;
+  background: var(--color-border-list);
+  background-image: linear-gradient(
+    100deg,
+    transparent 25%,
+    var(--color-surface-list) 50%,
+    transparent 75%
+  );
+  background-size: 220% 100%;
+  animation: wg-skeleton-shimmer 1.5s linear infinite;
+}
+.wg-skeleton-date {
+  block-size: 4.5rem;
+  margin-inline-start: 12px;
+}
+.wg-skeleton-title {
+  inline-size: 68%;
+  block-size: 1.25rem;
+}
+.wg-skeleton-meta {
+  inline-size: 72%;
+}
+.wg-skeleton-time {
+  inline-size: 3.375rem;
+}
+@keyframes wg-skeleton-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wg-skeleton span {
+    background-image: none;
+    animation: none;
+  }
+}
+@media (max-width: 650px) {
+  .wg-skeleton-date {
+    inline-size: 46%;
+    block-size: 1.5rem;
+    margin: 0 0 12px;
+  }
+  .wg-skeleton-meta {
+    grid-row: 2;
+  }
+  .wg-skeleton-time {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
 .wg-load-more a {
   color: inherit;
   text-decoration: underline;
@@ -71,6 +170,9 @@
   border-radius: 3px;
   min-height: 44px;
   padding: 10px 20px;
+}
+.wg-load-more button[data-batch-button] {
+  min-inline-size: min(11rem, 100%);
 }
 .wg-load-more button:hover {
   background: var(--color-surface-control-hover);

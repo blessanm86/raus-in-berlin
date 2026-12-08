@@ -60,6 +60,7 @@ export function ProgrammeList({
   const wrapper = useRef<HTMLDivElement>(null);
   const more = end < total;
   const pending = end < target && !failure;
+  const initialPending = pending && end === 0;
   const hasProgress = total > PROGRAMME_BATCH_SIZE;
   const localProgress = hasProgress && !onReveal;
   useLayoutEffect(() => onReveal?.(end), [onReveal, end]);
@@ -145,6 +146,7 @@ export function ProgrammeList({
       ref={wrapper}
       data-revealed-count={end}
       data-matching-count={total}
+      data-initial-pending={initialPending || undefined}
     >
       {localProgress && (
         <div className="wg-list-progress">
@@ -161,7 +163,7 @@ export function ProgrammeList({
       </div>
       {more && (
         <div className="wg-load-more" ref={sentinel}>
-          <div role="status">
+          <div role="status" className={pending ? 'wg-loading-status' : undefined}>
             {pending
               ? 'Loading events…'
               : failure === 'reload'
@@ -170,11 +172,12 @@ export function ProgrammeList({
                   ? 'Couldn’t load the events.'
                   : ''}
           </div>
-          {(!pending || end > 0 || request.focusDay) && (
+          {(!initialPending || request.focusDay) && (
             <button
               type="button"
               ref={moreButton}
               disabled={!enhanced}
+              data-batch-button={!failure || undefined}
               aria-disabled={pending || undefined}
               onClick={() => showMore(true)}
             >
@@ -182,8 +185,8 @@ export function ProgrammeList({
                 ? 'Reload programme'
                 : failure
                   ? 'Retry loading events'
-                  : pending && !end
-                    ? 'Loading results'
+                  : pending
+                    ? 'Loading events…'
                     : 'Show more events'}
             </button>
           )}

@@ -66,6 +66,13 @@ const maximum = catalogue.events.reduce(
     <div class="wg-shell">
       <ProgrammeHeader punchline />
       <main id="programme" class="wg-browse wg-home-browse">
+        <script is:inline>
+          // Shared links must not paint the unfiltered HTML while the index loads.
+          const filters = new URLSearchParams(location.search);
+          if (['filter', 'q', 'when'].some((key) => filters.has(key))) {
+            document.currentScript.parentElement.setAttribute('data-shared-loading', '');
+          }
+        </script>
         <PublicationNotice publication={publication} />
         <LiveProgrammeFilters
           client:load
@@ -93,6 +100,23 @@ const maximum = catalogue.events.reduce(
           </p>
         </div>
         <div data-progressive-shell>
+          <p class="wg-loading-status" data-shared-status role="status">
+            Loading events…
+          </p>
+          <div class="wg-skeleton" aria-hidden="true">
+            <div class="wg-day">
+              <span class="wg-skeleton-date"></span>
+              <div class="wg-event-list">
+                {[1, 2, 3].map(() => (
+                  <div class="wg-event">
+                    <span class="wg-skeleton-title"></span>
+                    <span class="wg-skeleton-meta"></span>
+                    <span class="wg-skeleton-time"></span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
           <div data-progressive-initial>
             <ProgressiveProgramme events={programme.initial} total={catalogue.events.length} />
           </div>
