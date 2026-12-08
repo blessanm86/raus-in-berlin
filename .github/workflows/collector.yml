@@ -105,9 +105,10 @@ jobs:
 
   collect:
     needs: weekly-trigger
+    # A rerun of collect can reuse the successful gate output from attempt one.
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
-      (needs.weekly-trigger.outputs.proceed == 'true' ||
+      ((needs.weekly-trigger.outputs.proceed == 'true' && github.run_attempt == '1') ||
        (github.event_name == 'workflow_dispatch' && !inputs.vercel_weekly && inputs.mode != 'rollback-publication' &&
         (inputs.transient_retry_for == '' || (github.actor == 'github-actions[bot]' && github.run_attempt == '1'))))
     runs-on: ubuntu-24.04

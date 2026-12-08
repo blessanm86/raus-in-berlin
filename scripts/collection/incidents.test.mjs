@@ -54,6 +54,7 @@ function harness({ dispatchFailure = false } = {}) {
   const records = [],
     labels = new Set(),
     dispatches = [];
+  let nextCommentId = 1;
   const reads = { issues: 0, summary: 0, site: 0 };
   const context = {
     ref: 'refs/heads/main',
@@ -113,11 +114,21 @@ function harness({ dispatchFailure = false } = {}) {
             'open',
             'A recovery comment must be posted before closing',
           );
-          records[issue_number - 1].comments.push({
+          const comment = {
+            id: nextCommentId++,
             body,
             user: bot,
             created_at: new Date(time).toISOString(),
-          });
+          };
+          records[issue_number - 1].comments.push(comment);
+          return { data: comment };
+        },
+        updateComment: ({ comment_id, body }) => {
+          const comment = records
+            .flatMap(({ comments }) => comments)
+            .find(({ id }) => id === comment_id);
+          assert(comment);
+          comment.body = body;
         },
         update: ({ issue_number, state }) => {
           const issue = records[issue_number - 1];
@@ -218,6 +229,7 @@ function harness({ dispatchFailure = false } = {}) {
       failureCode = '',
       actor,
       inputs,
+      weekly = '',
       publishedAt = '2026-12-01T12:00:00Z',
       eventName = 'schedule',
       ref = context.ref,
@@ -250,6 +262,7 @@ function harness({ dispatchFailure = false } = {}) {
           GITHUB_RUN_ATTEMPT: String(attempt),
           COLLECTION_MODE: mode,
           COLLECTION_VENUE: venue,
+          COLLECTION_WEEKLY: weekly,
           COLLECT_RESULT: collect,
           DEPLOY_RESULT: deploy,
           COLLECTION_PUBLISH: publish,
@@ -610,6 +623,10 @@ test('collector keeps the Berlin fallback and only the Sunday sweep checks for a
   assert.match(
     routes[routes.indexOf('collect') + 1],
     /needs: weekly-trigger[\s\S]*needs\.weekly-trigger\.outputs\.proceed == 'true'[\s\S]*run: node scripts\/collection\/run\.mjs/,
+  );
+  assert.match(
+    routes[routes.indexOf('incidents') + 1],
+    /COLLECTION_WEEKLY: \$\{\{ inputs\.vercel_weekly \}\}[\s\S]*await syncIncidents/,
   );
   const sweep = routes[routes.indexOf('transient-retries') + 1];
   assert.match(
@@ -2593,11 +2610,13 @@ test('the latest full failure dispatches one full collection, ahead of venue ret
   assert.deepEqual(dispatches, []);
 });
 
-test('retry skips ineligible origins; a failed dispatch does not spend the incident claim', async () => {
+test('manual and post-merge scoped transients cannot arm a retry; later ineligible results disarm it', async () => {
   const provider = failureFor({ codes: ['transport-network'] });
   const summary = summaryOf(provider);
   for (const changes of [
+    { eventName: 'workflow_dispatch' },
     { eventName: 'workflow_dispatch', venue: provider.venueId },
+    { eventName: 'workflow_dispatch', venue: provider.venueId, actor: bot.login },
     { attempt: 2 },
     { summary: summaryOf(provider, failureFor({ venueId: provider.venueId }, 1)) },
   ]) {
@@ -2627,15 +2646,52 @@ test('retry skips ineligible origins; a failed dispatch does not spend the incid
     assert.equal(dispatches.length, 0);
     assert.doesNotMatch(records[0].comments.map((c) => c.body).join('\n'), /retry-window-missed/);
   }
-  const { records, sync, sweep, dispatches } = harness({ dispatchFailure: true });
-  await sync({ summary });
-  assert.deepEqual(await sweep(), ['transient-retry-dispatch-unconfirmed']);
-  assert.deepEqual(records[0].comments, []);
-  assert.equal(dispatches.length, 1);
-  assert.deepEqual(await sweep({ hours: 18 }), []);
-  assert.deepEqual(await sweep({ hours: 24 }), []);
-  assert.equal(dispatches.length, 2);
-  assert.match(records[0].comments[0].body, /transient-retry-claimed[\s\S]*actions\/runs\/902$/);
+});
+
+test('both weekly origins get one venue-only dispatch attempt even if GitHub loses the acknowledgement', async () => {
+  const provider = failureFor({ codes: ['transport-network'] });
+  const summary = summaryOf(provider);
+  for (const origin of [{}, { eventName: 'workflow_dispatch', weekly: 'true' }]) {
+    for (const dispatchFailure of [false, true]) {
+      const { records, sync, sweep, dispatches, actions } = harness({ dispatchFailure });
+      const dispatch = actions.createWorkflowDispatch;
+      const commentsAtDispatch = [];
+      actions.createWorkflowDispatch = (params) => {
+        commentsAtDispatch.push(records[0].comments.map(({ body }) => body));
+        return dispatch(params);
+      };
+      assert.deepEqual(await sync({ ...origin, summary }), []);
+      assert.deepEqual(await sweep({ hours: 5.999 }), []);
+      assert.equal(dispatches.length, 0);
+      assert.deepEqual(
+        await sweep(),
+        dispatchFailure ? ['transient-retry-dispatch-unconfirmed'] : [],
+      );
+      assert.deepEqual(await sweep({ hours: 18 }), []);
+      assert.deepEqual(
+        dispatches.map(({ workflow_id, ref, inputs }) => [workflow_id, ref, inputs]),
+        [
+          [
+            'collector.yml',
+            'main',
+            {
+              mode: 'collect-and-publish',
+              venue: provider.venueId,
+              transient_retry_for: provider.providerId,
+              defer_publication: 'false',
+            },
+          ],
+        ],
+      );
+      assert.equal(commentsAtDispatch[0].length, 1);
+      assert.match(
+        commentsAtDispatch[0][0],
+        /collector-transient-retry-claimed[^\n]*\nOrigin: .*\/runs\/101$/,
+      );
+      assert.equal(records[0].comments.length, 1);
+      assert.equal(records[0].comments[0].body.includes('/runs/901'), !dispatchFailure);
+    }
+  }
 });
 
 test('the sweep caps its batch without spending unclaimed incidents', async () => {
