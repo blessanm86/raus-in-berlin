@@ -1,0 +1,9 @@
+# Mehringhof-Theater programme
+
+The [official programme](https://www.mehringhoftheater.de/programm/) lists performances at Gneisenaustraße 2a, Berlin. The root page and its linked month pages contain full tables. The [venue sitemap](https://www.mehringhoftheater.de/sitemap/) corroborated the December root and January 2027 pages on 8 December 2026. No separate stage, event type, or pagination route appeared in that audit.
+
+The root heading said “Dezember 2025”. The December ticket products carry 2026 dates matching the rows, and January's dated programme path and ticket products carry 2027 dates. The collector ignores headings, uses dated rows to anchor the root month, and follows the published month links. It compares performances against the frozen Berlin day, keeps separate times on the same day, and skips explicit “keine Vorstellung” rows.
+
+The programme controls which occurrences are listed. The [10 December ticket product](https://tickets.mehringhoftheater.de/produkte/95363-tickets-kawus-kalantar-ivan-thieme-eine-frage-noch-mehringhof-theater-berlin-am-10-12-2026) still appears in the shop and its structured data calls it scheduled, but its visible message says the show is cancelled and the programme says there is no performance. The collector does not add shop-only listings or fetch ticket pages. It keeps published status text, including “Ausverkauft” from the card legend, for the shared export to interpret.
+
+The ticket product ID distinguishes performances and survives title edits. The collector uses the programme URL if the row has no event link and the main theatre when the row has no room. It requires a recognizable table on each advertised month; unresolved continuation or a failed required request prevents acceptance. The 12-request bound is a guard, not proof that the programme ended.

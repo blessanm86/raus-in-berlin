@@ -1,0 +1,2237 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:mehringhof-theater-programme",
+      "runId": "run:mehringhof-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.mehringhoftheater.de/programm/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Dezember 2025</p><table><tbody>     <tr><td>Datum</td><td>Künstlerin / Programm</td><td>Karten</td></tr>     <tr><td>10.12.</td><td><strong>keine Vorstellung</strong></td><td>-</td></tr><tr><td>11.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026\"><span>Tino Bomelino mit Alles wird supergut*</span></a></td><td></td></tr><tr><td>17.12. 16 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026\"><span>Kabarettistischer Jahresrückblick 2026</span></a></td><td></td></tr><tr><td>17.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026\"><span>Kabarettistischer Jahresrückblick 2026</span></a></td><td></td></tr></tbody></table></div><ul><li><a href=\"https://www.mehringhoftheater.de/programm/januar-2027/\">Januar 2027</a></li></ul>     </body></html>",
+          "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Januar 2027</p><table><tbody>     <tr><td>Datum</td><td>Künstlerin / Programm</td><td>Karten</td></tr>     <tr><td>01.01.</td><td><strong>keine Vorstellung</strong></td><td>-</td></tr><tr><td>07.01. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027\"><span>Fil mit Lieder of the World</span></a></td><td></td></tr></tbody></table></div><ul><li><a href=\"https://www.mehringhoftheater.de/programm/januar-2027/\">Januar 2027</a></li></ul>     </body></html>",
+          "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mehringhof-theater-programme",
+      "adapterVersion": "mehringhof-theater-programme-v1",
+      "runId": "run:mehringhof-training",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mehringhof-theater-programme",
+          "runId": "run:mehringhof-training",
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+          "locator": "#content_area programme table",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:mehringhof-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+              "locator": "#content_area programme table",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.mehringhoftheater.de/programm/",
+            "https://www.mehringhoftheater.de/programm/januar-2027/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-training",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                  "locator": "programme-row-3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-training",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                  "locator": "programme-row-4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-training",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                  "locator": "programme-row-5",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-training",
+                  "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                  "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+                  "locator": "programme-row-3",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:52ee0a468769155c1ddbee7f7473c212a94df7188180248031194da14ce078fa",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101230",
+            "nativePerformanceId": "101230",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Fil mit Lieder of the World",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-07",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "07.01. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2ee1fd423ede89a2a979e201695e2798d7bfead2777e634afe11ec913bb4e12c",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5aa58b4eafb68c7a720a52a81c1ad3de1abc893703b9fa472a012c9feaef4415",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101519",
+            "nativePerformanceId": "101519",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Kabarettistischer Jahresrückblick 2026",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "17.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+              "locator": "programme-row-5",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "889e04fa6fd28e9d142b81b9049c25d967e6400bf954860375f598c1ba679499",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bf9a35dcb380cc08673c38538873fa51e03bd156531cc8542a880868f3b758b8",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101529",
+            "nativePerformanceId": "101529",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Kabarettistischer Jahresrückblick 2026",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "16:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T15:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "16 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "17.12. 16 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+              "locator": "programme-row-4",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6dfbf90b6264d22e320e27ef8cf9472b7872b6db7516de632c12c3e99c25ff5b",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1d5430a75e84bde9c093d0e03cb525c84e84fb45f8e6db3989b6ec71c61846b4",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:92828",
+            "nativePerformanceId": "92828",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Tino Bomelino mit Alles wird supergut*",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "11.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d76418cc843fdb73b53e9aeb559404cef76ea570ced7a51e21970b02ddabb70d",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+              "locator": "programme-row-4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+              "locator": "programme-row-5",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-training",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out-year-turn",
+    "input": {
+      "sourceId": "source:mehringhof-theater-programme",
+      "runId": "run:mehringhof-held-out-year-turn",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-29",
+        "to": "2027-01-08"
+      },
+      "referenceTime": "2026-12-28T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.mehringhoftheater.de/programm/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Dezember 2025</p><table><tr><td style=\"background-color: rgb(255, 0, 0);\">Ausverkauft</td></tr></table><table><tbody>     <tr><td>Datum</td><td>Künstlerin / Programm</td><td>Karten</td></tr>     <tr><td>12.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/87564-tickets-ana-lucia-mit-gewinner-mehringhof-theater-berlin-am-12-12-2026\"><span>Ana Lucia mit Gewinner</span></a></td><td style=\"background-color: rgb(255, 0, 0);\">&nbsp;</td></tr><tr><td>29.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101528-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-29-12-2026\"><span>Kabarettistischer Jahresrückblick 2026</span></a></td><td></td></tr><tr><td>31.12.</td><td><strong>keine Vorstellung</strong></td><td>-</td></tr></tbody></table></div><ul><li><a href=\"/programm/januar-2027/\">Januar 2027</a></li></ul>     </body></html>",
+          "captureHash": "f8e433e49555d3d9d53ed31d1fa5ecb9d25b56ec8d3a2b8997755611ba6069d3",
+          "fetchedAt": "2026-12-28T23:30:00.000Z"
+        },
+        {
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Januar 2027</p><table><tbody>     <tr><td>Datum</td><td>Künstlerin / Programm</td><td>Karten</td></tr>     <tr><td>01.01.</td><td><strong>keine Vorstellung</strong></td><td>-</td></tr><tr><td>08.01. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101234-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-08-01-2027\"><span>Fil mit Lieder of the World</span></a></td><td></td></tr></tbody></table></div><ul><li><a href=\"https://www.mehringhoftheater.de/programm/januar-2027/\">Januar 2027</a></li></ul>     </body></html>",
+          "captureHash": "329f30f75bdee1ebfc0cc3d54ca232a4f0455ca78da732e376ce04fac53ba73a",
+          "fetchedAt": "2026-12-28T23:30:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mehringhof-theater-programme",
+      "adapterVersion": "mehringhof-theater-programme-v1",
+      "runId": "run:mehringhof-held-out-year-turn",
+      "startedAt": "2026-12-28T23:30:00.000Z",
+      "finishedAt": "2026-12-28T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-29",
+        "to": "2027-01-08"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mehringhof-theater-programme",
+          "runId": "run:mehringhof-held-out-year-turn",
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "captureHash": "329f30f75bdee1ebfc0cc3d54ca232a4f0455ca78da732e376ce04fac53ba73a",
+          "locator": "#content_area programme table",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-29",
+            "to": "2027-01-08"
+          },
+          "locationIds": [
+            "location:mehringhof-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-held-out-year-turn",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "329f30f75bdee1ebfc0cc3d54ca232a4f0455ca78da732e376ce04fac53ba73a",
+              "locator": "#content_area programme table",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.mehringhoftheater.de/programm/",
+            "https://www.mehringhoftheater.de/programm/januar-2027/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-held-out-year-turn",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "f8e433e49555d3d9d53ed31d1fa5ecb9d25b56ec8d3a2b8997755611ba6069d3",
+                  "locator": "programme-row-3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-held-out-year-turn",
+                  "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                  "captureHash": "329f30f75bdee1ebfc0cc3d54ca232a4f0455ca78da732e376ce04fac53ba73a",
+                  "locator": "programme-row-3",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:273e913c7f81837ca4f9b5cb8d95f2842d8a6b332962575a7449fdbb1e188218",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101234",
+            "nativePerformanceId": "101234",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101234-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-08-01-2027",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101234-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-08-01-2027"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Fil mit Lieder of the World",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "08.01. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-held-out-year-turn",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "329f30f75bdee1ebfc0cc3d54ca232a4f0455ca78da732e376ce04fac53ba73a",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e13b1358bc23a522c713fe727dce5e1985ba251d9f9e39d8f13d2734ea354549",
+          "firstSeenAt": "2026-12-28T23:30:00.000Z",
+          "lastSeenAt": "2026-12-28T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-28T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-held-out-year-turn"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2c46ea236cfe52fe66b520f5e203894d7c66d6387b428780af5e89199e6c3c28",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101528",
+            "nativePerformanceId": "101528",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101528-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-29-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101528-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-29-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Kabarettistischer Jahresrückblick 2026",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-29",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-29T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "29.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-held-out-year-turn",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "f8e433e49555d3d9d53ed31d1fa5ecb9d25b56ec8d3a2b8997755611ba6069d3",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9627a2f7d2eba09886677426a85cd8541c22b763e72e4aea6cab025acc687b3e",
+          "firstSeenAt": "2026-12-28T23:30:00.000Z",
+          "lastSeenAt": "2026-12-28T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-28T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-held-out-year-turn"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-held-out-year-turn",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "f8e433e49555d3d9d53ed31d1fa5ecb9d25b56ec8d3a2b8997755611ba6069d3",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-held-out-year-turn",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "329f30f75bdee1ebfc0cc3d54ca232a4f0455ca78da732e376ce04fac53ba73a",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:mehringhof-theater-programme",
+      "runId": "run:mehringhof-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.mehringhoftheater.de/programm/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Dezember 2025</p><table><tr><td style=\"background-color: rgb(255, 0, 0);\">Ausverkauft</td></tr></table><table><tbody>     <tr><th>Datum</th><th>Künstlerin / Programm</th><th>Karten</th></tr>     <tr><td>12.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/87564-tickets-ana-lucia-mit-gewinner-mehringhof-theater-berlin-am-12-12-2026\"><span>Ana Lucia mit Gewinner</span></a></td><td style=\"background-color: rgb(255, 0, 0);\">&nbsp;</td></tr><tr><td>15.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101517-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-15-12-2026\"><span>Kabarettistischer Jahresrückblick 2026 - Vorpremiere</span></a></td><td></td></tr><tr><td>29.12. 20 Uhr</td><td><strong>Offene Bühne</strong></td><td>Abgesagt</td></tr></tbody></table></div><ul><li><a href=\"https://www.mehringhoftheater.de/programm/januar-2027/\">Januar 2027</a></li></ul>     </body></html>",
+          "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Januar 2027</p><table><tbody>     <tr><th>Datum</th><th>Künstlerin / Programm</th><th>Karten</th></tr>     <tr><td>09.01. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101235-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-09-01-2027\"><span>Fil mit Lieder of the World</span></a></td><td></td></tr></tbody></table></div>     </body></html>",
+          "captureHash": "2f8e635b800605f9ac2009374b2f33cf8ddac6fee53283da4c4c78dddd8a3828",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mehringhof-theater-programme",
+      "adapterVersion": "mehringhof-theater-programme-v1",
+      "runId": "run:mehringhof-changed-layout",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mehringhof-theater-programme",
+          "runId": "run:mehringhof-changed-layout",
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "captureHash": "2f8e635b800605f9ac2009374b2f33cf8ddac6fee53283da4c4c78dddd8a3828",
+          "locator": "#content_area programme table",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:mehringhof-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "2f8e635b800605f9ac2009374b2f33cf8ddac6fee53283da4c4c78dddd8a3828",
+              "locator": "#content_area programme table",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.mehringhoftheater.de/programm/",
+            "https://www.mehringhoftheater.de/programm/januar-2027/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-changed-layout",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+                  "locator": "programme-row-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-changed-layout",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+                  "locator": "programme-row-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-changed-layout",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+                  "locator": "programme-row-3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-changed-layout",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+                  "locator": "programme-row-4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-changed-layout",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+                  "locator": "programme-row-4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-changed-layout",
+                  "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                  "captureHash": "2f8e635b800605f9ac2009374b2f33cf8ddac6fee53283da4c4c78dddd8a3828",
+                  "locator": "programme-row-2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:8c65fe96d9cdce99c99e8c7acf2abe85e688d954d72af1e35fdb535dd2334e49",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "fallback:2cb6ec709a098b82dd87263ae8100267a3f3010ef4b8c52921289d414cb981d1",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.mehringhoftheater.de/programm/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Offene Bühne",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-29",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-29T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "29.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:mehringhof-theater-programme",
+                    "runId": "run:mehringhof-changed-layout",
+                    "url": "https://www.mehringhoftheater.de/programm/",
+                    "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+                    "locator": "programme-row-4",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-4",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e8038b32f44192df3d20c4aaa78adc570f509da47fd1a9002c0e3fca2ee488dc",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9a2768dd0e98efcf0bda475e0edc850ac17eb948946a4e3eeb8304d553f6f94f",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101235",
+            "nativePerformanceId": "101235",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101235-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-09-01-2027",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101235-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-09-01-2027"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Fil mit Lieder of the World",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "09.01. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "2f8e635b800605f9ac2009374b2f33cf8ddac6fee53283da4c4c78dddd8a3828",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9b2964130f0ee0449a02b888087161b2abdcd7e713dd47cf219ad678e0ee7338",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:dd9831a7de046fd122f48eed378163b71fb463ae1a6803348afcd52fb2d167f1",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101517",
+            "nativePerformanceId": "101517",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101517-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-15-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101517-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-15-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Kabarettistischer Jahresrückblick 2026 - Vorpremiere",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-15",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-15T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "15.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "22fa3c7ff8e9092e550b3a16436b39ba78f1ce7009386221ae89a257726996a7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9cef2f78cbca38c787b6afdd6bbd105e070c39b9e6ffae30d6cf7fb6146771d4",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:87564",
+            "nativePerformanceId": "87564",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/87564-tickets-ana-lucia-mit-gewinner-mehringhof-theater-berlin-am-12-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/87564-tickets-ana-lucia-mit-gewinner-mehringhof-theater-berlin-am-12-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Ana Lucia mit Gewinner",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Ausverkauft",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:mehringhof-theater-programme",
+                    "runId": "run:mehringhof-changed-layout",
+                    "url": "https://www.mehringhoftheater.de/programm/",
+                    "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+                    "locator": "programme-row-2",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ca8be280d7a589f66d87ed315709bfdd3060513dc378438190f51e5fdfd4003e",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "92b21ca4c5df8026a3be0a23f13a37f7fa55098d5f84428ce06f881bcc9a983d",
+              "locator": "programme-row-4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-changed-layout",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "2f8e635b800605f9ac2009374b2f33cf8ddac6fee53283da4c4c78dddd8a3828",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:mehringhof-theater-programme",
+      "runId": "run:mehringhof-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T05:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.mehringhoftheater.de/programm/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Dezember 2025</p><table><tbody>     <tr><td>Datum</td><td>Künstlerin / Programm</td><td>Karten</td></tr>     <tr><td>11.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026\"><span>Tino Bomelino mit Alles wird supergut*</span></a></td><td></td></tr><tr><td>17.12. 16 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026\"><span>Kabarettistischer Jahresrückblick 2026</span></a></td><td></td></tr><tr><td>17.12. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026\"><span>Kabarettistischer Jahresrückblick 2026</span></a></td><td></td></tr></tbody></table></div><ul><li><a href=\"https://www.mehringhoftheater.de/programm/januar-2027/\">Januar 2027</a></li></ul>     </body></html>",
+          "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+          "fetchedAt": "2026-12-08T05:30:00.000Z"
+        },
+        {
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Januar 2027</p><table><tbody>     <tr><td>Datum</td><td>Künstlerin / Programm</td><td>Karten</td></tr>     <tr><td>07.01. 20 Uhr</td><td><a href=\"https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027\"><span>Fil mit Lieder of the World</span></a></td><td></td></tr></tbody></table></div><ul><li><a href=\"https://www.mehringhoftheater.de/programm/januar-2027/\">Januar 2027</a></li></ul>     </body></html>",
+          "captureHash": "26eed4c9c2f4fd03ca57f3f95f727de5acb40ff4dea4ec06251a689ba96b33d1",
+          "fetchedAt": "2026-12-08T05:30:00.000Z"
+        }
+      ],
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:mehringhof-theater-programme",
+        "adapterVersion": "mehringhof-theater-programme-v1",
+        "runId": "run:mehringhof-training",
+        "startedAt": "2026-12-07T23:30:00.000Z",
+        "finishedAt": "2026-12-07T23:30:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-08",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:mehringhof-theater-programme",
+            "runId": "run:mehringhof-training",
+            "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+            "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+            "locator": "#content_area programme table",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-08",
+              "to": null
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+                "locator": "#content_area programme table",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://www.mehringhoftheater.de/programm/",
+              "https://www.mehringhoftheater.de/programm/januar-2027/"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 4,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": [
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:mehringhof-theater-programme",
+                    "runId": "run:mehringhof-training",
+                    "url": "https://www.mehringhoftheater.de/programm/",
+                    "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                    "locator": "programme-row-3",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:mehringhof-theater-programme",
+                    "runId": "run:mehringhof-training",
+                    "url": "https://www.mehringhoftheater.de/programm/",
+                    "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                    "locator": "programme-row-4",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:mehringhof-theater-programme",
+                    "runId": "run:mehringhof-training",
+                    "url": "https://www.mehringhoftheater.de/programm/",
+                    "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                    "locator": "programme-row-5",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:mehringhof-theater-programme",
+                    "runId": "run:mehringhof-training",
+                    "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                    "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+                    "locator": "programme-row-3",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:52ee0a468769155c1ddbee7f7473c212a94df7188180248031194da14ce078fa",
+            "identity": {
+              "sourceId": "source:mehringhof-theater-programme",
+              "occurrenceKey": "native:101230",
+              "nativePerformanceId": "101230",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Fil mit Lieder of the World",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-07",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-07T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "07.01. 20 Uhr"
+              },
+              "locationIds": [
+                "location:mehringhof-theater"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+                "locator": "programme-row-3",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "2ee1fd423ede89a2a979e201695e2798d7bfead2777e634afe11ec913bb4e12c",
+            "firstSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:mehringhof-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:5aa58b4eafb68c7a720a52a81c1ad3de1abc893703b9fa472a012c9feaef4415",
+            "identity": {
+              "sourceId": "source:mehringhof-theater-programme",
+              "occurrenceKey": "native:101519",
+              "nativePerformanceId": "101519",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Kabarettistischer Jahresrückblick 2026",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-17",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-17T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "17.12. 20 Uhr"
+              },
+              "locationIds": [
+                "location:mehringhof-theater"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/",
+                "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                "locator": "programme-row-5",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "889e04fa6fd28e9d142b81b9049c25d967e6400bf954860375f598c1ba679499",
+            "firstSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:mehringhof-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:bf9a35dcb380cc08673c38538873fa51e03bd156531cc8542a880868f3b758b8",
+            "identity": {
+              "sourceId": "source:mehringhof-theater-programme",
+              "occurrenceKey": "native:101529",
+              "nativePerformanceId": "101529",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Kabarettistischer Jahresrückblick 2026",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-17",
+                  "localTime": "16:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-17T15:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "16 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "17.12. 16 Uhr"
+              },
+              "locationIds": [
+                "location:mehringhof-theater"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/",
+                "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                "locator": "programme-row-4",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "6dfbf90b6264d22e320e27ef8cf9472b7872b6db7516de632c12c3e99c25ff5b",
+            "firstSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:mehringhof-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:1d5430a75e84bde9c093d0e03cb525c84e84fb45f8e6db3989b6ec71c61846b4",
+            "identity": {
+              "sourceId": "source:mehringhof-theater-programme",
+              "occurrenceKey": "native:92828",
+              "nativePerformanceId": "92828",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Tino Bomelino mit Alles wird supergut*",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-11",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-11T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "11.12. 20 Uhr"
+              },
+              "locationIds": [
+                "location:mehringhof-theater"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/",
+                "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                "locator": "programme-row-3",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "d76418cc843fdb73b53e9aeb559404cef76ea570ced7a51e21970b02ddabb70d",
+            "firstSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:mehringhof-training"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/",
+                "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                "locator": "programme-row-3",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/",
+                "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                "locator": "programme-row-4",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/",
+                "captureHash": "e40ee250d7023ec481fe14b4d8032c496fed24284bf8e5ff02725d1c522cd56e",
+                "locator": "programme-row-5",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:mehringhof-theater-programme",
+                "runId": "run:mehringhof-training",
+                "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                "captureHash": "653733ffd551d60d9de19f8b88c4a4642adea75db5a5ffc6a1a1190867a787ea",
+                "locator": "programme-row-3",
+                "excerpt": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mehringhof-theater-programme",
+      "adapterVersion": "mehringhof-theater-programme-v1",
+      "runId": "run:mehringhof-previous-good",
+      "startedAt": "2026-12-08T05:30:00.000Z",
+      "finishedAt": "2026-12-08T05:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mehringhof-theater-programme",
+          "runId": "run:mehringhof-previous-good",
+          "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+          "captureHash": "26eed4c9c2f4fd03ca57f3f95f727de5acb40ff4dea4ec06251a689ba96b33d1",
+          "locator": "#content_area programme table",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:mehringhof-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "26eed4c9c2f4fd03ca57f3f95f727de5acb40ff4dea4ec06251a689ba96b33d1",
+              "locator": "#content_area programme table",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.mehringhoftheater.de/programm/",
+            "https://www.mehringhoftheater.de/programm/januar-2027/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-previous-good",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+                  "locator": "programme-row-2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-previous-good",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+                  "locator": "programme-row-3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-previous-good",
+                  "url": "https://www.mehringhoftheater.de/programm/",
+                  "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+                  "locator": "programme-row-4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:mehringhof-theater-programme",
+                  "runId": "run:mehringhof-previous-good",
+                  "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+                  "captureHash": "26eed4c9c2f4fd03ca57f3f95f727de5acb40ff4dea4ec06251a689ba96b33d1",
+                  "locator": "programme-row-2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:52ee0a468769155c1ddbee7f7473c212a94df7188180248031194da14ce078fa",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101230",
+            "nativePerformanceId": "101230",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101230-tickets-fil-mit-lieder-of-the-world-mehringhof-theater-berlin-am-07-01-2027"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Fil mit Lieder of the World",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-07",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "07.01. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "26eed4c9c2f4fd03ca57f3f95f727de5acb40ff4dea4ec06251a689ba96b33d1",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2ee1fd423ede89a2a979e201695e2798d7bfead2777e634afe11ec913bb4e12c",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5aa58b4eafb68c7a720a52a81c1ad3de1abc893703b9fa472a012c9feaef4415",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101519",
+            "nativePerformanceId": "101519",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101519-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Kabarettistischer Jahresrückblick 2026",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "17.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+              "locator": "programme-row-4",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "889e04fa6fd28e9d142b81b9049c25d967e6400bf954860375f598c1ba679499",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bf9a35dcb380cc08673c38538873fa51e03bd156531cc8542a880868f3b758b8",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:101529",
+            "nativePerformanceId": "101529",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/101529-tickets-kabarettistischer-jahresrueckblick-2026-mehringhof-theater-berlin-am-17-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Kabarettistischer Jahresrückblick 2026",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-17",
+                "localTime": "16:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-17T15:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "16 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "17.12. 16 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6dfbf90b6264d22e320e27ef8cf9472b7872b6db7516de632c12c3e99c25ff5b",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1d5430a75e84bde9c093d0e03cb525c84e84fb45f8e6db3989b6ec71c61846b4",
+          "identity": {
+            "sourceId": "source:mehringhof-theater-programme",
+            "occurrenceKey": "native:92828",
+            "nativePerformanceId": "92828",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.mehringhoftheater.de/produkte/92828-tickets-tino-bomelino-mit-alles-wird-super-gut-mehringhof-theater-berlin-am-11-12-2026"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Tino Bomelino mit Alles wird supergut*",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "11.12. 20 Uhr"
+            },
+            "locationIds": [
+              "location:mehringhof-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d76418cc843fdb73b53e9aeb559404cef76ea570ced7a51e21970b02ddabb70d",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T05:30:00.000Z",
+          "lastConfirmedRunId": "run:mehringhof-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+              "locator": "programme-row-3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "a416830521c6ad929e757fb09b3a9ddc41c3748015cded4ea4dd1eee3bb7351a",
+              "locator": "programme-row-4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-previous-good",
+              "url": "https://www.mehringhoftheater.de/programm/januar-2027/",
+              "captureHash": "26eed4c9c2f4fd03ca57f3f95f727de5acb40ff4dea4ec06251a689ba96b33d1",
+              "locator": "programme-row-2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "no-shows",
+    "input": {
+      "sourceId": "source:mehringhof-theater-programme",
+      "runId": "run:mehringhof-no-shows",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.mehringhoftheater.de/programm/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"content_area\"><p>Dezember 2025</p><table><tbody>     <tr><td>Datum</td><td>Künstlerin / Programm</td><td>Karten</td></tr>     <tr><td>23.12.</td><td><strong>keine Vorstellung</strong></td><td>-</td></tr><tr><td>24.12.</td><td><strong>keine Vorstellung</strong></td><td>-</td></tr></tbody></table></div>     </body></html>",
+          "captureHash": "c5be01be4b2b7983c40fe1ba90ba2e2759362dba4652270f1c853f244d454833",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:mehringhof-theater-programme",
+      "adapterVersion": "mehringhof-theater-programme-v1",
+      "runId": "run:mehringhof-no-shows",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:mehringhof-theater-programme",
+          "runId": "run:mehringhof-no-shows",
+          "url": "https://www.mehringhoftheater.de/programm/",
+          "captureHash": "c5be01be4b2b7983c40fe1ba90ba2e2759362dba4652270f1c853f244d454833",
+          "locator": "#content_area programme table",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:mehringhof-theater"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-no-shows",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "c5be01be4b2b7983c40fe1ba90ba2e2759362dba4652270f1c853f244d454833",
+              "locator": "#content_area programme table",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.mehringhoftheater.de/programm/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:mehringhof-theater-programme",
+              "runId": "run:mehringhof-no-shows",
+              "url": "https://www.mehringhoftheater.de/programm/",
+              "captureHash": "c5be01be4b2b7983c40fe1ba90ba2e2759362dba4652270f1c853f244d454833",
+              "locator": "#content_area programme table",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
