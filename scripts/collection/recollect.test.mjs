@@ -100,6 +100,13 @@ test('moving catalog metadata does not dispatch any active venue', async () => {
   assert.deepEqual(calls, []);
 });
 
+test('engine requalification does not dispatch unchanged generated programmes', async () => {
+  const { args, calls } = fixture({}, { registryVersion: 'snapshot.V1' });
+  args.registry = { providers: [], venues: [] };
+  await dispatchMergedVenues(args);
+  assert.deepEqual(calls, []);
+});
+
 test('unmerged or non-main PRs do not look up files; incomplete or mismatched evidence cannot dispatch', async () => {
   for (const pr of [{ merged: false }, { base: { ref: 'other' } }]) {
     const { args, calls } = fixture(pr);
