@@ -247,6 +247,20 @@ export function createOtlpSession(
       metricExporter,
       exportTimeoutMs: settings.requestTimeoutMs + 100,
       shutdownTimeoutMs: settings.shutdownTimeoutMs - drainMs,
+      drainExports: {
+        timeoutMs: drainMs,
+        wait: async () => {
+          const closing = Promise.allSettled(constructed.map((exporter) => exporter.shutdown()));
+          const remaining =
+            lastExportStarted === null ? 0 : lastExportStarted + drainMs - performance.now();
+          if (remaining > 0) await delay(remaining);
+          active = false;
+          for (const agent of agents) agent.destroy();
+          await selfMetrics.shutdown();
+          if ((await closing).some((result) => result.status === 'rejected'))
+            throw new Error('OTLP exporter shutdown failed');
+        },
+      },
     });
     return {
       telemetry,
@@ -254,16 +268,7 @@ export function createOtlpSession(
       diagnostics,
       shutdownTimeoutMs: settings.shutdownTimeoutMs,
       acknowledgedSignals: () => [...acknowledged].sort(),
-      shutdown: async () => {
-        const result = await telemetry.shutdown();
-        active = false;
-        const remaining =
-          lastExportStarted === null ? 0 : lastExportStarted + drainMs - performance.now();
-        if (remaining > 0) await delay(remaining);
-        for (const agent of agents) agent.destroy();
-        await selfMetrics.shutdown();
-        return result;
-      },
+      shutdown: () => telemetry.shutdown(),
     };
   } catch {
     active = false;
@@ -312,7 +317,7 @@ export async function checkOtlpDelivery(session: OtlpSession) {
     );
     return correlation;
   });
-  const result = await session.telemetry.flush();
+  const result = await session.shutdown();
   const transportAccepted =
     result.ok &&
     ['traces', 'logs', 'metrics'].every((s) => session.acknowledgedSignals().includes(s));

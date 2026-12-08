@@ -28,7 +28,12 @@ afterEach(async () => {
   vi.unstubAllEnvs();
   await Promise.all(cleanup.splice(0).map((fn) => fn()));
 });
-async function server(status = 200, hang = false, retryAfter?: string) {
+async function server(
+  status = 200,
+  hang = false,
+  retryAfter?: string,
+  holdResponse?: (respond: () => void) => void,
+) {
   const received: { path: string; headers: Record<string, string>; body: unknown }[] = [];
   const active = new Set<Writable>();
   const spy = vi.spyOn(http, 'request').mockImplementation(((
@@ -49,8 +54,8 @@ async function server(status = 200, hang = false, retryAfter?: string) {
           headers: options.headers,
           body: JSON.parse(Buffer.concat(chunks).toString('utf8')),
         });
-        queueMicrotask(() => {
-          if (!hang) {
+        if (!hang) {
+          const acknowledge = () => {
             const response = Object.assign(Readable.from([Buffer.from('{}')]), {
               statusCode: status,
               headers: retryAfter ? { 'retry-after': retryAfter } : {},
@@ -60,8 +65,10 @@ async function server(status = 200, hang = false, retryAfter?: string) {
               if (timer) clearTimeout(timer);
               active.delete(request);
             });
-          }
-        });
+          };
+          if (holdResponse) holdResponse(acknowledge);
+          else queueMicrotask(acknowledge);
+        }
         done();
       },
       destroy(error, done) {
@@ -415,6 +422,7 @@ it('uses genuine official HTTP/JSON serializers for all three signals and return
     JSON.stringify({ result, received: fake.received.map((r) => r.path) }),
   ).toBe(true);
   expect(result.backendVisibility).toBe('not-verified');
+  expect(result.diagnostics).toEqual([]);
   expect(result.telemetry?.traceId).toMatch(/^[a-f0-9]{32}$/);
   expect(fake.received.map((r) => r.path).sort()).toEqual([
     '/v1/logs',
@@ -433,6 +441,31 @@ it('uses genuine official HTTP/JSON serializers for all three signals and return
   expect(byPath.get('/v1/traces')).toHaveProperty('resourceSpans');
   expect(byPath.get('/v1/logs')).toHaveProperty('resourceLogs');
   expect(byPath.get('/v1/metrics')).toHaveProperty('resourceMetrics');
+});
+it('clears each wrapper deadline when the receiver acknowledges during shutdown', async () => {
+  const responses: (() => void)[] = [];
+  const fake = await server(200, false, undefined, (respond) => responses.push(respond));
+  const config = configured(fake.endpoint);
+  const value = createOtlpSession({
+    ...config,
+    settings: { ...config.settings, requestTimeoutMs: 500, shutdownTimeoutMs: 2100 },
+  });
+  cleanup.push(() => value.shutdown());
+  const delivery = checkOtlpDelivery(value);
+  await vi.waitFor(
+    () =>
+      expect(value.telemetry.diagnostics()).toEqual([
+        'telemetry-logs-export-unconfirmed',
+        'telemetry-metrics-export-unconfirmed',
+        'telemetry-traces-export-unconfirmed',
+      ]),
+    { interval: 5 },
+  );
+  expect(responses).toHaveLength(3);
+  for (const respond of responses) respond();
+  expect(await delivery).toMatchObject({ transportAccepted: true, diagnostics: [] });
+  expect(await value.shutdown()).toEqual({ ok: true, diagnostics: [] });
+  expect(value.acknowledgedSignals()).toEqual(['logs', 'metrics', 'traces']);
 });
 it.each([
   [
@@ -491,7 +524,7 @@ it('normalizes case/encoding safely and never forwards unrelated environment var
 it.each([false, true])(
   'preserves authoritative master/full report during failed or hung export (hang=%s)',
   async (hang) => {
-    const fake = await server(503, hang);
+    const fake = await server(400, hang);
     const value = session(fake.endpoint);
     const services = await fixture();
     const errors: string[] = [];
@@ -513,7 +546,11 @@ it.each([false, true])(
     expect(JSON.parse(await readFile(result.reportPath!, 'utf8')).telemetry).toEqual(
       result.telemetry,
     );
-    expect(errors.join('')).toContain('telemetry-');
+    for (const signal of ['logs', 'metrics', 'traces'])
+      expect(errors.join('')).toContain(
+        `telemetry-${signal}-export-${hang ? 'unconfirmed' : 'failed'}`,
+      );
+    expect(errors.join('')).not.toContain(`-export-${hang ? 'failed' : 'unconfirmed'}`);
     expect(errors.join('')).not.toContain('dummy-test-token');
     expect(errors.join('')).not.toContain(fake.endpoint);
   },
