@@ -833,6 +833,20 @@ export async function dispatchTransientRetries({ github, core, context, now = Da
   const listOpen = (labels) =>
     github.paginate(issues.listForRepo, { ...repo, state: 'open', labels, per_page: 100 });
   async function dispatch(issue, latest, venue, provider) {
+    const runs = `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs`;
+    const claim = `${retryClaim}Origin: ${runs}/${idOf(latest.body)}`;
+    // Spend the claim before the POST: a lost response cannot tell us whether
+    // GitHub accepted the dispatch. Leave the claim in place on uncertainty.
+    const { data } = await issues.createComment({
+      ...repo,
+      issue_number: issue.number,
+      body: claim,
+      request: { retries: 0 },
+    });
+    if (!count(data?.id) || data.id === 0) {
+      core.setFailed('transient-retry-claim-id-missing');
+      return;
+    }
     let retryId;
     try {
       const response = await github.rest.actions.createWorkflowDispatch({
@@ -857,11 +871,10 @@ export async function dispatchTransientRetries({ github, core, context, now = Da
       core.setFailed('transient-retry-run-id-missing');
       return;
     }
-    const runs = `${serverUrl}/${repo.owner}/${repo.repo}/actions/runs`;
-    await issues.createComment({
+    await issues.updateComment({
       ...repo,
-      issue_number: issue.number,
-      body: `${retryClaim}Origin: ${runs}/${idOf(latest.body)}\n\nAutomatic ${venue ? 'venue-only' : 'full collection'} retry dispatched: ${runs}/${retryId}`,
+      comment_id: data.id,
+      body: `${claim}\n\nAutomatic ${venue ? 'venue-only' : 'full collection'} retry dispatched: ${runs}/${retryId}`,
     });
   }
 

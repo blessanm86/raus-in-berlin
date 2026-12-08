@@ -69,13 +69,12 @@ export async function findWeeklyCollection({ token, since, currentRunId, now = D
     )
       continue;
     if (!Number.isSafeInteger(run.id) || run.id < 1) throw Error('weekly-collection-invalid-run');
-    // Vercel avoids dispatching over a pending full run. The in-workflow gate
-    // owns the serial collector lock: it must never yield to a queued run.
+    // Vercel avoids dispatching over a pending full run. Under the serial
+    // collector lock, only a pending first attempt cannot have started yet.
     if (waiting.includes(run.status)) {
       if (!currentRunId) return run.id;
-      continue;
-    }
-    if (run.status !== 'completed' && run.status !== 'in_progress')
+      if (!(run.run_attempt > 1)) continue;
+    } else if (run.status !== 'completed' && run.status !== 'in_progress')
       throw Error('weekly-collection-invalid-status');
     if (run.status === 'in_progress' && !currentRunId) return run.id;
     const { jobs, total_count: jobCount } = await githubActions(

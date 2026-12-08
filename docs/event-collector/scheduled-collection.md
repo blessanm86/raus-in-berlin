@@ -10,11 +10,12 @@ Before dispatching, Vercel checks for a pending or started full collection in th
 Berlin week beginning Sunday at 00:00. Both automated paths check again inside
 the collector's serial workflow group before starting collection. A failed full
 collection that already started still counts; a skipped duplicate, a scoped
-run, a retry sweep, verification or rollback does not. A full manual publication
-run counts for deduplication, but remains an operator override and is not itself
-blocked. Runs created before the new workflow titles were introduced cannot be
-classified by the deduplication guard. If the GitHub lookup fails, automated
-collection fails closed rather than starting a possible duplicate.
+run, a retry sweep, verification or rollback does not. Only attempt one of a
+weekly workflow can start collection; rerunning it cannot recollect. A full
+manual publication run counts for deduplication, but remains an operator override
+and is not itself blocked. Runs created before the new workflow titles were
+introduced cannot be classified by the deduplication guard. If the GitHub lookup
+fails, automated collection fails closed rather than starting a possible duplicate.
 
 To pause Vercel only, open the `raus-in-berlin` project in Vercel, choose
 **Observability → Schedules**, filter to **Production**, and open **weekly-collection**.

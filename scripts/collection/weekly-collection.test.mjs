@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { beforeEach, test } from 'node:test';
+import { parse } from 'yaml';
 import weeklyCollection from '../../api/weekly-collection.mjs';
 import { berlinWeekStart, findWeeklyCollection } from './weekly-collection.mjs';
 
@@ -152,6 +155,135 @@ test('the serialized gate ignores self, queued peers and skipped duplicates, but
   jobs[0] = collect;
   assert.equal(await findWeeklyCollection(args), 42);
 });
+
+const workflow = parse(
+  readFileSync(new URL('../../.github/workflows/collector.yml', import.meta.url), 'utf8'),
+);
+const guardJob = workflow.jobs['weekly-trigger'];
+const collectJob = workflow.jobs.collect;
+// Evaluate the checked-in expressions with main-branch contexts and resolved
+// inputs. The tested expressions use operators shared by Actions and JS.
+const expression = (source) =>
+  new Function(
+    'github',
+    'inputs',
+    'needs',
+    'cancelled',
+    `return (${source.replace('needs.weekly-trigger', "needs['weekly-trigger']")})`,
+  );
+const weeklyRoute = expression(guardJob.if);
+const collectRoute = expression(collectJob.if);
+const runTitle = expression(workflow['run-name'].trim().slice(3, -2));
+const guardScript = guardJob.steps.find(({ id }) => id === 'guard').with.script;
+const runGuard = new (Object.getPrototypeOf(async function () {}).constructor)(
+  'require',
+  'process',
+  'context',
+  'core',
+  guardScript,
+);
+
+for (const first of ['Vercel', 'GitHub']) {
+  test(`close weekly triggers start once with ${first} first, even with redelivery and rerun`, async (t) => {
+    const schedule = '0 8 * * 0';
+    assert(workflow.on.schedule.some(({ cron }) => cron === schedule));
+    assert.equal(workflow.concurrency.group, 'collector-private-state');
+    assert.equal(workflow.concurrency['cancel-in-progress'] ?? false, false);
+    assert.equal(collectJob.needs, 'weekly-trigger');
+
+    const runs = [];
+    const jobs = [];
+    let vercelInputs;
+    t.mock.method(globalThis, 'fetch', async (url, options) => {
+      const { pathname } = new URL(url);
+      if (pathname.endsWith('/collector.yml/runs')) return results('workflow_runs', runs);
+      if (pathname.endsWith('/collector.yml/dispatches')) {
+        vercelInputs = JSON.parse(options.body).inputs;
+        // GitHub accepts the dispatch, but Vercel loses the acknowledgement.
+        throw Error('response lost');
+      }
+      assert.match(pathname, /\/runs\/\d+\/attempts\/1\/jobs$/);
+      const id = Number(pathname.split('/').at(-4));
+      return results(
+        'jobs',
+        jobs.filter(({ run_id }) => run_id === id),
+      );
+    });
+    assert.equal(await deliver(), 502);
+    assert.equal(vercelInputs?.vercel_weekly, 'true');
+    const admitted = (run, attempt, proceed) =>
+      collectRoute(
+        event(run, attempt),
+        runInputs(run),
+        { 'weekly-trigger': { outputs: { proceed } } },
+        () => false,
+      );
+    const event = (run, attempt) => ({
+      ref: 'refs/heads/main',
+      event_name: run.event,
+      run_attempt: String(attempt),
+      event: { schedule: run.event === 'schedule' ? schedule : '' },
+    });
+    const defaults = Object.fromEntries(
+      Object.entries(workflow.on.workflow_dispatch.inputs).map(([name, spec]) => [
+        name,
+        spec.default,
+      ]),
+    );
+    const runInputs = (run) =>
+      run.event === 'schedule'
+        ? {}
+        : { ...defaults, ...vercelInputs, vercel_weekly: vercelInputs.vercel_weekly === 'true' };
+    runs.push(
+      { ...full, status: 'queued' },
+      { ...full, id: 43, status: 'queued', event: 'schedule' },
+    );
+    for (const run of runs) run.display_title = runTitle(event(run, 1), runInputs(run));
+
+    if (first === 'GitHub') runs.reverse();
+    for (const run of runs) {
+      assert(weeklyRoute(event(run, 1), runInputs(run)));
+      run.status = 'in_progress';
+      let proceed;
+      await runGuard(
+        createRequire(import.meta.url),
+        {
+          env: {
+            GH_TOKEN: 'example-token',
+            GITHUB_WORKSPACE: new URL('../..', import.meta.url).pathname,
+          },
+        },
+        { runId: run.id },
+        {
+          info() {},
+          setOutput: (_, value) => {
+            proceed = String(value);
+          },
+        },
+      );
+      if (admitted(run, 1, proceed)) jobs.push({ ...collect, run_id: run.id });
+      run.status = 'completed';
+      if (run === runs[0]) {
+        // A pending rerun must not hide attempt one's job from the other trigger.
+        run.status = 'queued';
+        run.run_attempt = 2;
+      }
+    }
+    assert.deepEqual(
+      jobs.map(({ run_id }) => run_id),
+      [runs[0].id],
+    );
+    assert.equal(
+      admitted(runs[0], 2, 'true'),
+      false,
+      'rerun can inherit the successful gate output',
+    );
+    runs[0].status = 'completed';
+    vercelInputs = undefined;
+    assert.equal(await deliver(), 204);
+    assert.equal(vercelInputs, undefined, 'redelivery must not dispatch after a full start');
+  });
+}
 
 test('Berlin Sunday midnight uses the offset before either DST change', () => {
   for (const [instant, expected] of [
