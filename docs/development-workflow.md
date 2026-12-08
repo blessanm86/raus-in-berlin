@@ -48,7 +48,7 @@ Consult these details for formatting changes or scanner findings. Secret handlin
 
 This checklist does not change GitHub settings. Enabling a ruleset or changing repository visibility requires separate owner approval. Until then, follow the merge gate above.
 
-- [ ] Require a PR; disallow direct pushes and app bypasses. This conflicts with [Direct-to-main changes](#direct-to-main-changes), so decide between them first. Rulesets on this private repository also need GitHub Pro.
+- [ ] Require a PR; disallow direct pushes and app bypasses. This conflicts with [Direct-to-main changes](#direct-to-main-changes), so decide between them first. GitHub Free supports rulesets on public repositories.
 - [ ] Require `Web validation`.
 - [ ] Require `Vercel deployment`.
 - [ ] Require `Venue model boundary` (the `Venue model policy` job).
