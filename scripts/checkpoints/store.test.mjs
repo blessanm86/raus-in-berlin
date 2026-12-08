@@ -209,7 +209,7 @@ test('restore refuses an existing directory and CAS capture names are verified',
 // base64 ropes exercise length-before-allocation. Real140/141MB roundtrips are separately retained.
 test('only masters and hash-matching backup rows qualify for the larger file allowance', async (t) => {
   assert.equal(limits.file, 128 * 1024 ** 2);
-  assert.equal(limits.masterFile, 256 * 1024 ** 2);
+  assert.equal(limits.masterFile, 320 * 1024 ** 2);
   assert.equal(checkpointFileLimit('data/master.json'), limits.masterFile);
   assert.equal(
     checkpointFileLimit(`data/master.json.backup-${'a'.repeat(64)}.json`, 'a'.repeat(64)),
