@@ -22,6 +22,7 @@ import {
   badehausAdapter,
   collectBadehausSource,
   createBadehausParser,
+  type BadehausServices,
 } from '../src/venues/badehaus/adapter.js';
 import { SourceError } from '../src/sources/transport.js';
 import { legacyDetailReplay } from './legacy-detail-replay.js';
@@ -208,8 +209,6 @@ describe('Badehaus controlled field and safety boundaries', () => {
     expect(o.facts.schedule.doors?.localTime).toBe('19:00');
   });
   it.each([
-    '<p>Verlegt ins Lido!</p>',
-    '<p>Das Konzert wird ins Lido verlegt.</p>',
     '<p>Diese Show wurde abgesagt.</p>',
     '<p>Verschoben auf einen späteren Termin.</p>',
     '<p>Venue: Unknown room</p>',
@@ -326,6 +325,7 @@ async function collectGraph(
     scope?: CollectionScope;
     maxRequests?: number;
     failUrl?: string;
+    providerGate?: boolean;
   } = {},
 ) {
   const cards = options.cards ?? [baseCard()];
@@ -338,39 +338,42 @@ async function collectGraph(
   cards.forEach((c, i) => graph.set(c.url, detail(c, undefined, String(100 + i))));
   options.mutate?.(graph);
   const requested: string[] = [];
-  const outcome = await collectBadehausSource(
-    { runId, scope: options.scope ?? { kind: 'all-published' } },
-    source,
-    {
-      clock: () => stamp,
-      ...(options.previous ? { previousSources: new Map([[SOURCE, options.previous]]) } : {}),
-      transport: {
-        async get(url, _signal, budget) {
-          if (budget) {
-            if (budget.remainingRequests <= 0) throw new SourceError('limit', 'request cap');
-            budget.remainingRequests--;
-          }
-          requested.push(url);
-          if (url === options.failUrl) throw Error('Controlled late source failure');
-          const html = graph.get(url);
-          if (html === undefined) throw Error('Uncaptured controlled URL ' + url);
-          return {
-            url,
-            status: 200,
-            contentType: 'text/html',
-            body: Buffer.from(html),
-            attempts: 1,
-            capture: {
-              sha256: hash(html),
-              bodyPath: '/ignored/control/body',
-              provenancePath: '/ignored/control/provenance',
-            },
-          };
-        },
+  const request = { runId, scope: options.scope ?? { kind: 'all-published' as const } };
+  const services: BadehausServices = {
+    clock: () => stamp,
+    ...(options.previous ? { previousSources: new Map([[SOURCE, options.previous]]) } : {}),
+    transport: {
+      async get(url, _signal, budget) {
+        if (budget) {
+          if (budget.remainingRequests <= 0) throw new SourceError('limit', 'request cap');
+          budget.remainingRequests--;
+        }
+        requested.push(url);
+        if (url === options.failUrl) throw Error('Controlled late source failure');
+        const html = graph.get(url);
+        if (html === undefined) throw Error('Uncaptured controlled URL ' + url);
+        return {
+          url,
+          status: 200,
+          contentType: 'text/html',
+          body: Buffer.from(html),
+          attempts: 1,
+          capture: {
+            sha256: hash(html),
+            bodyPath: '/ignored/control/body',
+            provenancePath: '/ignored/control/provenance',
+          },
+        };
       },
     },
-    { maxRequests: options.maxRequests ?? 160 },
-  );
+  };
+  if (options.providerGate) {
+    const result = await badehausAdapter.collect(request, services);
+    return { outcome: result.sources[0]!, requested, result };
+  }
+  const outcome = await collectBadehausSource(request, source, services, {
+    maxRequests: options.maxRequests ?? 160,
+  });
   return { outcome, requested };
 }
 describe('Badehaus whole-source graph and failure gates', () => {
@@ -538,6 +541,47 @@ describe('Badehaus whole-source graph and failure gates', () => {
         );
     },
   );
+  it.each([1, 4])('counts %i unresolved moves only after closing the programme', async (count) => {
+    const body = readFileSync(
+      new URL('./fixtures/badehaus/unresolved-relocation.html', import.meta.url),
+      'utf8',
+    );
+    const cards = Array.from({ length: 5 }, (_, i) => baseCard(`event-${i}`));
+    const moved = cards.slice(0, count);
+    for (const card of moved) card.flags = ['VERLEGT'];
+    const categoryURL = HOME + 'events/categories/concert/';
+    const { outcome, requested, result } = await collectGraph({
+      cards,
+      providerGate: true,
+      mutate(graph) {
+        for (const [index, card] of moved.entries())
+          graph.set(card.url, detail(card, body, String(100 + index), categoryLink()));
+        graph.set(categoryURL, category(cards));
+      },
+    });
+
+    expect(requested).toContain(categoryURL);
+    expect(outcome.scopeComplete).toBe(true);
+    expect(outcome.observations.map((row) => row.eventUrl).sort()).toEqual(
+      cards.slice(count).map((card) => card.url),
+    );
+    expect(
+      outcome.diagnostics
+        .filter((row) => row.code.startsWith('row-dropped-'))
+        .map((row) => [row.code, row.evidence[0]?.url, row.evidence[0]?.locator]),
+    ).toEqual(moved.map((card) => ['row-dropped-unresolved-relocation', card.url, 'row:1']));
+    expect(outcome.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: 'dropped-row-status-notice',
+        message: expect.stringContaining('Das Konzert wurde vom Badehaus ins Bi Nuu'),
+      }),
+    );
+    expect(result?.disposition).toBe(count === 1 ? 'accepted' : 'quarantined');
+    if (count > 1) {
+      expect(result?.acceptedPartitions).toEqual([]);
+      expect(result?.reasons.map((row) => row.code)).toContain('row-drop-limit-exceeded');
+    }
+  });
   it.each([
     ['shell', (m: Map<string, string>) => m.set(HOME + 'events/', '<div>Layout changed</div>')],
     [
@@ -718,15 +762,26 @@ it('retains the explicit selected BiNuu relocation without changing the native d
       replacementOccurrenceId: null,
     }),
   );
-  for (const bad of [
+  for (const unresolved of [
     '<p>Biography mentions BiNuu</p>',
     '<p>!! Verlegt ins Unknown !!</p>',
     '<p>!! Nicht verlegt ins BiNuu !!</p>',
   ])
-    expect(() => parse(card, bad)).toThrow();
+    expect(
+      parseDetail(document(Buffer.from(detail(card, unresolved))), card, source, proof, stamp),
+    ).toMatchObject({ reason: 'unresolved-relocation' });
   expect(() => parse({ ...card, flags: ['VERSCHOBEN'] }, body)).toThrow();
-  expect(() => parse(baseCard(), '<p>!! Verlegt ins Unknown !!</p>')).toThrow();
 });
+
+it.each(['<p>Verlegt ins Lido!</p>', '<p>Das Konzert wird ins Lido verlegt.</p>'])(
+  'drops the occurrence named by an unflagged relocation notice %s',
+  (body) => {
+    const card = baseCard();
+    expect(
+      parseDetail(document(Buffer.from(detail(card, body))), card, source, proof, stamp),
+    ).toMatchObject({ reason: 'unresolved-relocation' });
+  },
+);
 
 it('discovers the positively linked Interactive taxonomy and requires its complete ALL-matching page', async () => {
   const c = baseCard(),
