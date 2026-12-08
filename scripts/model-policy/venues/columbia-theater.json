@@ -10,7 +10,9 @@
       "attemptReceiptHash": "268c2f9559f2c2eca36b1c5f333a9c818c73cdcbefd19cbaeeea58fd02f52eeb",
       "replayEvidenceHash": "258520184747c54eae48ab6d105506bf0a7def2b39fd25563aab9ae35225ee2c",
       "reviewHash": "372ba6a08da02fbc9c9017bbb2d484ab11b5fd631b871dafabae4e5808d59314",
-      "providerDirectories": ["columbia-theater"]
+      "providerDirectories": [
+        "columbia-theater"
+      ]
     },
     {
       "origin": "model-output",
@@ -26,11 +28,15 @@
         "afterRegistrySha256": "78d8ab1879ef2df38653324377799e2a08aa666ef32ac29181330da68022d744",
         "deltaSha256": "06dd15feca7ff1ffb92d62a04ded07c9e08d85eff707694c54d7c2c0e264fa52"
       },
-      "providerDirectories": ["columbia-theater"]
+      "providerDirectories": [
+        "columbia-theater"
+      ]
     },
     {
       "origin": "agent",
-      "providerDirectories": ["columbia-theater"],
+      "providerDirectories": [
+        "columbia-theater"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
@@ -42,7 +48,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["columbia-theater"],
+      "providerDirectories": [
+        "columbia-theater"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
@@ -58,7 +66,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["columbia-theater"],
+      "providerDirectories": [
+        "columbia-theater"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
@@ -74,7 +84,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["columbia-theater"],
+      "providerDirectories": [
+        "columbia-theater"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
@@ -86,7 +98,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["columbia-theater"],
+      "providerDirectories": [
+        "columbia-theater"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
@@ -102,7 +116,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["columbia-theater"],
+      "providerDirectories": [
+        "columbia-theater"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/columbia-theater/adapter.ts",
@@ -115,6 +131,20 @@
       ],
       "replayTest": "tests/columbia-theater-adapter.test.ts",
       "replayFixture": "tests/fixtures/columbia-theater/lido-relocation.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "columbia-theater"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "7e2efe53dd26640ae4c95cbd60837c4a87f71cbf877215d35dcd494d9f045643"
+        }
+      ],
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/relocation-destination-conflict.json"
     }
   ]
 }

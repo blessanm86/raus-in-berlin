@@ -408,20 +408,15 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
       if (metropol) location = METROPOL;
       else if (noDestinationLink && info === 'Das Konzert wurde in den Frannz Club verlegt.')
         location = FRANNZ;
-      else if (noDestinationLink && info === 'Das Konzert wurde ins Lido verlegt.') {
-        // Columbia proves the show moved, but does not publish the replacement slot.
-        location = null;
-        warnings.push({ code: 'offsite-relocation', message: info, evidence: [selected] });
-      } else fail('unsupported-relocation');
-      if (location !== null)
-        notices.push({
-          kind: 'relocation',
-          text: info,
-          priorSchedule: null,
-          priorLocationIds: [LOCATION],
-          replacementOccurrenceId: null,
-          evidence: [selected],
-        });
+      else location = null;
+      notices.push({
+        kind: 'relocation',
+        text: info || 'Verlegt / Relocated',
+        priorSchedule: null,
+        priorLocationIds: [LOCATION],
+        replacementOccurrenceId: null,
+        evidence: [selected],
+      });
     } else if (!combined && (p.new_venue || p.new_link || p.new_link_label))
       fail('unexpected-relocation-fields');
     if (p.status.c) {
@@ -510,13 +505,12 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
       if (update.length !== 1 || clean(update[0]!) !== full)
         fail('placeholder-target-year-conflict');
     } else if (p.status.m && !combined) {
-      if (location === FRANNZ || location === null) {
-        if (update.length !== 0) fail('relocation-card-context-conflict');
-      } else if (
-        update.length !== 1 ||
-        clean(update[0]!) !== p.new_link_label?.replace(' Website', '')
+      if (
+        (location === FRANNZ && update.length !== 0) ||
+        (location === METROPOL &&
+          (update.length !== 1 || clean(update[0]!) !== p.new_link_label?.replace(' Website', '')))
       )
-        fail('relocation-card-context-conflict');
+        location = null;
     } else if (update.length) fail('unexpected-card-update');
     const unknownStatus = warnings.length > 0;
     if (!href)
@@ -555,10 +549,10 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
       projection: p,
       placeholder,
       warnings:
-        !title && !placeholder
+        (!location || !title) && !placeholder
           ? [
               ...warnings,
-              droppedRow('missing-title', evidence, index + 1),
+              droppedRow(location ? 'missing-title' : 'unresolved-relocation', evidence, index + 1),
               ...notices.map((n) => ({
                 code: 'dropped-row-status-notice',
                 message: n.text,
