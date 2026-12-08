@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -64,6 +65,11 @@ try {
       let installed;
       if (entry) installed = await entry.load();
       else {
+        assert(
+          !existsSync(join(root, generated, slug)) &&
+            !existsSync(join(root, venuePolicyPath(slug))),
+          'Existing venue history requires the reviewed successor path',
+        );
         const bundle = VenueBundleResponseSchema.parse({
           ...(await readJson(join(draft, 'bundle.json'))),
           parser: {
@@ -72,6 +78,14 @@ try {
           },
         });
         assert.equal(bundle.slug, slug, 'Draft bundle slug does not match');
+        assert(
+          bundle.format === 'row-facts-v2' && bundle.registryVersion === undefined,
+          'New venue installs require row-facts-v2 without a predecessor registry version',
+        );
+        assert(
+          existsSync(join(collector, 'tests', `${slug}-generated-replay.test.ts`)),
+          'New venue installs require an installed replay test',
+        );
         installed = {
           bundle,
           registry: generatedVenueRegistry(bundle),
@@ -87,7 +101,8 @@ try {
         fixturePath?.startsWith(`tests/fixtures/${slug}/`),
         'Set the replay suite in provider.fixturePaths',
       );
-      const cases = await readJson(join(collector, fixturePath));
+      const fixtureBytes = await readFile(join(collector, fixturePath), 'utf8');
+      const cases = JSON.parse(fixtureBytes);
       assert(
         !Array.isArray(cases) ||
           !cases.some((row) => row?.input === null || row?.expected === null),
@@ -96,6 +111,11 @@ try {
       // Outside the draft so repeated invocations never share master, captures or reports.
       await mkdir(scratch, { recursive: true });
       evidence = await mkdtemp(join(scratch, `${slug}-run-`));
+      let compilation;
+      if (!entry) {
+        step = 'strict compile';
+        compilation = await compileDraft(installed.bundle);
+      }
       const report = await venueAcceptance({
         installed,
         cases,
@@ -130,6 +150,18 @@ try {
         [installed.bundle.providerId],
         'Expected only this venue’s disjoint additive graph',
       );
+      let install;
+      if (!entry) {
+        step = 'stage install';
+        const { collect: _collect, native: _native, ...offline } = report;
+        install = await stageInstall(installed.bundle, registry, {
+          fixturePath,
+          fixtureBytes,
+          plan,
+          compilation,
+          offline,
+        });
+      }
       console.log(
         JSON.stringify({
           result: 'pass',
@@ -137,6 +169,7 @@ try {
           evidence: relative(root, evidence),
           ...report,
           registry,
+          ...(install && { install }),
         }),
       );
     }
@@ -152,6 +185,103 @@ try {
     }),
   );
   process.exitCode = 1;
+}
+
+async function compileDraft(bundle) {
+  const { createHostedVenueIsolation, matchesVenueCompiler } =
+    await import('../apps/event-collector/dist/maintenance/isolation.js');
+  const { digest } = await import('../apps/event-collector/dist/maintenance/venue-data.js');
+  const tsRequire = createRequire(import.meta.resolve('typescript/package.json'));
+  const compiler = join(
+    dirname(tsRequire.resolve('@typescript/typescript-linux-x64/package.json')),
+    'lib',
+  );
+  const isolate = createHostedVenueIsolation();
+  const proof = await isolate.verify();
+  assert(
+    proof.verified && proof.probes.length && proof.probes.every((p) => p.cleanupConfirmed),
+    `Strict compilation requires verified isolation: ${proof.code}`,
+  );
+  const compilation = await isolate.compileTransition(
+    { ...bundle.parser, sha256: digest(bundle.parser.code) },
+    compiler,
+    undefined,
+    (diagnostics) => process.stderr.write(diagnostics),
+  );
+  assert(
+    compilation.status === 'passed' &&
+      matchesVenueCompiler(proof.image, proof.architecture, compilation.compilerFilesHash),
+    `Draft strict compilation did not pass: ${compilation.code}`,
+  );
+  return compilation;
+}
+
+async function stageInstall(
+  bundle,
+  registry,
+  { fixturePath, fixtureBytes, plan, compilation, offline },
+) {
+  const { GeneratedCatalogSchema, installationFiles } =
+    await import('../apps/event-collector/dist/maintenance/venue-install.js');
+  const { canonical, digest } =
+    await import('../apps/event-collector/dist/maintenance/venue-data.js');
+  const { venueEngineHash } =
+    await import('../apps/event-collector/dist/maintenance/venue-engine.js');
+  const { generatedRuntimeContractHash } =
+    await import('../apps/event-collector/dist/maintenance/venue-runtime.js');
+  const { version, providerId } = bundle;
+  const bundleHash = digest(canonical(bundle));
+  const replayEvidence = canonical({
+    bundleHash,
+    engineHash: venueEngineHash(),
+    runtimeContractHash: generatedRuntimeContractHash(),
+    fixturePath,
+    fixtureHash: digest(fixtureBytes),
+    plan,
+    compilation,
+    acceptance: offline,
+  });
+  const replayEvidenceHash = digest(replayEvidence);
+  // This binds the bytes for review; the command itself cannot attest to reviewer approval.
+  const review = canonical({ slug, version, providerId, bundleHash, replayEvidenceHash, registry });
+  const promotionHash = digest(review);
+  const rows = GeneratedCatalogSchema.parse([
+    { slug, version, providerId, promotionHash, active: true },
+  ]);
+  const files = {
+    ...installationFiles(bundle, promotionHash),
+    [venueCatalogPath(slug)]: json({ rows }),
+    [venuePolicyPath(slug)]: json({
+      schemaVersion: 2,
+      transitions: [
+        {
+          origin: 'agent',
+          packages: [{ slug, version, bundleHash, promotionHash, replayEvidenceHash }],
+        },
+      ],
+    }),
+  };
+  await writeFile(join(evidence, 'replay-evidence.json'), replayEvidence);
+  await writeFile(join(evidence, 'review.json'), review);
+  const directory = join(evidence, 'install');
+  const temporary = await mkdtemp(join(evidence, '.install-'));
+  try {
+    for (const [file, contents] of Object.entries(files)) {
+      const path = join(temporary, file);
+      await mkdir(dirname(path), { recursive: true });
+      await writeFile(path, contents, { flag: 'wx' });
+    }
+    await rename(temporary, directory);
+  } catch (error) {
+    await rm(temporary, { recursive: true, force: true });
+    throw error;
+  }
+  return {
+    directory: relative(root, directory),
+    files: Object.keys(files),
+    promotionHash,
+    replayEvidenceHash,
+  };
 }
 
 async function scaffold(draft, fixture) {
@@ -254,30 +384,6 @@ async function scaffold(draft, fixture) {
       `/** @param {TransitionInput} input @param {TransitionHelpers} helpers @returns {TransitionResult} */\nexport function transition(input, helpers) {\n  throw new Error('TODO venue parser');\n}\n`,
     ],
     [
-      join(draft, 'catalog.json'),
-      json({ rows: [{ active: true, promotionHash: 'TODO', providerId, slug, version }] }),
-    ],
-    [
-      join(draft, 'policy.json'),
-      json({
-        schemaVersion: 2,
-        transitions: [
-          {
-            origin: 'agent',
-            packages: [
-              {
-                slug,
-                version,
-                bundleHash: 'TODO',
-                promotionHash: 'TODO',
-                replayEvidenceHash: 'TODO',
-              },
-            ],
-          },
-        ],
-      }),
-    ],
-    [
       join(draft, 'acceptance.json'),
       json({
         seedCase: 'training',
@@ -306,7 +412,7 @@ async function scaffold(draft, fixture) {
     ],
     [
       join(draft, 'README.md'),
-      `# ${slug} acceptance draft\n\nEdit bundle.json and parser.mjs with the official registry, coverage and pure transition. Fill ${fixture} (collector-relative) with independent ReplayInputSchema and SourceOutcomeSchema values for every case. In acceptance.json, name a nonempty successful seed and one exact, unique title-changing replacement in a numbered (zero-based) response body. Name the expected unchanged occurrence key and new title. See the committed 8MM Bar replay suite and acceptance plan for examples.\n\nRun \`pnpm venue:accept ${slug}\` for offline verification. Use \`--live\` only for an authorized native GET run; it keeps original captures and reports in a fresh local directory.\n\nThe draft catalog and policy are not valid admission evidence. After reviewed installation, their destinations are \`${venueCatalogPath(slug)}\` and \`${venuePolicyPath(slug)}\`. Use the normal promotion/installation and exact-head replay process; this command does not activate anything.\n`,
+      `# ${slug} acceptance draft\n\nEdit bundle.json and parser.mjs with the official registry, coverage and pure transition. Fill ${fixture} (collector-relative) with independent ReplayInputSchema and SourceOutcomeSchema values for every case. In acceptance.json, name a nonempty successful seed and one exact, unique title-changing replacement in a numbered (zero-based) response body. Name the expected unchanged occurrence key and new title. See the committed 8MM Bar replay suite and acceptance plan for examples.\n\nRun \`pnpm venue:accept ${slug}\` for offline verification. Use \`--live\` only for an authorized native GET run; it keeps original captures and reports in a fresh local directory.\n\nReview the staged files and bound evidence named in the pass output, then copy only the listed install files to their repo-relative paths. Include the replay test and safe fixtures in the same PR. Acceptance does not activate anything or replace exact-head replay.\n`,
     ],
   ]);
   assert(
