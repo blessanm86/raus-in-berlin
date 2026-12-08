@@ -530,6 +530,7 @@ export async function saveObjectCheckpoint({
   maxNewObjects = objectPolicy.maxNewObjects,
   preflight,
   reclaimHeadroom,
+  provesNoChange,
 }) {
   requireBudget(budget);
   if (!base && !bootstrap) fail('Explicit v2 bootstrap/migration is required');
@@ -564,15 +565,25 @@ export async function saveObjectCheckpoint({
   await preflight?.({ pointer, manifest, pointerBytes, newObjectCount, uploadBytes });
   const headroomError = 'Private storage headroom exhausted; no objects deleted';
   const requiredBytes = uploadBytes + body.length + pointerBytes.length;
+  const assertCurrent = async () => {
+    const current = await readLatestObjects(store, { budget });
+    if (
+      (current?.etag ?? null) !== (base?.etag ?? null) ||
+      (current?.pointer.manifest.sha256 ?? null) !== (base?.pointer.manifest.sha256 ?? null)
+    )
+      fail('Stale object checkpoint writer');
+    if (current) assertKnownCheckpointFields(current.pointer, pointerFields);
+    return current;
+  };
+  if (base && !removePaths.length && (await provesNoChange?.(local))) {
+    if (JSON.stringify(await inventory(root)) !== JSON.stringify(local))
+      fail('Local state changed during checkpoint comparison');
+    const current = await assertCurrent();
+    return { ...current, addedBytes: 0, writtenBytes: 0, skippedBytes: requiredBytes };
+  }
   const shortfall = (await store.usedBytes()) + requiredBytes - limits.store;
   if (shortfall > 0 && (!base || !reclaimHeadroom)) fail(headroomError);
-  let current = await readLatestObjects(store, { budget });
-  if (
-    (current?.etag ?? null) !== (base?.etag ?? null) ||
-    (current?.pointer.manifest.sha256 ?? null) !== (base?.pointer.manifest.sha256 ?? null)
-  )
-    fail('Stale object checkpoint writer');
-  if (current) assertKnownCheckpointFields(current.pointer, pointerFields);
+  let current = await assertCurrent();
   if (shortfall > 0) {
     if (!(await reclaimHeadroom(current, shortfall))) fail(headroomError);
     if ((await store.usedBytes()) + requiredBytes > limits.store)
@@ -603,7 +614,15 @@ export async function saveObjectCheckpoint({
   if (JSON.stringify(await inventory(root)) !== JSON.stringify(local))
     fail('Local state changed during upload');
   await store.put(objectLatestKey, pointerBytes, current?.etag ?? null);
-  return { pointer, manifest, newObjectCount, uploadBytes, addedBytes };
+  return {
+    pointer,
+    manifest,
+    newObjectCount,
+    uploadBytes,
+    addedBytes,
+    writtenBytes: addedBytes + pointerBytes.length,
+    skippedBytes: 0,
+  };
 }
 
 /** Read-only mark phase. Never follows historical manifests' own recovery lists recursively. */

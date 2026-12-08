@@ -49,7 +49,7 @@ Collection, durable state, reviewed public data and deployment are separate step
 
 ## Post-merge recollect and verification
 
-Qualifying venue changes trigger [automatic targeted recollect](../../.github/workflows/collector-recollect.yml) (BLE-431). It checkpoints but does not publish. Use the next scheduled full run for guarded publication and verify the resulting deployment separately. This is not the [authenticated transient retry](#publishing-an-accepted-transient-retry-ble-379).
+Qualifying venue changes trigger [automatic targeted recollect](../../.github/workflows/collector-recollect.yml) (BLE-431). It collects and reconciles without publishing. A targeted recollect skips the checkpoint write only when the current checkpoint proves a same-day repeat of the accepted scope, facts and source evidence, with no retention or other durable state change. The existing run remains authoritative; only the attempted run appears in the workflow summary. Missing proof takes the normal write path. Full collections, baseline approvals and [authenticated transient retries](#publishing-an-accepted-transient-retry-ble-379) keep their existing write behavior. Use the next scheduled full run for guarded publication.
 
 Every production collection reads Blob; Hobby quota exhaustion can block access. Use automatic runs, not manual dispatches to check changes. [In-operation reuse](storage-retention.md#operation-local-manifest-reuse--ble-262) reduces duplicate immutable downloads; Actions no longer caches them between runs. If collection stops, read `Stop reason:` in the collect log first.
 
