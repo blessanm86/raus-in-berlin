@@ -118,6 +118,7 @@ const statusForms: Record<string, string> = {
   Ausverkauft: 'sold out',
   'new venue': 'new venue',
   Verlegt: 'new venue',
+  Abgesagt: 'cancelled',
 };
 export const cardFacts = (r: Card, loose = false) =>
   JSON.stringify([
@@ -418,6 +419,8 @@ export function normalize(
     ...(card.subtitle ? [{ field: 'programme_subtitle', value: card.subtitle }] : []),
     ...(card.status ? [{ field: 'status', value: card.statusText ?? card.status }] : []),
   ];
+  const cancellation = card.status === 'cancelled' ? card.statusText : null;
+  const notice = card.notice ?? cancellation;
   const facts = {
     kind: 'performance' as const,
     title: card.title,
@@ -431,16 +434,16 @@ export function normalize(
       rawDateText: card.rawDate,
     },
     locationIds: [card.location],
-    lifecycle: 'unknown' as const,
+    lifecycle: cancellation ? ('cancelled' as const) : ('unknown' as const),
     availability: card.status === 'sold out' ? ('sold_out' as const) : ('unknown' as const),
     sourceLabels,
-    notices: card.notice
+    notices: notice
       ? [
           {
-            kind: 'relocation' as const,
-            text: card.notice,
+            kind: cancellation ? ('cancellation' as const) : ('relocation' as const),
+            text: notice,
             priorSchedule: null,
-            priorLocationIds: [LOCATION],
+            priorLocationIds: cancellation ? [] : [LOCATION],
             replacementOccurrenceId: null,
             evidence: card.evidence,
           },

@@ -622,6 +622,20 @@ describe('Lido exact original German hosted fields', () => {
       selectedGerman(original.replace('>Ausverkauft</div>', '>Nicht Ausverkauft</div>')),
     ).toThrow('unknown-event-status');
   });
+  it('keeps the dated Lido card and its literal cancellation', async () => {
+    const html = await readFile(
+      new URL('./fixtures/lido-audit/cancelled-german.html', import.meta.url),
+      'utf8',
+    );
+    const { eventUrl, facts } = normalize(selectedGerman(html), '2026-12-08T14:13:00.000Z', []);
+    expect(eventUrl).toBe(HOME + 'events/2027-01-29-reverend-hardy-hardon---the-church-of-elvis');
+    expect(facts.title).toBe('REVEREND HARDY HARDON & THE CHURCH OF ELVIS');
+    expect(facts.schedule.show?.localDate).toBe('2027-01-29');
+    expect(facts.locationIds).toEqual([LOCATION]);
+    expect(facts.lifecycle).toBe('cancelled');
+    expect(facts.availability).toBe('unknown');
+    expect(facts.notices).toMatchObject([{ kind: 'cancellation', text: 'Abgesagt' }]);
+  });
   it('retains the selected German move and rejects its negation', () => {
     const original = german.cards.find((c) => c.url.endsWith('/2026-12-09-oathbreaker'))!.html;
     expect(original).toContain('>Verlegt</div>');
