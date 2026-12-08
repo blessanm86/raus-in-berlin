@@ -51,6 +51,20 @@
           "replacesPromotionHash": "c1d07a5e130d5319cabcacfec249254b4a70676dd32ae690b924dd46aa730272"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "km28",
+          "version": "km28-programme-v5",
+          "bundleHash": "8d292047186258edc20c6c3d2ba3bf3a7753d52ca0f0501829054d6b397a693f",
+          "promotionHash": "8dc3c817131a82b5f6fe387fd423c65522ce9ed3734323ff935b9ecd51429bfd",
+          "replayEvidenceHash": "8ecff1db36adaa82b4f818ec35c9b4156e46862ca15945ee613db2aa803e887d",
+          "replacesPromotionHash": "c5d504e7b23ca3bfb10a305fc8864647f656f39e1de6a15dbbc2cbce433d6cb6"
+        }
+      ],
+      "replayFixture": "tests/fixtures/km28/programme-v1-replay.json"
     }
   ]
 }
