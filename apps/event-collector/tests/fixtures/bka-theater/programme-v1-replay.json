@@ -1,0 +1,914 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:bka-theater-programme",
+      "runId": "run:bka-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T04:23:53.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "body": "<script type=\"application/ld+json\">[{\"@type\":\"Event\",\"name\":\"C.Heiland: Der C.Hristmas Planner\",\"startDate\":\"2026-12-08T20:00:00+01:00\",\"endDate\":\"2026-12-08T20:00:00+01:00\",\"offers\":{\"url\":\"https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4782\"},\"location\":{\"address\":{\"streetAddress\":\"Mehringdamm 34\"}}}]</script><div class=\"bka-spielplan-menue-monate\"><a href=\"#month202612\">202612</a><a href=\"#month202711\">202711</a></div><main><section class=\"bka-spielplan-section\" id=\"month202612\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4401\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261208\">08.12.</span><span class=\"event-time\">11:00</span></div><a class=\"event-title\" href=\"/prg/16?tid=4401\"><h2>Platypus</h2></a><span class=\"description\">Stück: Rubbish!</span><a class=\"bka-spielplan-btn\" href=\"https://platypus-theater.de/de/tickets/179?play=Rubbish!&date=08.12.2026 - 11:00 Uhr&venue=BKA-Theater&price_single=9.50€&price_groups=&price_groups_discount=7.50€&groups_from_brandenburg=8.50€\"><svg class=\"bka-ticket\"></svg></a></div><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4288\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261208\">08.12.</span><span class=\"event-time\">20:00</span></div><a class=\"event-title\" href=\"/prg/454?tid=4288\"><h2>C.Heiland:</h2><h3>Der C.Hristmas Planner</h3></a><a class=\"bka-spielplan-btn\" href=\"https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4782\"><svg class=\"bka-ticket\"></svg></a></div><div class=\"bka-spielplan-row event-wrapper bka-spielfrei\" data-month=\"month202612\" data-tid=\"4458\"><h2>Heute spielfrei</h2></div></section><section class=\"bka-spielplan-section\" id=\"month202711\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202711\" data-tid=\"4747\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20271121\">21.11.<span>27</span></span><span class=\"event-time\">19:00</span></div><a class=\"event-title\" href=\"/prg/452?tid=4747\"><h2>Robert Alan:</h2><h3>AUA – Das war schön</h3></a><a class=\"bka-spielplan-btn\" href=\"https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4986\"><svg class=\"bka-ticket\"></svg></a></div></section></main><!-- footer start --><footer></footer>",
+          "captureHash": "e66ec3bd3845ce72390c3e944b68fbf8f2a23dafc92f18b7f21c6f40cd6cd08c",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:23:53.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bka-theater-programme",
+      "adapterVersion": "bka-theater-programme-v1",
+      "runId": "run:bka-training",
+      "startedAt": "2026-12-08T04:23:53.000Z",
+      "finishedAt": "2026-12-08T04:23:53.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bka-theater-programme",
+          "runId": "run:bka-training",
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "captureHash": "e66ec3bd3845ce72390c3e944b68fbf8f2a23dafc92f18b7f21c6f40cd6cd08c",
+          "locator": ".bka-spielplan-section",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:bka-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-training",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "e66ec3bd3845ce72390c3e944b68fbf8f2a23dafc92f18b7f21c6f40cd6cd08c",
+              "locator": ".bka-spielplan-section",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bka-theater.de/spielplan.php"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:9533f631deeb9fcfcd10ffb2007a89c4c3cd123e2bce99d45737067d968d2342",
+          "eventUrl": "https://www.bka-theater.de/prg/454?tid=4288",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4782"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "C.Heiland: Der C.Hristmas Planner",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "08.12."
+            },
+            "locationIds": [
+              "location:bka-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:bka-theater-programme",
+            "occurrenceKey": "native:4288",
+            "nativePerformanceId": "4288",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-training",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "e66ec3bd3845ce72390c3e944b68fbf8f2a23dafc92f18b7f21c6f40cd6cd08c",
+              "locator": "data-tid:4288",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "63bd666eb4ba39d6721c8acbd89a82b8f346328bbbb3ea1be1e95e211298ab9e",
+          "firstSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedRunId": "run:bka-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9073fedf5fbd7196610e8b3bd7774fad905306384c82a98c1a3d6edc45907dc1",
+          "eventUrl": "https://www.bka-theater.de/prg/16?tid=4401",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://platypus-theater.de/de/tickets/179?play=Rubbish!&date=08.12.2026%20-%2011:00%20Uhr&venue=BKA-Theater&price_single=9.50%E2%82%AC&price_groups=&price_groups_discount=7.50%E2%82%AC&groups_from_brandenburg=8.50%E2%82%AC"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Platypus · Stück: Rubbish!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "11:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "08.12."
+            },
+            "locationIds": [
+              "location:bka-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:bka-theater-programme",
+            "occurrenceKey": "native:4401",
+            "nativePerformanceId": "4401",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-training",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "e66ec3bd3845ce72390c3e944b68fbf8f2a23dafc92f18b7f21c6f40cd6cd08c",
+              "locator": "data-tid:4401",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4c4576addf9e3677a3b135eaa92380a3bd7f35b95cb8591fa6fc4d7ddf2b9922",
+          "firstSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedRunId": "run:bka-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:75551df91b7f4905e6fd351f0acd7c0b3a95dfc30ab6302b98121f714c12f54e",
+          "eventUrl": "https://www.bka-theater.de/prg/452?tid=4747",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4986"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Robert Alan: AUA – Das war schön",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-11-21",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-11-21T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "21.11.27"
+            },
+            "locationIds": [
+              "location:bka-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:bka-theater-programme",
+            "occurrenceKey": "native:4747",
+            "nativePerformanceId": "4747",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-training",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "e66ec3bd3845ce72390c3e944b68fbf8f2a23dafc92f18b7f21c6f40cd6cd08c",
+              "locator": "data-tid:4747",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "759a3e7c5c51a1a7a5d332aec301baf50d2d44e78418242ce88d4ec40e7e4e2f",
+          "firstSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedRunId": "run:bka-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:bka-theater-programme",
+      "runId": "run:bka-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2026-12-10"
+      },
+      "referenceTime": "2026-12-08T04:23:53.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "body": "<div class=\"bka-spielplan-menue-monate\"><a href=\"#month202612\">202612</a><a href=\"#month202711\">202711</a></div><main><section class=\"bka-spielplan-section\" id=\"month202612\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4402\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261210\">10.12.</span><span class=\"event-time\">11:00</span></div><a class=\"event-title\" href=\"/prg/16?tid=4402\"><h2>Platypus</h2></a><span class=\"description\">Stück: London Calling</span><a class=\"bka-spielplan-btn\" href=\"https://platypus-theater.de/de/tickets/190?play=London Calling&date=10.12.2026 - 11:00 Uhr&venue=BKA-Theater&price_single=10.00€&price_groups=&price_groups_discount=9.00€&groups_from_brandenburg=9.00€\" title=\"Tickets Ausverkauft,&#013;Restkarten und Warteliste möglich\"><svg class=\"bka-ticket bka-ticket-rot\"></svg></a></div></section><section class=\"bka-spielplan-section\" id=\"month202711\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202711\" data-tid=\"4747\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20271121\">21.11.<span>27</span></span><span class=\"event-time\">19:00</span></div><a class=\"event-title\" href=\"/prg/452?tid=4747\"><h2>Robert Alan:</h2><h3>AUA – Das war schön</h3></a><a class=\"bka-spielplan-btn\" href=\"https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4986\"><svg class=\"bka-ticket\"></svg></a></div></section></main><!-- footer start --><footer></footer>",
+          "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:23:53.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bka-theater-programme",
+      "adapterVersion": "bka-theater-programme-v1",
+      "runId": "run:bka-held-out",
+      "startedAt": "2026-12-08T04:23:53.000Z",
+      "finishedAt": "2026-12-08T04:23:53.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2026-12-10"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bka-theater-programme",
+          "runId": "run:bka-held-out",
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+          "locator": ".bka-spielplan-section",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2026-12-10"
+          },
+          "locationIds": [
+            "location:bka-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-held-out",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+              "locator": ".bka-spielplan-section",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bka-theater.de/spielplan.php"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:bka-theater-programme",
+                  "runId": "run:bka-held-out",
+                  "url": "https://www.bka-theater.de/spielplan.php",
+                  "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+                  "locator": "data-tid:4402",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:7ac155b5923fc0d89c316334c2f43524e389a510da04881ceef320d57211c3da",
+          "eventUrl": "https://www.bka-theater.de/prg/16?tid=4402",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://platypus-theater.de/de/tickets/190?play=London%20Calling&date=10.12.2026%20-%2011:00%20Uhr&venue=BKA-Theater&price_single=10.00%E2%82%AC&price_groups=&price_groups_discount=9.00%E2%82%AC&groups_from_brandenburg=9.00%E2%82%AC"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Platypus · Stück: London Calling",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "11:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "10.12."
+            },
+            "locationIds": [
+              "location:bka-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Tickets Ausverkauft, Restkarten und Warteliste möglich",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:bka-theater-programme",
+                    "runId": "run:bka-held-out",
+                    "url": "https://www.bka-theater.de/spielplan.php",
+                    "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+                    "locator": "data-tid:4402",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "identity": {
+            "sourceId": "source:bka-theater-programme",
+            "occurrenceKey": "native:4402",
+            "nativePerformanceId": "4402",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-held-out",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+              "locator": "data-tid:4402",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cbd306c979794df3bc75687b3362430a38a3a35935c19bfa38d826aa5857b3ca",
+          "firstSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedRunId": "run:bka-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-held-out",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+              "locator": "data-tid:4402",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:bka-theater-programme",
+      "runId": "run:bka-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T04:23:53.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "body": "<div class=\"bka-spielplan-menue-monate\"><a href=\"#month202612\">202612</a><a href=\"#month202711\">202711</a></div><main><section class=\"bka-spielplan-section\" id=\"month202612\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4401\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261208\">08.12.</span><span class=\"event-time\">11:00</span></div><a class=\"event-title\" href=\"/prg/16?tid=4401\"><h2>Platypus</h2></a><span class=\"description\">Stück: Rubbish!</span><a class=\"bka-spielplan-btn\" href=\"https://platypus-theater.de/de/tickets/179?play=Rubbish!&date=08.12.2026 - 11:00 Uhr&venue=BKA-Theater&price_single=9.50€&price_groups=&price_groups_discount=7.50€&groups_from_brandenburg=8.50€\"><svg class=\"bka-ticket\"></svg></a></div></section></main><!-- footer start --><footer></footer>",
+          "captureHash": "812b55a9109413032a04d0797bbd60b325f95e38d3fb5e85c44c8c5205f07ca5",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:23:53.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bka-theater-programme",
+      "adapterVersion": "bka-theater-programme-v1",
+      "runId": "run:bka-changed-layout",
+      "startedAt": "2026-12-08T04:23:53.000Z",
+      "finishedAt": "2026-12-08T04:23:53.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.bka-theater.de/spielplan.php"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "bka-programme-month-closure",
+              "message": "bka-programme-month-closure",
+              "evidence": [
+                {
+                  "sourceId": "source:bka-theater-programme",
+                  "runId": "run:bka-changed-layout",
+                  "url": "https://www.bka-theater.de/spielplan.php",
+                  "captureHash": "812b55a9109413032a04d0797bbd60b325f95e38d3fb5e85c44c8c5205f07ca5",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "bka-programme-month-closure",
+          "message": "bka-programme-month-closure",
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-changed-layout",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "812b55a9109413032a04d0797bbd60b325f95e38d3fb5e85c44c8c5205f07ca5",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:bka-theater-programme",
+      "runId": "run:bka-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T04:23:53.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "body": "<div class=\"bka-spielplan-menue-monate\"><a href=\"#month202612\">202612</a></div><main><section class=\"bka-spielplan-section\" id=\"month202612\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4764\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261218\">18.12.</span><span class=\"h6\">17:30</span></div><a class=\"event-title\" href=\"/prg/86?tid=4764\"><h2>Last minute Weihnachtsmarkt</h2></a></div></section></main><!-- footer start --><footer></footer>",
+          "captureHash": "d4965b2aa9ef8e01a78be621d2a9a487c6c78cc51d9f1466184a76d0a784ddda",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:23:53.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bka-theater-programme",
+      "adapterVersion": "bka-theater-programme-v1",
+      "runId": "run:bka-previous-good",
+      "startedAt": "2026-12-08T04:23:53.000Z",
+      "finishedAt": "2026-12-08T04:23:53.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bka-theater-programme",
+          "runId": "run:bka-previous-good",
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "captureHash": "d4965b2aa9ef8e01a78be621d2a9a487c6c78cc51d9f1466184a76d0a784ddda",
+          "locator": ".bka-spielplan-section",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:bka-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-previous-good",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "d4965b2aa9ef8e01a78be621d2a9a487c6c78cc51d9f1466184a76d0a784ddda",
+              "locator": ".bka-spielplan-section",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bka-theater.de/spielplan.php"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:03a776083ee52227a4bb9d4ea5d686cd9abce68a75fd09474130292d5cce4110",
+          "eventUrl": "https://www.bka-theater.de/prg/86?tid=4764",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Last minute Weihnachtsmarkt",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "17:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T16:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "17:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "18.12."
+            },
+            "locationIds": [
+              "location:bka-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:bka-theater-programme",
+            "occurrenceKey": "native:4764",
+            "nativePerformanceId": "4764",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-previous-good",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "d4965b2aa9ef8e01a78be621d2a9a487c6c78cc51d9f1466184a76d0a784ddda",
+              "locator": "data-tid:4764",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fd9bda121f944302ef5ccfe84355813946afb498d499b759e3d0c2d693396221",
+          "firstSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedRunId": "run:bka-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "no-event-link",
+    "input": {
+      "sourceId": "source:bka-theater-programme",
+      "runId": "run:bka-no-event-link",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T04:23:53.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "body": "<div class=\"bka-spielplan-menue-monate\"><a href=\"#month202612\">202612</a></div><main><section class=\"bka-spielplan-section\" id=\"month202612\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4764\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261218\">18.12.</span><span class=\"h6\">17:30</span></div><a class=\"event-title\"><h2>Last minute Weihnachtsmarkt</h2></a></div></section></main><!-- footer start --><footer></footer>",
+          "captureHash": "34822f8feef8387a2115312fb3fc96de0b8054ff097229bcb7f324abd0f3307a",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:23:53.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bka-theater-programme",
+      "adapterVersion": "bka-theater-programme-v1",
+      "runId": "run:bka-no-event-link",
+      "startedAt": "2026-12-08T04:23:53.000Z",
+      "finishedAt": "2026-12-08T04:23:53.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bka-theater-programme",
+          "runId": "run:bka-no-event-link",
+          "url": "https://www.bka-theater.de/spielplan.php",
+          "captureHash": "34822f8feef8387a2115312fb3fc96de0b8054ff097229bcb7f324abd0f3307a",
+          "locator": ".bka-spielplan-section",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:bka-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-no-event-link",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "34822f8feef8387a2115312fb3fc96de0b8054ff097229bcb7f324abd0f3307a",
+              "locator": ".bka-spielplan-section",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bka-theater.de/spielplan.php"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:bka-theater-programme",
+                  "runId": "run:bka-no-event-link",
+                  "url": "https://www.bka-theater.de/spielplan.php",
+                  "captureHash": "34822f8feef8387a2115312fb3fc96de0b8054ff097229bcb7f324abd0f3307a",
+                  "locator": "data-tid:4764",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:03a776083ee52227a4bb9d4ea5d686cd9abce68a75fd09474130292d5cce4110",
+          "eventUrl": "https://www.bka-theater.de/spielplan.php",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Last minute Weihnachtsmarkt",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "17:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-18T16:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "17:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "18.12."
+            },
+            "locationIds": [
+              "location:bka-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "identity": {
+            "sourceId": "source:bka-theater-programme",
+            "occurrenceKey": "native:4764",
+            "nativePerformanceId": "4764",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-no-event-link",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "34822f8feef8387a2115312fb3fc96de0b8054ff097229bcb7f324abd0f3307a",
+              "locator": "data-tid:4764",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3497369e78d7c44eea3d3415780894c982b76bccb9d15de7075c57b5dde6cc87",
+          "firstSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastSeenAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedAt": "2026-12-08T04:23:53.000Z",
+          "lastConfirmedRunId": "run:bka-no-event-link"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:bka-theater-programme",
+              "runId": "run:bka-no-event-link",
+              "url": "https://www.bka-theater.de/spielplan.php",
+              "captureHash": "34822f8feef8387a2115312fb3fc96de0b8054ff097229bcb7f324abd0f3307a",
+              "locator": "data-tid:4764",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
