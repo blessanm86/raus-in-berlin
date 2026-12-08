@@ -103,6 +103,20 @@
           "replacesPromotionHash": "8575c272117bd25e31b038e9c08c186eead606b331656f27324c2b1c6b78cc7d"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "metropol",
+          "version": "metropol-programme-v9",
+          "bundleHash": "27e8ac51be2fa5f6fb8f62f80b2bc0b7f496880f75578b4e8e2ba4c056f2a4cc",
+          "promotionHash": "716e11d09b30190eb7d32f2ce845bc43efceb5448c9426374ec311070d2d7776",
+          "replayEvidenceHash": "6748aa4f7880a4b9fe410dd8a7dd1c8f402855e4b316d302f051766d80344f37",
+          "replacesPromotionHash": "f9696e7bfede60f0febff6f13e66a7f46db974defa0e99c30b2f7d5cdb4b1c03"
+        }
+      ],
+      "replayFixture": "tests/fixtures/metropol/change-wording.json"
     }
   ]
 }
