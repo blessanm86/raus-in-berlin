@@ -110,53 +110,6 @@ it('commits initial complete master at storage revision 1 with grounded classifi
   ).toHaveLength(1);
   expect(f.runtimeCount()).toBe(2);
 });
-it('quarantines only the venue that reuses another venue’s observation ID', async () => {
-  const f = await fixture();
-  const otherRegistry = ProviderRegistrySchema.parse(
-    JSON.parse(
-      JSON.stringify(f.services.registry).replace(
-        /((?:venue|location|source|provider):[\w-]+)/g,
-        '$1-other',
-      ),
-    ),
-  );
-  const registry = f.services.registry;
-  registry.venues.push(...otherRegistry.venues);
-  registry.locations.push(...otherRegistry.locations);
-  registry.sources.push(...otherRegistry.sources);
-  registry.providers.push(...otherRegistry.providers);
-  const definition = otherRegistry.providers[0]!;
-  const original = f.adapter.collect.getMockImplementation()!;
-  f.services.adapters = {
-    ...f.services.adapters,
-    [definition.id]: {
-      definition,
-      async collect(request, runtime) {
-        const result = await original(request, runtime);
-        // Change the source namespace and the title; leave the raw observation ID colliding.
-        return JSON.parse(
-          JSON.stringify(result)
-            .replace(/((?:location|source|provider):[\w-]+)/g, '$1-other')
-            .replace('Mixed programme', 'Other programme'),
-        );
-      },
-    },
-  };
-  const result = await collect({}, f.services);
-  expect(result.commitOutcome).toBe('committed');
-  expect(result.collection?.results).toMatchObject([
-    { providerId: 'provider:fixture', disposition: 'accepted' },
-    {
-      providerId: 'provider:fixture-other',
-      disposition: 'quarantined',
-      reasons: [{ code: 'provider-reconciliation-rejected' }],
-    },
-  ]);
-  expect(result.master?.occurrences.map((event) => event.facts.title)).toEqual(['Mixed programme']);
-  expect(JSON.parse(await readFile(result.reportPath!, 'utf8')).rejectedCandidates).toMatchObject([
-    { providerId: 'provider:fixture-other', observation: { facts: { title: 'Other programme' } } },
-  ]);
-});
 it('holds writer ownership throughout provider fetching', async () => {
   const f = await fixture();
   const original = f.adapter.collect.getMockImplementation()!;

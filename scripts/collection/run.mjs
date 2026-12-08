@@ -25,6 +25,7 @@ import {
 import { reviewedRegistryChange } from '../checkpoints/registry-delta.mjs';
 import { privateStorage } from '../checkpoints/private-storage.mjs';
 import {
+  CheckpointInventoryError,
   CheckpointUnknownMetadata,
   checkpointFileLimit,
   sha256,
@@ -900,6 +901,7 @@ if (import.meta.main)
       // from the log. Anything else (SDK or network errors) prints only its class name.
       const message = typeof error?.message === 'string' ? error.message : '';
       const reason =
+        error instanceof CheckpointInventoryError ||
         failureContext?.failureCode === isolationFailure ||
         (/^[A-Za-z][A-Za-z0-9 ;:,.'()_-]{0,159}$/.test(message) &&
           !/https?:|token|bearer|secret/i.test(message))
