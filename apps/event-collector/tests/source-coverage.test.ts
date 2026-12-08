@@ -472,7 +472,7 @@ describe('Crawlee graph and acceptance gates (offline)', () => {
     expect(result.observations[0]!.facts).toEqual(previous.observations[0]!.facts);
     expect(result.observations[0]!.ticketUrls).toEqual([]);
   });
-  it('rejects loss of a change notice but accepts optional field losses', async () => {
+  it('accepts a change notice loss like other optional field losses', async () => {
     const old = observation(1, 'required-before');
     old.ticketUrls = ['https://tickets.invalid/optional'];
     old.facts.lifecycle = 'cancelled';
@@ -531,10 +531,8 @@ describe('Crawlee graph and acceptance gates (offline)', () => {
           { previous },
         )
       ).outcome;
-      expect(codes(result), field).toContain(
-        field === 'notice' ? 'critical-field-loss-review' : 'optional-field-loss',
-      );
-      expect(result.scopeComplete, field).toBe(field !== 'notice');
+      expect(codes(result), field).toContain('optional-field-loss');
+      expect(result.scopeComplete, field).toBe(true);
     }
   });
   it('retains full source evidence while routing promotable observations by provider location', async () => {

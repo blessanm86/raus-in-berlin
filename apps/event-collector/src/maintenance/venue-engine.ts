@@ -58,6 +58,11 @@ export const VENUE_ENGINE_SOURCE = String.raw`async function drive(config, trans
    const rows=rowFacts?page.rows:page.observations;
    if(!Array.isArray(rows)||(rowFacts&&Object.hasOwn(page,'observations'))||!Array.isArray(page.links)||!Array.isArray(page.locationIds)||typeof page.evidenceLocator!=='string'||!page.evidenceLocator.trim()||page.hydrationMatched!==true||page.scopeProven!==true||typeof page.emptyEvidence!=='boolean'||![null,'source-end','explicit-empty'].includes(page.termination))throw Error('transition-page-invalid');
    const ref={sourceId:source.id,runId,url:response.url,captureHash:response.captureHash,locator:page.evidenceLocator,excerpt:null};
+   if(rowFacts&&page.nonEventLocators!==undefined){
+    const locators=page.nonEventLocators;
+    if(request.kind==='detail'||!Array.isArray(locators)||locators.some(locator=>typeof locator!=='string'||!locator.trim()))throw Error('transition-page-invalid');
+    for(const locator of new Set(locators))warnings.push({code:'non-event-block-skipped',message:'Standalone non-event block skipped',evidence:[{...ref,locator}]});
+   }
    if(page.termination==='explicit-empty'&&(rows.length||!page.emptyEvidence))throw Error('empty-proof-invalid');
    if(rowFacts&&page.detailStartedAt!==undefined){
     const start=Date.parse(page.detailStartedAt);
@@ -94,11 +99,12 @@ export const VENUE_ENGINE_SOURCE = String.raw`async function drive(config, trans
  }
  const rows=[...observations.values()].sort((a,b)=>a.identity.occurrenceKey<b.identity.occurrenceKey?-1:a.identity.occurrenceKey>b.identity.occurrenceKey?1:0);
  if(queued.size!==visited.length)fail('required-graph-incomplete');
+ for(const warning of warnings)if(warning.code==='known-event-required-field-lost')diagnostics.push(warning);
  for(const {code,evidence,warning} of coverageGate({source,scope,referenceTime:Date.parse(referenceTime),previous,observations,locations,unprovenScope:proofs.length?null:'termination-proof-required',emptyProven:empty.length>0,fieldTiers:rowFacts})){
   if(warning)warnings.push({code,message:code,evidence});else fail(code,evidence);
  }
  const complete=diagnostics.length===0&&['source-end','explicit-empty'].includes(termination);
- diagnostics.push(...warnings);
+ diagnostics.push(...warnings.filter(w=>w.code!=='known-event-required-field-lost'));
  return {source:{schemaVersion:1,sourceId:source.id,adapterVersion:source.adapterVersion,runId,startedAt:referenceTime,finishedAt:referenceTime,requestedScope:scope,status:complete?'success':visited.length?'partial':'failed',scopeComplete:complete,scopeEvidence:complete?proofs:[],requestCount:wireAttempts,partitions:[{id:'source-programme',scope,locationIds:[...locations],complete,termination,terminationEvidence:proofs,visitedUrls:visited,publishedDateExtrema:{from:null,to:null},recordCount:rows.length,duplicateCount:duplicates,detailFailureCount:requests.filter(r=>r.kind==='detail'&&!visited.includes(r.url)).length,emptyEvidence:empty,warnings:diagnostics}],observations:rows,diagnostics},requests};
 }`;
 /** Only this fixed reviewed shared function is evaluated; unreviewed model source never reaches this function. */

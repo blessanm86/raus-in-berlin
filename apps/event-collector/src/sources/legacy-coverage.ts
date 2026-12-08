@@ -1,6 +1,7 @@
 import { SourceOutcomeSchema, type Diagnostic } from '@raus-in-berlin/events';
 import { optionalFieldLoss } from '../parsing/event-rows.js';
 import { crawlSource, presence, type CrawlRequest, type CrawlServices } from './coverage.js';
+import { optionalFieldLosses, requiredFieldLosses } from './critical-fields.js';
 import { markSourceIncomplete } from './incomplete.js';
 
 /** Keep legacy baseline policy outside the byte-pinned generated runtime. */
@@ -37,8 +38,9 @@ export async function crawlLegacyCoverage(
   for (const old of baseline.observations) {
     const row = current.get(old.identity.occurrenceKey);
     if (!row) continue;
-    if (old.facts.notices.some((n) => !row.facts.notices.some((next) => next.kind === n.kind)))
-      add('critical-field-loss-review', row.evidence);
+    if (requiredFieldLosses(old, row).length) add('critical-field-loss-review', row.evidence);
+    if (optionalFieldLosses(old, row).some((field) => field.startsWith('notice:')))
+      add('optional-field-loss', row.evidence, false);
     const warnings = optionalFieldLoss(old, row);
     outcome.diagnostics.push(...warnings);
     outcome.partitions[0]?.warnings.push(...warnings);

@@ -65,6 +65,19 @@
         }
       ],
       "replayFixture": "tests/fixtures/km28/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "km28",
+          "version": "km28-programme-v6",
+          "bundleHash": "9164b819f39f4f74b4d6c9ec013eb34f9508575c45521bcf99c470408eae3dba",
+          "promotionHash": "17b937ae5aff236ee912066da8f2ee71e1aa3628b9c350335a08ec5e4bf1457a",
+          "replayEvidenceHash": "ac14d4851d7ac5b7a5749c1388a559d324d29d4a7c7cdfb6a592a6c15e568e45",
+          "replacesPromotionHash": "8dc3c817131a82b5f6fe387fd423c65522ce9ed3734323ff935b9ecd51429bfd"
+        }
+      ]
     }
   ]
 }

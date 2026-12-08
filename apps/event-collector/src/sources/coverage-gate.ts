@@ -7,7 +7,7 @@ import type {
   SourceOccurrence,
   SourceOutcome,
 } from '@raus-in-berlin/events';
-import { criticalFieldLosses } from './critical-fields.js';
+import { requiredFieldLosses, optionalFieldLosses } from './critical-fields.js';
 
 const berlinDate = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Berlin',
@@ -93,10 +93,10 @@ export function coverageGate(input: {
   for (const before of previous.observations) {
     const after = observations.get(before.identity.occurrenceKey);
     if (!after) continue;
-    const losses = criticalFieldLosses(before, after);
-    if (losses.length && (!fieldTiers || losses.some((loss) => loss.startsWith('notice:'))))
+    const optional = optionalFieldLosses(before, after);
+    if (requiredFieldLosses(before, after).length || (!fieldTiers && optional.length))
       diagnostics.push({ code: 'critical-field-loss-review', evidence: after.evidence });
-    else if (losses.length)
+    else if (optional.length)
       diagnostics.push({ code: 'optional-field-loss', evidence: after.evidence, warning: true });
   }
   if (previous.observations.length >= 10) {
