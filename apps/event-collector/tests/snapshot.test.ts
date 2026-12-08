@@ -256,6 +256,20 @@ describe('public snapshot boundary', () => {
     classification.validatedAt = null;
     expect(snapshot(input).events[0]?.classification.eventTypes).toEqual([]);
   });
+  it('uses the venue category only when the event has no category of its own', () => {
+    const unassigned = master();
+    expect(snapshot(unassigned).events[0]?.classification.eventTypes).toEqual([]);
+
+    // Rename the fixture venue consistently across the master and its registry.
+    const comedyClub = MasterSchema.parse(
+      JSON.parse(JSON.stringify(unassigned).replaceAll('venue:fixture', 'venue:cosmic-comedy')),
+    );
+    expect(snapshot(comedyClub).events[0]?.classification.eventTypes).toEqual(['comedy']);
+
+    const classification = comedyClub.occurrences[0]!.classification!;
+    classification.ruleTags.eventTypes = [{ id: 'talk_reading', evidence: ['Lesung'] }];
+    expect(snapshot(comedyClub).events[0]?.classification.eventTypes).toEqual(['talk_reading']);
+  });
   it('is deterministic for frozen clock/master and rejects invalid master/clock/output references', () => {
     expect(stableJson(snapshot())).toBe(stableJson(snapshot()));
     expect(() =>
