@@ -372,7 +372,7 @@ async function runCheckpointedCollection({
     });
   let result, garbageCollection;
   let adoptionWrittenBytes = 0;
-  async function reportMasterSize(stage, value) {
+  function reportMasterSize(stage, value, fileBytes) {
     // Measure one row at a time to avoid a second full-master serialization.
     // Only fixed section names and byte counts leave the runner.
     const arrayBytes = (rows) =>
@@ -381,7 +381,7 @@ async function runCheckpointedCollection({
       'Checkpoint master size:',
       JSON.stringify({
         stage,
-        fileBytes: (await stat(masterPath)).size,
+        fileBytes,
         sectionPayloadBytes: {
           occurrences: arrayBytes(value.occurrences),
           sourceOccurrences: arrayBytes(value.sourceOccurrences),
@@ -417,7 +417,7 @@ async function runCheckpointedCollection({
     if (exitCode !== undefined) return exitCode;
   }
   async function collectAndCheckpoint() {
-    await reportMasterSize('restored', master);
+    const restoredMasterBytes = base.manifest.files.find((f) => f.path === 'data/master.json').size;
     if (registryAdoption) {
       await writeFile(masterPath, adoptedBytes, { mode: 0o600 });
       const adopted = await saveObjectCheckpoint({
@@ -441,6 +441,7 @@ async function runCheckpointedCollection({
       if (base?.pointer.manifest.sha256 !== adopted.pointer.manifest.sha256)
         throw Error('Checkpoint changed after registry adoption');
     }
+    reportMasterSize('restored', master, restoredMasterBytes);
     const historyPath = join(root, venueHealthPath);
     const priorHistory = hasHistory
       ? VenueHealthHistorySchema.parse(JSON.parse(await readFile(historyPath, 'utf8')))
@@ -530,7 +531,7 @@ async function runCheckpointedCollection({
       checkpointFileLimit(venueHealthPath),
     );
     await writeFile(historyPath, JSON.stringify(history) + '\n', { mode: 0o600 });
-    await reportMasterSize('collected', result.master);
+    reportMasterSize('collected', result.master, (await stat(masterPath)).size);
     const retained = await retainOperationalState({
       root,
       master: result.master,
@@ -547,7 +548,7 @@ async function runCheckpointedCollection({
           createRoot: false,
         }),
     });
-    await reportMasterSize('retained', retained.master);
+    reportMasterSize('retained', retained.master, (await stat(masterPath)).size);
     result.retention = {
       removedEvents: retained.summary.removed.occurrenceIds.length,
       unknownDates: retained.summary.retainedUnknownOccurrenceIds.length,
