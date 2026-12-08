@@ -178,7 +178,9 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
   const scenario = scenarios()[0];
   let loads = 0,
     requests = [],
-    sourceDeadline;
+    sourceDeadline,
+    timeoutPhase,
+    failRemoval;
   generatedProviders.push({
     ...entry,
     async load() {
@@ -230,7 +232,7 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
         capture: { sha256: digest(body), bodyPath: 'unused', provenancePath: 'unused' },
       };
     }
-    if (sourceDeadline) {
+    if (timeoutPhase === 'frame') {
       // Expire the host-owned source deadline during the first fetch, with no frame in flight.
       assert.equal(url, scenario.responses[0].url);
       sourceDeadline.abort(new DOMException('test source deadline', 'TimeoutError'));
@@ -251,7 +253,12 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
   }
   offlineExec[promisify.custom] = async (file, args, options) => {
     if (file !== '/usr/bin/docker') return execute(file, args, options);
-    if (sourceDeadline && args[2] !== 'image') return execute(file, args, options);
+    if (sourceDeadline && args[2] !== 'image') {
+      const result = await execute(file, args, options);
+      // Report a removal failure without leaking a real test container.
+      if (failRemoval && args[2] === 'rm') throw Error('synthetic container removal failure');
+      return result;
+    }
     assert.deepEqual(args, [
       '--host',
       'unix:///var/run/docker.sock',
@@ -336,26 +343,56 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
 
   const olderCore = digest('previous runtime core');
   const olderEngine = digest('previous engine');
+  const timeoutCode = 'generated-transition-venue-rejected-source-timeout';
   const startupCases = [
     [null, {}],
     ['generated-runtime-mismatch', { runtimeCoreHash: olderCore }],
     ['generated-engine-mismatch', { runtimeCoreHash: olderCore, engineHash: olderEngine }],
     ['generated-runtime-image-unavailable', {}],
     ['generated-runtime-host-unsupported', {}],
-    ['generated-transition-venue-rejected-source-timeout', {}],
+    [timeoutCode, {}, 'frame'],
+    [timeoutCode, {}, 'close'],
+    [timeoutCode, {}, 'close', true],
   ];
-  for (const [code, overrides] of startupCases)
-    await t.test(code ?? 'matching runtime', async (st) => {
-      const timedOut = code === 'generated-transition-venue-rejected-source-timeout';
-      if (timedOut) {
+  for (const [code, overrides, phase, removalFailure] of startupCases) {
+    const name = removalFailure
+      ? 'container removal failure stops the run'
+      : phase
+        ? `${code} during ${phase}`
+        : (code ?? 'matching runtime');
+    await t.test(name, async (st) => {
+      if (phase) {
+        timeoutPhase = phase;
+        failRemoval = removalFailure;
         sourceDeadline = new AbortController();
         st.after(() => {
-          sourceDeadline = undefined;
+          sourceDeadline = timeoutPhase = failRemoval = undefined;
         });
         const timeout = AbortSignal.timeout;
         st.mock.method(AbortSignal, 'timeout', (ms) =>
           ms === bundle.registry.sources[0].maxDurationMs ? sourceDeadline.signal : timeout(ms),
         );
+      }
+      if (phase === 'close') {
+        const spawn = childProcess.spawn;
+        const spawnMock = st.mock.method(childProcess, 'spawn', (file, args, options) => {
+          const child = spawn(file, args, options);
+          if (file === '/usr/bin/docker' && args[2] === 'start') {
+            const write = child.stdin.write.bind(child.stdin);
+            child.stdin.write = (frame) => {
+              const result = write(frame);
+              if (frame === 'null\n')
+                sourceDeadline.abort(new DOMException('test source deadline', 'TimeoutError'));
+              return result;
+            };
+          }
+          return child;
+        });
+        syncBuiltinESMExports();
+        st.after(() => {
+          spawnMock.mock.restore();
+          syncBuiltinESMExports();
+        });
       }
       env.RUNNER_TEMP = await mkdtemp(join(root, 'scheduled-'));
       const blobs = new Map();
@@ -398,6 +435,15 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
       imagePrepared = code !== 'generated-runtime-image-unavailable';
       loads = inspections = 0;
       requests = [];
+      if (removalFailure) {
+        const before = writes;
+        await assert.rejects(runCollection({ loadServices, createStore: () => store }), {
+          message: `generated-transition-isolation-failed: close lifecycle (${bundle.providerId})`,
+        });
+        assert.ok(sourceDeadline.signal.aborted, 'cleanup failure follows a close deadline');
+        assert.equal(writes, before, 'checkpoint and publication must stay unchanged');
+        return;
+      }
       assert.equal(await runCollection({ loadServices, createStore: () => store }), undefined);
       const summary = JSON.parse(
         await readFile(join(env.RUNNER_TEMP, 'publication/summary.json'), 'utf8'),
@@ -415,17 +461,15 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
       );
       assert.deepEqual(
         summary.isolationRejections,
-        timedOut
-          ? [{ providerId: bundle.providerId, phase: 'frame', reason: 'source-timeout' }]
-          : [],
+        phase ? [{ providerId: bundle.providerId, phase, reason: 'source-timeout' }] : [],
       );
-      assert.equal(loads, code === null || timedOut ? 1 : 0);
+      assert.equal(loads, code === null || phase ? 1 : 0);
       assert.equal(inspections, code === 'generated-runtime-host-unsupported' ? 0 : 1);
       assert.deepEqual(requests, [
         ...legacyPages.keys(),
-        ...(code === null
+        ...(code === null || phase === 'close'
           ? scenario.responses.map((page) => page.url)
-          : timedOut
+          : phase === 'frame'
             ? [scenario.responses[0].url]
             : []),
       ]);
@@ -438,6 +482,7 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
           savedFacts,
         );
     });
+  }
   const stale = {
     ...receipt,
     runtimeCoreHash: olderCore,
