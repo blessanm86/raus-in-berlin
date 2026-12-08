@@ -127,6 +127,8 @@ export interface CollectServices {
   registry: ProviderRegistry;
   adapters: Readonly<Record<string, ProviderAdapter<ProviderRuntime>>>;
   paths: CollectPaths;
+  /** Exclude retired venues from live runs without changing checkpoint authority. */
+  retiredVenueIds?: ReadonlySet<string>;
   /** Trusted startup diagnosis, before any generated transition runs. Keep these providers in the registry. */
   providerRuntimeFailures?: Partial<
     Record<
@@ -278,11 +280,13 @@ export async function collect(
     const known = new Set(registry.venues.map((v) => v.id));
     if (request.venueIds.some((id) => !known.has(id))) throw new Error('Unknown configured venue');
     const venueIds = new Set(request.venueIds);
-    const selected = registry.providers.filter((p) =>
-      venueIds.size
-        ? venueIds.has(p.venueId)
-        : p.state === 'enabled' &&
-          registry.venues.some((v) => v.id === p.venueId && v.state === 'enabled'),
+    const selected = registry.providers.filter(
+      (p) =>
+        !services.retiredVenueIds?.has(p.venueId) &&
+        (venueIds.size
+          ? venueIds.has(p.venueId)
+          : p.state === 'enabled' &&
+            registry.venues.some((v) => v.id === p.venueId && v.state === 'enabled')),
     );
     for (const id of venueIds)
       if (!selected.some((p) => p.venueId === id))
@@ -297,6 +301,7 @@ export async function collect(
     result.summary.knownCoverageGaps = registry.venues
       .filter(
         (v) =>
+          !services.retiredVenueIds?.has(v.id) &&
           !registry.providers.some(
             (p) => p.venueId === v.id && p.state === 'enabled' && v.state === 'enabled',
           ),

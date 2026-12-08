@@ -74,6 +74,8 @@ import { provesRecollectNoChange } from './recollect-checkpoint.mjs';
 
 const unknownMetadata = 'master-unknown-metadata';
 const isolationFailure = 'generated-transition-isolation-failed';
+// BLE-490: stop live use without migrating the stored registry or deleting history.
+const retiredVenueIds = new Set(['venue:comedy-cafe-berlin']);
 
 export async function collectionRequest(env, registry, readEvent = readFile) {
   const mode = env.COLLECTION_MODE || 'collect-and-publish';
@@ -82,7 +84,7 @@ export async function collectionRequest(env, registry, readEvent = readFile) {
   if (mode !== 'collect-and-publish' && venueId)
     throw Error('Venue selection requires collection mode');
   const providers = registry.providers.filter((p) => p.venueId === venueId);
-  if (venueId && !providers.some((p) => p.state === 'enabled'))
+  if (venueId && (retiredVenueIds.has(venueId) || !providers.some((p) => p.state === 'enabled')))
     throw Error('Unknown or disabled venue ID');
   const request = { venueIds: venueId ? [venueId] : [] };
   if (env.GITHUB_EVENT_NAME !== 'workflow_dispatch') {
@@ -219,6 +221,7 @@ export async function runCollection({
         registry: services.registry,
         adapters: services.adapters,
         clock: services.clock,
+        retiredVenueIds,
         providerRuntimeFailures: services.providerRuntimeFailures,
         paths: {
           masterPath,
@@ -227,8 +230,15 @@ export async function runCollection({
           ledgerDirectory: join(root, '.local/event-collector/budget-ledgers'),
         },
       },
-      create: (providerIds) =>
-        createOtlpSession(telemetryConfiguration, providerIds, process.env, productionCi),
+      create: () =>
+        createOtlpSession(
+          telemetryConfiguration,
+          services.registry.providers
+            .filter((p) => !retiredVenueIds.has(p.venueId))
+            .map((p) => p.id),
+          process.env,
+          productionCi,
+        ),
       stderr: (text) => process.stderr.write(text),
     },
     async (telemetryServices) => {
@@ -835,7 +845,7 @@ async function runCheckpointedCollection({
   const previous = PublicSnapshotSchema.parse(JSON.parse(priorBytes));
   let fresh, snapshot, retained;
   try {
-    fresh = exportPublicSnapshot(master, { now });
+    fresh = exportPublicSnapshot(master, { now, retiredVenueIds });
     ({ snapshot, retained } = composePublication({
       fresh,
       previous,
@@ -847,7 +857,9 @@ async function runCheckpointedCollection({
     throw error;
   }
   const enabledVenues = new Set(
-    services.registry.venues.filter((v) => v.state === 'enabled').map((v) => v.id),
+    services.registry.venues
+      .filter((v) => v.state === 'enabled' && !retiredVenueIds.has(v.id))
+      .map((v) => v.id),
   );
   const enabled = services.registry.providers.filter(
     (p) => p.state === 'enabled' && enabledVenues.has(p.venueId),

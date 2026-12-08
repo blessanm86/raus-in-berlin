@@ -1696,12 +1696,12 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   t.mock.method(globalThis, 'fetch', () => assert.fail('offline fixture attempted real HTTP'));
   t.mock.method(console, 'log', () => {});
   const clock = () => new Date().toISOString();
-  const copies = ['prior', 'retry', 'unattempted'];
+  const copies = ['fixture-prior', 'fixture-retry', 'fixture-unattempted', 'comedy-cafe-berlin'];
   const fixtures = copies.map((name) =>
     JSON.parse(
       JSON.stringify(approvalFixture).replace(
-        /((?:venue|location|provider|source|observation):[a-z0-9-]+)/g,
-        `$1-${name}`,
+        /((?:venue|provider):)fixture\b|((?:venue|location|source|observation):[a-z0-9-]+)/g,
+        (_match, prefix, id) => (prefix ? `${prefix}${name}` : `${id}-${name}`),
       ),
     ),
   );
@@ -1739,8 +1739,14 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   );
   const services = { registry, clock, adapters };
   const seedRoot = join(root, 'seed');
+  await assert.rejects(
+    collectionRequest({ COLLECTION_VENUE: 'venue:comedy-cafe-berlin' }, registry),
+    {
+      message: 'Unknown or disabled venue ID',
+    },
+  );
   const seed = await collect(
-    { venueIds: ['venue:fixture-prior'] },
+    { venueIds: ['venue:fixture-prior', 'venue:comedy-cafe-berlin'] },
     {
       ...services,
       paths: {
@@ -1752,7 +1758,7 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
       allocateRunId: () => 'run:prior',
     },
   );
-  assert.equal(seed.summary.accepted, 1);
+  assert.equal(seed.summary.accepted, 2);
   const objects = new Map();
   let revision = 0;
   const store = {
@@ -1774,10 +1780,10 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
     validateMaster: (bytes, opts) => validateMaster(bytes, { ...opts, registry }),
   });
   const snapshot = exportPublicSnapshot(seed.master, { now: clock() });
-  assert.equal(snapshot.events.length, 1);
+  assert.equal(snapshot.events.length, 2);
   const bytes = Buffer.from(JSON.stringify(snapshot));
   const provenanceBytes = Buffer.from(
-    JSON.stringify({ sha256: sha256(bytes), eventCount: 1, notices: 0 }),
+    JSON.stringify({ sha256: sha256(bytes), eventCount: 2, notices: 0 }),
   );
   const initial = await publishBlob(store, null, bytes, provenanceBytes, {
     bytes,
@@ -1813,10 +1819,28 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   const published = (await readBlobPublication(store, pointer)).snapshot;
   assert.equal(published.generatedAt, clock());
   assert.equal(published.events.length, 2);
+  assert(!JSON.stringify(published).includes('comedy-cafe-berlin'));
   assert.deepEqual(
     published.coverage.filter((p) => p.lastAcceptedAt).map((p) => p.providerId),
     ['provider:fixture-prior', 'provider:fixture-retry'],
   );
+
+  t.mock.timers.tick(60_000);
+  const fullRoot = await mkdtemp(join(root, 'full-'));
+  Object.assign(process.env, {
+    GITHUB_EVENT_NAME: 'schedule',
+    RUNNER_TEMP: fullRoot,
+    COLLECTION_VENUE: '',
+    COLLECTION_TRANSIENT_RETRY_FOR: '',
+  });
+  await runCollection({ loadServices: () => services, createStore: () => store });
+  const incident = JSON.parse(await readFile(join(fullRoot, 'collection-incidents/summary.json')));
+  assert.deepEqual(
+    incident.providers.map((p) => p.providerId),
+    ['provider:fixture-prior', 'provider:fixture-retry', 'provider:fixture-unattempted'],
+  );
+  const summary = JSON.parse(await readFile(join(fullRoot, 'publication/summary.json')));
+  assert.equal(summary.coverageTotal, 3);
 });
 
 for (const changed of [false, true]) {

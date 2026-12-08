@@ -108,14 +108,17 @@ export function reviewedPublicObservations(
 /** Pure validated projection: caller supplies a frozen instant; no reads, writes, models or network. */
 export function exportPublicSnapshot(
   input: Master,
-  options: { now: string; locationIds?: readonly string[] },
+  options: { now: string; locationIds?: readonly string[]; retiredVenueIds?: ReadonlySet<string> },
 ): PublicSnapshot {
   const master = MasterSchema.parse(input);
   const now = InstantSchema.parse(options.now);
   const today = berlinDate(now);
+  const providers = master.registry.providers.filter(
+    (p) => !options.retiredVenueIds?.has(p.venueId),
+  );
   const configured =
     options.locationIds ??
-    master.registry.providers.filter((p) => p.state === 'enabled').flatMap((p) => p.locationIds);
+    providers.filter((p) => p.state === 'enabled').flatMap((p) => p.locationIds);
   const scoped = [...new Set(configured.map((id) => LocationIdSchema.parse(id)))].sort();
   if (scoped.some((id) => !master.locations.some((l) => l.id === id)))
     throw new Error('Unknown snapshot location scope');
@@ -273,7 +276,7 @@ export function exportPublicSnapshot(
     ...notices.flatMap((e) => e.locationIds),
     ...[...events, ...notices].flatMap((e) => e.notices.flatMap((n) => n.priorLocationIds)),
   ]);
-  const coverage = [...master.registry.providers]
+  const coverage = providers
     .sort((a, b) => a.id.localeCompare(b.id))
     .map((provider) => {
       const attempts = master.runs
@@ -318,17 +321,19 @@ export function exportPublicSnapshot(
         }),
       };
     });
+  const locations = master.locations.filter((l) => publicIds.has(l.id));
+  const locationVenues = new Set(locations.map((l) => l.venueId));
   return PublicSnapshotSchema.parse({
     schemaVersion: 1,
     generatedAt: new Date(now).toISOString(),
     timezone: 'Europe/Berlin',
     localDate: today,
     scope: { locationIds: scoped },
-    venues: [...master.venues]
+    venues: master.venues
+      .filter((v) => !options.retiredVenueIds?.has(v.id) || locationVenues.has(v.id))
       .sort((a, b) => a.id.localeCompare(b.id))
       .map((v) => ({ id: v.id, name: v.name })),
-    locations: master.locations
-      .filter((l) => publicIds.has(l.id))
+    locations: locations
       .sort((a, b) => a.id.localeCompare(b.id))
       .map((l) => ({ id: l.id, venueId: l.venueId, name: l.name, address: l.address })),
     events,
