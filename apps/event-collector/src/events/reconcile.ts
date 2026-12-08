@@ -69,9 +69,7 @@ const covered = (observation: SourceOccurrence, partition: CoveragePartition) =>
   return performanceOverlaps(observation.facts.schedule, partition.scope.from, partition.scope.to);
 };
 
-/** Build one validated atomic master proposal from accepted whole-provider observations. Performs no I/O. */
-export function proposeReconciliation(input: {
-  master: Master;
+type ReconciliationInput = {
   report: CollectionReport;
   policy?: ReconcilePolicy;
   identity?: {
@@ -81,8 +79,20 @@ export function proposeReconciliation(input: {
     allocateObservationId?: () => string;
   };
   allocateRevisionId?: () => string;
-}): ReconciliationProposal {
-  const previous = MasterSchema.parse(input.master);
+};
+
+/** Reuse one validated input snapshot across attempts; each report and proposal still validates. */
+export function prepareReconciliation(master: Master) {
+  const previous = MasterSchema.parse(master);
+  return (input: ReconciliationInput) => reconcile(previous, input);
+}
+
+/** Build one validated atomic master proposal from accepted whole-provider observations. Performs no I/O. */
+export function proposeReconciliation(input: ReconciliationInput & { master: Master }) {
+  return prepareReconciliation(input.master)(input);
+}
+
+function reconcile(previous: Master, input: ReconciliationInput): ReconciliationProposal {
   const report = CollectionReportSchema.parse(input.report);
   if (previous.runs.some((r) => r.runId === report.runId)) throw new Error('Run already committed');
   if (previous.runs.some((r) => Date.parse(r.finishedAt) > Date.parse(report.startedAt)))

@@ -34,7 +34,7 @@ import {
 import { readMaster } from '../storage/recovery.js';
 import { emptyIdentityState } from '../events/identity.js';
 import { emptyLifecycleState } from '../events/lifecycle-state.js';
-import { proposeReconciliation } from '../events/reconcile.js';
+import { prepareReconciliation, proposeReconciliation } from '../events/reconcile.js';
 import {
   SourceRuntimePolicySchema,
   sourceRuntimePolicy,
@@ -825,6 +825,7 @@ export async function collect(
         results,
       });
       const proposal = await inStage(services.telemetry, { stage: 'reconciliation', runId }, () => {
+        const propose = prepareReconciliation(previous);
         const sourceIds = selected.flatMap((provider) => provider.sourceIds);
         // Shared sources and linked identities can let one provider change another provider's
         // reconciliation. Keep prefix isolation there so a later result cannot mask or move a fault.
@@ -833,11 +834,11 @@ export async function collect(
           previous.identity.claims.length === 0 &&
           previous.identity.overrides.every((override) => override.kind === 'alias') &&
           previous.occurrences.every((occurrence) => occurrence.sourceOccurrenceIds.length === 1);
-        let combined: ReturnType<typeof proposeReconciliation> | undefined;
+        let combined: ReturnType<typeof propose> | undefined;
         if (independent) {
           try {
             // This validates the same combined proposal that would otherwise be committed last.
-            combined = proposeReconciliation({ master: previous, report });
+            combined = propose({ report });
           } catch {
             // Retry in registry order so one invalid provider does not reject the run.
           }
@@ -850,10 +851,7 @@ export async function collect(
               const checked: ProviderResult[] = [];
               for (const provider of report.results) {
                 try {
-                  proposeReconciliation({
-                    master: previous,
-                    report: { ...report, results: [...checked, provider] },
-                  });
+                  propose({ report: { ...report, results: [...checked, provider] } });
                   checked.push(provider);
                 } catch {
                   for (const source of provider.sources)
@@ -896,7 +894,7 @@ export async function collect(
             return;
           }
         }
-        return combined ?? proposeReconciliation({ master: previous, report });
+        return combined ?? propose({ report });
       });
       if (!proposal) return;
       let master = proposal.master;

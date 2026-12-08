@@ -189,7 +189,13 @@ export function pruneMaster(
     archivedIds.has(a.occurrence.id),
   );
   master.sourceOccurrences = master.sourceOccurrences.filter((o) => observationIds.has(o.id));
-  master.revisions = master.revisions.filter((r) => activeIds.has(r.occurrenceId));
+  const revisionsByEvent = new Map<string, Master['revisions']>();
+  for (const revision of master.revisions) {
+    if (!activeIds.has(revision.occurrenceId)) continue;
+    const revisions = revisionsByEvent.get(revision.occurrenceId);
+    if (revisions) revisions.push(revision);
+    else revisionsByEvent.set(revision.occurrenceId, [revision]);
+  }
   master.lifecycle.observations = master.lifecycle.observations.filter((o) =>
     observationIds.has(o.observationId),
   );
@@ -249,10 +255,7 @@ export function pruneMaster(
     return ordered.slice(first);
   }
   master.revisions = master.occurrences.flatMap((event) =>
-    compactRevisions(
-      event,
-      master.revisions.filter((r) => r.occurrenceId === event.id),
-    ),
+    compactRevisions(event, revisionsByEvent.get(event.id) ?? []),
   );
   for (const archived of master.lifecycle.archive)
     archived.revisions = compactRevisions(archived.occurrence, archived.revisions);
