@@ -49,6 +49,7 @@ export interface TelemetryOptions {
   metricExporter?: PushMetricExporter;
   exportTimeoutMs?: number;
   shutdownTimeoutMs?: number;
+  drainExports?: { wait: () => Promise<void>; timeoutMs: number };
   productionCi?: { gitSha?: string; runId?: string; attempt?: string };
 }
 export interface CollectorTelemetry extends CollectionSignals {
@@ -131,8 +132,16 @@ export function createCollectorTelemetry(options: TelemetryOptions = {}): Collec
   const problem = (code: string) => {
     problems.add(code);
   };
+  const unconfirmed = new Map<string, number>();
+  const diagnostics = () => [...problems, ...unconfirmed.keys()].sort();
+  const status = () => ({
+    ok: problems.size === 0 && unconfirmed.size === 0,
+    diagnostics: diagnostics(),
+  });
+  const reportedExport = new Error('Collector tracks the export outcome separately');
   let closed = false;
   let stopping = false;
+  let finalized = false;
   const pendingExports = new Set<() => void>();
   const bound = async <T>(
     operation: () => Promise<T>,
@@ -159,39 +168,60 @@ export function createCollectorTelemetry(options: TelemetryOptions = {}): Collec
   };
   function safeExport<T>(
     exporter: {
-      export(data: T, callback: (result: { code: number }) => void): void;
+      export(data: T, callback: (result: { code: number; error?: Error }) => void): void;
       shutdown(): Promise<void>;
     },
     signal: string,
   ) {
+    const unconfirmedCode = `telemetry-${signal}-export-unconfirmed`;
     return {
-      export(data: T, callback: (result: { code: number }) => void) {
+      export(data: T, callback: (result: { code: number; error?: Error }) => void) {
         if (stopping) {
-          callback({ code: 1 });
+          callback({ code: 1, error: reportedExport });
           return;
         }
-        let done = false;
-        const cancel = () => finish(1);
-        const finish = (code: number) => {
-          if (done) return;
-          done = true;
+        let waiting = true;
+        let settled = false;
+        const release = (ok: boolean) => {
+          waiting = false;
           clearTimeout(timer);
           pendingExports.delete(cancel);
-          if (code !== 0) problem(`telemetry-${signal}-export-failed`);
-          callback({ code });
+          callback(ok ? { code: 0 } : { code: 1, error: reportedExport });
         };
-        const timer = setTimeout(() => finish(1), Math.min(timeout, shutdownTimeout / 4));
+        const cancel = () => {
+          unconfirmed.set(unconfirmedCode, (unconfirmed.get(unconfirmedCode) ?? 0) + 1);
+          release(false);
+        };
+        const finish = (result: { code: number; error?: Error }) => {
+          if (settled || finalized) return;
+          settled = true;
+          // The pinned OTLP HTTP exporter reports its request deadline as a failed callback.
+          // A receiver can have accepted the body even though no response arrived in time.
+          if (result.code !== 0 && result.error?.message === 'Request timed out') {
+            if (waiting) cancel();
+            return;
+          }
+          if (result.code !== 0) problem(`telemetry-${signal}-export-failed`);
+          if (waiting) release(result.code === 0);
+          else {
+            const remaining = unconfirmed.get(unconfirmedCode)! - 1;
+            if (remaining === 0) unconfirmed.delete(unconfirmedCode);
+            else unconfirmed.set(unconfirmedCode, remaining);
+          }
+        };
+        const timer = setTimeout(cancel, Math.min(timeout, shutdownTimeout / 4));
         pendingExports.add(cancel);
         queueMicrotask(() => {
-          if (done) return;
+          if (!waiting) return;
           try {
-            exporter.export(data, (r) => finish(r.code));
+            exporter.export(data, finish);
           } catch {
-            finish(1);
+            finish({ code: 1 });
           }
         });
       },
       shutdown: async () => {
+        if (options.drainExports) return; // This session owns exporter shutdown and drain.
         await bound(
           () => exporter.shutdown(),
           Math.min(timeout, shutdownTimeout / 4),
@@ -268,6 +298,17 @@ export function createCollectorTelemetry(options: TelemetryOptions = {}): Collec
       ]
     : [];
   const metrics = new MeterProvider({ resource: resourceFromAttributes(commonResource), readers });
+  const flushProviders = () =>
+    Promise.all([
+      spans.forceFlush().catch((errors: unknown) => {
+        // The trace provider wraps processor rejections in an array. Batch outcomes are
+        // already tracked above, and a late acknowledgment can still reconcile them.
+        if (!Array.isArray(errors) || !errors.every((error) => error === reportedExport))
+          throw errors;
+      }),
+      logs.forceFlush(),
+      metrics.forceFlush(),
+    ]);
   const context = new AsyncLocalStorageContextManager().enable();
   const tracer = spans.getTracer('event-collector', '1');
   const logger = logs.getLogger('event-collector', '1');
@@ -485,34 +526,39 @@ export function createCollectorTelemetry(options: TelemetryOptions = {}): Collec
       const { traceId, spanId } = span.spanContext();
       return { traceId, spanId };
     },
-    diagnostics: () => [...problems].sort(),
+    diagnostics,
     async flush() {
-      if (!closed)
-        await bound(
-          () => Promise.all([spans.forceFlush(), logs.forceFlush(), metrics.forceFlush()]),
-          shutdownTimeout,
-          'telemetry-flush-failed',
-        );
-      return { ok: problems.size === 0, diagnostics: [...problems].sort() };
+      if (!closed) await bound(flushProviders, shutdownTimeout, 'telemetry-flush-failed');
+      return status();
     },
     async shutdown() {
       if (!closed) {
-        await bound(
-          () => Promise.all([spans.forceFlush(), logs.forceFlush(), metrics.forceFlush()]),
-          shutdownTimeout / 2,
-          'telemetry-flush-failed',
-        );
+        await bound(flushProviders, shutdownTimeout / 2, 'telemetry-flush-failed');
         closed = true;
         stopping = true;
         for (const cancel of [...pendingExports]) cancel();
         await bound(
-          () => Promise.all([spans.shutdown(), logs.shutdown(), metrics.shutdown()]),
+          () =>
+            Promise.all([
+              spans.shutdown().catch((error: unknown) => {
+                if (error !== reportedExport) throw error;
+              }),
+              logs.shutdown(),
+              metrics.shutdown(),
+            ]),
           shutdownTimeout / 2,
           'telemetry-shutdown-failed',
         );
         context.disable();
+        if (options.drainExports)
+          await bound(
+            options.drainExports.wait,
+            options.drainExports.timeoutMs,
+            'telemetry-shutdown-failed',
+          );
+        finalized = true;
       }
-      return { ok: problems.size === 0, diagnostics: [...problems].sort() };
+      return status();
     },
   };
 }

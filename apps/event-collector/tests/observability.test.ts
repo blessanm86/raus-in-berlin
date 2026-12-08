@@ -603,6 +603,38 @@ it('observes real durable reservations/settlements and known cost once without m
   expect(text).not.toContain('gen:private-result');
   expect(text).not.toContain('jazz concert');
 });
+it('reconciles delayed acknowledgments by batch, not by signal', async () => {
+  vi.useFakeTimers();
+  const replies: ((result: { code: number }) => void)[] = [];
+  const instance = createCollectorTelemetry({
+    enabled: true,
+    spanExporter: {
+      export: (_spans, callback) => replies.push(callback),
+      shutdown: async () => {},
+    },
+    exportTimeoutMs: 20,
+  });
+  try {
+    for (let i = 0; i < 65; i++) instance.start({ stage: 'fetch' }).end({ outcome: 'success' });
+    const flushing = instance.flush();
+    await vi.advanceTimersByTimeAsync(20);
+    expect(replies).toHaveLength(3);
+    expect((await flushing).diagnostics).toEqual(['telemetry-traces-export-unconfirmed']);
+    replies[0]!({ code: 0 });
+    replies[1]!({ code: 1 });
+    expect(instance.diagnostics()).toEqual([
+      'telemetry-traces-export-failed',
+      'telemetry-traces-export-unconfirmed',
+    ]);
+    replies[2]!({ code: 0 });
+    expect(await instance.shutdown()).toEqual({
+      ok: false,
+      diagnostics: ['telemetry-traces-export-failed'],
+    });
+  } finally {
+    vi.useRealTimers();
+  }
+});
 it('cancels queued exporter timers within shutdown budget and ignores late callbacks', async () => {
   vi.useFakeTimers();
   const callbacks: ((result: { code: number }) => void)[] = [];
