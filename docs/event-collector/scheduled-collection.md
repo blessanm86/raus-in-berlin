@@ -21,7 +21,7 @@ fails, automated collection fails closed rather than starting a possible duplica
 ## Weekly status history (BLE-498)
 
 The status history includes only first attempts of the scheduled full collection
-on `main` that pass the weekly gate: Vercel Sunday or the GitHub fallback. Manual
+on `main` that pass the weekly gate: Vercel or the GitHub fallback. Manual
 runs (including full publications), duplicate skips, retry sweeps, scoped retries,
 targeted recollects, reruns, verification and rollback do not add rows.
 
@@ -45,15 +45,16 @@ pointer-selected R2 programme, without passing R2 or Dash0 credentials to the
 build. Missing, unreadable or invalid history is unavailable to pages and does not
 block programme deployment. The public status page is separate work.
 
-The one-time BLE-498 backfill runs only after the green 13 December R2 schedule
+The one-time BLE-498 backfill runs only after the green 9 December R2 schedule
 and merge. Dispatch `collector.yml` on `main` in `backfill-weekly-status` mode
 with all other inputs at their defaults. It verifies first-attempt Actions jobs,
 matches retained health and checkpoint summaries by report ID, and uses validated
 immutable publications named in the matching Actions logs. It leaves unproven
-weeks missing, marks reconstructed rows `backfilled`, and uses `null` for unknown
+weeks missing, retains verified runs from the old Sunday schedule, marks
+reconstructed rows `backfilled`, and uses `null` for unknown
 counts or acceptance timestamps. It writes only the history object under the
 collector lock, and does not dispatch a collection or web rebuild. Record the
-row count and earliest Berlin week on BLE-498. On the first natural Sunday after
+row count and earliest verified run's Berlin date on BLE-498. On the first scheduled run after
 merge, confirm one new row and one data-only rebuild.
 
 To pause Vercel only, open the `raus-in-berlin` project in Vercel, choose

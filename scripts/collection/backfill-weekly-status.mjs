@@ -9,7 +9,7 @@ import { privateR2Store } from '../checkpoints/r2.mjs';
 import { venueHealthPath } from '../checkpoints/store.mjs';
 import { readPublicationVersion } from './blob-publication.mjs';
 import { berlinDate } from './object-paths.mjs';
-import { berlinWeekStart, historicalWeeklyTrigger } from './weekly-collection.mjs';
+import { historicalWeeklyTrigger } from './weekly-collection.mjs';
 import {
   latestAcceptedByProvider,
   updateWeeklyStatus,
@@ -217,9 +217,7 @@ async function backfill() {
   console.log(
     JSON.stringify({
       backfilledRows: seeded.length,
-      earliestWeek: seeded.length
-        ? berlinDate(berlinWeekStart(Date.parse(seeded.at(-1).startedAt)))
-        : null,
+      earliestWeek: seeded.length ? berlinDate(seeded.at(-1).startedAt) : null,
       unmatchedActionsRunIds: skipped,
       r2: store.usage(),
     }),

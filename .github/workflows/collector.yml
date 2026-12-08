@@ -231,7 +231,6 @@ jobs:
         env:
           PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
           COLLECTION_WEEKLY: ${{ needs.weekly-trigger.outputs.proceed }}
-          COLLECTION_SCHEDULE: ${{ github.event.schedule }}
           WEEKLY_STARTED_AT: ${{ steps.weekly-start.outputs.at }}
           WEEKLY_COLLECT_OUTCOME: ${{ steps.collect.outcome }}
           WEEKLY_PUBLISHED: ${{ steps.collect.outputs.publish }}

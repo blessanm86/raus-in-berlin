@@ -23,8 +23,7 @@ export function weeklyStatusTrigger(env) {
   )
     return null;
   if (env.GITHUB_EVENT_NAME === 'workflow_dispatch') return 'vercel';
-  if (env.GITHUB_EVENT_NAME === 'schedule' && env.COLLECTION_SCHEDULE === '0 8 * * 0')
-    return 'github-fallback';
+  if (env.GITHUB_EVENT_NAME === 'schedule') return 'github-fallback';
   return null;
 }
 

@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import { backfillWeeklyRows } from './backfill-weekly-status.mjs';
 import { recordWeeklyStatus, weeklyStatusKey } from './weekly-status.mjs';
 
-const startedAt = '2026-12-13T07:01:00Z';
-const finishedAt = '2026-12-13T07:19:03Z';
+const startedAt = '2026-12-09T07:01:00Z';
+const finishedAt = '2026-12-09T07:19:03Z';
 const weekly = {
   GITHUB_REF: 'refs/heads/main',
   GITHUB_EVENT_NAME: 'workflow_dispatch',
@@ -72,7 +72,6 @@ test('first-attempt weekly failure writes a run even without any venue result', 
       ...weekly,
       GITHUB_RUN_ID: '27',
       GITHUB_EVENT_NAME: 'schedule',
-      COLLECTION_SCHEDULE: '0 8 * * 0',
       WEEKLY_COLLECT_OUTCOME: 'failure',
       WEEKLY_FAILURE_CODE: 'publication-guard-failed',
     },
@@ -93,7 +92,7 @@ test('manual or retry dispatch, targeted recollect, retry sweep and rerun add no
   for (const excluded of [
     { COLLECTION_WEEKLY: '' },
     { GITHUB_JOB: 'recollect' },
-    { GITHUB_EVENT_NAME: 'schedule', COLLECTION_SCHEDULE: '30 14-22/2 * * 0' },
+    { GITHUB_EVENT_NAME: 'schedule', COLLECTION_WEEKLY: '' },
     { GITHUB_RUN_ATTEMPT: '2' },
   ])
     await recordWeeklyStatus(store, { ...weekly, ...excluded }, [], finishedAt);
@@ -103,7 +102,7 @@ test('manual or retry dispatch, targeted recollect, retry sweep and rerun add no
 test('the 53rd run evicts the oldest, even when older evidence arrives late', async () => {
   const store = memoryStore();
   for (const i of [1, ...Array.from({ length: 51 }, (_, index) => index + 3), 2]) {
-    const at = new Date(Date.UTC(2026, 0, 4 + (i - 1) * 7, 7)).toISOString();
+    const at = new Date(Date.UTC(2026, 0, 7 + (i - 1) * 7, 7)).toISOString();
     await recordWeeklyStatus(
       store,
       {
@@ -131,12 +130,18 @@ test('backfill joins only a real weekly attempt to matching retained health; it 
   const report = {
     runId,
     startedAt,
-    finishedAt: '2026-12-13T07:19:03.500Z',
+    finishedAt: '2026-12-09T07:19:03.500Z',
     registry: {
       venues: [{ id: venue.venueId, name: venue.name }],
       providers: [{ id: providerId, venueId: venue.venueId }],
     },
     results: [{ providerId, health: 'failed', disposition: 'quarantined' }],
+  };
+  const legacyReport = {
+    ...report,
+    runId: 'run:old-sunday',
+    startedAt: '2026-12-06T07:20:00Z',
+    finishedAt: '2026-12-06T07:31:00Z',
   };
   const run = {
     head_branch: 'main',
@@ -148,6 +153,7 @@ test('backfill joins only a real weekly attempt to matching retained health; it 
     master: {
       runs: [
         report,
+        legacyReport,
         { results: [{ providerId, disposition: 'accepted', finishedAt: venue.lastAcceptedAt }] },
       ],
     },
@@ -158,25 +164,32 @@ test('backfill joins only a real weekly attempt to matching retained health; it 
           finishedAt: report.finishedAt,
           providers: [{ providerId, status: 'quarantined', recordCount: 71 }],
         },
+        {
+          runId: legacyReport.runId,
+          finishedAt: legacyReport.finishedAt,
+          providers: [{ providerId, status: 'quarantined', recordCount: 12 }],
+        },
       ],
     },
     runs: [
       { ...run, id: 41 },
       { ...run, id: 42 },
       { ...run, id: 43, display_title: 'Collection retry sweep' },
+      { ...run, id: 44 },
     ],
     jobsFor: async (id) => [
       {
         id: id + 100,
         name: 'collect',
         run_id: id,
-        started_at: startedAt,
+        started_at: id === 44 ? legacyReport.startedAt : startedAt,
         steps: [
           {
             name: 'Restore, collect and checkpoint before public export',
             conclusion: 'failure',
-            started_at: startedAt,
-            completed_at: id === 41 ? finishedAt : '2026-12-13T07:08:00Z',
+            started_at: id === 44 ? legacyReport.startedAt : startedAt,
+            completed_at:
+              id === 44 ? legacyReport.finishedAt : id === 41 ? finishedAt : '2026-12-09T07:08:00Z',
           },
         ],
       },
@@ -186,6 +199,9 @@ test('backfill joins only a real weekly attempt to matching retained health; it 
   assert.deepEqual(outcome.skipped, ['42']);
   assert.deepEqual(
     outcome.rows.map((r) => [r.runId, r.outcome, r.backfilled, r.venues]),
-    [['41', 'guard-stopped', true, [venue]]],
+    [
+      ['41', 'guard-stopped', true, [venue]],
+      ['44', 'guard-stopped', true, [venue]],
+    ],
   );
 });
