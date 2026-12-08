@@ -3,7 +3,9 @@
   "transitions": [
     {
       "origin": "agent",
-      "providerDirectories": ["badehaus"],
+      "providerDirectories": [
+        "badehaus"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
@@ -19,7 +21,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["badehaus"],
+      "providerDirectories": [
+        "badehaus"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
@@ -35,7 +39,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["badehaus"],
+      "providerDirectories": [
+        "badehaus"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
@@ -47,7 +53,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["badehaus"],
+      "providerDirectories": [
+        "badehaus"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/badehaus/adapter.ts",
@@ -60,6 +68,20 @@
       ],
       "replayTest": "tests/badehaus-adapter.test.ts",
       "replayFixture": "tests/fixtures/badehaus/detail-crawl-replay.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "badehaus"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/badehaus/normalize.ts",
+          "sourceHash": "bb9bbdf570101c02ec9b1a7ec96d5a16feb9676536b1f6936e7c79709c0128d0"
+        }
+      ],
+      "replayTest": "tests/badehaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/badehaus/unresolved-relocation.html"
     }
   ]
 }

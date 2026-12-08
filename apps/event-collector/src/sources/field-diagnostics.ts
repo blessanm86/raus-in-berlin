@@ -1,6 +1,7 @@
 import type { Diagnostic, EventFacts, EvidenceRef } from '@raus-in-berlin/events';
 
-export type RowDropReason = 'missing-title' | 'missing-date' | 'missing-event-url';
+export type RowDropReason =
+  'missing-title' | 'missing-date' | 'missing-event-url' | 'unresolved-relocation';
 
 /** Use a one-based index in the captured listing, not text or URLs from the row. */
 export function droppedRow(reason: RowDropReason, capture: EvidenceRef, index: number): Diagnostic {

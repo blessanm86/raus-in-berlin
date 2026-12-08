@@ -222,7 +222,7 @@ export type DetailClaim = {
   | { observation: SourceOccurrence; detailConfirmsStart: boolean }
   | {
       observation?: never;
-      reason: 'missing-title' | 'missing-date';
+      reason: 'missing-title' | 'missing-date' | 'unresolved-relocation';
       droppedNotices: SourceOccurrence['facts']['notices'];
     }
 );
@@ -275,19 +275,25 @@ export function parseDetail(
     .filter(Boolean);
   const relocationLines = opening.filter((line) => /^!!\s*Verlegt ins BiNuu\s*!!$/i.test(line));
   const state = [...new Set([...card.flags, ...flags(content)])];
-  if (state.includes('VERLEGT') && relocationLines.length !== 1)
-    fail('unresolved-published-relocation');
   if (state.includes('VERSCHOBEN')) fail('unsupported-event-change-flag');
   const relocated = relocationLines.length === 1;
+  const unresolvedRelocations: string[] = [];
   for (const line of opening) {
     if (relocated && line === relocationLines[0]) continue;
     if (
-      /^(?:(?:Das|Dieses)\s+(?:Konzert|Event)|(?:Die|Diese)\s+(?:Veranstaltung|Show))\s+(?:wird|wurde|ist)\b.{0,160}\b(?:verlegt|verschoben|abgesagt)\b/i.test(
+      /^(?:Hinweis:\s*)?(?:(?:Das|Dieses)\s+(?:Konzert|Event)|(?:Die|Diese)\s+(?:Veranstaltung|Show))\s+(?:wird|wurde|ist)\b.{0,160}\bverlegt\b/i.test(
         line,
       ) ||
-      /^(?:!!\s*)?(?:Verlegt|Verschoben|Moved|Relocated|Postponed|Cancelled)\s+(?:ins?|nach|to|auf|wegen|due)\b/i.test(
+      /^(?:!!\s*)?(?:Verlegt|Moved|Relocated)\s+(?:ins?|nach|to|auf|wegen|due)\b/i.test(line)
+    ) {
+      unresolvedRelocations.push(line);
+      continue;
+    }
+    if (
+      /^(?:(?:Das|Dieses)\s+(?:Konzert|Event)|(?:Die|Diese)\s+(?:Veranstaltung|Show))\s+(?:wird|wurde|ist)\b.{0,160}\b(?:verschoben|abgesagt)\b/i.test(
         line,
-      )
+      ) ||
+      /^(?:!!\s*)?(?:Verschoben|Postponed|Cancelled)\s+(?:ins?|nach|to|auf|wegen|due)\b/i.test(line)
     )
       fail('unsupported-occurrence-change-notice');
     const venue = /^(?:Ort|Location|Venue)\s*:\s*(.+)$/i.exec(line);
@@ -310,6 +316,9 @@ export function parseDetail(
       `Published schedule conflict: card/detail date ${date}; description schedule ${conflict}`,
     );
   if (relocated) notice('relocation', relocationLines[0]!);
+  if (state.includes('VERLEGT') && !relocated && !unresolvedRelocations.length)
+    unresolvedRelocations.push('VERLEGT');
+  for (const value of unresolvedRelocations) notice('relocation', value);
   const lifecycle = state.includes('ABGESAGT') ? 'cancelled' : 'unknown';
   if (lifecycle === 'cancelled') notice('cancellation', 'ABGESAGT');
   // The current dated performance remains current; tour-history prose gives no old occurrence identity/date.
@@ -345,10 +354,14 @@ export function parseDetail(
     date,
     time,
   };
-  if (!usableTitle || !date || !schedule)
+  if (unresolvedRelocations.length || !usableTitle || !date || !schedule)
     return {
       ...claim,
-      reason: usableTitle ? 'missing-date' : 'missing-title',
+      reason: unresolvedRelocations.length
+        ? 'unresolved-relocation'
+        : usableTitle
+          ? 'missing-date'
+          : 'missing-title',
       droppedNotices: notices,
     };
   const key = `native:badehaus-event:${native}`;
