@@ -65,6 +65,8 @@ export const TRANSITION_DECLARATIONS = `declare global {
   };
   type TransitionPage = {
     rows: RowFact[];
+    /** Capture locators for positively identified non-event blocks in the listing. */
+    nonEventLocators?: string[];
     links: { url: string; kind: TransitionKind; representation: 'html' | 'json' | null;
       reason: string | null }[];
     /** Canonical UTC start of the identity-verified detail, not the fetch time. */

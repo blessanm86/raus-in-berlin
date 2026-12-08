@@ -69,14 +69,37 @@ export function buildVenueObservation(
     throw Error('transition-row-invalid');
   const locator = text(row.locator);
   if (!locator) throw Error('transition-row-invalid');
+  const ref = { ...evidence, locator };
+  const url = (value: unknown) => {
+    const input = text(value);
+    if (!input || !URL.canParse(input, evidence.url)) return null;
+    const parsed = new URL(input, evidence.url);
+    return ['http:', 'https:'].includes(parsed.protocol) && !parsed.username && !parsed.password
+      ? parsed.href
+      : null;
+  };
+  const occurrenceUrl = url(row.occurrenceUrl);
+  const nativeId = text(row.nativeId);
+  const stableKey = nativeId === null ? occurrenceUrl : `native:${nativeId}`;
+  const known = stableKey === null ? undefined : previous.get(stableKey);
   const drop = (reason: RowDropReason) => {
     warnings.push(droppedRow(reason, evidence, index));
+    if (
+      known?.facts.schedule.show &&
+      (reason === 'missing-title' ||
+        (reason === 'missing-date' && recognizeNotice(text(row.noticeText) ?? '') !== 'relocation'))
+    ) {
+      warnings.push({
+        code: 'known-event-required-field-lost',
+        message: reason.replaceAll('-', ' '),
+        evidence: [ref],
+      });
+    }
     return null;
   };
   const title = text(row.title);
   if (!title) return drop('missing-title');
 
-  const ref = { ...evidence, locator };
   const rowWarnings: Diagnostic[] = [];
   const warn = (code: string, message: string) =>
     rowWarnings.push({ code, message, evidence: [ref] });
@@ -123,15 +146,6 @@ export function buildVenueObservation(
   )
     throw Error('transition-row-out-of-scope');
 
-  const url = (value: unknown) => {
-    const input = text(value);
-    if (!input || !URL.canParse(input, evidence.url)) return null;
-    const parsed = new URL(input, evidence.url);
-    return ['http:', 'https:'].includes(parsed.protocol) && !parsed.username && !parsed.password
-      ? parsed.href
-      : null;
-  };
-  const occurrenceUrl = url(row.occurrenceUrl);
   if (row.occurrenceUrl != null && !occurrenceUrl)
     warn('invalid-occurrence-url', 'Unparseable occurrence URL');
   const eventUrlMissing =

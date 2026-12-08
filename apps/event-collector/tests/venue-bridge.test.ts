@@ -101,7 +101,8 @@ async function setup() {
 const rowParser =
   'export function transition({state,context,response}) {' +
   'if ("previous" in context || "runId" in context || "captureHash" in response) throw Error("host metadata leaked");' +
-  'return {state,page:{rows:JSON.parse(response.body),links:[],termination:"source-end",emptyEvidence:false,' +
+  'const input=JSON.parse(response.body);' +
+  'return {state,page:{rows:Array.isArray(input)?input:input.rows,nonEventLocators:input.nonEventLocators,links:[],termination:"source-end",emptyEvidence:false,' +
   'hydrationMatched:true,scopeProven:true,locationIds:["location:synthetic"],evidenceLocator:"#programme"}};}';
 const rowBundle = VenueBundleResponseSchema.parse({
   ...syntheticBundle(),
@@ -109,13 +110,13 @@ const rowBundle = VenueBundleResponseSchema.parse({
   parser: { language: 'javascript-module', code: rowParser },
 });
 async function rowGraph(
-  rows: unknown[],
+  listing: unknown[] | { rows: unknown[]; nonEventLocators: unknown[] },
   previous: unknown = null,
   runId = 'run:rows',
   referenceTime = '2026-10-22T10:00:00.000Z',
 ) {
   const source = rowBundle.registry.sources[0]!;
-  const wire = response(home, rows);
+  const wire = response(home, listing);
   const input = ReplayInputSchema.parse({
     sourceId: source.id,
     runId,
@@ -250,7 +251,7 @@ it('warns about aggregate optional field loss even when no previous key matches'
   expect(next.diagnostics.map((d) => d.code)).toContain('field-regression-showTime');
 });
 
-it('accepts typing the same retained notice, but not silently removing it', async () => {
+it('accepts adding, typing and removing a status badge on the same dated occurrence', async () => {
   const row = {
     title: 'Cancelled performance',
     locator: '#show',
@@ -260,20 +261,88 @@ it('accepts typing the same retained notice, but not silently removing it', asyn
     eventUrl: '/show',
     show: { date: '2026-10-25', time: '20:15' },
   };
-  const previous = await rowGraph([row]);
-  previous.observations[0]!.facts.lifecycle = 'unknown';
-  previous.observations[0]!.facts.notices[0]!.kind = 'other';
-  const typed = await rowGraph([row], previous, 'run:typed');
+  const previous = await rowGraph([{ ...row, noticeText: null }]);
+  const added = await rowGraph([row], previous, 'run:added');
+  expect(added.status).toBe('success');
+  added.observations[0]!.facts.lifecycle = 'unknown';
+  added.observations[0]!.facts.notices[0]!.kind = 'other';
+  const typed = await rowGraph([row], added, 'run:typed');
   expect(typed.status).toBe('success');
   expect(typed.observations[0]?.facts.notices[0]).toMatchObject({
     kind: 'cancellation',
     text: 'Abgesagt',
   });
 
-  const lost = await rowGraph([{ ...row, noticeText: null }], previous, 'run:lost');
-  expect(lost.status).toBe('partial');
-  expect(lost.diagnostics.map((d) => d.code)).toContain('critical-field-loss-review');
+  const lost = await rowGraph([{ ...row, noticeText: null }], typed, 'run:lost');
+  expect(lost.status).toBe('success');
+  expect(lost.observations[0]?.id).toBe(previous.observations[0]?.id);
+  expect(lost.observations[0]?.facts).toEqual(previous.observations[0]?.facts);
+  expect(lost.diagnostics.map((d) => d.code)).toContain('optional-field-loss');
 });
+
+it('logs an undated announcement without treating it as inventory or a dropped row', async () => {
+  const listing = {
+    rows: [
+      {
+        title: 'Autumn concert',
+        locator: '#programme article',
+        show: { date: '2026-10-25', time: null },
+      },
+    ],
+    nonEventLocators: ['#january-teaser'],
+  };
+  const source = await rowGraph(listing);
+  expect(source.status).toBe('success');
+  expect(source.observations.map((row) => row.facts.title)).toEqual(['Autumn concert']);
+  expect(source.partitions[0]?.recordCount).toBe(1);
+  expect(source.diagnostics.map((d) => d.code)).not.toContainEqual(
+    expect.stringMatching(/^row-dropped-/),
+  );
+  expect(source.diagnostics).toContainEqual(
+    expect.objectContaining({
+      code: 'non-event-block-skipped',
+      evidence: [
+        expect.objectContaining({
+          locator: '#january-teaser',
+          url: home,
+          captureHash: digest(JSON.stringify(listing)),
+        }),
+      ],
+    }),
+  );
+  const noEvents = await rowGraph({ ...listing, rows: [] });
+  expect(noEvents.status).toBe('partial');
+  expect(noEvents.diagnostics.map((d) => d.code)).toContain('unexplained-empty');
+});
+
+it.each([
+  ['title', { title: '' }, 'known-event-required-field-lost'],
+  ['invalid date', { show: { date: '2026-02-30', time: null } }, 'known-event-required-field-lost'],
+  ['date replaced with a status notice', { show: null }, 'critical-field-loss-review'],
+] as const)(
+  'reviews loss of a known occurrence’s %s below the row-drop limit',
+  async (_field, change, code) => {
+    const rows = Array.from({ length: 5 }, (_, i) => ({
+      title: `Concert ${i}`,
+      locator: `#show-${i}`,
+      nativeId: `show-${i}`,
+      show: { date: '2026-10-25', time: null },
+    }));
+    const previous = await rowGraph(rows);
+    const result = await rowGraph(
+      [{ ...rows[0], ...change, noticeText: 'Postponed' }, ...rows.slice(1)],
+      previous,
+      'run:missing-fact',
+    );
+    expect(result.status).toBe('partial');
+    expect(result.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code,
+        evidence: [expect.objectContaining({ locator: '#show-0' })],
+      }),
+    );
+  },
+);
 
 it.each([
   [30, 1, 'accepted'],
