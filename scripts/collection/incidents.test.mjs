@@ -2136,7 +2136,13 @@ for (const names of [['new-a'], ['new-a', 'new-b']]) {
       oldRegistrySha256: sha256(stableJson(f.before)),
       newRegistrySha256: sha256(stableJson(f.target)),
     });
-    assert.deepEqual((await f.coldRead(await f.latest(), f.target)).registry, f.target);
+    const checkpoint = await f.latest();
+    const coldMaster = await f.coldRead(checkpoint, f.target);
+    assert.deepEqual(coldMaster.registry, f.target);
+    assert.equal(
+      checkpoint.manifest.files.find((file) => file.path === 'data/master.json').size,
+      Buffer.byteLength(JSON.stringify(coldMaster) + '\n'),
+    );
     f.beforeSource(null);
     const second = await f.run();
     assert.equal(second.checkpointSequence, 4);

@@ -366,6 +366,32 @@ describe('upcoming production retention', () => {
     expect(master.sourceOccurrences).toHaveLength(3);
     expect(runCounts.slice(20)).toEqual(Array(55).fill(15));
   });
+  it('keeps a fixed master size for unchanged daily collections once the recovery window is full', () => {
+    const programme = structuredClone(report);
+    programme.results[0]!.sources[0]!.observations[0]!.facts.schedule.show = dateOnly('2029-06-01');
+    let master: Master = { ...emptyEvents(), runs: [] };
+    const sizes: number[] = [];
+    for (let day = 0; day < 30; day++) {
+      const now = new Date(Date.UTC(2026, 10, 19 + day, 12)).toISOString();
+      const runId = `run:unchanged-${String(day).padStart(2, '0')}`;
+      const current = CollectionReportSchema.parse(
+        JSON.parse(
+          JSON.stringify(programme, (key, value: unknown) =>
+            key === 'runId' ? runId : key === 'startedAt' || key === 'finishedAt' ? now : value,
+          ),
+        ),
+      );
+      master = pruneMaster(proposeReconciliation({ master, report: current }).master, now).master;
+      sizes.push(Buffer.byteLength(JSON.stringify(master)));
+    }
+    expect(master.occurrences).toHaveLength(1);
+    expect(master.revisions).toHaveLength(0);
+    expect(master.runs.map((run) => run.runId)).toEqual([
+      'run:unchanged-00', // The original confirmation still anchors unchanged fallback fields.
+      ...Array.from({ length: 15 }, (_, i) => `run:unchanged-${i + 15}`),
+    ]);
+    expect(new Set(sizes.slice(20)).size).toBe(1);
+  });
   it('bounds a persistent far-future identity through real reconciliation, changing facts and new proof URLs every day', () => {
     let master = base();
     master.sourceOccurrences[0]!.facts.schedule.show = dateOnly('2029-06-01');
