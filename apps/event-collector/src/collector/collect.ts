@@ -24,7 +24,6 @@ import {
 import {
   MasterSchema,
   MasterUnknownMetadata,
-  masterFileJson,
   stableJson,
   summarizeRun,
   withMasterWriter,
@@ -199,6 +198,7 @@ export interface CollectResult {
     isolationReason?: GeneratedTransitionIsolationError['reason'];
   }[];
 }
+const digest = (value: unknown) => createHash('sha256').update(stableJson(value)).digest('hex');
 function initialMaster(registry: ProviderRegistry): Master {
   return MasterSchema.parse({
     schemaVersion: 1,
@@ -1140,8 +1140,7 @@ export async function collect(
           result.commitOutcome = 'unknown';
           try {
             const observed = await readMaster(services.paths.masterPath);
-            result.committed =
-              observed.hash === createHash('sha256').update(masterFileJson(master)).digest('hex');
+            result.committed = observed.hash === digest(master);
             result.commitOutcome = result.committed
               ? 'committed'
               : observed.hash === loaded.hash

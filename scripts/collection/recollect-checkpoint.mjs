@@ -1,11 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/report.js';
-import {
-  masterFileJson,
-  stableJson,
-  summarizeRun,
-} from '../../apps/event-collector/dist/storage/master.js';
+import { stableJson, summarizeRun } from '../../apps/event-collector/dist/storage/master.js';
 import { sha256, venueHealthPath } from '../checkpoints/store.mjs';
 import { berlinDate, reportPath } from './object-paths.mjs';
 
@@ -102,7 +98,15 @@ function sameMaster(before, after, prior, current) {
 }
 
 /** Prove a repeat against the saved master and its authenticated detailed report. */
-export async function provesRecollectNoChange({ root, base, before, after, current, local }) {
+export async function provesRecollectNoChange({
+  root,
+  base,
+  before,
+  after,
+  retainedMasterSha256,
+  current,
+  local,
+}) {
   const targets = new Set(current.results.map((row) => row.providerId));
   if (!targets.size || current.results.some((row) => row.disposition !== 'accepted')) return false;
   // Never step over a newer failed attempt or widen the previously proven scope.
@@ -115,7 +119,7 @@ export async function provesRecollectNoChange({ root, base, before, after, curre
   if (
     !oldFiles.has(oldReportPath) ||
     !newFiles.has(newReportPath) ||
-    sha256(Buffer.from(masterFileJson(after))) !== newFiles.get(masterPath)?.sha256
+    retainedMasterSha256 !== newFiles.get(masterPath)?.sha256
   )
     return false;
 

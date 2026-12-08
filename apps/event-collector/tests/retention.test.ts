@@ -3,13 +3,7 @@ import { CollectionReportSchema, EventTimeSchema } from '@raus-in-berlin/events'
 import { proposeReconciliation } from '../src/events/reconcile.js';
 import { emptyIdentityState } from '../src/events/identity.js';
 import { LifecycleStateSchema, emptyLifecycleState } from '../src/events/lifecycle-state.js';
-import {
-  MasterSchema,
-  masterFileJson,
-  stableJson,
-  summarizeRun,
-  type Master,
-} from '../src/storage/master.js';
+import { MasterSchema, stableJson, summarizeRun, type Master } from '../src/storage/master.js';
 import { berlinRetentionDate, isFinishedEvent, pruneMaster } from '../src/storage/retention.js';
 import { domain, report } from './fixtures/storage-domain.js';
 
@@ -388,7 +382,7 @@ describe('upcoming production retention', () => {
         ),
       );
       master = pruneMaster(proposeReconciliation({ master, report: current }).master, now).master;
-      sizes.push(Buffer.byteLength(masterFileJson(master)));
+      sizes.push(Buffer.byteLength(JSON.stringify(master)));
     }
     expect(master.occurrences).toHaveLength(1);
     expect(master.revisions).toHaveLength(0);

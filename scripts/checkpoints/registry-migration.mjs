@@ -4,7 +4,6 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import {
   MasterSchema,
-  masterFileJson,
   stableJson,
   withMasterWriter,
 } from '../../apps/event-collector/dist/storage/master.js';
@@ -211,7 +210,7 @@ export async function migrate({
   const path = join(root, 'data/master.json');
   const prior = await readFile(path);
   const proposal = proposedMaster(validateOld(prior), contract, target);
-  const plannedSha256 = sha256(masterFileJson(proposal));
+  const plannedSha256 = sha256(stableJson(proposal));
   const plan = await planMasterUpdate(path, proposal);
   if (
     plan.expectedHash !== contract.masterSha256 ||

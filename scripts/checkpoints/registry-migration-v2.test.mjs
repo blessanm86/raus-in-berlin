@@ -760,10 +760,7 @@ test('reviewed activation adds a second generated graph beside Monarch and refus
     venues: target.venues,
     locations: target.locations,
   };
-  assert.equal(
-    plan.result.masterSha256,
-    sha256(JSON.stringify(JSON.parse(stableJson(expected))) + '\n'),
-  );
+  assert.equal(plan.result.masterSha256, sha256(stableJson(expected)));
   assert.equal(
     latest.manifest.files.find((file) => file.path === masterPath).sha256,
     plan.result.masterSha256,
