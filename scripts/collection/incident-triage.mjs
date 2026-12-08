@@ -45,7 +45,8 @@ const parseFailure = (code) =>
     'transition-page-invalid',
     'transition-state-invalid',
   ].includes(code);
-export const rowDropCode = /^row-dropped-missing-(?:title|date|event-url)$/;
+export const rowDropCode =
+  /^row-dropped-(?:missing-(?:title|date|event-url)|unresolved-relocation)$/;
 export const triageLabels = [
   'baseline-review',
   'storage-or-publication',
