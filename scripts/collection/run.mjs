@@ -548,7 +548,15 @@ async function runCheckpointedCollection({
           createRoot: false,
         }),
     });
-    reportMasterSize('retained', retained.master, (await stat(masterPath)).size);
+    let retainedMasterSha256;
+    {
+      // The collector writer has closed. Change only the encoding of its validated
+      // master in hosted staging; checkpoint inventory still hashes the actual file.
+      const bytes = JSON.stringify(retained.master) + '\n';
+      await writeFile(masterPath, bytes, { mode: 0o600 });
+      retainedMasterSha256 = sha256(bytes);
+      reportMasterSize('retained', retained.master, Buffer.byteLength(bytes));
+    }
     result.retention = {
       removedEvents: retained.summary.removed.occurrenceIds.length,
       unknownDates: retained.summary.retainedUnknownOccurrenceIds.length,
@@ -578,6 +586,7 @@ async function runCheckpointedCollection({
               base,
               before: master,
               after: retained.master,
+              retainedMasterSha256,
               current: result.collection,
               local,
             })

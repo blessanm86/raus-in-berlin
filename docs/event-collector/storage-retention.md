@@ -44,6 +44,8 @@ BLE-444's reviewed cleanup verified 271.3 MiB remaining, down from 860.7 MiB. At
 
 Current authoritative state plus at most four prior checkpoints within 14 days provide recovery. V2 does not recursively retain every parent checkpoint. Local writer backup files are not copied into each operational manifest; the previous remote checkpoint already preserves that authority.
 
+Hosted collection writes compact JSON for the retained master in checkpoint staging. Existing indented masters remain readable. The checkpoint hashes the exact stored bytes; reports, retention windows and proof anchors keep their existing rules.
+
 ### Venue health history — BLE-342
 
 `data/venue-health.json` is an optional, private V2 checkpoint file, capped at 1 MiB decoded. Checkpoints without it start with an empty history, with no backfill. Each collection checkpoint appends one row per provider in the final report, including rejected and blocked providers; scoped runs do not add rows for unselected providers. The schema-version-1 run envelope is unchanged. BLE-364 keeps up to 16 rows per provider by checkpoint append order, not by timestamps. Empty run envelopes are removed, so a history spanning scoped retries can contain more than 16 run envelopes.
