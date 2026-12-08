@@ -1,0 +1,2182 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "runId": "run:wuehlmaeuse-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-02"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','FE27','JA27','DE26']; var selected_month = '';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/past-card/ticket/54301\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Vor dem Berliner Stichtag</b></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Mo. 07.12.2026</b><br /><br />23:45 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\"></p></div></a><a href=\"https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Jürgen von der Lippe</b><br /><br /><span>Jürgen von der Lippe liest: Sextextsextett - Comedy-Lesung</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Di. 08.12.2026</b><br /><br />20:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 36,10 €</p></div></a><a href=\"https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Simone Solga</b><br /><br /><span>Sie kennen mich</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Sa. 12.12.2026</b><br /><br />15:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 30,60 €</p></div></a></div></body></html>",
+          "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8"
+        },
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','FE27','JA27','DE26']; var selected_month = 'JA27';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Der Tod</b><br /><br /><span>Totes Neues</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Sa. 02.01.2027</b><br /><br />15:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 30,60 €</p></div></a></div></body></html>",
+          "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "adapterVersion": "die-wuehlmaeuse-programme-v1",
+      "runId": "run:wuehlmaeuse-training",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-02"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:die-wuehlmaeuse-programme",
+          "runId": "run:wuehlmaeuse-training",
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+          "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+          "locator": ".veranstaltungen-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2027-01-02"
+          },
+          "locationIds": [
+            "location:die-wuehlmaeuse"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-training",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+              "locator": ".veranstaltungen-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://wuehlmaeuse.de/veranstaltungen/",
+            "https://wuehlmaeuse.de/veranstaltungen/?month=JA27"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-training",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                  "locator": ".veranstaltungen-list card 2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-training",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                  "locator": ".veranstaltungen-list card 3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-training",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                  "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+                  "locator": ".veranstaltungen-list card 1",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a55f887b28be7618f101c41712ee6bc98be983b2ad8ab2101fd74ec6a59cd5a7",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54300",
+            "nativePerformanceId": "54300",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Simone Solga Sie kennen mich",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa. 12.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-training",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+              "locator": ".veranstaltungen-list card 3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6254e51bb0e828ed7b5bfa321984e0f98181a15133c25c77d11405d4b3d9c8d7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c5355c7575f758891d23d953514bff70e841fa4139a5d2641d40eed9347e33ce",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54362",
+            "nativePerformanceId": "54362",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jürgen von der Lippe Jürgen von der Lippe liest: Sextextsextett - Comedy-Lesung",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Di. 08.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-training",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+              "locator": ".veranstaltungen-list card 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1a0886a9a5bfdd06d80e41ce9f8d58c81cf0d87b85bc57422cd824f1cdc43ac7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:70a328f56fe7f9232c3786a0511319038cf31cc530bb7e55a0b02684b63cf27b",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54853",
+            "nativePerformanceId": "54853",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Der Tod Totes Neues",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-02",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-02T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa. 02.01.2027"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-training",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0e0a6f1f905d09c5e4335f0931a7b314c4eb34ded9bd45a7466a5d7febc610e1",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-training",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+              "locator": ".veranstaltungen-list card 2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-training",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+              "locator": ".veranstaltungen-list card 3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-training",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "runId": "run:wuehlmaeuse-held-out",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','OK28','JA27','DE26']; var selected_month = '';</script><div class=\"veranstaltungen-list\"><div class=\"d2m-spielfrei-tag\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Heute findet keine Vorstellung statt</b></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Do. 24.12.2026</b><br /><br /></p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\"></p></div></div><div class=\"elementor elementor-50463 elementor-location-archive\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b><a href=\"https://wuehlmaeuse.de/veranstaltung/weihnachtsgeschichte-dickens\">Eine Weihnachtsgeschichte nach Charles Dickens</a></b><br /><br /><a href=\"https://wuehlmaeuse.de/veranstaltung/weihnachtsgeschichte-dickens\"><span>Ein interaktives Theaterstück für die ganze Familie</span></a></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Fr. 25.12.2026</b><br /><br />11:00 Uhr</p></div><div class=\"elementor-element elementor-element-f0106b7\"><p class=\"elementor-heading-title\"><a href=\"https://drehbuehne-berlin.reservix.de/p/reservix/group/552544\">Tickets ausschließlich erhältlich bei</a></p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">drehbuehne-berlin.reservix.de</p></div></div><div class=\"elementor elementor-50463 elementor-location-archive\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b><a href=\"https://wuehlmaeuse.de/veranstaltung/weihnachtsgeschichte-dickens\">Eine Weihnachtsgeschichte nach Charles Dickens</a></b><br /><br /><a href=\"https://wuehlmaeuse.de/veranstaltung/weihnachtsgeschichte-dickens\"><span>Ein interaktives Theaterstück für die ganze Familie</span></a></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Sa. 26.12.2026</b><br /><br />11:00 Uhr</p></div><div class=\"elementor-element elementor-element-f0106b7\"><p class=\"elementor-heading-title\"><a href=\"https://drehbuehne-berlin.reservix.de/p/reservix/group/552544\">Tickets ausschließlich erhältlich bei</a></p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">drehbuehne-berlin.reservix.de</p></div></div><div class=\"elementor elementor-50463 elementor-location-archive\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Ankündigung ohne Buchungslink</b></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Mo. 28.12.2026</b><br /><br /></p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\"></p></div></div><div class=\"elementor elementor-50463 elementor-location-archive\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b><a href=\"mailto:info@example.invalid\">Hinweis mit ungültigem Veranstaltungslink</a></b></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Di. 29.12.2026</b><br /><br /></p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\"></p></div></div><a href=\"https://wuehlmaeuse.de/veranstaltung/appelt-silvester-maenner-abgesagt/ticket/56631\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Ingo Appelt - KANN LEIDER NICHT STATTFINDEN</b><br /><br /><span>MÄNNER NERVEN STARK - Silvester special - abgesagt</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Do. 31.12.2026</b><br /><br />20:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\"><i>Abgesagt</i></p></div></a><a href=\"https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54375\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Jürgen von der Lippe</b><br /><br /><span>Jürgen von der Lippe liest: Sextextsextett - Comedy-Lesung</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Fr. 11.12.2026</b><br /><br />20:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\"><i>Ausverkauft</i></p></div></a></div></body></html>",
+          "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67"
+        },
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','OK28','JA27','DE26']; var selected_month = 'JA27';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/jaschke_mensch/ticket/55334\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Marlene Jaschke</b><br /><br /><span>Hier bin ich Mensch - 40-jähriges Bühnenjubiläum</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Mi. 27.01.2027</b><br /><br />20:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 39,40 €</p></div></a></div></body></html>",
+          "captureHash": "dc3518dae422652a4af2394746404efda0db22767fa7064b418e69712f49c3cf"
+        },
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=OK28",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','OK28','JA27','DE26']; var selected_month = 'OK28';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/schlagzeugmafia-backstreet-noise/ticket/57526\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Die Schlagzeugmafia</b><br /><br /><span>Backstreet Noise</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>So. 08.10.2028</b><br /><br />19:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 34,40 €</p></div></a></div></body></html>",
+          "captureHash": "6500fdb98bed1cd32fd98ac51988549fa745cf0ef5f4fd0c409627ee7b346245"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "adapterVersion": "die-wuehlmaeuse-programme-v1",
+      "runId": "run:wuehlmaeuse-held-out",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:die-wuehlmaeuse-programme",
+          "runId": "run:wuehlmaeuse-held-out",
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=OK28",
+          "captureHash": "6500fdb98bed1cd32fd98ac51988549fa745cf0ef5f4fd0c409627ee7b346245",
+          "locator": ".veranstaltungen-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:die-wuehlmaeuse"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=OK28",
+              "captureHash": "6500fdb98bed1cd32fd98ac51988549fa745cf0ef5f4fd0c409627ee7b346245",
+              "locator": ".veranstaltungen-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://wuehlmaeuse.de/veranstaltungen/",
+            "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+            "https://wuehlmaeuse.de/veranstaltungen/?month=OK28"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 7,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": ".veranstaltungen-list card 2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": ".veranstaltungen-list card 3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": ".veranstaltungen-list card 4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": ".veranstaltungen-list card 4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-event-url",
+              "message": "missing event url",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": "row:4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": ".veranstaltungen-list card 6",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": ".veranstaltungen-list card 7",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                  "locator": ".veranstaltungen-list card 7",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                  "captureHash": "dc3518dae422652a4af2394746404efda0db22767fa7064b418e69712f49c3cf",
+                  "locator": ".veranstaltungen-list card 1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-held-out",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/?month=OK28",
+                  "captureHash": "6500fdb98bed1cd32fd98ac51988549fa745cf0ef5f4fd0c409627ee7b346245",
+                  "locator": ".veranstaltungen-list card 1",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:717f252058b889f903a6525e89994df9368583bafd2813010b06ee26a1e95372",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "fallback:dd1740e8b82a4fe50c6caefccab742af498750025d65147c91fcfebb0c21428e",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/weihnachtsgeschichte-dickens",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://drehbuehne-berlin.reservix.de/p/reservix/group/552544"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Eine Weihnachtsgeschichte nach Charles Dickens Ein interaktives Theaterstück für die ganze Familie",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-26",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-26T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "11:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa. 26.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "52e8fe8d7bb42bac14bfbe6240b874e7b7324957ab85b5c609467463a1e524fe",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d813e78429ba8a8dd87445f12510099ba8f2adbf90afa5d574d8d3724337ccb9",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "fallback:e3f888b4bbd66b3316d4ae409c632517f74d9f5a100221567573bd42077a9e1e",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/weihnachtsgeschichte-dickens",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://drehbuehne-berlin.reservix.de/p/reservix/group/552544"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Eine Weihnachtsgeschichte nach Charles Dickens Ein interaktives Theaterstück für die ganze Familie",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-25",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-25T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "11:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr. 25.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "56398349e4b9b8c8259e3cf9b32d240b99e9cb5420d198ccf572cd0022403622",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1df42c21811483f05730aa0c5cccd1701a8715dca447d47c259fc57cb32cfba0",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "fallback:e9c9440837450eab8bafea36d34752b0ebd02954f83a6aaa1e1b120b410bb639",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltungen/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ankündigung ohne Buchungslink",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-28",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo. 28.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 4",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f824c16ee4c2dcf987e812a8bb399515416c55cfb94dcfac7b628d9c4484c686",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:ca4ab37153dbb749ef10c77e61eef0f6841f33fa8d5c568068d7f6d32bd2d3bd",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54375",
+            "nativePerformanceId": "54375",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54375",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jürgen von der Lippe Jürgen von der Lippe liest: Sextextsextett - Comedy-Lesung",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr. 11.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Ausverkauft",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:die-wuehlmaeuse-programme",
+                    "runId": "run:wuehlmaeuse-held-out",
+                    "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                    "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                    "locator": ".veranstaltungen-list card 7",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 7",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7624e7ca5af23ac5b2cadc1f70b4c3e2aaa3c379bd3f091b6e8474adbf1b399a",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:67297e6733d3b84651d71b3e4eb1badd397fb9b9616dba9754418b0bf0da6895",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:55334",
+            "nativePerformanceId": "55334",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/jaschke_mensch/ticket/55334",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/jaschke_mensch/ticket/55334"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Marlene Jaschke Hier bin ich Mensch - 40-jähriges Bühnenjubiläum",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-27",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-27T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi. 27.01.2027"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "dc3518dae422652a4af2394746404efda0db22767fa7064b418e69712f49c3cf",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "38c106f4a3cb83eb519c089b563d04f29c6fb609d2e74bd75b75264f084404bb",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:ef242ada6084aec4212c9292274af87623ad15e7fea981a8a0093c57011deee7",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:56631",
+            "nativePerformanceId": "56631",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/appelt-silvester-maenner-abgesagt/ticket/56631",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ingo Appelt - KANN LEIDER NICHT STATTFINDEN MÄNNER NERVEN STARK - Silvester special - abgesagt",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do. 31.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:die-wuehlmaeuse-programme",
+                    "runId": "run:wuehlmaeuse-held-out",
+                    "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                    "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+                    "locator": ".veranstaltungen-list card 6",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 6",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "54d937953d4fca2f59efc7465a105ff7586cfe3344c4220984a64d9f9bbe3def",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:aaad1640268b01f7b1b019ac86e9706c55c7ae3a0fa4323741ac65a50c6cf108",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:57526",
+            "nativePerformanceId": "57526",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/schlagzeugmafia-backstreet-noise/ticket/57526",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/schlagzeugmafia-backstreet-noise/ticket/57526"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Die Schlagzeugmafia Backstreet Noise",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2028-10-08",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-10-08T17:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So. 08.10.2028"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=OK28",
+              "captureHash": "6500fdb98bed1cd32fd98ac51988549fa745cf0ef5f4fd0c409627ee7b346245",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "03dd4956f0a2f39aff057e7e876a6c6e7101950c53af0f340022525fcf63181e",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-event-url",
+          "message": "missing event url",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": "row:4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 6",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 7",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "9572ea1169d7415c77b31499665ecf5f0c5c55520a92863dc4a2fca26f978c67",
+              "locator": ".veranstaltungen-list card 7",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "dc3518dae422652a4af2394746404efda0db22767fa7064b418e69712f49c3cf",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-held-out",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=OK28",
+              "captureHash": "6500fdb98bed1cd32fd98ac51988549fa745cf0ef5f4fd0c409627ee7b346245",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "runId": "run:wuehlmaeuse-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-02"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','FE27','JA27','DE26']; var selected_month = '';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Simone Solga</b><br /><br /><span>Sie kennen mich</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Sa. 12.12.2026</b><br /><br />15:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 30,60 €</p></div></a></div></body></html>",
+          "captureHash": "e0a215024fcdea5cbe6115398c858b567f4d110899f1db116cba652d2a9bc4db"
+        },
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','FE27','JA27','DE26']; var selected_month = '';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/pop-hitverdaechtig-jahresrueckblick/ticket/55139\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Dr. Pop</b><br /><br /><span>Hitverdächtig - Der Jahresrückblick</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Fr. 01.01.2027</b><br /><br />18:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\"><i>Ausverkauft</i></p></div></a></div></body></html>",
+          "captureHash": "1bbec7e7c6494b405b46952012165b8fab9dd94b6ce2383967acc9bd1bd93296"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "adapterVersion": "die-wuehlmaeuse-programme-v1",
+      "runId": "run:wuehlmaeuse-changed-layout",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-02"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2027-01-02"
+          },
+          "locationIds": [
+            "location:die-wuehlmaeuse"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://wuehlmaeuse.de/veranstaltungen/",
+            "https://wuehlmaeuse.de/veranstaltungen/?month=JA27"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "wuehlmaeuse-month-selection",
+              "message": "wuehlmaeuse-month-selection",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-changed-layout",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                  "captureHash": "1bbec7e7c6494b405b46952012165b8fab9dd94b6ce2383967acc9bd1bd93296",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-changed-layout",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "e0a215024fcdea5cbe6115398c858b567f4d110899f1db116cba652d2a9bc4db",
+                  "locator": ".veranstaltungen-list card 1",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a55f887b28be7618f101c41712ee6bc98be983b2ad8ab2101fd74ec6a59cd5a7",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54300",
+            "nativePerformanceId": "54300",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Simone Solga Sie kennen mich",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa. 12.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-changed-layout",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "e0a215024fcdea5cbe6115398c858b567f4d110899f1db116cba652d2a9bc4db",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6254e51bb0e828ed7b5bfa321984e0f98181a15133c25c77d11405d4b3d9c8d7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "wuehlmaeuse-month-selection",
+          "message": "wuehlmaeuse-month-selection",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-changed-layout",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "1bbec7e7c6494b405b46952012165b8fab9dd94b6ce2383967acc9bd1bd93296",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-changed-layout",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "e0a215024fcdea5cbe6115398c858b567f4d110899f1db116cba652d2a9bc4db",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "runId": "run:wuehlmaeuse-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-02"
+      },
+      "referenceTime": "2026-12-08T08:00:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:die-wuehlmaeuse-programme",
+        "adapterVersion": "die-wuehlmaeuse-programme-v1",
+        "runId": "run:wuehlmaeuse-training",
+        "startedAt": "2026-12-07T23:30:00.000Z",
+        "finishedAt": "2026-12-07T23:30:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-08",
+          "to": "2027-01-02"
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "runId": "run:wuehlmaeuse-training",
+            "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+            "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+            "locator": ".veranstaltungen-list",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-08",
+              "to": "2027-01-02"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:die-wuehlmaeuse-programme",
+                "runId": "run:wuehlmaeuse-training",
+                "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+                "locator": ".veranstaltungen-list",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://wuehlmaeuse.de/veranstaltungen/",
+              "https://wuehlmaeuse.de/veranstaltungen/?month=JA27"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 3,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": [
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:die-wuehlmaeuse-programme",
+                    "runId": "run:wuehlmaeuse-training",
+                    "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                    "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                    "locator": ".veranstaltungen-list card 2",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:die-wuehlmaeuse-programme",
+                    "runId": "run:wuehlmaeuse-training",
+                    "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                    "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                    "locator": ".veranstaltungen-list card 3",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:die-wuehlmaeuse-programme",
+                    "runId": "run:wuehlmaeuse-training",
+                    "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                    "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+                    "locator": ".veranstaltungen-list card 1",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:a55f887b28be7618f101c41712ee6bc98be983b2ad8ab2101fd74ec6a59cd5a7",
+            "identity": {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "occurrenceKey": "native:54300",
+              "nativePerformanceId": "54300",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Simone Solga Sie kennen mich",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-12",
+                  "localTime": "15:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-12T14:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "15:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Sa. 12.12.2026"
+              },
+              "locationIds": [
+                "location:die-wuehlmaeuse"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:die-wuehlmaeuse-programme",
+                "runId": "run:wuehlmaeuse-training",
+                "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                "locator": ".veranstaltungen-list card 3",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "6254e51bb0e828ed7b5bfa321984e0f98181a15133c25c77d11405d4b3d9c8d7",
+            "firstSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:wuehlmaeuse-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:c5355c7575f758891d23d953514bff70e841fa4139a5d2641d40eed9347e33ce",
+            "identity": {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "occurrenceKey": "native:54362",
+              "nativePerformanceId": "54362",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Jürgen von der Lippe Jürgen von der Lippe liest: Sextextsextett - Comedy-Lesung",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2026-12-08",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2026-12-08T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Di. 08.12.2026"
+              },
+              "locationIds": [
+                "location:die-wuehlmaeuse"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:die-wuehlmaeuse-programme",
+                "runId": "run:wuehlmaeuse-training",
+                "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                "locator": ".veranstaltungen-list card 2",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "1a0886a9a5bfdd06d80e41ce9f8d58c81cf0d87b85bc57422cd824f1cdc43ac7",
+            "firstSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:wuehlmaeuse-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:70a328f56fe7f9232c3786a0511319038cf31cc530bb7e55a0b02684b63cf27b",
+            "identity": {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "occurrenceKey": "native:54853",
+              "nativePerformanceId": "54853",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Der Tod Totes Neues",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-02",
+                  "localTime": "15:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-02T14:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "15:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Sa. 02.01.2027"
+              },
+              "locationIds": [
+                "location:die-wuehlmaeuse"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:die-wuehlmaeuse-programme",
+                "runId": "run:wuehlmaeuse-training",
+                "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+                "locator": ".veranstaltungen-list card 1",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "0e0a6f1f905d09c5e4335f0931a7b314c4eb34ded9bd45a7466a5d7febc610e1",
+            "firstSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:wuehlmaeuse-training"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:die-wuehlmaeuse-programme",
+                "runId": "run:wuehlmaeuse-training",
+                "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                "locator": ".veranstaltungen-list card 2",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:die-wuehlmaeuse-programme",
+                "runId": "run:wuehlmaeuse-training",
+                "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                "captureHash": "201f298fe7b7bcc31f0493bbb8cc8c41f71ececc8bf4ef724a82ba384e9f3bc8",
+                "locator": ".veranstaltungen-list card 3",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:die-wuehlmaeuse-programme",
+                "runId": "run:wuehlmaeuse-training",
+                "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+                "locator": ".veranstaltungen-list card 1",
+                "excerpt": null
+              }
+            ]
+          }
+        ]
+      },
+      "responses": [
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','FE27','JA27','DE26']; var selected_month = '';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Simone Solga</b><br /><br /><span>Sie kennen mich</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Sa. 12.12.2026</b><br /><br />15:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 30,60 €</p></div></a><a href=\"https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Jürgen von der Lippe</b><br /><br /><span>Jürgen von der Lippe liest: Sextextsextett - Comedy-Lesung</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Di. 08.12.2026</b><br /><br />20:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 36,10 €</p></div></a></div></body></html>",
+          "captureHash": "42a9b050ea408671666431abe06884eb76528526d98af98e35f94766686efad6"
+        },
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = ['','FE27','JA27','DE26']; var selected_month = 'JA27';</script><div class=\"veranstaltungen-list\"><a href=\"https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853\"><div class=\"elementor-element elementor-element-bfd4327\"><p class=\"elementor-heading-title\"><b>Der Tod</b><br /><br /><span>Totes Neues</span></p></div><div class=\"elementor-element elementor-element-e322513\"><p class=\"elementor-heading-title\"><b>Sa. 02.01.2027</b><br /><br />15:00 Uhr</p></div><div class=\"elementor-element elementor-element-466bc77\"><p class=\"elementor-heading-title\">Tickets ab 30,60 €</p></div></a></div></body></html>",
+          "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "adapterVersion": "die-wuehlmaeuse-programme-v1",
+      "runId": "run:wuehlmaeuse-previous-good",
+      "startedAt": "2026-12-08T08:00:00.000Z",
+      "finishedAt": "2026-12-08T08:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-02"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:die-wuehlmaeuse-programme",
+          "runId": "run:wuehlmaeuse-previous-good",
+          "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+          "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+          "locator": ".veranstaltungen-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2027-01-02"
+          },
+          "locationIds": [
+            "location:die-wuehlmaeuse"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-previous-good",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+              "locator": ".veranstaltungen-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://wuehlmaeuse.de/veranstaltungen/",
+            "https://wuehlmaeuse.de/veranstaltungen/?month=JA27"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-previous-good",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "42a9b050ea408671666431abe06884eb76528526d98af98e35f94766686efad6",
+                  "locator": ".veranstaltungen-list card 1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-previous-good",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/",
+                  "captureHash": "42a9b050ea408671666431abe06884eb76528526d98af98e35f94766686efad6",
+                  "locator": ".veranstaltungen-list card 2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:die-wuehlmaeuse-programme",
+                  "runId": "run:wuehlmaeuse-previous-good",
+                  "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+                  "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+                  "locator": ".veranstaltungen-list card 1",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a55f887b28be7618f101c41712ee6bc98be983b2ad8ab2101fd74ec6a59cd5a7",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54300",
+            "nativePerformanceId": "54300",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/simone-solga-sie-kennen-mich/ticket/54300"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Simone Solga Sie kennen mich",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa. 12.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-previous-good",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "42a9b050ea408671666431abe06884eb76528526d98af98e35f94766686efad6",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6254e51bb0e828ed7b5bfa321984e0f98181a15133c25c77d11405d4b3d9c8d7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T08:00:00.000Z",
+          "lastConfirmedAt": "2026-12-08T08:00:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c5355c7575f758891d23d953514bff70e841fa4139a5d2641d40eed9347e33ce",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54362",
+            "nativePerformanceId": "54362",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/juergen-von-der-lippe-sextextsextett/ticket/54362"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Jürgen von der Lippe Jürgen von der Lippe liest: Sextextsextett - Comedy-Lesung",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Di. 08.12.2026"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-previous-good",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "42a9b050ea408671666431abe06884eb76528526d98af98e35f94766686efad6",
+              "locator": ".veranstaltungen-list card 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1a0886a9a5bfdd06d80e41ce9f8d58c81cf0d87b85bc57422cd824f1cdc43ac7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T08:00:00.000Z",
+          "lastConfirmedAt": "2026-12-08T08:00:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:70a328f56fe7f9232c3786a0511319038cf31cc530bb7e55a0b02684b63cf27b",
+          "identity": {
+            "sourceId": "source:die-wuehlmaeuse-programme",
+            "occurrenceKey": "native:54853",
+            "nativePerformanceId": "54853",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://wuehlmaeuse.de/veranstaltung/tod-totes-neues/ticket/54853"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Der Tod Totes Neues",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-02",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-02T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa. 02.01.2027"
+            },
+            "locationIds": [
+              "location:die-wuehlmaeuse"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-previous-good",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0e0a6f1f905d09c5e4335f0931a7b314c4eb34ded9bd45a7466a5d7febc610e1",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T08:00:00.000Z",
+          "lastConfirmedAt": "2026-12-08T08:00:00.000Z",
+          "lastConfirmedRunId": "run:wuehlmaeuse-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-previous-good",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "42a9b050ea408671666431abe06884eb76528526d98af98e35f94766686efad6",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-previous-good",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "42a9b050ea408671666431abe06884eb76528526d98af98e35f94766686efad6",
+              "locator": ".veranstaltungen-list card 2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-previous-good",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/?month=JA27",
+              "captureHash": "5853e8bf8db755dcb961c079a33d76a079ec03788151a3cd42a72f099521edef",
+              "locator": ".veranstaltungen-list card 1",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "explicit-empty",
+    "input": {
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "runId": "run:wuehlmaeuse-explicit-empty",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://wuehlmaeuse.de/veranstaltungen/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><script>var known_months = []; var selected_month = '';</script><h1>Leider konnten in diesem Monat keine Veranstaltungen gefunden werden.</h1><div class=\"veranstaltungen-list\"></div></body></html>",
+          "captureHash": "1c847ee7a75c9c92c748de495c2120aa3748a3d1b38e54c6352f9740d7c60705"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:die-wuehlmaeuse-programme",
+      "adapterVersion": "die-wuehlmaeuse-programme-v1",
+      "runId": "run:wuehlmaeuse-explicit-empty",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:die-wuehlmaeuse-programme",
+          "runId": "run:wuehlmaeuse-explicit-empty",
+          "url": "https://wuehlmaeuse.de/veranstaltungen/",
+          "captureHash": "1c847ee7a75c9c92c748de495c2120aa3748a3d1b38e54c6352f9740d7c60705",
+          "locator": ".veranstaltungen-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:die-wuehlmaeuse"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-explicit-empty",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "1c847ee7a75c9c92c748de495c2120aa3748a3d1b38e54c6352f9740d7c60705",
+              "locator": ".veranstaltungen-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://wuehlmaeuse.de/veranstaltungen/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:die-wuehlmaeuse-programme",
+              "runId": "run:wuehlmaeuse-explicit-empty",
+              "url": "https://wuehlmaeuse.de/veranstaltungen/",
+              "captureHash": "1c847ee7a75c9c92c748de495c2120aa3748a3d1b38e54c6352f9740d7c60705",
+              "locator": ".veranstaltungen-list",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  }
+]
