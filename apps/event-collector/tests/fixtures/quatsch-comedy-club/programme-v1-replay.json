@@ -1,0 +1,2430 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "runId": "run:quatsch-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"eventim_calendar_block\" data-city=\"Berlin\"><input id=\"eventim-book\"><ul id=\"eventim_events_ul\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 07.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=9001\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"><li>Einlass: 18.30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Dienstag 08.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><script>var eventim_ajax_object = {\"dates\":[\"2026-12-08\",\"2026-12-12\",\"2027-01-10\",\"2027-01-27\"]};</script></body></html>",
+          "captureHash": "bf28d7b0f0fe94e67b58d7bfac4f23e488a9d19b1d18fe453a23170804ff5a41",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Late Night Show</li><ul class=\"show-read-more\"><li>Einlass: 21:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Samstag 12.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>22:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2214\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Hot Shot Berlin</li><ul class=\"show-read-more\"><li>Einlass: 19:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 10.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Salim Samatou - Cancel Culture</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Mittwoch 27.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>18:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "adapterVersion": "quatsch-comedy-club-programme-v1",
+      "runId": "run:quatsch-training",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-training",
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "captureHash": "bf28d7b0f0fe94e67b58d7bfac4f23e488a9d19b1d18fe453a23170804ff5a41",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-training",
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-training",
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-training",
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:quatsch-comedy-club"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "bf28d7b0f0fe94e67b58d7bfac4f23e488a9d19b1d18fe453a23170804ff5a41",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+            "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+            "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+            "https://quatsch-comedy-club.de/berlin/gastspiele/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:2638259d1387dc6e725d0399ece928e9f6c78fd78b17d4adbd1c89f023ffa758",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:eventim:21659392",
+            "nativePerformanceId": "eventim:21659392",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Salim Samatou - Cancel Culture",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-27",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-27T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mittwoch 27.01.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6098ad5d29e37d0af2cc286613f48135dd78855a993b75ee6745840c2450dcaf",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:54b2858d9f7f8ed728eea973bb82d58ac311c83644ef451c4f32f9dad0f0fd00",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2214",
+            "nativePerformanceId": "inhouse:2214",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2214",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2214"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Late Night Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-12",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 21:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Samstag 12.12.2026"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4f857e125840c79b4632fdb0c794d167af515a99a3a6e54365d758e51dc2b990",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f95a906ba91fd3f7e52433946c7d093151ec4508a0c748c5914d03a975959e4d",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2266",
+            "nativePerformanceId": "inhouse:2266",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Live Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T17:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 18.30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dienstag 08.12.2026"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "bf28d7b0f0fe94e67b58d7bfac4f23e488a9d19b1d18fe453a23170804ff5a41",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "65de2e29121f74f56466cbf4658ffbc2090b799670da8367b8b2b324db9acee7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5d463530d1bac10c0e9ae174392d069c4642f0dc91c77b2112bcff602a78f420",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2364",
+            "nativePerformanceId": "inhouse:2364",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Hot Shot Berlin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-01-10",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-10T18:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 19:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Sonntag 10.01.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-training",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0d489380845b41945a6e8d3dfd58ce75a958844440ba7873dc0d08f8a6a058b2",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "runId": "run:quatsch-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"eventim_calendar_block\" data-city=\"Berlin\"><input id=\"eventim-book\"><ul id=\"eventim_events_ul\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 07.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=9001\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"><li>Einlass: 17:00 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 28.03.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>17:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2363\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul><ul class=\"event\" id=\"event_1\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"><li>Einlass: 18:00 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Samstag 27.03.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>19:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2361\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><script>var eventim_ajax_object = {\"dates\":[\"2027-03-27\",\"2027-03-07\",\"2027-09-20\",\"2027-03-28\"]};</script></body></html>",
+          "captureHash": "de2810f2a4d4e46ef13e1e1a988df85d6fba63b830d9008d6532a40b53166c9e",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Late Night Show</li><ul class=\"show-read-more\"><li>Einlass: 21:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Samstag 27.03.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>22:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2378\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "4009d7b6eb698b72419559804ff7df79920dcbac23fa93df52994cf6baa84140",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Hot Shot Berlin</li><ul class=\"show-read-more\"><li>Einlass: 19:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 07.03.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2366\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "99264c860b7008b4fe0c24f6af2b27dd8c10a7971f8b32d2a44011b5d57b0c4c",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">UNIKAT Concert Comedy Night mit Sarah Barelly &amp; Jordan Smart</li><ul class=\"show-read-more\"><li>Einlass: 18:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 20.09.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>19:30</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://www.eventim-light.com/de/a/64d2c30223ae6b07d223008a/e/6afa63be2fdc705fa7370fdc\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "8d0b52ce797f3a15fde6c66cac600d0f3b9efa2e52a29cb43877e375d8d1a734",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "adapterVersion": "quatsch-comedy-club-programme-v1",
+      "runId": "run:quatsch-held-out",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-held-out",
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "captureHash": "de2810f2a4d4e46ef13e1e1a988df85d6fba63b830d9008d6532a40b53166c9e",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-held-out",
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "captureHash": "4009d7b6eb698b72419559804ff7df79920dcbac23fa93df52994cf6baa84140",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-held-out",
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "captureHash": "99264c860b7008b4fe0c24f6af2b27dd8c10a7971f8b32d2a44011b5d57b0c4c",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-held-out",
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "captureHash": "8d0b52ce797f3a15fde6c66cac600d0f3b9efa2e52a29cb43877e375d8d1a734",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:quatsch-comedy-club"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "de2810f2a4d4e46ef13e1e1a988df85d6fba63b830d9008d6532a40b53166c9e",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "4009d7b6eb698b72419559804ff7df79920dcbac23fa93df52994cf6baa84140",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "99264c860b7008b4fe0c24f6af2b27dd8c10a7971f8b32d2a44011b5d57b0c4c",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "8d0b52ce797f3a15fde6c66cac600d0f3b9efa2e52a29cb43877e375d8d1a734",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+            "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+            "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+            "https://quatsch-comedy-club.de/berlin/gastspiele/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 5,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:cf60a98e9f0c54347dff210a9aaf3d6e69c4df5552fe75ff410b7837742d6dea",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2361",
+            "nativePerformanceId": "inhouse:2361",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2361",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2361"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Live Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-27",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-27T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-27",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-27T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Samstag 27.03.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "de2810f2a4d4e46ef13e1e1a988df85d6fba63b830d9008d6532a40b53166c9e",
+              "locator": "#event_1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2fc90c6edfe3f59f72d899cd6dd06e6c6ba41e1ab0e25e1bbf1c68ae474fa53d",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:98cb60f2f6f390ec2cde9518269a11b6f26667cfe541c34efcd254511258b720",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2363",
+            "nativePerformanceId": "inhouse:2363",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2363",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2363"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Live Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-28",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-28T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "17:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-28",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-28T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "Einlass: 17:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Sonntag 28.03.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "de2810f2a4d4e46ef13e1e1a988df85d6fba63b830d9008d6532a40b53166c9e",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ccb01cffd93ed9f8db2a3dc4aa9f49d4ad0d08de4feb2bd998e13a9fea0f21a3",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b4bd738aa5404cf38d6c914866c29a49bbaff67e1e37c3aed498565bd15e2df1",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2366",
+            "nativePerformanceId": "inhouse:2366",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2366",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2366"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Hot Shot Berlin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-07",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-07",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-07T18:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 19:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Sonntag 07.03.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "99264c860b7008b4fe0c24f6af2b27dd8c10a7971f8b32d2a44011b5d57b0c4c",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6b93f38796efc7c50f170c796892ac0da3f19cb99a945a953d1b021831e9051a",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:df1c6cbbd14594194a9a88551397ec0e5f29957df32a6dd92de7d94071b46d18",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2378",
+            "nativePerformanceId": "inhouse:2378",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2378",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2378"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Late Night Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-27",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-27T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-27",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-27T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 21:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Samstag 27.03.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "4009d7b6eb698b72419559804ff7df79920dcbac23fa93df52994cf6baa84140",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2df297c5e11f50451e13b284c4ba541d34020b0ebbeab2cd09b338941692293f",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:064223c45d71c0cdf93fd8d32e17bed570a8bc79f98daf6c788bb99b4bf428b0",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:light:6afa63be2fdc705fa7370fdc",
+            "nativePerformanceId": "light:6afa63be2fdc705fa7370fdc",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventim-light.com/de/a/64d2c30223ae6b07d223008a/e/6afa63be2fdc705fa7370fdc",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim-light.com/de/a/64d2c30223ae6b07d223008a/e/6afa63be2fdc705fa7370fdc"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "UNIKAT Concert Comedy Night mit Sarah Barelly & Jordan Smart",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-09-20",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-09-20T17:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": "19:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-09-20",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-09-20T16:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": "Einlass: 18:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Montag 20.09.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-held-out",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "8d0b52ce797f3a15fde6c66cac600d0f3b9efa2e52a29cb43877e375d8d1a734",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c0dda17d1780d979c7cae40a0ee0ccf106a01b2bdfd9702d1a8dfcc97e267d3d",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "runId": "run:quatsch-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-27"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"eventim_calendar_block\" data-city=\"Berlin\"><input id=\"eventim-book\"><ul id=\"eventim_events_ul\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 07.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=9001\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 07.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=9001\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul><ul class=\"event\" id=\"event_1\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"><li>Einlass: 18.30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 08.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul><ul class=\"event\" id=\"event_2\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Offener Abend – ausverkauft</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Dienstag 08.12.2026</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"></ul></ul></ul></ul></div><script>var eventim_ajax_object = {\"dates\":[\"2026-12-07\",\"2026-12-08\",\"2026-12-19\",\"2027-01-10\",\"2027-01-27\",\"2027-09-20\"]};</script></body></html>",
+          "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Late Night Show</li><ul class=\"show-read-more\"><li>Einlass: 21:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Samstag 19.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>22:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2215\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Hot Shot Berlin</li><ul class=\"show-read-more\"><li>Einlass: 19:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 10.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Salim Samatou - Cancel Culture</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Mittwoch 27.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>18:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul><ul class=\"event\" id=\"event_1\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">UNIKAT Concert Comedy Night mit Sarah Barelly &amp; Jordan Smart</li><ul class=\"show-read-more\"><li>Einlass: 18:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 20.09.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>19:30</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://www.eventim-light.com/de/a/64d2c30223ae6b07d223008a/e/6afa63be2fdc705fa7370fdc\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "2d8d42542627d8430566f7bfc633606ff95c68167e25c041ca0a9933ffc2ceed",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "adapterVersion": "quatsch-comedy-club-programme-v1",
+      "runId": "run:quatsch-changed-layout",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-27"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-changed-layout",
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-changed-layout",
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-changed-layout",
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-changed-layout",
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "captureHash": "2d8d42542627d8430566f7bfc633606ff95c68167e25c041ca0a9933ffc2ceed",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2027-01-27"
+          },
+          "locationIds": [
+            "location:quatsch-comedy-club"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "2d8d42542627d8430566f7bfc633606ff95c68167e25c041ca0a9933ffc2ceed",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+            "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+            "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+            "https://quatsch-comedy-club.de/berlin/gastspiele/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:quatsch-comedy-club-programme",
+                  "runId": "run:quatsch-changed-layout",
+                  "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+                  "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+                  "locator": "row:1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:quatsch-comedy-club-programme",
+                  "runId": "run:quatsch-changed-layout",
+                  "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+                  "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+                  "locator": "#event_2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:quatsch-comedy-club-programme",
+                  "runId": "run:quatsch-changed-layout",
+                  "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+                  "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+                  "locator": "#event_2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:acb0c88e8452a78ffb5ef29a711a389061e46d4b747bf3e6d7936f92c70082c9",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "fallback:e9b607bf2d9657cf3ad1db0eeb906dddc9ac8e0e117b8837019aec8100c783d4",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://quatsch-comedy-club.de/berlin/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Offener Abend – ausverkauft",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Dienstag 08.12.2026"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+              "locator": "#event_2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e1f57b6e78aeca0b247541b196e99989af9284c994ebd5f1aaba1125707059b8",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2638259d1387dc6e725d0399ece928e9f6c78fd78b17d4adbd1c89f023ffa758",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:eventim:21659392",
+            "nativePerformanceId": "eventim:21659392",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Salim Samatou - Cancel Culture",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-27",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-27T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mittwoch 27.01.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "2d8d42542627d8430566f7bfc633606ff95c68167e25c041ca0a9933ffc2ceed",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6098ad5d29e37d0af2cc286613f48135dd78855a993b75ee6745840c2450dcaf",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1f74422169b8bb3149e029f42dbeeec49e8d062035f721c95ce130c9b8e14c72",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2215",
+            "nativePerformanceId": "inhouse:2215",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2215",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2215"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Late Night Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-19",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 21:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Samstag 19.12.2026"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4d890b76be1ac2cee3a15f11e02ac69afcc4cbe99cd69305d4597c740b2f3b2e",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5d463530d1bac10c0e9ae174392d069c4642f0dc91c77b2112bcff602a78f420",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2364",
+            "nativePerformanceId": "inhouse:2364",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Hot Shot Berlin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-01-10",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-10T18:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 19:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Sonntag 10.01.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0d489380845b41945a6e8d3dfd58ce75a958844440ba7873dc0d08f8a6a058b2",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+              "locator": "row:1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+              "locator": "#event_2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-changed-layout",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "344f832008ff73caaffba4563adf27650ecc8bee024f8f10b4f36b0cce3d6f7a",
+              "locator": "#event_2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "runId": "run:quatsch-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"eventim_calendar_block\" data-city=\"Berlin\"><input id=\"eventim-book\"><ul id=\"eventim_events_ul\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 07.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=9001\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"><li>Einlass: 17:00 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 28.03.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>17:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2363\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><script>var eventim_ajax_object = {\"dates\":[\"2027-03-28\",\"2026-12-19\",\"2027-02-07\",\"2027-06-02\"]};</script></body></html>",
+          "captureHash": "0b1d7229d6f444c6422a09300dd92754f89513f9050067ea0125d740d703c4fc",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Late Night Show</li><ul class=\"show-read-more\"><li>Einlass: 21:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Samstag 19.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>22:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2215\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Hot Shot Berlin</li><ul class=\"show-read-more\"><li>Einlass: 19:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 07.02.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2365\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "b93e8933e0860f9f6d8ffca917f311939a2dd57326105d6cccd2b8e9cd7b10e7",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">DIE CLEMENTA – Avocado sucht Persönlichkeit</li><ul class=\"show-read-more\"><li>Einlass: 19:00 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Mittwoch 02.06.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://www.eventim.de/event/die-clementa-avocado-sucht-persoenlichkeit-quatsch-comedy-club-im-friedrichstadt-palast-22400392/?affiliate=LLS\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "781548e0b4d279f7e1e153a5522054574910070fee43ecf5c21ab886d4adf360",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "adapterVersion": "quatsch-comedy-club-programme-v1",
+      "runId": "run:quatsch-previous-good",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-previous-good",
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "captureHash": "0b1d7229d6f444c6422a09300dd92754f89513f9050067ea0125d740d703c4fc",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-previous-good",
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-previous-good",
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "captureHash": "b93e8933e0860f9f6d8ffca917f311939a2dd57326105d6cccd2b8e9cd7b10e7",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-previous-good",
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "captureHash": "781548e0b4d279f7e1e153a5522054574910070fee43ecf5c21ab886d4adf360",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:quatsch-comedy-club"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "0b1d7229d6f444c6422a09300dd92754f89513f9050067ea0125d740d703c4fc",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "b93e8933e0860f9f6d8ffca917f311939a2dd57326105d6cccd2b8e9cd7b10e7",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "781548e0b4d279f7e1e153a5522054574910070fee43ecf5c21ab886d4adf360",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+            "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+            "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+            "https://quatsch-comedy-club.de/berlin/gastspiele/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:eb4d846674800866d1b9657e35616163630a8e8982dc8b2b1318d900652480bf",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:eventim:22400392",
+            "nativePerformanceId": "eventim:22400392",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.eventim.de/event/die-clementa-avocado-sucht-persoenlichkeit-quatsch-comedy-club-im-friedrichstadt-palast-22400392/?affiliate=LLS",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventim.de/event/die-clementa-avocado-sucht-persoenlichkeit-quatsch-comedy-club-im-friedrichstadt-palast-22400392/?affiliate=LLS"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "DIE CLEMENTA – Avocado sucht Persönlichkeit",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-06-02",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-06-02T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-06-02",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-06-02T17:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "Einlass: 19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Mittwoch 02.06.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "781548e0b4d279f7e1e153a5522054574910070fee43ecf5c21ab886d4adf360",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8950fdc6864e9323add26cdfbe6d7e33fd427a3a973844a7a1c9a4d735235592",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:1f74422169b8bb3149e029f42dbeeec49e8d062035f721c95ce130c9b8e14c72",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2215",
+            "nativePerformanceId": "inhouse:2215",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2215",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2215"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Late Night Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-19",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 21:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Samstag 19.12.2026"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "d41effbcb49545d5088780b1880c4b5aad81591746a7c2157f6d8d9dac7ac4d7",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4d890b76be1ac2cee3a15f11e02ac69afcc4cbe99cd69305d4597c740b2f3b2e",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:98cb60f2f6f390ec2cde9518269a11b6f26667cfe541c34efcd254511258b720",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2363",
+            "nativePerformanceId": "inhouse:2363",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2363",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2363"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Live Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-28",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-28T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "17:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-03-28",
+                "localTime": "17:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-28T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "Einlass: 17:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Sonntag 28.03.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "0b1d7229d6f444c6422a09300dd92754f89513f9050067ea0125d740d703c4fc",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ccb01cffd93ed9f8db2a3dc4aa9f49d4ad0d08de4feb2bd998e13a9fea0f21a3",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0b3a1cb4371e06d00e29491f090fa6bba10c661d1c366fc79b8fa1dccdc3cf06",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2365",
+            "nativePerformanceId": "inhouse:2365",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2365",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2365"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Hot Shot Berlin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-07",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-02-07",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-07T18:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 19:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Sonntag 07.02.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-previous-good",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "b93e8933e0860f9f6d8ffca917f311939a2dd57326105d6cccd2b8e9cd7b10e7",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "08ba69736cc9700ae5c13bf15eae78a3be89841f469086bd4a6647aa9cf2bfcc",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "out-of-range",
+    "input": {
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "runId": "run:quatsch-out-of-range",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-02-01",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"eventim_calendar_block\" data-city=\"Berlin\"><input id=\"eventim-book\"><ul id=\"eventim_events_ul\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 07.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=9001\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"><li>Einlass: 18.30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Dienstag 08.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><script>var eventim_ajax_object = {\"dates\":[\"2026-12-08\",\"2026-12-12\",\"2027-01-10\",\"2027-01-27\"]};</script></body></html>",
+          "captureHash": "bf28d7b0f0fe94e67b58d7bfac4f23e488a9d19b1d18fe453a23170804ff5a41",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Late Night Show</li><ul class=\"show-read-more\"><li>Einlass: 21:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Samstag 12.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>22:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2214\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Hot Shot Berlin</li><ul class=\"show-read-more\"><li>Einlass: 19:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 10.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Salim Samatou - Cancel Culture</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Mittwoch 27.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>18:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "adapterVersion": "quatsch-comedy-club-programme-v1",
+      "runId": "run:quatsch-out-of-range",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-02-01",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-out-of-range",
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "captureHash": "bf28d7b0f0fe94e67b58d7bfac4f23e488a9d19b1d18fe453a23170804ff5a41",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-out-of-range",
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-out-of-range",
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        },
+        {
+          "sourceId": "source:quatsch-comedy-club-programme",
+          "runId": "run:quatsch-out-of-range",
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+          "locator": "#eventim_events_ul_list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-02-01",
+            "to": null
+          },
+          "locationIds": [
+            "location:quatsch-comedy-club"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-out-of-range",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "bf28d7b0f0fe94e67b58d7bfac4f23e488a9d19b1d18fe453a23170804ff5a41",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-out-of-range",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-out-of-range",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-out-of-range",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+            "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+            "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+            "https://quatsch-comedy-club.de/berlin/gastspiele/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-out-of-range",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "missing-advertised-date",
+    "input": {
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "runId": "run:quatsch-missing-advertised-date",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div id=\"eventim_calendar_block\" data-city=\"Berlin\"><input id=\"eventim-book\"><ul id=\"eventim_events_ul\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Montag 07.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=9001\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Live Show</li><ul class=\"show-read-more\"><li>Einlass: 18.30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Dienstag 08.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div><script>var eventim_ajax_object = {\"dates\":[\"2026-12-09\",\"2026-12-08\",\"2026-12-12\",\"2027-01-10\",\"2027-01-27\"]};</script></body></html>",
+          "captureHash": "da834473495c376e46b5693f15d69297ce0c540f87bca770ba9273652dbb72b0",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Club Berlin - Die Late Night Show</li><ul class=\"show-read-more\"><li>Einlass: 21:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Samstag 12.12.2026</li><li><i class=\" icon-qcctime\"><svg></svg></i>22:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2214\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Quatsch Comedy Hot Shot Berlin</li><ul class=\"show-read-more\"><li>Einlass: 19:30 Uhr</li></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Sonntag 10.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>20:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        },
+        {
+          "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "body": "<html><body><div class=\"eventim_calendar_list\" data-city=\"Berlin\" id=\"eventim_calendar_block_list\"><ul id=\"eventim_events_ul_list\"><ul class=\"event\" id=\"event_0\"><ul class=\"event_title\"><li class=\"wp-dark-mode-ignore title_name\">Salim Samatou - Cancel Culture</li><ul class=\"show-read-more\"></ul><ul class=\"eventim_show_details\"><li><i class=\" icon-qcccalendar\"><svg></svg></i>Mittwoch 27.01.2027</li><li><i class=\" icon-qcctime\"><svg></svg></i>18:00</li></ul></ul><ul class=\"event_title_tickets\"><ul class=\"eventim_show_details\"><li><i class=\" icon-qccmap\"></i>Quatsch Comedy Club Berlin</li><li class=\"event_buy_button\"><a href=\"https://www.eventim.de/event/salim-samatou-cancel-culture-quatsch-comedy-club-im-friedrichstadt-palast-21659392/\" class=\"eventim_button\">Tickets</a></li></ul></ul></ul></ul></div></body></html>",
+          "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+          "fetchedAt": "2026-12-07T23:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:quatsch-comedy-club-programme",
+      "adapterVersion": "quatsch-comedy-club-programme-v1",
+      "runId": "run:quatsch-missing-advertised-date",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:quatsch-comedy-club"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-missing-advertised-date",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "da834473495c376e46b5693f15d69297ce0c540f87bca770ba9273652dbb72b0",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-missing-advertised-date",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-missing-advertised-date",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+              "locator": "#eventim_events_ul_list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+            "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+            "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+            "https://quatsch-comedy-club.de/berlin/gastspiele/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "quatsch-programme-picker-mismatch",
+              "message": "quatsch-programme-picker-mismatch",
+              "evidence": [
+                {
+                  "sourceId": "source:quatsch-comedy-club-programme",
+                  "runId": "run:quatsch-missing-advertised-date",
+                  "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+                  "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:54b2858d9f7f8ed728eea973bb82d58ac311c83644ef451c4f32f9dad0f0fd00",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2214",
+            "nativePerformanceId": "inhouse:2214",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2214",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2214"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Late Night Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "22:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "22:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-12",
+                "localTime": "21:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T20:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 21:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Samstag 12.12.2026"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-missing-advertised-date",
+              "url": "https://quatsch-comedy-club.de/berlin/die-late-night-show/",
+              "captureHash": "5a6e612d2fc4b4f49675ad575a19254d06136c18a8f18dd140f2056b398e685d",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4f857e125840c79b4632fdb0c794d167af515a99a3a6e54365d758e51dc2b990",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-missing-advertised-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f95a906ba91fd3f7e52433946c7d093151ec4508a0c748c5914d03a975959e4d",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2266",
+            "nativePerformanceId": "inhouse:2266",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2266"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Club Berlin - Die Live Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-08",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T17:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 18.30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Dienstag 08.12.2026"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-missing-advertised-date",
+              "url": "https://quatsch-comedy-club.de/berlin/live-comedy-shows/",
+              "captureHash": "da834473495c376e46b5693f15d69297ce0c540f87bca770ba9273652dbb72b0",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "65de2e29121f74f56466cbf4658ffbc2090b799670da8367b8b2b324db9acee7",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-missing-advertised-date"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5d463530d1bac10c0e9ae174392d069c4642f0dc91c77b2112bcff602a78f420",
+          "identity": {
+            "sourceId": "source:quatsch-comedy-club-programme",
+            "occurrenceKey": "native:inhouse:2364",
+            "nativePerformanceId": "inhouse:2364",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://quatsch-comedy-club.eventim-inhouse.de/webshop/webticket/shop?event=2364"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Quatsch Comedy Hot Shot Berlin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-01-10",
+                "localTime": "19:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-10T18:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Einlass: 19:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Sonntag 10.01.2027"
+            },
+            "locationIds": [
+              "location:quatsch-comedy-club"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-missing-advertised-date",
+              "url": "https://quatsch-comedy-club.de/berlin/newcomer-hot-shot/",
+              "captureHash": "7a3f798efbc2d4b07a19408fbce8baacda432810dcf14f2ee532145569f8ff02",
+              "locator": "#event_0",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0d489380845b41945a6e8d3dfd58ce75a958844440ba7873dc0d08f8a6a058b2",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:quatsch-missing-advertised-date"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "quatsch-programme-picker-mismatch",
+          "message": "quatsch-programme-picker-mismatch",
+          "evidence": [
+            {
+              "sourceId": "source:quatsch-comedy-club-programme",
+              "runId": "run:quatsch-missing-advertised-date",
+              "url": "https://quatsch-comedy-club.de/berlin/gastspiele/",
+              "captureHash": "c267689882182ef3762a27491436133e8a056da9ef02cd5a8e2b662f633c4183",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
