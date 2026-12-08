@@ -11,6 +11,7 @@ import {
   type SourceOccurrence,
 } from '@raus-in-berlin/events';
 import { MasterSchema, type Master } from '../storage/master.js';
+import { venueDefaultEventTypes } from './venue-default-event-types.js';
 const unique = <T>(values: T[]) => [...new Map(values.map((v) => [JSON.stringify(v), v])).values()];
 const safeUrl = (value: string) => PublicUrlSchema.safeParse(value).success;
 const evidence = (refs: Pick<EvidenceRef, 'sourceId' | 'url'>[]) =>
@@ -122,6 +123,12 @@ export function exportPublicSnapshot(
   const scoped = [...new Set(configured.map((id) => LocationIdSchema.parse(id)))].sort();
   if (scoped.some((id) => !master.locations.some((l) => l.id === id)))
     throw new Error('Unknown snapshot location scope');
+  const defaultEventTypes = new Map(
+    master.locations.map(({ id, venueId }) => [
+      id,
+      venueId ? venueDefaultEventTypes[venueId] : undefined,
+    ]),
+  );
   const observations = new Map(master.sourceOccurrences.map((o) => [o.id, o]));
   const health = new Map(master.lifecycle.observations.map((o) => [o.observationId, o]));
   const reviewedPredecessors = new Map<string, Set<string>>();
@@ -177,6 +184,16 @@ export function exportPublicSnapshot(
     const classification = event.classification;
     const model = classification?.validationState === 'validated' ? classification.model : null;
     const classificationState = classification?.validationState ?? 'unclassified';
+    const eventTypes = [
+      ...new Set([
+        ...(classification?.ruleTags.eventTypes.map((t) => t.id) ?? []),
+        ...(model?.tags.eventTypes.map((t) => t.id) ?? []),
+      ]),
+    ].sort();
+    if (!eventTypes.length) {
+      const [first, ...rest] = event.facts.locationIds.map((id) => defaultEventTypes.get(id));
+      if (first && rest.every((type) => type === first)) eventTypes.push(first);
+    }
     const missingSince =
       sourceHealth
         .map((h) => h?.missingSince ?? null)
@@ -244,12 +261,7 @@ export function exportPublicSnapshot(
       },
       classification: {
         state: classificationState,
-        eventTypes: [
-          ...new Set([
-            ...(classification?.ruleTags.eventTypes.map((t) => t.id) ?? []),
-            ...(model?.tags.eventTypes.map((t) => t.id) ?? []),
-          ]),
-        ].sort(),
+        eventTypes,
         musicGenres: [
           ...new Set([
             ...(classification?.ruleTags.musicGenres.map((t) => t.id) ?? []),

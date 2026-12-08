@@ -1,0 +1,31 @@
+import type { EventType } from '@raus-in-berlin/events';
+
+// Public programme fallbacks by venue ID. Omit mixed programmes rather than guessing.
+export const venueDefaultEventTypes: Readonly<Partial<Record<string, EventType>>> = {
+  'venue:a-trane': 'concert',
+  'venue:b-flat': 'concert',
+  'venue:bar-jeder-vernunft': 'theatre_performance',
+  'venue:bi-nuu': 'concert',
+  'venue:bka-theater': 'theatre_performance',
+  'venue:buehnenrausch': 'theatre_performance',
+  'venue:columbiahalle': 'concert',
+  'venue:cosmic-comedy': 'comedy',
+  'venue:die-wuehlmaeuse': 'theatre_performance',
+  'venue:donau115': 'concert',
+  'venue:downstairs-comedy-club': 'comedy',
+  'venue:hole44': 'concert',
+  'venue:huxleys-neue-welt': 'concert',
+  'venue:kantine-am-berghain': 'concert',
+  'venue:km28': 'concert',
+  'venue:kunstfabrik-schlot': 'concert',
+  'venue:mad-monkey-room': 'comedy',
+  'venue:mehringhof-theater': 'theatre_performance',
+  'venue:orwohaus': 'concert',
+  'venue:pfefferberg-theater': 'theatre_performance',
+  'venue:punchline-berlin': 'comedy',
+  'venue:quatsch-comedy-club': 'comedy',
+  'venue:ratibor-theater': 'theatre_performance',
+  'venue:the-wall-comedy': 'comedy',
+  'venue:yorckschloesschen': 'concert',
+  'venue:zig-zag-jazz-club': 'concert',
+};

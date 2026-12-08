@@ -18,6 +18,8 @@ Audit the official programme, build the smallest collector that covers it, and d
 
 Run `pnpm venue:new <slug>` for a new generated provider. Complete the draft bundle, pure parser, acceptance plan, and independent replay expectations. Use `provider:<slug>` for a new provider and `source:<slug>-programme` for its single combined programme; preserve registered IDs on replacements. Keep occurrence identity, classification, reconciliation, and public filtering in their owning host layers. Use the compiler-owned transition declarations; do not run unreviewed candidate code directly on the host.
 
+Set a default event type for the venue ID in the [shared venue table](../../../apps/event-collector/src/snapshot/venue-default-event-types.ts) when one category describes its programme. Omit mixed programmes. The public snapshot uses the default only when the event has no category of its own; keep defaults out of generated bundles.
+
 Author the collector and its tests yourself; do not make paid model calls or invoke hosted Sonnet repair. Admission is enforced by `scripts/model-policy/check.mjs` and CI; follow the [install contract](../../../docs/event-collector/model-policy.md#one-pr-admission--ble-333) or [replacement contract](../../../docs/event-collector/model-policy.md#agent-authored-generated-replacements--ble-428) when preparing the package.
 
 ## Accept and ship
