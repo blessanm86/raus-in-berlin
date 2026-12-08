@@ -1,0 +1,1131 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "runId": "run:bar-jeder-vernunft-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T04:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2027-02-10&quot;]\"></div><div class=\"events partial-render\" data-render-partial-url=\"/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5\"><div class=\"calendar-event-list\"><div class=events-list><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4588&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-08\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow\",\"startDate\":\"2026-12-08T20:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\"}</script></div></div><div class=ajax-list-navigation><a href=\"\">Weitere anzeigen</a></div></div></div>",
+          "captureHash": "5329385adcb7df904070e45569a697196a3042e2cad958c1d0c13ec8c3147e42",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        },
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2027-02-10&quot;]\"></div><div class=\"ajax-list\" data-next-page=\"3\"><div class=events-list><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/lennart-schilgen-na-gut.html\">Info</a><button>VVK-Benachrichtigung</button></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2027-02-10\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"Lennart Schilgen - Na gut!\",\"startDate\":\"2027-02-10T20:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/lennart-schilgen-na-gut.html\"}</script></div></div></div>",
+          "captureHash": "9002fcf849f2059fb608afc4da19a58bd7eae297c854275294047ed03b40574f",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        },
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2027-02-10&quot;]\"></div><div class=\"ajax-list\" data-next-page=\"4\"></div></div>",
+          "captureHash": "4055cdbf4c59fa4877e75e8c59931a869588dac5c037008a26c517db5f430c70",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "adapterVersion": "bar-jeder-vernunft-programme-v1",
+      "runId": "run:bar-jeder-vernunft-training",
+      "startedAt": "2026-12-08T04:30:00.000Z",
+      "finishedAt": "2026-12-08T04:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bar-jeder-vernunft-programme",
+          "runId": "run:bar-jeder-vernunft-training",
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3",
+          "captureHash": "4055cdbf4c59fa4877e75e8c59931a869588dac5c037008a26c517db5f430c70",
+          "locator": "#calendar-date-picker-calendar; .ajax-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:bar-jeder-vernunft"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-training",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3",
+              "captureHash": "4055cdbf4c59fa4877e75e8c59931a869588dac5c037008a26c517db5f430c70",
+              "locator": "#calendar-date-picker-calendar; .ajax-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:883cdd8fab6904e044819c65249fc814dff55f33f26615a486d185018b0a42fd",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "native:lennart-schilgen-na-gut:2027-02-10T20:00",
+            "nativePerformanceId": "lennart-schilgen-na-gut:2027-02-10T20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/lennart-schilgen-na-gut.html",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Lennart Schilgen - Na gut!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-10T20:00:00+0100"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-training",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+              "captureHash": "9002fcf849f2059fb608afc4da19a58bd7eae297c854275294047ed03b40574f",
+              "locator": ".ajax-list .card-type-calendar[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c1834238c9c8f2c2ec20b72faa3ffd8a9c39a8baa583edcd0ab34c1a25f23372",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4915ce408f825a90ed1614ac13a209f102b4168e74860de40ae9c07962305121",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "native:unverschaemt-charmant-burlesque-variete-musikshow:2026-12-08T20:00",
+            "nativePerformanceId": "unverschaemt-charmant-burlesque-variete-musikshow:2026-12-08T20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4588&language=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-08T20:00:00+0100"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-training",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "5329385adcb7df904070e45569a697196a3042e2cad958c1d0c13ec8c3147e42",
+              "locator": ".calendar-event-list .card-type-calendar[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "413c982ee9f4745f612ac90e6c8cbd4c45b582d307ab2cdb2efaf18aef0b6ba3",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "runId": "run:bar-jeder-vernunft-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2027-09-19"
+      },
+      "referenceTime": "2026-12-08T04:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2026-12-09&quot;,&quot;2027-09-19&quot;]\"></div><div class=\"events partial-render\" data-render-partial-url=\"/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5\"><div class=\"calendar-event-list\"><div class=events-list><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4588&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-08\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow\",\"startDate\":\"2026-12-08T20:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\"}</script><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4589&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-09\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow\",\"startDate\":\"2026-12-09T20:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\"}</script></div></div><div class=ajax-list-navigation><a href=\"\">Weitere anzeigen</a></div></div></div>",
+          "captureHash": "14d64a4f2debe344452b22a108d3cc5a98c19b621dea0d34ad647021a5ca10df",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        },
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2026-12-09&quot;,&quot;2027-09-19&quot;]\"></div><div class=\"ajax-list\" data-next-page=\"3\"><div class=events-list><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/scott-matthew-anecdotes-and-antidotes.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4707&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2027-09-19\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"Scott Matthew - Anecdotes and Antidotes\",\"startDate\":\"2027-09-19T19:00:00+0200\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/scott-matthew-anecdotes-and-antidotes.html\"}</script></div></div></div>",
+          "captureHash": "c2b252b6bf3d4db51727c1eb07c64ca4ad9ef0f45bdf797ab03eb6c9c139440e",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        },
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2026-12-09&quot;,&quot;2027-09-19&quot;]\"></div><div class=\"ajax-list\" data-next-page=\"4\"></div></div>",
+          "captureHash": "923701038b0b383831d6ba3726b0ff6a000968dbad580709e89bd78254f0c1b0",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "adapterVersion": "bar-jeder-vernunft-programme-v1",
+      "runId": "run:bar-jeder-vernunft-held-out",
+      "startedAt": "2026-12-08T04:30:00.000Z",
+      "finishedAt": "2026-12-08T04:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2027-09-19"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bar-jeder-vernunft-programme",
+          "runId": "run:bar-jeder-vernunft-held-out",
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3",
+          "captureHash": "923701038b0b383831d6ba3726b0ff6a000968dbad580709e89bd78254f0c1b0",
+          "locator": "#calendar-date-picker-calendar; .ajax-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-09",
+            "to": "2027-09-19"
+          },
+          "locationIds": [
+            "location:bar-jeder-vernunft"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-held-out",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3",
+              "captureHash": "923701038b0b383831d6ba3726b0ff6a000968dbad580709e89bd78254f0c1b0",
+              "locator": "#calendar-date-picker-calendar; .ajax-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=3"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:9b344fc5dbda48f54f4ea693060e2325a2c11b69bca27aeca7532e4ce5286cf7",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "native:scott-matthew-anecdotes-and-antidotes:2027-09-19T19:00",
+            "nativePerformanceId": "scott-matthew-anecdotes-and-antidotes:2027-09-19T19:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/scott-matthew-anecdotes-and-antidotes.html",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4707&language=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Scott Matthew - Anecdotes and Antidotes",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-09-19",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-09-19T17:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-09-19T19:00:00+0200"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-held-out",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+              "captureHash": "c2b252b6bf3d4db51727c1eb07c64ca4ad9ef0f45bdf797ab03eb6c9c139440e",
+              "locator": ".ajax-list .card-type-calendar[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3675494a872657fffb1553a062b544b9276055e4e2f42ccaf9ee4def63cb61a1",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5e996fdcf8236c3584abc28647d6f2d5d737152646e9039ecc31cf0504a1da60",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "native:unverschaemt-charmant-burlesque-variete-musikshow:2026-12-09T20:00",
+            "nativePerformanceId": "unverschaemt-charmant-burlesque-variete-musikshow:2026-12-09T20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4589&language=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09T20:00:00+0100"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-held-out",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "14d64a4f2debe344452b22a108d3cc5a98c19b621dea0d34ad647021a5ca10df",
+              "locator": ".calendar-event-list .card-type-calendar[2]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "73dcc495a3731529e83b349f47fe228684082e2a06a3ceb86eb61f4aedccb990",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "runId": "run:bar-jeder-vernunft-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T04:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-09&quot;,&quot;2026-12-13&quot;]\"></div><div class=\"events partial-render\" data-render-partial-url=\"/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5\"><div class=\"calendar-event-list\"><div class=events-list><div class=\"card-type-calendar bg-white card\"><div class=event-body><span class=\"text-bg-light badge\">Abgesagt</span><div class=event-links><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4589&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-09\",\"name\":\"UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow\",\"startDate\":\"2026-12-09T20:00:00+0100\"}</script><div class=\"card-type-calendar bg-white card\"><div class=event-body><span class=\"text-bg-light badge\">Ausverkauft ggf. Restkarten</span><div class=event-links><a href=\"/de/programm/programmuebersicht/katharine-mehrling-katharine-au-bar.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4601&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-13\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"Katharine Mehrling - Katharine au Bar\",\"startDate\":\"2026-12-13T19:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/katharine-mehrling-katharine-au-bar.html\"}</script></div></div></div></div>",
+          "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "adapterVersion": "bar-jeder-vernunft-programme-v1",
+      "runId": "run:bar-jeder-vernunft-changed-layout",
+      "startedAt": "2026-12-08T04:30:00.000Z",
+      "finishedAt": "2026-12-08T04:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bar-jeder-vernunft-programme",
+          "runId": "run:bar-jeder-vernunft-changed-layout",
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+          "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+          "locator": "#calendar-date-picker-calendar; .calendar-event-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:bar-jeder-vernunft"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-changed-layout",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+              "locator": "#calendar-date-picker-calendar; .calendar-event-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:bar-jeder-vernunft-programme",
+                  "runId": "run:bar-jeder-vernunft-changed-layout",
+                  "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+                  "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+                  "locator": ".calendar-event-list .card-type-calendar[1]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:bar-jeder-vernunft-programme",
+                  "runId": "run:bar-jeder-vernunft-changed-layout",
+                  "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+                  "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+                  "locator": ".calendar-event-list .card-type-calendar[1]",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:bar-jeder-vernunft-programme",
+                  "runId": "run:bar-jeder-vernunft-changed-layout",
+                  "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+                  "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+                  "locator": ".calendar-event-list .card-type-calendar[2]",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1d9ac797d66a4fb3d33e515657f744d96261cf18e6bdc5b64d9a60bdce9a3297",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "fallback:8167613452cd347bf7a599f81ca71f041d3e83e684f997fd61917202bdbe2370",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4589&language=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-09T20:00:00+0100"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "Abgesagt",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:bar-jeder-vernunft-programme",
+                    "runId": "run:bar-jeder-vernunft-changed-layout",
+                    "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+                    "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+                    "locator": ".calendar-event-list .card-type-calendar[1]",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-changed-layout",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+              "locator": ".calendar-event-list .card-type-calendar[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a0fac6a52f037b8401aee84fc626474d9de9c28f9e4d49cb02c86ef625942833",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:31db6c870eb1f22e37dfc8379f46ec51131340035b09f0d55cb016384c5ef633",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "native:katharine-mehrling-katharine-au-bar:2026-12-13T19:00",
+            "nativePerformanceId": "katharine-mehrling-katharine-au-bar:2026-12-13T19:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/katharine-mehrling-katharine-au-bar.html",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4601&language=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Katharine Mehrling - Katharine au Bar",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-13",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-13T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-13T19:00:00+0100"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Ausverkauft ggf. Restkarten",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:bar-jeder-vernunft-programme",
+                    "runId": "run:bar-jeder-vernunft-changed-layout",
+                    "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+                    "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+                    "locator": ".calendar-event-list .card-type-calendar[2]",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-changed-layout",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+              "locator": ".calendar-event-list .card-type-calendar[2]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ff351a306374b1b2c5f0838138e7d9c4a12256f04e613e515479aed87c08c91b",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-changed-layout",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+              "locator": ".calendar-event-list .card-type-calendar[1]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-changed-layout",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+              "locator": ".calendar-event-list .card-type-calendar[1]",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-changed-layout",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "f5f81e5cc1ab3cf29c878b2fd79d1057eb71bdb926435393d0e457bb312b06ca",
+              "locator": ".calendar-event-list .card-type-calendar[2]",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "runId": "run:bar-jeder-vernunft-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2026-12-08"
+      },
+      "referenceTime": "2026-12-08T04:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2026-12-09&quot;]\"></div><div class=\"events partial-render\" data-render-partial-url=\"/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5\"><div class=\"calendar-event-list\"><div class=events-list><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4589&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-09\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow\",\"startDate\":\"2026-12-09T20:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\"}</script><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4588&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-08\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow\",\"startDate\":\"2026-12-08T20:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\"}</script></div></div><div class=ajax-list-navigation><a href=\"\">Weitere anzeigen</a></div></div></div>",
+          "captureHash": "f76c59c97ef6c692a51628a6709a2245efd95f1116222a4fbb40e19c29f02af8",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        },
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2026-12-09&quot;]\"></div><div class=\"ajax-list\" data-next-page=\"3\"></div></div>",
+          "captureHash": "b60a187e13b66b1e66a38ae4f9c8564e65f4e9c77a020577d2058699e79b5c02",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "adapterVersion": "bar-jeder-vernunft-programme-v1",
+      "runId": "run:bar-jeder-vernunft-previous-good",
+      "startedAt": "2026-12-08T04:30:00.000Z",
+      "finishedAt": "2026-12-08T04:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2026-12-08"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:bar-jeder-vernunft-programme",
+          "runId": "run:bar-jeder-vernunft-previous-good",
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+          "captureHash": "b60a187e13b66b1e66a38ae4f9c8564e65f4e9c77a020577d2058699e79b5c02",
+          "locator": "#calendar-date-picker-calendar; .ajax-list",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2026-12-08"
+          },
+          "locationIds": [
+            "location:bar-jeder-vernunft"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-previous-good",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+              "captureHash": "b60a187e13b66b1e66a38ae4f9c8564e65f4e9c77a020577d2058699e79b5c02",
+              "locator": "#calendar-date-picker-calendar; .ajax-list",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:4915ce408f825a90ed1614ac13a209f102b4168e74860de40ae9c07962305121",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "native:unverschaemt-charmant-burlesque-variete-musikshow:2026-12-08T20:00",
+            "nativePerformanceId": "unverschaemt-charmant-burlesque-variete-musikshow:2026-12-08T20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4588&language=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-08T20:00:00+0100"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-previous-good",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "f76c59c97ef6c692a51628a6709a2245efd95f1116222a4fbb40e19c29f02af8",
+              "locator": ".calendar-event-list .card-type-calendar[2]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "413c982ee9f4745f612ac90e6c8cbd4c45b582d307ab2cdb2efaf18aef0b6ba3",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "missing-late-date",
+    "input": {
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "runId": "run:bar-jeder-vernunft-missing-late-date",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T04:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2027-09-19&quot;]\"></div><div class=\"events partial-render\" data-render-partial-url=\"/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5\"><div class=\"calendar-event-list\"><div class=events-list><div class=\"bg-white card card-type-calendar\"><div class=event-body><div class=event-links><a href=\"/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\">Info</a><a data-ticketing=1 href=\"https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4588&amp;language=de\">Tickets</a></div></div></div><script id=json-ld-data type=application/ld+json>{\"@type\":\"Event\",\"endDate\":\"2026-12-08\",\"location\":{\"name\":\"Bar jeder Vernunft\"},\"name\":\"UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow\",\"startDate\":\"2026-12-08T20:00:00+0100\",\"url\":\"https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html\"}</script></div></div><div class=ajax-list-navigation><a href=\"\">Weitere anzeigen</a></div></div></div>",
+          "captureHash": "3cafd944a3dbece4bfaa4c3197e51745a81d75d7025d8977884c5be8b99b1eb8",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        },
+        {
+          "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+          "body": "<div class=calendar-list><div id=calendar-date-picker-calendar data-active-dates=\"[&quot;2026-12-08&quot;,&quot;2027-09-19&quot;]\"></div><div class=\"ajax-list\" data-next-page=\"3\"></div></div>",
+          "captureHash": "7937a52ef2e9e8538f7d46b6104b83d843adadc73b4e05e0e0e5d64b053154c8",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-08T04:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:bar-jeder-vernunft-programme",
+      "adapterVersion": "bar-jeder-vernunft-programme-v1",
+      "runId": "run:bar-jeder-vernunft-missing-late-date",
+      "startedAt": "2026-12-08T04:30:00.000Z",
+      "finishedAt": "2026-12-08T04:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:bar-jeder-vernunft"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+            "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "bar-jeder-vernunft-missing-advertised-dates",
+              "message": "bar-jeder-vernunft-missing-advertised-dates",
+              "evidence": [
+                {
+                  "sourceId": "source:bar-jeder-vernunft-programme",
+                  "runId": "run:bar-jeder-vernunft-missing-late-date",
+                  "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+                  "captureHash": "7937a52ef2e9e8538f7d46b6104b83d843adadc73b4e05e0e0e5d64b053154c8",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:4915ce408f825a90ed1614ac13a209f102b4168e74860de40ae9c07962305121",
+          "identity": {
+            "sourceId": "source:bar-jeder-vernunft-programme",
+            "occurrenceKey": "native:unverschaemt-charmant-burlesque-variete-musikshow:2026-12-08T20:00",
+            "nativePerformanceId": "unverschaemt-charmant-burlesque-variete-musikshow:2026-12-08T20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.bar-jeder-vernunft.de/de/programm/programmuebersicht/unverschaemt-charmant-burlesque-variete-musikshow.html",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.bar-jeder-vernunft.de/webshop/webticket/shop?event=4588&language=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "UNVERSCHÄMT CHARMANT! - Eine Burlesque-Varieté-Musikshow",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-08T20:00:00+0100"
+            },
+            "locationIds": [
+              "location:bar-jeder-vernunft"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-missing-late-date",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html",
+              "captureHash": "3cafd944a3dbece4bfaa4c3197e51745a81d75d7025d8977884c5be8b99b1eb8",
+              "locator": ".calendar-event-list .card-type-calendar[1]",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "413c982ee9f4745f612ac90e6c8cbd4c45b582d307ab2cdb2efaf18aef0b6ba3",
+          "firstSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastSeenAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T04:30:00.000Z",
+          "lastConfirmedRunId": "run:bar-jeder-vernunft-missing-late-date"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "bar-jeder-vernunft-missing-advertised-dates",
+          "message": "bar-jeder-vernunft-missing-advertised-dates",
+          "evidence": [
+            {
+              "sourceId": "source:bar-jeder-vernunft-programme",
+              "runId": "run:bar-jeder-vernunft-missing-late-date",
+              "url": "https://www.bar-jeder-vernunft.de/de/programm/kalender.html?renderPartialKey=94d9cd5d017b02d02c39b659de02288edcbcc8f5&currentPage=2",
+              "captureHash": "7937a52ef2e9e8538f7d46b6104b83d843adadc73b4e05e0e0e5d64b053154c8",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]
