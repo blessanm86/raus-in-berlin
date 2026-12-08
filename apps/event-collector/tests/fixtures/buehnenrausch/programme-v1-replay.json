@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:buehnenrausch-programme",
+      "runId": "run:buehnenrausch-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T06:21:37.000Z",
+      "responses": [
+        {
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<html><body><script>\n  const events = [{\"event_id\":31258,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Inbal Lori‘s Masterclass: \\\"Acting for Improvisers\\\" - a showcase\",\"event_datetime\":\"2026-12-20 15:00:00\",\"event_datetime_end\":\"2026-12-20 17:00:00\",\"event_urlsafename\":\"inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26\"},{\"event_id\":27338,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"RAUSCHEN  Pause  LAUSCHEN  -  Die Weihnachtslesung\",\"event_datetime\":\"2026-12-20 19:00:00\",\"event_datetime_end\":\"2026-12-20 21:00:00\",\"event_urlsafename\":\"rauschen-pause-lauschen-die-weihnachtslesung-20-12-26\"}];\n</script>\n<ul class=\"list-group list-view\"><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26/\">Details</a></li></ul></body></html>",
+          "captureHash": "ed560dd783ab0204e6f80effdd7eef1d6494ae67da733eff8d1691a0fd1cab77",
+          "representation": "html"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:buehnenrausch-programme",
+      "adapterVersion": "buehnenrausch-programme-v1",
+      "runId": "run:buehnenrausch-training",
+      "startedAt": "2026-12-08T06:21:37.000Z",
+      "finishedAt": "2026-12-08T06:21:37.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:buehnenrausch-programme",
+          "runId": "run:buehnenrausch-training",
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "captureHash": "ed560dd783ab0204e6f80effdd7eef1d6494ae67da733eff8d1691a0fd1cab77",
+          "locator": "YesTicket calendar and programme lists",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:buehnenrausch"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "ed560dd783ab0204e6f80effdd7eef1d6494ae67da733eff8d1691a0fd1cab77",
+              "locator": "YesTicket calendar and programme lists",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yesticket.org/events/de/buehnenrausch/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0bd1674fb4eec9c9633ed0ac1b590fc613e531ab8ea18c87b4fbb2d5ffc579d1",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:27338",
+            "nativePerformanceId": "27338",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "RAUSCHEN Pause LAUSCHEN - Die Weihnachtslesung",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-20",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-20",
+                "localTime": "21:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "ed560dd783ab0204e6f80effdd7eef1d6494ae67da733eff8d1691a0fd1cab77",
+              "locator": "calendar event 27338",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "25d75003ad81cb00356f0a6fa0c5ae82dc24c8340b1a11952d85162a8d5d55fd",
+          "firstSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:80899230c5b32c9c6789c352835e55232d9801fdafc1a76ab4eb3a218c372472",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:31258",
+            "nativePerformanceId": "31258",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Inbal Lori‘s Masterclass: \"Acting for Improvisers\" - a showcase",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-20",
+                "localTime": "15:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-20",
+                "localTime": "17:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T16:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "ed560dd783ab0204e6f80effdd7eef1d6494ae67da733eff8d1691a0fd1cab77",
+              "locator": "calendar event 31258",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "34d668620bd062fed625f95468c7705301f44d0c6adc86fc3b54e95e445e581f",
+          "firstSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:buehnenrausch-programme",
+      "runId": "run:buehnenrausch-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-05-22",
+        "to": "2027-05-22"
+      },
+      "referenceTime": "2026-12-08T06:21:37.000Z",
+      "responses": [
+        {
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<html><body><script>\n  const events = [{\"event_id\":30917,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Technik-Workshop: Licht & Musik - Hand in Hand mit Andrés Atala-Quezada\",\"event_datetime\":\"2027-05-22 13:00:00\",\"event_datetime_end\":\"2027-05-22 17:00:00\",\"event_urlsafename\":\"technik-workshop-licht-musik-hand-in-hand-mit-andrs-at-22-05-27\"},{\"event_id\":30380,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Lunatics Impro: „Verdammte Axt - ein Schneeflöckchen“\",\"event_datetime\":\"2026-12-09 20:00:00\",\"event_datetime_end\":\"2026-12-09 22:00:00\",\"event_urlsafename\":\"lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26\"}];\n</script>\n<ul class=\"list-group list-view\"><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/technik-workshop-licht-musik-hand-in-hand-mit-andrs-at-22-05-27/\">Details</a></li></ul></body></html>",
+          "captureHash": "e7d77cda514f981bf522c19fa47e876a4aea4493eb48cf3c766dbfa0fd1222bb",
+          "representation": "html"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:buehnenrausch-programme",
+      "adapterVersion": "buehnenrausch-programme-v1",
+      "runId": "run:buehnenrausch-held-out",
+      "startedAt": "2026-12-08T06:21:37.000Z",
+      "finishedAt": "2026-12-08T06:21:37.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-05-22",
+        "to": "2027-05-22"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:buehnenrausch-programme",
+          "runId": "run:buehnenrausch-held-out",
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "captureHash": "e7d77cda514f981bf522c19fa47e876a4aea4493eb48cf3c766dbfa0fd1222bb",
+          "locator": "YesTicket calendar and programme lists",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-05-22",
+            "to": "2027-05-22"
+          },
+          "locationIds": [
+            "location:buehnenrausch"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-held-out",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "e7d77cda514f981bf522c19fa47e876a4aea4493eb48cf3c766dbfa0fd1222bb",
+              "locator": "YesTicket calendar and programme lists",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yesticket.org/events/de/buehnenrausch/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:c768d2d59d513489170236b8d0f6dc33c6d21b3a21a45ca36f40d1f4b098b644",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:30917",
+            "nativePerformanceId": "30917",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/technik-workshop-licht-musik-hand-in-hand-mit-andrs-at-22-05-27",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/technik-workshop-licht-musik-hand-in-hand-mit-andrs-at-22-05-27"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Technik-Workshop: Licht & Musik - Hand in Hand mit Andrés Atala-Quezada",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-22",
+                "localTime": "13:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-22T11:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-05-22",
+                "localTime": "17:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-22T15:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-held-out",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "e7d77cda514f981bf522c19fa47e876a4aea4493eb48cf3c766dbfa0fd1222bb",
+              "locator": "calendar event 30917",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "7e20877e14ba2f66fa32fdb85c60575041c5485cb591ba758e9b041315cb6dd3",
+          "firstSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:buehnenrausch-programme",
+      "runId": "run:buehnenrausch-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-14"
+      },
+      "referenceTime": "2026-12-08T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<html><body><script>\n  const events = [{\"event_id\":89134,\"event_organizer_id\":466,\"location_city\":\"Berlin\",\"event_name\":\"Vor dem Berliner Tageswechsel\",\"event_datetime\":\"2026-12-08\"},{\"event_id\":89131,\"event_organizer_id\":466,\"location_city\":\"Berlin\",\"event_name\":\"Offene Improprobe\",\"event_datetime\":\"2027-01-14\"},{\"event_id\":89133,\"event_organizer_id\":466,\"location_city\":\"Berlin\",\"event_name\":\"Event mit fehlerhaftem Link\",\"event_datetime\":\"2027-01-14\",\"event_urlsafename\":\"http://example.invalid/\"},{\"event_id\":89132,\"event_organizer_id\":466,\"location_city\":\"Hamburg\",\"event_name\":\"Gastspiel in Hamburg\",\"event_datetime\":\"2027-01-14\",\"event_urlsafename\":\"hamburg-gastspiel\"},{\"event_id\":30917,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Technik-Workshop: Licht & Musik - Hand in Hand mit Andrés Atala-Quezada\",\"event_datetime\":\"2027-05-22 13:00:00\",\"event_datetime_end\":\"2027-05-22 17:00:00\",\"event_urlsafename\":\"technik-workshop-licht-musik-hand-in-hand-mit-andrs-at-22-05-27\"},{\"event_id\":31080,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Thaktil: DREI BERLINER, BITTE!\",\"event_datetime\":\"2027-01-07 20:00:00\",\"event_datetime_end\":\"2027-01-07 22:00:00\",\"event_urlsafename\":\"thaktil-drei-berliner-bitte-07-01-27\"},{\"event_id\":30811,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"ImproBerlin: Die DING Show\",\"event_datetime\":\"2027-01-09 20:00:00\",\"event_datetime_end\":\"2027-01-09 22:00:00\",\"event_urlsafename\":\"improberlin-die-ding-show-09-01-27\"},{\"event_id\":30380,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Lunatics Impro: „Verdammte Axt - ein Schneeflöckchen“\",\"event_datetime\":\"2026-12-09 20:00:00\",\"event_datetime_end\":\"2026-12-09 22:00:00\",\"event_urlsafename\":\"lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26\"}];\n</script>\n<ul class=\"list-view extra list-group\"><li class=\"list-group-item\"></li></ul><ul class=\"list-view extra list-group\"><li class=\"list-group-item\"></li><li class=\"list-group-item\"></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/hamburg-gastspiel/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/technik-workshop-licht-musik-hand-in-hand-mit-andrs-at-22-05-27/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/thaktil-drei-berliner-bitte-07-01-27/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/improberlin-die-ding-show-09-01-27/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26/\">Details</a></li></ul></body></html>",
+          "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+          "representation": "html"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:buehnenrausch-programme",
+      "adapterVersion": "buehnenrausch-programme-v1",
+      "runId": "run:buehnenrausch-changed-layout",
+      "startedAt": "2026-12-08T23:30:00.000Z",
+      "finishedAt": "2026-12-08T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": "2027-01-14"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:buehnenrausch-programme",
+          "runId": "run:buehnenrausch-changed-layout",
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+          "locator": "YesTicket calendar and programme lists",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": "2027-01-14"
+          },
+          "locationIds": [
+            "location:buehnenrausch"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "YesTicket calendar and programme lists",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yesticket.org/events/de/buehnenrausch/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:buehnenrausch-programme",
+                  "runId": "run:buehnenrausch-changed-layout",
+                  "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+                  "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+                  "locator": "calendar event 89131",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:buehnenrausch-programme",
+                  "runId": "run:buehnenrausch-changed-layout",
+                  "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+                  "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+                  "locator": "calendar event 89131",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-event-url",
+              "message": "missing event url",
+              "evidence": [
+                {
+                  "sourceId": "source:buehnenrausch-programme",
+                  "runId": "run:buehnenrausch-changed-layout",
+                  "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+                  "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:060cd872de8dd9abd26803718b0332dae64ff0497e48ae0d3621a0b64cff268b",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:30380",
+            "nativePerformanceId": "30380",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Lunatics Impro: „Verdammte Axt - ein Schneeflöckchen“",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-09",
+                "localTime": "22:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "calendar event 30380",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ab3491da174b892fc77194537663dd374f85f65bdd84db3c9b20a291c118637b",
+          "firstSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d2b971f90381475000a94995d11b4d8edc6b3cf1e53ba61a6125626d5b80bcfd",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:30811",
+            "nativePerformanceId": "30811",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/improberlin-die-ding-show-09-01-27",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/improberlin-die-ding-show-09-01-27"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "ImproBerlin: Die DING Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-09",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-01-09",
+                "localTime": "22:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-09T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "calendar event 30811",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f80db8aebcb9481360c6ed748580e887d13a963230cd46edf0179aff19e54181",
+          "firstSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b7ec8a498f6ee23d9454befb0246fa72c9b095f8a2f2e27926aff461d511432d",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:31080",
+            "nativePerformanceId": "31080",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/thaktil-drei-berliner-bitte-07-01-27",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/thaktil-drei-berliner-bitte-07-01-27"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Thaktil: DREI BERLINER, BITTE!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-07",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-07T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-01-07",
+                "localTime": "22:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-07T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "calendar event 31080",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f78be828c109ae83f89cf257d2d2b31f5044a3c36eb38c683135bdaa1ce403b7",
+          "firstSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:07482827958852de2d97c20494d4358d998759879b532d7eb7ea2c4edb6653a4",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:89131",
+            "nativePerformanceId": "89131",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://buehnenrausch.de/spielplan/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Offene Improprobe",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-14",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "calendar event 89131",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a24b8ff2c6c4c8f344106446fc0b7d78528b624789c25f5e737da6b1bee1e36b",
+          "firstSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastSeenAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-08T23:30:00.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "calendar event 89131",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "calendar event 89131",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-event-url",
+          "message": "missing event url",
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-changed-layout",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "0e6e0389dead5656856048004068ca0ac7d83e7fc585277a7786118505e64e32",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:buehnenrausch-programme",
+      "runId": "run:buehnenrausch-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T06:21:37.000Z",
+      "responses": [
+        {
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<html><body><script>\n  const events = [{\"event_id\":30380,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Lunatics Impro: „Verdammte Axt - ein Schneeflöckchen“\",\"event_datetime\":\"2026-12-09 20:00:00\",\"event_datetime_end\":\"2026-12-09 22:00:00\",\"event_urlsafename\":\"lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26\"},{\"event_id\":27338,\"event_organizer_id\":466,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"RAUSCHEN  Pause  LAUSCHEN  -  Die Weihnachtslesung\",\"event_datetime\":\"2026-12-20 19:00:00\",\"event_datetime_end\":\"2026-12-20 21:00:00\",\"event_urlsafename\":\"rauschen-pause-lauschen-die-weihnachtslesung-20-12-26\"}];\n</script>\n<ul class=\"list-group list-view\"><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26/\">Details</a><span class=\"badge badge-danger\">Ausverkauft, ggf. Tickets an der Abendkasse</span></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26/\">Details</a></li></ul></body></html>",
+          "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+          "representation": "html"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:buehnenrausch-programme",
+      "adapterVersion": "buehnenrausch-programme-v1",
+      "runId": "run:buehnenrausch-previous-good",
+      "startedAt": "2026-12-08T06:21:37.000Z",
+      "finishedAt": "2026-12-08T06:21:37.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:buehnenrausch-programme",
+          "runId": "run:buehnenrausch-previous-good",
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+          "locator": "YesTicket calendar and programme lists",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:buehnenrausch"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-previous-good",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+              "locator": "YesTicket calendar and programme lists",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yesticket.org/events/de/buehnenrausch/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:buehnenrausch-programme",
+                  "runId": "run:buehnenrausch-previous-good",
+                  "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+                  "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+                  "locator": "calendar event 27338",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0bd1674fb4eec9c9633ed0ac1b590fc613e531ab8ea18c87b4fbb2d5ffc579d1",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:27338",
+            "nativePerformanceId": "27338",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "RAUSCHEN Pause LAUSCHEN - Die Weihnachtslesung",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-20",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-20",
+                "localTime": "21:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Ausverkauft, ggf. Tickets an der Abendkasse",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:buehnenrausch-programme",
+                    "runId": "run:buehnenrausch-previous-good",
+                    "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+                    "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+                    "locator": "calendar event 27338",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-previous-good",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+              "locator": "calendar event 27338",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "bc55b19c3695f0475d76abbb6245961d8a2aeb52bc155769ed3bd16e9d1b11f7",
+          "firstSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:060cd872de8dd9abd26803718b0332dae64ff0497e48ae0d3621a0b64cff268b",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:30380",
+            "nativePerformanceId": "30380",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/lunatics-impro-verdammte-axt-ein-schneefloeckchen-09-12-26"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Lunatics Impro: „Verdammte Axt - ein Schneeflöckchen“",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-09",
+                "localTime": "22:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T21:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-previous-good",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+              "locator": "calendar event 30380",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ab3491da174b892fc77194537663dd374f85f65bdd84db3c9b20a291c118637b",
+          "firstSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-previous-good",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "2ea6f86a364f72e5dfb4a1c68ba0d242d096cedb7f72c41462d52ba6b72f1976",
+              "locator": "calendar event 27338",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
