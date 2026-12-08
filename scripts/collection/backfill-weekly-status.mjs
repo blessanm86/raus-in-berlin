@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { VenueHealthHistorySchema } from '../../apps/event-collector/dist/storage/venue-health.js';
+import { weeklyStatusRunLimit } from '../../packages/events/weekly-status.ts';
 import { parseCheckpointMaster } from '../checkpoints/cli.mjs';
 import { readLatestObjects, restoreObjectPaths, TransferBudget } from '../checkpoints/objects.mjs';
 import { privateR2Store } from '../checkpoints/r2.mjs';
@@ -141,6 +142,8 @@ export async function backfillWeeklyRows({ store, master, health, runs, jobsFor,
         venues,
       }),
     );
+    // A skipped fallback is a candidate from the API, not one of the 52 runs.
+    if (rows.length === weeklyStatusRunLimit) break;
   }
   return { rows, skipped };
 }
@@ -168,7 +171,7 @@ async function backfill() {
   const health = hasHealth
     ? VenueHealthHistorySchema.parse(JSON.parse(await readFile(join(root, venueHealthPath))))
     : { runs: [] };
-  const since = new Date(Date.now() - 52 * 7 * 86_400_000).toISOString();
+  const since = new Date(Date.now() - weeklyStatusRunLimit * 7 * 86_400_000).toISOString();
   const runs = [];
   for (let page = 1; page <= 10; page++) {
     const query = new URLSearchParams({
@@ -179,7 +182,7 @@ async function backfill() {
     });
     const { workflow_runs: batch } = json(`workflows/collector.yml/runs?${query}`);
     runs.push(...batch.filter(historicalWeeklyTrigger));
-    if (runs.length >= 52 || batch.length < 100) break;
+    if (batch.length < 100) break;
   }
   // Allow no more than 128 MiB of publication bodies in addition to the
   // checkpoint budget. Version pairs are read sequentially across runs.
@@ -198,7 +201,7 @@ async function backfill() {
     store: publishedStore,
     master,
     health,
-    runs: runs.slice(0, 52),
+    runs,
     jobsFor: (id) => json(`runs/${id}/attempts/1/jobs?per_page=100`).jobs,
     logFor: (id) => {
       try {
