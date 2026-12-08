@@ -8,6 +8,7 @@ import {
   limits,
   sha256,
   venueHealthPath,
+  reportCaptureIndexPath,
   assertKnownCheckpointFields,
 } from './store.mjs';
 
@@ -232,6 +233,17 @@ function manifestSchema(m) {
       retained.has(r.manifest.key)
     )
       fail('Invalid recovery checkpoint');
+    if (r.objects !== undefined)
+      for (const hashes of [r.objects?.captures, r.objects?.other])
+        if (
+          !Array.isArray(hashes) ||
+          hashes.length > limits.files ||
+          hashes.some(
+            (hash, i) =>
+              typeof hash !== 'string' || !HASH.test(hash) || (i > 0 && hashes[i - 1] >= hash),
+          )
+        )
+          fail('Invalid recovery object index');
     retained.add(r.manifest.key);
   }
   return m;
@@ -281,6 +293,21 @@ export async function readLatestObjects(store, { budget, diskCache = true } = {}
   const latest = { etag: current.etag, pointer, manifest };
   stateSchema(latest);
   return latest;
+}
+function recoveryObjects(manifest) {
+  const captures = new Set(),
+    other = new Set();
+  for (const f of manifest.files)
+    (f.path.startsWith('.local/event-collector/captures/') ? captures : other).add(f.object.sha256);
+  return { captures: [...captures].sort(), other: [...other].sort() };
+}
+async function readRecoveryManifest(store, root, budget) {
+  const manifest = manifestSchema(
+    JSON.parse(await verified(store, root.manifest, 'manifests', budget)),
+  );
+  assertKnownCheckpointFields(manifest, manifestFields);
+  if (manifest.createdAt !== root.createdAt) fail('Recovery checkpoint timestamp mismatch');
+  return manifest;
 }
 async function safeDirectory(path) {
   try {
@@ -433,6 +460,21 @@ export async function prepareObjectUploads({
   };
 }
 
+function encodeManifest(manifest) {
+  let body = json(manifest);
+  if (body.length > limits.metadata && manifest.retained.some((r) => r.objects)) {
+    manifest.retained = manifest.retained.map(({ objects, ...r }) => r);
+    body = json(manifest);
+  }
+  if (body.length > limits.metadata) fail('Object manifest bound exceeded');
+  const digest = sha256(body);
+  const pointer = {
+    schemaVersion: 2,
+    manifest: { key: `${objectPrefix}manifests/${digest}.json`, sha256: digest, size: body.length },
+  };
+  return { pointer, manifest, body, pointerBytes: json(pointer) };
+}
+
 /** Prepare the exact manifest and writes without consulting remote authority. */
 export async function prepareObjectCheckpoint({
   root,
@@ -488,6 +530,7 @@ export async function prepareObjectCheckpoint({
       old.sha256 !== f.sha256 &&
       f.path !== 'data/master.json' &&
       f.path !== venueHealthPath &&
+      f.path !== reportCaptureIndexPath &&
       !f.path.startsWith('.local/event-collector/budget-ledgers/')
     )
       fail('Immutable evidence file changed');
@@ -507,13 +550,7 @@ export async function prepareObjectCheckpoint({
     files: [...merged.values()].sort((a, b) => a.path.localeCompare(b.path)),
     retained,
   });
-  const body = json(manifest);
-  if (body.length > limits.metadata) fail('Object manifest bound exceeded');
-  const digest = sha256(body),
-    d = { key: `${objectPrefix}manifests/${digest}.json`, sha256: digest, size: body.length };
-  const pointer = { schemaVersion: 2, manifest: d },
-    pointerBytes = json(pointer);
-  return { pointer, manifest, body, pointerBytes, uploads, local, newObjectCount, uploadBytes };
+  return { ...encodeManifest(manifest), uploads, local, newObjectCount, uploadBytes };
 }
 
 /** Preserve nonmaterialized descriptors. Explicit removals are supplied only by reviewed retention policy. */
@@ -531,6 +568,7 @@ export async function saveObjectCheckpoint({
   maxNewObjects = objectPolicy.maxNewObjects,
   preflight,
   reclaimHeadroom,
+  indexRecovery = false,
   provesNoChange,
 }) {
   requireBudget(budget);
@@ -553,19 +591,16 @@ export async function saveObjectCheckpoint({
         fail('Legacy authority requires its exact reviewed migration fence');
     } else if (migrationPlanSha256 !== null) fail('Reviewed legacy migration authority is missing');
   }
-  const { pointer, manifest, body, pointerBytes, uploads, local, newObjectCount, uploadBytes } =
-    await prepareObjectCheckpoint({
-      root,
-      base,
-      sourceCommit,
-      validateMaster,
-      removePaths,
-      now,
-      maxNewObjects,
-    });
-  await preflight?.({ pointer, manifest, pointerBytes, newObjectCount, uploadBytes });
-  const headroomError = 'Private storage headroom exhausted; no objects deleted';
-  const requiredBytes = uploadBytes + body.length + pointerBytes.length;
+  const prepared = await prepareObjectCheckpoint({
+    root,
+    base,
+    sourceCommit,
+    validateMaster,
+    removePaths,
+    now,
+    maxNewObjects,
+  });
+  const { manifest, uploads, local, newObjectCount, uploadBytes } = prepared;
   const assertCurrent = async () => {
     const current = await readLatestObjects(store, { budget });
     if (
@@ -577,11 +612,34 @@ export async function saveObjectCheckpoint({
     return current;
   };
   if (base && !removePaths.length && (await provesNoChange?.(local))) {
+    await preflight?.({
+      pointer: prepared.pointer,
+      manifest,
+      pointerBytes: prepared.pointerBytes,
+      newObjectCount,
+      uploadBytes,
+    });
     if (JSON.stringify(await inventory(root)) !== JSON.stringify(local))
       fail('Local state changed during checkpoint comparison');
     const current = await assertCurrent();
-    return { ...current, addedBytes: 0, writtenBytes: 0, skippedBytes: requiredBytes };
+    const skippedBytes = uploadBytes + prepared.body.length + prepared.pointerBytes.length;
+    return { ...current, addedBytes: 0, writtenBytes: 0, skippedBytes };
   }
+  // Bind exact object sets to their root descriptors in the hash-verified manifest.
+  // Older tools can ignore this optional metadata and still perform cold GC.
+  if (indexRecovery)
+    for (const [i, r] of manifest.retained.entries())
+      if (!r.objects)
+        manifest.retained[i] = {
+          ...r,
+          objects: recoveryObjects(
+            i === 0 ? base.manifest : await readRecoveryManifest(store, r, budget),
+          ),
+        };
+  const { pointer, body, pointerBytes } = indexRecovery ? encodeManifest(manifest) : prepared;
+  await preflight?.({ pointer, manifest, pointerBytes, newObjectCount, uploadBytes });
+  const headroomError = 'Private storage headroom exhausted; no objects deleted';
+  const requiredBytes = uploadBytes + body.length + pointerBytes.length;
   const shortfall = (await store.usedBytes()) + requiredBytes - limits.store;
   if (shortfall > 0 && (!base || !reclaimHeadroom)) fail(headroomError);
   let current = await assertCurrent();
@@ -634,29 +692,35 @@ export async function planObjectGarbageCollection({
   budget,
   now = new Date().toISOString(),
   onReachability,
+  useRecoveryIndex = false,
 }) {
   const m = stateSchema(latest);
   requireBudget(budget);
   assertKnownCheckpointFields(latest.pointer, pointerFields);
+  assertKnownCheckpointFields(m, manifestFields);
   if (!date(now) || now < m.createdAt || !Array.isArray(listed))
     fail('Invalid garbage collection planning context');
   const roots = [{ manifest: latest.pointer.manifest, createdAt: m.createdAt }, ...m.retained];
   const reachable = new Map([[objectLatestKey, 'authority']]);
+  const rootSizes = new Map(roots.map((r) => [r.manifest.key, r.manifest.size]));
   for (const r of roots) {
     reachable.set(r.manifest.key, 'retainedManifest');
-    const manifest =
-      r.manifest.key === latest.pointer.manifest.key
-        ? m
-        : manifestSchema(JSON.parse(await verified(store, r.manifest, 'manifests', budget)));
-    assertKnownCheckpointFields(manifest, manifestFields);
-    if (manifest.createdAt !== r.createdAt) fail('Recovery checkpoint timestamp mismatch');
-    for (const f of manifest.files) {
-      const kind = f.path.startsWith('.local/event-collector/captures/')
-        ? 'retainedCaptureObject'
-        : 'retainedOtherObject';
-      const prior = reachable.get(f.object.key);
-      reachable.set(f.object.key, prior && prior !== kind ? 'retainedMixedObject' : kind);
-    }
+    const objects =
+      (useRecoveryIndex && r.objects) ||
+      recoveryObjects(
+        r.manifest.key === latest.pointer.manifest.key
+          ? m
+          : await readRecoveryManifest(store, r, budget),
+      );
+    for (const [hashes, kind] of [
+      [objects.captures, 'retainedCaptureObject'],
+      [objects.other, 'retainedOtherObject'],
+    ])
+      for (const hash of hashes) {
+        const key = `${objectPrefix}objects/${hash}.gz`,
+          prior = reachable.get(key);
+        reachable.set(key, prior && prior !== kind ? 'retainedMixedObject' : kind);
+      }
   }
   let legacyRetirement = null;
   if (
@@ -704,6 +768,8 @@ export async function planObjectGarbageCollection({
     )
       fail('Invalid complete object listing');
     seen.add(item.key);
+    if (rootSizes.has(item.key) && rootSizes.get(item.key) !== item.size)
+      fail('Retained manifest listing size mismatch');
     if (item.key.startsWith('collector/v1/')) {
       const immutableLegacy =
         /^collector\/v1\/(?:archives\/[a-f0-9]{64}\.json\.gz|manifests\/[a-f0-9]{64}\.json)$/.test(

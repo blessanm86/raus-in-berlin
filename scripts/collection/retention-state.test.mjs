@@ -13,7 +13,12 @@ import {
   venueHealthMarkdown,
   venueHealthRun,
 } from '../../apps/event-collector/dist/storage/venue-health.js';
-import { checkpointFileLimit, sha256, venueHealthPath } from '../checkpoints/store.mjs';
+import {
+  checkpointFileLimit,
+  reportCaptureIndexPath,
+  sha256,
+  venueHealthPath,
+} from '../checkpoints/store.mjs';
 test('operational retention removes backups and unreachable captures but always preserves financial authority', () => {
   const cap = 'a'.repeat(64),
     other = 'b'.repeat(64);
@@ -38,7 +43,7 @@ test('operational retention removes backups and unreachable captures but always 
     ],
   );
 });
-test('retained full report protects an extra capture absent from the master summary', async (t) => {
+test('retention protects report-only captures without reloading an unchanged report', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'retention-overlay-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const fixture = JSON.parse(
@@ -57,19 +62,48 @@ test('retained full report protects an extra capture absent from the master summ
     path = '.local/event-collector/captures/sha256/' + cap;
   await mkdir(join(root, '.local/event-collector/captures/sha256'), { recursive: true });
   await writeFile(join(root, path), body);
-  await writeFile(
-    join(root, reportPath('run:fixture')),
-    JSON.stringify({ observations: [{ evidence: [{ captureHash: cap }] }] }),
-  );
+  const report = reportPath('run:fixture');
+  const reportBytes = (captureHash) =>
+    JSON.stringify({ observations: [{ evidence: [{ captureHash }] }] });
+  const priorFiles = new Map([[report, sha256(reportBytes(cap))]]);
+  await writeFile(join(root, report), reportBytes(cap));
   const result = await retainOperationalState({
     root,
     master,
     now: '2026-11-19T12:00:00.000Z',
-    priorPaths: [path, reportPath('run:fixture')],
+    priorPaths: [path, report],
+    priorFiles,
   });
   assert(result.dependencies.captureHashes.includes(cap));
   assert(!result.removePaths.includes(path));
   assert.deepEqual(await readFile(join(root, path)), body);
+
+  await rm(join(root, report));
+  const options = {
+    root,
+    master: result.master,
+    now: '2026-11-19T12:00:00.000Z',
+    priorPaths: [path, report, reportCaptureIndexPath],
+    priorFiles,
+  };
+  const indexed = await retainOperationalState({
+    ...options,
+    restoreMissing: () => assert.fail('Unchanged report should not be downloaded'),
+  });
+  assert.deepEqual(indexed.dependencies.captureHashes, result.dependencies.captureHashes);
+  assert(!indexed.removePaths.includes(path));
+
+  const changedCap = sha256('new report-only capture');
+  priorFiles.set(report, sha256(reportBytes(changedCap)));
+  const refreshed = await retainOperationalState({
+    ...options,
+    async restoreMissing(paths) {
+      assert.deepEqual(paths, [report]);
+      await writeFile(join(root, report), reportBytes(changedCap));
+    },
+  });
+  assert(refreshed.dependencies.captureHashes.includes(changedCap));
+  assert(refreshed.removePaths.includes(path));
 });
 
 test('capture sidecars use the UUID directory while summaries use the run-prefixed ID', () =>

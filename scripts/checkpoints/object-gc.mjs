@@ -118,6 +118,7 @@ export async function collectObjectGarbage({ store, latest, budget, minimumBytes
     latest,
     inventory: await store.inventory(),
     budget,
+    useRecoveryIndex: true,
   });
   if (!plan.candidates.length || plan.candidateBytes < minimumBytes) return null;
   return applyObjectGarbageCollection({
@@ -126,6 +127,7 @@ export async function collectObjectGarbage({ store, latest, budget, minimumBytes
     reviewedPlanSha256: objectGarbageCollectionPlanSha256(plan),
     budget,
     token: randomBytes(32).toString('hex'),
+    useRecoveryIndex: true,
   });
 }
 
@@ -143,6 +145,7 @@ export async function applyObjectGarbageCollection({
   token,
   fence = null,
   includeInventory = false,
+  useRecoveryIndex = false,
 }) {
   validatePlan(plan, reviewedPlanSha256);
   if (
@@ -198,6 +201,7 @@ export async function applyObjectGarbageCollection({
       inventory: comparisonInventory,
       budget: planningBudget,
       now: plan.generatedAt,
+      useRecoveryIndex,
       onReachability: includeInventory ? (keys) => (reachable = keys) : undefined,
     });
     if (objectGarbageCollectionPlanSha256(recomputed) !== reviewedPlanSha256)

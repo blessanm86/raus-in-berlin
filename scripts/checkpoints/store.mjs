@@ -18,6 +18,8 @@ export const limits = {
   metadata: 16 * 1024 ** 2,
 };
 export const venueHealthPath = 'data/venue-health.json';
+// A reserved, non-run ID keeps the derived index readable by older V2 tools.
+export const reportCaptureIndexPath = `data/runs/${sha256('collector:report-capture-index:v1')}.json`;
 const fail = (message) => {
   throw new Error(message);
 };
@@ -67,6 +69,7 @@ const validPath = (path) =>
 /** Large allowance is restricted to the master and content-addressed master backups. */
 export function checkpointFileLimit(path, expectedHash) {
   if (path === venueHealthPath) return 1024 ** 2;
+  if (path === reportCaptureIndexPath) return 4 * 1024 ** 2;
   if (path === 'data/master.json') return limits.masterFile;
   const backup = /^data\/master\.json\.backup-([a-f0-9]{64})\.json$/.exec(path);
   if (backup) {
