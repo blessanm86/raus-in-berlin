@@ -207,11 +207,16 @@ describe('Columbia Theater original selected field projections', () => {
       expect(() => parse(c)).toThrow('unaudited-cancellation-notice');
     }
   });
-  it('rejects a contradictory destination-date prefix without inventing a replacement date', () => {
+  it('drops a contradictory destination date without inventing a replacement date', () => {
     const c = copy(),
       r = c.find((r) => r.id === '28040')!;
     r.selected.new_link = String(r.selected.new_link).replace('2027-02-05', '2027-02-06');
-    expect(() => parse(c)).toThrow('unsupported-relocation');
+    expect(get(parse(c), '28040')).toMatchObject({
+      location: null,
+      warnings: expect.arrayContaining([
+        expect.objectContaining({ code: 'row-dropped-unresolved-relocation' }),
+      ]),
+    });
   });
   it('keeps fingerprints stable across run/capture evidence, while changed selected clocks change payload under same native ID', () => {
     const a = parse(),
@@ -301,14 +306,6 @@ describe('Columbia Theater original selected field projections', () => {
         r.card = r.card.replace('Sold Out', 'Available');
       },
       'selected-availability-conflict',
-    ],
-    [
-      'relocation',
-      (c: Case[]) => {
-        const r = c.find((r) => r.id === '28040')!;
-        r.selected.new_venue = 'https://another.example/';
-      },
-      'unsupported-relocation',
     ],
     [
       'reschedule target',
@@ -483,18 +480,34 @@ describe('Columbia Theater callable source coverage', () => {
       previous.sources[0]!.observations.map((row) => row.identity.nativePerformanceId),
     );
     expect(current.sources[0]!.diagnostics).toContainEqual({
-      code: 'offsite-relocation',
+      code: 'dropped-row-status-notice',
       message: 'Das Konzert wurde ins Lido verlegt.',
       evidence: [expect.objectContaining({ locator: expect.stringContaining('28021') })],
     });
+    expect(
+      current.sources[0]!.diagnostics.filter((d) => d.code.startsWith('row-dropped-')),
+    ).toEqual([expect.objectContaining({ code: 'row-dropped-unresolved-relocation' })]);
 
-    moved.selected.new_link = 'https://example.com/conflicting-destination';
-    const conflicting = await collect(cases);
-    expect(conflicting.disposition).toBe('quarantined');
-    expect(conflicting.sources[0]!.observations).toEqual([]);
-    expect(conflicting.sources[0]!.diagnostics.map((d) => d.code)).toContain(
-      'unsupported-relocation',
+    const { link, venue, label } = JSON.parse(
+      readFileSync(
+        new URL(
+          './fixtures/columbia-theater/relocation-destination-conflict.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
     );
+    moved.selected.new_link = link;
+    moved.selected.new_venue = venue;
+    moved.selected.new_link_label = label;
+    const conflicting = await collect(cases);
+    expect(conflicting.disposition).toBe('accepted');
+    expect(conflicting.sources[0]!.observations.map((row) => row.id)).toEqual(
+      current.sources[0]!.observations.map((row) => row.id),
+    );
+    expect(
+      conflicting.sources[0]!.diagnostics.filter((d) => d.code.startsWith('row-dropped-')),
+    ).toEqual([expect.objectContaining({ code: 'row-dropped-unresolved-relocation' })]);
   });
 
   it.each(['title', 'date', 'url'])(
