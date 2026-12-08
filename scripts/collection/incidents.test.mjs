@@ -1111,15 +1111,7 @@ test('hosted stale approval can refresh only a proven aggregate fingerprint with
             b = sourceFor(sourceB, runId, scope);
           const [hall] = a.observations,
             [studio] = b.observations;
-          const cancellation = (evidence) => ({
-            kind: 'cancellation',
-            text: 'The source explicitly canceled this performance.',
-            priorSchedule: null,
-            priorLocationIds: [],
-            replacementOccurrenceId: null,
-            evidence,
-          });
-          hall.facts.notices = outcome === 'healthy' ? [cancellation(hall.evidence)] : [];
+          if (outcome === 'one-drift' || outcome === 'both-drift') hall.facts.locationIds = [];
           studio.id = 'observation:performance-43';
           Object.assign(studio.identity, {
             occurrenceKey: 'performance-43',
@@ -1130,8 +1122,8 @@ test('hosted stale approval can refresh only a proven aggregate fingerprint with
           Object.assign(studio.facts, {
             title: 'Private studio performance',
             availability: 'sold_out',
-            notices: outcome === 'both-drift' ? [] : [cancellation(studio.evidence)],
           });
+          if (outcome === 'both-drift') studio.facts.locationIds = [];
           const p = {
             ...approvalFixture.results[0],
             providerId,
@@ -1182,20 +1174,22 @@ test('hosted stale approval can refresh only a proven aggregate fingerprint with
     sourceId: sourceA,
     version: sourceDefinitions.get(sourceA).adapterVersion,
     baseline: baseRun,
-    diff: { 'critical-field-loss-review': [['performance-42', ['notice:cancellation']]] },
+    diff: { 'critical-field-loss-review': [['performance-42', ['location']]] },
   };
   const bChange = {
     sourceId: sourceB,
     version: sourceDefinitions.get(sourceB).adapterVersion,
     baseline: baseRun,
-    diff: { 'critical-field-loss-review': [['performance-43', ['notice:cancellation']]] },
+    diff: { 'critical-field-loss-review': [['performance-43', ['location']]] },
   };
   const oldHash = sha256(Buffer.from(stableJson([providerId, 'upcoming', [aChange]])));
   const newHash = sha256(Buffer.from(stableJson([providerId, 'upcoming', [aChange, bChange]])));
   assert.equal(pending.collection.results[0].reasons[0].message, oldHash);
-  const repeatKey = pending.collection.results[0].sources[0].diagnostics.find(
-    (d) => d.code === 'baseline-review-repeat-match',
-  ).message;
+  assert(
+    !pending.collection.results[0].sources[0].diagnostics.some(
+      (d) => d.code === 'baseline-review-repeat-match',
+    ),
+  );
   const masterBytes = await readFile(paths.masterPath);
   const originalReports = (await readdir(paths.reportDirectory)).sort();
   const historicalRow = (id, recordCount) => ({
@@ -1360,15 +1354,11 @@ test('hosted stale approval can refresh only a proven aggregate fingerprint with
   assert.match(issue.comments[0].body, /Baseline approval refused.*\[Refused run\]/);
   assert(issue.comments[0].body.includes(`\`${newHash}\``));
   assert(
-    ![
-      note,
-      oldHash,
-      repeatKey,
-      'PRIVATE_TIMEOUT',
-      'example.invalid',
-      'Private studio performance',
-    ].some((secret) =>
-      JSON.stringify([issue.comments, stderr.mock.calls.map((c) => c.arguments)]).includes(secret),
+    ![note, oldHash, 'PRIVATE_TIMEOUT', 'example.invalid', 'Private studio performance'].some(
+      (secret) =>
+        JSON.stringify([issue.comments, stderr.mock.calls.map((c) => c.arguments)]).includes(
+          secret,
+        ),
     ),
   );
 
@@ -1435,11 +1425,16 @@ test('hosted stale approval can refresh only a proven aggregate fingerprint with
   );
   assert.deepEqual(
     approvedMaster.sourceOccurrences
-      .map((o) => [o.identity.sourceId, o.facts.availability, o.facts.lifecycle])
+      .map((o) => [
+        o.identity.sourceId,
+        o.facts.availability,
+        o.facts.lifecycle,
+        o.facts.locationIds,
+      ])
       .sort(),
     [
-      [sourceA, 'unknown', 'unknown'],
-      [sourceB, 'sold_out', 'unknown'],
+      [sourceA, 'unknown', 'unknown', []],
+      [sourceB, 'sold_out', 'unknown', []],
     ],
   );
   const restored = join(root, 'restored');

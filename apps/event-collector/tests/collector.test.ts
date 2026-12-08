@@ -1524,34 +1524,38 @@ it.each(['lifecycle', 'notice', 'show', 'showTime', 'location', 'doors', 'end'] 
     loss = true;
     const first = await collect({}, f.services);
     const outcome = first.collection!.results[0]!;
-    if (field === 'lifecycle' || field === 'showTime' || field === 'doors' || field === 'end') {
+    if (field !== 'show' && field !== 'location') {
       expect(first.summary.accepted).toBe(1);
       expect(outcome.reasons).toEqual([]);
       expect(outcome.sources[0]!.diagnostics).toContainEqual({
         code: 'baseline-review-optional-field-loss',
-        message: `Optional field losses: availability, ${field === 'showTime' ? 'show-clock' : field}`,
+        message: `Optional field losses: availability, ${field === 'showTime' ? 'show-clock' : field === 'notice' ? 'notice:other' : field}`,
         evidence: [],
       });
+      if (field === 'notice') {
+        expect(outcome.sources[0]!.observations[0]!.facts.notices).toEqual([]);
+        loss = false;
+        const added = await collect({}, f.services);
+        expect(added.summary.accepted).toBe(1);
+        expect(
+          added.collection!.results[0]!.sources[0]!.observations[0]!.facts.notices[0]?.text,
+        ).toBe('Programme notice');
+      }
       return;
     }
     const review = outcome.reasons[0]!;
     expect(review.code).toBe('baseline-review');
     const repeated = await collect({}, f.services);
-    if (field === 'notice') {
-      expect(repeated.summary.accepted).toBe(1);
-    } else {
-      expect(repeated.collection!.results[0]!.reasons[0]).toEqual(review);
-      expect(repeated.master?.sourceOccurrences[0]?.facts).toEqual(
-        first.master?.sourceOccurrences[0]?.facts,
-      );
-    }
+    expect(repeated.collection!.results[0]!.reasons[0]).toEqual(review);
+    expect(repeated.master?.sourceOccurrences[0]?.facts).toEqual(
+      first.master?.sourceOccurrences[0]?.facts,
+    );
   },
 );
 
 it.each([
-  ['the same official ticket URL is on sale again', 'accepted', undefined],
-  ['the badge vanished without a purchase link', 'quarantined', 'baseline-review'],
-  ['another row has an ambiguous status', 'quarantined', 'source-not-accepted'],
+  ['another row has an ambiguous status', 'accepted', undefined],
+  ['a status warning is not backed by the current rows', 'quarantined', 'source-not-accepted'],
   ['a required detail still failed', 'quarantined', 'source-not-accepted'],
 ])('reviews a vanished sold-out badge when %s', async (scenario, disposition, reason) => {
   const report = CollectionReportSchema.parse(fixtureReport);
@@ -1582,14 +1586,14 @@ it.each([
   const baseline = structuredClone(source);
 
   row.facts.notices = [];
-  if (scenario !== 'the badge vanished without a purchase link') row.ticketUrls = [row.eventUrl];
   if (scenario === 'another row has an ambiguous status')
-    other.facts.notices[0]!.text = 'Ausverkauft; neuer Ort noch offen';
+    other.facts.notices[0]!.text = 'Tickets demnächst verfügbar';
   if (scenario === 'a required detail still failed') partition.detailFailureCount = 1;
   const advisory = {
     code: 'unrecognized-status-notice',
     message: 'Unrecognized status text retained as a literal notice',
-    evidence: other.evidence,
+    evidence:
+      scenario === 'a status warning is not backed by the current rows' ? [] : other.evidence,
   };
   source.diagnostics = [
     { code: 'critical-field-loss-review', message: 'Notice disappeared', evidence: row.evidence },
@@ -1620,11 +1624,14 @@ it.each([
   expect(result.disposition).toBe(disposition);
   expect(result.reasons[0]?.code).toBe(reason);
   if (disposition === 'accepted') {
-    expect(result.sources[0]!.observations[1]!.facts.notices[0]?.text).toBe('Ausverkauft');
+    expect(result.sources[0]!.observations[0]!.facts.notices).toEqual([]);
+    expect(result.sources[0]!.observations[1]!.facts.notices[0]?.text).toBe(
+      'Tickets demnächst verfügbar',
+    );
     expect(result.sources[0]!.diagnostics).toContainEqual(advisory);
     expect(result.sources[0]!.diagnostics).toContainEqual({
       code: 'baseline-review-optional-field-loss',
-      message: 'Optional field losses: availability',
+      message: 'Optional field losses: notice:other',
       evidence: [],
     });
   }
@@ -1684,23 +1691,15 @@ it('does not let optional drift override incomplete detail proof', async () => {
 it('accepts a verified first candidate through the CLI only when its fingerprint and evidence match', async () => {
   const f = await fixture();
   const original = f.adapter.collect.getMockImplementation()!;
-  let withNotice = true;
+  let withLocation = true;
   f.adapter.collect.mockImplementation(async (request, runtime) => {
     const p = await original(request, runtime);
     const row = p.sources[0]!.observations[0]!;
-    if (withNotice)
-      row.facts.notices.push({
-        kind: 'other',
-        text: 'Programme notice',
-        priorSchedule: null,
-        priorLocationIds: [],
-        replacementOccurrenceId: null,
-        evidence: row.evidence,
-      });
+    if (!withLocation) row.facts.locationIds = [];
     return p;
   });
   await collect({}, f.services);
-  withNotice = false;
+  withLocation = false;
   const output: string[] = [];
   const cli = (...args: string[]) =>
     runCollectorCli(['collect', '--venue', 'fixture', ...args], {
@@ -1710,7 +1709,7 @@ it('accepts a verified first candidate through the CLI only when its fingerprint
   expect(await cli('--dry-run')).toBe(2);
   const fingerprint = JSON.parse(output.at(-1)!).baselineReviews[0].fingerprint;
   expect(fingerprint).toMatch(/^[a-f0-9]{64}$/);
-  const note = 'Official programme confirms that the notice was removed';
+  const note = 'Official programme confirms the previous room assignment was removed';
   const accept = (hash: string, evidence: string) =>
     cli(
       '--baseline-provider',
@@ -1726,7 +1725,7 @@ it('accepts a verified first candidate through the CLI only when its fingerprint
   expect(await accept(fingerprint, note)).toBe(0);
   const master = (await readMaster(f.services.paths.masterPath)).master!;
   expect(master.runs).toHaveLength(2); // The dry-run didn't seed the auto-accept streak.
-  expect(master.sourceOccurrences[0]?.facts.notices).toEqual([]);
+  expect(master.sourceOccurrences[0]?.facts.locationIds).toEqual([]);
   expect(master.runs.at(-1)?.results[0]?.sources[0]?.diagnostics).toContainEqual({
     code: 'baseline-review-manually-accepted',
     message: note,

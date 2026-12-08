@@ -45,6 +45,9 @@ export async function dispatchMergedVenues({ github, context, registry, catalog,
       !provider
     )
       throw Error('Generated provider does not match the merged catalog');
+    // Trusted admission permits registryVersion only for an engine successor
+    // with the same parser, source contract and registry as its predecessor.
+    if (bundle.registryVersion !== undefined) continue;
     if (
       provider.state === 'enabled' &&
       bundle.registry.venues.some(

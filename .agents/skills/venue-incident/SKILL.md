@@ -18,6 +18,8 @@ If the evidence fits none of these, mark it unknown and name the missing observa
 
 ## Fix only an evidenced defect
 
+Separate status changes from required-fact loss. A changed or missing badge alone does not justify rejecting a complete programme. An undated announcement cannot prove inventory; a notice attached to an existing event cannot excuse a missing title, date or venue, or an unresolved move. Check scope and dropped-row evidence before restoring acceptance.
+
 Make the smallest venue fix yourself and replay the failing shape and a previous-good control in isolation. For a retired slot, omit only the positively identified retired occurrence; a failed required request or systemic detail loss must still reject, never accept partial data. A reduced projection can prove a local regression, not original native parity. Fetch only separately authorized missing inputs. Do not invoke hosted model repair or dispatch a recollect.
 
 For a legacy replacement, update the venue replay fixture and run `pnpm policy:entry <venue-dir>`; review the selected fixture and run the named test. For a generated replacement use `pnpm venue:accept <slug>` and the [replacement contract](../../../docs/event-collector/model-policy.md#agent-authored-generated-replacements--ble-428). Bind the implementation, fixture, and admission to one PR. After review, use `pnpm venue:ship <reviewed PR number>` and verify main. A scoped automatic recollect or later publication is follow-up evidence, not proof supplied by merge.

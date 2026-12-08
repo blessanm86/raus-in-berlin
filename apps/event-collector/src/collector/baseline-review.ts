@@ -66,10 +66,6 @@ const observationsInWindow = (
     ? rows
     : rows.filter(({ facts }) => performanceOverlaps(facts.schedule, from, to));
 
-// Generated rows can retain a ticket badge as literal text rather than typed availability.
-const isSoldOutBadge = (notice: SourceOccurrence['facts']['notices'][number]) =>
-  notice.kind === 'other' && /^(?:ausverkauft|sold out)$/i.test(notice.text);
-
 function drift(previous: SourceOutcome, current: SourceOutcome, upcoming: boolean): DriftDiff {
   const scope = current.requestedScope;
   // Already elapsed rows must not look like a count drop when Berlin's date moves.
@@ -97,17 +93,6 @@ function drift(previous: SourceOutcome, current: SourceOutcome, upcoming: boolea
       const row = next.get(old.identity.occurrenceKey);
       if (!row) return [];
       const fields = criticalFieldLosses(old, row);
-      const genericNoticeLoss = fields.indexOf('notice:other');
-      if (
-        genericNoticeLoss !== -1 &&
-        !old.ticketUrls.length &&
-        old.eventUrl === row.eventUrl &&
-        row.ticketUrls.includes(row.eventUrl) &&
-        old.facts.notices.filter((n) => n.kind === 'other').every(isSoldOutBadge)
-      ) {
-        fields.splice(genericNoticeLoss, 1);
-        if (!fields.includes('availability')) fields.push('availability');
-      }
       if (old.facts.schedule.show && !row.facts.schedule.show) fields.push('show');
       if (presence.location(old) && !presence.location(row)) fields.push('location');
       // Some legacy adapters also report these as critical. They must not ride
@@ -564,10 +549,9 @@ export async function reviewBaseline(input: {
     }
     const change = observedChanges.find((c) => c.sourceId === source.sourceId);
     const diagnostics = [...source.diagnostics, ...source.partitions.flatMap((p) => p.warnings)];
-    const soldOutEvidence = new Set(
+    const literalNoticeEvidence = new Set(
       source.observations
-        .filter((row) => !row.ticketUrls.length)
-        .flatMap((row) => row.facts.notices.filter(isSoldOutBadge))
+        .flatMap((row) => row.facts.notices.filter((notice) => notice.kind === 'other'))
         .flatMap((notice) => notice.evidence.map(stableJson)),
     );
     if (
@@ -577,12 +561,12 @@ export async function reviewBaseline(input: {
       diagnostics.some(
         (d) =>
           !reproduced(d.code, change) &&
-          // The exact sold-out badge is still recorded on a current row. Keep
-          // its advisory diagnostic, but don't mistake it for a second failure.
+          // A literal notice on a current row is advisory. Unbound warnings
+          // still cannot justify reconstructing an incomplete source outcome.
           !(
             d.code === 'unrecognized-status-notice' &&
             d.evidence.length &&
-            d.evidence.every((e) => soldOutEvidence.has(stableJson(e)))
+            d.evidence.every((e) => literalNoticeEvidence.has(stableJson(e)))
           ),
       )
     )
@@ -629,7 +613,7 @@ export async function reviewBaseline(input: {
   const changes = observedChanges.flatMap(({ diff, ...change }) => {
     const warningFields = new Set<string>();
     const optional = (field: string) => {
-      if (!optionalDriftFields.has(field)) return false;
+      if (!optionalDriftFields.has(field) && !field.startsWith('notice:')) return false;
       warningFields.add(field);
       return true;
     };
@@ -672,8 +656,8 @@ export async function reviewBaseline(input: {
     .digest('hex');
   const manual =
     approval?.providerId === candidate.providerId && approval.fingerprint === fingerprint;
-  // Match families, not occurrence keys, as elapsed events leave the Berlin window.
-  // Critical loss is an umbrella code, so check and bind its concrete fields too.
+  // Match count drops, not occurrence keys, as elapsed events leave the Berlin window.
+  // Required-field losses must never qualify for repeat acceptance.
   const repeatChanges = evidence.map(({ diff, ...binding }) => ({
     ...binding,
     codes: Object.keys(diff).sort(),
@@ -686,11 +670,7 @@ export async function reviewBaseline(input: {
     !changes.some((c) => c.belowCountFloor) &&
     repeatChanges.every(
       ({ codes, criticalFields }) =>
-        codes.every((code) => autoAcceptCodes.has(code)) &&
-        criticalFields.every(
-          (field) =>
-            field === 'availability' || field === 'lifecycle' || field.startsWith('notice:'),
-        ),
+        codes.every((code) => autoAcceptCodes.has(code)) && !criticalFields.length,
     )
       ? createHash('sha256')
           .update(stableJson([repeatCode, candidate.providerId, applicableScope, repeatChanges]))
