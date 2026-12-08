@@ -8,9 +8,37 @@ import { digest } from '../src/maintenance/venue-data.js';
 const cases = JSON.parse(
   readFileSync(new URL('./fixtures/so36/programme-v1-replay.json', import.meta.url), 'utf8'),
 ) as { id: string; input: unknown }[];
+const moved = JSON.parse(
+  readFileSync(new URL('./fixtures/so36/conflicting-relocation.json', import.meta.url), 'utf8'),
+);
+const control = ReplayInputSchema.parse(cases.find(({ id }) => id === 'one-bad-title')!.input);
+for (const majority of [false, true]) {
+  const id = majority ? 'mostly-unresolved-relocations' : 'one-unresolved-relocation';
+  const input = structuredClone(control);
+  const [nav, feed] = input.responses;
+  nav!.body = nav!.body.replace(
+    '</ul>',
+    `<li><a href="${moved.url}" title="Tickets in Berlin am 31.01.2027">Tickets</a></li></ul>`,
+  );
+  const snapshot = JSON.parse(feed!.body);
+  snapshot.products = snapshot.products.map((product: { id: number }) => ({
+    ...product,
+    ...(product.id === 103291 ? { title: 'NACHTFLOHMARKT' } : {}),
+    ...(majority && ![102571, 96641].includes(product.id)
+      ? { sold_out_status: 'rescheduled', sold_out_status_text: 'Verlegt' }
+      : {}),
+  }));
+  snapshot.products.push(moved);
+  feed!.body = JSON.stringify(snapshot);
+  for (const response of input.responses) response.captureHash = digest(response.body);
+  cases.push({ id, input });
+}
 
 // Independently checked against the programme navigation, native labels and the selected detail.
-const expected: Record<string, { ids: string[]; rejection?: string; dropped?: string }> = {
+const expected: Record<
+  string,
+  { ids: string[]; rejection?: string; dropped?: string; dropCount?: number }
+> = {
   'main-and-offsite': { ids: ['102571', '103291', '96641'] },
   'tail-repeat': { ids: ['103403', '103405'] },
   'later-details': { ids: ['100410'] },
@@ -22,6 +50,16 @@ const expected: Record<string, { ids: string[]; rejection?: string; dropped?: st
   'one-bad-title': {
     ids: ['100410', '102571', '103403', '103405', '96641'],
     dropped: 'row-dropped-missing-title',
+  },
+  'one-unresolved-relocation': {
+    ids: ['100410', '102571', '103291', '103403', '103405', '96641'],
+    dropped: 'row-dropped-missing-date',
+    dropCount: 1,
+  },
+  'mostly-unresolved-relocations': {
+    ids: ['102571', '96641'],
+    dropped: 'row-dropped-missing-date',
+    dropCount: 5,
   },
 };
 
@@ -62,15 +100,27 @@ it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock')).ea
         },
       },
     );
-    const { ids, rejection, dropped } = expected[id]!;
+    const { ids, rejection, dropped, dropCount = 1 } = expected[id]!;
+    const overLimit = id === 'mostly-unresolved-relocations';
     expect(requests).toEqual(responses.map(({ url }) => url));
-    expect(result.disposition).toBe(rejection ? 'quarantined' : 'accepted');
+    expect(result.disposition).toBe(rejection || overLimit ? 'quarantined' : 'accepted');
     const [source] = result.sources;
     expect(source!.observations.map((row) => row.identity.nativePerformanceId)).toEqual(ids);
     const partition = source!.partitions[0]!;
     expect(partition.complete).toBe(!rejection);
-    if (rejection || dropped)
-      expect(source!.diagnostics.map(({ code }) => code)).toContain(rejection ?? dropped);
+    if (rejection) expect(source!.diagnostics.map(({ code }) => code)).toContain(rejection);
+    if (dropped) {
+      const drops = source!.diagnostics.filter(({ code }) => code.startsWith('row-dropped-'));
+      expect(drops.map(({ code }) => code)).toEqual(Array(dropCount).fill(dropped));
+      if (id === 'one-unresolved-relocation')
+        expect(drops[0]!.evidence).toEqual([
+          expect.objectContaining({ locator: 'row:7', captureHash: responses[1]!.captureHash }),
+        ]);
+    }
+    if (overLimit) {
+      expect(result.acceptedPartitions).toEqual([]);
+      expect(result.reasons.map(({ code }) => code)).toContain('row-drop-limit-exceeded');
+    }
 
     const byId = (nativeId: string) =>
       source!.observations.find((row) => row.identity.nativePerformanceId === nativeId)!;
