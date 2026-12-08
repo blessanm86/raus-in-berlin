@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:oblomov-programme",
+      "runId": "run:oblomov-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T19:14:53.036Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.meetup.com/berlinexpatevents/events/",
+          "captureHash": "fea5492707f9d621540b0fa8a0ae30cea8460f2524775555f6948da76219fe20",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"query\":{\"slug\":\"berlinexpatevents\"},\"props\":{\"pageProps\":{\"__APOLLO_STATE__\":{\"Group:36562693\":{\"id\":\"36562693\",\"timezone\":\"Europe/Berlin\",\"urlname\":\"berlinexpatevents\",\"events({\\\"filter\\\":{\\\"afterDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":30,\\\"sort\\\":\\\"ASC\\\"})\":{\"totalCount\":4,\"pageInfo\":{\"hasNextPage\":false},\"edges\":[{\"node\":{\"__ref\":\"Event:317503008\"}},{\"node\":{\"__ref\":\"Event:317729192\"}},{\"node\":{\"__ref\":\"Event:317555978\"}},{\"node\":{\"__ref\":\"Event:pqvmztykccbfb\"}}]},\"events({\\\"filter\\\":{\\\"beforeDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":10,\\\"sort\\\":\\\"DESC\\\"})\":{\"totalCount\":0,\"pageInfo\":{\"hasNextPage\":false},\"edges\":[]}},\"Venue:26712803\":{\"id\":\"26712803\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7\"},\"Venue:28340069\":{\"id\":\"28340069\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Venue:27678417\":{\"id\":\"27678417\",\"name\":\"Göttin der Weisheit, Lenaustraße 5, 12047 Berlin\",\"address\":\"Göttin der Weisheit, Lenaustraße 5, 12047 Berlin,\"},\"Venue:28496481\":{\"id\":\"28496481\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Venue:24135657\":{\"id\":\"24135657\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustrasse 7, 12047 Berlin, Germany\"},\"Venue:28437648\":{\"id\":\"28437648\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7, 12047 Berlin, Germany\"},\"Venue:28523754\":{\"id\":\"28523754\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Venue:28382597\":{\"id\":\"28382597\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Event:317503008\":{\"id\":\"317503008\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317503008/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-09T19:30:00+01:00\"},\"Event:317729192\":{\"id\":\"317729192\",\"title\":\"Breaking Bed: English Stand-up About Love & Dating F*ckups 12.12.26\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317729192/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-12T19:30:00+01:00\"},\"Event:317555978\":{\"id\":\"317555978\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317555978/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-13T19:30:00+01:00\"},\"Event:pqvmztykccbfb\":{\"id\":\"pqvmztykccbfb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykccbfb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-03T19:30:00+01:00\"}}}}}</script></html>"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "fb2925559929f7f619f7edfb02977fa3118d4a85a87601332b57b8d3a5bf35a9",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8",
+          "body": "{\"events\":[{\"id\":\"2005218968915\",\"name\":\"Breaking Bed: English Stand-up About Love & Dating F*ckups 12.12.26\",\"primary_organizer_id\":\"52798408723\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-12\",\"start_time\":\"19:30:00\",\"url\":\"https://www.eventbrite.de/e/breaking-bed-english-stand-up-about-love-dating-fckups-121226-tickets-2005218968915\",\"is_cancelled\":false,\"is_online_event\":false,\"primary_venue\":{\"name\":\"Oblomov Kreuzkoelln\",\"address\":{\"address_1\":\"Lenaustraße 7\"}}},{\"id\":\"2005218894693\",\"name\":\"English stand-up: Sunday Comedy Party 13.12.26\",\"primary_organizer_id\":\"52798408723\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-13\",\"start_time\":\"19:30:00\",\"url\":\"https://www.eventbrite.de/e/english-stand-up-sunday-comedy-party-131226-tickets-2005218894693\",\"is_cancelled\":false,\"is_online_event\":false,\"primary_venue\":{\"name\":\"Oblomov Kreuzkoelln\",\"address\":{\"address_1\":\"Lenaustraße 7\"}}},{\"id\":\"2005218981954\",\"name\":\"English stand-up: Saturday Comedy Selection 19.12.26\",\"primary_organizer_id\":\"52798408723\",\"timezone\":\"Europe/Berlin\",\"start_date\":\"2026-12-19\",\"start_time\":\"19:30:00\",\"url\":\"https://www.eventbrite.de/e/english-stand-up-saturday-comedy-selection-191226-tickets-2005218981954\",\"is_cancelled\":false,\"is_online_event\":false,\"primary_venue\":{\"name\":\"Oblomov Kreuzkoelln\",\"address\":{\"address_1\":\"Lenaustraße 7\"}}}],\"page\":1,\"page_size\":20,\"has_more\":false}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:oblomov-programme",
+      "adapterVersion": "oblomov-programme-v1",
+      "runId": "run:oblomov-training",
+      "startedAt": "2026-12-07T19:14:53.036Z",
+      "finishedAt": "2026-12-07T19:14:53.036Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:oblomov-programme",
+          "runId": "run:oblomov-training",
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "fb2925559929f7f619f7edfb02977fa3118d4a85a87601332b57b8d3a5bf35a9",
+          "locator": "eventbrite.events.page-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:oblomov"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-training",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "fb2925559929f7f619f7edfb02977fa3118d4a85a87601332b57b8d3a5bf35a9",
+              "locator": "eventbrite.events.page-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.meetup.com/berlinexpatevents/events/",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:24be0fd754c0c356385488d8e7a66a5457cb54191d703362849ed6492bfab01c",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:eventbrite-2005218981954",
+            "nativePerformanceId": "eventbrite-2005218981954",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "English stand-up: Saturday Comedy Selection 19.12.26",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-19"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.eventbrite.de/e/english-stand-up-saturday-comedy-selection-191226-tickets-2005218981954",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.eventbrite.de/e/english-stand-up-saturday-comedy-selection-191226-tickets-2005218981954"
+          ],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-training",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "fb2925559929f7f619f7edfb02977fa3118d4a85a87601332b57b8d3a5bf35a9",
+              "locator": "eventbrite-2005218981954",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "82364a7dce7bf972a00ac7cd0ac300fefbf1fdbc644c4d447c3efb22a0cca5dd",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:ce6a4a488a0b2c5d500f1936506a52410b8bd964dbcd1b223a6352f979e106a4",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-317555978",
+            "nativePerformanceId": "meetup-317555978",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "English stand-up: Sunday Comedy Party",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-13",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-13T19:30:00+01:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/317555978/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-training",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "fea5492707f9d621540b0fa8a0ae30cea8460f2524775555f6948da76219fe20",
+              "locator": "meetup-317555978",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b16bcd1ce78cd4b640c56f770fb25a3530318c6bb184eeb0162cd0373354391b",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:58afc42e90bbb3b14e26c421ce8bead47226003b5672c63f58b29b3a050daa8d",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-317729192",
+            "nativePerformanceId": "meetup-317729192",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Breaking Bed: English Stand-up About Love & Dating F*ckups 12.12.26",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-12T19:30:00+01:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/317729192/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-training",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "fea5492707f9d621540b0fa8a0ae30cea8460f2524775555f6948da76219fe20",
+              "locator": "meetup-317729192",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "789df3f5d49566fce47ac582064d3779b7622403402f890caf52fe139bc18d37",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3dbd038dc4ec8c8849ebba906a747c15940dadd43adab75b77ebdc4be4163c4d",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-pqvmztykccbfb",
+            "nativePerformanceId": "meetup-pqvmztykccbfb",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "English stand-up: Sunday Comedy Party",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-03",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-01-03T19:30:00+01:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/pqvmztykccbfb/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-training",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "fea5492707f9d621540b0fa8a0ae30cea8460f2524775555f6948da76219fe20",
+              "locator": "meetup-pqvmztykccbfb",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "29feefeadb70378ec5f087cb3a9dbb52f45b3bc79c5b61d3da8086958c630ecc",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:oblomov-programme",
+      "runId": "run:oblomov-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-08"
+      },
+      "referenceTime": "2026-12-07T19:14:53.036Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.meetup.com/berlinexpatevents/events/",
+          "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"query\":{\"slug\":\"berlinexpatevents\"},\"props\":{\"pageProps\":{\"__APOLLO_STATE__\":{\"Group:36562693\":{\"id\":\"36562693\",\"urlname\":\"berlinexpatevents\",\"timezone\":\"Europe/Berlin\",\"events({\\\"filter\\\":{\\\"afterDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":30,\\\"sort\\\":\\\"ASC\\\"})\":{\"totalCount\":6,\"pageInfo\":{\"hasNextPage\":false},\"edges\":[{\"node\":{\"__ref\":\"Event:border\"}},{\"node\":{\"__ref\":\"Event:early\"}},{\"node\":{\"__ref\":\"Event:nearby\"}},{\"node\":{\"__ref\":\"Event:badlink\"}},{\"node\":{\"__ref\":\"Event:late\"}},{\"node\":{\"__ref\":\"Event:after\"}}]},\"events({\\\"filter\\\":{\\\"beforeDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":10,\\\"sort\\\":\\\"DESC\\\"})\":{\"totalCount\":2,\"pageInfo\":{\"hasNextPage\":false},\"edges\":[{\"node\":{\"__ref\":\"Event:earlier\"}},{\"node\":{\"__ref\":\"Event:yesterday\"}}]}},\"Venue:1\":{\"id\":\"1\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7\"},\"Venue:2\":{\"id\":\"2\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5\"},\"Event:border\":{\"id\":\"border\",\"title\":\"Late performance\",\"dateTime\":\"2026-12-07T23:30:00Z\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":null,\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":null},\"Event:early\":{\"id\":\"early\",\"title\":\"Early Show\",\"dateTime\":\"2026-12-08T17:00:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:1\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/early/\"},\"Event:nearby\":{\"id\":\"nearby\",\"title\":\"Not Oblomov\",\"dateTime\":\"2026-12-08T19:00:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:2\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/nearby/\"},\"Event:badlink\":{\"id\":\"badlink\",\"title\":\"Bad link\",\"dateTime\":\"2026-12-08T20:00:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:1\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://example.invalid/\"},\"Event:late\":{\"id\":\"late\",\"title\":\"Late Show\",\"dateTime\":\"2026-12-08T21:30:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:1\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/late/\"},\"Event:after\":{\"id\":\"after\",\"title\":\"Outside window\",\"dateTime\":\"2026-12-09T00:00:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:1\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/after/\"},\"Event:earlier\":{\"id\":\"earlier\",\"title\":\"Same-day matinee\",\"dateTime\":\"2026-12-07T13:00:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:1\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/earlier/\"},\"Event:yesterday\":{\"id\":\"yesterday\",\"title\":\"Past\",\"dateTime\":\"2026-12-06T13:00:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:1\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/yesterday/\"}}}}}</script></html>"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "8cd96fc39b10192851ea2214879b0c670478b116b3aa3ab07fadfe4ddbb82ae7",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8",
+          "body": "{\"events\":[],\"page\":1,\"page_size\":20,\"has_more\":false}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:oblomov-programme",
+      "adapterVersion": "oblomov-programme-v1",
+      "runId": "run:oblomov-held-out",
+      "startedAt": "2026-12-07T19:14:53.036Z",
+      "finishedAt": "2026-12-07T19:14:53.036Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": "2026-12-08"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:oblomov-programme",
+          "runId": "run:oblomov-held-out",
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "8cd96fc39b10192851ea2214879b0c670478b116b3aa3ab07fadfe4ddbb82ae7",
+          "locator": "eventbrite.events.page-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": "2026-12-08"
+          },
+          "locationIds": [
+            "location:oblomov"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "8cd96fc39b10192851ea2214879b0c670478b116b3aa3ab07fadfe4ddbb82ae7",
+              "locator": "eventbrite.events.page-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.meetup.com/berlinexpatevents/events/",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:oblomov-programme",
+                  "runId": "run:oblomov-held-out",
+                  "url": "https://www.meetup.com/berlinexpatevents/events/",
+                  "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+                  "locator": "meetup-border",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:oblomov-programme",
+                  "runId": "run:oblomov-held-out",
+                  "url": "https://www.meetup.com/berlinexpatevents/events/",
+                  "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+                  "locator": "meetup-border",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-event-url",
+              "message": "missing event url",
+              "evidence": [
+                {
+                  "sourceId": "source:oblomov-programme",
+                  "runId": "run:oblomov-held-out",
+                  "url": "https://www.meetup.com/berlinexpatevents/events/",
+                  "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+                  "locator": "row:4",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:c350cac8b6bd20470b8714e6b2f5da556d00e2e732265ff9f4f68123b96f5c2c",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-border",
+            "nativePerformanceId": "meetup-border",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Late performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07T23:30:00Z"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.eastwestcomedy.com/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+              "locator": "meetup-border",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "885c204208f8e0e9017ccae4b9462886ff9495facf8b8b199c6813428a801750",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9ba0f9aa93755e996e3878e8b4cc734ffcc0d28a4ff588a9f01f805bd1d2ce07",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-earlier",
+            "nativePerformanceId": "meetup-earlier",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Same-day matinee",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07T13:00:00+01:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/earlier/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+              "locator": "meetup-earlier",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "5bfdc70e9631b3031900e2f31796215ea84aacd5e830233a37fd86c7c53a5e71",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:79dfafb334f933c63ece3dc1e7b804eac7a7d81519800ef3a588cb84fcc4c6ae",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-early",
+            "nativePerformanceId": "meetup-early",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Early Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-08T17:00:00+01:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/early/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+              "locator": "meetup-early",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e752f91083ad095540ee27c0fb0665e74d2867c9b953a4086dc60da89eb859df",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b074db29d0e0c34890abd5696e462275d231b07bd14156e79ca134cc44831ae8",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-late",
+            "nativePerformanceId": "meetup-late",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Late Show",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-08",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-08T21:30:00+01:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/late/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+              "locator": "meetup-late",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "70b364b2cb9314d28af564f8070bc493df85f2e45dc97f9933dc555059b78c6e",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+              "locator": "meetup-border",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+              "locator": "meetup-border",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-event-url",
+          "message": "missing event url",
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-held-out",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "e81c8c81f0c783b7ed4db2690a6e5a4817045eab81919aada57ceef0b8a99d32",
+              "locator": "row:4",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:oblomov-programme",
+      "runId": "run:oblomov-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T19:14:53.036Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.meetup.com/berlinexpatevents/events/",
+          "captureHash": "0243bd5965ba8a2051c611420053fe45361e0fa534a2cbec5cc238f65f1efa79",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"query\":{\"slug\":\"berlinexpatevents\"},\"props\":{\"pageProps\":{\"__APOLLO_STATE__\":{\"Group:36562693\":{\"id\":\"36562693\",\"urlname\":\"berlinexpatevents\",\"timezone\":\"Europe/Berlin\",\"events({\\\"filter\\\":{\\\"afterDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":30,\\\"sort\\\":\\\"ASC\\\"})\":{\"totalCount\":1,\"pageInfo\":{\"hasNextPage\":false},\"edges\":[{\"node\":{\"__ref\":\"Event:changed\"}}]},\"events({\\\"filter\\\":{\\\"beforeDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":10,\\\"sort\\\":\\\"DESC\\\"})\":{\"totalCount\":0,\"pageInfo\":{\"hasNextPage\":false},\"edges\":[]}},\"Venue:1\":{\"id\":\"1\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7\"},\"Venue:2\":{\"id\":\"2\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5\"},\"Event:changed\":{\"id\":\"changed\",\"title\":\"Still in prefix\",\"dateTime\":\"2026-12-07T21:00:00+01:00\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:1\"},\"status\":\"ACTIVE\",\"isOnline\":false,\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/changed/\"}}}}}</script></html>"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "509f5013414474f3c5b4fd025c7e440931ffcea3e1ad2d77df6c2deaddc57c9f",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8",
+          "body": "{\"events\":[],\"page\":1,\"page_size\":20,\"has_more\":null}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:oblomov-programme",
+      "adapterVersion": "oblomov-programme-v1",
+      "runId": "run:oblomov-changed-layout",
+      "startedAt": "2026-12-07T19:14:53.036Z",
+      "finishedAt": "2026-12-07T19:14:53.036Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:oblomov"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.meetup.com/berlinexpatevents/events/",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "oblomov-eventbrite-pagination",
+              "message": "oblomov-eventbrite-pagination",
+              "evidence": [
+                {
+                  "sourceId": "source:oblomov-programme",
+                  "runId": "run:oblomov-changed-layout",
+                  "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+                  "captureHash": "509f5013414474f3c5b4fd025c7e440931ffcea3e1ad2d77df6c2deaddc57c9f",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:095e2d1469247acb55defbb1d8953e9e3f3a9a68cbf058aa0f521a184246d850",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-changed",
+            "nativePerformanceId": "meetup-changed",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Still in prefix",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07T21:00:00+01:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/changed/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-changed-layout",
+              "url": "https://www.meetup.com/berlinexpatevents/events/",
+              "captureHash": "0243bd5965ba8a2051c611420053fe45361e0fa534a2cbec5cc238f65f1efa79",
+              "locator": "meetup-changed",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "0d45fd74c88dad4024c3089fe7d4aa3d619a4bac1e7153b5aab542ae050c1a75",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "oblomov-eventbrite-pagination",
+          "message": "oblomov-eventbrite-pagination",
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-changed-layout",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2026-12-07&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "509f5013414474f3c5b4fd025c7e440931ffcea3e1ad2d77df6c2deaddc57c9f",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:oblomov-programme",
+      "runId": "run:oblomov-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-06-20",
+        "to": "2027-06-20"
+      },
+      "referenceTime": "2026-12-07T19:14:53.036Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.meetup.com/berlinexpatevents/events/",
+          "captureHash": "728c6713e2a99ce1f6b1f502844232a0a5592c5b04c4ca70d64a372caaf6b46e",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"query\":{\"slug\":\"berlinexpatevents\"},\"props\":{\"pageProps\":{\"__APOLLO_STATE__\":{\"Group:36562693\":{\"id\":\"36562693\",\"timezone\":\"Europe/Berlin\",\"urlname\":\"berlinexpatevents\",\"events({\\\"filter\\\":{\\\"beforeDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":10,\\\"sort\\\":\\\"DESC\\\"})\":{\"totalCount\":681,\"pageInfo\":{\"hasNextPage\":true},\"edges\":[{\"node\":{\"__ref\":\"Event:317459132\"}},{\"node\":{\"__ref\":\"Event:317640171\"}},{\"node\":{\"__ref\":\"Event:317640169\"}},{\"node\":{\"__ref\":\"Event:317400705\"}},{\"node\":{\"__ref\":\"Event:317359625\"}},{\"node\":{\"__ref\":\"Event:317549246\"}},{\"node\":{\"__ref\":\"Event:317549237\"}},{\"node\":{\"__ref\":\"Event:317203870\"}},{\"node\":{\"__ref\":\"Event:317303161\"}},{\"node\":{\"__ref\":\"Event:317258637\"}}]},\"events({\\\"filter\\\":{\\\"afterDateTime\\\":\\\"2026-12-07T19:14:53.036Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":30,\\\"sort\\\":\\\"ASC\\\"})\":{\"totalCount\":70,\"pageInfo\":{\"hasNextPage\":true},\"edges\":[{\"node\":{\"__ref\":\"Event:317503008\"}},{\"node\":{\"__ref\":\"Event:317729211\"}},{\"node\":{\"__ref\":\"Event:317729192\"}},{\"node\":{\"__ref\":\"Event:317729200\"}},{\"node\":{\"__ref\":\"Event:317555978\"}},{\"node\":{\"__ref\":\"Event:317597611\"}},{\"node\":{\"__ref\":\"Event:317648606\"}},{\"node\":{\"__ref\":\"Event:317691970\"}},{\"node\":{\"__ref\":\"Event:pqvmztyjcqbkc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtyjcqbnc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykccbfb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykccbjb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykccbnb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykccbrb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykccbwb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykccbbc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykccbgc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykccbkc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykccbpc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcdbfb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcdbkb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcdbnb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcdbsb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcdbwb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcdbcc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcdbgc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcdblc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcfbfb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcfbkb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcfbnb\"}}]}},\"Event:317459132\":{\"id\":\"317459132\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317459132/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-12-06T19:30:00+01:00\"},\"Venue:26712803\":{\"id\":\"26712803\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7\"},\"Event:317640171\":{\"id\":\"317640171\",\"title\":\"Breaking Bed: English Stand-up About Love & Dating F*ckups 05.12.26\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317640171/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-12-05T19:30:00+01:00\"},\"Event:317640169\":{\"id\":\"317640169\",\"title\":\"There and Back Again: English Stand-up About Travel & Expat Life 04.12.26\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317640169/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:28340069\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-12-04T20:30:00+01:00\"},\"Venue:28340069\":{\"id\":\"28340069\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Event:317400705\":{\"id\":\"317400705\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317400705/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-12-02T19:30:00+01:00\"},\"Venue:27678417\":{\"id\":\"27678417\",\"name\":\"Göttin der Weisheit, Lenaustraße 5, 12047 Berlin\",\"address\":\"Göttin der Weisheit, Lenaustraße 5, 12047 Berlin,\"},\"Event:317359625\":{\"id\":\"317359625\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317359625/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-11-29T19:30:00+01:00\"},\"Event:317549246\":{\"id\":\"317549246\",\"title\":\"Breaking Bed: English Stand-up About Love & Dating F*ckups 28.11.26\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317549246/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:28496481\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-11-28T19:30:00+01:00\"},\"Venue:28496481\":{\"id\":\"28496481\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Event:317549237\":{\"id\":\"317549237\",\"title\":\"English stand-up: Friday Comedy Selection 27.11.26\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317549237/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:24135657\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-11-27T20:30:00+01:00\"},\"Venue:24135657\":{\"id\":\"24135657\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustrasse 7, 12047 Berlin, Germany\"},\"Event:317203870\":{\"id\":\"317203870\",\"title\":\"Palma Palacios: Brown Widow / English Stand-up Special\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317203870/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:28437648\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-11-26T19:30:00+01:00\"},\"Venue:28437648\":{\"id\":\"28437648\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7, 12047 Berlin, Germany\"},\"Event:317303161\":{\"id\":\"317303161\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317303161/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-11-25T19:30:00+01:00\"},\"Event:317258637\":{\"id\":\"317258637\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317258637/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"PAST\",\"dateTime\":\"2026-11-22T19:30:00+01:00\"},\"Event:317503008\":{\"id\":\"317503008\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317503008/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-09T19:30:00+01:00\"},\"Event:317729211\":{\"id\":\"317729211\",\"title\":\"Tinder, Death and AI: English Comedy Special by Igor Mondae (CRO)\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317729211/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:28523754\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-11T19:30:00+01:00\"},\"Venue:28523754\":{\"id\":\"28523754\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Event:317729192\":{\"id\":\"317729192\",\"title\":\"Breaking Bed: English Stand-up About Love & Dating F*ckups 12.12.26\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317729192/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-12T19:30:00+01:00\"},\"Event:317729200\":{\"id\":\"317729200\",\"title\":\"Comedia en español: La Chisma 12.12.26\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317729200/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:28382597\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-12T20:00:00+01:00\"},\"Venue:28382597\":{\"id\":\"28382597\",\"name\":\"Göttin der Weisheit\",\"address\":\"Lenaustraße 5, 12047 Berlin-Bezirk Neukölln, Germany\"},\"Event:317555978\":{\"id\":\"317555978\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317555978/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-13T19:30:00+01:00\"},\"Event:317597611\":{\"id\":\"317597611\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317597611/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-16T19:30:00+01:00\"},\"Event:317648606\":{\"id\":\"317648606\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317648606/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-20T19:30:00+01:00\"},\"Event:317691970\":{\"id\":\"317691970\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/317691970/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-23T19:30:00+01:00\"},\"Event:pqvmztyjcqbkc\":{\"id\":\"pqvmztyjcqbkc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztyjcqbkc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-27T19:30:00+01:00\"},\"Event:mhvpxtyjcqbnc\":{\"id\":\"mhvpxtyjcqbnc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtyjcqbnc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2026-12-30T19:30:00+01:00\"},\"Event:pqvmztykccbfb\":{\"id\":\"pqvmztykccbfb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykccbfb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-03T19:30:00+01:00\"},\"Event:mhvpxtykccbjb\":{\"id\":\"mhvpxtykccbjb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykccbjb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-06T19:30:00+01:00\"},\"Event:pqvmztykccbnb\":{\"id\":\"pqvmztykccbnb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykccbnb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-10T19:30:00+01:00\"},\"Event:mhvpxtykccbrb\":{\"id\":\"mhvpxtykccbrb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykccbrb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-13T19:30:00+01:00\"},\"Event:pqvmztykccbwb\":{\"id\":\"pqvmztykccbwb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykccbwb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-17T19:30:00+01:00\"},\"Event:mhvpxtykccbbc\":{\"id\":\"mhvpxtykccbbc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykccbbc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-20T19:30:00+01:00\"},\"Event:pqvmztykccbgc\":{\"id\":\"pqvmztykccbgc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykccbgc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-24T19:30:00+01:00\"},\"Event:mhvpxtykccbkc\":{\"id\":\"mhvpxtykccbkc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykccbkc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-27T19:30:00+01:00\"},\"Event:pqvmztykccbpc\":{\"id\":\"pqvmztykccbpc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykccbpc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-01-31T19:30:00+01:00\"},\"Event:mhvpxtykcdbfb\":{\"id\":\"mhvpxtykcdbfb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcdbfb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-03T19:30:00+01:00\"},\"Event:pqvmztykcdbkb\":{\"id\":\"pqvmztykcdbkb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcdbkb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-07T19:30:00+01:00\"},\"Event:mhvpxtykcdbnb\":{\"id\":\"mhvpxtykcdbnb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcdbnb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-10T19:30:00+01:00\"},\"Event:pqvmztykcdbsb\":{\"id\":\"pqvmztykcdbsb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcdbsb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-14T19:30:00+01:00\"},\"Event:mhvpxtykcdbwb\":{\"id\":\"mhvpxtykcdbwb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcdbwb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-17T19:30:00+01:00\"},\"Event:pqvmztykcdbcc\":{\"id\":\"pqvmztykcdbcc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcdbcc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-21T19:30:00+01:00\"},\"Event:mhvpxtykcdbgc\":{\"id\":\"mhvpxtykcdbgc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcdbgc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-24T19:30:00+01:00\"},\"Event:pqvmztykcdblc\":{\"id\":\"pqvmztykcdblc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcdblc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-02-28T19:30:00+01:00\"},\"Event:mhvpxtykcfbfb\":{\"id\":\"mhvpxtykcfbfb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcfbfb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-03T19:30:00+01:00\"},\"Event:pqvmztykcfbkb\":{\"id\":\"pqvmztykcfbkb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcfbkb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-07T19:30:00+01:00\"},\"Event:mhvpxtykcfbnb\":{\"id\":\"mhvpxtykcfbnb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcfbnb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-10T19:30:00+01:00\"}}}}}</script></html>"
+        },
+        {
+          "url": "https://www.meetup.com/berlinexpatevents/events/?type=upcoming&startDate=2027-03-10",
+          "captureHash": "dc2092b72e8cff137a82018d74357c64e0160680d2e53eec57dddad4414ebd25",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"query\":{\"slug\":\"berlinexpatevents\",\"type\":\"upcoming\",\"startDate\":\"2027-03-10\"},\"props\":{\"pageProps\":{\"__APOLLO_STATE__\":{\"Group:36562693\":{\"id\":\"36562693\",\"timezone\":\"Europe/Berlin\",\"urlname\":\"berlinexpatevents\",\"events({\\\"filter\\\":{\\\"afterDateTime\\\":\\\"2027-03-09T23:00:00.000Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":30,\\\"sort\\\":\\\"ASC\\\"})\":{\"totalCount\":41,\"pageInfo\":{\"hasNextPage\":true},\"edges\":[{\"node\":{\"__ref\":\"Event:mhvpxtykcfbnb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcfbsb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcfbwb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcfbcc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcfbgc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcfblc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcfbpc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcgbgb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcgbkb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcgbpb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcgbsb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcgbxb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcgbcc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcgbhc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcgblc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykchbdb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykchbhb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykchbmb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykchbqb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykchbvb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykchbzb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykchbfc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykchbjc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykchbnc\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcjbdb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcjbjb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcjbmb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcjbrb\"}},{\"node\":{\"__ref\":\"Event:mhvpxtykcjbvb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcjbbc\"}}]}},\"Event:mhvpxtykcfbnb\":{\"id\":\"mhvpxtykcfbnb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcfbnb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-10T19:30:00+01:00\"},\"Venue:27678417\":{\"id\":\"27678417\",\"name\":\"Göttin der Weisheit, Lenaustraße 5, 12047 Berlin\",\"address\":\"Göttin der Weisheit, Lenaustraße 5, 12047 Berlin,\"},\"Event:pqvmztykcfbsb\":{\"id\":\"pqvmztykcfbsb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcfbsb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-14T19:30:00+01:00\"},\"Venue:26712803\":{\"id\":\"26712803\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7\"},\"Event:mhvpxtykcfbwb\":{\"id\":\"mhvpxtykcfbwb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcfbwb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-17T19:30:00+01:00\"},\"Event:pqvmztykcfbcc\":{\"id\":\"pqvmztykcfbcc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcfbcc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-21T19:30:00+01:00\"},\"Event:mhvpxtykcfbgc\":{\"id\":\"mhvpxtykcfbgc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcfbgc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-24T19:30:00+01:00\"},\"Event:pqvmztykcfblc\":{\"id\":\"pqvmztykcfblc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcfblc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-28T19:30:00+02:00\"},\"Event:mhvpxtykcfbpc\":{\"id\":\"mhvpxtykcfbpc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcfbpc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-03-31T19:30:00+02:00\"},\"Event:pqvmztykcgbgb\":{\"id\":\"pqvmztykcgbgb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcgbgb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-04T19:30:00+02:00\"},\"Event:mhvpxtykcgbkb\":{\"id\":\"mhvpxtykcgbkb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcgbkb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-07T19:30:00+02:00\"},\"Event:pqvmztykcgbpb\":{\"id\":\"pqvmztykcgbpb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcgbpb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-11T19:30:00+02:00\"},\"Event:mhvpxtykcgbsb\":{\"id\":\"mhvpxtykcgbsb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcgbsb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-14T19:30:00+02:00\"},\"Event:pqvmztykcgbxb\":{\"id\":\"pqvmztykcgbxb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcgbxb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-18T19:30:00+02:00\"},\"Event:mhvpxtykcgbcc\":{\"id\":\"mhvpxtykcgbcc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcgbcc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-21T19:30:00+02:00\"},\"Event:pqvmztykcgbhc\":{\"id\":\"pqvmztykcgbhc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcgbhc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-25T19:30:00+02:00\"},\"Event:mhvpxtykcgblc\":{\"id\":\"mhvpxtykcgblc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcgblc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-04-28T19:30:00+02:00\"},\"Event:pqvmztykchbdb\":{\"id\":\"pqvmztykchbdb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykchbdb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-02T19:30:00+02:00\"},\"Event:mhvpxtykchbhb\":{\"id\":\"mhvpxtykchbhb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykchbhb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-05T19:30:00+02:00\"},\"Event:pqvmztykchbmb\":{\"id\":\"pqvmztykchbmb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykchbmb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-09T19:30:00+02:00\"},\"Event:mhvpxtykchbqb\":{\"id\":\"mhvpxtykchbqb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykchbqb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-12T19:30:00+02:00\"},\"Event:pqvmztykchbvb\":{\"id\":\"pqvmztykchbvb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykchbvb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-16T19:30:00+02:00\"},\"Event:mhvpxtykchbzb\":{\"id\":\"mhvpxtykchbzb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykchbzb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-19T19:30:00+02:00\"},\"Event:pqvmztykchbfc\":{\"id\":\"pqvmztykchbfc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykchbfc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-23T19:30:00+02:00\"},\"Event:mhvpxtykchbjc\":{\"id\":\"mhvpxtykchbjc\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykchbjc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-26T19:30:00+02:00\"},\"Event:pqvmztykchbnc\":{\"id\":\"pqvmztykchbnc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykchbnc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-05-30T19:30:00+02:00\"},\"Event:mhvpxtykcjbdb\":{\"id\":\"mhvpxtykcjbdb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcjbdb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-02T19:30:00+02:00\"},\"Event:pqvmztykcjbjb\":{\"id\":\"pqvmztykcjbjb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcjbjb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-06T19:30:00+02:00\"},\"Event:mhvpxtykcjbmb\":{\"id\":\"mhvpxtykcjbmb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcjbmb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-09T19:30:00+02:00\"},\"Event:pqvmztykcjbrb\":{\"id\":\"pqvmztykcjbrb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcjbrb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-13T19:30:00+02:00\"},\"Event:mhvpxtykcjbvb\":{\"id\":\"mhvpxtykcjbvb\",\"title\":\"Beer 'n Mic: English stand-up with 8 comedians!\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/mhvpxtykcjbvb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:27678417\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-16T19:30:00+02:00\"},\"Event:pqvmztykcjbbc\":{\"id\":\"pqvmztykcjbbc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcjbbc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-20T19:30:00+02:00\"}}}}}</script></html>"
+        },
+        {
+          "url": "https://www.meetup.com/berlinexpatevents/events/?type=upcoming&startDate=2027-06-20",
+          "captureHash": "cf5d7664aeb63292ab521f4d16090e262bb5a833e13e57c2f0e0d95255f1d670",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=utf-8",
+          "body": "<!doctype html><html><script id=\"__NEXT_DATA__\" type=\"application/json\">{\"query\":{\"slug\":\"berlinexpatevents\",\"type\":\"upcoming\",\"startDate\":\"2027-06-20\"},\"props\":{\"pageProps\":{\"__APOLLO_STATE__\":{\"Group:36562693\":{\"id\":\"36562693\",\"timezone\":\"Europe/Berlin\",\"urlname\":\"berlinexpatevents\",\"events({\\\"filter\\\":{\\\"afterDateTime\\\":\\\"2027-06-19T22:00:00.000Z\\\",\\\"status\\\":[\\\"ACTIVE\\\",\\\"PAST\\\",\\\"CANCELLED\\\"]},\\\"first\\\":30,\\\"sort\\\":\\\"ASC\\\"})\":{\"totalCount\":12,\"pageInfo\":{\"hasNextPage\":false},\"edges\":[{\"node\":{\"__ref\":\"Event:pqvmztykcjbbc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcjbkc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykckbgb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykckbpb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykckbxb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykckbhc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykclbcb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykclblb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykclbtb\"}},{\"node\":{\"__ref\":\"Event:pqvmztykclbdc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykclbmc\"}},{\"node\":{\"__ref\":\"Event:pqvmztykcmbhb\"}}]}},\"Event:pqvmztykcjbbc\":{\"id\":\"pqvmztykcjbbc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcjbbc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-20T19:30:00+02:00\"},\"Venue:26712803\":{\"id\":\"26712803\",\"name\":\"Oblomov Kreuzkoelln\",\"address\":\"Lenaustraße 7\"},\"Event:pqvmztykcjbkc\":{\"id\":\"pqvmztykcjbkc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcjbkc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-06-27T19:30:00+02:00\"},\"Event:pqvmztykckbgb\":{\"id\":\"pqvmztykckbgb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykckbgb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-07-04T19:30:00+02:00\"},\"Event:pqvmztykckbpb\":{\"id\":\"pqvmztykckbpb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykckbpb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-07-11T19:30:00+02:00\"},\"Event:pqvmztykckbxb\":{\"id\":\"pqvmztykckbxb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykckbxb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-07-18T19:30:00+02:00\"},\"Event:pqvmztykckbhc\":{\"id\":\"pqvmztykckbhc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykckbhc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-07-25T19:30:00+02:00\"},\"Event:pqvmztykclbcb\":{\"id\":\"pqvmztykclbcb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykclbcb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-08-01T19:30:00+02:00\"},\"Event:pqvmztykclblb\":{\"id\":\"pqvmztykclblb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykclblb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-08-08T19:30:00+02:00\"},\"Event:pqvmztykclbtb\":{\"id\":\"pqvmztykclbtb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykclbtb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-08-15T19:30:00+02:00\"},\"Event:pqvmztykclbdc\":{\"id\":\"pqvmztykclbdc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykclbdc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-08-22T19:30:00+02:00\"},\"Event:pqvmztykclbmc\":{\"id\":\"pqvmztykclbmc\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykclbmc/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-08-29T19:30:00+02:00\"},\"Event:pqvmztykcmbhb\":{\"id\":\"pqvmztykcmbhb\",\"title\":\"English stand-up: Sunday Comedy Party\",\"eventUrl\":\"https://www.meetup.com/berlinexpatevents/events/pqvmztykcmbhb/\",\"group\":{\"__ref\":\"Group:36562693\"},\"venue\":{\"__ref\":\"Venue:26712803\"},\"isOnline\":false,\"status\":\"ACTIVE\",\"dateTime\":\"2027-09-05T19:30:00+02:00\"}}}}}</script></html>"
+        },
+        {
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2027-06-20&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "8cd96fc39b10192851ea2214879b0c670478b116b3aa3ab07fadfe4ddbb82ae7",
+          "status": 200,
+          "representation": "json",
+          "contentType": "application/json; charset=utf-8",
+          "body": "{\"events\":[],\"page\":1,\"page_size\":20,\"has_more\":false}"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:oblomov-programme",
+      "adapterVersion": "oblomov-programme-v1",
+      "runId": "run:oblomov-previous-good",
+      "startedAt": "2026-12-07T19:14:53.036Z",
+      "finishedAt": "2026-12-07T19:14:53.036Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-06-20",
+        "to": "2027-06-20"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:oblomov-programme",
+          "runId": "run:oblomov-previous-good",
+          "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2027-06-20&page=1&page_size=20&order_by=start_asc&include_started=true",
+          "captureHash": "8cd96fc39b10192851ea2214879b0c670478b116b3aa3ab07fadfe4ddbb82ae7",
+          "locator": "eventbrite.events.page-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 4,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-06-20",
+            "to": "2027-06-20"
+          },
+          "locationIds": [
+            "location:oblomov"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-previous-good",
+              "url": "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2027-06-20&page=1&page_size=20&order_by=start_asc&include_started=true",
+              "captureHash": "8cd96fc39b10192851ea2214879b0c670478b116b3aa3ab07fadfe4ddbb82ae7",
+              "locator": "eventbrite.events.page-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.meetup.com/berlinexpatevents/events/",
+            "https://www.meetup.com/berlinexpatevents/events/?type=upcoming&startDate=2027-03-10",
+            "https://www.meetup.com/berlinexpatevents/events/?type=upcoming&startDate=2027-06-20",
+            "https://www.eventbrite.de/api/organizer-profile/organizers/52798408723/events-from-date/?from_date=2027-06-20&page=1&page_size=20&order_by=start_asc&include_started=true"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1b1e4c3c4c986b65787697933db7336483b6df09b7e58df306860b9629a2f942",
+          "identity": {
+            "sourceId": "source:oblomov-programme",
+            "occurrenceKey": "native:meetup-pqvmztykcjbbc",
+            "nativePerformanceId": "meetup-pqvmztykcjbbc",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "English stand-up: Sunday Comedy Party",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-06-20",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "rawText": null,
+                "interpretation": "source-date-only",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-06-20T19:30:00+02:00"
+            },
+            "locationIds": [
+              "location:oblomov"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "eventUrl": "https://www.meetup.com/berlinexpatevents/events/pqvmztykcjbbc/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:oblomov-programme",
+              "runId": "run:oblomov-previous-good",
+              "url": "https://www.meetup.com/berlinexpatevents/events/?type=upcoming&startDate=2027-03-10",
+              "captureHash": "dc2092b72e8cff137a82018d74357c64e0160680d2e53eec57dddad4414ebd25",
+              "locator": "meetup-pqvmztykcjbbc",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "11a908b0f416144367e1d208cba10a88773240d938a889b0ae8b95412a903e7f",
+          "firstSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastSeenAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedAt": "2026-12-07T19:14:53.036Z",
+          "lastConfirmedRunId": "run:oblomov-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  }
+]
