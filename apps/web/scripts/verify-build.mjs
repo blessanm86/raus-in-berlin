@@ -331,6 +331,13 @@ const fallback = await read('dist/programme/index.html');
 assert.match(fallback, /data-nojs-programme/);
 assert.match(fallback, /content="noindex,follow"/);
 assert.doesNotMatch(fallback, /<astro-island\b|\son[a-z]+\s*=|javascript:/i);
+const tracker = 'https://cloud.umami.is/script.js';
+for (const file of files.filter((file) => file.endsWith('.html'))) {
+  const tracks =
+    productionIndexing(process.env.WEB_DEPLOY_TARGET) &&
+    (file === 'index.html' || file === 'programme/index.html');
+  assert.equal((await read(`dist/${file}`)).includes(tracker), tracks, `Analytics scope: ${file}`);
+}
 if (paths.length)
   assert.match(home, /<noscript>[\s\S]*?<a href="\/programme\/">Browse the full programme/);
 assert.equal((fallback.match(/data-event-day=/g) ?? []).length, real.events.length);

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { productionIndexing } from '../lib/site-policy';
+import ProgrammeAnalytics from '../components/ProgrammeAnalytics.astro';
 import { ProgrammeHeader, ProgrammeFooter } from '../components/programme/ProgrammeHeader';
 import { PublicationNotice, ProgrammeNotices } from '../components/programme/PublicationNotice';
 import { ProgressiveProgramme } from '../components/programme/ProgressiveProgramme';
@@ -50,6 +51,7 @@ const maximum = catalogue.events.reduce(
   socialImage={new URL('/social-card.png', Astro.site)}
   releaseSha={process.env.RELEASE_SHA ?? ''}
 >
+  <ProgrammeAnalytics slot="head" />
   <div
     class="wg-programme"
     data-programme

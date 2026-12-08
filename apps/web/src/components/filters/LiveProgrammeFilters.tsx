@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ProgrammeList, ProgrammeMeter } from '../programme/ProgressiveProgramme';
 import type { EventCatalogue } from '../../lib/events';
 import { berlinToday } from '../../lib/date-range';
+import { trackFilterChanges } from '../../lib/filter-analytics';
 import {
   emptyFilters,
   filterUrl,
@@ -38,6 +39,7 @@ export function LiveProgrammeFilters({
   const [indexFailed, setIndexFailed] = useState(false);
   const [listHost, setListHost] = useState<HTMLElement | null>(null);
   const [state, setState] = useState(emptyFilters);
+  const applied = useRef(state);
   const [today, setToday] = useState(referenceDate);
   const [error, setError] = useState<string>();
   const searchSession = useRef(false);
@@ -61,6 +63,8 @@ export function LiveProgrammeFilters({
     const url = filterUrl(window.location.href, next);
     if (url !== window.location.pathname + window.location.search + window.location.hash)
       window.history[method](window.history.state, '', url);
+    trackFilterChanges(applied.current, next, mode === 'search' && searchSession.current);
+    applied.current = next;
     searchSession.current = mode === 'search';
     setError(undefined);
     setState(next);
@@ -82,6 +86,7 @@ export function LiveProgrammeFilters({
       const restore = () => {
         const restored = readFilters(window.location.search, options);
         setPanelOpen(false);
+        applied.current = restored.state;
         setState(restored.state);
         setError(restored.error);
         searchSession.current = false;

@@ -151,6 +151,14 @@ BLE-174 connects `https://rausinberlin.de` to this same project. See the
 [domain runbook](web-domain.md) for Porkbun records, www-to-apex routing, renewal
 ownership, verification and domain rollback. The current production indexing policy is documented in [SEO policy](web-seo.md).
 
+## Programme analytics
+
+Production builds load [Umami Cloud](https://cloud.umami.is/) only on `https://rausinberlin.de`, on the homepage and full programme. Umami's standard page views provide referrer, country, browser, OS and device reports. The browser loads the tracker from `cloud.umami.is` and sends requests to `gateway.umami.is`; the account's EU region controls analytics storage. No cookies, browser storage, session replay or custom visitor IDs are used.
+
+`outbound` sends `kind` and `venue`, never the event title or destination URL. The current programme has event-title links and no separate ticket links. `filter` sends `facet` and `value` for each changed facet: selected IDs, `cleared`, a date preset, a custom range's inclusive day count, or `used` for search. Search typing in a single session does not emit one event per keystroke. Drafts and browser history restores do not send filter events. Page and referrer URLs omit queries and fragments; raw search text and exact custom dates are never sent.
+
+Budget about 10 counted events per visit: one page view, two filter changes and one outbound click, counting each custom event and its two properties. At 1,000 monthly visits that's about 10,000 events, 10% of the 100,000-event Hobby cap. Actual traffic is unknown; check the dashboard's Usage after the first week. Collection pauses at the cap.
+
 ## Actions migration verification — 15 November 2026
 
 The first authenticated Actions preview completed in run

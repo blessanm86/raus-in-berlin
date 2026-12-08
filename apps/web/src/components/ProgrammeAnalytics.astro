@@ -1,0 +1,31 @@
+---
+import { productionIndexing } from '../lib/site-policy';
+---
+
+{import.meta.env.PROD && productionIndexing(import.meta.env.WEB_DEPLOY_TARGET) && <script
+  is:inline
+  type="module"
+>
+    if (location.origin === 'https://rausinberlin.de') {
+      const tracker = document.createElement('script');
+      tracker.async = true;
+      tracker.src = 'https://cloud.umami.is/script.js';
+      tracker.dataset.websiteId = 'e1e950ef-698a-4e1b-9675-bef4928e9b76';
+      tracker.dataset.domains = 'rausinberlin.de';
+      tracker.dataset.excludeSearch = 'true';
+      tracker.dataset.excludeHash = 'true';
+      document.head.append(tracker);
+
+      // Keep ordinary, modifier and middle clicks native, even if the tracker is blocked.
+      const outbound = (event) => {
+        if (event.defaultPrevented || event.button !== (event.type === 'auxclick' ? 1 : 0)) return;
+        const link = event.target.closest?.('a[data-outbound]');
+        const kind = link?.dataset.outbound;
+        if ((kind !== 'event' && kind !== 'ticket') || link.origin === location.origin) return;
+        const venue = link.closest('[data-event-venue]')?.dataset.eventVenue;
+        if (venue) window.umami?.track('outbound', { kind, venue }).catch(() => {});
+      };
+      document.addEventListener('click', outbound);
+      document.addEventListener('auxclick', outbound);
+    }
+  </script>}

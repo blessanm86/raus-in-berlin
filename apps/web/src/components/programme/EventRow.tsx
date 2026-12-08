@@ -30,7 +30,15 @@ export function EventRow({ event, idPrefix = '' }: { event: EventPreview; idPref
         {event.genre && event.genre !== 'N/A' && (
           <span className="wg-event-genre">{event.genre}</span>
         )}
-        <h3>{primary ? <a href={primary.url}>{title}</a> : title}</h3>
+        <h3>
+          {primary ? (
+            <a href={primary.url} data-outbound="event">
+              {title}
+            </a>
+          ) : (
+            title
+          )}
+        </h3>
         {Boolean(event.statusLabels?.length) && (
           <p className="wg-event-status">{event.statusLabels!.join(' · ')}</p>
         )}

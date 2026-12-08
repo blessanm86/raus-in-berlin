@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProgrammeAnalytics from '../../components/ProgrammeAnalytics.astro';
 import { ProgrammeHeader, ProgrammeFooter } from '../../components/programme/ProgrammeHeader';
 import { EventDay } from '../../components/programme/EventDay';
 import { EmptyState } from '../../components/programme/ResultsSummary';
@@ -17,6 +18,7 @@ const groups = Map.groupBy(catalogue.events, eventDay);
   themeColor={themeBackgrounds.dark}
   lightThemeColor={themeBackgrounds.light}
 >
+  <ProgrammeAnalytics slot="head" />
   <div class="wg-programme">
     <a class="wg-skip" href="#programme">
       Skip to events
