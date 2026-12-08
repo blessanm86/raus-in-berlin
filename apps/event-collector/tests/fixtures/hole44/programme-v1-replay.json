@@ -204,13 +204,11 @@
         }
       ]
     },
-    "expectedSourceHash": "30186216e9e2379ce81161f2dd3b719a9eaeaa79b625b6aa632a876bcb729c78",
-    "accepted": false,
-    "recordCount": 0,
+    "expectedSourceHash": "29633cb745fb41c6d054887a774649a43bbbb2a66d5a08081310e9c6a6309f6e",
+    "accepted": true,
+    "recordCount": 2,
     "diagnosticCodes": [
-      "hole44-unresolved-change-notice",
-      "termination-proof-required",
-      "unexplained-empty"
+      "unrecognized-status-notice"
     ]
   },
   {
@@ -391,5 +389,95 @@
     "accepted": true,
     "recordCount": 1,
     "diagnosticCodes": []
+  },
+  {
+    "id": "verified-new-location",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-verified-new-location",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\r\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\r\n        <div class=\"event_day\">02</div>\r\n        <div class=\"event_month\">März 2027</div>\r\n        <div class=\"event_start\">20:00</div>\r\n</div>\r\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\r\n\r\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Verlegt! Neuer Ort: Hole⁴⁴ statt Mikropol. Bereits gekaufte Tickets behalten ihre Gültigkeit.</span>\r\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-piss/\"> PISS</a>\r\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/hardcore/\">Hardcore</a>, <a href=\"https://hole-berlin.de/events/genre/punk/\">Punk</a> </div>\r\n</div>\r\n\r\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "afc3cbad399be7c39cd3b77467074e13b0cdc92f7e2720d09b3d5b2f134f6a5b",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "fcef3f06481397ad83d675437526db5826b4d837347b6ad06be91095535dda19",
+    "accepted": true,
+    "recordCount": 2,
+    "diagnosticCodes": []
+  },
+  {
+    "id": "unverified-new-location",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-unverified-new-location",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\r\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\r\n        <div class=\"event_day\">02</div>\r\n        <div class=\"event_month\">März 2027</div>\r\n        <div class=\"event_start\">20:00</div>\r\n</div>\r\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\r\n\r\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Verlegt! Neuer Ort: Kesselhaus statt Mikropol. Bereits gekaufte Tickets behalten ihre Gültigkeit.</span>\r\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-piss/\"> PISS</a>\r\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/hardcore/\">Hardcore</a>, <a href=\"https://hole-berlin.de/events/genre/punk/\">Punk</a> </div>\r\n</div>\r\n\r\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "3d79791b359700d0a8f83588dd2b3f59469365daf5dfb14c13e023572db2907f",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "cbd981a8db34c1ae883944fd82a9f9eaf55f8163ea0c9354b63abca2266f645c",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unresolved-relocation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "notice-without-relocation",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-notice-without-relocation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "referenceTime": "2026-12-05T13:49:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\"><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">29</div>\n        <div class=\"event_month\">Jan. 2027</div>\n        <div class=\"event_start\">20:00</div>\n</div>\n<div class=\"event-data changes grid-90 tablet-grid-80 mobile-grid-70\">\n\n<span class=\"changes\"><i class=\"fa fa-info-circle fa-lg\"></i> Bitte die neue Einlasszeit beachten!</span>\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-killerpilze/\"> KILLERPILZE</a>\n<div class=\"event-tags\"><a href=\"https://hole-berlin.de/events/genre/alternative-rock/\">Alternative-Rock</a>, <a href=\"https://hole-berlin.de/events/genre/pop-rock/\">Pop-Rock</a>, <a href=\"https://hole-berlin.de/events/genre/punk-rock/\">Punk Rock</a> </div>\n</div>\n\n</li><li class=\"event-item\">\n<div class=\"event_date grid-10 tablet-grid-20 mobile-grid-30\">\n        <div class=\"event_day\">24</div>\n        <div class=\"event_month\">Okt. 2027</div>\n        <div class=\"event_start\">19:00</div>\n</div>\n<div class=\"event-data grid-90 tablet-grid-80 mobile-grid-70\">\n\n\n<a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-declan-j-donovan/\"> Declan J Donovan</a>\n<div class=\"event-tags\"> </div>\n</div>\n\n</li></ul></div></div></p></div></div></div></article></main>",
+          "captureHash": "02a27c2d900f774f66ca81b39f986ee666f49461f9a26db2d16068accbb55a71",
+          "representation": "html"
+        }
+      ]
+    },
+    "expectedSourceHash": "c1ac25acbbeea8a9443d49f5a71ff8a44faaa7243db618566b3301a4d480f9bf",
+    "accepted": true,
+    "recordCount": 2,
+    "diagnosticCodes": [
+      "unrecognized-status-notice"
+    ]
   }
 ]
