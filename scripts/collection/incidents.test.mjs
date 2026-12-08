@@ -301,7 +301,7 @@ test('one dropped listing row survives the venue gate, updates one incident, the
   const { registry, runId, startedAt, finishedAt } = approvalFixture;
   const original = approvalFixture.results[0].sources[0];
   const capture = original.observations[0].evidence[0];
-  function collectRows(total, bad, row = 1) {
+  function collectRows(total, bad, row = 1, reason = 'missing-title') {
     const observations = Array.from({ length: total - bad }, (_, index) => {
       const value = original.observations[0];
       return {
@@ -311,7 +311,7 @@ test('one dropped listing row survives the venue gate, updates one incident, the
       };
     });
     const diagnostics = Array.from({ length: bad }, (_, index) =>
-      droppedRow('missing-title', capture, row + index),
+      droppedRow(reason, capture, row + index),
     );
     const results = gateLegacyProviders({
       registry,
@@ -345,9 +345,12 @@ test('one dropped listing row survives the venue gate, updates one incident, the
   assert(records[0].body.includes(capture.captureHash));
   assert(records[0].body.includes(traceLink));
   assert(!records[0].body.includes(capture.url));
-  assert.deepEqual(await sync({ runId: 102, summary: summary(collectRows(50, 1, 23)) }), []);
+  assert.deepEqual(
+    await sync({ runId: 102, summary: summary(collectRows(50, 1, 23, 'unresolved-relocation')) }),
+    [],
+  );
   assert.equal(records.length, 1);
-  assert.match(records[0].comments[0].body, /row 23/);
+  assert.match(records[0].comments[0].body, /`row-dropped-unresolved-relocation`.*row 23/);
   assert(records[0].comments[0].body.includes(traceLink));
 
   for (const [total, bad, disposition] of [
