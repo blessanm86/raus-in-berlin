@@ -6,6 +6,7 @@ import { z } from 'zod';
 import {
   MasterSchema,
   ReadableMasterSchema,
+  masterFileJson,
   stableJson,
   StorageConflict,
   StorageLocked,
@@ -193,7 +194,7 @@ export async function restoreMaster(
     )
       throw new StorageConflict('Restore revision must exceed both known master revisions');
     const proposed = MasterSchema.parse({ ...recovered, revision: request.nextRevision });
-    const bytes = Buffer.from(stableJson(proposed));
+    const bytes = Buffer.from(masterFileJson(proposed));
     const transaction = randomUUID();
     const temporary = `${writer.path}.${transaction}.tmp`;
     try {

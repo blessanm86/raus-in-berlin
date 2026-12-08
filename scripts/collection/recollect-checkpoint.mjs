@@ -1,7 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/report.js';
-import { stableJson, summarizeRun } from '../../apps/event-collector/dist/storage/master.js';
+import {
+  masterFileJson,
+  stableJson,
+  summarizeRun,
+} from '../../apps/event-collector/dist/storage/master.js';
 import { sha256, venueHealthPath } from '../checkpoints/store.mjs';
 import { berlinDate, reportPath } from './object-paths.mjs';
 
@@ -111,7 +115,7 @@ export async function provesRecollectNoChange({ root, base, before, after, curre
   if (
     !oldFiles.has(oldReportPath) ||
     !newFiles.has(newReportPath) ||
-    sha256(Buffer.from(stableJson(after))) !== newFiles.get(masterPath)?.sha256
+    sha256(Buffer.from(masterFileJson(after))) !== newFiles.get(masterPath)?.sha256
   )
     return false;
 

@@ -18,7 +18,9 @@ registered observation sources, unique run IDs, and source/run references for
 confirmation, canonical provenance, notice evidence and revision evidence.
 
 Canonical JSON sorts object keys recursively, preserves all array order and ends
-with a newline. Invalid UTF-8 is rejected without replacement decoding; a leading BOM is
+with a newline. New master files omit indentation. Existing indented masters remain
+readable, and report and review fingerprints keep their existing encoding.
+Invalid UTF-8 is rejected without replacement decoding; a leading BOM is
 preserved for JSON rejection. The loaded SHA-256 hashes exact disk bytes, independently of the
 logical master revision. Whitespace-only external edits therefore conflict too.
 Callers construct deterministic domain array order; storage never changes evidence

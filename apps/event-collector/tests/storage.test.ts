@@ -89,14 +89,17 @@ describe('guarded durable master', () => {
   });
   it('initializes atomically and retains exact recoverable prior bytes', async () => {
     const { path, dir } = await fixture();
+    let firstBytes = '';
     await withMasterWriter(path, async (w) => {
       const first = await w.replace(await w.load(), master());
       expect(first.master?.revision).toBe(1);
+      firstBytes = await readFile(path, 'utf8');
+      expect(firstBytes).toBe(JSON.stringify(JSON.parse(stableJson(master()))) + '\n');
       const second = await w.replace(first, master(2));
       expect(second.hash).not.toBe(first.hash);
     });
     const backup = (await readdir(dir)).find((n) => n.includes('.backup-'))!;
-    expect(await readFile(join(dir, backup), 'utf8')).toBe(stableJson(master()));
+    expect(await readFile(join(dir, backup), 'utf8')).toBe(firstBytes);
     expect(JSON.parse(await readFile(path, 'utf8')).revision).toBe(2);
     expect((await readdir(dir)).some((n) => n.endsWith('.tmp') || n.endsWith('.lock'))).toBe(false);
   });

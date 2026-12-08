@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { defaultRegistry } from '../../apps/event-collector/dist/cli/config.js';
 import {
   MasterSchema,
+  masterFileJson,
   stableJson,
   summarizeRun,
 } from '../../apps/event-collector/dist/storage/master.js';
@@ -335,7 +336,7 @@ export async function migrateRegistryV2({
     fail('Every other active generated provider must already exist in the stored registry');
   const proposal = updatedMaster(current, review);
   onCheck?.('prepare-checkpoint');
-  const bytes = Buffer.from(stableJson(proposal));
+  const bytes = Buffer.from(masterFileJson(proposal));
   const masterSha256 = sha256(bytes);
   const writeRoot = join(root, 'next');
   await mkdir(join(writeRoot, 'data'), { recursive: true, mode: 0o700 });

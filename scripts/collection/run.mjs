@@ -43,7 +43,11 @@ import { writeTransferFailure } from './transfer-receipt.mjs';
 import { operationReportPaths, reportPath, berlinDate } from './object-paths.mjs';
 import { retainOperationalState } from './retention-state.mjs';
 import { pruneMaster } from '../../apps/event-collector/dist/storage/retention.js';
-import { stableJson, summarizeRun } from '../../apps/event-collector/dist/storage/master.js';
+import {
+  masterFileJson,
+  stableJson,
+  summarizeRun,
+} from '../../apps/event-collector/dist/storage/master.js';
 import {
   appendVenueHealth,
   VenueHealthHistorySchema,
@@ -337,7 +341,7 @@ async function runCheckpointedCollection({
       const current = await parseCheckpointMaster(bytes, { writable: true });
       const registry = services.registry;
       adoptedBytes = Buffer.from(
-        stableJson({
+        masterFileJson({
           ...current,
           revision: current.revision + 1,
           registry,

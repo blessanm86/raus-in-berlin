@@ -269,7 +269,7 @@ function parseWritableMaster(value: unknown): Master {
 }
 
 /** Object keys are canonical; array order remains domain data and is never silently changed. */
-export function stableJson(value: unknown): string {
+function sortedJson(value: unknown, indentation: number): string {
   function ordered(v: unknown): unknown {
     if (Array.isArray(v)) return v.map(ordered);
     if (v !== null && typeof v === 'object')
@@ -280,7 +280,16 @@ export function stableJson(value: unknown): string {
       );
     return v;
   }
-  return JSON.stringify(ordered(value), null, 2) + '\n';
+  return JSON.stringify(ordered(value), null, indentation) + '\n';
+}
+
+export function stableJson(value: unknown): string {
+  return sortedJson(value, 2);
+}
+
+/** Keep master files compact without changing report, review or proof fingerprints. */
+export function masterFileJson(master: Master): string {
+  return sortedJson(master, 0);
 }
 const hash = (bytes: string) => createHash('sha256').update(bytes).digest('hex');
 const missing = (e: unknown) => (e as NodeJS.ErrnoException).code === 'ENOENT';
@@ -411,7 +420,7 @@ class LockedMasterWriter implements MasterWriter {
         if (existing.revision !== loaded.master?.revision)
           throw new StorageConflict('Loaded revision changed');
       }
-      const bytes = stableJson(candidate);
+      const bytes = masterFileJson(candidate);
       created = true;
       await writeFlushed(temporary, bytes);
       const staged = await readUtf8(temporary);
