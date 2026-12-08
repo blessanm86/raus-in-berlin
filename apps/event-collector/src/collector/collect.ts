@@ -685,7 +685,12 @@ export async function collect(
                   });
               } catch (error) {
                 if (error instanceof GeneratedTransitionIsolationError) {
-                  const code = error.venueScoped
+                  // A close deadline discards this venue's result. Failed cleanup still stops the run.
+                  const venueScoped =
+                    error.venueScoped ||
+                    (error.phase === 'close' &&
+                      (error.reason === 'source-timeout' || error.reason === 'timeout'));
+                  const code = venueScoped
                     ? `generated-transition-venue-rejected-${error.reason}`
                     : error.message;
                   result.diagnostics.push({
@@ -694,7 +699,7 @@ export async function collect(
                     isolationPhase: error.phase,
                     isolationReason: error.reason,
                   });
-                  if (!error.venueScoped) throw error;
+                  if (!venueScoped) throw error;
                   return rejected(provider.id, code);
                 }
                 // Retain well-shaped candidates separately; raw exception strings/invalid opaque payloads may contain secrets.
