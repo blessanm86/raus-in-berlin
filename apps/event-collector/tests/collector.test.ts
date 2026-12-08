@@ -2,7 +2,11 @@ import { mkdtemp, readFile, readdir, rm, mkdir, symlink, writeFile } from 'node:
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { afterEach, expect, it, vi } from 'vitest';
-import { CollectionReportSchema, ProviderRegistrySchema } from '@raus-in-berlin/events';
+import {
+  CollectionReportSchema,
+  ProviderRegistrySchema,
+  SourceOccurrenceIdSchema,
+} from '@raus-in-berlin/events';
 import { collect, type CollectServices, type ProviderRuntime } from '../src/collector/collect.js';
 import {
   advanceUpcomingCountReference,
@@ -1543,6 +1547,88 @@ it.each(['lifecycle', 'notice', 'show', 'showTime', 'location', 'doors', 'end'] 
     }
   },
 );
+
+it.each([
+  ['the same official ticket URL is on sale again', 'accepted', undefined],
+  ['the badge vanished without a purchase link', 'quarantined', 'baseline-review'],
+  ['another row has an ambiguous status', 'quarantined', 'source-not-accepted'],
+  ['a required detail still failed', 'quarantined', 'source-not-accepted'],
+])('reviews a vanished sold-out badge when %s', async (scenario, disposition, reason) => {
+  const report = CollectionReportSchema.parse(fixtureReport);
+  const candidate = report.results[0]!;
+  const source = candidate.sources[0]!;
+  const row = source.observations[0]!;
+  row.ticketUrls = [];
+  const badge = {
+    kind: 'other' as const,
+    text: 'Ausverkauft',
+    priorSchedule: null,
+    priorLocationIds: [],
+    replacementOccurrenceId: null,
+    evidence: row.evidence,
+  };
+  row.facts.notices = [badge];
+  const other = structuredClone(row);
+  other.id = SourceOccurrenceIdSchema.parse('observation:another-show');
+  other.identity = {
+    ...other.identity,
+    occurrenceKey: 'another-show',
+    nativePerformanceId: 'another-show',
+  };
+  other.evidence[0]!.locator = '#another-show';
+  source.observations.push(other);
+  const partition = source.partitions[0]!;
+  partition.recordCount = 2;
+  const baseline = structuredClone(source);
+
+  row.facts.notices = [];
+  if (scenario !== 'the badge vanished without a purchase link') row.ticketUrls = [row.eventUrl];
+  if (scenario === 'another row has an ambiguous status')
+    other.facts.notices[0]!.text = 'Ausverkauft; neuer Ort noch offen';
+  if (scenario === 'a required detail still failed') partition.detailFailureCount = 1;
+  const advisory = {
+    code: 'unrecognized-status-notice',
+    message: 'Unrecognized status text retained as a literal notice',
+    evidence: other.evidence,
+  };
+  source.diagnostics = [
+    { code: 'critical-field-loss-review', message: 'Notice disappeared', evidence: row.evidence },
+    advisory,
+  ];
+  source.status = 'partial';
+  source.scopeComplete = false;
+  source.scopeEvidence = [];
+  partition.complete = false;
+  partition.warnings = source.diagnostics;
+  candidate.disposition = 'quarantined';
+  candidate.health = 'degraded';
+  candidate.acceptedPartitions = [];
+  candidate.reasons = [
+    { code: 'source-not-accepted', message: 'Source not accepted', evidence: [] },
+  ];
+
+  const result = await reviewBaseline({
+    provider: report.registry.providers[0]!,
+    candidate,
+    baselines: new Map([[source.sourceId, baseline]]),
+    history: { runs: [], readReport: async () => report },
+    startedAt: report.startedAt,
+    countReferences: new Map(),
+    onManualCountAcceptance: () => {},
+    validate: () => {},
+  });
+  expect(result.disposition).toBe(disposition);
+  expect(result.reasons[0]?.code).toBe(reason);
+  if (disposition === 'accepted') {
+    expect(result.sources[0]!.observations[1]!.facts.notices[0]?.text).toBe('Ausverkauft');
+    expect(result.sources[0]!.diagnostics).toContainEqual(advisory);
+    expect(result.sources[0]!.diagnostics).toContainEqual({
+      code: 'baseline-review-optional-field-loss',
+      message: 'Optional field losses: availability',
+      evidence: [],
+    });
+  }
+});
 
 it('does not let optional drift override incomplete detail proof', async () => {
   const f = await fixture();

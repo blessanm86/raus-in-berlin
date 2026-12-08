@@ -66,6 +66,10 @@ const observationsInWindow = (
     ? rows
     : rows.filter(({ facts }) => performanceOverlaps(facts.schedule, from, to));
 
+// Generated rows can retain a ticket badge as literal text rather than typed availability.
+const isSoldOutBadge = (notice: SourceOccurrence['facts']['notices'][number]) =>
+  notice.kind === 'other' && /^(?:ausverkauft|sold out)$/i.test(notice.text);
+
 function drift(previous: SourceOutcome, current: SourceOutcome, upcoming: boolean): DriftDiff {
   const scope = current.requestedScope;
   // Already elapsed rows must not look like a count drop when Berlin's date moves.
@@ -93,6 +97,17 @@ function drift(previous: SourceOutcome, current: SourceOutcome, upcoming: boolea
       const row = next.get(old.identity.occurrenceKey);
       if (!row) return [];
       const fields = criticalFieldLosses(old, row);
+      const genericNoticeLoss = fields.indexOf('notice:other');
+      if (
+        genericNoticeLoss !== -1 &&
+        !old.ticketUrls.length &&
+        old.eventUrl === row.eventUrl &&
+        row.ticketUrls.includes(row.eventUrl) &&
+        old.facts.notices.filter((n) => n.kind === 'other').every(isSoldOutBadge)
+      ) {
+        fields.splice(genericNoticeLoss, 1);
+        if (!fields.includes('availability')) fields.push('availability');
+      }
       if (old.facts.schedule.show && !row.facts.schedule.show) fields.push('show');
       if (presence.location(old) && !presence.location(row)) fields.push('location');
       // Some legacy adapters also report these as critical. They must not ride
@@ -549,11 +564,27 @@ export async function reviewBaseline(input: {
     }
     const change = observedChanges.find((c) => c.sourceId === source.sourceId);
     const diagnostics = [...source.diagnostics, ...source.partitions.flatMap((p) => p.warnings)];
+    const soldOutEvidence = new Set(
+      source.observations
+        .filter((row) => !row.ticketUrls.length)
+        .flatMap((row) => row.facts.notices.filter(isSoldOutBadge))
+        .flatMap((notice) => notice.evidence.map(stableJson)),
+    );
     if (
       source.status !== 'partial' ||
       !change ||
-      !source.diagnostics.length ||
-      diagnostics.some((d) => !reproduced(d.code, change))
+      !source.diagnostics.some((d) => reproduced(d.code, change)) ||
+      diagnostics.some(
+        (d) =>
+          !reproduced(d.code, change) &&
+          // The exact sold-out badge is still recorded on a current row. Keep
+          // its advisory diagnostic, but don't mistake it for a second failure.
+          !(
+            d.code === 'unrecognized-status-notice' &&
+            d.evidence.length &&
+            d.evidence.every((e) => soldOutEvidence.has(stableJson(e)))
+          ),
+      )
     )
       return candidate;
     const partitions = source.partitions.map((p) => ({ ...p, complete: true }));
