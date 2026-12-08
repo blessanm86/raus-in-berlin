@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import {
@@ -372,6 +372,35 @@ async function runCheckpointedCollection({
     });
   let result, garbageCollection;
   let adoptionWrittenBytes = 0;
+  function reportMasterSize(stage, value, fileBytes) {
+    // Measure one row at a time to avoid a second full-master serialization.
+    // Only fixed section names and byte counts leave the runner.
+    const arrayBytes = (rows) =>
+      rows.reduce((sum, row) => sum + Buffer.byteLength(JSON.stringify(row)), 0);
+    console.log(
+      'Checkpoint master size:',
+      JSON.stringify({
+        stage,
+        fileBytes,
+        sectionPayloadBytes: {
+          occurrences: arrayBytes(value.occurrences),
+          sourceOccurrences: arrayBytes(value.sourceOccurrences),
+          revisions: arrayBytes(value.revisions),
+          lifecycleObservations: arrayBytes(value.lifecycle.observations),
+          lifecycleArchive: arrayBytes(value.lifecycle.archive),
+          identity: Buffer.byteLength(JSON.stringify(value.identity)),
+          runResults: value.runs.reduce((sum, run) => sum + arrayBytes(run.results), 0),
+          runRegistries: value.runs.reduce(
+            (sum, run) => sum + Buffer.byteLength(JSON.stringify(run.registry)),
+            0,
+          ),
+          registry: Buffer.byteLength(JSON.stringify(value.registry)),
+          upcomingCountReferences: arrayBytes(value.upcomingCountReferences ?? []),
+        },
+        runCount: value.runs.length,
+      }),
+    );
+  }
   async function collectGarbage(latest, minimumBytes) {
     const receipt = await collectObjectGarbage({ store, latest, budget, minimumBytes });
     if (!receipt) return false;
@@ -388,6 +417,7 @@ async function runCheckpointedCollection({
     if (exitCode !== undefined) return exitCode;
   }
   async function collectAndCheckpoint() {
+    const restoredMasterBytes = base.manifest.files.find((f) => f.path === 'data/master.json').size;
     if (registryAdoption) {
       await writeFile(masterPath, adoptedBytes, { mode: 0o600 });
       const adopted = await saveObjectCheckpoint({
@@ -411,6 +441,7 @@ async function runCheckpointedCollection({
       if (base?.pointer.manifest.sha256 !== adopted.pointer.manifest.sha256)
         throw Error('Checkpoint changed after registry adoption');
     }
+    reportMasterSize('restored', master, restoredMasterBytes);
     const historyPath = join(root, venueHealthPath);
     const priorHistory = hasHistory
       ? VenueHealthHistorySchema.parse(JSON.parse(await readFile(historyPath, 'utf8')))
@@ -500,6 +531,7 @@ async function runCheckpointedCollection({
       checkpointFileLimit(venueHealthPath),
     );
     await writeFile(historyPath, JSON.stringify(history) + '\n', { mode: 0o600 });
+    reportMasterSize('collected', result.master, (await stat(masterPath)).size);
     const retained = await retainOperationalState({
       root,
       master: result.master,
@@ -516,6 +548,7 @@ async function runCheckpointedCollection({
           createRoot: false,
         }),
     });
+    reportMasterSize('retained', retained.master, (await stat(masterPath)).size);
     result.retention = {
       removedEvents: retained.summary.removed.occurrenceIds.length,
       unknownDates: retained.summary.retainedUnknownOccurrenceIds.length,

@@ -31,7 +31,7 @@ isolated directory. Existing directories are refused. An incompatible registry
 requires the existing reviewed migration process, never an automatic overwrite.
 Limits: ordinary files remain 128 MiB; only `data/master.json` and exact
 `data/master.json.backup-<sha256>.json` files with matching declared/actual hashes
-may reach 256 MiB. Limits remain 64 MiB compressed / 512 MiB decoded per archive,
+may reach 320 MiB. Limits remain 64 MiB compressed / 512 MiB decoded per archive,
 16 MiB manifest, 100,000 current files and 4 GiB cumulative restored content.
 Recovery is bounded and currently buffers required content in memory on the Actions
 runner. This exception does not resolve unbounded future history growth or bypass

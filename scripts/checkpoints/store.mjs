@@ -12,7 +12,7 @@ export const limits = {
   archive: 64 * 1024 ** 2,
   decoded: 512 * 1024 ** 2,
   file: 128 * 1024 ** 2,
-  masterFile: 256 * 1024 ** 2,
+  masterFile: 320 * 1024 ** 2,
   restore: 4 * 1024 ** 3,
   files: 100_000,
   metadata: 16 * 1024 ** 2,
