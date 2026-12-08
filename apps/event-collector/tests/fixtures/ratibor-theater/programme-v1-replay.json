@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:ratibor-theater-programme",
+      "runId": "run:ratibor-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://ratibortheater.de/spielplan",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><ul class=\"schedule\">\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Do</span> <time datetime=\"2026-12-31 16:00\"><span class=\"schedule__day\">31.</span> <span class=\"schedule__month\">Dezember</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">16:00</span><div class=\"schedule__show-tickets\"><a class=\"button schedule__button\" href=\"https://gorillas.billeto.net/basket/event/1/285511252?lang=de\"><svg><use xlink:href=\"#ticket\"></use></svg>Tickets</a></div>\n    <div class=\"schedule__show-info\"><input id=\"1798729200\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1798729200\" class=\"schedule__show-name\">Silvester mit den Gorillas<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Do</span> <time datetime=\"2026-12-31 20:00\"><span class=\"schedule__day\">31.</span> <span class=\"schedule__month\">Dezember</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">20:00</span><div class=\"schedule__show-tickets\"><a class=\"button schedule__button\" href=\"https://gorillas.billeto.net/basket/event/1/-1958703072?lang=de\"><svg><use xlink:href=\"#ticket\"></use></svg>Tickets</a></div>\n    <div class=\"schedule__show-info\"><input id=\"1798743600\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1798743600\" class=\"schedule__show-name\">Silvester mit den Gorillas<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n</ul></body></html>",
+          "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ratibor-theater-programme",
+      "adapterVersion": "ratibor-theater-programme-v1",
+      "runId": "run:ratibor-training",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ratibor-theater-programme",
+          "runId": "run:ratibor-training",
+          "url": "https://ratibortheater.de/spielplan",
+          "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+          "locator": "ul.schedule",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:ratibor-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-training",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+              "locator": "ul.schedule",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ratibortheater.de/spielplan"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-training",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+                  "locator": "ul.schedule > li:nth-child(1)",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-training",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+                  "locator": "ul.schedule > li:nth-child(2)",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0f26e379d5d4034663e7c1e3357827fb2abd6e12d66c6ff3d0dd5b65c47ae245",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1798729200",
+            "nativePerformanceId": "1798729200",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://gorillas.billeto.net/basket/event/1/285511252?lang=de",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://gorillas.billeto.net/basket/event/1/285511252?lang=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Silvester mit den Gorillas",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": "16:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T15:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "16:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 31. Dezember"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-training",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9a10783e5301f7a97c62425f93a153921d230860a1c0bdb34f6852c369ea00a2",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:6556cbde7a148c64a3bbb5bc49302f42c3740154c7f0c7d7604ef0acb8a35728",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1798743600",
+            "nativePerformanceId": "1798743600",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://gorillas.billeto.net/basket/event/1/-1958703072?lang=de",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://gorillas.billeto.net/basket/event/1/-1958703072?lang=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Silvester mit den Gorillas",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-31",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-31T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 31. Dezember"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-training",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+              "locator": "ul.schedule > li:nth-child(2)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cd9fa5355f05c7dcdae06a73b3e1121980162abb353b56fc31d730395cf4559c",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-training",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-training",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "6bda554921a3c24eaf04311d5ab610013707271aafd995fd5c4dd835fc0f7087",
+              "locator": "ul.schedule > li:nth-child(2)",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:ratibor-theater-programme",
+      "runId": "run:ratibor-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": null,
+        "to": "2027-01-02"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://ratibortheater.de/spielplan",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><ul class=\"schedule\">\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Mo</span> <time datetime=\"2026-12-07 20:00\"><span class=\"schedule__day\">07.</span> <span class=\"schedule__month\">Dezember</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">20:00</span><div class=\"schedule__show-tickets\"></div>\n    <div class=\"schedule__show-info\"><input id=\"1796660000\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1796660000\" class=\"schedule__show-name\">Earlier Berlin day<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Fr</span> <time datetime=\"2026-12-11 16:00\"><span class=\"schedule__day\">11.</span> <span class=\"schedule__month\">Dezember</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">16:00</span><div class=\"schedule__show-tickets\"><a class=\"button schedule__button\" href=\"https://gorillas.billeto.net/basket/event/1/1575481118?lang=de\"><svg><use xlink:href=\"#ticket\"></use></svg>Tickets</a></div>\n    <div class=\"schedule__show-info\"><input id=\"1797001200\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1797001200\" class=\"schedule__show-name\">Gurke oder Banane<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Sa</span> <time datetime=\"2026-12-12 20:00\"><span class=\"schedule__day\">12.</span> <span class=\"schedule__month\">Dezember</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">20:00</span><div class=\"schedule__show-tickets\"><a class=\"button schedule__button\" href=\"https://gorillas.billeto.net/basket/event/1/-1044359276?lang=de\"><svg><use xlink:href=\"#ticket\"></use></svg>Tickets</a></div>\n    <div class=\"schedule__show-info\"><input id=\"1797102000\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1797102000\" class=\"schedule__show-name\">Das große 7<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Mi</span> <time datetime=\"2026-12-16 20:00\"><span class=\"schedule__day\">16.</span> <span class=\"schedule__month\">Dezember</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">20:00</span><div class=\"schedule__show-tickets\"><a class=\"button schedule__button\" href=\"https://gorillas.billeto.net/basket/event/1/-1477815560?lang=de\"><svg><use xlink:href=\"#ticket\"></use></svg>Tickets</a></div>\n    <div class=\"schedule__show-info\"><input id=\"1797447600\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1797447600\" class=\"schedule__show-name\">Plattenbau Alexanderplatz<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Sa</span> <time><span class=\"schedule__day\">02.</span> <span class=\"schedule__month\">Januar</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">16:00</span><div class=\"schedule__show-tickets\"><a class=\"button schedule__button\" href=\"https://gorillas.billeto.net/basket/event/1/1565156681?lang=de\"><svg><use xlink:href=\"#ticket\"></use></svg>Tickets</a></div>\n    <div class=\"schedule__show-info\"><input id=\"1798902000\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1798902000\" class=\"schedule__show-name\">Gurke oder Banane<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Fr</span> <time><span class=\"schedule__day\">02.</span> <span class=\"schedule__month\">Januar</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">20:00</span><div class=\"schedule__show-tickets\"></div>\n    <div class=\"schedule__show-info\"><input id=\"1798916400\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1798916400\" class=\"schedule__show-name\">Contradictory weekday<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">So</span> <time datetime=\"2027-01-03 16:00\"><span class=\"schedule__day\">03.</span> <span class=\"schedule__month\">Januar</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">16:00</span><div class=\"schedule__show-tickets\"></div>\n    <div class=\"schedule__show-info\"><input id=\"1798988400\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1798988400\" class=\"schedule__show-name\">Out of requested range<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n</ul></body></html>",
+          "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ratibor-theater-programme",
+      "adapterVersion": "ratibor-theater-programme-v1",
+      "runId": "run:ratibor-held-out",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": null,
+        "to": "2027-01-02"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ratibor-theater-programme",
+          "runId": "run:ratibor-held-out",
+          "url": "https://ratibortheater.de/spielplan",
+          "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+          "locator": "ul.schedule",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": null,
+            "to": "2027-01-02"
+          },
+          "locationIds": [
+            "location:ratibor-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ratibortheater.de/spielplan"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-held-out",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+                  "locator": "ul.schedule > li:nth-child(2)",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-held-out",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+                  "locator": "ul.schedule > li:nth-child(3)",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-held-out",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+                  "locator": "ul.schedule > li:nth-child(4)",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-held-out",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+                  "locator": "ul.schedule > li:nth-child(5)",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-held-out",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+                  "locator": "row:5",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:e3c60f0267af8e0e853df6d9352bbf5932541153d9402310471ce817a2777f9c",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1797001200",
+            "nativePerformanceId": "1797001200",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://gorillas.billeto.net/basket/event/1/1575481118?lang=de",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://gorillas.billeto.net/basket/event/1/1575481118?lang=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Gurke oder Banane",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "16:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T15:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "16:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 11. Dezember"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(2)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "db9c45b5b0c38f8a55e14b6f029940d80b780336d01be3d89dff0112c5e69201",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3d781c66f3de820510b12769a537f4f44b2aab91b319d0d52722381eaa10a207",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1797102000",
+            "nativePerformanceId": "1797102000",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://gorillas.billeto.net/basket/event/1/-1044359276?lang=de",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://gorillas.billeto.net/basket/event/1/-1044359276?lang=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Das große 7",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 12. Dezember"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(3)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9ce1adaa2af70a87ac0cc42b4517f83e374e60f8d1166c695fd71e57489565b1",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:900c0e22fb86303d19fb6dc596c0a1b3f005623c2e9a240fd6219903cd35c5cb",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1797447600",
+            "nativePerformanceId": "1797447600",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://gorillas.billeto.net/basket/event/1/-1477815560?lang=de",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://gorillas.billeto.net/basket/event/1/-1477815560?lang=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Plattenbau Alexanderplatz",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-16",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-16T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi 16. Dezember"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(4)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a41ab63533784033d6ced7c21b931239fe9ddfe6149f485a5cfa07dcaf5f9d24",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:372d2b4e3bf54e58f7aa0791b30e3289c5fabf28ad0f4d25869c9acb8893bd06",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1798902000",
+            "nativePerformanceId": "1798902000",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://gorillas.billeto.net/basket/event/1/1565156681?lang=de",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://gorillas.billeto.net/basket/event/1/1565156681?lang=de"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Gurke oder Banane",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-02",
+                "localTime": "16:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-02T15:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "16:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 02. Januar"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(5)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fb25e376a8e5df09c23408090ec42fb7abcf8ef4a8bf61e1cff913e4ecfc5570",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(2)",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(3)",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(4)",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "ul.schedule > li:nth-child(5)",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-held-out",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "422003f9959f59f805f9cf71b68cbe7379f75add1222d3874045e39fe06c5419",
+              "locator": "row:5",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:ratibor-theater-programme",
+      "runId": "run:ratibor-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://ratibortheater.de/spielplan",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><svg><symbol id=\"sold-out\"><title>Tickets ausverkauft</title></symbol></svg><ul class=\"schedule\">\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Do</span> <time datetime=\"2027-05-06 20:00\"><span class=\"schedule__day\">06.</span> <span class=\"schedule__month\">Mai</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">20:00</span><div class=\"schedule__show-tickets\"><span><svg><use xlink:href=\"#sold-out\"></use></svg></span></div>\n    <div class=\"schedule__show-info\"><input id=\"1809626400\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1809626400\" class=\"schedule__show-name\">30 years - 30 events: Gorillas &amp;<br>international friends<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"></span></div>\n  </div></li>\n</ul></body></html>",
+          "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ratibor-theater-programme",
+      "adapterVersion": "ratibor-theater-programme-v1",
+      "runId": "run:ratibor-changed-layout",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ratibor-theater-programme",
+          "runId": "run:ratibor-changed-layout",
+          "url": "https://ratibortheater.de/spielplan",
+          "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+          "locator": "ul.schedule",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:ratibor-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-changed-layout",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+              "locator": "ul.schedule",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ratibortheater.de/spielplan"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-changed-layout",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+                  "locator": "ul.schedule > li:nth-child(1)",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "unrecognized-status-notice",
+              "message": "Unrecognized status text retained as a literal notice",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-changed-layout",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+                  "locator": "ul.schedule > li:nth-child(1)",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-changed-layout",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+                  "locator": "ul.schedule > li:nth-child(1)",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:59e1e58712a3cc5cedf4a132bbb18fb34fdc5075c1f7d23375ba0dd1210d50eb",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1809626400",
+            "nativePerformanceId": "1809626400",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ratibortheater.de/spielplan",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "30 years - 30 events: Gorillas & international friends",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-06",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-06T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do 06. Mai"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "other",
+                "text": "Tickets ausverkauft",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:ratibor-theater-programme",
+                    "runId": "run:ratibor-changed-layout",
+                    "url": "https://ratibortheater.de/spielplan",
+                    "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+                    "locator": "ul.schedule > li:nth-child(1)",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-changed-layout",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a79e4e0b8e3fa6b3a52047afa388e5faad510799a7dece9f64861f3b163b50cd",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-changed-layout",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "unrecognized-status-notice",
+          "message": "Unrecognized status text retained as a literal notice",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-changed-layout",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-changed-layout",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "0eb7996d7cf7627e14b7b14118e4e30f9e6a429e0cbaaf0e219c0c74886c4c3b",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:ratibor-theater-programme",
+      "runId": "run:ratibor-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "responses": [
+        {
+          "url": "https://ratibortheater.de/spielplan",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<!doctype html><html><body><ul class=\"schedule\">\n<li class=\"schedule__item\">\n  <div class=\"schedule__day-block\"><span class=\"schedule__day-of-week\">Mi</span> <time datetime=\"2026-12-09 20:00\"><span class=\"schedule__day\">09.</span> <span class=\"schedule__month\">Dezember</span></time></div>\n  <div class=\"schedule__show-block\"><span class=\"schedule__show-time\">20:00</span><div class=\"schedule__show-tickets\"></div>\n    <div class=\"schedule__show-info\"><input id=\"1796842800\" type=\"checkbox\" class=\"schedule__desc-toggle\" hidden><label for=\"1796842800\" class=\"schedule__show-name\">Ick &amp; Berlin<svg><use xlink:href=\"#triangle\"></use></svg></label><span class=\"schedule__show-desc\"><a href=\"/shows/ick-und-berlin\">Mehr über diese Show</a></span></div>\n  </div></li>\n</ul></body></html>",
+          "captureHash": "218b2a8c8ec8bf8abb55f30eb6b7796c8c54b4f1f7ff27c5b11aeaad00e7a909"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ratibor-theater-programme",
+      "adapterVersion": "ratibor-theater-programme-v1",
+      "runId": "run:ratibor-previous-good",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ratibor-theater-programme",
+          "runId": "run:ratibor-previous-good",
+          "url": "https://ratibortheater.de/spielplan",
+          "captureHash": "218b2a8c8ec8bf8abb55f30eb6b7796c8c54b4f1f7ff27c5b11aeaad00e7a909",
+          "locator": "ul.schedule",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:ratibor-theater"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-previous-good",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "218b2a8c8ec8bf8abb55f30eb6b7796c8c54b4f1f7ff27c5b11aeaad00e7a909",
+              "locator": "ul.schedule",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ratibortheater.de/spielplan"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ratibor-theater-programme",
+                  "runId": "run:ratibor-previous-good",
+                  "url": "https://ratibortheater.de/spielplan",
+                  "captureHash": "218b2a8c8ec8bf8abb55f30eb6b7796c8c54b4f1f7ff27c5b11aeaad00e7a909",
+                  "locator": "ul.schedule > li:nth-child(1)",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:f538c332bd729f009cb95fd4162fcbf5fbad93d56e02f4756988cebc6713c658",
+          "identity": {
+            "sourceId": "source:ratibor-theater-programme",
+            "occurrenceKey": "native:1796842800",
+            "nativePerformanceId": "1796842800",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ratibortheater.de/shows/ick-und-berlin",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ick & Berlin",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi 09. Dezember"
+            },
+            "locationIds": [
+              "location:ratibor-theater"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-previous-good",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "218b2a8c8ec8bf8abb55f30eb6b7796c8c54b4f1f7ff27c5b11aeaad00e7a909",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "baa231acc60ecf35b48c383e5f3cdfb81575a7aa083258b2e8295076b2e3dda0",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:ratibor-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ratibor-theater-programme",
+              "runId": "run:ratibor-previous-good",
+              "url": "https://ratibortheater.de/spielplan",
+              "captureHash": "218b2a8c8ec8bf8abb55f30eb6b7796c8c54b4f1f7ff27c5b11aeaad00e7a909",
+              "locator": "ul.schedule > li:nth-child(1)",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
