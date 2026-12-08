@@ -9,6 +9,7 @@ export const STAGES = [
   'extraction',
   'validation',
   'reconciliation',
+  'reconciliation-isolation',
   'classification',
   'ledger',
   'master',
@@ -325,7 +326,8 @@ function failedStage(info: StageInfo, error: unknown): StageResult {
       ? 'accounting'
       : info.stage === 'validation' ||
           info.stage === 'extraction' ||
-          info.stage === 'reconciliation'
+          info.stage === 'reconciliation' ||
+          info.stage === 'reconciliation-isolation'
         ? 'validation'
         : info.stage === 'master' || info.stage === 'report'
           ? 'storage'
