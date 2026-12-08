@@ -10,11 +10,15 @@
       "attemptReceiptHash": "bd2d48c66c570abbb6c7ef66c63e279e358b3787233242d69f68430020587935",
       "replayEvidenceHash": "f0c169b94d251c0325ea6749872621d866868eccabf95dfdc8909a81476397be",
       "reviewHash": "f5ca0532c85c1af9bd5706d60c0f9ff75e094d10db65711e58376a372fa6da49",
-      "providerDirectories": ["lido"]
+      "providerDirectories": [
+        "lido"
+      ]
     },
     {
       "origin": "agent",
-      "providerDirectories": ["lido"],
+      "providerDirectories": [
+        "lido"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/lido/adapter.ts",
@@ -26,7 +30,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["lido"],
+      "providerDirectories": [
+        "lido"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/lido/adapter.ts",
@@ -42,7 +48,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["lido"],
+      "providerDirectories": [
+        "lido"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/lido/adapter.ts",
@@ -58,7 +66,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["lido"],
+      "providerDirectories": [
+        "lido"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/lido/adapter.ts",
@@ -71,6 +81,20 @@
       ],
       "replayTest": "tests/lido-adapter.test.ts",
       "replayFixture": "tests/fixtures/lido-audit/detail-crawl-replay.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "lido"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/lido/normalize.ts",
+          "sourceHash": "106ab53b91880096720b10be9b7f24587e2f13dff41c44bf6f4399dad448bd72"
+        }
+      ],
+      "replayTest": "tests/lido-adapter.test.ts",
+      "replayFixture": "tests/fixtures/lido-audit/cancelled-german.html"
     }
   ]
 }
