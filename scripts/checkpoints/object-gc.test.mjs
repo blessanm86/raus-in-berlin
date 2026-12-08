@@ -8,6 +8,7 @@ import { sha256 } from './store.mjs';
 import {
   TransferBudget,
   objectLatestKey,
+  objectPolicy,
   readLatestObjects,
   restoreObjectPaths,
   saveObjectCheckpoint,
@@ -580,9 +581,9 @@ test('manual GC qualifies five ~2.5MB manifests under 16MiB; no-cache control fa
     }),
   );
 });
-test('cold collection save and GC can exceed the old 64 MiB cap even with manifest reuse', async (t) => {
+test('cold collection save and GC fit the collection budget after the observed recovery-run transfer', async (t) => {
   const store = largeManifestStore(24000),
-    b = new TransferBudget(128 * 1024 ** 2),
+    b = new TransferBudget(objectPolicy.collectionReadBytes),
     latest = await readLatestObjects(store, { budget: b });
   const parent = await mkdtemp(join(tmpdir(), 'large-collection-budget-'));
   t.after(() => rm(parent, { recursive: true, force: true }));
@@ -652,6 +653,14 @@ test('cold collection save and GC can exceed the old 64 MiB cap even with manife
     await b.get(store, key, size, { useCache: true });
   }
   assert.equal(b.summary().receivedBytes - beforePayload, 19385114);
+  // Account for the rest of the recovery run's 124,740,799 wire bytes without
+  // allocating additional bodies. The manifests, CAS and GC below still run for real.
+  const additionalBytes = 124740799 - b.summary().receivedBytes;
+  await b.get(
+    { get: async () => ({ receivedBytes: additionalBytes }) },
+    'metered',
+    additionalBytes,
+  );
   const plan = await planObjectGarbageCollection({
     store,
     latest: updated,
@@ -667,10 +676,10 @@ test('cold collection save and GC can exceed the old 64 MiB cap even with manife
     token,
   });
   assert.equal(result.maintenanceReleased, true);
-  assert.equal(b.summary().receivedBytes, store.receivedBytes);
-  assert.equal(b.summary().attempts, store.reads.length);
+  assert.equal(b.summary().receivedBytes, store.receivedBytes + additionalBytes);
+  assert.equal(b.summary().attempts, store.reads.length + 1);
   assert(b.summary().manifestCacheHits >= 10);
-  assert(b.summary().receivedBytes > 64 * 1024 ** 2);
+  assert(b.summary().receivedBytes > 128 * 1024 ** 2);
   for (const descriptor of [...store.descriptors, saved.pointer.manifest])
     assert(
       store.reads.filter((r) => r.key === descriptor.key).length <= 1,
