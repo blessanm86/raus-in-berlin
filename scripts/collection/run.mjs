@@ -68,6 +68,7 @@ import {
   sourceDiagnostics,
 } from './diagnostics.mjs';
 import { writeFailureDossiers } from './failure-dossiers.mjs';
+import { provesRecollectNoChange } from './recollect-checkpoint.mjs';
 
 const unknownMetadata = 'master-unknown-metadata';
 const isolationFailure = 'generated-transition-isolation-failed';
@@ -366,6 +367,7 @@ async function runCheckpointedCollection({
       createRoot: false,
     });
   let result, garbageCollection;
+  let adoptionWrittenBytes = 0;
   async function collectGarbage(latest, minimumBytes) {
     const receipt = await collectObjectGarbage({ store, latest, budget, minimumBytes });
     if (!receipt) return false;
@@ -393,6 +395,7 @@ async function runCheckpointedCollection({
         budget,
         reclaimHeadroom,
       });
+      adoptionWrittenBytes = adopted.writtenBytes;
       failureContext.registryAdoption = registryAdoption;
       console.log('Registry adopted:', JSON.stringify(registryAdoption));
       try {
@@ -515,6 +518,13 @@ async function runCheckpointedCollection({
       expiredDependencies: retained.summary.retainedExpiredDependencyIds.length,
       compactedRevisions: retained.summary.compactedRevisionCount,
     };
+    const maySkip =
+      venueId &&
+      !registryAdoption &&
+      !request.baselineApproval &&
+      !process.env.COLLECTION_TRANSIENT_RETRY_FOR &&
+      !result.summary.accountingPending &&
+      !result.summary.identityReviews;
     const saved = await saveObjectCheckpoint({
       store,
       root,
@@ -524,9 +534,20 @@ async function runCheckpointedCollection({
       removePaths: retained.removePaths,
       budget,
       reclaimHeadroom,
+      provesNoChange: maySkip
+        ? (local) =>
+            provesRecollectNoChange({
+              root,
+              base,
+              before: master,
+              after: retained.master,
+              current: result.collection,
+              local,
+            })
+        : undefined,
     });
     checkpoint = { ...saved };
-    master = retained.master;
+    if (!saved.skippedBytes) master = retained.master;
     const { drops, deltas } = compareFieldPresence(currentHealth, priorHistory.runs);
     try {
       telemetryServices.telemetry?.recordVenueHealth?.(
@@ -561,7 +582,8 @@ async function runCheckpointedCollection({
       }
     }
     try {
-      if (reclaimHeadroom) await collectGarbage(await readLatestObjects(store, { budget }));
+      if (reclaimHeadroom && !saved.skippedBytes)
+        await collectGarbage(await readLatestObjects(store, { budget }));
     } finally {
       if (
         process.env.GITHUB_REF === 'refs/heads/main' &&
@@ -619,7 +641,9 @@ async function runCheckpointedCollection({
     checkpointSequence: checkpoint.manifest.sequence,
     checkpoint: checkpoint.pointer.manifest,
     masterRevision: master.revision,
-    masterSha256: sha256(await readFile(masterPath)),
+    masterSha256: checkpoint.skippedBytes
+      ? checkpoint.manifest.files.find((f) => f.path === 'data/master.json').sha256
+      : sha256(await readFile(masterPath)),
     runId: run?.runId ?? null,
     paidModelCalls: 0,
     ...(registryAdoption ? { registryAdoption } : {}),
@@ -628,6 +652,9 @@ async function runCheckpointedCollection({
     ...(result
       ? {
           checkpointAddedBytes: checkpoint.addedBytes,
+          checkpointWrittenBytes: adoptionWrittenBytes + checkpoint.writtenBytes,
+          checkpointSkippedBytes: checkpoint.skippedBytes,
+          ...(checkpoint.skippedBytes ? { attemptedRunId: result.runId } : {}),
           collection: result.summary,
           failedProviders: result.collection.results
             .filter((p) => p.disposition !== 'accepted')

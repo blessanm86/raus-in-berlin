@@ -1819,6 +1819,139 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   );
 });
 
+for (const changed of [false, true]) {
+  test(
+    changed
+      ? 'a recollect with changed ticket facts writes a checkpoint'
+      : 'a proven repeat recollect writes no checkpoint bytes',
+    async (t) => {
+      const root = await mkdtemp(join(tmpdir(), 'hosted-recollect-checkpoint-'));
+      t.after(() => rm(root, { recursive: true, force: true }));
+      t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-10-24T12:00:00Z') });
+      t.mock.method(console, 'log', () => {});
+      const clock = () => new Date().toISOString();
+      const registry = ProviderRegistrySchema.parse(approvalFixture.registry);
+      const [definition] = registry.providers;
+      const [provider] = approvalFixture.results;
+      const url = provider.sources[0].scopeEvidence[0].url;
+      t.mock.method(globalThis, 'fetch', (requested) => {
+        assert.equal(requested, url);
+        return new Response('synthetic programme');
+      });
+      const oldTicket = 'https://example.invalid/tickets/original';
+      const newTicket = 'https://example.invalid/tickets/new-destination';
+      let ticket = oldTicket;
+      let attempts = 0;
+      const services = {
+        clock,
+        registry,
+        adapters: {
+          [definition.id]: {
+            definition,
+            async collect({ runId, scope }, { transport }) {
+              attempts++;
+              const { capture } = await transport.get(url);
+              const result = JSON.parse(
+                JSON.stringify(provider)
+                  .replaceAll(approvalFixture.runId, runId)
+                  .replaceAll(provider.sources[0].scopeEvidence[0].captureHash, capture.sha256),
+              );
+              const [source] = result.sources;
+              for (const row of [result, source])
+                Object.assign(row, {
+                  requestedScope: scope,
+                  startedAt: clock(),
+                  finishedAt: clock(),
+                });
+              source.partitions[0].scope = scope;
+              source.observations[0].ticketUrls = [ticket];
+              return result;
+            },
+          },
+        },
+      };
+      const seed = join(root, 'seed');
+      const seeded = await collect(
+        { from: '2026-10-24', sourceMaxRequests: 12000, sourceRunTimeoutMs: 900000 },
+        {
+          ...services,
+          paths: {
+            masterPath: join(seed, 'data/master.json'),
+            reportDirectory: join(seed, 'data/runs'),
+            captureDirectory: join(seed, '.local/event-collector/captures'),
+            ledgerDirectory: join(seed, 'ledgers'),
+          },
+        },
+      );
+      assert.equal(seeded.summary.accepted, 1);
+      const blobs = new Map(),
+        writes = [];
+      const store = {
+        get: (key) => blobs.get(key) ?? null,
+        put(key, bytes, etag) {
+          assert.equal(etag, blobs.get(key)?.etag ?? null);
+          writes.push(bytes.length);
+          blobs.set(key, { bytes: Buffer.from(bytes), etag: String(writes.length) });
+        },
+        usedBytes: () => 0,
+      };
+      const validate = (bytes, opts) => validateMaster(bytes, { ...opts, registry });
+      const budget = () => new TransferBudget(32 * 1024 ** 2);
+      const base = await saveObjectCheckpoint({
+        store,
+        root: seed,
+        bootstrap: true,
+        sourceCommit: 'a'.repeat(40),
+        now: clock(),
+        validateMaster: validate,
+        budget: budget(),
+      });
+      const pointer = blobs.get(objectLatestKey);
+      const start = writes.length;
+
+      t.mock.timers.tick(60_000);
+      if (changed) ticket = newTicket;
+      t.mock.property(process, 'env', { RUNNER_TEMP: root, COLLECTION_VENUE: definition.venueId });
+      await runCollection({ loadServices: () => services, createStore: () => store });
+      const summary = JSON.parse(await readFile(join(root, 'publication/summary.json')));
+      assert.equal(
+        attempts,
+        2,
+        'the collector accepted a fresh attempt rather than skipping source I/O',
+      );
+      assert.equal(summary.collection.accepted, 1);
+      assert.equal(summary.status, 'publication-not-required');
+      if (changed) {
+        assert.equal(summary.checkpointSequence, base.manifest.sequence + 1);
+        assert.equal(summary.checkpointSkippedBytes, 0);
+        assert.equal(
+          summary.checkpointWrittenBytes,
+          writes.slice(start).reduce((sum, n) => sum + n, 0),
+        );
+        assert.ok(summary.checkpointWrittenBytes > 0);
+        await restoreObjectPaths({
+          store,
+          root: join(root, 'restored'),
+          latest: await readLatestObjects(store, { budget: budget() }),
+          paths: ['data/master.json'],
+          validateMaster: validate,
+          budget: budget(),
+        });
+        const saved = JSON.parse(await readFile(join(root, 'restored/data/master.json')));
+        assert.deepEqual(saved.sourceOccurrences[0].currentTicketUrls, [newTicket]);
+      } else {
+        assert.equal(writes.length, start);
+        assert.equal(blobs.get(objectLatestKey), pointer);
+        assert.equal(summary.checkpointId, base.manifest.checkpointId);
+        assert.equal(summary.runId, seeded.runId);
+        assert.notEqual(summary.attemptedRunId, seeded.runId);
+        assert.equal(summary.checkpointWrittenBytes, 0);
+        assert.ok(summary.checkpointSkippedBytes > base.pointer.manifest.size);
+      }
+    },
+  );
+}
+
 async function registryAdoptionFixture(t, names) {
   const root = await mkdtemp(join(tmpdir(), 'hosted-registry-adoption-'));
   const clock = () => new Date().toISOString();
