@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { RunIdSchema, SourceOutcomeSchema, type SourceOccurrence } from '@raus-in-berlin/events';
 import { z } from 'zod';
@@ -225,8 +225,13 @@ export async function venueAcceptance({
   };
 
   setStep('collect');
-  const native = live ? await run('native') : null;
-  if (native) accepted(native);
+  const native = live
+    ? {
+        eventCount: accepted(await run('native')).occurrences.length,
+        // SourceTransport writes content hashes here, including coverage-only pages.
+        captureHashes: (await readdir(join(evidence, 'native', 'captures', 'sha256'))).sort(),
+      }
+    : null;
   const first = await run('saved', seed.input);
   const baseline = accepted(first);
   assert.equal(
@@ -343,6 +348,7 @@ export async function venueAcceptance({
 
   return {
     collect: live ? 'native + saved graph' : 'saved graph only',
+    ...(native && { native }),
     replayed,
     stableObservations: original.length,
     changedPayloads: 1,
