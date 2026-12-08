@@ -34,7 +34,7 @@ import {
 import { readMaster } from '../storage/recovery.js';
 import { emptyIdentityState } from '../events/identity.js';
 import { emptyLifecycleState } from '../events/lifecycle-state.js';
-import { proposeReconciliation } from '../events/reconcile.js';
+import { prepareReconciliation, proposeReconciliation } from '../events/reconcile.js';
 import {
   SourceRuntimePolicySchema,
   sourceRuntimePolicy,
@@ -824,54 +824,79 @@ export async function collect(
         registry,
         results,
       });
-      // Isolate provider-level identity/materialization faults before the final combined proposal.
-      const checked: ProviderResult[] = [];
-      for (let i = 0; i < report.results.length; i++) {
-        const provider = report.results[i]!;
-        try {
-          proposeReconciliation({
-            master: previous,
-            report: { ...report, results: [...checked, provider] },
-          });
-          checked.push(provider);
-        } catch {
-          for (const source of provider.sources)
-            for (const observation of source.observations)
-              rejectedCandidates.push({ providerId: provider.providerId, observation });
-          checked.push(rejected(provider.providerId, 'provider-reconciliation-rejected'));
-          emitSignal(
+      const proposal = await inStage(services.telemetry, { stage: 'reconciliation', runId }, () => {
+        const propose = prepareReconciliation(previous);
+        const sourceIds = selected.flatMap((provider) => provider.sourceIds);
+        // Shared sources and linked identities can let one provider change another provider's
+        // reconciliation. Keep prefix isolation there so a later result cannot mask or move a fault.
+        const independent =
+          new Set(sourceIds).size === sourceIds.length &&
+          previous.identity.claims.length === 0 &&
+          previous.identity.overrides.every((override) => override.kind === 'alias') &&
+          previous.occurrences.every((occurrence) => occurrence.sourceOccurrenceIds.length === 1);
+        let combined: ReturnType<typeof propose> | undefined;
+        if (independent) {
+          try {
+            // This validates the same combined proposal that would otherwise be committed last.
+            combined = propose({ report });
+          } catch {
+            // Retry in registry order so one invalid provider does not reject the run.
+          }
+        }
+        if (!combined)
+          report.results = inStageSync(
             services.telemetry,
-            { stage: 'validation', runId, providerId: provider.providerId },
-            { outcome: 'failed', error: 'validation', code: 'provider-reconciliation-rejected' },
-            { coverageAnomalies: 1 },
+            { stage: 'reconciliation-isolation', runId },
+            () => {
+              const checked: ProviderResult[] = [];
+              for (const provider of report.results) {
+                try {
+                  propose({ report: { ...report, results: [...checked, provider] } });
+                  checked.push(provider);
+                } catch {
+                  for (const source of provider.sources)
+                    for (const observation of source.observations)
+                      rejectedCandidates.push({ providerId: provider.providerId, observation });
+                  checked.push(rejected(provider.providerId, 'provider-reconciliation-rejected'));
+                  emitSignal(
+                    services.telemetry,
+                    { stage: 'validation', runId, providerId: provider.providerId },
+                    {
+                      outcome: 'failed',
+                      error: 'validation',
+                      code: 'provider-reconciliation-rejected',
+                    },
+                    { coverageAnomalies: 1 },
+                  );
+                }
+              }
+              return checked;
+            },
           );
+        if (request.baselineApproval) {
+          const { providerId, fingerprint, note } = request.baselineApproval;
+          const provider = report.results.find((p) => p.providerId === providerId);
+          if (
+            provider?.disposition !== 'accepted' ||
+            !provider.sources.some((s) =>
+              s.diagnostics.some(
+                (d) => d.code === 'baseline-review-manually-accepted' && d.message === note,
+              ),
+            )
+          ) {
+            result.diagnostics.push({ code: 'baseline-approval-not-applied', providerId });
+            // Only core can emit this provider reason, after proving the candidate passes normal acceptance.
+            const replacement =
+              provider?.disposition === 'quarantined' &&
+              provider.reasons.find((d) => d.code === 'baseline-review')?.message;
+            if (!services.signal?.aborted && replacement && replacement !== fingerprint)
+              result.replacementBaselineFingerprint = replacement;
+            return;
+          }
         }
-      }
-      report.results = checked;
-      if (request.baselineApproval) {
-        const { providerId, fingerprint, note } = request.baselineApproval;
-        const provider = checked.find((p) => p.providerId === providerId);
-        if (
-          provider?.disposition !== 'accepted' ||
-          !provider.sources.some((s) =>
-            s.diagnostics.some(
-              (d) => d.code === 'baseline-review-manually-accepted' && d.message === note,
-            ),
-          )
-        ) {
-          result.diagnostics.push({ code: 'baseline-approval-not-applied', providerId });
-          // Only core can emit this provider reason, after proving the candidate passes normal acceptance.
-          const replacement =
-            provider?.disposition === 'quarantined' &&
-            provider.reasons.find((d) => d.code === 'baseline-review')?.message;
-          if (!services.signal?.aborted && replacement && replacement !== fingerprint)
-            result.replacementBaselineFingerprint = replacement;
-          return;
-        }
-      }
-      const proposal = await inStage(services.telemetry, { stage: 'reconciliation', runId }, () =>
-        proposeReconciliation({ master: previous, report }),
-      );
+        return combined ?? propose({ report });
+      });
+      if (!proposal) return;
       let master = proposal.master;
       const classificationOptions = services.classification;
       const settings = classificationOptions?.settings ?? defaultSettings;
@@ -1053,7 +1078,7 @@ export async function collect(
       }
       report.finishedAt = services.clock();
       if (upcomingFrom !== null)
-        for (const provider of checked)
+        for (const provider of report.results)
           if (provider.disposition === 'accepted') {
             const refs = countReferences.get(provider.providerId)!;
             for (const source of provider.sources)
