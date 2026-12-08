@@ -1,0 +1,1756 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:punchline-berlin-programme",
+      "runId": "run:punchline-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "9878acada48a97a0b9a914551e62e46607e84ae6787bbb8442754493b40272f8",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><section data-section-name=\"content-highlight\"><h3>Zu Gast im PUNCH L!NE</h3><p>Die Weihnachtsbäckerei ist zu Gast im PUNCH L!NE Club Berlin! Vom 27.11 - 27.12.2026 kommt das Familienmusical.</p><a href=\"https://www.ticketmaster.de/die-weihnachtsb%C3%A4ckerei-punch-l!ne-club/venueartist/37057/1007287\">Tickets &amp; Termine</a></section><section data-section-name=\"show-table\"><div class=\"grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>Sa  23.01.27  20:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div><div class=\"grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>So  24.01.27  19:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div></section><script>self.__next_f.push([1,\"1f:[\\\"$\\\",\\\"$L2d\\\",\\\"1\\\",{\\\"title\\\":\\\"Tickets\\\",\\\"subtitle\\\":\\\"Termine\\\",\\\"formattedShowDates\\\":[{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"Sa\\\",\\\"date\\\":\\\"23.01.27\\\",\\\"time\\\":\\\"20:00 Uhr\\\"},{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"So\\\",\\\"date\\\":\\\"24.01.27\\\",\\\"time\\\":\\\"19:00 Uhr\\\"}]}]\\n\"])</script></html>"
+        },
+        {
+          "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "cd2eef215f2a849e4d97ba3f5cb2ccf48f2cfaced46e10a031b886c16bfd1e01",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><main class=\"page-contents\"><h1>„Die Weihnachtsbäckerei“ in Berlin</h1><h2>Termine 2026</h2><div id=\"auw-multielement-46796\" class=\"auw-multielement__christmas-bakery-event\"><p class=\"auw-multielement__christmas-bakery-event__location\">Berlin,</p><p class=\"auw-multielement__christmas-bakery-event__venue\">PUNCH L!NE</p><p class=\"auw-multielement__christmas-bakery-event__date\">11.12. | 15.30 Uhr</p><a href=\"https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&amp;event=46796\">Tickets</a></div><div id=\"auw-multielement-46797\" class=\"auw-multielement__christmas-bakery-event\"><p class=\"auw-multielement__christmas-bakery-event__location\">Berlin,</p><p class=\"auw-multielement__christmas-bakery-event__venue\">PUNCH L!NE</p><p class=\"auw-multielement__christmas-bakery-event__date\">12.12. | 11 Uhr</p><a href=\"https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&amp;event=46797\">Tickets</a></div><div id=\"auw-multielement-46798\" class=\"auw-multielement__christmas-bakery-event\"><p class=\"auw-multielement__christmas-bakery-event__location\">Berlin,</p><p class=\"auw-multielement__christmas-bakery-event__venue\">PUNCH L!NE</p><p class=\"auw-multielement__christmas-bakery-event__date\">12.12. | 14 Uhr</p><a href=\"https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&amp;event=46798\">Tickets</a></div></main></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:punchline-berlin-programme",
+      "adapterVersion": "punchline-berlin-programme-v1",
+      "runId": "run:punchline-training",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:punchline-berlin-programme",
+          "runId": "run:punchline-training",
+          "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+          "captureHash": "cd2eef215f2a849e4d97ba3f5cb2ccf48f2cfaced46e10a031b886c16bfd1e01",
+          "locator": "main.page-contents .auw-multielement__christmas-bakery-event",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:punchline-berlin"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+              "captureHash": "cd2eef215f2a849e4d97ba3f5cb2ccf48f2cfaced46e10a031b886c16bfd1e01",
+              "locator": "main.page-contents .auw-multielement__christmas-bakery-event",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.punchlineberlin.com/de/tickets",
+            "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 5,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-training",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "9878acada48a97a0b9a914551e62e46607e84ae6787bbb8442754493b40272f8",
+                  "locator": "section[data-section-name=\"show-table\"] row 1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-training",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "9878acada48a97a0b9a914551e62e46607e84ae6787bbb8442754493b40272f8",
+                  "locator": "section[data-section-name=\"show-table\"] row 2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:7a3150753b5690bd02a1190d121c8297a00348c6d316636dfad344752bdca7db",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:show:atze-schroeder-lovemachine:2027-01-23:20:00",
+            "nativePerformanceId": "show:atze-schroeder-lovemachine:2027-01-23:20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.punchlineberlin.com/de/shows/atze-schroeder-lovemachine",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Atze Schröder - LOVEMACHINE",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-23",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-23T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 23.01.27"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "9878acada48a97a0b9a914551e62e46607e84ae6787bbb8442754493b40272f8",
+              "locator": "section[data-section-name=\"show-table\"] row 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fe3cff34b70efd9151f39dbcf572b330c78c71b7ae9aacd9a6d38a6846cc8e56",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4f9b80f559ccd0dc4d00f28accc6006f993cdaffa34523daac8a47aa2a5439e6",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:show:atze-schroeder-lovemachine:2027-01-24:19:00",
+            "nativePerformanceId": "show:atze-schroeder-lovemachine:2027-01-24:19:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.punchlineberlin.com/de/shows/atze-schroeder-lovemachine",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Atze Schröder - LOVEMACHINE",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-24",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-24T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So 24.01.27"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "9878acada48a97a0b9a914551e62e46607e84ae6787bbb8442754493b40272f8",
+              "locator": "section[data-section-name=\"show-table\"] row 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ad9de9962fb0111ea2b6d576f780e9460bb55b05094341db02ed460e0fd21e7e",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:5828f762dd6e085955db8f4a0e8145ccde88ce807c08a87eacbe63d8582ae356",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:tivoli:46796",
+            "nativePerformanceId": "tivoli:46796",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46796",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46796"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Die Weihnachtsbäckerei",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-11",
+                "localTime": "15:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-11T14:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15.30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "11.12. 2026"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+              "captureHash": "cd2eef215f2a849e4d97ba3f5cb2ccf48f2cfaced46e10a031b886c16bfd1e01",
+              "locator": "#auw-multielement-46796",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3806a862637601aa70042705542c74183039be60e69dd3d0528d53647700e817",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:fa55bf81205324b4a43af8d5d223ac10c732d0640e082060ac205652864bbea4",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:tivoli:46797",
+            "nativePerformanceId": "tivoli:46797",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46797",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46797"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Die Weihnachtsbäckerei",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "11 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12. 2026"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+              "captureHash": "cd2eef215f2a849e4d97ba3f5cb2ccf48f2cfaced46e10a031b886c16bfd1e01",
+              "locator": "#auw-multielement-46797",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b001a081b5878344bc4615779a77f64ad3b9a11b15ec9167487cf2ab3545c971",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2017ce59cccb4fb403948116150bed76a836e82ee48d98d2f9ff67d0416b68c4",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:tivoli:46798",
+            "nativePerformanceId": "tivoli:46798",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46798",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46798"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Die Weihnachtsbäckerei",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "14:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T13:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "14 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12. 2026"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+              "captureHash": "cd2eef215f2a849e4d97ba3f5cb2ccf48f2cfaced46e10a031b886c16bfd1e01",
+              "locator": "#auw-multielement-46798",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b65c8fc4bda061df87281da807616f351ae5cafee9fa817393af9770e18ab4d0",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "9878acada48a97a0b9a914551e62e46607e84ae6787bbb8442754493b40272f8",
+              "locator": "section[data-section-name=\"show-table\"] row 1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-training",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "9878acada48a97a0b9a914551e62e46607e84ae6787bbb8442754493b40272f8",
+              "locator": "section[data-section-name=\"show-table\"] row 2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:punchline-berlin-programme",
+      "runId": "run:punchline-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><section data-section-name=\"show-table\"><div class=\"grid-cols-2 md:grid-cols-12\"><div>PARSHAD - Emotional sein Vadder<div><a href=\"/de/shows/parshad-emotional-sein-vadder\"><svg></svg></a></div></div><div><p>Fr  24.09.27  20:00 Uhr</p><div><a href=\"/de/shows/parshad-emotional-sein-vadder\"><svg></svg></a></div></div><div></div></div><div class=\"grid-cols-2 md:grid-cols-12\"><div>The Baseballs - The Baseballs<div><a href=\"/de/shows/the-baseballs\"><svg></svg></a></div></div><div><p>Sa  11.03.28  20:00 Uhr</p><div><a href=\"/de/shows/the-baseballs\"><svg></svg></a></div></div><div></div></div><div class=\"grid-cols-2 md:grid-cols-12\"><div>Joey Avery - Joey Avery Live!<div></div></div><div><p>Fr  05.02.27  20:00 Uhr</p><div></div></div><div></div></div></section><script>self.__next_f.push([1,\"1f:[\\\"$\\\",\\\"$L2d\\\",\\\"1\\\",{\\\"title\\\":\\\"Tickets\\\",\\\"subtitle\\\":\\\"Termine\\\",\\\"formattedShowDates\\\":[{\\\"artistNames\\\":\\\"PARSHAD\\\",\\\"showName\\\":\\\"Emotional sein Vadder\\\",\\\"day\\\":\\\"Fr\\\",\\\"date\\\":\\\"24.09.27\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"showDescription\\\":\\\"Verlegt vom 06.05.2027 auf den 24.09.2027. Bereits gekaufte Tickets behalten ihre Gültigkeit.\\\"},{\\\"artistNames\\\":\\\"The Baseballs\\\",\\\"showName\\\":\\\"The Baseballs\\\",\\\"day\\\":\\\"Sa\\\",\\\"date\\\":\\\"11.03.28\\\",\\\"time\\\":\\\"20:00 Uhr\\\"},{\\\"artistNames\\\":\\\"Joey Avery\\\",\\\"showName\\\":\\\"Joey Avery Live!\\\",\\\"day\\\":\\\"Fr\\\",\\\"date\\\":\\\"05.02.27\\\",\\\"time\\\":\\\"20:00 Uhr\\\"}]}]\\n\"])</script></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:punchline-berlin-programme",
+      "adapterVersion": "punchline-berlin-programme-v1",
+      "runId": "run:punchline-held-out",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:punchline-berlin-programme",
+          "runId": "run:punchline-held-out",
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+          "locator": "section[data-section-name=\"show-table\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:punchline-berlin"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-held-out",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+              "locator": "section[data-section-name=\"show-table\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.punchlineberlin.com/de/tickets"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-held-out",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+                  "locator": "section[data-section-name=\"show-table\"] row 2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-held-out",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+                  "locator": "section[data-section-name=\"show-table\"] row 3",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-held-out",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+                  "locator": "section[data-section-name=\"show-table\"] row 3",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:c8952c8f68db994898f226e013d6c7e4cbe7d07904a3adf68d803c75b287553d",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "fallback:a19f6015e9c358acac887bef619a1aae774a4dce47182e24ca1ee4c67b8354bd",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.punchlineberlin.com/de",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Joey Avery - Joey Avery Live!",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-05",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-05T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 05.02.27"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-held-out",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+              "locator": "section[data-section-name=\"show-table\"] row 3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d58eacc05ee0e7455ea0d318c636bfe8fbb0ca9b3fbb75a9f2b692a803ea269b",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:47075f2b18d74fe0f2a0bfd604e25ddcf397e69acec5d49b9e2d83c6d0c03c97",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:show:parshad-emotional-sein-vadder:2027-09-24:20:00",
+            "nativePerformanceId": "show:parshad-emotional-sein-vadder:2027-09-24:20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.punchlineberlin.com/de/shows/parshad-emotional-sein-vadder",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "PARSHAD - Emotional sein Vadder",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-09-24",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-09-24T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr 24.09.27"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "relocation",
+                "text": "Verlegt vom 06.05.2027 auf den 24.09.2027. Bereits gekaufte Tickets behalten ihre Gültigkeit.",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:punchline-berlin-programme",
+                    "runId": "run:punchline-held-out",
+                    "url": "https://www.punchlineberlin.com/de/tickets",
+                    "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+                    "locator": "section[data-section-name=\"show-table\"] row 1",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-held-out",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+              "locator": "section[data-section-name=\"show-table\"] row 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "051abbc71c0625c30b1336fe9569a93993a81173500137095e9e3ae5a123a738",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:df0061e0e3097dff2e66bf9dd88dc560fae796950f3dc10e5141beaae658c277",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:show:the-baseballs:2028-03-11:20:00",
+            "nativePerformanceId": "show:the-baseballs:2028-03-11:20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.punchlineberlin.com/de/shows/the-baseballs",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "The Baseballs - The Baseballs",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2028-03-11",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-03-11T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 11.03.28"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-held-out",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+              "locator": "section[data-section-name=\"show-table\"] row 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "93bc43ff7bbec8008fdc8206212baa82a568c0737355b5cd2b8b868a5bc10cd4",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-held-out",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+              "locator": "section[data-section-name=\"show-table\"] row 2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-held-out",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+              "locator": "section[data-section-name=\"show-table\"] row 3",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-held-out",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "db568a194b717e8c7600bafa9a9e2bfd4691c85dfeb58c78d417089fccd26857",
+              "locator": "section[data-section-name=\"show-table\"] row 3",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:punchline-berlin-programme",
+      "runId": "run:punchline-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-12",
+        "to": "2026-12-12"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "b1e12085fb7bea2b2624460564941d7f4983acf7bcb4bc36bc5a963f88728a4e",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><section data-section-name=\"content-highlight\"><h3>Zu Gast im PUNCH L!NE</h3><p>Die Weihnachtsbäckerei ist zu Gast im PUNCH L!NE Club Berlin! Vom 27.11 - 27.12.2026 kommt das Familienmusical.</p><a href=\"https://www.ticketmaster.de/die-weihnachtsb%C3%A4ckerei-punch-l!ne-club/venueartist/37057/1007287\">Tickets &amp; Termine</a></section><section data-section-name=\"show-table\"><div class=\"optional-added-class grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>Sa  23.01.27  20:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div><div class=\"optional-added-class grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>So  24.01.27  19:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div></section><script>self.__next_f.push([1,\"1f:[\\\"$\\\",\\\"$L2d\\\",\\\"1\\\",{\\\"title\\\":\\\"Tickets\\\",\\\"subtitle\\\":\\\"Termine\\\",\\\"formattedShowDates\\\":[{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"Sa\\\",\\\"date\\\":\\\"23.01.27\\\",\\\"time\\\":\\\"20:00 Uhr\\\"},{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"So\\\",\\\"date\\\":\\\"24.01.27\\\",\\\"time\\\":\\\"19:00 Uhr\\\"}]}]\\n\"])</script></html>"
+        },
+        {
+          "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "de76a732cf39a984975c74398774397bfc69a41dba9badb65214724afd6291c5",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><main class=\"page-contents\"><h1>„Die Weihnachtsbäckerei“ in Berlin</h1><h2>Termine 2026</h2><div id=\"auw-multielement-46796\" class=\"auw-multielement__christmas-bakery-event extra\"><p class=\"auw-multielement__christmas-bakery-event__location\">Berlin,</p><p class=\"auw-multielement__christmas-bakery-event__venue\">PUNCH L!NE</p><p class=\"auw-multielement__christmas-bakery-event__date\">11.12. | 15.30 Uhr</p><a href=\"https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&amp;event=46796\">Tickets</a></div><div id=\"auw-multielement-46797\" class=\"auw-multielement__christmas-bakery-event extra\"><p class=\"auw-multielement__christmas-bakery-event__location\">Berlin,</p><p class=\"auw-multielement__christmas-bakery-event__venue\">PUNCH L!NE</p><p class=\"auw-multielement__christmas-bakery-event__date\">12.12. | 11 Uhr</p><a href=\"https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&amp;event=46797\">Tickets</a></div><div id=\"auw-multielement-46798\" class=\"auw-multielement__christmas-bakery-event extra\"><p class=\"auw-multielement__christmas-bakery-event__location\">Berlin,</p><p class=\"auw-multielement__christmas-bakery-event__venue\">PUNCH L!NE</p><p class=\"auw-multielement__christmas-bakery-event__date\">12.12. | 14 Uhr</p><a href=\"https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&amp;event=46798\">Tickets</a></div></main></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:punchline-berlin-programme",
+      "adapterVersion": "punchline-berlin-programme-v1",
+      "runId": "run:punchline-changed-layout",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-12",
+        "to": "2026-12-12"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:punchline-berlin-programme",
+          "runId": "run:punchline-changed-layout",
+          "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+          "captureHash": "de76a732cf39a984975c74398774397bfc69a41dba9badb65214724afd6291c5",
+          "locator": "main.page-contents .auw-multielement__christmas-bakery-event",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-12",
+            "to": "2026-12-12"
+          },
+          "locationIds": [
+            "location:punchline-berlin"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-changed-layout",
+              "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+              "captureHash": "de76a732cf39a984975c74398774397bfc69a41dba9badb65214724afd6291c5",
+              "locator": "main.page-contents .auw-multielement__christmas-bakery-event",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.punchlineberlin.com/de/tickets",
+            "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:fa55bf81205324b4a43af8d5d223ac10c732d0640e082060ac205652864bbea4",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:tivoli:46797",
+            "nativePerformanceId": "tivoli:46797",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46797",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46797"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Die Weihnachtsbäckerei",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T10:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "11 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12. 2026"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-changed-layout",
+              "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+              "captureHash": "de76a732cf39a984975c74398774397bfc69a41dba9badb65214724afd6291c5",
+              "locator": "#auw-multielement-46797",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b001a081b5878344bc4615779a77f64ad3b9a11b15ec9167487cf2ab3545c971",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2017ce59cccb4fb403948116150bed76a836e82ee48d98d2f9ff67d0416b68c4",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:tivoli:46798",
+            "nativePerformanceId": "tivoli:46798",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46798",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://tickets.tivoli.de/eventim.parawebshop/webticket/shop?kassierer=webWB&event=46798"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Die Weihnachtsbäckerei",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "14:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T13:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "14 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.12. 2026"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-changed-layout",
+              "url": "https://www.weihnachtsbaeckerei-musical.de/tickets/berlin",
+              "captureHash": "de76a732cf39a984975c74398774397bfc69a41dba9badb65214724afd6291c5",
+              "locator": "#auw-multielement-46798",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b65c8fc4bda061df87281da807616f351ae5cafee9fa817393af9770e18ab4d0",
+          "firstSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-changed-layout"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:punchline-berlin-programme",
+      "runId": "run:punchline-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:punchline-berlin-programme",
+        "adapterVersion": "punchline-berlin-programme-v1",
+        "runId": "run:punchline-prior-scratch",
+        "startedAt": "2026-12-07T23:30:00.000Z",
+        "finishedAt": "2026-12-07T23:30:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2026-12-08",
+          "to": null
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:punchline-berlin-programme",
+            "runId": "run:punchline-prior-scratch",
+            "url": "https://www.punchlineberlin.com/de/tickets",
+            "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+            "locator": "section[data-section-name=\"show-table\"]",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 1,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2026-12-08",
+              "to": null
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:punchline-berlin-programme",
+                "runId": "run:punchline-prior-scratch",
+                "url": "https://www.punchlineberlin.com/de/tickets",
+                "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+                "locator": "section[data-section-name=\"show-table\"]",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://www.punchlineberlin.com/de/tickets"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 2,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": [
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:punchline-berlin-programme",
+                    "runId": "run:punchline-prior-scratch",
+                    "url": "https://www.punchlineberlin.com/de/tickets",
+                    "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+                    "locator": "section[data-section-name=\"show-table\"] row 1",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:punchline-berlin-programme",
+                    "runId": "run:punchline-prior-scratch",
+                    "url": "https://www.punchlineberlin.com/de/tickets",
+                    "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+                    "locator": "section[data-section-name=\"show-table\"] row 2",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:7a3150753b5690bd02a1190d121c8297a00348c6d316636dfad344752bdca7db",
+            "identity": {
+              "sourceId": "source:punchline-berlin-programme",
+              "occurrenceKey": "native:show:atze-schroeder-lovemachine:2027-01-23:20:00",
+              "nativePerformanceId": "show:atze-schroeder-lovemachine:2027-01-23:20:00",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://www.punchlineberlin.com/de/shows/atze-schroeder-lovemachine",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "Atze Schröder - LOVEMACHINE",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-23",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-23T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "Sa 23.01.27"
+              },
+              "locationIds": [
+                "location:punchline-berlin"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:punchline-berlin-programme",
+                "runId": "run:punchline-prior-scratch",
+                "url": "https://www.punchlineberlin.com/de/tickets",
+                "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+                "locator": "section[data-section-name=\"show-table\"] row 1",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "fe3cff34b70efd9151f39dbcf572b330c78c71b7ae9aacd9a6d38a6846cc8e56",
+            "firstSeenAt": "2026-12-07T23:20:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:punchline-prior-scratch"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:4f9b80f559ccd0dc4d00f28accc6006f993cdaffa34523daac8a47aa2a5439e6",
+            "identity": {
+              "sourceId": "source:punchline-berlin-programme",
+              "occurrenceKey": "native:show:atze-schroeder-lovemachine:2027-01-24:19:00",
+              "nativePerformanceId": "show:atze-schroeder-lovemachine:2027-01-24:19:00",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://www.punchlineberlin.com/de/shows/atze-schroeder-lovemachine",
+            "detailUrl": null,
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "Atze Schröder - LOVEMACHINE",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-24",
+                  "localTime": "19:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-24T18:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "19:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "So 24.01.27"
+              },
+              "locationIds": [
+                "location:punchline-berlin"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:punchline-berlin-programme",
+                "runId": "run:punchline-prior-scratch",
+                "url": "https://www.punchlineberlin.com/de/tickets",
+                "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+                "locator": "section[data-section-name=\"show-table\"] row 2",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "ad9de9962fb0111ea2b6d576f780e9460bb55b05094341db02ed460e0fd21e7e",
+            "firstSeenAt": "2026-12-07T23:20:00.000Z",
+            "lastSeenAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+            "lastConfirmedRunId": "run:punchline-prior-scratch"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:punchline-berlin-programme",
+                "runId": "run:punchline-prior-scratch",
+                "url": "https://www.punchlineberlin.com/de/tickets",
+                "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+                "locator": "section[data-section-name=\"show-table\"] row 1",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:punchline-berlin-programme",
+                "runId": "run:punchline-prior-scratch",
+                "url": "https://www.punchlineberlin.com/de/tickets",
+                "captureHash": "acb6b3e0a7abc9c67565d732667a2a1e20e4fc19af0c6cd231d9890454be6f80",
+                "locator": "section[data-section-name=\"show-table\"] row 2",
+                "excerpt": null
+              }
+            ]
+          }
+        ]
+      },
+      "responses": [
+        {
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><section data-section-name=\"show-table\"><div class=\"grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>So  24.01.27  19:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div><div class=\"grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>Sa  23.01.27  20:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div></section><script>self.__next_f.push([1,\"1f:[\\\"$\\\",\\\"$L2d\\\",\\\"1\\\",{\\\"title\\\":\\\"Tickets\\\",\\\"subtitle\\\":\\\"Termine\\\",\\\"formattedShowDates\\\":[{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"So\\\",\\\"date\\\":\\\"24.01.27\\\",\\\"time\\\":\\\"19:00 Uhr\\\"},{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"Sa\\\",\\\"date\\\":\\\"23.01.27\\\",\\\"time\\\":\\\"20:00 Uhr\\\"}]}]\\n\"])</script></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:punchline-berlin-programme",
+      "adapterVersion": "punchline-berlin-programme-v1",
+      "runId": "run:punchline-previous-good",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:punchline-berlin-programme",
+          "runId": "run:punchline-previous-good",
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+          "locator": "section[data-section-name=\"show-table\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:punchline-berlin"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-previous-good",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+              "locator": "section[data-section-name=\"show-table\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.punchlineberlin.com/de/tickets"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-previous-good",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+                  "locator": "section[data-section-name=\"show-table\"] row 1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-previous-good",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+                  "locator": "section[data-section-name=\"show-table\"] row 2",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:7a3150753b5690bd02a1190d121c8297a00348c6d316636dfad344752bdca7db",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:show:atze-schroeder-lovemachine:2027-01-23:20:00",
+            "nativePerformanceId": "show:atze-schroeder-lovemachine:2027-01-23:20:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.punchlineberlin.com/de/shows/atze-schroeder-lovemachine",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Atze Schröder - LOVEMACHINE",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-23",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-23T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa 23.01.27"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-previous-good",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+              "locator": "section[data-section-name=\"show-table\"] row 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "fe3cff34b70efd9151f39dbcf572b330c78c71b7ae9aacd9a6d38a6846cc8e56",
+          "firstSeenAt": "2026-12-07T23:20:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:4f9b80f559ccd0dc4d00f28accc6006f993cdaffa34523daac8a47aa2a5439e6",
+          "identity": {
+            "sourceId": "source:punchline-berlin-programme",
+            "occurrenceKey": "native:show:atze-schroeder-lovemachine:2027-01-24:19:00",
+            "nativePerformanceId": "show:atze-schroeder-lovemachine:2027-01-24:19:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.punchlineberlin.com/de/shows/atze-schroeder-lovemachine",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Atze Schröder - LOVEMACHINE",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-24",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-24T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So 24.01.27"
+            },
+            "locationIds": [
+              "location:punchline-berlin"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-previous-good",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+              "locator": "section[data-section-name=\"show-table\"] row 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ad9de9962fb0111ea2b6d576f780e9460bb55b05094341db02ed460e0fd21e7e",
+          "firstSeenAt": "2026-12-07T23:20:00.000Z",
+          "lastSeenAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedAt": "2026-12-07T23:30:00.000Z",
+          "lastConfirmedRunId": "run:punchline-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-previous-good",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+              "locator": "section[data-section-name=\"show-table\"] row 1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-previous-good",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "da440d50480ad7ac2ed348e412db4de5e1a7f2924e3f6ff19a6e7a1c125ab40d",
+              "locator": "section[data-section-name=\"show-table\"] row 2",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "out-of-range",
+    "input": {
+      "sourceId": "source:punchline-berlin-programme",
+      "runId": "run:punchline-out-of-range",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-25",
+        "to": "2027-01-26"
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "62a199ac6aa749f5be7e43bb57e86c2aa4d2fe57cb2938297d916fe750d26ab7",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><section data-section-name=\"content-highlight\"><h3>Zu Gast im PUNCH L!NE</h3><p>Die Weihnachtsbäckerei ist zu Gast im PUNCH L!NE Club Berlin! Vom 27.11 - 27.12.2026 kommt das Familienmusical.</p><a href=\"https://www.ticketmaster.de/die-weihnachtsb%C3%A4ckerei-punch-l!ne-club/venueartist/37057/1007287\">Tickets &amp; Termine</a></section><section data-section-name=\"show-table\"><div class=\"grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>Sa  23.01.27  20:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div></section><script>self.__next_f.push([1,\"1f:[\\\"$\\\",\\\"$L2d\\\",\\\"1\\\",{\\\"title\\\":\\\"Tickets\\\",\\\"subtitle\\\":\\\"Termine\\\",\\\"formattedShowDates\\\":[{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"Sa\\\",\\\"date\\\":\\\"23.01.27\\\",\\\"time\\\":\\\"20:00 Uhr\\\"}]}]\\n\"])</script></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:punchline-berlin-programme",
+      "adapterVersion": "punchline-berlin-programme-v1",
+      "runId": "run:punchline-out-of-range",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-25",
+        "to": "2027-01-26"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:punchline-berlin-programme",
+          "runId": "run:punchline-out-of-range",
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "captureHash": "62a199ac6aa749f5be7e43bb57e86c2aa4d2fe57cb2938297d916fe750d26ab7",
+          "locator": "section[data-section-name=\"show-table\"]",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-25",
+            "to": "2027-01-26"
+          },
+          "locationIds": [
+            "location:punchline-berlin"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-out-of-range",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "62a199ac6aa749f5be7e43bb57e86c2aa4d2fe57cb2938297d916fe750d26ab7",
+              "locator": "section[data-section-name=\"show-table\"]",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.punchlineberlin.com/de/tickets"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-out-of-range",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "62a199ac6aa749f5be7e43bb57e86c2aa4d2fe57cb2938297d916fe750d26ab7",
+              "locator": "section[data-section-name=\"show-table\"]",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "missing-embedded-slot",
+    "input": {
+      "sourceId": "source:punchline-berlin-programme",
+      "runId": "run:punchline-missing-embedded-slot",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T23:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.punchlineberlin.com/de/tickets",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "eee704b55b30f03b56ac0c7eebb0182f47ba350908598a861d4a2aa1bdfc8f72",
+          "fetchedAt": "2026-12-07T23:30:00.000Z",
+          "body": "<html><section data-section-name=\"show-table\"><div class=\"grid-cols-2 md:grid-cols-12\"><div>Atze Schröder - LOVEMACHINE<div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div><p>Sa  23.01.27  20:00 Uhr</p><div><a href=\"/de/shows/atze-schroeder-lovemachine\"><svg></svg></a></div></div><div></div></div></section><script>self.__next_f.push([1,\"1f:[\\\"$\\\",\\\"$L2d\\\",\\\"1\\\",{\\\"title\\\":\\\"Tickets\\\",\\\"subtitle\\\":\\\"Termine\\\",\\\"formattedShowDates\\\":[{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"Sa\\\",\\\"date\\\":\\\"23.01.27\\\",\\\"time\\\":\\\"20:00 Uhr\\\"},{\\\"artistNames\\\":\\\"Atze Schröder\\\",\\\"showName\\\":\\\"LOVEMACHINE\\\",\\\"day\\\":\\\"So\\\",\\\"date\\\":\\\"24.01.27\\\",\\\"time\\\":\\\"19:00 Uhr\\\"}]}]\\n\"])</script></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:punchline-berlin-programme",
+      "adapterVersion": "punchline-berlin-programme-v1",
+      "runId": "run:punchline-missing-embedded-slot",
+      "startedAt": "2026-12-07T23:30:00.000Z",
+      "finishedAt": "2026-12-07T23:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.punchlineberlin.com/de/tickets"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "punchline-inventory-mismatch",
+              "message": "punchline-inventory-mismatch",
+              "evidence": [
+                {
+                  "sourceId": "source:punchline-berlin-programme",
+                  "runId": "run:punchline-missing-embedded-slot",
+                  "url": "https://www.punchlineberlin.com/de/tickets",
+                  "captureHash": "eee704b55b30f03b56ac0c7eebb0182f47ba350908598a861d4a2aa1bdfc8f72",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "punchline-inventory-mismatch",
+          "message": "punchline-inventory-mismatch",
+          "evidence": [
+            {
+              "sourceId": "source:punchline-berlin-programme",
+              "runId": "run:punchline-missing-embedded-slot",
+              "url": "https://www.punchlineberlin.com/de/tickets",
+              "captureHash": "eee704b55b30f03b56ac0c7eebb0182f47ba350908598a861d4a2aa1bdfc8f72",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]
