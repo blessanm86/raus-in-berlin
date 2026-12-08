@@ -1,11 +1,17 @@
 # Raus in Berlin
 
-A Berlin events app using official venue programmes, deterministic collection and a static Astro frontend.
+Find your next night out on [rausinberlin.de](https://rausinberlin.de/). Every week, we gather what's on at around 60 Berlin venues straight from their official websites and put it all in one filterable list.
 
-Repository: [blessanm86/raus-in-berlin](https://github.com/blessanm86/raus-in-berlin). Implementation uses one Linear ticket per Orca worktree, branch and pull request; docs and web app changes go straight to `main`. See [development workflow](docs/development-workflow.md).
+![Raus in Berlin homepage with search, date, event type, genre and venue filters above the first three event listings](docs/assets/homepage.webp)
 
-Development onboarding and tool versions: [getting started](docs/getting-started.md). For local venue repair, see [Infisical setup](docs/getting-started.md#infisical-for-local-venue-repair).
+## How it works
 
-Frontend and Ticket Wall component stories: [Astro app](apps/web/README.md) (`pnpm dev`, `pnpm storybook`).
+- Each week, the collector reads the venues' official programmes.
+- It checks the results and leaves out records that fail validation.
+- The static site rebuilds from the published snapshot of events.
 
-Callable collection and `pnpm collector`/`pnpm collect`: [controller and CLI](apps/event-collector/src/collector/README.md).
+**Tech stack:** TypeScript, Astro with React components, Storybook, Zod, Vitest, Nx and pnpm.
+
+**External services:** Vercel hosts the site and schedules the weekly collection. GitHub Actions runs collection and CI. Cloudflare R2 stores collector data; Vercel Blob remains for rollback. Dash0 monitors runs, Infisical manages secrets, and Linear tracks issues.
+
+**For contributors:** [Getting started](docs/getting-started.md) · [Development workflow](docs/development-workflow.md) · [Web app](apps/web/README.md) · [Collector CLI](apps/event-collector/src/collector/README.md) · [MIT license](LICENSE)
