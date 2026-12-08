@@ -15,7 +15,7 @@
   gap: 8px;
   font: var(--type-label);
 }
-.fp-controls input[type='search'],
+.fp-search input[type='search'],
 .fp-popup input[type='search'] {
   width: 100%;
   min-width: 0;
@@ -27,7 +27,7 @@
   min-height: 44px;
   padding: 10px 12px;
 }
-.fp-controls input::placeholder,
+.fp-search input::placeholder,
 .fp-popup input::placeholder {
   color: var(--color-text-secondary);
   opacity: 1;

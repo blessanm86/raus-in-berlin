@@ -549,7 +549,14 @@ test('mid-list phone filters dismiss in place and apply at the start of the new 
     const geometry = await panel.boundingBox();
     assert.equal(geometry.y, 56, 'Panel must open immediately below the 56px pinned bar');
     assert.equal(await page.evaluate(() => scrollY), before);
-    await panel.getByRole('searchbox').fill('Unapplied search');
+    const search = panel.getByRole('searchbox', { name: 'Search events or venues' });
+    const field = await search.evaluate((input) => {
+      const { borderTopWidth, borderTopStyle } = getComputedStyle(input);
+      return { height: input.getBoundingClientRect().height, borderTopWidth, borderTopStyle };
+    });
+    assert(field.height >= 44, `Search target is only ${field.height}px tall`);
+    assert(parseFloat(field.borderTopWidth) > 0 && field.borderTopStyle === 'solid');
+    await search.fill('Unapplied search');
     await page.mouse.move(200, 750);
     await page.mouse.wheel(0, 260);
     await page.keyboard.press('Escape');
