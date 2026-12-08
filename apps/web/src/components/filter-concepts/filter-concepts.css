@@ -251,6 +251,7 @@
 .fp-popup--facet .fp-option-search + .fp-popup-body {
   flex: 1;
   margin-top: 0;
+  overscroll-behavior-y: contain;
   scroll-padding-block: 4px;
 }
 .fp-popup--facet .fp-options {
@@ -300,6 +301,9 @@
   }
   .fp-popup--facet:has(> .fp-option-search) {
     padding-block: 4px;
+  }
+  .fp-popup--facet:has(> .fp-option-search) :focus-visible {
+    outline-offset: 1px;
   }
   .fp-option-search {
     margin-block: 4px 2px;
