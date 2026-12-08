@@ -126,11 +126,16 @@ test('symlinks, unexpected secrets, locks and disappeared durable files fail clo
   await f.save(null);
   const old = await readLatest(f.store);
   await symlink(join(f.root, 'data/master.json'), join(f.root, 'data/secret.json'));
-  await assert.rejects(inventory(f.root), /Symlink/);
+  await assert.rejects(inventory(f.root), {
+    message: 'Checkpoint inventory: "data/secret.json": not a regular file (symlink)',
+  });
   await rm(join(f.root, 'data/secret.json'));
-  await writeFile(join(f.root, 'data/.env'), 'credential');
-  await assert.rejects(inventory(f.root), /Unexpected/);
-  await rm(join(f.root, 'data/.env'));
+  const invalid = join(f.root, 'data/.env\nunexpected');
+  await writeFile(invalid, 'credential');
+  await assert.rejects(inventory(f.root), {
+    message: 'Checkpoint inventory: "data/.env\\nunexpected": invalid path',
+  });
+  await rm(invalid);
   await mkdir(join(f.root, 'data/master.json.lock'));
   await assert.rejects(inventory(f.root), /lock/);
   await rm(join(f.root, 'data/master.json.lock'), { recursive: true });
@@ -246,14 +251,18 @@ test('oversized master is refused by stat before validation/read and oversized o
   const report = join(f.root, 'data/runs', 'a'.repeat(64) + '.json');
   await writeFile(report, '');
   await truncate(report, limits.file + 1);
-  await assert.rejects(inventory(f.root), /oversized state/);
+  await assert.rejects(inventory(f.root), {
+    message: `Checkpoint inventory: "data/runs/${'a'.repeat(64)}.json": 134217729 bytes exceeds 134217728-byte limit`,
+  });
   await rm(report);
   const cas = join(f.root, '.local/event-collector/captures/sha256');
   await mkdir(cas, { recursive: true });
   const body = join(cas, 'b'.repeat(64));
   await writeFile(body, '');
   await truncate(body, limits.file + 1);
-  await assert.rejects(inventory(f.root), /oversized state/);
+  await assert.rejects(inventory(f.root), {
+    message: `Checkpoint inventory: ".local/event-collector/captures/sha256/${'b'.repeat(64)}": 134217729 bytes exceeds 134217728-byte limit`,
+  });
 });
 test('validated manifest admits large master rows but rejects large reports, mismatched backups and conflicting hash-size aliases before archive reads', async (t) => {
   const f = await fixture(t);

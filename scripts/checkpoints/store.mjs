@@ -34,6 +34,12 @@ export function assertKnownCheckpointFields(value, fields) {
   if (Object.keys(value).some((key) => !fields.includes(key)))
     throw new CheckpointUnknownMetadata();
 }
+// Safe for public logs: a JSON-quoted relative path and a check defined by inventory only.
+export class CheckpointInventoryError extends Error {
+  constructor(path, check) {
+    super(`Checkpoint inventory: ${JSON.stringify(path)}: ${check}`);
+  }
+}
 export function assertLegacyCheckpointWritable(pointer, manifest) {
   if (pointer.schemaVersion !== 1) fail('Invalid legacy checkpoint version');
   assertKnownCheckpointFields(pointer, ['schemaVersion', 'manifest', 'retiredByV2', 'retiredAt']);
@@ -165,13 +171,20 @@ export async function inventory(root) {
       if (e.code === 'ENOENT') return;
       throw e;
     }
-    if (stat.isSymbolicLink()) fail('Symlink in checkpoint state');
+    if (stat.isSymbolicLink())
+      throw new CheckpointInventoryError(relative, 'not a regular file (symlink)');
     if (stat.isDirectory()) {
       if (relative.includes('.lock')) fail('Active or ambiguous master lock; stop writers first');
       for (const entry of (await readdir(absolute)).sort()) await walk(`${relative}/${entry}`);
     } else {
-      if (!stat.isFile() || !validPath(relative) || stat.size > checkpointFileLimit(relative))
-        fail('Unexpected or oversized state file');
+      if (!stat.isFile()) throw new CheckpointInventoryError(relative, 'not a regular file');
+      if (!validPath(relative)) throw new CheckpointInventoryError(relative, 'invalid path');
+      const limit = checkpointFileLimit(relative);
+      if (stat.size > limit)
+        throw new CheckpointInventoryError(
+          relative,
+          `${stat.size} bytes exceeds ${limit}-byte limit`,
+        );
       const bytes = await readFile(absolute);
       const digest = sha256(bytes);
       checkpointFileLimit(relative, digest);
