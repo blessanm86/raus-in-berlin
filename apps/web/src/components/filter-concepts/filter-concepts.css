@@ -113,10 +113,8 @@
   padding: 4px;
 }
 .fp-option-search {
-  font: var(--type-label);
-  display: grid;
-  gap: 8px;
-  margin-bottom: 12px;
+  flex-shrink: 0;
+  margin-block: 16px 8px;
 }
 .fp-options {
   display: grid;
@@ -246,6 +244,15 @@
   margin-inline: -12px;
   padding: 4px 12px;
 }
+.fp-popup--facet:has(> .fp-option-search) {
+  /* Keep the search and actions in place when the result count changes. */
+  height: min(38rem, var(--available-height));
+}
+.fp-popup--facet .fp-option-search + .fp-popup-body {
+  flex: 1;
+  margin-top: 0;
+  scroll-padding-block: 4px;
+}
 .fp-popup--facet .fp-options {
   margin-inline: -12px;
 }
@@ -287,9 +294,23 @@
   .fp-popup {
     overflow-y: auto;
   }
-  .fp-popup-body {
+  .fp-popup-body:not(.fp-option-search + .fp-popup-body) {
     overflow: visible;
     flex-shrink: 0;
+  }
+  .fp-popup--facet:has(> .fp-option-search) {
+    padding-block: 4px;
+  }
+  .fp-option-search {
+    margin-block: 4px 2px;
+  }
+  .fp-option-search + .fp-popup-body {
+    /* Let the popup scroll if there is not enough space for even one row. */
+    min-height: 44px;
+  }
+  .fp-option-search ~ .fp-popup-actions {
+    margin-top: 3px;
+    padding-top: 3px;
   }
 }
 

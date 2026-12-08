@@ -147,17 +147,17 @@ export function ProgrammeFilterControls({
             <Cross />
           </PopoverClose>
         </div>
+        {key === 'venues' && (
+          <div className="fp-option-search">
+            <SearchInput
+              aria-label="Find a venue"
+              value={venueQuery}
+              placeholder="Venue name"
+              onChange={(event) => setVenueQuery(event.target.value)}
+            />
+          </div>
+        )}
         <div className="fp-popup-body">
-          {key === 'venues' && (
-            <div className="fp-option-search">
-              <SearchInput
-                aria-label="Find a venue"
-                value={venueQuery}
-                placeholder="Venue name"
-                onChange={(event) => setVenueQuery(event.target.value)}
-              />
-            </div>
-          )}
           {choices(key)}
           {key === 'venues' &&
             !options.venues.some((venue) =>

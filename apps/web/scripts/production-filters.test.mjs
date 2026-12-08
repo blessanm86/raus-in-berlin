@@ -392,6 +392,57 @@ test(
   },
 );
 
+test('venue search stays available at the end of the list and the footer stays put', async () => {
+  const f = await fixture();
+  try {
+    for (const height of [480, 844]) {
+      const page = await f.browser.newPage({ viewport: { width: 390, height } });
+      await ready(page, f.origin);
+      await page.getByRole('button', { name: 'Venues', exact: true }).click();
+      const dialog = page.getByRole('dialog', { name: 'Venues' });
+      const search = dialog.getByRole('searchbox', { name: 'Find a venue' });
+      const footer = dialog.getByRole('button', { name: /^Show \d+ events$/ });
+      const choices = dialog.getByRole('checkbox');
+      const searchBefore = await search.boundingBox();
+      const footerBefore = await footer.boundingBox();
+
+      const last = choices.last();
+      const lastBefore = await last.boundingBox();
+      await last.evaluate((el) => el.scrollIntoView({ block: 'end' }));
+      assert((await last.boundingBox()).y < lastBefore.y, 'Fixture must overflow');
+      assert.deepEqual(await search.boundingBox(), searchBefore, 'Search moved on list scroll');
+      assert.deepEqual(await footer.boundingBox(), footerBefore, 'Footer moved on list scroll');
+
+      await dialog.getByRole('button', { name: 'Cancel venues changes' }).focus();
+      await page.keyboard.press('Tab');
+      assert(await search.evaluate((el) => el === document.activeElement));
+      for (const choice of await choices.all()) {
+        await page.keyboard.press('Tab');
+        assert(await choice.evaluate((el) => el === document.activeElement));
+        const box = await choice.boundingBox();
+        assert(
+          box.y >= searchBefore.y + searchBefore.height && box.y + box.height <= footerBefore.y,
+        );
+      }
+      await page.keyboard.press('Tab');
+      assert(await footer.evaluate((el) => el === document.activeElement));
+
+      await search.fill('Example Yard');
+      assert.equal(await choices.count(), 1);
+      assert.equal(await dialog.getByRole('checkbox', { name: 'Example Yard' }).count(), 1);
+      assert.deepEqual(await footer.boundingBox(), footerBefore, 'Footer moved with one match');
+      await search.press('End');
+      await search.pressSequentially(' no such venue');
+      assert.equal(await choices.count(), 0);
+      assert(await dialog.getByText('No venues match that name.').isVisible());
+      assert.deepEqual(await footer.boundingBox(), footerBefore, 'Footer moved with no matches');
+      await page.close();
+    }
+  } finally {
+    await f.close();
+  }
+});
+
 test(
   'initial HTML reserves the actual controls and summary layout before hydration',
   { timeout: 60000 },
@@ -1065,26 +1116,24 @@ test(
           await page.getByRole('button', { name, exact: true }).click();
           const geometry = await page.getByRole('dialog').evaluate((el) => {
             const body = el.querySelector('.cd-picker-body,.fp-popup-body');
-            const style = getComputedStyle(body);
             return {
               body: body.getBoundingClientRect().height,
               popupHeight: el.clientHeight,
               popupScroll: el.scrollHeight,
               overflow: getComputedStyle(el).overflowY,
-              bodyOverflow: style.overflowY,
             };
           });
           assert(geometry.body > 40, `${name} content collapsed: ${JSON.stringify(geometry)}`);
-          assert(geometry.popupScroll > geometry.popupHeight);
-          assert(['auto', 'scroll'].includes(geometry.overflow));
           if (name === 'Choose dates') {
+            assert(geometry.popupScroll > geometry.popupHeight);
+            assert(['auto', 'scroll'].includes(geometry.overflow));
             await page.getByRole('button', { name: 'Today', exact: true }).focus();
             await page.keyboard.press('Enter');
             await page.getByRole('button', { name: 'Apply dates', exact: true }).focus();
             await page.keyboard.press('Enter');
             assert(new URL(page.url()).searchParams.get('when') === 'today');
           } else {
-            await page.getByRole('checkbox').first().focus();
+            await page.getByRole('checkbox').last().focus();
             await page.keyboard.press('Space');
             await page.getByRole('button', { name: /^Show \d+ events$/ }).focus();
             await page.keyboard.press('Enter');
