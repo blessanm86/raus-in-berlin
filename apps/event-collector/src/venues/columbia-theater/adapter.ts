@@ -73,7 +73,7 @@ export async function collectColumbiaTheaterSource(
                       (request.scope.to === null || r.date <= request.scope.to)),
                 ),
                 observations = selected
-                  .filter((r) => r.date && r.title)
+                  .filter((r) => r.date && r.title && r.location)
                   .map((r) => normalize(r, services.referenceTime ?? startedAt));
               return {
                 observations,

@@ -458,6 +458,45 @@ describe('Columbia Theater original selected field projections', () => {
 });
 
 describe('Columbia Theater callable source coverage', () => {
+  it('accepts the programme without publishing the card explicitly moved to Lido', async () => {
+    const moved = JSON.parse(
+      readFileSync(
+        new URL('./fixtures/columbia-theater/lido-relocation.json', import.meta.url),
+        'utf8',
+      ),
+    ) as Case;
+    const cases = copy();
+    cases.splice(
+      cases.findIndex(({ id }) => id === '27826'),
+      0,
+      moved,
+    );
+    const collect = (cards: Case[]) =>
+      columbiaTheaterAdapter.collect(
+        { runId, scope },
+        { clock: () => stamp, transport: { get: async () => result(envelope(cards)) } },
+      );
+    const previous = await collect(copy());
+    const current = await collect(cases);
+    expect(current.disposition).toBe('accepted');
+    expect(current.sources[0]!.observations.map((row) => row.identity.nativePerformanceId)).toEqual(
+      previous.sources[0]!.observations.map((row) => row.identity.nativePerformanceId),
+    );
+    expect(current.sources[0]!.diagnostics).toContainEqual({
+      code: 'offsite-relocation',
+      message: 'Das Konzert wurde ins Lido verlegt.',
+      evidence: [expect.objectContaining({ locator: expect.stringContaining('28021') })],
+    });
+
+    moved.selected.new_link = 'https://example.com/conflicting-destination';
+    const conflicting = await collect(cases);
+    expect(conflicting.disposition).toBe('quarantined');
+    expect(conflicting.sources[0]!.observations).toEqual([]);
+    expect(conflicting.sources[0]!.diagnostics.map((d) => d.code)).toContain(
+      'unsupported-relocation',
+    );
+  });
+
   it.each(['title', 'date', 'url'])(
     'handles a missing %s without losing the closed programme',
     async (field) => {
