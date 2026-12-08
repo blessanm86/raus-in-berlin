@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { ProgrammeList } from '../programme/ProgressiveProgramme';
+import { ProgrammeList, ProgrammeMeter } from '../programme/ProgressiveProgramme';
 import type { EventCatalogue } from '../../lib/events';
 import { berlinToday } from '../../lib/date-range';
 import {
@@ -12,8 +12,11 @@ import {
   type FilterState,
 } from '../../lib/filter-state';
 import { updateEmptyState, updatePublication } from '../../lib/filter-dom';
+import { PROGRAMME_BATCH_SIZE } from '../../lib/programme-batches';
 import { programmeRecords, type ProgrammeData } from '../../lib/programme-delivery';
+import { MobileFilterPanel } from './MobileFilterPanel';
 import { ProgrammeFilterControls } from './ProgrammeFilterControls';
+import './live-filter-bar.css';
 
 /** Shared filters coordinate a progressively rendered list outside the controls island. */
 export function LiveProgrammeFilters({
@@ -39,7 +42,21 @@ export function LiveProgrammeFilters({
   const [error, setError] = useState<string>();
   const searchSession = useRef(false);
   const [revision, setRevision] = useState(0);
+  const [wide, setWide] = useState(false);
+  const [compactAvailable, setCompactAvailable] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const [revealed, setRevealed] = useState(0);
+  const bar = useRef<HTMLDivElement>(null);
+  const scrollAfterChange = useRef(false);
   const change = (next: FilterState, mode: 'push' | 'search' = 'push') => {
+    const results = listHost?.parentElement;
+    if (
+      bar.current &&
+      results &&
+      results.getBoundingClientRect().top < bar.current.offsetHeight &&
+      getComputedStyle(bar.current).position === 'sticky'
+    )
+      scrollAfterChange.current = true;
     const method = mode === 'search' && searchSession.current ? 'replaceState' : 'pushState';
     const url = filterUrl(window.location.href, next);
     if (url !== window.location.pathname + window.location.search + window.location.hash)
@@ -64,6 +81,7 @@ export function LiveProgrammeFilters({
       root.querySelector<HTMLElement>('[data-static-summary]')!.hidden = true;
       const restore = () => {
         const restored = readFilters(window.location.search, options);
+        setPanelOpen(false);
         setState(restored.state);
         setError(restored.error);
         searchSession.current = false;
@@ -156,6 +174,49 @@ export function LiveProgrammeFilters({
   );
   const upcoming = entries.some(({ record }) => record.endDate >= today);
   useLayoutEffect(() => {
+    const wideScreen = matchMedia('(min-width: 951px)');
+    const shortScreen = matchMedia('(max-height: 30rem)');
+    const update = () => {
+      setWide(wideScreen.matches);
+      if (wideScreen.matches || shortScreen.matches) setPanelOpen(false);
+    };
+    update();
+    wideScreen.addEventListener('change', update);
+    shortScreen.addEventListener('change', update);
+    return () => {
+      wideScreen.removeEventListener('change', update);
+      shortScreen.removeEventListener('change', update);
+    };
+  }, []);
+  useEffect(() => {
+    const node = bar.current;
+    if (!node || wide) return;
+    const update = () =>
+      setCompactAvailable(window.innerHeight - node.getBoundingClientRect().bottom >= 280);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [ready, wide, state, error]);
+  useEffect(() => {
+    if (!scrollAfterChange.current) return;
+    scrollAfterChange.current = false;
+    // The dialog's scroll lock and focus restoration finish before moving to the new list.
+    const frame = requestAnimationFrame(() => {
+      const results = listHost?.parentElement;
+      if (results && bar.current) {
+        window.scrollBy({
+          top: results.getBoundingClientRect().top - bar.current.offsetHeight,
+          behavior: 'instant',
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [state, listHost, error]);
+  useLayoutEffect(() => {
     if (ready) initialList.current?.remove();
   }, [ready, revision]);
   useEffect(() => {
@@ -163,24 +224,58 @@ export function LiveProgrammeFilters({
     const root = host.current!.closest<HTMLElement>('[data-programme]')!;
     updateEmptyState(root, listings.length, upcoming, Boolean(error));
   }, [ready, listings.length, upcoming, error]);
+  const controls = {
+    state,
+    today,
+    maximum: maximum > today ? maximum : today,
+    options,
+    error,
+    countFor: (candidate: FilterState) =>
+      entries.filter(({ record }) => matchesFilters(record, candidate, today)).length,
+  };
+  const total = listings.length;
+  const metered = total > PROGRAMME_BATCH_SIZE;
+  const renderBar = (toolbar?: ReactNode) => (
+    <div
+      className="wg-list-progress fp-live-bar"
+      ref={bar}
+      data-filters-ready="true"
+      data-compact-available={compactAvailable}
+    >
+      <div className="fp-bar-row">
+        {toolbar}
+        <span className="fp-bar-count">
+          {metered ? `${revealed} of ${total}` : total} {total === 1 ? 'event' : 'events'}
+        </span>
+        {!toolbar && (
+          <MobileFilterPanel
+            {...controls}
+            open={panelOpen}
+            onOpenChange={setPanelOpen}
+            onChange={(next) => {
+              if (next === state && !error) return;
+              scrollAfterChange.current = true;
+              change(next);
+            }}
+          />
+        )}
+      </div>
+      {metered && <ProgrammeMeter revealed={revealed} total={total} />}
+    </div>
+  );
   // A history restore also remounts open drafts; they must not outlive the restored applied state.
   return (
-    <div ref={host} className="fp-live-controls" data-filters-ready={ready ? 'true' : undefined}>
-      <div inert={!ready} hidden={indexFailed}>
+    <div ref={host} className="fp-live-controls">
+      <div className="fp-live-layout" inert={!ready} hidden={indexFailed}>
         <ProgrammeFilterControls
+          {...controls}
           enhanced={ready}
           key={revision}
-          state={state}
           onChange={change}
-          today={today}
-          maximum={maximum > today ? maximum : today}
-          options={options}
-          error={error}
-          countFor={(candidate) =>
-            entries.filter(({ record }) => matchesFilters(record, candidate, today)).length
-          }
+          wrapToolbar={ready && wide ? renderBar : undefined}
         />
       </div>
+      {ready && !wide && renderBar()}
       {indexFailed && (
         <div className="wg-nojs">
           <p role="status">Couldn’t load filters.</p>
@@ -197,6 +292,7 @@ export function LiveProgrammeFilters({
             key={JSON.stringify(state) + today + (error ?? '')}
             enhanced
             listings={listings}
+            onReveal={setRevealed}
           />,
           listHost,
         )}

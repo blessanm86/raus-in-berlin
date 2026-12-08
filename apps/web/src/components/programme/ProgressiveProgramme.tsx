@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { EventPreview } from '../../lib/events';
 import { eventDay, PROGRAMME_BATCH_SIZE, programmeBatchEnd } from '../../lib/programme-batches';
 import { ProgrammeChunkMissing, type ProgrammeListing } from '../../lib/programme-delivery';
@@ -25,14 +25,27 @@ export function ProgressiveProgramme({
 
 const listingDay = (listing: ProgrammeListing) => listing.day;
 
+export function ProgrammeMeter({ revealed, total }: { revealed: number; total: number }) {
+  return (
+    <>
+      <span className="wg-progress-track" aria-hidden="true">
+        <span className="wg-progress-fill" style={{ transform: `scaleX(${revealed / total})` }} />
+      </span>
+      <progress value={revealed} max={total} aria-label="Events revealed" />
+    </>
+  );
+}
+
 export function ProgrammeList({
   listings,
   enhanced,
   total = listings.length,
+  onReveal,
 }: {
   listings: ProgrammeListing[];
   enhanced: boolean;
   total?: number;
+  onReveal?: (revealed: number) => void;
 }) {
   const [request, setRequest] = useState<{ limit: number; focusDay?: string | undefined }>({
     limit: PROGRAMME_BATCH_SIZE,
@@ -48,6 +61,8 @@ export function ProgrammeList({
   const more = end < total;
   const pending = end < target && !failure;
   const hasProgress = total > PROGRAMME_BATCH_SIZE;
+  const localProgress = hasProgress && !onReveal;
+  useLayoutEffect(() => onReveal?.(end), [onReveal, end]);
   const groups = Map.groupBy(
     listings.slice(0, end).map((listing) => listing.read()!),
     eventDay,
@@ -126,20 +141,17 @@ export function ProgrammeList({
   if (!total) return null;
   return (
     <div
-      className={hasProgress ? 'wg-progressive wg-progressive--metered' : 'wg-progressive'}
+      className={localProgress ? 'wg-progressive wg-progressive--metered' : 'wg-progressive'}
       ref={wrapper}
       data-revealed-count={end}
       data-matching-count={total}
     >
-      {hasProgress && (
+      {localProgress && (
         <div className="wg-list-progress">
           <span>
             {end} of {total} events
           </span>
-          <span className="wg-progress-track" aria-hidden="true">
-            <span className="wg-progress-fill" style={{ transform: `scaleX(${end / total})` }} />
-          </span>
-          <progress value={end} max={total} aria-label="Events revealed" />
+          <ProgrammeMeter revealed={end} total={total} />
         </div>
       )}
       <div className="wg-days">

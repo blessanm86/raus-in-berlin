@@ -1,0 +1,137 @@
+.wg-home-browse {
+  --filter-bar-height: 3.5rem;
+}
+.fp-live-controls:has(.fp-live-bar),
+.fp-live-controls:has(.fp-live-bar) > .fp-live-layout {
+  /* The bar and the results must share a sticky containing block. */
+  display: contents;
+}
+.fp-live-bar.wg-list-progress {
+  height: var(--filter-bar-height);
+  gap: 0;
+  padding-block: 4px 0;
+}
+.fp-bar-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fp-bar-count {
+  font-variant-numeric: tabular-nums;
+}
+.fp-bar-row > .fp-controls {
+  flex: 1;
+  min-width: 0;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.fp-bar-row .fp-toolbar {
+  flex-wrap: nowrap;
+}
+.fp-live-bar .wg-progress-track {
+  flex: none;
+}
+.fp-live-bar[data-compact-available='false'] .fp-mobile-trigger:not(:focus) {
+  visibility: hidden;
+}
+.fp-panel-portal {
+  display: contents;
+}
+.fp-panel-backdrop {
+  position: fixed;
+  inset: auto 0 0;
+  background: color-mix(in srgb, var(--color-text-selected) 56%, transparent);
+}
+html:has(.fp-panel) {
+  overscroll-behavior: none;
+}
+.fp-panel {
+  position: fixed;
+  inset: auto 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px var(--programme-inline-gutter) max(12px, env(safe-area-inset-bottom));
+  border-block: 1px solid var(--color-border-control);
+  background: var(--color-surface-filters);
+  color: var(--color-text-primary);
+  font: var(--type-body);
+  letter-spacing: var(--type-body-tracking);
+}
+.fp-panel > .fp-search,
+.fp-panel > .fp-panel-actions {
+  flex: none;
+}
+.fp-panel-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-inline: -7px;
+  padding: 7px;
+}
+.fp-panel .fp-panel-actions {
+  margin-top: 0;
+  padding-top: 8px;
+}
+.fp-panel-actions .fp-link:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fp-panel {
+    animation: fp-panel-drop 160ms ease-out;
+  }
+  @keyframes fp-panel-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (min-width: 951px) {
+  .wg-home-browse {
+    --filter-bar-height: 4.375rem;
+  }
+  /* Reserve the toolbar's final height in the SSR controls. */
+  .fp-live-controls:not(:has(.fp-live-bar)) .fp-controls {
+    min-height: var(--filter-bar-height);
+    align-items: center;
+  }
+  .wg-home-browse:has(.fp-live-layout:not([hidden])) [data-progressive-initial] .wg-list-progress {
+    display: none;
+  }
+  .wg-home-browse:has(.fp-live-layout:not([hidden])) [data-progressive-initial] .wg-calendar {
+    top: 16px;
+  }
+}
+@media (min-width: 951px) and (max-width: 1080px) {
+  .fp-bar-row .fp-search {
+    flex-basis: 11rem;
+  }
+}
+
+@media (height > 30rem) {
+  .wg-home-browse:has(.fp-live-bar) [data-progressive-root] .wg-calendar {
+    top: calc(var(--filter-bar-height) + 16px);
+  }
+}
+@media (height > 30rem) and (max-width: 650px) {
+  .wg-home-browse:has(.fp-live-bar) [data-progressive-root] .wg-calendar {
+    top: var(--filter-bar-height);
+  }
+}
+@media (max-height: 30rem) {
+  .fp-live-bar.wg-list-progress {
+    position: static;
+  }
+  .fp-mobile-trigger {
+    display: none;
+  }
+}

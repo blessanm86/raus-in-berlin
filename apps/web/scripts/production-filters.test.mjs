@@ -524,6 +524,65 @@ test(
   },
 );
 
+test('mid-list phone filters dismiss in place and apply at the start of the new results', async () => {
+  const f = await fixture();
+  const page = await f.browser.newPage({
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  try {
+    await page.clock.install({ time: new Date(`${day}T12:00:00Z`) });
+    await ready(page, f.origin);
+    await page.evaluate(() => scrollTo(0, 1250));
+    const trigger = page.getByRole('button', { name: /^Filters/ });
+    const panel = page.getByRole('dialog', { name: 'Filters', exact: true });
+    const before = await page.evaluate(() => scrollY);
+    const originalUrl = page.url();
+    const clickPinned = async () => {
+      // A locator.click() scrolls the sticky button's normal-flow position into view first.
+      await trigger.waitFor();
+      const box = await trigger.boundingBox();
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    };
+    assert.equal(before, 1250);
+    await clickPinned();
+    const geometry = await panel.boundingBox();
+    assert.equal(geometry.y, 56, 'Panel must open immediately below the 56px pinned bar');
+    assert.equal(await page.evaluate(() => scrollY), before);
+    await panel.getByRole('searchbox').fill('Unapplied search');
+    await page.mouse.move(200, 750);
+    await page.mouse.wheel(0, 260);
+    await page.keyboard.press('Escape');
+    await panel.waitFor({ state: 'hidden' });
+    assert(await trigger.evaluate((el) => el === document.activeElement));
+    assert.equal(await page.evaluate(() => scrollY), before);
+    assert.equal(page.url(), originalUrl, 'Dismissal must not commit the draft');
+
+    await clickPinned();
+    assert.equal(await panel.getByRole('searchbox').inputValue(), '');
+    const distant = inventory
+      .slice(initialCount)
+      .find((event) =>
+        inventory.every((other) => other.id === event.id || !other.name.includes(event.name)),
+      );
+    assert(distant);
+    await panel.getByRole('searchbox').fill(distant.name);
+    await panel.getByRole('button', { name: 'Show 1 event', exact: true }).click();
+    await panel.waitFor({ state: 'hidden' });
+    await page.waitForFunction(() => scrollY < 800);
+    const row = page.locator(`[data-progressive-root] [data-event-id="${distant.id}"]`);
+    await row.waitFor();
+    assert.equal(await count(page).textContent(), '1 event');
+    const first = await row.boundingBox();
+    assert(
+      first.y >= 56 && first.y + first.height <= 844,
+      'Sticky content must not hide the first matching row',
+    );
+  } finally {
+    await f.close();
+  }
+});
+
 test(
   'Show more works without an observer, preserves keyboard focus and filters the complete inventory',
   { timeout: 120000 },
@@ -1178,7 +1237,10 @@ test(
                 '.wg-programme *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}.wg-programme p{margin-bottom:2em!important}',
             });
           await page.addScriptTag({ content: source });
-          for (const popup of ['page', 'Choose dates', 'Venues']) {
+          const popups = ['page', 'Choose dates', 'Venues'];
+          if (mode !== 'normal' && mode !== 'reflow') popups.push('Filters');
+          for (const popup of popups) {
+            if (popup === 'Filters') await page.evaluate(() => scrollTo(0, 1250));
             if (popup !== 'page')
               await page.getByRole('button', { name: popup, exact: true }).click();
             const violations = await page.evaluate(async () => {
@@ -1188,7 +1250,10 @@ test(
               return r.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }));
             });
             assert.deepEqual(violations, [], `${mode}/${colorScheme}/${popup}`);
-            assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+            assert(
+              await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+              `${mode}/${colorScheme}/${popup} overflow`,
+            );
             if (popup !== 'page') await page.keyboard.press('Escape');
           }
           if (mode === 'forced') {

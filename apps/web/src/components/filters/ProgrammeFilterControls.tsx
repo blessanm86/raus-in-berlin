@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import {
   CalendarDateFilter,
   type DateFilterValue,
@@ -56,6 +56,8 @@ export function ProgrammeFilterControls({
   countFor,
   error,
   enhanced = true,
+  wrapToolbar,
+  panelFooter,
 }: {
   state: FilterState;
   onChange: (state: FilterState, mode?: 'push' | 'search') => void;
@@ -65,6 +67,8 @@ export function ProgrammeFilterControls({
   countFor: (state: FilterState) => number;
   error?: string | undefined;
   enhanced?: boolean;
+  wrapToolbar?: ((toolbar: ReactNode) => ReactNode) | undefined;
+  panelFooter?: ReactNode;
 }) {
   const searchInput = useRef<HTMLInputElement>(null);
   const facetButtons = useRef<Partial<Record<Facet, HTMLButtonElement | null>>>({});
@@ -194,28 +198,39 @@ export function ProgrammeFilterControls({
       </PopoverContent>
     </Popover>
   );
-  return (
+  const search = (
+    <div className="fp-search">
+      <SearchInput
+        ref={searchInput}
+        maxLength={200}
+        aria-label="Search events or venues"
+        value={state.query}
+        placeholder="Search events or venues"
+        onChange={(event) => onChange({ ...state, query: event.target.value }, 'search')}
+      />
+    </div>
+  );
+  const toolbar = (
+    <div className="fp-toolbar" role="group" aria-label="Filter events">
+      <CalendarDateFilter
+        value={date}
+        onChange={changeDate}
+        today={today}
+        maximum={maximum}
+        portalContainer={panelFooter ? portalHost : undefined}
+      />
+      {facet('types', 'Event type')}
+      {facet('genres', 'Genre')}
+      {facet('venues', 'Venues')}
+    </div>
+  );
+  const feedback = (
     <>
-      <div className="fp-controls">
-        <div className="fp-search">
-          <SearchInput
-            ref={searchInput}
-            maxLength={200}
-            aria-label="Search events or venues"
-            value={state.query}
-            placeholder="Search events or venues"
-            onChange={(event) => onChange({ ...state, query: event.target.value }, 'search')}
-          />
-        </div>
-        <div className="fp-toolbar" role="group" aria-label="Filter events">
-          <CalendarDateFilter value={date} onChange={changeDate} today={today} maximum={maximum} />
-          {facet('types', 'Event type')}
-          {facet('genres', 'Genre')}
-          {facet('venues', 'Venues')}
-        </div>
-      </div>
       {Boolean(state.venues.length || state.types.length || state.genres.length || state.query) && (
-        <div className="fp-active" aria-label="Applied filters">
+        <div
+          className="fp-active"
+          aria-label={panelFooter ? 'Selected filters' : 'Applied filters'}
+        >
           {(['types', 'genres', 'venues'] as const).flatMap((key) =>
             state[key].map((id) => (
               <button
@@ -257,7 +272,32 @@ export function ProgrammeFilterControls({
           Some events aren’t labelled yet and won’t appear with these filters.
         </p>
       )}
-      {enhanced && (
+    </>
+  );
+  const controls = (
+    <div className="fp-controls">
+      {search}
+      {toolbar}
+    </div>
+  );
+  return (
+    <>
+      {panelFooter ? (
+        <>
+          {search}
+          <div className="fp-panel-body">
+            {toolbar}
+            {feedback}
+          </div>
+          {panelFooter}
+        </>
+      ) : (
+        <>
+          {wrapToolbar ? wrapToolbar(controls) : controls}
+          {feedback}
+        </>
+      )}
+      {enhanced && !panelFooter && (
         <div className="fp-result">
           <p role="status" aria-live="polite" aria-atomic="true">
             {error ? 0 : countFor(state)} {(error ? 0 : countFor(state)) === 1 ? 'event' : 'events'}

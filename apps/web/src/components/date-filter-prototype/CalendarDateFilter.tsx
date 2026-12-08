@@ -64,11 +64,13 @@ export function CalendarDateFilter({
   onChange,
   today,
   maximum,
+  portalContainer,
 }: {
   value: DateFilterValue | undefined;
   onChange: (value: DateFilterValue | undefined) => void;
   today?: string;
   maximum?: string;
+  portalContainer?: HTMLElement | null | undefined;
 }) {
   const current = today ?? berlinToday();
   const bounds = rangeBounds(current, maximum ?? '9999-12-31');
@@ -205,7 +207,7 @@ export function CalendarDateFilter({
           {value ? (value.label ?? compactRange(value.range, current)) : 'Choose dates'}
         </Trigger>
         <PopoverContent
-          container={host}
+          container={portalContainer ?? host}
           className="cd-popup"
           positionerProps={{ collisionAvoidance: { side: 'flip', align: 'shift' } }}
         >
