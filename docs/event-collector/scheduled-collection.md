@@ -18,6 +18,44 @@ and is not itself blocked. Runs created before the new workflow titles were
 introduced cannot be classified by the deduplication guard. If the GitHub lookup
 fails, automated collection fails closed rather than starting a possible duplicate.
 
+## Weekly status history (BLE-498)
+
+The status history includes only first attempts of the scheduled full collection
+on `main` that pass the weekly gate: Vercel Sunday or the GitHub fallback. Manual
+runs (including full publications), duplicate skips, retry sweeps, scoped retries,
+targeted recollects, reruns, verification and rollback do not add rows.
+
+The collector writes `public-status/v1/weekly-status.json` in private R2 under
+the existing concurrency lock. The object keeps the latest 52 runs, newest first,
+and is bounded to 1 MiB. Each row has the Actions run ID/link, trigger, timestamps,
+outcome and a fixed stop code where applicable. Venue rows show the worst health
+reported at the venue, the sum of observations from fully accepted providers in
+that run (zero for rejected results), and the most recent known full acceptance.
+These are collection observation counts, not deduplicated events in the published
+programme. A run that stops before any venue result has an empty venue list.
+Exception text, source URLs, diagnostics and capture references are never copied.
+Checkpoint venue health and Dash0 telemetry keep their existing policies.
+
+The one existing `web-main.yml` data-only dispatch now runs after a weekly history
+write, even if the programme guard stopped publication or collection failed. A
+successful publication and history write still dispatch the workflow only once.
+An R2 write failure can leave that week missing; a successful programme publication
+still dispatches its normal rebuild. CI stages history alongside the validated
+pointer-selected R2 programme, without passing R2 or Dash0 credentials to the
+build. Missing, unreadable or invalid history is unavailable to pages and does not
+block programme deployment. The public status page is separate work.
+
+The one-time BLE-498 backfill runs only after the green 13 December R2 schedule
+and merge. Dispatch `collector.yml` on `main` in `backfill-weekly-status` mode
+with all other inputs at their defaults. It verifies first-attempt Actions jobs,
+matches retained health and checkpoint summaries by report ID, and uses validated
+immutable publications named in the matching Actions logs. It leaves unproven
+weeks missing, marks reconstructed rows `backfilled`, and uses `null` for unknown
+counts or acceptance timestamps. It writes only the history object under the
+collector lock, and does not dispatch a collection or web rebuild. Record the
+row count and earliest Berlin week on BLE-498. On the first natural Sunday after
+merge, confirm one new row and one data-only rebuild.
+
 To pause Vercel only, open the `raus-in-berlin` project in Vercel, choose
 **Observability → Schedules**, filter to **Production**, and open **weekly-collection**.
 In the menu next to **Run Schedule**, choose **Disable**. The GitHub

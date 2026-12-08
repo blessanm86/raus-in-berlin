@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { PrivateBlobCompareAndSwapConflict, privateBlobStore } from '../checkpoints/vercel.mjs';
 import { blobObjectCache } from '../checkpoints/object-cache.mjs';
+import { backfillWeeklyRows } from './backfill-weekly-status.mjs';
 import {
   guardPublication,
   PublicationGuardFailed,
@@ -14,7 +15,9 @@ import {
   readPublicationPointer,
   rollbackBlobPublication,
   stageBlobPublication,
+  stageR2Release,
 } from './blob-publication.mjs';
+import { weeklyStatusKey } from './weekly-status.mjs';
 
 const fixture = JSON.parse(
   await readFile(new URL('./fixtures/previous.public.json', import.meta.url)),
@@ -77,6 +80,118 @@ function version(snapshot, runId) {
   );
   return { bytes, provenanceBytes };
 }
+
+test('R2 release staging and the web loader preserve the programme when status is invalid', async (t) => {
+  const store = storeFixture();
+  const root = await mkdtemp(join(tmpdir(), 'weekly-staging-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const validDir = join(root, 'valid');
+  const invalidDir = join(root, 'invalid');
+  const baseline = version(fixture, 'baseline');
+  const next = version({ ...fixture, generatedAt: '2026-11-11T07:17:00.000Z' }, 'next');
+  await publishBlob(store, null, next.bytes, next.provenanceBytes, baseline);
+  const status = { schemaVersion: 1, runs: [] };
+  store.objects.set(weeklyStatusKey, { bytes: Buffer.from(JSON.stringify(status)) });
+  const env = process.env.PUBLIC_SNAPSHOT_DIR;
+  process.env.PUBLIC_SNAPSHOT_DIR = validDir;
+  t.after(() => {
+    if (env === undefined) delete process.env.PUBLIC_SNAPSHOT_DIR;
+    else process.env.PUBLIC_SNAPSHOT_DIR = env;
+  });
+  assert.equal((await stageR2Release(store, validDir)).weeklyStatus, true);
+  assert.deepEqual(
+    (await import('../../apps/web/src/lib/weekly-status.ts?available')).weeklyStatus,
+    status,
+  );
+  const invalid = Buffer.from('{"schemaVersion":2,"runs":[]}');
+  store.objects.set(weeklyStatusKey, { bytes: invalid });
+  assert.equal((await stageR2Release(store, invalidDir)).weeklyStatus, false);
+  assert.deepEqual(await readFile(join(invalidDir, 'events.public.json')), next.bytes);
+  assert.deepEqual(
+    await readFile(join(invalidDir, 'events.public.provenance.json')),
+    next.provenanceBytes,
+  );
+  await assert.rejects(stat(join(invalidDir, 'weekly-status.json')), { code: 'ENOENT' });
+  process.env.PUBLIC_SNAPSHOT_DIR = invalidDir;
+  assert.equal(
+    (await import('../../apps/web/src/lib/weekly-status.ts?unavailable')).weeklyStatus,
+    null,
+  );
+  await writeFile(join(invalidDir, 'weekly-status.json'), invalid);
+  assert.equal(
+    (await import('../../apps/web/src/lib/weekly-status.ts?invalid')).weeklyStatus,
+    null,
+  );
+});
+
+test('weekly backfill uses the historical immutable pair instead of the current programme', async () => {
+  const store = storeFixture();
+  const reportId = 'run:weekly';
+  const historical = version({ ...fixture, generatedAt: '2026-11-11T07:17:00.000Z' }, reportId);
+  const baseline = version(fixture, 'baseline');
+  const key = await publishBlob(
+    store,
+    null,
+    historical.bytes,
+    historical.provenanceBytes,
+    baseline,
+  );
+  const newer = version(fixture, 'run:manual');
+  await publishBlob(store, await readPublicationPointer(store), newer.bytes, newer.provenanceBytes);
+  const { rows } = await backfillWeeklyRows({
+    store,
+    master: { runs: [] },
+    health: { runs: [] },
+    runs: [
+      {
+        id: 245,
+        head_sha: 'test-head',
+        head_branch: 'main',
+        status: 'completed',
+        event: 'workflow_dispatch',
+        display_title: 'Weekly collection (Vercel)',
+      },
+    ],
+    jobsFor: async () => [
+      {
+        id: 179,
+        name: 'collect',
+        run_id: 245,
+        started_at: '2026-11-11T07:10:00Z',
+        steps: [
+          {
+            name: 'Restore, collect and checkpoint before public export',
+            conclusion: 'success',
+            started_at: '2026-11-11T07:11:00Z',
+            completed_at: '2026-11-11T07:17:02Z',
+          },
+        ],
+      },
+    ],
+    logFor: async () =>
+      '2026-11-11T07:17:01.12Z ' +
+      JSON.stringify({
+        schemaVersion: 1,
+        mode: 'collect-and-publish',
+        sourceCommit: 'test-head',
+        runId: reportId,
+        publicationKey: key,
+        status: 'candidate',
+      }),
+  });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].outcome, 'published');
+  assert.deepEqual(
+    rows[0].venues.find((v) => v.venueId === 'venue:astra-kulturhaus'),
+    {
+      venueId: 'venue:astra-kulturhaus',
+      name: 'Astra Kulturhaus',
+      health: 'degraded',
+      acceptedEventCount: null,
+      lastAcceptedAt: '2026-11-09T17:07:50.845Z',
+    },
+  );
+});
 
 test('private Blob CAS accepts a current weak read ETag, not a stale one', async (t) => {
   // Intercept the pinned Blob SDK's own HTTP transport; no credentials or live requests.

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       data-only:
-        description: Rebuild the production site from R2 without rerunning validation lanes (main only)
+        description: Rebuild the production site from the R2 programme and weekly status without rerunning validation lanes (main only)
         type: boolean
         default: false
   schedule:

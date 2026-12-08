@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { PublicSnapshotSchema } from '../../packages/events/dist/index.js';
 import { privateStorage } from '../checkpoints/private-storage.mjs';
+import { stageWeeklyStatus } from './weekly-status.mjs';
 
 const prefix = 'public-programme/v1';
 const pointerKey = `${prefix}/latest.json`;
@@ -78,7 +79,8 @@ export async function readPublicationPointer(store) {
   return { current, previous, etag: object.etag };
 }
 
-async function readVersion(store, key, cache) {
+export async function readPublicationVersion(store, key, cache) {
+  if (!validKey(key)) throw Error('Invalid publication content key');
   const snapshotKey = `${prefix}/${key}/${snapshotFile}`;
   const provenanceKey = `${prefix}/${key}/${provenanceFile}`;
   const cacheKey = `${prefix}/${key}`;
@@ -119,7 +121,7 @@ async function readVersion(store, key, cache) {
 
 export async function readBlobPublication(store, pointer) {
   if (!pointer) throw Error('Missing Blob publication pointer');
-  return readVersion(store, pointer.current);
+  return readPublicationVersion(store, pointer.current);
 }
 
 async function putVersion(store, version) {
@@ -159,7 +161,7 @@ export async function rollbackBlobPublication(store, expectedCurrent) {
   const pointer = await readPublicationPointer(store);
   if (!pointer?.previous) throw Error('No previous Blob publication to restore');
   if (pointer.current !== expectedCurrent) throw Error('Current Blob publication has changed');
-  await readVersion(store, pointer.previous);
+  await readPublicationVersion(store, pointer.previous);
   await putPointer(store, pointer.previous, pointer.current, pointer.etag);
   return pointer.previous;
 }
@@ -167,11 +169,16 @@ export async function rollbackBlobPublication(store, expectedCurrent) {
 export async function stageBlobPublication(store, directory) {
   const pointer = await readPublicationPointer(store);
   if (!pointer) throw Error('Missing Blob publication pointer');
-  const current = await readVersion(store, pointer.current, store.objectCache);
+  const current = await readPublicationVersion(store, pointer.current, store.objectCache);
   await mkdir(directory, { mode: 0o700 });
   await writeFile(join(directory, snapshotFile), current.bytes);
   await writeFile(join(directory, provenanceFile), current.provenanceBytes);
   return current.bytes.length + current.provenanceBytes.length;
+}
+
+export async function stageR2Release(store, directory) {
+  const bytes = await stageBlobPublication(store, directory);
+  return { bytes, weeklyStatus: await stageWeeklyStatus(store, directory) };
 }
 
 export async function committedPublication() {
@@ -189,7 +196,10 @@ if (import.meta.main) {
     const [operation, dir] = process.argv.slice(2);
     if (operation === 'stage' && dir) {
       store = withBlobReadRetries(privateStorage({ readOnly: true }));
-      console.log(`Staged publication bytes: ${await stageBlobPublication(store, dir)}`);
+      const { bytes, weeklyStatus } = await stageR2Release(store, dir);
+      console.log(
+        `Staged publication bytes: ${bytes}; weekly status: ${weeklyStatus ? 'available' : 'unavailable'}`,
+      );
     } else if (operation === 'rollback' && validKey(dir)) {
       store = withBlobReadRetries(privateStorage());
       console.log(`Current publication key: ${await rollbackBlobPublication(store, dir)}`);
