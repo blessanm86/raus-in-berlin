@@ -1,6 +1,6 @@
 name: Collect and publish public events
 run-name: >-
-  ${{ github.event.schedule == '0 8 * * 0' && 'Weekly collection (GitHub)' ||
+  ${{ github.event.schedule == '0 9 * * 3' && 'Weekly collection (GitHub)' ||
       (github.event_name == 'schedule' && 'Collection retry sweep') ||
       (inputs.mode == 'collect-and-publish' && inputs.venue == '' && !inputs.defer_publication &&
         inputs.transient_retry_for == '' && inputs.baseline_fingerprint == '' && inputs.baseline_note == '' &&
@@ -9,12 +9,13 @@ run-name: >-
 
 on:
   schedule:
-    - cron: '0 8 * * 0'
+    # Give the primary 08:00 Vercel schedule an hour to dispatch.
+    - cron: '0 9 * * 3'
       timezone: 'Europe/Berlin'
-    # Retry-only sweeps cover delayed Sunday runs without keeping a runner waiting.
-    - cron: '30 14-22/2 * * 0'
+    # Retry-only sweeps cover delayed Wednesday runs without keeping a runner waiting.
+    - cron: '30 14-22/2 * * 3'
       timezone: 'Europe/Berlin'
-    - cron: '30 6,18 * * 1-6'
+    - cron: '30 6,18 * * 0-2,4-6'
       timezone: 'Europe/Berlin'
   workflow_dispatch:
     inputs:
@@ -68,7 +69,7 @@ env:
 jobs:
   weekly-trigger:
     if: >-
-      github.ref == 'refs/heads/main' && (github.event.schedule == '0 8 * * 0' ||
+      github.ref == 'refs/heads/main' && (github.event.schedule == '0 9 * * 3' ||
       (github.event_name == 'workflow_dispatch' && inputs.vercel_weekly && inputs.mode == 'collect-and-publish' &&
        inputs.venue == '' && !inputs.defer_publication && inputs.transient_retry_for == '' &&
        inputs.baseline_fingerprint == '' && inputs.baseline_note == ''))
@@ -274,7 +275,7 @@ jobs:
   incidents:
     needs: [collect, deploy-blob]
     # Approval dispatches need an artifact: a committed outcome or a comment-only replacement fingerprint.
-    if: always() && !cancelled() && github.ref == 'refs/heads/main' && needs.collect.result != 'skipped' && (github.event.schedule == '0 8 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect-and-publish' && ((inputs.baseline_fingerprint == '' && inputs.baseline_note == '' && inputs.transient_retry_for == '') || needs.collect.outputs.incident-summary != '')))
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && needs.collect.result != 'skipped' && (github.event.schedule == '0 9 * * 3' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect-and-publish' && ((inputs.baseline_fingerprint == '' && inputs.baseline_note == '' && inputs.transient_retry_for == '') || needs.collect.outputs.incident-summary != '')))
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -322,7 +323,7 @@ jobs:
             await syncIncidents({ github, core, context });
 
   transient-retries:
-    if: github.ref == 'refs/heads/main' && (github.event.schedule == '30 14-22/2 * * 0' || github.event.schedule == '30 6,18 * * 1-6')
+    if: github.ref == 'refs/heads/main' && (github.event.schedule == '30 14-22/2 * * 3' || github.event.schedule == '30 6,18 * * 0-2,4-6')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -351,7 +352,7 @@ jobs:
             const { dispatchTransientRetries } = await import(pathToFileURL(join(process.env.GITHUB_WORKSPACE, 'scripts/collection/incidents.mjs')).href);
             await dispatchTransientRetries({ github, core, context });
       - name: Check for a missing weekly scheduled collection
-        if: always() && !cancelled() && steps.checkout.outcome == 'success' && github.event.schedule == '30 14-22/2 * * 0'
+        if: always() && !cancelled() && steps.checkout.outcome == 'success' && github.event.schedule == '30 14-22/2 * * 3'
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           retries: 3

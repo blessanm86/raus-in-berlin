@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { weeklyCron } from './weekly-collection.mjs';
 import {
   collect,
   CollectRequestSchema,
@@ -488,7 +489,7 @@ async function runCheckpointedCollection({
       process.env.GITHUB_RUN_ATTEMPT === '1' &&
       (process.env.COLLECTION_WEEKLY === 'true' ||
         (process.env.GITHUB_EVENT_NAME === 'schedule' &&
-          process.env.COLLECTION_SCHEDULE === '0 8 * * 0'))
+          process.env.COLLECTION_SCHEDULE === weeklyCron))
     ) {
       try {
         telemetryServices.telemetry?.recordWeeklyStart?.();

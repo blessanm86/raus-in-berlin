@@ -6,16 +6,20 @@ const berlin = new Intl.DateTimeFormat('en-CA', {
   timeZoneName: 'longOffset',
 });
 
+export const weeklyWeekday = 3;
+export const weeklyCron = `0 9 * * ${weeklyWeekday}`;
+
 export function berlinWeekStart(now) {
   const parts = (date) =>
     Object.fromEntries(berlin.formatToParts(date).map(({ type, value }) => [type, value]));
   const { year, month, day } = parts(now);
-  const sunday = new Date(Date.UTC(year, Number(month) - 1, day));
-  sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
+  const start = new Date(Date.UTC(year, Number(month) - 1, day));
+  const daysSinceStart = (start.getUTCDay() - weeklyWeekday + 7) % 7;
+  start.setUTCDate(start.getUTCDate() - daysSinceStart);
   // Both Berlin DST transitions occur after local midnight. Probe on the
   // preceding UTC evening, which is on the midnight side of either change.
-  const offset = parts(sunday.getTime() - 3_600_000).timeZoneName.slice(3);
-  return new Date(`${sunday.toISOString().slice(0, 10)}T00:00:00${offset}`).toISOString();
+  const offset = parts(start.getTime() - 3_600_000).timeZoneName.slice(3);
+  return new Date(`${start.toISOString().slice(0, 10)}T00:00:00${offset}`).toISOString();
 }
 
 export const vercelWeeklyTitle = 'Weekly collection (Vercel)';

@@ -232,7 +232,7 @@ test('only explicit production is indexable; aliases/404 stay noindex and /index
     assert.equal(output.routes.at(-1).dest, '/404.html');
     assert.deepEqual(output.schedules, {
       'weekly-collection': {
-        schedule: '0 8 * * 0',
+        schedule: '0 8 * * 3',
         timezone: 'Europe/Berlin',
         function: 'api/weekly-collection',
       },

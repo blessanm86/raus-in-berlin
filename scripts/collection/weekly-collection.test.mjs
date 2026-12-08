@@ -7,9 +7,9 @@ import weeklyCollection from '../../api/weekly-collection.mjs';
 import { berlinWeekStart, findWeeklyCollection } from './weekly-collection.mjs';
 
 const tokenKey = 'GITHUB_COLLECTION_DISPATCH_TOKEN';
-const sunday = '2026-12-13T07:00:00Z';
-const since = '2026-12-12T23:00:00.000Z';
-const now = Date.parse('2026-12-13T09:00:00Z');
+const wednesday = '2026-12-09T07:00:00Z';
+const since = '2026-12-08T23:00:00.000Z';
+const now = Date.parse('2026-12-09T09:00:00Z');
 beforeEach((t) => t.mock.method(Date, 'now', () => now));
 const full = {
   id: 42,
@@ -17,14 +17,14 @@ const full = {
   event: 'workflow_dispatch',
   display_title: 'Weekly collection (Vercel)',
   status: 'completed',
-  created_at: '2026-12-13T07:04:00Z',
+  created_at: '2026-12-09T07:04:00Z',
 };
 const collect = {
   name: 'collect',
   run_id: 42,
   status: 'completed',
   conclusion: 'failure',
-  started_at: '2026-12-13T07:05:00Z',
+  started_at: '2026-12-09T07:05:00Z',
 };
 const results = (key, rows) => Response.json({ [key]: rows, total_count: rows.length });
 
@@ -58,7 +58,7 @@ function github(t, { runs = [], jobs = [], listError } = {}) {
   return calls;
 }
 
-async function deliver({ token = 'example-token', slot = sunday } = {}) {
+async function deliver({ token = 'example-token', slot = wednesday } = {}) {
   const before = process.env[tokenKey];
   process.env[tokenKey] = token;
   const response = { end: () => {} };
@@ -86,7 +86,12 @@ test('dispatches the weekly main collection, ignoring retry, scoped and previous
     runs: [
       { ...full, id: 41, event: 'schedule', display_title: 'Collection retry sweep' },
       { ...full, id: 43, display_title: 'Other collector operation' },
-      { ...full, id: 44, created_at: '2026-12-12T22:59:59Z' },
+      {
+        ...full,
+        id: 44,
+        display_title: 'Full collection (manual)',
+        created_at: '2026-12-08T22:59:59Z',
+      },
     ],
   });
   assert.equal(await deliver(), 204);
@@ -126,7 +131,7 @@ test('logs a missing token without a GitHub call; refuses an old schedule delive
   const info = t.mock.method(console, 'info', () => {});
   assert.equal(await deliver({ token: ' ' }), 204);
   assert.match(info.mock.calls[0].arguments[0], /GITHUB_COLLECTION_DISPATCH_TOKEN is missing/);
-  assert.equal(await deliver({ slot: '2026-12-06T07:00:00Z' }), 204);
+  assert.equal(await deliver({ slot: '2026-12-02T07:00:00Z' }), 204);
   assert.match(info.mock.calls[1].arguments[0], /stale slot/);
   assert.deepEqual(calls, []);
 });
@@ -146,6 +151,12 @@ test('the serialized gate ignores self, queued peers and skipped duplicates, but
   const runs = [
     { ...full, id: 50, status: 'in_progress' },
     { ...full, id: 51, status: 'pending' },
+    {
+      ...full,
+      id: 52,
+      display_title: 'Full collection (manual)',
+      created_at: '2026-12-08T22:59:59Z',
+    },
     { ...full, display_title: 'Full collection (manual)' },
   ];
   const args = { token: 'example-token', since, currentRunId: 50, now };
@@ -185,7 +196,7 @@ const runGuard = new (Object.getPrototypeOf(async function () {}).constructor)(
 
 for (const first of ['Vercel', 'GitHub']) {
   test(`close weekly triggers start once with ${first} first, even with redelivery and rerun`, async (t) => {
-    const schedule = '0 8 * * 0';
+    const schedule = '0 9 * * 3';
     assert(workflow.on.schedule.some(({ cron }) => cron === schedule));
     assert.equal(workflow.concurrency.group, 'collector-private-state');
     assert.equal(workflow.concurrency['cancel-in-progress'] ?? false, false);
@@ -285,13 +296,15 @@ for (const first of ['Vercel', 'GitHub']) {
   });
 }
 
-test('Berlin Sunday midnight uses the offset before either DST change', () => {
+test('Wednesday midnight starts a new Berlin collection week in winter and summer', () => {
   for (const [instant, expected] of [
-    ['2026-03-28T22:59:59Z', '2026-03-21T23:00:00.000Z'],
-    ['2026-03-28T23:00:00Z', '2026-03-28T23:00:00.000Z'],
-    ['2026-03-29T08:00:00Z', '2026-03-28T23:00:00.000Z'],
-    ['2026-10-24T22:00:00Z', '2026-10-24T22:00:00.000Z'],
-    ['2026-10-25T08:00:00Z', '2026-10-24T22:00:00.000Z'],
+    // Tuesday evening and Wednesday 00:30 over the spring and autumn changes.
+    ['2026-03-31T21:59:59Z', '2026-03-24T23:00:00.000Z'],
+    ['2026-03-31T22:00:00Z', '2026-03-31T22:00:00.000Z'],
+    ['2026-03-31T22:30:00Z', '2026-03-31T22:00:00.000Z'],
+    ['2026-10-27T22:59:59Z', '2026-10-20T22:00:00.000Z'],
+    ['2026-10-27T23:00:00Z', '2026-10-27T23:00:00.000Z'],
+    ['2026-10-27T23:30:00Z', '2026-10-27T23:00:00.000Z'],
   ])
     assert.equal(berlinWeekStart(Date.parse(instant)), expected);
 });
