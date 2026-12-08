@@ -21,6 +21,7 @@ export const objectPolicy = Object.freeze({
   orphanGraceHours: 2,
   packBytes: 4 * 1024 ** 2,
   maxNewObjects: 100,
+  collectionReadBytes: 192 * 1024 ** 2,
 });
 const DAY = 86400000;
 const HASH = /^[a-f0-9]{64}$/;

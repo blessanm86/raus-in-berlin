@@ -36,6 +36,7 @@ import {
   restoreObjectPaths,
   saveObjectCheckpoint,
   TransferBudget,
+  objectPolicy,
 } from '../checkpoints/objects.mjs';
 import { collectObjectGarbage } from '../checkpoints/object-gc.mjs';
 import { writeTransferFailure } from './transfer-receipt.mjs';
@@ -181,7 +182,9 @@ export async function runCollection({
   const output = join(resolve(temp), 'publication');
   // Even a single-venue write restores shared state and collects garbage against
   // up to five cold manifests. Read-only verification does neither GC nor writes.
-  const budget = new TransferBudget((mode === 'collect-and-publish' ? 128 : 32) * 1024 ** 2);
+  const budget = new TransferBudget(
+    mode === 'collect-and-publish' ? objectPolicy.collectionReadBytes : 32 * 1024 ** 2,
+  );
   // Loading services may stop at the pinned Docker image inspection before restore.
   failureContext = { output, mode, sourceCommit, budget, storageOrPublication: false };
   let services;
