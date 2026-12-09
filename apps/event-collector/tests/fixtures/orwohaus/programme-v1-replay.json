@@ -1216,5 +1216,337 @@
       ],
       "diagnostics": []
     }
+  },
+  {
+    "id": "unknown-room",
+    "input": {
+      "sourceId": "source:orwohaus-programme",
+      "runId": "run:orwohaus-unknown-room",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "referenceTime": "2026-12-07T15:00:00.000Z",
+      "responses": [
+        {
+          "url": "https://www.orwohaus.de/veranstaltungen/",
+          "captureHash": "f7b24cb67b39ee5c495c7f8eae39a20d95b4499db8bf989f0f21be118c49602e",
+          "body": "<html><body><div class=\"em pixelbones em-list em-events-list\" id=\"em-events-list-1\" data-view-id=\"1\"><table class=\"events-table\"><thead><tr><th>Datum/Zeit</th><th>Veranstaltung</th></tr></thead><tbody>\n<tr>\n<td>\n19.12.2026<br/>\n21:00 - 23:59\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/jamsession-im-orwohaus-2026-12-19/\">Jamsession im ORWOhaus</a>\n</td>\n</tr>\n<tr>\n<td>\n08.02.2027 - 09.02.2027<br/>\n18:30 - 01:00\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/12299/\">SERIOUS BLACK - Keeper of the Light Tour 2027</a>\n<br/><i>ORWOhaus e.V. &#8211; Proberaum 42, Berlin </i>\n</td>\n</tr>\n</tbody></table><div class=\"em-pagination em-ajax\"><span class=\"page-numbers current\">1</span> <a class=\"page-numbers\" href=\"/veranstaltungen/?pno=2\">2</a> <a class=\"next page-numbers\" href=\"/veranstaltungen/?pno=2\">&gt;</a></div></div><aside id=\"text-14\"><h2>Jam-Session im ORWOhaus</h2><p>jeden 2. Samstag | ab 21 Uhr<br>in der Backstage-Bar (1. Etage)</p></aside></body></html>",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z"
+        },
+        {
+          "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+          "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+          "body": "<html><body><div class=\"em pixelbones em-list em-events-list\" id=\"em-events-list-1\" data-view-id=\"1\"><table class=\"events-table\"><thead><tr><th>Datum/Zeit</th><th>Veranstaltung</th></tr></thead><tbody>\n<tr>\n<td>\n24.04.2027<br/>\n21:00 - 23:59\n</td>\n<td>\n<a href=\"https://www.orwohaus.de/events/jamsession-im-orwohaus-2027-04-24/\">Jamsession im ORWOhaus</a>\n\n</td>\n</tr>\n</tbody></table><div class=\"em-pagination em-ajax\"><a class=\"page-numbers\" href=\"/veranstaltungen/\">1</a> <span class=\"page-numbers current\">2</span></div></div><aside id=\"text-14\"><h2>Jam-Session im ORWOhaus</h2><p>jeden 2. Samstag | ab 21 Uhr<br>in der Backstage-Bar (1. Etage)</p></aside></body></html>",
+          "contentType": "text/html; charset=UTF-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-07T15:00:00.000Z"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:orwohaus-programme",
+      "adapterVersion": "orwohaus-programme-v1",
+      "runId": "run:orwohaus-unknown-room",
+      "startedAt": "2026-12-07T15:00:00.000Z",
+      "finishedAt": "2026-12-07T15:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-07",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:orwohaus-programme",
+          "runId": "run:orwohaus-unknown-room",
+          "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+          "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+          "locator": "#em-events-list-1",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-07",
+            "to": null
+          },
+          "locationIds": [
+            "location:orwohaus",
+            "location:orwohaus-showroom-104",
+            "location:orwohaus-backstage-bar",
+            "location:orwohaus-oha"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-unknown-room",
+              "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+              "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+              "locator": "#em-events-list-1",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.orwohaus.de/veranstaltungen/",
+            "https://www.orwohaus.de/veranstaltungen/?pno=2"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:orwohaus-programme",
+                  "runId": "run:orwohaus-unknown-room",
+                  "url": "https://www.orwohaus.de/veranstaltungen/",
+                  "captureHash": "f7b24cb67b39ee5c495c7f8eae39a20d95b4499db8bf989f0f21be118c49602e",
+                  "locator": "/events/12299/",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:18f386bf023f59587874a70f613130e477747b47a7117485f561be899e749ba2",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/12299/",
+            "keyStrength": "occurrence_url",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://www.orwohaus.de/events/12299/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "SERIOUS BLACK - Keeper of the Light Tour 2027",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-08",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-08T17:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-02-09",
+                "localTime": "01:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-09T00:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "08.02.2027 - 09.02.2027 18:30 - 01:00"
+            },
+            "locationIds": [
+              "location:orwohaus"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-unknown-room",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "f7b24cb67b39ee5c495c7f8eae39a20d95b4499db8bf989f0f21be118c49602e",
+              "locator": "/events/12299/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "4ac09acc7d2f56cddb3c715da701e190ad8d10194d9e34ce9b5f664b104a7cec",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-unknown-room"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:63c57e0159c0892b63d30532b915240ef9dc7f26f9e37f304da89900eaea3d03",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2026-12-19/",
+            "keyStrength": "occurrence_url",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2026-12-19/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jamsession im ORWOhaus",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-19",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-19",
+                "localTime": "23:59",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-19T22:59:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "19.12.2026 21:00 - 23:59"
+            },
+            "locationIds": [
+              "location:orwohaus-backstage-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-unknown-room",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "f7b24cb67b39ee5c495c7f8eae39a20d95b4499db8bf989f0f21be118c49602e",
+              "locator": "/events/jamsession-im-orwohaus-2026-12-19/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c0b2990dd6d53a734957dcf1cc0da527e68ccb5d445373f39d78ddd721a40b65",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-unknown-room"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3849545ac6fdfcfc316daa6b0236d641f3e51740c0f16f82afc6e6420681a5dd",
+          "identity": {
+            "sourceId": "source:orwohaus-programme",
+            "occurrenceKey": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2027-04-24/",
+            "keyStrength": "occurrence_url",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://www.orwohaus.de/events/jamsession-im-orwohaus-2027-04-24/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jamsession im ORWOhaus",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-24",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-24T19:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2027-04-24",
+                "localTime": "23:59",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-24T21:59:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": "24.04.2027 21:00 - 23:59"
+            },
+            "locationIds": [
+              "location:orwohaus-backstage-bar"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-unknown-room",
+              "url": "https://www.orwohaus.de/veranstaltungen/?pno=2",
+              "captureHash": "1ae65c6ac9b689a10cde3f285975888276b6a3ddfd64265e31e48186a1e1ef71",
+              "locator": "/events/jamsession-im-orwohaus-2027-04-24/",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "46c6f08b093b84bf3e7d6c7e00315101a02a2eefa026316ee5f7cdf514882057",
+          "firstSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastSeenAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedAt": "2026-12-07T15:00:00.000Z",
+          "lastConfirmedRunId": "run:orwohaus-unknown-room"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:orwohaus-programme",
+              "runId": "run:orwohaus-unknown-room",
+              "url": "https://www.orwohaus.de/veranstaltungen/",
+              "captureHash": "f7b24cb67b39ee5c495c7f8eae39a20d95b4499db8bf989f0f21be118c49602e",
+              "locator": "/events/12299/",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

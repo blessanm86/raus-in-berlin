@@ -38,6 +38,20 @@
           "replacesPromotionHash": "3bbd56c61d2e3dc44b9c10f28b15cb46e0171ddb495859cf1f9c48d5823039e6"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "orwohaus",
+          "version": "orwohaus-programme-v4",
+          "bundleHash": "c416b94c0589004d69896c97d70d469413b961fea6284092836a98ee0d5e1daa",
+          "replayEvidenceHash": "d60802684ff11110d99bad8375e89a0af319b5258a38c659a62303fbbf4d508a",
+          "replacesPromotionHash": "580d4bfa33357a5679df9fd4ecea3c99bacddfde76b895d704a063f7f0ff2ba8",
+          "promotionHash": "63b8dd85bc019bb901b70c239c1879fe2f67abedec00002735ff20ca0b6fcbf0"
+        }
+      ],
+      "replayFixture": "tests/fixtures/orwohaus/programme-v1-replay.json"
     }
   ]
 }
