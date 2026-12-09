@@ -1,12 +1,13 @@
 import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
-import { defaultServices } from '../src/cli/config.js';
+import { defaultRegistry, defaultServices, orderScheduledRegistry } from '../src/cli/config.js';
 import { collect } from '../src/collector/collect.js';
 import { generatedProviders } from '../src/generated-venues/index.js';
 import { MasterSchema } from '../src/storage/master.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';
 import { milestoneThreeBaseRegistry } from '../src/venues/milestone-three-candidate.js';
+import { productionRegistry } from '../src/venues/registry.js';
 import { fifteenProviderFixture } from './helpers/fifteen-provider-fixture.js';
 const expected = [
   'provider:heimathafen-neukoelln',
@@ -45,6 +46,51 @@ const expectedSources = [
   'source:bi-nuu-programme',
   'source:gretchen-programme',
 ];
+
+it('keeps scheduled registry slots through legacy retirements and generated successors', async () => {
+  const before = await defaultRegistry();
+  for (const key of ['venues', 'locations', 'sources', 'providers'] as const) {
+    const legacyIds = new Set<string>(productionRegistry[key].map((row) => row.id));
+    expect(before[key].filter((row) => legacyIds.has(row.id))).toEqual(productionRegistry[key]);
+  }
+  const moved = structuredClone(before);
+  const next = structuredClone(before);
+  for (const slug of ['lido', 'tempodrom']) {
+    const venueId = `venue:${slug}`;
+    const provider = next.providers.find((row) => row.venueId === venueId)!;
+    const sourceIds = new Set(provider.sourceIds);
+    const locationIds = new Set(
+      next.sources.filter((row) => sourceIds.has(row.id)).flatMap((row) => row.servedLocationIds),
+    );
+    const version = `${slug}-generated-v2`;
+    provider.coverageContractVersion = version;
+    next.sources.find((row) => sourceIds.has(row.id))!.adapterVersion = version;
+    // Simulate the append position from the generated catalog, after unrelated active graphs.
+    moved.providers = [...moved.providers.filter((row) => row.venueId !== venueId), provider];
+    moved.venues = [
+      ...moved.venues.filter((row) => row.id !== venueId),
+      ...next.venues.filter((row) => row.id === venueId),
+    ];
+    moved.sources = [
+      ...moved.sources.filter((row) => !sourceIds.has(row.id)),
+      ...next.sources.filter((row) => sourceIds.has(row.id)),
+    ];
+    const ownLocation = (row: (typeof moved.locations)[number]) =>
+      row.venueId === venueId || (row.venueId === null && locationIds.has(row.id));
+    moved.locations = [
+      ...moved.locations.filter((row) => !ownLocation(row)),
+      ...next.locations.filter(ownLocation),
+    ];
+    expect(orderScheduledRegistry(moved)).toEqual(next);
+  }
+  // Changing the promotion/version again cannot move an already retired venue.
+  moved.providers = moved.providers.map((row) =>
+    row.id === 'provider:lido' ? { ...row, coverageContractVersion: 'lido-v3' } : row,
+  );
+  next.providers.find((row) => row.id === 'provider:lido')!.coverageContractVersion = 'lido-v3';
+  expect(orderScheduledRegistry(moved)).toEqual(next);
+});
+
 const canonical = (m: ReturnType<typeof MasterSchema.parse>) =>
   m.occurrences
     .map((o) => ({
