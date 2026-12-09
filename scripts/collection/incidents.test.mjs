@@ -5,6 +5,7 @@ import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { assessPublishedData } from '../ci/public-release.mjs';
 import {
   publishSnapshot,
@@ -1971,7 +1972,7 @@ for (const changed of [false, true]) {
   );
 }
 
-async function registryAdoptionFixture(t, names) {
+async function registryAdoptionFixture(t, names, { legacy = false } = {}) {
   const root = await mkdtemp(join(tmpdir(), 'hosted-registry-adoption-'));
   const clock = () => new Date().toISOString();
   t.after(() => rm(root, { recursive: true, force: true }));
@@ -2004,17 +2005,63 @@ async function registryAdoptionFixture(t, names) {
   target.venues.splice(2, 0, spareVenue);
   const added = copies.slice(2).map((f) => f.registry.providers[0].id);
   const active = added.map((providerId) => ({ providerId, active: true }));
+  const registryRoot = pathToFileURL(root + '/');
+  let predecessorPath, predecessor;
+  if (legacy) {
+    predecessor = before.providers[0];
+    const slug = 'fixture-prior-a';
+    const version = 'generated-v1';
+    const promotionHash = 'a'.repeat(64);
+    const helperClosureHash = 'b'.repeat(64);
+    const bundle = { providerId: predecessor.id, slug, version, registry: copies[0].registry };
+    target.providers[0] = { ...predecessor, coverageContractVersion: version };
+    bundle.registry = { ...bundle.registry, providers: [target.providers[0]] };
+    target.sources[0] = {
+      ...target.sources[0],
+      adapterVersion: sha256(JSON.stringify([predecessor.id, version, helperClosureHash])),
+    };
+    const bundleHash = sha256(JSON.stringify(JSON.parse(stableJson(bundle))));
+    const paths = [
+      [
+        `scripts/checkpoints/legacy-predecessors/${slug}.json`,
+        { promotionHash, registry: copies[0].registry },
+      ],
+      [
+        `scripts/model-policy/venues/${slug}.json`,
+        {
+          schemaVersion: 2,
+          transitions: [
+            { origin: 'agent', packages: [{ slug, version, promotionHash, bundleHash }] },
+          ],
+        },
+      ],
+      [`apps/event-collector/dist/generated-venues/${slug}/${version}/bundle.json`, bundle],
+      [
+        `apps/event-collector/dist/generated-venues/${slug}/${version}/installation.json`,
+        { promotionHash, bundleHash, helperClosureHash },
+      ],
+    ];
+    for (const [path, value] of paths) {
+      await mkdir(join(root, path, '..'), { recursive: true });
+      await writeFile(join(root, path), JSON.stringify(value));
+    }
+    predecessorPath = join(root, paths[0][0]);
+    active.push({ providerId: predecessor.id, slug, version, promotionHash, active: true });
+  }
   catalog.push(...active);
   t.after(() => catalog.splice(-active.length, active.length));
   const calls = [];
   let atSource;
+  let runRegistry = before;
   const adapters = Object.fromEntries(
     copies.map((fixture) => {
       const [definition] = fixture.registry.providers;
       return [
         definition.id,
         {
-          definition,
+          get definition() {
+            return runRegistry.providers.find((row) => row.id === definition.id);
+          },
           async collect({ runId, scope }) {
             calls.push(definition.id);
             await atSource?.();
@@ -2028,6 +2075,8 @@ async function registryAdoptionFixture(t, names) {
                 finishedAt: clock(),
               });
             result.sources[0].partitions[0].scope = scope;
+            if (legacy && definition.id === predecessor.id)
+              result.sources[0].adapterVersion = runRegistry.sources[0].adapterVersion;
             return result;
           },
         },
@@ -2082,12 +2131,14 @@ async function registryAdoptionFixture(t, names) {
   const env = { COLLECTION_DEFER_PUBLICATION: 'true' };
   t.mock.property(process, 'env', env);
   async function run(registry = target, mode = 'collect-and-publish') {
+    runRegistry = registry;
     env.RUNNER_TEMP = join(root, `attempt-${++attempt}`);
     env.COLLECTION_MODE = mode;
     await mkdir(env.RUNNER_TEMP);
     await runCollection({
       loadServices: () => ({ registry: ProviderRegistrySchema.parse(registry), clock, adapters }),
       createStore: () => store,
+      registryRoot,
     });
     return JSON.parse(await readFile(join(env.RUNNER_TEMP, 'publication/summary.json')));
   }
@@ -2117,6 +2168,7 @@ async function registryAdoptionFixture(t, names) {
     base,
     latest,
     coldRead,
+    predecessorPath,
     beforeSource: (callback) => {
       atSource = callback;
     },
@@ -2125,6 +2177,53 @@ async function registryAdoptionFixture(t, names) {
     },
   };
 }
+
+test('hosted registry adopts only an exact legacy predecessor with version-only drift', async (t) => {
+  const f = await registryAdoptionFixture(t, [], { legacy: true });
+  const mismatch = /Checkpoint registry requires a reviewed migration before collection/;
+  const unchanged = f.writes.length;
+  await assert.rejects(f.run(f.target, 'verify-state'), mismatch, 'read-only verification');
+  for (const [label, mutate] of [
+    ['location changed', (r) => (r.locations[0].address += ' changed')],
+    ['source changed', (r) => r.sources[0].maxRequests++],
+    ['unadmitted adapter version', (r) => (r.sources[0].adapterVersion = 'different-version')],
+    ['another provider changed', (r) => (r.providers[1].coverageContractVersion = 'other')],
+    ['provider rows reordered', (r) => r.providers.reverse()],
+  ]) {
+    const target = structuredClone(f.target);
+    mutate(target);
+    await assert.rejects(f.run(target), mismatch, label);
+  }
+  const predecessor = await readFile(f.predecessorPath);
+  const wrongPredecessor = JSON.parse(predecessor);
+  wrongPredecessor.registry.sources[0].adapterVersion = 'not-the-stored-version';
+  await writeFile(f.predecessorPath, JSON.stringify(wrongPredecessor));
+  await assert.rejects(f.run(), mismatch, 'retired definition does not match stored graph');
+  await writeFile(f.predecessorPath, predecessor);
+  assert.deepEqual(f.calls, []);
+  assert.equal(f.writes.length, unchanged);
+
+  f.beforeSource(async () => {
+    const checkpoint = await f.latest();
+    assert.equal(checkpoint.manifest.sequence, 2);
+    assert.deepEqual(checkpoint.manifest.retained[0].manifest, f.base.pointer.manifest);
+    assert.deepEqual(await f.coldRead(checkpoint, f.target), {
+      ...f.seed,
+      revision: f.seed.revision + 1,
+      registry: f.target,
+    });
+  });
+  const summary = await f.run();
+  assert.equal(summary.collection.accepted, 2);
+  assert.deepEqual(summary.registryAdoption, {
+    providerIds: ['provider:fixture-prior-a'],
+    rowCounts: { venues: 0, locations: 0, sources: 0, providers: 0 },
+    oldRegistrySha256: sha256(stableJson(f.before)),
+    newRegistrySha256: sha256(stableJson(f.target)),
+    successors: [],
+  });
+  assert.equal(f.fetch.mock.callCount(), 0);
+});
 
 for (const names of [['new-a'], ['new-a', 'new-b']]) {
   test(`hosted collection adopts ${names.length} new generated provider(s) before source I/O, once`, async (t) => {

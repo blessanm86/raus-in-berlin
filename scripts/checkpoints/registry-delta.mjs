@@ -155,7 +155,18 @@ function withoutVersions(graph) {
   };
 }
 
-/** Successors can change only version markers on their own exact admitted incumbent graph. */
+async function matchesRetiredLegacyGraph(root, row, from) {
+  const path = new URL(`scripts/checkpoints/legacy-predecessors/${row.slug}.json`, root);
+  const bytes = await readFile(path, 'utf8').catch((error) => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (bytes === null) return false;
+  const { promotionHash, registry } = JSON.parse(bytes);
+  return promotionHash === row.promotionHash && same(ProviderRegistrySchema.parse(registry), from);
+}
+
+/** Replacements can change only version markers on their own exact reviewed incumbent graph. */
 export async function reviewedRegistryChange(
   before,
   after,
@@ -190,7 +201,29 @@ export async function reviewedRegistryChange(
           pkg.promotionHash === entry.promotionHash,
       );
     let pkg = admission(row);
-    if (!pkg?.replacesPromotionHash || !same(await installedGraph(root, row, pkg), to)) continue;
+    if (!pkg) continue;
+    if (!pkg.replacesPromotionHash) {
+      if (!(await matchesRetiredLegacyGraph(root, row, from))) continue;
+      const sources = new Map(from.sources.map((source) => [source.id, source]));
+      const restored = {
+        ...after,
+        providers: after.providers.map((provider) =>
+          provider.id === previous.id ? previous : provider,
+        ),
+        sources: after.sources.map((source) => sources.get(source.id) ?? source),
+      };
+      // Reinsert the exact legacy rows in place. The whole registry must then match,
+      // so additions, reorders and changes outside this cutover cannot ride along.
+      if (!same(restored, before) || !same(await installedGraph(root, row, pkg), to)) continue;
+      return {
+        providerIds: [previous.id],
+        rowCounts: Object.fromEntries(collections.map((key) => [key, 0])),
+        oldRegistrySha256: registryHash(before),
+        newRegistrySha256: registryHash(after),
+        successors: [], // A legacy predecessor has no promotion hash.
+      };
+    }
+    if (!same(await installedGraph(root, row, pkg), to)) continue;
     // Walk only backwards in append-only catalog order; older queued writers cannot downgrade.
     while (pkg.replacesPromotionHash) {
       index = catalog.findIndex(
