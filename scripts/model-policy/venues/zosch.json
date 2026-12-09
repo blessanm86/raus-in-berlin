@@ -39,6 +39,19 @@
         }
       ],
       "replayFixture": "tests/fixtures/zosch/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "zosch",
+          "version": "zosch-programme-v4",
+          "bundleHash": "148bea4d14c1e02943f38e893f9612016be6ec57f6d154acb5c94d4819db9293",
+          "promotionHash": "ffcf7d610b7909a27dd65a48cee0a8214a830d71eb68a83031e2080b43e13b72",
+          "replayEvidenceHash": "a1bae35a320d1317efa891ddf13788839ca74f5a47be2172547589f2d8d46d05",
+          "replacesPromotionHash": "8b36b2aba5201923ac2cd441badc63257ed8ade4b8a562e83f86f58fd6ec630e"
+        }
+      ]
     }
   ]
 }

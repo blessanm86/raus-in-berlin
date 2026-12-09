@@ -52,6 +52,19 @@
         }
       ],
       "replayFixture": "tests/fixtures/orwohaus/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "orwohaus",
+          "version": "orwohaus-programme-v5",
+          "bundleHash": "dff4ecb8dc261333edb8dd1be587fb502d75937774fc0783c1ee56997343d0e0",
+          "promotionHash": "3c53d7aa3b054d70232a8bf1d57ac0d4a18e60b9ad5adfae09c4ef6656d16c44",
+          "replayEvidenceHash": "6004e905b7c917c2362ead187abaaa5923b8d75532661597aef617018ab86ef4",
+          "replacesPromotionHash": "63b8dd85bc019bb901b70c239c1879fe2f67abedec00002735ff20ca0b6fcbf0"
+        }
+      ]
     }
   ]
 }

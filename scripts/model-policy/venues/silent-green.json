@@ -52,6 +52,19 @@
         }
       ],
       "replayFixture": "tests/fixtures/silent-green/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "silent-green",
+          "version": "silent-green-programme-v5",
+          "bundleHash": "919fcd2136961368058ec4ff6def0c7eb3451733ee1eb328ba0bcf0175edc47f",
+          "promotionHash": "625117b4d0df71d2e7c142e2e0f6ff448656d2fc63e9144a51d6d662279c59d5",
+          "replayEvidenceHash": "91e72bdb5cb81b9d8e1b1236649ba41ae2ed7999fc6e1164709a082d89feabdb",
+          "replacesPromotionHash": "e183eacf4df1d9b5618bf77b61c75bdbf848cfd087b019c2d6ecff6f9231069e"
+        }
+      ]
     }
   ]
 }

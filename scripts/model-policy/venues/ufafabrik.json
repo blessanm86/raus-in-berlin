@@ -52,6 +52,19 @@
         }
       ],
       "replayFixture": "tests/fixtures/ufafabrik/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "ufafabrik",
+          "version": "ufafabrik-programme-v5",
+          "bundleHash": "d1953e2e04b66da7a63bc6b26067b985bdbab32f8fc43d2c1cd04051c3752a10",
+          "promotionHash": "107801b5111a2c61ea48ad34e9425731e7d5d1eefb84580b167c5752b63b4260",
+          "replayEvidenceHash": "1c8f851fbd6bec64c3eb511d03940e999bce236127b9cf6a970d2f308f28eefc",
+          "replacesPromotionHash": "6fc1852e222a88c546645c9a10c04efb185c64b5f5fd1b0aab7a3a18e85de300"
+        }
+      ]
     }
   ]
 }

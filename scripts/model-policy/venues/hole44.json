@@ -91,6 +91,19 @@
         }
       ],
       "replayFixture": "tests/fixtures/hole44/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "hole44",
+          "version": "hole44-programme-v8",
+          "bundleHash": "a461fa76f24424727dbdb9a73194c4758a5ed27bcf3a53ba298f3bb4a6dcdee2",
+          "promotionHash": "8e4275fa3640e075ee971d79a43bff76599f80bb084710c9cabe7d9271d9382b",
+          "replayEvidenceHash": "0ba79b5f60ebe7c61540421a7228a7bb9ec5310b148f8f162f95335247c4402e",
+          "replacesPromotionHash": "881769a5d706a876af93a95e031a02a3f1207e0d13c7ced596c36cc6f962398a"
+        }
+      ]
     }
   ]
 }

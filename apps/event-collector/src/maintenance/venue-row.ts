@@ -13,6 +13,8 @@ import { classifyNotice, droppedRow, type RowDropReason } from '../sources/field
 
 const rowFields = new Set([
   'title',
+  'description',
+  'availability',
   'locator',
   'rawDateText',
   'show',
@@ -25,6 +27,7 @@ const rowFields = new Set([
   'detailUrl',
   'ticketUrls',
   'occurrenceUrl',
+  'occurrenceKey',
 ]);
 const clockFields = new Set(['date', 'time', 'rawTimeText']);
 const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value : null);
@@ -79,8 +82,10 @@ export function buildVenueObservation(
       : null;
   };
   const occurrenceUrl = url(row.occurrenceUrl);
-  const nativeId = text(row.nativeId);
-  const stableKey = nativeId === null ? occurrenceUrl : `native:${nativeId}`;
+  const explicitKey = text(row.occurrenceKey);
+  if (row.occurrenceKey != null && explicitKey === null) throw Error('transition-row-invalid');
+  const nativeId = explicitKey === null ? text(row.nativeId) : null;
+  const stableKey = explicitKey ?? (nativeId === null ? occurrenceUrl : `native:${nativeId}`);
   const known = stableKey === null ? undefined : previous.get(stableKey);
   const drop = (reason: RowDropReason) => {
     warnings.push(droppedRow(reason, evidence, index));
@@ -197,13 +202,11 @@ export function buildVenueObservation(
   };
   if (row.doors != null && !schedule.doors) warn('invalid-doors', 'Unparseable doors');
   if (row.end != null && !schedule.end) warn('invalid-end', 'Unparseable end');
-  const nativePerformanceId = optionalText(row.nativeId, 'native-id');
+  const nativePerformanceId = explicitKey === null ? optionalText(row.nativeId, 'native-id') : null;
   // Keep accepted identity stable across projection upgrades and fallbacks.
   const occurrenceKey =
-    nativePerformanceId !== null
-      ? `native:${nativePerformanceId}`
-      : (occurrenceUrl ??
-        `fallback:${hash(stable([title, date ?? null, show?.localTime ?? null, statedRoom ?? null]))}`);
+    stableKey ??
+    `fallback:${hash(stable([title, date ?? null, show?.localTime ?? null, statedRoom ?? null]))}`;
   const identity = {
     sourceId: source.id,
     occurrenceKey,
@@ -213,18 +216,24 @@ export function buildVenueObservation(
     keyStrength:
       nativePerformanceId !== null
         ? 'native_performance_id'
-        : occurrenceUrl
+        : explicitKey === null && occurrenceUrl
           ? 'occurrence_url'
           : 'fallback',
   };
+  const availability =
+    row.availability === 'available' || row.availability === 'sold_out'
+      ? row.availability
+      : 'unknown';
+  if (row.availability != null && row.availability !== availability)
+    warn('invalid-availability', 'Unparseable availability');
   const attributes = {
     kind: show ? 'performance' : 'notice',
     title,
-    description: null,
+    description: optionalText(row.description, 'description'),
     schedule,
     locationIds: room ? [room] : [],
     lifecycle,
-    availability: 'unknown',
+    availability,
     sourceLabels: [],
   };
   const detailUrl = url(row.detailUrl);

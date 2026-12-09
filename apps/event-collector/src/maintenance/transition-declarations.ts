@@ -58,9 +58,11 @@ export const TRANSITION_DECLARATIONS = `declare global {
   type RowClock = { date: string; time: string | null; rawTimeText?: string | null };
   type RowFact = {
     title: string; locator: string; rawDateText?: string | null;
+    description?: string | null; availability?: 'available' | 'sold_out' | 'unknown' | null;
     show?: RowClock | null; doors?: RowClock | null; end?: RowClock | null;
     room?: string | null; noticeText?: string | null; nativeId?: string | null;
-    eventUrl?: string | null; occurrenceUrl?: string | null; detailUrl?: string | null;
+    eventUrl?: string | null; occurrenceUrl?: string | null; occurrenceKey?: string | null;
+    detailUrl?: string | null;
     ticketUrls?: string[];
   };
   type TransitionPage = {
