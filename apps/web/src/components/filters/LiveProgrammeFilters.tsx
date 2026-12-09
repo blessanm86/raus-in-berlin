@@ -7,6 +7,7 @@ import { trackFilterChanges } from '../../lib/filter-analytics';
 import {
   emptyFilters,
   filterUrl,
+  hasFilters,
   matchesFilters,
   readFilters,
   type FilterOptions,
@@ -177,6 +178,10 @@ export function LiveProgrammeFilters({
             .map(({ listing }) => listing),
     [entries, state, today, error],
   );
+  const everything = useMemo(
+    () => entries.filter(({ record }) => matchesFilters(record, emptyFilters(), today)).length,
+    [entries, today],
+  );
   const upcoming = entries.some(({ record }) => record.endDate >= today);
   useLayoutEffect(() => {
     const wideScreen = matchMedia('(min-width: 951px)');
@@ -251,9 +256,6 @@ export function LiveProgrammeFilters({
     >
       <div className="fp-bar-row">
         {toolbar}
-        <span className="fp-bar-count">
-          {total} {total === 1 ? 'event' : 'events'}
-        </span>
         {!toolbar && (
           <MobileFilterPanel
             {...controls}
@@ -267,7 +269,13 @@ export function LiveProgrammeFilters({
           />
         )}
       </div>
-      {metered && <ProgrammeMeter revealed={revealed} total={total} />}
+      <div className="fp-bar-status">
+        <span className="fp-bar-count">
+          {hasFilters(state) || error ? `${total} of ` : ''}
+          {everything} {everything === 1 ? 'event' : 'events'}
+        </span>
+        {metered && <ProgrammeMeter revealed={revealed} total={total} />}
+      </div>
     </div>
   );
   // A history restore also remounts open drafts; they must not outlive the restored applied state.

@@ -1,5 +1,5 @@
 .wg-home-browse {
-  --filter-bar-height: 3.5rem;
+  --filter-bar-height: 4.75rem;
 }
 .fp-live-controls:has(.fp-live-bar),
 .fp-live-controls:has(.fp-live-bar) > .fp-live-layout {
@@ -9,14 +9,24 @@
 .fp-live-bar.wg-list-progress {
   height: var(--filter-bar-height);
   gap: 0;
-  padding-block: 4px 0;
+  padding-block: 4px;
 }
 .fp-bar-row {
   display: flex;
   flex: 1;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
+}
+/* The count and the reveal meter share one line under the filters. */
+.fp-bar-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 1.5rem;
+}
+.fp-live-bar .fp-bar-status .wg-progress-track {
+  flex: 1;
 }
 /* The one visible count; the summary below keeps only its screen reader status. */
 .fp-bar-count {
@@ -107,7 +117,7 @@ html:has(.fp-panel) {
 
 @media (min-width: 951px) {
   .wg-home-browse {
-    --filter-bar-height: 4.375rem;
+    --filter-bar-height: 5.75rem;
   }
   /* Reserve the toolbar's final height in the SSR controls. */
   .fp-live-controls:not(:has(.fp-live-bar)) .fp-controls {
