@@ -763,6 +763,40 @@ function agentGeneratedReplacement(slug = 'monarch') {
   };
 }
 
+test('split catalog admits a successor past 256 retained rows, up to 1024 total', async () => {
+  const { initial, candidate } = agentGeneratedReplacement('synthetic');
+  const split = (files, historyLength) => {
+    const {
+      [policyPath]: evidence,
+      [`${generated}/catalog.json`]: catalog,
+      [`${generated}/index.ts`]: index,
+      ...venueFiles
+    } = files;
+    const rows = JSON.parse(catalog);
+    const history = Array.from({ length: historyLength }, (_, i) => ({
+      slug: 'synthetic',
+      version: `archived-${i}`,
+      providerId: 'provider:synthetic',
+      promotionHash: h(`archived-${i}`),
+      active: false,
+    }));
+    return {
+      ...venueFiles,
+      'scripts/model-policy/venues/synthetic.json': evidence,
+      [`${generated}/synthetic/catalog.json`]: JSON.stringify({ rows: [...history, ...rows] }),
+    };
+  };
+  // The predecessor is beyond the old limit; v2 disables it and appends one row.
+  assert.equal(
+    await compare(split(candidate, 1022), split(initial, 1022)),
+    'reviewed-generated-transition',
+  );
+  await assert.rejects(
+    compare(split(candidate, 1023), split(initial, 1023)),
+    /Invalid generated venue catalog/,
+  );
+});
+
 test('agent Monarch replacement requires exact predecessor, same-PR fixture, and venue-only scope', async () => {
   const { candidate, initial, fixture, replay, agentPackage, withEvidence } =
     agentGeneratedReplacement();

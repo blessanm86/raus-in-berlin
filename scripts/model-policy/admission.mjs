@@ -142,7 +142,7 @@ function replayEvidencePath(path, affected, owners) {
 }
 
 export function validateCatalog(rows) {
-  assert(Array.isArray(rows) && rows.length <= 256, 'Invalid generated venue catalog');
+  assert(Array.isArray(rows) && rows.length <= 1024, 'Invalid generated venue catalog');
   const keys = new Set(),
     active = new Set();
   for (const row of rows) {

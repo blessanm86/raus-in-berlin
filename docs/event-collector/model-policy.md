@@ -8,6 +8,8 @@
 
 Commit the exact implementation and its appended evidence in [`scripts/model-policy/venues/<slug>.json`](../../scripts/model-policy/venues/) together. Each file holds `{ "schemaVersion": 2, "transitions": [...] }`. Keep one multi-venue attestation intact in the alphabetically first covered slug's file. `Venue model policy` reads bounded Git objects at the exact head with trusted base code; it does not check out or run PR code. Accepted history is immutable. An install or legacy change cannot edit its own CI gates. Do not move venue-specific code into shared paths to evade admission.
 
+The generated catalog allows up to 1,024 rows total across all venue shards, including active and retained inactive versions. Shard count and blob-size limits still apply. Keep retained rows in order so successors and rollback reviews can resolve their predecessor hashes.
+
 For a **new generated collector**:
 
 1. Freeze independent training, disjoint held-out, changed-layout and previous-good expectations. Run `pnpm venue:accept <slug>` for strict compile and full saved replay in the qualified sandbox. Retain the bound evidence for review; never execute the transition directly on the host.
