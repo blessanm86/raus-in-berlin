@@ -432,6 +432,19 @@ describe('Lido mixed representation across required views', () => {
       after.outcome.diagnostics.some((d) => d.code === 'selected-inventory-field-conflict'),
     ).toBe(true);
   });
+  it('accepts a notice on only the root and its later removal', async () => {
+    const before = await source({
+      mutate: (g) => g.set(HOME, g.get(HOME)!.replace('>sold out</div>', '>On sale again</div>')),
+    });
+    expect(before.outcome.scopeComplete).toBe(true);
+    expect(row(before.outcome, '2026-12-06-senta').facts.notices).toMatchObject([
+      { kind: 'other', text: 'On sale again' },
+    ]);
+    const after = await source({ previous: before.outcome });
+    expect(after.outcome.status).toBe('success');
+    expect(after.outcome.observations).toHaveLength(14);
+    expect(row(after.outcome, '2026-12-06-senta').facts.notices).toEqual([]);
+  });
 });
 describe('Lido incomplete source boundaries', () => {
   it.each([
@@ -439,7 +452,6 @@ describe('Lido incomplete source boundaries', () => {
     ['visible/data date conflict', 'data-realdate="2026-11-20', 'data-realdate="2026-11-21'],
     ['weekday', '>Fr</div>', '>Mo</div>'],
     ['missing selected URL', 'href="/events/2026-11-20-cassia"', ''],
-    ['unknown status', 'sold out', 'VIP sale'],
     ['unknown relocation', 'HOCHVERLEGT INS KESSELHAUS.', 'HOCHVERLEGT INS UNBEKANNT.'],
     ['negated relocation', 'HOCHVERLEGT INS KESSELHAUS.', 'NICHT HOCHVERLEGT INS KESSELHAUS.'],
     ['new continuation', '</body>', '<a rel="next" href="?page=2">More</a></body>'],
@@ -615,16 +627,20 @@ describe('Lido exact original German hosted fields', () => {
     expect(original).toContain(from);
     expect(() => selectedGerman(original.replace(from!, to!))).toThrow(code);
   });
-  it('keeps Ausverkauft separate from lifecycle and rejects a negated status label', () => {
+  it('preserves a negated status label without inferring sold-out availability', () => {
     const original = german.cards.find((c) => c.url.endsWith('/2026-12-06-senta'))!.html;
     expect(original).toContain('>Ausverkauft</div>');
-    expect(() =>
-      selectedGerman(original.replace('>Ausverkauft</div>', '>Nicht Ausverkauft</div>')),
-    ).toThrow('unknown-event-status');
+    const card = selectedGerman(original.replace('>Ausverkauft</div>', '>Nicht Ausverkauft</div>'));
+    const { facts } = normalize(card, stamp, []);
+    expect(facts.availability).toBe('unknown');
+    expect(facts.notices).toMatchObject([{ kind: 'other', text: 'Nicht Ausverkauft' }]);
   });
-  it('keeps the dated Lido card and its literal cancellation', async () => {
+  it.each([
+    ['german', 'Abgesagt'],
+    ['english', 'cancelled'],
+  ])('keeps the dated %s Lido card and its literal cancellation', async (language, text) => {
     const html = await readFile(
-      new URL('./fixtures/lido-audit/cancelled-german.html', import.meta.url),
+      new URL(`./fixtures/lido-audit/cancelled-${language}.html`, import.meta.url),
       'utf8',
     );
     const { eventUrl, facts } = normalize(selectedGerman(html), '2026-12-08T14:13:00.000Z', []);
@@ -634,7 +650,7 @@ describe('Lido exact original German hosted fields', () => {
     expect(facts.locationIds).toEqual([LOCATION]);
     expect(facts.lifecycle).toBe('cancelled');
     expect(facts.availability).toBe('unknown');
-    expect(facts.notices).toMatchObject([{ kind: 'cancellation', text: 'Abgesagt' }]);
+    expect(facts.notices).toMatchObject([{ kind: 'cancellation', text }]);
   });
   it('retains the selected German move and rejects its negation', () => {
     const original = german.cards.find((c) => c.url.endsWith('/2026-12-09-oathbreaker'))!.html;

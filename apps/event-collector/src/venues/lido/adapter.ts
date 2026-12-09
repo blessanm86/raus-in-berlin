@@ -257,23 +257,12 @@ export function createLidoParser(
         }
         if (
           new Set(
-            items.map((x) =>
-              JSON.stringify([
-                x.row.date,
-                x.row.show,
-                x.row.doors,
-                x.row.location,
-                x.row.status,
-                x.row.notice,
-              ]),
-            ),
+            items.map((x) => JSON.stringify([x.row.date, x.row.show, x.row.doors, x.row.location])),
           ).size !== 1
         )
           fail('corroborated-performance-field-conflict');
         const types = new Set(items.map((x) => x.row.type).filter(Boolean));
         if (types.size > 1) fail('corroborated-performance-type-conflict');
-        const subtitles = new Set(items.map((x) => x.row.subtitle).filter(Boolean));
-        if (subtitles.size > 1) fail('corroborated-performance-subtitle-conflict');
         // Complementary richer selected fields win; lexical URL ordering breaks equally rich ties deterministically.
         const sorted = [...items].sort(
           (a, b) =>
@@ -576,10 +565,9 @@ export async function collectLidoSource(
         if (
           old.facts.notices.some((n) => !after.facts.notices.some((next) => next.kind === n.kind))
         ) {
-          markSourceIncomplete(outcome);
           outcome.diagnostics.push({
-            code: 'critical-field-loss-review',
-            message: 'Previously accepted selected change notices require review',
+            code: 'lido-notice-no-longer-present',
+            message: 'A previously observed change notice is absent from the selected card',
             evidence: after.evidence,
           });
         }

@@ -95,6 +95,24 @@
       ],
       "replayTest": "tests/lido-adapter.test.ts",
       "replayFixture": "tests/fixtures/lido-audit/cancelled-german.html"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "lido"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/lido/adapter.ts",
+          "sourceHash": "5852a8a444c62c5ba34d081cac15720938f59374e2f27c746adc67eee0835a6a"
+        },
+        {
+          "path": "apps/event-collector/src/venues/lido/normalize.ts",
+          "sourceHash": "1e5e169568f69b734b4656a7110651b7dce4d13c79321f34f7b7412f948d3e3c"
+        }
+      ],
+      "replayTest": "tests/lido-adapter.test.ts",
+      "replayFixture": "tests/fixtures/lido-audit/cancelled-english.html"
     }
   ]
 }

@@ -55,20 +55,28 @@ describe('Lido witnessed mixed-view agreement without rewriting source labels', 
   });
   it.each([
     ['title', 'Another performance'],
-    ['subtitle', 'Different subtitle'],
     ['date', '2026-12-03'],
     ['show', '21:00'],
     ['doors', '18:30'],
-    ['status', 'sold out'],
-    ['statusText', 'sold out'],
     ['type', 'Theatre'],
     ['type', 'concert'],
     ['type', null],
     ['location', 'location:lido-offsite-kesselhaus'],
-    ['notice', 'Different move notice'],
   ] as const)('still rejects disagreement in %s (%s)', (field, value) => {
     const original = parse(fixture.pairs[0]!.views[0]!);
     expect(cardFacts({ ...original, [field]: value })).not.toBe(cardFacts(original));
+  });
+  it('keeps required agreement independent of optional notice wording', () => {
+    const original = parse(fixture.pairs[0]!.views[0]!);
+    expect(
+      cardFacts({
+        ...original,
+        subtitle: 'Different subtitle',
+        status: null,
+        statusText: 'VIP sale',
+        notice: 'New billing',
+      }),
+    ).toBe(cardFacts(original));
   });
   it('preserves arbitrary unrecognized event types but does not invent translations', () => {
     const original = parse(fixture.pairs[0]!.views[0]!);
