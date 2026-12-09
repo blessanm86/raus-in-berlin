@@ -1522,5 +1522,446 @@
         }
       ]
     }
+  },
+  {
+    "id": "unknown-room",
+    "input": {
+      "sourceId": "source:ufafabrik-programme",
+      "runId": "run:ufafabrik-unknown-room",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-12"
+      },
+      "referenceTime": "2026-12-06T23:15:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ufafabrik.de/spielplan.html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+          "body": "<table data-calendar-view=\"calendar_events\" data-calendar-view-view-id=\"program\" data-calendar-view-month=\"12\" data-calendar-view-year=\"2026\"><tbody><tr><td data-calendar-view-day=\"01\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"02\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"03\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"04\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"05\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"06\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"sunday current-month\" data-calendar-view-results=\"1\"><time class=\"calendar-view-day__number\" datetime=\"2026-12-06CET00:00:00\" title=\"1 results for 2026-12-06\">6</time><ul class=\"calendar-view-day__rows\"><li class=\"calendar-view-day__row\"><div class=\"views-field-title\"><a href=\"/veranstaltung/99901/stale\">Stale fixture</a></div><div class=\"views-field-field-venue\">Theatersaal</div><div class=\"views-field-field-time\">19:00</div></li></ul></td></tr><tr><td data-calendar-view-day=\"07\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"monday current-month\" data-calendar-view-results=\"1\"><time class=\"calendar-view-day__number\" datetime=\"2026-12-07CET00:00:00\" title=\"1 results for 2026-12-07\">7</time><ul class=\"calendar-view-day__rows\"><li class=\"calendar-view-day__row\"><div class=\"views-field-title\">Unlinked date-only example</div></li></ul></td></tr><tr><td data-calendar-view-day=\"08\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"sunday current-month\" data-calendar-view-results=\"1\"><time class=\"calendar-view-day__number\" datetime=\"2026-12-08CET00:00:00\" title=\"1 results for 2026-12-08\">8</time><ul class=\"calendar-view-day__rows\"><li class=\"calendar-view-day__row\"><div class=\"views-field-title\"><a href=\"/veranstaltung/99901/stale\">Stale fixture</a></div><div class=\"views-field-field-venue\">Theatersaal</div><div class=\"views-field-field-time\">19:00</div></li></ul></td></tr><tr><td data-calendar-view-day=\"09\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"10\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"11\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"12\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"saturday current-month\" data-calendar-view-results=\"2\"><time class=\"calendar-view-day__number\" datetime=\"2026-12-12CET00:00:00\" title=\"3 results for 2026-12-12\">12</time><ul class=\"calendar-view-day__rows\"><li class=\"calendar-view-day__row\"><div class=\"views-field-title\"><a href=\"/veranstaltung/40615/irish-christmas-tap-connection\">Irish Christmas by Tap Connection</a></div><div class=\"views-field-field-venue\">Studio Nord</div><div class=\"views-field-field-time\">14:00</div><div class=\"buy-tickets event-banner\"><a href=\"/node/40615/booking\">Karten kaufen</a></div></li><li class=\"calendar-view-day__row\"><div class=\"views-field-title\"><a href=\"/veranstaltung/40615/irish-christmas-tap-connection\">Irish Christmas by Tap Connection</a></div><div class=\"views-field-field-venue\">Theatersaal</div><div class=\"views-field-field-time\">19:00</div><div class=\"buy-tickets event-banner\"><a href=\"/node/40615/booking\">Karten kaufen</a></div></li><li class=\"calendar-view-day__row\"><div class=\"views-field-title\"><a href=\"/veranstaltung/40984/winterzauber-unterm-zelt\">Winterzauber unterm Zelt</a></div><div class=\"views-field-field-venue\">Überdachte Freiluftbühne</div><div class=\"views-field-field-time\">12:00</div></li></ul></td></tr><tr><td data-calendar-view-day=\"13\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"sunday current-month\" data-calendar-view-results=\"1\"><time class=\"calendar-view-day__number\" datetime=\"2026-12-13CET00:00:00\" title=\"1 results for 2026-12-13\">13</time><ul class=\"calendar-view-day__rows\"><li class=\"calendar-view-day__row\"><div class=\"views-field-title\"><a href=\"/veranstaltung/99901/stale\">Stale fixture</a></div><div class=\"views-field-field-venue\">Theatersaal</div><div class=\"views-field-field-time\">19:00</div></li></ul></td></tr><tr><td data-calendar-view-day=\"14\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"15\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"16\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"17\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"18\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"19\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"20\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"21\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"22\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"23\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"24\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"25\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"26\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"27\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"28\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"29\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"30\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"31\" data-calendar-view-month=\"12\" data-calendar-view-year=\"26\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr></tbody></table><div id=\"block-ufafabrik-programlinksblock\"><a href=\"/program/202612\">2026-12</a><a href=\"/program/202701\">2027-01</a><a href=\"/program/202702\">2027-02</a><a href=\"/program/202703\">2027-03</a></div>",
+          "representation": "html",
+          "fetchedAt": "2026-12-06T23:15:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ufafabrik-programme",
+      "adapterVersion": "ufafabrik-programme-v1",
+      "runId": "run:ufafabrik-unknown-room",
+      "startedAt": "2026-12-06T23:15:00.000Z",
+      "finishedAt": "2026-12-06T23:15:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-06",
+        "to": "2026-12-12"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ufafabrik-programme",
+          "runId": "run:ufafabrik-unknown-room",
+          "url": "https://ufafabrik.de/spielplan.html",
+          "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+          "locator": "calendar:2026-12",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-06",
+            "to": "2026-12-12"
+          },
+          "locationIds": [
+            "location:ufafabrik",
+            "location:ufafabrik-theatersaal",
+            "location:ufafabrik-variete-salon",
+            "location:ufafabrik-wolfgang-neuss-salon",
+            "location:ufafabrik-freiluftbuehne"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ufafabrik.de/spielplan.html"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:ufafabrik-programme",
+                  "runId": "run:ufafabrik-unknown-room",
+                  "url": "https://ufafabrik.de/spielplan.html",
+                  "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+                  "locator": "calendar:2026-12-07:card-1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ufafabrik-programme",
+                  "runId": "run:ufafabrik-unknown-room",
+                  "url": "https://ufafabrik.de/spielplan.html",
+                  "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+                  "locator": "calendar:2026-12-07:card-1",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:ufafabrik-programme",
+                  "runId": "run:ufafabrik-unknown-room",
+                  "url": "https://ufafabrik.de/spielplan.html",
+                  "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+                  "locator": "row:2",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ufafabrik-programme",
+                  "runId": "run:ufafabrik-unknown-room",
+                  "url": "https://ufafabrik.de/spielplan.html",
+                  "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+                  "locator": "calendar:2026-12-12:card-1",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:44354450067e7f9424db16c113ea336472da91e6697fb0084faddbadf43f7175",
+          "identity": {
+            "sourceId": "source:ufafabrik-programme",
+            "occurrenceKey": "fallback:51f728815480bda62491e6951625855280af7720f6002a5b716cbdb836edb92f",
+            "keyStrength": "fallback",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://ufafabrik.de/spielplan.html",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Unlinked date-only example",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-07",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "resolution": "date_only",
+                "instant": null,
+                "offset": null,
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-07CET00:00:00"
+            },
+            "locationIds": [
+              "location:ufafabrik"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12-07:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f762f12161686f59689878926bbb8345029528e18248c9ee6c0482b5e1a1272d",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:ufafabrik-unknown-room"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:aff17b2f2a4e95478d11b7ebc6b225959f467955db9330c709336daf3a9857c9",
+          "identity": {
+            "sourceId": "source:ufafabrik-programme",
+            "occurrenceKey": "native:40615:2026-12-12:14:00",
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "40615:2026-12-12:14:00",
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://ufafabrik.de/veranstaltung/40615/irish-christmas-tap-connection",
+          "detailUrl": "https://ufafabrik.de/veranstaltung/40615/irish-christmas-tap-connection",
+          "ticketUrls": [
+            "https://ufafabrik.de/node/40615/booking"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Irish Christmas by Tap Connection",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "14:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T13:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "14:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-12CET00:00:00"
+            },
+            "locationIds": [
+              "location:ufafabrik"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12-12:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f4ae979b133a34a563b02b92bd5309d2684c75cee630960baac9b42e09ec8c30",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:ufafabrik-unknown-room"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3d4915be63241c03b504a22bc55e233dba55e17e63d0c57301f1e197da359216",
+          "identity": {
+            "sourceId": "source:ufafabrik-programme",
+            "occurrenceKey": "native:40615:2026-12-12:19:00",
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "40615:2026-12-12:19:00",
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://ufafabrik.de/veranstaltung/40615/irish-christmas-tap-connection",
+          "detailUrl": "https://ufafabrik.de/veranstaltung/40615/irish-christmas-tap-connection",
+          "ticketUrls": [
+            "https://ufafabrik.de/node/40615/booking"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Irish Christmas by Tap Connection",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-12CET00:00:00"
+            },
+            "locationIds": [
+              "location:ufafabrik-theatersaal"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12-12:card-2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "cc1dac2ca7f8b79c451ddf9b394f64287fd4cb112fe3e3a9c16396ca947b0df7",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:ufafabrik-unknown-room"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d2972c1eda3c110a77ad70ac544c610d0d677ace5a33350a26dd0b0b68b9206a",
+          "identity": {
+            "sourceId": "source:ufafabrik-programme",
+            "occurrenceKey": "native:40984:2026-12-12:12:00",
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "40984:2026-12-12:12:00",
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://ufafabrik.de/veranstaltung/40984/winterzauber-unterm-zelt",
+          "detailUrl": "https://ufafabrik.de/veranstaltung/40984/winterzauber-unterm-zelt",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Winterzauber unterm Zelt",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-12",
+                "localTime": "12:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-12T11:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "12:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2026-12-12CET00:00:00"
+            },
+            "locationIds": [
+              "location:ufafabrik-freiluftbuehne"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12-12:card-3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "794443dbcb1781db32797bdba6d634d8d91a3de20c240f74ec3b6a8971b6edec",
+          "firstSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastSeenAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedAt": "2026-12-06T23:15:00.000Z",
+          "lastConfirmedRunId": "run:ufafabrik-unknown-room"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12-07:card-1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12-07:card-1",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "row:2",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-unknown-room",
+              "url": "https://ufafabrik.de/spielplan.html",
+              "captureHash": "89e70f70f187ec361ddcd930ae642874622ca56cc1f92cade8d63798292c71f4",
+              "locator": "calendar:2026-12-12:card-1",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
   }
 ]
