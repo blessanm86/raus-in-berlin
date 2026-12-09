@@ -15,11 +15,9 @@
   display: flex;
   flex: 1;
   align-items: center;
-  justify-content: space-between;
+  /* The result count lives in the summary below; the phone trigger sits right. */
+  justify-content: flex-end;
   gap: 12px;
-}
-.fp-bar-count {
-  font-variant-numeric: tabular-nums;
 }
 .fp-bar-row > .fp-controls {
   flex: 1;
