@@ -30,6 +30,14 @@ const fullRuns = {
 };
 const waiting = ['queued', 'waiting', 'requested', 'pending'];
 
+export function historicalWeeklyTrigger(run) {
+  if (run.head_branch !== 'main') return null;
+  if (run.event === 'workflow_dispatch' && run.display_title === vercelWeeklyTitle) return 'vercel';
+  if (run.event === 'schedule' && run.display_title === fullRuns.schedule[0])
+    return 'github-fallback';
+  return null;
+}
+
 export async function githubActions(token, path, body) {
   const action = body ? 'dispatch' : 'lookup';
   let response;

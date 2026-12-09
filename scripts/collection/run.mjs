@@ -73,6 +73,12 @@ import {
 } from './diagnostics.mjs';
 import { writeFailureDossiers } from './failure-dossiers.mjs';
 import { provesRecollectNoChange } from './recollect-checkpoint.mjs';
+import {
+  latestAcceptedByProvider,
+  venueStatusRows,
+  weeklyStatusTrigger,
+  weeklyVenueProjectionFile,
+} from './weekly-status.mjs';
 
 const unknownMetadata = 'master-unknown-metadata';
 const isolationFailure = 'generated-transition-isolation-failed';
@@ -521,6 +527,23 @@ async function runCheckpointedCollection({
         },
       },
     );
+    if (result.collection && weeklyStatusTrigger(process.env)) {
+      try {
+        const { registry, results } = result.collection;
+        const lastAccepted = latestAcceptedByProvider([...master.runs, result.collection]);
+        const venues = venueStatusRows(
+          registry,
+          results,
+          (p) => lastAccepted.get(p.providerId),
+          (p) => (p.disposition === 'accepted' ? eventRowCounts(p.sources).accepted : 0),
+        );
+        await writeFile(join(temp, weeklyVenueProjectionFile), JSON.stringify(venues), {
+          mode: 0o600,
+        });
+      } catch {
+        console.error('weekly-status-projection-failed');
+      }
+    }
     if (reportRestoreError) {
       failureContext.storageOrPublication = true;
       throw reportRestoreError;
@@ -998,6 +1021,14 @@ if (import.meta.main)
           }
         }
       }
+      if (
+        weeklyStatusTrigger(process.env) &&
+        failureContext?.failureCode === isolationFailure &&
+        process.env.GITHUB_OUTPUT
+      )
+        await writeFile(process.env.GITHUB_OUTPUT, `weekly-stop-code=${isolationFailure}\n`, {
+          flag: 'a',
+        }).catch(() => {});
       // Our own guards throw short fixed sentences; print those so a stop is diagnosable
       // from the log. Anything else (SDK or network errors) prints only its class name.
       const message = typeof error?.message === 'string' ? error.message : '';
