@@ -18,6 +18,7 @@ import {
 
 const collector = 'apps/event-collector/';
 const legacy = `${collector}src/venues/`;
+const legacyPredecessors = 'scripts/checkpoints/legacy-predecessors/';
 const templatePath = `${collector}src/maintenance/generated-adapter-template.json`;
 const hostedPinsPath = `${collector}src/maintenance/hosted-transition-pins.json`;
 const hostedTransitionPath = `${collector}src/maintenance/hosted-transition.ts`;
@@ -289,6 +290,7 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
   });
   const legacyChanges = new Set(changes.filter((path) => path.startsWith(legacy)));
   const generatedChanges = new Set(changes.filter((path) => path.startsWith(generated)));
+  const legacyPredecessorChanged = changes.some((path) => path.startsWith(legacyPredecessors));
   const policyChanged = changes.some(isPolicyPath);
   const helperChange = changes.some(
     (path) =>
@@ -394,6 +396,10 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
       `Generated ${engineChange ? 'engine' : 'toolchain'} change requires a reviewed active replacement for: ${[...needsReplacement.keys()].join(', ')}`,
     );
   if (!generatedChanges.size) requireRequalification();
+  assert(
+    !legacyPredecessorChanged || (legacyChanges.size && generatedChanges.size && policyChanged),
+    'Legacy predecessor changes require a same-PR legacy retirement',
+  );
   if (!legacyChanges.size && !generatedChanges.size && !policyChanged) return 'unchanged-venues';
 
   const [priorPolicy, proposedPolicy] = await Promise.all([
@@ -489,6 +495,10 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
   ].filter((name) => slug.test(name));
 
   const retirement = added.find((entry) => entry?.retiresLegacy !== undefined);
+  assert(
+    !legacyPredecessorChanged || retirement,
+    'Legacy predecessor changes require a same-PR legacy retirement',
+  );
   if (retirement)
     assert(
       added.length === 1 &&
@@ -734,6 +744,19 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
     );
     const replay = `${collector}tests/${dir}-generated-replay.test.ts`;
     assert(changes.includes(replay), 'Missing same-PR installed retirement replay');
+    const predecessor = `${legacyPredecessors}${dir}.json`;
+    assert(
+      !before.has(predecessor) && regular(after.get(predecessor)),
+      'Missing legacy predecessor',
+    );
+    const record = JSON.parse(await readAfter(predecessor));
+    assert(
+      record?.promotionHash === pkg.promotionHash &&
+        Array.isArray(record.registry?.providers) &&
+        record.registry.providers.length === 1 &&
+        record.registry.providers[0]?.id === row.providerId,
+      'Legacy predecessor must match the retirement promotion and provider',
+    );
     const allowed = new Set([
       ...retiredFiles,
       ...(await retirementWiring(dir, readBefore, readAfter)),
@@ -742,6 +765,7 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
         : [venuePolicyPath(dir), venueCatalogPath(dir)]),
       fixture,
       replay,
+      predecessor,
     ]);
     const outside = changes.find(
       (path) => !allowed.has(path) && !path.startsWith(`${generated}${dir}/${pkg.version}/`),
