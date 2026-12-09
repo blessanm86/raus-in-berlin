@@ -38,6 +38,20 @@
           "replacesPromotionHash": "8c98de8df11876d7705260371be1214edcadd8ef247427c25d8359470e3ea3a1"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "silent-green",
+          "version": "silent-green-programme-v4",
+          "bundleHash": "0e250cdab18b1ec4c13427ffe7c9aa473ac209542fbb3263361a6180b6a6508e",
+          "replayEvidenceHash": "6c4df6db2568081140aadc99c0676786912a19e13821ba2d7c5b4257370dce76",
+          "replacesPromotionHash": "46fabddfb944f2faff238e8ffaf58457064f3e8738bc8de9a160f3a45fe10697",
+          "promotionHash": "e183eacf4df1d9b5618bf77b61c75bdbf848cfd087b019c2d6ecff6f9231069e"
+        }
+      ],
+      "replayFixture": "tests/fixtures/silent-green/programme-v1-replay.json"
     }
   ]
 }
