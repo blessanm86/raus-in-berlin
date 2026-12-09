@@ -436,6 +436,150 @@ test('agent generated creation requires a replay but no model receipt; worker or
   await assert.rejects(compare(head), /Missing committed CI replay/);
 });
 
+function legacyRetirement({ addition = false } = {}) {
+  const { head, pkg, replay } = agentGenerated();
+  const policyShard = 'scripts/model-policy/venues/synthetic.json';
+  const catalogShard = `${generated}/synthetic/catalog.json`;
+  const fixture = `${collector}/tests/fixtures/synthetic/legacy-parity.json`;
+  const parity = JSON.stringify([
+    {
+      input: { responses: [{ url: 'https://example.org/programme', body: '<p>Legacy event</p>' }] },
+      expectedLegacyOutputSha256: h('legacy normalized event'),
+    },
+  ]);
+  const imports = {
+    definition: "import {syntheticRegistry} from './synthetic/definition.js';\n",
+    adapter: "import {syntheticAdapter} from './synthetic/adapter.js';\n",
+  };
+  const two = `${legacy}/milestone-two-candidate.ts`;
+  const three = `${legacy}/milestone-three-candidate.ts`;
+  const baseRegistry = 'export const milestoneTwoBaseRegistry=combine([alphaRegistry]);\n';
+  const additionRegistry = 'export const milestoneThreeAdditionRegistry=combine([betaRegistry]);\n';
+  const baseAdapters = 'const baseAdapters={[alphaAdapter.definition.id]:alphaAdapter};\n';
+  const additionAdapters =
+    'export const milestoneThreeAdditionAdapters=Object.fromEntries([betaAdapter].map(a=>[a.definition.id,a]));\n';
+  const definition = `${legacy}/synthetic/definition.ts`;
+  const readme = `${legacy}/synthetic/README.md`;
+  const initial = {
+    ...base,
+    [definition]: "const providers = [{ id: 'provider:synthetic' }];\n",
+    [adapter('synthetic')]: 'legacy adapter',
+    [readme]: 'legacy documentation',
+    [two]: addition
+      ? baseRegistry
+      : imports.definition +
+        'export const milestoneTwoBaseRegistry=combine([alphaRegistry,syntheticRegistry]);\n',
+    [three]: addition
+      ? imports.definition +
+        imports.adapter +
+        baseAdapters +
+        'export const milestoneThreeAdditionRegistry=combine([syntheticRegistry,betaRegistry]);\n' +
+        'export const milestoneThreeAdditionAdapters=Object.fromEntries([syntheticAdapter,betaAdapter].map(a=>[a.definition.id,a]));\n'
+      : imports.adapter +
+        'const baseAdapters={[alphaAdapter.definition.id]:alphaAdapter,[syntheticAdapter.definition.id]:syntheticAdapter};\n' +
+        additionRegistry +
+        additionAdapters,
+  };
+  const { workerReportHash, ...agentPackage } = pkg;
+  const transition = {
+    origin: 'agent',
+    packages: [agentPackage],
+    retiresLegacy: 'synthetic',
+    legacyParityHash: h(parity),
+  };
+  const candidate = {
+    ...head,
+    [catalogShard]: JSON.stringify({ rows: JSON.parse(head[`${generated}/catalog.json`]) }),
+    [policyShard]: policy(transition),
+    [two]: baseRegistry,
+    [three]: baseAdapters + additionRegistry + additionAdapters,
+    [fixture]: parity,
+  };
+  delete initial[policyPath];
+  delete initial[`${generated}/catalog.json`];
+  delete candidate[policyPath];
+  delete candidate[`${generated}/catalog.json`];
+  delete candidate[`${generated}/index.ts`];
+  return {
+    initial,
+    candidate,
+    definition,
+    readme,
+    replay,
+    fixture,
+    policyShard,
+    transition,
+    three,
+  };
+}
+
+test('legacy retirement scopes a first active install to one complete directory and exact wiring', async () => {
+  for (const addition of [false, true]) {
+    const { initial, candidate } = legacyRetirement({ addition });
+    const replays = new Set();
+    assert.equal(
+      await assessVenueTree(tree(candidate), tree(initial), (sha) => records.get(sha), replays),
+      'reviewed-generated-transition',
+    );
+    assert.deepEqual([...replays], ['tests/synthetic-generated-replay.test.ts']);
+  }
+  const {
+    initial,
+    candidate,
+    definition,
+    readme,
+    replay,
+    fixture,
+    policyShard,
+    transition,
+    three,
+  } = legacyRetirement();
+  await assert.rejects(
+    compare(candidate, {
+      ...initial,
+      [definition]: "const providers = [{ id: 'provider:other' }];\n",
+    }),
+    /same provider/,
+  );
+  const { retiresLegacy, ...install } = transition;
+  await assert.rejects(
+    compare({ ...candidate, [policyShard]: policy(install) }, initial),
+    /Legacy venue change lacks/,
+  );
+  await assert.rejects(
+    compare({ ...candidate, [readme]: initial[readme] }, initial),
+    /entire regular venue directory/,
+  );
+  await assert.rejects(
+    compare({ ...candidate, [three]: candidate[three] + 'runOtherCode();\n' }, initial),
+    /Unexpected legacy retirement wiring/,
+  );
+  await assert.rejects(
+    compare({ ...candidate, 'docs/unrelated.md': 'unrelated' }, initial),
+    /changes files outside/,
+  );
+  await assert.rejects(compare({ ...candidate, [fixture]: '[]' }, initial), /fixture hash differs/);
+  await assert.rejects(
+    compare(
+      {
+        ...candidate,
+        [fixture]: '[]',
+        [policyShard]: policy({ ...transition, legacyParityHash: h('[]') }),
+      },
+      initial,
+    ),
+    /recorded inputs and legacy output hashes/,
+  );
+  const without = (path) =>
+    Object.fromEntries(Object.entries(candidate).filter(([file]) => file !== path));
+  await assert.rejects(
+    compare(without(adapter('beta')), initial),
+    /changes files outside.*beta\/adapter/,
+  );
+  await assert.rejects(compare(without(fixture), initial), /same-PR legacy parity fixture/);
+  await assert.rejects(compare(without(replay), initial), /same-PR installed retirement replay/);
+});
+
 test('one PR adds and activates an exact generated bundle; rollback disables without rewriting it', async () => {
   const { head, code, bundle, receipt, pkg, prefix, replay, catalog } = generatedInstallation();
   const replays = new Set();
@@ -1357,6 +1501,25 @@ test('completion publishes only verified replay evidence for the live PR head an
           },
           error: /Required step did not pass: Run required venue replay/,
           expected: 'failure',
+        });
+      }
+    },
+  );
+  await t.test(
+    'legacy retirement fails without a passing installed replay on the exact attempt',
+    async () => {
+      const retirement = legacyRetirement();
+      const scenario = { initial: tree(retirement.initial), candidate: tree(retirement.candidate) };
+      await verify({ ...scenario, expected: 'success', message: 'Required venue replay passed' });
+      for (const conclusion of ['failure', 'missing']) {
+        await verify({
+          ...scenario,
+          mutateJobs: (jobs) => {
+            if (conclusion === 'missing') jobs[1].steps.shift();
+            else jobs[1].steps[0].conclusion = conclusion;
+          },
+          expected: 'failure',
+          error: /Required step did not pass: Run required venue replay/,
         });
       }
     },
