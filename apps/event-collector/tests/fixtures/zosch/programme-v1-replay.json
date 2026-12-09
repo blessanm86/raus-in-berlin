@@ -1285,5 +1285,442 @@
         }
       ]
     }
+  },
+  {
+    "id": "unknown-room",
+    "input": {
+      "sourceId": "source:zosch-programme",
+      "runId": "run:zosch-unknown-room",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-10"
+      },
+      "referenceTime": "2026-12-08T04:19:13.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zosch-berlin.de/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><div id=\"eventAccordion\" class=\"eventContainer accordion\"><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader accordion-button\" data-bs-target=\"#e20261209\" aria-controls=\"e20261209\"><span>Mi.</span><span>09.12.2026</span><span>20:00:00 Uhr</span></div><div class=\"title\">la foot creole</div></div><div id=\"e20261209\" class=\"eventContent accordion-collapse collapse\" data-bs-parent=\"#eventAccordion\"><div class=\"accordion-body\"></div></div></div><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader accordion-button\" data-bs-target=\"#e20261210\" aria-controls=\"e20261210\"><span>Do.</span><span>10.12.2026</span><span>20:00:00 Uhr</span></div><div class=\"title\">Jazzformation Just Friends</div><div class=\"room\">Keller</div></div><div id=\"e20261210\" class=\"eventContent accordion-collapse collapse\" data-bs-parent=\"#eventAccordion\"><div class=\"accordion-body\"></div></div></div><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader accordion-button\" data-bs-target=\"#e20261216\" aria-controls=\"e20261216\"><span>Mi.</span><span>16.12.2026</span><span>20:00:00 Uhr</span></div><div class=\"title\">la foot creole</div></div><div id=\"e20261216\" class=\"eventContent accordion-collapse collapse\" data-bs-parent=\"#eventAccordion\"><div class=\"accordion-body\"></div></div></div></div></body></html>",
+          "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zosch-programme",
+      "adapterVersion": "zosch-programme-v1",
+      "runId": "run:zosch-unknown-room",
+      "startedAt": "2026-12-08T04:19:13.000Z",
+      "finishedAt": "2026-12-08T04:19:13.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-10"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:zosch-programme",
+          "runId": "run:zosch-unknown-room",
+          "url": "https://www.zosch-berlin.de/",
+          "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+          "locator": "#eventAccordion",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-09",
+            "to": "2026-12-10"
+          },
+          "locationIds": [
+            "location:zosch"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unknown-room",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+              "locator": "#eventAccordion",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.zosch-berlin.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:zosch-unknown-room",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+                  "locator": "#e20261209",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:zosch-unknown-room",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+                  "locator": "#e20261209",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "event-url-fallback",
+              "message": "No event URL; using the official programme URL",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:zosch-unknown-room",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+                  "locator": "#e20261210",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:zosch-unknown-room",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+                  "locator": "#e20261210",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:ae1c7b5ea78bf9abcec1cdcf6d77816b3df5242fc89c3a46e48bb81de3c8de41",
+          "identity": {
+            "sourceId": "source:zosch-programme",
+            "occurrenceKey": "native:e20261209",
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "e20261209",
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://www.zosch-berlin.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "la foot creole",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-09",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi. 09.12.2026"
+            },
+            "locationIds": [
+              "location:zosch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unknown-room",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+              "locator": "#e20261209",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "8bff066bf3fd2e978e78b4625ef17ef5296e66899a2a351e8dd057be7ce57b37",
+          "firstSeenAt": "2026-12-08T04:19:13.000Z",
+          "lastSeenAt": "2026-12-08T04:19:13.000Z",
+          "lastConfirmedAt": "2026-12-08T04:19:13.000Z",
+          "lastConfirmedRunId": "run:zosch-unknown-room"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e8679f30ecb7a6938e4bca333009f5d5fc859cd334cc5ed7dad2e0152531c2bd",
+          "identity": {
+            "sourceId": "source:zosch-programme",
+            "occurrenceKey": "native:e20261210",
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "e20261210",
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://www.zosch-berlin.de/",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jazzformation Just Friends",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-10",
+                "localTime": "20:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-10T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do. 10.12.2026"
+            },
+            "locationIds": [
+              "location:zosch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unknown-room",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+              "locator": "#e20261210",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ffe0e72af0447de9be527b757f3d31281e564bdab223ded478c17943c19435cb",
+          "firstSeenAt": "2026-12-08T04:19:13.000Z",
+          "lastSeenAt": "2026-12-08T04:19:13.000Z",
+          "lastConfirmedAt": "2026-12-08T04:19:13.000Z",
+          "lastConfirmedRunId": "run:zosch-unknown-room"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unknown-room",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+              "locator": "#e20261209",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unknown-room",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+              "locator": "#e20261209",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "event-url-fallback",
+          "message": "No event URL; using the official programme URL",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unknown-room",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+              "locator": "#e20261210",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unknown-room",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "65d56a7b02e160399ab64c9da8621ba314263352cbe5a0b374e3553cc6a7b373",
+              "locator": "#e20261210",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "unverified-venue",
+    "input": {
+      "sourceId": "source:zosch-programme",
+      "runId": "run:zosch-unverified-venue",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-10"
+      },
+      "referenceTime": "2026-12-08T04:19:13.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zosch-berlin.de/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><div id=\"eventAccordion\" class=\"eventContainer accordion\"><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader accordion-button\" data-bs-target=\"#e20261209\" aria-controls=\"e20261209\"><span>Mi.</span><span>09.12.2026</span><span>20:00:00 Uhr</span></div><div class=\"title\">la foot creole</div></div><div id=\"e20261209\" class=\"eventContent accordion-collapse collapse\" data-bs-parent=\"#eventAccordion\"><div class=\"accordion-body\"></div></div></div><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader accordion-button\" data-bs-target=\"#e20261210\" aria-controls=\"e20261210\"><span>Do.</span><span>10.12.2026</span><span>20:00:00 Uhr</span></div><div class=\"title\">Jazzformation Just Friends</div><div class=\"location\">Keller</div></div><div id=\"e20261210\" class=\"eventContent accordion-collapse collapse\" data-bs-parent=\"#eventAccordion\"><div class=\"accordion-body\"></div></div></div><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader accordion-button\" data-bs-target=\"#e20261216\" aria-controls=\"e20261216\"><span>Mi.</span><span>16.12.2026</span><span>20:00:00 Uhr</span></div><div class=\"title\">la foot creole</div></div><div id=\"e20261216\" class=\"eventContent accordion-collapse collapse\" data-bs-parent=\"#eventAccordion\"><div class=\"accordion-body\"></div></div></div></div></body></html>",
+          "captureHash": "b95b69681ba97cf49bc287fbb52c79d6ea4df8a070acee3fdd47e2ea68503691"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zosch-programme",
+      "adapterVersion": "zosch-programme-v1",
+      "runId": "run:zosch-unverified-venue",
+      "startedAt": "2026-12-08T04:19:13.000Z",
+      "finishedAt": "2026-12-08T04:19:13.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-09",
+        "to": "2026-12-10"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-09",
+            "to": "2026-12-10"
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zosch-berlin.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zosch-unresolved-location:e20261210",
+              "message": "zosch-unresolved-location:e20261210",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:zosch-unverified-venue",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "b95b69681ba97cf49bc287fbb52c79d6ea4df8a070acee3fdd47e2ea68503691",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zosch-unresolved-location:e20261210",
+          "message": "zosch-unresolved-location:e20261210",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:zosch-unverified-venue",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "b95b69681ba97cf49bc287fbb52c79d6ea4df8a070acee3fdd47e2ea68503691",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
   }
 ]
