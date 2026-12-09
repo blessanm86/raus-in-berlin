@@ -178,6 +178,7 @@ async function isolationStop(phase, reason, providerId) {
 export async function runCollection({
   loadServices = defaultServices,
   createStore = privateStorage,
+  registryRoot,
 } = {}) {
   // Opt-in OTLP export (WGB_TELEMETRY_ENABLED=true); absent/false keeps telemetry off.
   // Snapshot before any other work, as the CLI does. Only fixed diagnostic codes reach stderr.
@@ -256,6 +257,7 @@ export async function runCollection({
           telemetryServices,
           createStore,
           validateMaster,
+          registryRoot,
           request,
           mode,
           venueId,
@@ -313,6 +315,7 @@ async function runCheckpointedCollection({
   telemetryServices,
   createStore,
   validateMaster,
+  registryRoot,
   request,
   mode,
   venueId,
@@ -358,6 +361,7 @@ async function runCheckpointedCollection({
             master.registry,
             services.registry,
             catalog,
+            registryRoot,
           );
         }
         if (!registryAdoption) return validateMaster(bytes); // Existing registry mismatch error.
