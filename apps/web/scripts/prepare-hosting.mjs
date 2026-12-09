@@ -36,6 +36,7 @@ const publicFiles = [
   'favicon.svg',
   '_astro',
   'programme',
+  'status',
 ];
 for (const path of publicFiles) {
   await cp(new URL(path, source), new URL(path, output), { recursive: true, dereference: false });
@@ -45,5 +46,5 @@ for (const file of files)
   assert(!file.isSymbolicLink(), 'Deployment artifacts must not contain symlinks');
 assert.deepEqual((await readdir(output)).sort(), publicFiles.sort());
 console.log(
-  'Static hosting artifact prepared: real-data homepage, programme chunks and fallback, crawl metadata, social card, 404, compiled assets and favicon; no experiment routes, Storybook or collector state.',
+  'Static hosting artifact prepared: real-data homepage, programme chunks and fallback, collection status, crawl metadata, social card, 404, compiled assets and favicon; no experiment routes, Storybook or collector state.',
 );

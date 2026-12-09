@@ -18,9 +18,14 @@ async function fixture(run) {
   try {
     await mkdir(join(source, '_astro'), { recursive: true });
     await mkdir(join(source, 'programme'));
+    await mkdir(join(source, 'status'));
     await writeFile(
       join(source, 'programme/index.html'),
       '<html><meta name="robots" content="noindex,follow">Full programme</html>',
+    );
+    await writeFile(
+      join(source, 'status/index.html'),
+      '<html><meta name="robots" content="noindex,follow">Collection status</html>',
     );
     await writeFile(join(source, chunk), '[]');
     await writeFile(
@@ -47,10 +52,10 @@ async function fixture(run) {
 test('packages only static files with source/checksum identity, noindex and explicit 404', async () =>
   fixture(async ({ source, destination }) => {
     const result = await prepareVercelOutput({ source, destination, config: vercelConfig, sha });
-    assert.equal(result.files, 9);
+    assert.equal(result.files, 10);
     const release = JSON.parse(await readFile(join(destination, 'release.json'), 'utf8'));
     assert.equal(release.sha, sha);
-    assert.equal(Object.keys(release.checksums).length, 9);
+    assert.equal(Object.keys(release.checksums).length, 10);
     assert.equal(await readFile(join(destination, '.vercel/output/static', chunk), 'utf8'), '[]');
     const output = JSON.parse(
       await readFile(join(destination, '.vercel/output/config.json'), 'utf8'),
@@ -70,6 +75,16 @@ test('packages only static files with source/checksum identity, noindex and expl
         new RegExp(route.src).test('/programme/') && route.dest === '/programme/index.html',
     );
     assert(fallback && !new RegExp(fallback.src).test('/programme/master.json'));
+    const status = output.routes.find(
+      (route) => new RegExp(route.src).test('/status') && route.dest,
+    );
+    assert.equal(status.dest, '/status/index.html');
+    assert(new RegExp(status.src).test('/status/'));
+    assert(!new RegExp(status.src).test('/status/weekly-status.json'));
+    assert.match(
+      await readFile(join(destination, '.vercel/output/static', status.dest), 'utf8'),
+      /Collection status/,
+    );
   }));
 test('only shipped content hashes are immutable and removed hashes are no-store 404s', async () =>
   fixture(async ({ source, destination }) => {
@@ -138,11 +153,14 @@ test('rejects symlinks, source maps, private asset files and directory overlap',
       );
       await rm(join(source, '_astro', file));
     }
-    await writeFile(join(source, 'programme/master.json'), 'not public');
-    await assert.rejects(
-      prepareVercelOutput({ source, destination, config, sha }),
-      /Unexpected static file/,
-    );
+    for (const file of ['programme/master.json', 'status/weekly-status.json']) {
+      await writeFile(join(source, file), 'not public');
+      await assert.rejects(
+        prepareVercelOutput({ source, destination, config, sha }),
+        /Unexpected static file/,
+      );
+      await rm(join(source, file));
+    }
     await assert.rejects(
       prepareVercelOutput({ source, destination: join(source, 'deploy'), config, sha }),
       /separate/,
@@ -258,6 +276,7 @@ test('refuses mismatched sitemap/robots and unsafe missing-page policy before pu
       ['robots.txt', 'User-agent: *\nDisallow: /\n'],
       ['404.html', '<html><meta name="robots" content="index,follow"></html>'],
       ['programme/index.html', '<html><meta name="robots" content="index,follow"></html>'],
+      ['status/index.html', '<html><meta name="robots" content="index,follow"></html>'],
     ]) {
       const original = await readFile(join(source, file));
       await writeFile(join(source, file), invalid);

@@ -20,6 +20,7 @@
   font: var(--type-brand);
   letter-spacing: var(--type-brand-tracking);
   color: var(--color-text-brand);
+  text-decoration: none;
 }
 
 .sp-brand strong {
@@ -117,8 +118,7 @@
 }
 
 .sp-mark[data-health='not-collected'],
-.sp-mark[data-health='no-run'],
-.sp-mark[data-health='before-added'] {
+.sp-mark[data-health='no-run'] {
   color: inherit;
   background: transparent;
   outline: 1px solid currentColor;
@@ -128,10 +128,6 @@
 .sp-mark[data-health='no-run'] {
   outline-style: dashed;
 }
-.sp-mark[data-health='before-added'] {
-  outline: 0;
-}
-
 .sp-venues {
   margin-top: 32px;
 }
@@ -238,6 +234,11 @@
 .sp-cell .sp-mark {
   width: 21px;
 }
+.sp-cell:first-child {
+  border: 1px solid currentColor;
+  border-radius: var(--radius-control);
+  margin-inline-end: 4px;
+}
 .sp-cell:hover .sp-mark {
   outline: 1px solid currentColor;
 }
@@ -258,6 +259,11 @@
 
 .sp footer {
   padding: 24px 0 32px;
+}
+
+.sp footer a {
+  color: inherit;
+  text-underline-offset: 0.2em;
 }
 
 @media (min-width: 850px) {
