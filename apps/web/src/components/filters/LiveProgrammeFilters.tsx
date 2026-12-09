@@ -46,7 +46,7 @@ export function LiveProgrammeFilters({
   const searchSession = useRef(false);
   const [revision, setRevision] = useState(0);
   const [wide, setWide] = useState(false);
-  const [compactAvailable, setCompactAvailable] = useState(false);
+  const [triggerShown, setTriggerShown] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [revealed, setRevealed] = useState(0);
   const bar = useRef<HTMLDivElement>(null);
@@ -201,8 +201,14 @@ export function LiveProgrammeFilters({
   useEffect(() => {
     const node = bar.current;
     if (!node || wide) return;
-    const update = () =>
-      setCompactAvailable(window.innerHeight - node.getBoundingClientRect().bottom >= 280);
+    // The pinned trigger stands in for the inline filters only once they have scrolled away.
+    const update = () => {
+      const inline = host.current?.querySelector('.fp-live-layout > .fp-controls .fp-toolbar');
+      setTriggerShown(
+        (!inline || inline.getBoundingClientRect().bottom <= 0) &&
+          window.innerHeight - node.getBoundingClientRect().bottom >= 280,
+      );
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
@@ -252,10 +258,15 @@ export function LiveProgrammeFilters({
       className="wg-list-progress fp-live-bar"
       ref={bar}
       data-filters-ready="true"
-      data-compact-available={compactAvailable}
+      data-trigger-shown={triggerShown}
     >
-      <div className="fp-bar-row">
-        {toolbar}
+      {toolbar && <div className="fp-bar-row">{toolbar}</div>}
+      <div className="fp-bar-status">
+        <span className="fp-bar-count">
+          {hasFilters(state) || error ? `${total} of ` : ''}
+          {everything} {everything === 1 ? 'event' : 'events'}
+        </span>
+        {metered && <ProgrammeMeter revealed={revealed} total={total} />}
         {!toolbar && (
           <MobileFilterPanel
             {...controls}
@@ -268,13 +279,6 @@ export function LiveProgrammeFilters({
             }}
           />
         )}
-      </div>
-      <div className="fp-bar-status">
-        <span className="fp-bar-count">
-          {hasFilters(state) || error ? `${total} of ` : ''}
-          {everything} {everything === 1 ? 'event' : 'events'}
-        </span>
-        {metered && <ProgrammeMeter revealed={revealed} total={total} />}
       </div>
     </div>
   );

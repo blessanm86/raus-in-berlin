@@ -464,7 +464,7 @@ test(
         await route.continue();
       });
       await page.goto(f.origin, { waitUntil: 'commit' });
-      await page.locator('[data-static-summary]').waitFor();
+      await page.locator('[data-static-summary]').waitFor({ state: 'attached' });
       await page.evaluate(() => document.fonts.ready);
       const before = await page.locator('.wg-days').boundingBox();
       assert(await page.getByRole('button', { name: 'Choose dates' }).isVisible());
@@ -1201,7 +1201,9 @@ test(
           .getByRole('button', { name: 'Genre 10', exact: true })
           .boundingBox();
         assert.equal(selected.width, trigger.width);
-        assert(Math.abs((await resultsY()) - before) < 0.5);
+        // Phones accept a list jump for applied tags instead of reserving empty rows.
+        const reserved = width > 950;
+        if (reserved) assert(Math.abs((await resultsY()) - before) < 0.5);
         const tags = page.getByRole('group', { name: 'Applied filters' }).getByRole('button');
         assert.equal(await tags.count(), 10);
         if (width === 320) {
@@ -1223,7 +1225,7 @@ test(
         assert(
           await info.getByText('Some events aren’t labelled yet', { exact: false }).isVisible(),
         );
-        assert(Math.abs((await resultsY()) - before) < 0.5);
+        if (reserved) assert(Math.abs((await resultsY()) - before) < 0.5);
         await page.close();
       }
     } finally {

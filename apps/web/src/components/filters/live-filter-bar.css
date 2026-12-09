@@ -1,5 +1,5 @@
 .wg-home-browse {
-  --filter-bar-height: 4.75rem;
+  --filter-bar-height: 3.5rem;
 }
 .fp-live-controls:has(.fp-live-bar),
 .fp-live-controls:has(.fp-live-bar) > .fp-live-layout {
@@ -55,8 +55,11 @@
 .fp-live-bar .wg-progress-track {
   flex: none;
 }
-.fp-live-bar[data-compact-available='false'] .fp-mobile-trigger:not(:focus) {
-  visibility: hidden;
+.fp-bar-status .fp-mobile-trigger {
+  margin-inline-start: auto;
+}
+.fp-live-bar[data-trigger-shown='false'] .fp-mobile-trigger:not(:focus) {
+  display: none;
 }
 .fp-panel-portal {
   display: contents;
@@ -117,6 +120,27 @@ html:has(.fp-panel) {
   }
 }
 
+@media (max-width: 950px) {
+  /* Phones give up the reserved tag and summary rows; applying filters may move the list. */
+  .wg-home-browse .fp-live-layout > .fp-applied {
+    min-block-size: 0;
+  }
+  .wg-home-browse .fp-live-layout > .fp-applied:not(:has(.fp-active > *)):has(> :only-child) {
+    display: none;
+  }
+  .wg-home-browse .fp-result {
+    min-block-size: 0;
+    padding-block: 0;
+  }
+  /* The strip above the list already shows the count before the filters load. */
+  .wg-home-browse [data-static-summary] > p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
 @media (min-width: 951px) {
   .wg-home-browse {
     --filter-bar-height: 5.75rem;

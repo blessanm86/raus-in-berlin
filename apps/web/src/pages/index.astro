@@ -84,7 +84,7 @@ const maximum = catalogue.events.reduce(
         <noscript>
           <style
             is:inline
-          >.fp-live-controls, .wg-list-progress, .wg-load-more { display: none !important; } .wg-progressive { --programme-progress-height: 0px; }</style>
+          >.fp-live-controls, .wg-list-progress, .wg-load-more { display: none !important; } .wg-progressive { --programme-progress-height: 0px; } [data-static-summary] > p { position: static !important; width: auto !important; height: auto !important; clip-path: none !important; }</style>
           <p class="wg-nojs">
             {catalogue.events.length > programme.initial.length && (
               <>
