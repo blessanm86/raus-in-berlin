@@ -2,7 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { githubComparison, githubJson, pullRequestRevision } from './check.mjs';
+import {
+  githubComparison,
+  githubJson,
+  pullRequestRevision,
+  requireGitHubStatus,
+} from './check.mjs';
 
 const workflow = '.github/workflows/web-deploy.yml';
 const context = 'Venue replay / exact head';
@@ -19,12 +24,17 @@ export async function reportReplayStatus({
   repository,
   token,
   fetcher = fetch,
+  compare = githubComparison,
 }) {
   assert(['workflow_run', 'workflow_dispatch'].includes(eventName), 'Unexpected reporter event');
   const manual = eventName === 'workflow_dispatch';
   const subject = event.workflow_run;
   assert.match(repository, /^[\w.-]+\/[\w.-]+$/);
-  if (!manual && (subject?.event !== 'pull_request' || subject.path !== workflow)) return;
+  if (
+    !manual &&
+    (event.action !== 'completed' || subject?.event !== 'pull_request' || subject.path !== workflow)
+  )
+    return;
   assert.equal(event.repository?.full_name, repository);
   const revision = manual ? event.inputs?.head_sha : subject.head_sha;
   assert.match(revision, sha, 'A full lowercase PR head SHA is required');
@@ -123,59 +133,80 @@ export async function reportReplayStatus({
   if (run.status === 'completed') {
     try {
       assert(passed(run), 'Web workflow did not pass');
-      const replayTests = new Set();
-      const outcome = await githubComparison({
-        repository,
-        base,
-        revision,
-        token,
-        fetcher,
-        replayTests,
-      });
-      const needsReplay = replayTests.size > 0 || outcome === 'reviewed-legacy-transition';
-      if (manual || needsReplay) {
-        // Matching step names are only evidence when the workflow definition is trusted.
-        const [before, after] = await Promise.all(
-          [base, revision].map((ref) => read(`contents/${workflow}?ref=${ref}`)),
-        );
+      // Step names can carry proof only if the workflow matches the exact trusted base.
+      const [before, after] = await Promise.all(
+        [base, revision].map((ref) => read(`contents/${workflow}?ref=${ref}`)),
+      );
+      const sameWorkflow =
+        before.type === 'file' &&
+        after.type === 'file' &&
+        sha.test(before.sha) &&
+        before.sha === after.sha;
+      let mode;
+      let jobs;
+      function requireJob(jobName) {
+        const matching = jobs.filter((job) => job.name === jobName);
+        const [job] = matching;
         assert(
-          before.type === 'file' &&
-            after.type === 'file' &&
-            sha.test(before.sha) &&
-            before.sha === after.sha,
-          'Replay workflow differs from the trusted base',
+          matching.length === 1 &&
+            passed(job) &&
+            job.head_sha === revision &&
+            job.run_id === run.id &&
+            job.run_attempt === run.run_attempt,
+          `No passing ${jobName} in the current attempt`,
         );
+        return job;
+      }
+      function requireSteps(jobName, ...stepNames) {
+        const job = requireJob(jobName);
+        for (const name of stepNames) {
+          const steps = job.steps.filter((step) => step.name === name);
+          assert(steps.length === 1 && passed(steps[0]), `Required step did not pass: ${name}`);
+        }
+      }
+      const admission = `Enforce trusted venue admission (${base})`;
+      if (sameWorkflow) {
         const result = await read(
           `actions/runs/${run.id}/attempts/${run.run_attempt}/jobs?per_page=100`,
         );
+        jobs = result.jobs;
         assert(
-          Array.isArray(result.jobs) &&
-            result.total_count === result.jobs.length &&
-            result.jobs.length < 100,
+          Array.isArray(jobs) && result.total_count === jobs.length && jobs.length < 100,
           'Incomplete validation jobs',
         );
-        function requireSteps(jobName, ...stepNames) {
-          const jobs = result.jobs.filter((job) => job.name === jobName);
-          const [job] = jobs;
-          assert(
-            jobs.length === 1 &&
-              passed(job) &&
-              job.head_sha === revision &&
-              job.run_id === run.id &&
-              job.run_attempt === run.run_attempt,
-            `No passing ${jobName} in the current attempt`,
-          );
-          for (const name of stepNames) {
-            const steps = job.steps.filter((step) => step.name === name);
-            assert(steps.length === 1 && passed(steps[0]), `Required step did not pass: ${name}`);
-          }
+        const lane = requireJob('Select validation lanes');
+        const markers = lane.steps.filter(({ name }) =>
+          name.startsWith('Trusted venue replay mode ('),
+        );
+        // A PR admission run on an older policy cannot stand in for this reporter's policy.
+        if (trustedRevision === base && markers.length) {
+          const passing = markers.filter(passed);
+          mode = /^Trusted venue replay mode \((none|focused|legacy)\)$/.exec(
+            passing[0]?.name,
+          )?.[1];
+          assert(passing.length === 1 && mode, 'Invalid trusted replay mode');
+          requireSteps('Select validation lanes', admission);
         }
-        requireSteps('Select validation lanes', `Enforce trusted venue admission (${base})`);
+      }
+      if (!mode) {
+        // Older runs and workflow edits cannot supply a trusted marker.
+        const replayTests = new Set();
+        const outcome = await compare({ repository, base, revision, replayTests });
+        mode = replayTests.size
+          ? 'focused'
+          : outcome === 'reviewed-legacy-transition'
+            ? 'legacy'
+            : 'none';
+      }
+      const needsReplay = mode !== 'none';
+      if (manual || needsReplay) {
+        assert(sameWorkflow, 'Replay workflow differs from the trusted base');
+        requireSteps('Select validation lanes', admission);
         if (needsReplay)
           requireSteps(
             'Node checks',
             'Run events and collector tests',
-            ...(replayTests.size ? ['Run required venue replay'] : []),
+            ...(mode === 'focused' ? ['Run required venue replay'] : []),
           );
       }
       message = needsReplay ? 'Required venue replay passed' : 'No venue replay required';
@@ -227,9 +258,9 @@ export async function reportReplayStatus({
       }),
     },
   );
-  assert.equal(
-    response.status,
-    201,
+  requireGitHubStatus(
+    response,
+    response.status === 201,
     `Could not publish venue replay status (HTTP ${response.status})`,
   );
   console.log(`${context}: ${state} for PR #${pr.number} at ${revision}; ${target_url}`);
@@ -239,12 +270,21 @@ export async function reportReplayStatus({
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8'));
-  await reportReplayStatus({
-    event,
-    eventName: process.env.GITHUB_EVENT_NAME,
-    ref: process.env.GITHUB_REF,
-    trustedRevision: process.env.GITHUB_SHA,
-    repository: process.env.GITHUB_REPOSITORY,
-    token: process.env.GH_TOKEN,
-  });
+  let requests = 0;
+  try {
+    await reportReplayStatus({
+      event,
+      eventName: process.env.GITHUB_EVENT_NAME,
+      ref: process.env.GITHUB_REF,
+      trustedRevision: process.env.GITHUB_SHA,
+      repository: process.env.GITHUB_REPOSITORY,
+      token: process.env.GH_TOKEN,
+      fetcher: (...args) => {
+        requests++;
+        return fetch(...args);
+      },
+    });
+  } finally {
+    console.log(`Venue replay GitHub REST requests: ${requests}`);
+  }
 }

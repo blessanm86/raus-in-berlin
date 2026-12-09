@@ -5,13 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { replayMatches, shouldRebase } from '../collection/venue-ship.mjs';
-import {
-  check,
-  githubComparison,
-  localComparison,
-  localTree,
-  pullRequestRevision,
-} from './check.mjs';
+import { check, githubJson, localComparison, localTree, pullRequestRevision } from './check.mjs';
 
 const base = 'b'.repeat(40),
   revision = 'a'.repeat(40),
@@ -136,54 +130,31 @@ test('PR metadata selects an exact head and base from a main-targeting PR', () =
   );
 });
 
-test('API admission reads exact immutable Git objects and blocks unavailable, wrong or truncated metadata', async () => {
-  const tree = [legacy, generated].map((path) => ({
-    path,
-    type: 'tree',
-    mode: '040000',
-    sha: treeSha,
-  }));
-  async function run(fault) {
-    const reads = [];
-    const fetcher = async (url, options) => {
-      assert.equal(options.redirect, 'error');
-      const path = url.replace('https://api.github.com/repos/owner/repo/git/', '');
-      reads.push(path);
-      if (path === `commits/${base}`)
-        return fault === 'missing'
-          ? new Response(null, { status: 404 })
-          : Response.json({ sha: base, tree: { sha: treeSha } });
-      if (path === `commits/${revision}`)
-        return Response.json({
-          sha: fault === 'wrong commit' ? base : revision,
-          tree: { sha: treeSha },
-        });
-      assert.equal(path, `trees/${treeSha}?recursive=1`);
-      return Response.json({
-        sha: fault === 'wrong tree' ? base : treeSha,
-        truncated: fault === 'truncated',
-        tree,
-      });
-    };
-    assert.equal(
-      await githubComparison({ repository, base, revision, token: 'synthetic', fetcher }),
-      'unchanged-venues',
+test('GitHub throttling fails closed with a reset time without reading the body', async () => {
+  for (const [status, headers, message] of [
+    [
+      403,
+      { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1800000000' },
+      /rate-limited until 2027-01-15T08:00:00.000Z/,
+    ],
+    [
+      429,
+      { 'retry-after': 'Fri, 15 Jan 2027 08:00:00 GMT' },
+      /rate-limited until 2027-01-15T08:00:00.000Z/,
+    ],
+    [
+      403,
+      { 'x-ratelimit-remaining': '20', 'x-ratelimit-reset': '1800000000' },
+      /metadata unavailable \(403\)/,
+    ],
+  ]) {
+    const response = new Response('server details', { status, headers });
+    await assert.rejects(
+      githubJson('repos/owner/repo', 'synthetic', async () => response),
+      message,
     );
-    assert.deepEqual(reads.sort(), [
-      `commits/${revision}`,
-      `commits/${base}`,
-      `trees/${treeSha}?recursive=1`,
-      `trees/${treeSha}?recursive=1`,
-    ]);
+    assert.equal(response.bodyUsed, false);
   }
-  await run();
-  for (const [fault, reason] of [
-    ['missing', /unavailable/],
-    ['wrong commit', /mismatched commit/],
-    ['wrong tree', /Mismatched tree/],
-    ['truncated', /Incomplete repository tree/],
-  ])
-    await assert.rejects(run(fault), reason);
 });
 
 test('real Git comparison never evaluates candidate policy code or accepts unlabelled edits, renames or mode changes', async () => {
@@ -219,7 +190,39 @@ test('real Git comparison never evaluates candidate policy code or accepts unlab
     await write(policy, '{"schemaVersion":2,"transitions":[]}');
     const before = commit();
     await write('apps/event-collector/src/sources/helper.ts', 'ordinary shared change');
-    assert.equal(await localComparison(before, commit(), cwd), 'unchanged-venues');
+    const ordinary = commit();
+    assert.equal(await localComparison(before, ordinary, cwd), 'unchanged-venues');
+    const hosted = (head) =>
+      execFileSync(
+        process.execPath,
+        [
+          '--input-type=module',
+          '-e',
+          `
+        const { githubComparison } = await import(process.argv[1]);
+        const [base, revision] = process.argv.slice(2);
+        console.log(await githubComparison({ repository: 'owner/repo', base, revision }));
+      `,
+          new URL('./check.mjs', import.meta.url).href,
+          before,
+          head,
+        ],
+        {
+          encoding: 'utf8',
+          stdio: 'pipe',
+          env: {
+            ...process.env,
+            GIT_CONFIG_COUNT: '1',
+            GIT_CONFIG_KEY_0: `url.file://${cwd}.insteadOf`,
+            GIT_CONFIG_VALUE_0: 'https://github.com/owner/repo.git',
+          },
+        },
+      ).trim();
+    await write(policy, '{"schemaVersion":2,"transitions":[],"disabled":true}');
+    assert.throws(() => hosted(commit()), /Invalid venue admission catalog/);
+    // The advertised HEAD is the policy edit; only the requested unrelated head can pass.
+    assert.equal(hosted(ordinary), 'unchanged-venues');
+    assert.throws(() => hosted('0'.repeat(40)), /Command failed/);
     for (const change of [
       () => write(adapter, 'unlabelled change'),
       () => git('mv', adapter, 'moved.ts'),
@@ -297,4 +300,15 @@ test('PR validation has no production credentials and deployment only uses the t
   );
   assert.match(select, /sparse-checkout: \/scripts\/model-policy\//);
   assert(select.indexOf('check.mjs --deploy') < select.indexOf('ref: ${{ env.RELEASE_SHA }}'));
+});
+
+test('the replay reporter subscribes to completion and keeps recovery available', async () => {
+  const yaml = await readFile(
+    new URL('../../.github/workflows/collector-model-policy.yml', import.meta.url),
+    'utf8',
+  );
+  assert.match(
+    yaml,
+    /^  workflow_run:\n    workflows: \[Web checks and deployment\]\n    types: \[completed\]\n  workflow_dispatch:/m,
+  );
 });
