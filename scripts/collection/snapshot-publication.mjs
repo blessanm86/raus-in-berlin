@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { setTimeout } from 'node:timers/promises';
 import { PublicSnapshotSchema } from '../../packages/events/dist/index.js';
 import { privateStorage } from '../checkpoints/private-storage.mjs';
 import { stageWeeklyStatus } from './weekly-status.mjs';
@@ -14,24 +13,6 @@ const maxSnapshot = 32 * 1024 ** 2;
 const maxProvenance = 256 * 1024;
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const validKey = (key) => typeof key === 'string' && /^[a-f0-9]{64}$/.test(key);
-
-// SDK get() fetches directly, without the SDK's API retry policy. Keep that
-// policy at zero for writes, especially compare-and-swap on mutable pointers.
-export function withBlobReadRetries(store) {
-  const retry =
-    (method) =>
-    async (...args) => {
-      for (let attempt = 0; ; attempt++) {
-        try {
-          return await store[method](...args);
-        } catch (error) {
-          if (attempt === 2 || error.message !== 'Private Blob read failed') throw error;
-          await setTimeout(250 * 2 ** attempt);
-        }
-      }
-    };
-  return { ...store, get: retry('get'), ...(store.head ? { head: retry('head') } : {}) };
-}
 
 export class PublicationGuardFailed extends Error {
   constructor() {
@@ -52,7 +33,7 @@ export function guardPublication(candidate, previousCount, accepted, enabled) {
 
 function publication(bytes, provenanceBytes) {
   if (bytes.length > maxSnapshot || provenanceBytes.length > maxProvenance)
-    throw Error('Blob publication exceeds the size limit');
+    throw Error('R2 publication exceeds the size limit');
   const snapshot = PublicSnapshotSchema.parse(JSON.parse(bytes));
   const provenance = JSON.parse(provenanceBytes);
   if (
@@ -60,7 +41,7 @@ function publication(bytes, provenanceBytes) {
     provenance.eventCount !== snapshot.events.length ||
     provenance.notices !== snapshot.notices.length
   )
-    throw Error('Blob publication provenance does not match the snapshot');
+    throw Error('R2 publication provenance does not match the snapshot');
   const key = digest(digest(bytes) + digest(provenanceBytes));
   return { key, bytes, provenanceBytes, snapshot };
 }
@@ -75,7 +56,7 @@ export async function readPublicationPointer(store) {
     current === previous ||
     !object.etag
   )
-    throw Error('Invalid Blob publication pointer');
+    throw Error('Invalid R2 publication pointer');
   return { current, previous, etag: object.etag };
 }
 
@@ -101,16 +82,16 @@ export async function readPublicationVersion(store, key, cache) {
       snapshot?.size !== cached.bytes.length ||
       provenance?.size !== cached.provenanceBytes.length
     )
-      throw Error('Incomplete Blob publication');
+      throw Error('Incomplete R2 publication');
     return cached;
   }
   const [snapshot, provenance] = await Promise.all([
     store.get(snapshotKey, maxSnapshot),
     store.get(provenanceKey, maxProvenance),
   ]);
-  if (!snapshot || !provenance) throw Error('Incomplete Blob publication');
+  if (!snapshot || !provenance) throw Error('Incomplete R2 publication');
   const version = publication(snapshot.bytes, provenance.bytes);
-  if (version.key !== key) throw Error('Blob publication content key mismatch');
+  if (version.key !== key) throw Error('R2 publication content key mismatch');
   if (cache) {
     const length = Buffer.alloc(4);
     length.writeUInt32BE(version.bytes.length);
@@ -119,8 +100,8 @@ export async function readPublicationVersion(store, key, cache) {
   return version;
 }
 
-export async function readBlobPublication(store, pointer) {
-  if (!pointer) throw Error('Missing Blob publication pointer');
+export async function readSnapshotPublication(store, pointer) {
+  if (!pointer) throw Error('Missing R2 publication pointer');
   return readPublicationVersion(store, pointer.current);
 }
 
@@ -143,7 +124,7 @@ async function putPointer(store, current, previous, etag) {
   await store.put(pointerKey, Buffer.from(JSON.stringify({ current, previous })), etag);
 }
 
-export async function publishBlob(store, pointer, bytes, provenanceBytes, baseline) {
+export async function publishSnapshot(store, pointer, bytes, provenanceBytes, baseline) {
   const next = publication(bytes, provenanceBytes);
   if (pointer?.current === next.key) return next.key;
   let previous = pointer?.current;
@@ -157,18 +138,18 @@ export async function publishBlob(store, pointer, bytes, provenanceBytes, baseli
   return next.key;
 }
 
-export async function rollbackBlobPublication(store, expectedCurrent) {
+export async function rollbackSnapshotPublication(store, expectedCurrent) {
   const pointer = await readPublicationPointer(store);
-  if (!pointer?.previous) throw Error('No previous Blob publication to restore');
-  if (pointer.current !== expectedCurrent) throw Error('Current Blob publication has changed');
+  if (!pointer?.previous) throw Error('No previous R2 publication to restore');
+  if (pointer.current !== expectedCurrent) throw Error('Current R2 publication has changed');
   await readPublicationVersion(store, pointer.previous);
   await putPointer(store, pointer.previous, pointer.current, pointer.etag);
   return pointer.previous;
 }
 
-export async function stageBlobPublication(store, directory) {
+export async function stageSnapshotPublication(store, directory) {
   const pointer = await readPublicationPointer(store);
-  if (!pointer) throw Error('Missing Blob publication pointer');
+  if (!pointer) throw Error('Missing R2 publication pointer');
   const current = await readPublicationVersion(store, pointer.current, store.objectCache);
   await mkdir(directory, { mode: 0o700 });
   await writeFile(join(directory, snapshotFile), current.bytes);
@@ -177,7 +158,7 @@ export async function stageBlobPublication(store, directory) {
 }
 
 export async function stageR2Release(store, directory) {
-  const bytes = await stageBlobPublication(store, directory);
+  const bytes = await stageSnapshotPublication(store, directory);
   return { bytes, weeklyStatus: await stageWeeklyStatus(store, directory) };
 }
 
@@ -192,17 +173,16 @@ if (import.meta.main) {
   // Never surface SDK exceptions, URL details, or invalid snapshot contents in Actions logs.
   let store;
   try {
-    process.env.VERCEL_BLOB_RETRIES = '0';
     const [operation, dir] = process.argv.slice(2);
     if (operation === 'stage' && dir) {
-      store = withBlobReadRetries(privateStorage({ readOnly: true }));
+      store = privateStorage({ readOnly: true });
       const { bytes, weeklyStatus } = await stageR2Release(store, dir);
       console.log(
         `Staged publication bytes: ${bytes}; weekly status: ${weeklyStatus ? 'available' : 'unavailable'}`,
       );
     } else if (operation === 'rollback' && validKey(dir)) {
-      store = withBlobReadRetries(privateStorage());
-      console.log(`Current publication key: ${await rollbackBlobPublication(store, dir)}`);
+      store = privateStorage();
+      console.log(`Current publication key: ${await rollbackSnapshotPublication(store, dir)}`);
     } else throw Error('Invalid private publication operation');
   } catch {
     console.error('Private publication operation failed');

@@ -292,6 +292,10 @@ The existing collector OTLP suite drives the real SDK with fake OpenRouter repli
 
 The existing Node lane checks both sides of the public schema, 70% event count and 50% provider thresholds. An offline Blob double exercises exact build input staging, invalid/unreachable read refusal, and rollback with the previous pair and the current ETag. Existing web inventory, provenance and no-JS assertions run against the actual staged pair before packaging a Blob-backed production build. Browser interaction and axe suites keep their committed inventory and all existing selections. No runner, cache or deployment-admission changes.
 
+### BLE-479: Retire the former storage backend
+
+Removed tests of the deleted SDK adapter, its weak-ETag and retry behavior, and the finished copy and V1 registry operators. Existing production coverage still checks R2 conditional pointer writes, including stale writers after rollback, exact publication inputs, guard thresholds, invalid data refusal, and reviewed V2 migration. Credential isolation still uses an R2 sentinel. The backend selection test supplies valid synthetic R2 credentials so an accidental default to R2 would succeed and fail the test; explicit `r2` must construct the requested read-only or writable store without network I/O.
+
 ## BLE-430: Blob-only publication
 
 Removed tests for the deleted publication PR writer, its gate watchdog, and export from an old checkpoint. The Blob suite is unchanged and still owns schema, thresholds, immutable pairs, staging and conditional rollback. Incident tests still distinguish a failed deployment dispatch, a proven checkpoint-only run, missing evidence and a scoped retry that actually advanced the pointer. Native PR admission and exact-head replay coverage are unchanged.

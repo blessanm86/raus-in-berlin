@@ -2,7 +2,7 @@
 
 The owner chose the **whole collected programme**, including theatre, readings,
 parties and unclassified events. Production staging supplies `PUBLIC_SNAPSHOT_DIR`
-with the exact Blob publication and provenance. The homepage validates with
+with the exact publication and provenance. The homepage validates with
 `PublicSnapshotSchema` from `@raus-in-berlin/events`; missing or invalid staged
 input fails rather than substituting sample data. With no staging directory,
 local builds and credential-free PR previews use a small fictional programme.

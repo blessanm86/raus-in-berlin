@@ -1,21 +1,18 @@
 # Private collector checkpoints (BLE-188)
 
-Private Vercel Blob is the durable operational state store. The website remains a
-static public snapshot: it never reads Blob or receives its credential. This is
-file persistence, not a database migration. No paid model services are enabled.
-The scheduled collection/publication operator is implemented separately in BLE-189.
+Private Cloudflare R2 Standard in the EU holds the collector's durable state.
+The live website serves a static snapshot and never accesses the bucket or its
+credentials. Scheduled collection and publication run in GitHub Actions.
 
 ## Format and recovery guarantees
 
-`scripts/checkpoints/store.mjs` stores content-addressed gzip JSON archives and
-immutable manifests under `collector/v1/`. Each manifest contains the complete
-path/hash/size inventory and cumulative archive descriptors. Only new content is
-uploaded; repeated captures are reused. A checkpoint normally uses three writes,
-not one write per source response. Each prior manifest/archive remains available.
-The latest pointer is written last with an origin-read ETag precondition. A stale
-writer cannot replace a newer checkpoint. Failed/interrupted uploads leave the
-previous pointer intact; incomplete orphan blobs remain counted against quota.
-There is no automatic deletion, history reset, rollback or plan upgrade.
+Production uses V2 manifests under `collector/v2/` with content-addressed
+compressed objects and capture packs. Only new content is uploaded. The latest
+pointer is written last with a fresh R2 ETag precondition. A stale writer cannot
+replace a newer checkpoint. Failed uploads leave the previous pointer intact;
+orphan objects count toward quota until eligible for reviewed or routine GC.
+See [storage retention](storage-retention.md#state-and-limits) for current limits
+and protected recovery roots. Older V1 archives remain readable for recovery.
 
 Supported state includes `data/master.json`, its hash-named backups, full hashed
 run reports, source capture CAS and run provenance, and JSON budget ledgers.
@@ -31,11 +28,8 @@ isolated directory. Existing directories are refused. An incompatible registry
 requires the existing reviewed migration process, never an automatic overwrite.
 Limits: ordinary files remain 128 MiB; only `data/master.json` and exact
 `data/master.json.backup-<sha256>.json` files with matching declared/actual hashes
-may reach 320 MiB. Limits remain 64 MiB compressed / 512 MiB decoded per archive,
-16 MiB manifest, 100,000 current files and 4 GiB cumulative restored content.
-Recovery is bounded and currently buffers required content in memory on the Actions
-runner. This exception does not resolve unbounded future history growth or bypass
-aggregate quotas; see [master capacity qualification](backup-recovery.md#ble-257--master-only-checkpoint-capacity).
+may reach 320 MiB. V2 verification restores a bounded selection; operations that
+need more state use the separate caps in [storage retention](storage-retention.md#state-and-limits).
 
 ### Same-version read compatibility (BLE-382)
 
@@ -69,57 +63,32 @@ synthetic same-version master, with exact bytes and rejected version, nested
 field, dependency and unapproved-path controls. Existing CAS and GC checks stay
 in their existing suites.
 
-## Provisioning and bootstrap
+## Configuration and verification
 
-Use a dedicated **private** Blob store in the owner's existing **Hobby** team;
-verify the plan and private access before seeding. Put only that store's RW token
-in GitHub's `BLOB_READ_WRITE_TOKEN` Actions secret. The token is neither the Vercel
-deployment token nor a personal GitHub token. Do not connect this store to the web
-project's build environments or put the credential in public environment variables.
+Hosted workflows set `PRIVATE_STORAGE_BACKEND=r2` and load the dedicated bucket
+credentials from [Infisical CI Prod](../getting-started.md#infisical-for-github-actions).
+An unset or unsupported backend stops before opening storage. Never print the
+credentials or supply them to the Vercel deployment environment.
 
-After the checkpoint PR merges, build the collector using pinned Node/pnpm:
-
-```sh
-pnpm exec nx run @raus-in-berlin/event-collector:build
-node scripts/checkpoints/cli.mjs seed /absolute/quiescent-state-root EXACT_MAIN_SHA
-node scripts/checkpoints/cli.mjs verify /absolute/new-isolated-directory
-```
-
-Supply the store credential securely through the environment; never print it or
-paste it into command arguments/logs. `seed` refuses an existing latest pointer.
-Verify the restored manifest inventory and master hash against the Mac original.
-The initial inventory on 15 November contains 744 files / 96,244,580 original bytes,
-master revision 1 and the 11 November full run. The Mac state remains intact as a
-dated backup. Historical acceptance directories remain local; they are not claimed
-as part of this remote backup. Record actual store/seed evidence outside Git with
-only compact hashes and non-secret identifiers in the ticket completion.
-
-Once the cloud handoff is verified, use the scheduled/manual workflow as writer.
-Do not run the legacy default local collector against the dated Mac backup and
-assume it updates cloud authority. Restore to a fresh directory for investigation;
-never restore over an active collector or automatically overwrite a budget ledger.
+Use the `verify-state` mode of **Reviewed private storage maintenance** for
+authorized read-only verification. The cloud checkpoint is authoritative; the
+dated Mac backup is not a second writer. Restore into a fresh directory and
+never overwrite active collector state or budget ledgers.
 
 ## Cost, failure and credential policy
 
-The application checks **all** store blobs including orphans and refuses checkpoint
+The application checks **all** store objects including orphans and refuses checkpoint
 writes that would exceed the [4 GiB private R2 cap](storage-retention.md#state-and-limits).
-Archives batch writes. Before the R2 cutover, the Blob cap was temporarily raised
-to 2 GiB after the store moved to Pro on 5 Dec 2026. BLE-444 restored the then-current
-750 MiB cap after reviewed GC verified 271.3 MiB occupied. Vercel Hobby blocks access
-when free quotas are exhausted instead of applying paid overages; quota exhaustion
-can still prevent restoration/publication. Keep the existing deployment unchanged,
-inspect storage/operation/transfer usage in Vercel, and review capacity or an
-explicit retention policy separately. No automatic quota cleanup or upgrade.
-Current plan details: https://vercel.com/docs/vercel-blob/usage-and-pricing
-SDK ETag and origin-read semantics: https://vercel.com/docs/vercel-blob/using-blob-sdk
+The cap does not bound account-wide usage. A storage failure can prevent
+restoration or publication. Keep the existing deployment live, inspect R2 usage
+and review capacity or retention separately.
 
-Rotate by issuing a replacement RW token for this same store, updating the GitHub
-secret, running verify-state, then revoking the old token. The RW token can access
-this entire store, so keep it dedicated to collector state. SDK transport errors
-are sanitized; detailed raw source data is private Blob content, never a public
-website or Actions artifact. A leaked credential requires immediate revocation.
+Rotate by issuing replacement access keys scoped to the bucket, updating CI Prod,
+verifying authorized read-only access, then revoking the old keys. SDK transport
+errors are sanitized; detailed raw source data stays private. A leaked credential
+requires immediate revocation.
 
-For checkpoint corruption or a stale writer: stop writers, preserve all blobs,
+For checkpoint corruption or a stale writer: stop writers, preserve all objects,
 inspect the immutable manifest chain and original reports, and restore a selected
 verified generation to an isolated root. Changing operational authority requires
 an explicit reviewed recovery with a comparison of master revision/history and

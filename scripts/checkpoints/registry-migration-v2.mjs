@@ -457,7 +457,6 @@ async function main(env = process.env) {
     const elapsed = Date.now() - Date.parse(referenceTime);
     if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed > 48 * 3600000)
       fail('Registry reference time is outside the 48-hour review window');
-    process.env.VERCEL_BLOB_RETRIES = '0';
     failedCheck = 'open-checkpoint-store';
     const result = await migrateRegistryV2({
       operatorCommit,

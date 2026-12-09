@@ -228,7 +228,7 @@ jobs:
         env:
           PRIVATE_STORAGE_BACKEND: r2
           PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
-        run: node scripts/collection/blob-publication.mjs stage "$RUNNER_TEMP/public-r2-snapshot"
+        run: node scripts/collection/snapshot-publication.mjs stage "$RUNNER_TEMP/public-r2-snapshot"
       - name: Build and verify the R2-backed production artifact
         working-directory: apps/web
         env:
@@ -307,7 +307,7 @@ jobs:
           pnpm --filter @raus-in-berlin/events exec vitest run --config ../../vitest.config.mts tests/revision-retention.test.ts
           pnpm --filter @raus-in-berlin/event-collector exec vitest run --config ../../vitest.config.mts --exclude tests/evalite-compatibility.test.ts
       - name: Validate publication safeguards and lane selection
-        run: node --test scripts/checkpoints/object-migration.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs scripts/collection/publication.test.mjs scripts/collection/blob-publication.test.mjs scripts/collection/weekly-status.test.mjs scripts/collection/diagnostics.test.mjs scripts/collection/incidents.test.mjs scripts/collection/recollect.test.mjs scripts/collection/identity-review.test.mjs scripts/collection/source-run.test.mjs scripts/checkpoints/registry-migration.test.mjs scripts/checkpoints/registry-migration-v2.test.mjs scripts/ci/select-lanes.test.mjs
+        run: node --test scripts/checkpoints/object-migration.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs scripts/collection/publication.test.mjs scripts/collection/snapshot-publication.test.mjs scripts/collection/weekly-status.test.mjs scripts/collection/diagnostics.test.mjs scripts/collection/incidents.test.mjs scripts/collection/recollect.test.mjs scripts/collection/identity-review.test.mjs scripts/collection/source-run.test.mjs scripts/checkpoints/registry-migration-v2.test.mjs scripts/ci/select-lanes.test.mjs
 
   # Reported on every PR and main push, but never a deploy prerequisite.
   tooling:

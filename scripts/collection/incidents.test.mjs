@@ -2,18 +2,15 @@ import assert from 'node:assert/strict';
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { assessPublishedData } from '../ci/public-release.mjs';
-import { privateBlobReader } from '../checkpoints/vercel.mjs';
 import {
-  publishBlob,
-  readBlobPublication,
+  publishSnapshot,
+  readSnapshotPublication,
   readPublicationPointer,
-  withBlobReadRetries,
-} from './blob-publication.mjs';
+} from './snapshot-publication.mjs';
 import { compareFieldPresence, eventRowsMarkdown, incidentSummary } from './diagnostics.mjs';
 import {
   checkScheduledCollection,
@@ -33,7 +30,7 @@ import { stableJson } from '../../apps/event-collector/dist/storage/master.js';
 import { exportPublicSnapshot } from '../../apps/event-collector/dist/snapshot/export.js';
 import { productionRegistry } from '../../apps/event-collector/dist/venues/registry.js';
 import { report as approvalFixture } from '../../apps/event-collector/tests/fixtures/storage-domain.ts';
-import { validateMaster } from '../checkpoints/cli.mjs';
+import { validateMaster } from '../checkpoints/master.mjs';
 import {
   objectLatestKey,
   readLatestObjects,
@@ -1659,7 +1656,7 @@ test('full runs open one issue per condition, comment on repeats and close at af
   );
 });
 
-test('Blob guard failures have a distinct incident that clears only after a passing dispatch', async () => {
+test('R2 publication guard failures have a distinct incident that clears only after a passing dispatch', async () => {
   const { records, sync } = harness();
   const guard = {
     collect: 'failure',
@@ -1688,7 +1685,7 @@ test('Blob guard failures have a distinct incident that clears only after a pass
 });
 
 test('a successful single-venue retry updates the Blob pointer with the guarded full master', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'hosted-blob-retry-'));
+  const root = await mkdtemp(join(tmpdir(), 'hosted-publication-retry-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-10-24T12:00:00Z') });
   t.mock.method(globalThis, 'fetch', () => assert.fail('offline fixture attempted real HTTP'));
@@ -1783,7 +1780,7 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   const provenanceBytes = Buffer.from(
     JSON.stringify({ sha256: sha256(bytes), eventCount: 2, notices: 0 }),
   );
-  const initial = await publishBlob(store, null, bytes, provenanceBytes, {
+  const initial = await publishSnapshot(store, null, bytes, provenanceBytes, {
     bytes,
     provenanceBytes,
   });
@@ -1814,7 +1811,7 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   assert.equal(await readFile(outputPath, 'utf8'), 'publish=true\n');
   const pointer = await readPublicationPointer(store);
   assert.equal(pointer.previous, initial);
-  const published = (await readBlobPublication(store, pointer)).snapshot;
+  const published = (await readSnapshotPublication(store, pointer)).snapshot;
   assert.equal(published.generatedAt, clock());
   assert.equal(published.events.length, 2);
   assert(!JSON.stringify(published).includes('comedy-cafe-berlin'));
@@ -2252,47 +2249,6 @@ test('interruption before adoption pointer CAS preserves the prior recoverable c
   assert.deepEqual(f.calls, []);
   assert.equal(f.fetch.mock.callCount(), 0);
   assert.equal(f.log.mock.callCount(), 0);
-});
-
-test('a single Blob HTTP 503 recovers, while 404 and persistent failures are bounded', async (t) => {
-  const { MockAgent, getGlobalDispatcher, setGlobalDispatcher } = createRequire(
-    import.meta.resolve('@vercel/blob'),
-  )('undici');
-  const agent = new MockAgent();
-  const original = getGlobalDispatcher();
-  agent.disableNetConnect();
-  setGlobalDispatcher(agent);
-  t.after(async () => {
-    setGlobalDispatcher(original);
-    await agent.close();
-  });
-  const reader = withBlobReadRetries(
-    privateBlobReader(['vercel', 'blob', 'rw', 'offline', 'unused'].join('_')),
-  );
-  let statuses = [503, 200];
-  let requests = 0;
-  agent
-    .get('https://offline.private.blob.vercel-storage.com')
-    .intercept({ method: 'GET', path: '/public-programme/v1/latest.json?cache=0' })
-    .reply(() => {
-      requests++;
-      const status = statuses.shift();
-      assert(status, 'the read exceeded its retry budget');
-      return {
-        statusCode: status,
-        data: status === 200 ? { current: 'a'.repeat(64), previous: null } : '',
-        responseOptions: { headers: { etag: '"quoted"' } },
-      };
-    })
-    .persist();
-  assert.equal((await readPublicationPointer(reader)).current, 'a'.repeat(64));
-  assert.equal(requests, 2);
-  statuses = [404];
-  assert.equal(await readPublicationPointer(reader), null);
-  assert.equal(requests, 3);
-  statuses = [503, 503, 503];
-  await assert.rejects(readPublicationPointer(reader), { message: 'Private Blob read failed' });
-  assert.equal(requests, 6);
 });
 
 const failureFor = (fields, index = 0) => ({ ...JSON.parse(rejected).providers[index], ...fields });

@@ -73,12 +73,11 @@ Update GitHub Actions values in **Raus In Berlin — CI Prod**, environment `pro
 
 The [CI reader](../.github/actions/read-infisical/action.yml) uses GitHub OIDC: the runner exchanges a short-lived GitHub identity token for read-only access, with no stored Infisical client secret or fallback to GitHub values. Required credentials fail the job when unavailable. An absent, invalid, or unreadable retention switch is off; only lowercase `true` enables it. Telemetry uses both ingest values or neither, not a separate switch.
 
-Name CI values `PROVIDER_PURPOSE_KIND` (for example, `VERCEL_DEPLOY_TOKEN`) or `COMPONENT_PURPOSE_ENABLED` for on/off controls. Include the store or capability when it distinguishes two credentials from the same provider. These are the stored names; when a tool expects another name, map it on the consuming step rather than storing a second copy. For example, the Blob SDK still receives `BLOB_READ_WRITE_TOKEN`.
+Name CI values `PROVIDER_PURPOSE_KIND` (for example, `VERCEL_DEPLOY_TOKEN`) or `COMPONENT_PURPOSE_ENABLED` for on/off controls. Include the store or capability when it distinguishes two credentials from the same provider. These are the stored names; when a tool expects another name, map it on the consuming step rather than storing a second copy. The storage steps receive the four R2 values as one masked `PRIVATE_STORAGE_R2` JSON object.
 
 | CI Prod folder | Store this key | Previous GitHub key or default |
 | --- | --- | --- |
 | `/ci/storage` | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` | Required for private EU R2; no fallback |
-| `/ci/blob` | `VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN` | Temporary rollback and migration source only |
 | `/ci/vercel` | `VERCEL_DEPLOY_TOKEN` | `VERCEL_TOKEN` |
 | `/ci/dash0` | `DASH0_DATASET` | `DASH0_DATASET` |
 | `/ci/dash0/assets` | `DASH0_MANAGEMENT_API_TOKEN` | `DASH0_API_TOKEN` |
@@ -94,7 +93,7 @@ Do not recreate `PUBLICATION_MODE` or `DASH0_TELEMETRY_ENABLED`. Keep the Dash0 
 
 1. Create the folders above in CI Prod and enter the values there, not in GitHub, Amp chat, or source control. Omit retired repair keys and flags.
 2. Give the GitHub machine identity read-only Viewer access to CI Prod only. Use OIDC only, with GitHub's token issuer, the repository audience configured in the reader, and the immutable repository and `refs/heads/main` claims. Restrict `workflow_ref` to `web-main.yml`, `collector.yml`, `dash0-assets.yml`, and `storage-maintenance.yml` on `main`.
-3. Verify each consumer on `main` before removing its GitHub copy. Keep the old Blob token until the last Blob consumer is verified. Use the next automatic or separately authorized run rather than dispatching extra production operations.
+3. Verify each consumer on `main` before removing its GitHub copy. Use the next automatic or separately authorized run rather than dispatching extra production operations.
 
 PR jobs cannot use the production identity or deploy to Vercel. Browser validation still publishes its credential-free static preview artifact.
 

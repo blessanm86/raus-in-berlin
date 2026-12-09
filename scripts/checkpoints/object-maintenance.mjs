@@ -29,7 +29,6 @@ export async function runMaintenance(env = process.env) {
     (mode.startsWith('migration-') ? 512 : mode === 'evidence-export' ? 32 : 96) * 1024 ** 2,
   );
   // The pinned SDK performs one GET per call. Disable SDK control-API retries too.
-  process.env.VERCEL_BLOB_RETRIES = '0';
   const store = privateStorage();
   let result;
   try {
@@ -63,7 +62,7 @@ export async function runMaintenance(env = process.env) {
         expectedManifestSha256: env.STORAGE_MANIFEST_SHA256,
         paths: JSON.parse(env.STORAGE_EVIDENCE_PATHS ?? 'null'),
         budget,
-        validateMaster: (await import('./cli.mjs')).validateMaster,
+        validateMaster: (await import('./master.mjs')).validateMaster,
       });
     } else if (mode === 'gc-plan') {
       const latest = await readLatestObjects(store, { budget });

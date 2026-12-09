@@ -111,12 +111,12 @@ async function watchPublishedData(live, now) {
   try {
     const [{ privateStorage }, publication] = await Promise.all([
       import('../checkpoints/private-storage.mjs'),
-      import('../collection/blob-publication.mjs'),
+      import('../collection/snapshot-publication.mjs'),
     ]);
-    const store = publication.withBlobReadRetries(privateStorage({ readOnly: true }));
+    const store = privateStorage({ readOnly: true });
     const pointer = await publication.readPublicationPointer(store);
     if (!pointer) return 'unknown';
-    const { snapshot } = await publication.readBlobPublication(store, pointer);
+    const { snapshot } = await publication.readSnapshotPublication(store, pointer);
     const metadata = await store.head('public-programme/v1/latest.json');
     if (metadata?.etag !== pointer.etag.replace(/^W\//, '')) return 'unknown';
     return assessPublishedData(live, snapshot.generatedAt, metadata.uploadedAt.getTime(), now);
@@ -365,7 +365,7 @@ if (directlyInvoked && process.argv[2] === '--export-publication-gauge') {
     const data = await watchPublishedData(result.dataGeneratedAt, Date.now());
     report(
       'PRODUCTION DATA WATCH',
-      `Blob publication: ${data}.`,
+      `R2 publication: ${data}.`,
       data === 'unknown' ? 'warning' : undefined,
     );
     appendFileSync(GITHUB_OUTPUT, `data-status=${data}\n`);

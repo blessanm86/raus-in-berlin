@@ -12,6 +12,6 @@ Find your next night out on [rausinberlin.de](https://rausinberlin.de/). Every w
 
 **Tech stack:** TypeScript, Astro with React components, Storybook, Zod, Vitest, Nx and pnpm.
 
-**External services:** Vercel hosts the site and schedules the weekly collection. GitHub Actions runs collection and CI. Cloudflare R2 stores collector data; Vercel Blob remains for rollback. Dash0 monitors runs, Infisical manages secrets, and Linear tracks issues.
+**External services:** Vercel hosts the site and schedules the weekly collection. GitHub Actions runs collection and CI. Cloudflare R2 stores collector data. Dash0 monitors runs, Infisical manages secrets, and Linear tracks issues.
 
 **For contributors:** [Getting started](docs/getting-started.md) · [Development workflow](docs/development-workflow.md) · [Web app](apps/web/README.md) · [Collector CLI](apps/event-collector/src/collector/README.md) · [MIT license](LICENSE)

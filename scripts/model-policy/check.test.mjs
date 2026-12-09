@@ -282,7 +282,7 @@ test('PR validation has no production credentials and deployment only uses the t
     );
   assert.match(
     release,
-    /blob-publication\.mjs stage[\s\S]*verify-build\.mjs[\s\S]*upload-artifact/,
+    /snapshot-publication\.mjs stage[\s\S]*verify-build\.mjs[\s\S]*upload-artifact/,
   );
   assert.match(
     release,
@@ -293,7 +293,7 @@ test('PR validation has no production credentials and deployment only uses the t
     /required: VERCEL_DEPLOY_TOKEN\s+- name: Deploy validated static files\s+if: steps\.current\.outputs\.current == 'true'\s+[\s\S]*?env:\s+VERCEL_DEPLOY_TOKEN: \$\{\{ fromJSON\(steps\.vercel\.outputs\.values \|\| '\{\}'\)\.VERCEL_DEPLOY_TOKEN \}\}/,
   );
   assert.doesNotMatch(release, /VERCEL_DEPLOY_TOKEN/);
-  assert.doesNotMatch(job, /BLOB_READ_WRITE_TOKEN|PRIVATE_STORAGE_R2/);
+  assert.doesNotMatch(job, /PRIVATE_STORAGE_R2/);
   assert.match(
     select,
     /ref: \$\{\{ github\.event\.pull_request\.base\.sha \|\| github\.event\.before \|\| 'main' \}\}/,

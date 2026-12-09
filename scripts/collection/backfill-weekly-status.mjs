@@ -3,11 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { VenueHealthHistorySchema } from '../../apps/event-collector/dist/storage/venue-health.js';
 import { weeklyStatusRunLimit } from '../../packages/events/weekly-status.ts';
-import { parseCheckpointMaster } from '../checkpoints/cli.mjs';
+import { parseCheckpointMaster } from '../checkpoints/master.mjs';
 import { readLatestObjects, restoreObjectPaths, TransferBudget } from '../checkpoints/objects.mjs';
 import { privateR2Store } from '../checkpoints/r2.mjs';
 import { venueHealthPath } from '../checkpoints/store.mjs';
-import { readPublicationVersion } from './blob-publication.mjs';
+import { readPublicationVersion } from './snapshot-publication.mjs';
 import { berlinDate } from './object-paths.mjs';
 import { historicalWeeklyTrigger } from './weekly-collection.mjs';
 import {

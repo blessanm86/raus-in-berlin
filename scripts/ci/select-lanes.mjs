@@ -178,7 +178,7 @@ export function releaseLanes({ event, ref, decision, reuse, dataOnly }) {
       node: false,
       tooling: false,
       release: true,
-      reasons: ['data-only dispatch: build and verify the fresh Blob artifact without test lanes'],
+      reasons: ['data-only dispatch: build and verify the fresh R2 artifact without test lanes'],
     };
   const release = production && decision.browser;
   if (production && event === 'push' && reuse) {

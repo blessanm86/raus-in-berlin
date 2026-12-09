@@ -83,7 +83,7 @@ Collection, durable state, reviewed public data and deployment are separate step
    degradation is explicit and attempt time comes from that venue's coverage.
    An accepted healthy source's absence does not revive old records. Events that
    have ended are filtered; historical private data remains retained.
-5. Publish the guarded snapshot and provenance to Blob, then dispatch the trusted
+5. Publish the guarded snapshot and provenance to R2, then dispatch the trusted
    production web workflow on `main`. A failed input check or build keeps the
    prior Vercel deployment live.
 
@@ -91,12 +91,13 @@ Collection, durable state, reviewed public data and deployment are separate step
 
 Qualifying venue changes trigger [automatic targeted recollect](../../.github/workflows/collector-recollect.yml) (BLE-431). It collects and reconciles without publishing. A targeted recollect skips the checkpoint write only when the current checkpoint proves a same-day repeat of the accepted scope, facts and source evidence, with no retention or other durable state change. The existing run remains authoritative; only the attempted run appears in the workflow summary. Missing proof takes the normal write path. Full collections, baseline approvals and [authenticated transient retries](#publishing-an-accepted-transient-retry-ble-379) keep their existing write behavior. Use the next scheduled full run for guarded publication.
 
-Every production collection reads Blob; Hobby quota exhaustion can block access. Use automatic runs, not manual dispatches to check changes. [In-operation reuse](storage-retention.md#operation-local-manifest-reuse--ble-262) reduces duplicate immutable downloads; Actions no longer caches them between runs. If collection stops, read `Stop reason:` in the collect log first.
+Every production collection reads private R2; storage or transfer failures can block a run. Use automatic runs, not manual dispatches to check changes. [In-operation reuse](storage-retention.md#operation-local-manifest-reuse--ble-262) reduces duplicate immutable downloads; Actions no longer caches them between runs. If collection stops, read `Stop reason:` in the collect log first.
 
-## Blob publication and rollback (BLE-351, BLE-430)
+## R2 publication and rollback (BLE-351, BLE-430)
 
-Blob is the only production publication path. The existing `BLOB_READ_WRITE_TOKEN`
-never reaches Vercel or the visitor's browser.
+Private R2 is the only production publication store. GitHub Actions fetches the
+published files and builds them into the static site. R2 credentials never reach
+Vercel or the visitor's browser.
 
 An undeferred full collection checkpoints first, then publishes only if its
 candidate validates, has at least 70% as many events as the current publication
@@ -105,17 +106,17 @@ were accepted in that run. A failed guard opens or updates `publication-guard-fa
 without changing the publication. Ad hoc venue-only runs and baseline approvals
 only checkpoint; the authenticated automatic retry described below may publish.
 
-The current Blob pair is the guard baseline. On the first successful run, the
+The current R2 pair is the guard baseline. On the first successful run, the
 committed snapshot and provenance are seeded as the previous pair for rollback.
 New immutable pairs live under `public-programme/v1/<content-key>/`; only
 `public-programme/v1/latest.json` is mutable. The collector dispatches `web-main.yml`
 on `main` after the pointer update. The production web workflow stages and verifies
 one pointer-selected pair and reuses that exact pair for build and HTML verification.
-A missing pointer (including before the first successful Blob run), read error,
+A missing pointer (including before the first successful publication), read error,
 or invalid pair stops the new build and leaves the existing Vercel deployment live.
 PR previews and deterministic browser checks still use the committed snapshot.
 
-To roll back Blob data, run **Collect and publish public events** on `main` with
+To roll back public data, run **Collect and publish public events** on `main` with
 `mode=rollback-publication` and `expected_publication_key` set to the current key
 from the most recent collector `publicationKey` summary or rollback log. This
 validates the previous pair, swaps the two keys under the collector concurrency
@@ -123,15 +124,15 @@ lock and pointer ETag, then dispatches the normal trusted production web workflo
 A stale or repeated key is refused. If only dispatch failed, re-run the failed
 dispatch job rather than swapping again. Verify the resulting production workflow
 and the homepage's `data-generated-at`. For immediate recovery, Vercel can
-restore the previous deployment; that does not change the Blob pointer. Neither
+restore the previous deployment; that does not change the R2 pointer. Neither
 rollback changes the private master.
 
-Blob publication does not delete superseded immutable pairs; monitor
+R2 publication does not delete superseded immutable pairs; monitor
 storage and review a prefix-specific retention policy before cleanup.
 
 Operational authority is the private cloud latest checkpoint. The Mac's November
 11 primary master remains an intact dated backup, not a second active writer.
-See [private checkpoint operations](private-checkpoints.md) for seeding, hashes,
+See [private checkpoint operations](private-checkpoints.md) for hashes,
 limits, authentication, rotation and reviewed recovery. No raw master/report/body
 or credential is a GitHub artifact or website asset. Only the sanitized incident
 handoff is uploaded for seven days. Recovery receipts are in the authenticated
@@ -194,7 +195,7 @@ A venue-only dispatch updates just the one proven provider result, except for
 the automatic retry deployment-dispatch failure below. When no deploy was
 successfully dispatched, the incident job also checks whether the live site's
 `generatedAt` is older than five days. After a successful dispatch, the scheduled
-production watch compares the public homepage to the Blob pointer instead.
+production watch compares the public homepage to the R2 pointer instead.
 
 ### Exact baseline approval (BLE-362, BLE-372)
 
@@ -284,7 +285,7 @@ evidence, the check cannot report a miss.
 
 An authenticated first-attempt bot retry can publish only after its exact
 scoped provider is accepted and its checkpoint is durable. It exports the full
-programme and checks the same Blob guards. For the provider threshold, it uses
+programme and checks the same publication guards. For the provider threshold, it uses
 each provider's most recent checkpointed result. Unrelated providers keep their
 facts and attempt/confirmation times. Provider recovery closes that incident
 even if deployment dispatch fails; a proven failed retry dispatch opens or
@@ -314,10 +315,13 @@ of execution. Check its actual run result.
 
 ## Credentials and free-plan operation
 
-The collection operator reads `VERCEL_BLOB_CHECKPOINTS_READ_WRITE_TOKEN` from
-[Infisical CI Prod](../getting-started.md#infisical-for-github-actions) using GitHub OIDC
-and passes it to the Blob SDK as `BLOB_READ_WRITE_TOKEN`. The separate deployment-dispatch
-job has `actions: write` but receives no Blob or Vercel credential.
+The collection operator reads `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
+`R2_SECRET_ACCESS_KEY` and `R2_BUCKET` from `/ci/storage` in
+[Infisical CI Prod](../getting-started.md#infisical-for-github-actions) using GitHub OIDC.
+The storage step receives the masked `PRIVATE_STORAGE_R2` JSON object and selects
+`PRIVATE_STORAGE_BACKEND=r2`. Staging and release watch use a read-only store adapter.
+The separate deployment-dispatch job has `actions: write` but receives no storage
+or Vercel credential.
 `VERCEL_DEPLOY_TOKEN` is fetched only in the separate static deployment job.
 No personal GitHub token is copied to CI. Default permissions remain read-only.
 
@@ -343,7 +347,7 @@ advancing unrelated venue timestamps. Web build caching remains disabled.
 
 Provenance binds exact source commit, private checkpoint manifest hash, master
 revision/hash, full report hash, prior publication hash and candidate JSON hash.
-No private reports or bodies are published. Use the [Blob pointer rollback](#blob-publication-and-rollback-ble-351-ble-430)
+No private reports or bodies are published. Use the [R2 pointer rollback](#r2-publication-and-rollback-ble-351-ble-430)
 for the previous programme or the Vercel dashboard for an emergency code
 deployment rollback. Neither is a private-master rollback. A cloud recovery requires separate reviewed
 revision/ledger comparison; never delete later checkpoints or reset spend exposure.
@@ -362,7 +366,7 @@ older reader work. See [the health retention contract](storage-retention.md#venu
 Actions can extend the triage chain for parser/layout incidents: frozen captured replay suite → separately
 approved bounded LLM candidate → isolated train/heldout/regression verification →
 repair PR/review/required checks → explicit registry migration when adapter identity
-changes → bounded single-venue retry → guarded Blob publication when eligible. See
+changes → bounded single-venue retry → guarded R2 publication when eligible. See
 [investigation/repair](investigation-repair.md). Source text remains untrusted.
 
 This workflow does none of that repair automatically. Local venue development uses the
@@ -377,7 +381,7 @@ registry state. There is no endless repair/retry loop.
 Dispatch `collector.yml` on main with `mode=identity-review` and an empty venue.
 This opt-in, read-only operation restores the same strictly validated private
 checkpoint into a fresh runner directory. It does not call collectors, models,
-checkpoint save or Blob publication. The Blob credential remains
+checkpoint save or R2 publication. The R2 credentials stay
 confined to the existing operator step. No private master, detailed report,
 response body, title, URL or source key is uploaded.
 

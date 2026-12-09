@@ -279,7 +279,7 @@ jobs:
         env:
           PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
           EXPECTED_PUBLICATION_KEY: ${{ inputs.expected_publication_key }}
-        run: node scripts/collection/blob-publication.mjs rollback "$EXPECTED_PUBLICATION_KEY"
+        run: node scripts/collection/snapshot-publication.mjs rollback "$EXPECTED_PUBLICATION_KEY"
 
   backfill-weekly-status:
     if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && github.run_attempt == '1' && inputs.mode == 'backfill-weekly-status' && inputs.venue == '' && !inputs.vercel_weekly && inputs.transient_retry_for == '' && inputs.baseline_fingerprint == '' && inputs.baseline_note == '' && !inputs.defer_publication && inputs.expected_publication_key == ''

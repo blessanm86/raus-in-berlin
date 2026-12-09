@@ -218,7 +218,7 @@ test('publication export sends only the bounded gauge and a failure cannot alter
   const output = join(cwd, 'output');
   const original = `status=stale\nsha=${target}\ndata-status=mismatch\ngenerated-at-ms=1796387404123\n`;
   writeFileSync(output, original);
-  // This runs the workflow's real CLI path, without a Git checkout or Blob access.
+  // This runs the workflow's real CLI path, without a Git checkout or R2 access.
   const stub = 'globalThis.fetch = async () => { throw Error("private-backend-error"); };';
   const proc = spawnSync(
     process.execPath,
@@ -373,7 +373,7 @@ test('the existing schedule runs one trusted, non-deploy watch with the only iss
     exporter,
     /continue-on-error: true\n[\s\S]*run: node scripts\/ci\/public-release\.mjs --export-publication-gauge/,
   );
-  assert.doesNotMatch(exporter, /BLOB_READ_WRITE_TOKEN|PRIVATE_STORAGE_R2|RELEASE_WATCH_/);
+  assert.doesNotMatch(exporter, /PRIVATE_STORAGE_R2|RELEASE_WATCH_/);
   assert.equal([...(wrapper + workflow).matchAll(/issues: write/g)].length, 1);
   assert.match(
     annotate,

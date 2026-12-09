@@ -98,11 +98,11 @@ class BoundedCaptureTests(unittest.TestCase):
                 self.assertTrue(result['processGroupLeaderExited'])
                 self.assertFalse(result['complete'])
 
-    def test_clean_environment_does_not_forward_api_blob_or_connector_credentials(self):
+    def test_clean_environment_does_not_forward_api_storage_or_connector_credentials(self):
         with patch.dict(os.environ, {'OPENAI_API_KEY': 'synthetic', 'OPENROUTER_API_KEY': 'synthetic',
-                                     'BLOB_READ_WRITE_TOKEN': 'synthetic', 'GITHUB_TOKEN': 'synthetic'}):
+                                     'PRIVATE_STORAGE_R2': 'synthetic', 'GITHUB_TOKEN': 'synthetic'}):
             env = e.clean_environment()
-            for key in ['OPENAI_API_KEY', 'OPENROUTER_API_KEY', 'BLOB_READ_WRITE_TOKEN', 'GITHUB_TOKEN']:
+            for key in ['OPENAI_API_KEY', 'OPENROUTER_API_KEY', 'PRIVATE_STORAGE_R2', 'GITHUB_TOKEN']:
                 self.assertNotIn(key, env)
 
 

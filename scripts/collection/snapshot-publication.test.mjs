@@ -1,22 +1,20 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { PrivateBlobCompareAndSwapConflict, privateBlobStore } from '../checkpoints/vercel.mjs';
-import { blobObjectCache } from '../checkpoints/object-cache.mjs';
+import { immutableObjectCache } from '../checkpoints/object-cache.mjs';
 import { backfillWeeklyRows } from './backfill-weekly-status.mjs';
 import {
   guardPublication,
   PublicationGuardFailed,
-  publishBlob,
+  publishSnapshot,
   readPublicationPointer,
-  rollbackBlobPublication,
-  stageBlobPublication,
+  rollbackSnapshotPublication,
+  stageSnapshotPublication,
   stageR2Release,
-} from './blob-publication.mjs';
+} from './snapshot-publication.mjs';
 import { weeklyStatusKey } from './weekly-status.mjs';
 
 const fixture = JSON.parse(
@@ -89,7 +87,7 @@ test('R2 release staging and the web loader preserve the programme when status i
   const invalidDir = join(root, 'invalid');
   const baseline = version(fixture, 'baseline');
   const next = version({ ...fixture, generatedAt: '2026-11-11T07:17:00.000Z' }, 'next');
-  await publishBlob(store, null, next.bytes, next.provenanceBytes, baseline);
+  await publishSnapshot(store, null, next.bytes, next.provenanceBytes, baseline);
   const status = { schemaVersion: 1, runs: [] };
   store.objects.set(weeklyStatusKey, { bytes: Buffer.from(JSON.stringify(status)) });
   const env = process.env.PUBLIC_SNAPSHOT_DIR;
@@ -129,7 +127,7 @@ test('weekly backfill uses the historical immutable pair instead of the current 
   const reportId = 'run:weekly';
   const historical = version({ ...fixture, generatedAt: '2026-11-11T07:17:00.000Z' }, reportId);
   const baseline = version(fixture, 'baseline');
-  const key = await publishBlob(
+  const key = await publishSnapshot(
     store,
     null,
     historical.bytes,
@@ -137,7 +135,12 @@ test('weekly backfill uses the historical immutable pair instead of the current 
     baseline,
   );
   const newer = version(fixture, 'run:manual');
-  await publishBlob(store, await readPublicationPointer(store), newer.bytes, newer.provenanceBytes);
+  await publishSnapshot(
+    store,
+    await readPublicationPointer(store),
+    newer.bytes,
+    newer.provenanceBytes,
+  );
   const { rows } = await backfillWeeklyRows({
     store,
     master: { runs: [] },
@@ -193,101 +196,15 @@ test('weekly backfill uses the historical immutable pair instead of the current 
   );
 });
 
-test('private Blob CAS accepts a current weak read ETag, not a stale one', async (t) => {
-  // Intercept the pinned Blob SDK's own HTTP transport; no credentials or live requests.
-  const { MockAgent, getGlobalDispatcher, setGlobalDispatcher } = createRequire(
-    import.meta.resolve('@vercel/blob'),
-  )('undici');
-  const agent = new MockAgent();
-  const original = getGlobalDispatcher();
-  agent.disableNetConnect();
-  setGlobalDispatcher(agent);
-  t.after(async () => {
-    setGlobalDispatcher(original);
-    await agent.close();
-  });
-  const blobs = new Map();
-  const store = privateBlobStore(['vercel', 'blob', 'rw', 'offline', 'unused'].join('_'));
-  const delivery = 'https://offline.private.blob.vercel-storage.com';
-  const api = 'https://vercel.com';
-  agent
-    .get(delivery)
-    .intercept({ method: 'GET', path: /\?cache=0$/ })
-    .reply(({ path }) => {
-      const object = blobs.get(new URL(path, delivery).pathname.slice(1));
-      if (!object) return { statusCode: 404, data: '' };
-      return {
-        statusCode: 200,
-        data: object.bytes.toString(),
-        responseOptions: { headers: { etag: `W/${object.etag}` } },
-      };
-    })
-    .persist();
-  agent
-    .get(api)
-    .intercept({ method: 'PUT', path: /^\/api\/blob\/\?/ })
-    .reply(({ path, body, headers }) => {
-      const key = new URL(path, api).searchParams.get('pathname');
-      const previous = blobs.get(key);
-      if (
-        headers['x-allow-overwrite'] !== (previous ? '1' : '0') ||
-        headers['x-if-match'] !== previous?.etag
-      )
-        return { statusCode: 412, data: { error: { code: 'precondition_failed' } } };
-      const bytes = Buffer.from(body);
-      const etag = `"${sha256(bytes)}"`;
-      blobs.set(key, { bytes, etag });
-      return { statusCode: 200, data: { etag } };
-    })
-    .persist();
-
-  await t.test('reads authoritative size metadata and maps an absent object to null', async () => {
-    const key = 'collector/v2/objects/offline.gz';
-    const metadataPath = `/api/blob?${new URLSearchParams({ url: key })}`;
-    const mock = agent.get(api);
-    const uploadedAt = '2026-12-07T04:00:00.000Z';
-    mock
-      .intercept({ method: 'GET', path: metadataPath })
-      .reply(200, { size: 381, etag: '"storage-revision"', uploadedAt });
-    mock
-      .intercept({ method: 'GET', path: metadataPath })
-      .reply(404, { error: { code: 'not_found' } });
-    assert.deepEqual(await store.head(key), {
-      size: 381,
-      etag: '"storage-revision"',
-      uploadedAt: new Date(uploadedAt),
-    });
-    assert.equal(await store.head(key), null);
-  });
-
-  await t.test('replaces the live publication pointer but refuses a stale publisher', async () => {
-    const baseline = version(fixture, 'baseline');
-    const first = version(fixture, 'first');
-    const current = await publishBlob(store, null, first.bytes, first.provenanceBytes, baseline);
-    const pointer = await readPublicationPointer(store);
-    const next = version(fixture, 'next');
-    const updated = await publishBlob(store, pointer, next.bytes, next.provenanceBytes, baseline);
-    const after = await readPublicationPointer(store);
-    assert.equal(after.current, updated);
-    assert.equal(after.previous, current);
-    const stale = version(fixture, 'stale');
-    await assert.rejects(
-      publishBlob(store, pointer, stale.bytes, stale.provenanceBytes, baseline),
-      PrivateBlobCompareAndSwapConflict,
-    );
-    assert.deepEqual(await readPublicationPointer(store), after);
-  });
-});
-
 test('build stages the pointer-selected pair; invalid or unreachable data do not fall back', async (t) => {
   const store = storeFixture();
   const baseline = version(fixture, 'baseline');
   const next = version({ ...fixture, generatedAt: '2026-11-11T07:17:00.000Z' }, 'next');
-  const current = await publishBlob(store, null, next.bytes, next.provenanceBytes, baseline);
-  const root = await mkdtemp(join(tmpdir(), 'blob-publication-'));
+  const current = await publishSnapshot(store, null, next.bytes, next.provenanceBytes, baseline);
+  const root = await mkdtemp(join(tmpdir(), 'snapshot-publication-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const output = join(root, 'good');
-  await stageBlobPublication(store, output);
+  await stageSnapshotPublication(store, output);
   assert.deepEqual(await readFile(join(output, 'events.public.json')), next.bytes);
   assert.deepEqual(
     await readFile(join(output, 'events.public.provenance.json')),
@@ -299,25 +216,25 @@ test('build stages the pointer-selected pair; invalid or unreachable data do not
   store.objects.set(snapshotKey, {
     bytes: Buffer.from(JSON.stringify({ ...fixture, events: null })),
   });
-  await assert.rejects(stageBlobPublication(store, outputInvalid), { name: 'ZodError' });
+  await assert.rejects(stageSnapshotPublication(store, outputInvalid), { name: 'ZodError' });
   await assert.rejects(stat(outputInvalid), { code: 'ENOENT' });
   const outputUnreachable = join(root, 'unreachable');
   await assert.rejects(
-    stageBlobPublication(
+    stageSnapshotPublication(
       {
         get(key) {
-          if (key !== pointerKey) throw Error('Blob unreachable');
+          if (key !== pointerKey) throw Error('R2 unreachable');
           return store.get(key);
         },
       },
       outputUnreachable,
     ),
-    /Blob unreachable/,
+    /R2 unreachable/,
   );
   await assert.rejects(stat(outputUnreachable), { code: 'ENOENT' });
   await assert.rejects(
-    stageBlobPublication(storeFixture(), join(root, 'missing')),
-    /Missing Blob publication pointer/,
+    stageSnapshotPublication(storeFixture(), join(root, 'missing')),
+    /Missing R2 publication pointer/,
   );
 });
 
@@ -325,13 +242,13 @@ test('warm staging still honors a fresh pointer and refuses a missing remote pai
   const store = storeFixture();
   const baseline = version(fixture, 'baseline');
   const next = version(fixture, 'next');
-  const current = await publishBlob(store, null, next.bytes, next.provenanceBytes, baseline);
+  const current = await publishSnapshot(store, null, next.bytes, next.provenanceBytes, baseline);
   const root = await mkdtemp(join(tmpdir(), 'publication-cache-'));
   t.after(() => rm(root, { recursive: true, force: true }));
-  store.objectCache = blobObjectCache(join(root, 'cache'), 'synthetic cache credential');
-  await stageBlobPublication(store, join(root, 'cold'));
+  store.objectCache = immutableObjectCache(join(root, 'cache'), 'synthetic cache credential');
+  await stageSnapshotPublication(store, join(root, 'cold'));
   store.reads.length = 0;
-  await stageBlobPublication(store, join(root, 'warm'));
+  await stageSnapshotPublication(store, join(root, 'warm'));
   assert.deepEqual(store.reads, [pointerKey]);
   assert.deepEqual(
     await readFile(join(root, 'warm/events.public.provenance.json')),
@@ -340,14 +257,14 @@ test('warm staging still honors a fresh pointer and refuses a missing remote pai
   const key = `public-programme/v1/${current}/events.public.provenance.json`;
   store.objects.delete(key);
   await assert.rejects(
-    stageBlobPublication(store, join(root, 'incomplete')),
-    /Incomplete Blob publication/,
+    stageSnapshotPublication(store, join(root, 'incomplete')),
+    /Incomplete R2 publication/,
   );
   assert.equal(
-    await rollbackBlobPublication(store, current),
+    await rollbackSnapshotPublication(store, current),
     (await readPublicationPointer(store)).current,
   );
-  await stageBlobPublication(store, join(root, 'rolled-back'));
+  await stageSnapshotPublication(store, join(root, 'rolled-back'));
   assert.deepEqual(
     await readFile(join(root, 'rolled-back/events.public.provenance.json')),
     baseline.provenanceBytes,
@@ -359,13 +276,13 @@ test('rollback swaps current and previous, preserves immutable bytes and refuses
   // Identical snapshot bytes but different provenance still have distinct keys.
   const baseline = version(fixture, 'baseline');
   const next = version(fixture, 'next');
-  const current = await publishBlob(store, null, next.bytes, next.provenanceBytes, baseline);
+  const current = await publishSnapshot(store, null, next.bytes, next.provenanceBytes, baseline);
   const before = await readPublicationPointer(store);
   assert.equal(before.current, current);
   assert.notEqual(before.previous, current);
   const immutable = [...store.objects].filter(([key]) => key !== pointerKey);
   assert.equal(immutable.length, 4);
-  assert.equal(await rollbackBlobPublication(store, current), before.previous);
+  assert.equal(await rollbackSnapshotPublication(store, current), before.previous);
   const after = await readPublicationPointer(store);
   assert.equal(after.current, before.previous);
   assert.equal(after.previous, current);
@@ -374,8 +291,8 @@ test('rollback swaps current and previous, preserves immutable bytes and refuses
     immutable,
   );
   await assert.rejects(
-    rollbackBlobPublication(store, current),
-    /Current Blob publication has changed/,
+    rollbackSnapshotPublication(store, current),
+    /Current R2 publication has changed/,
   );
   assert.deepEqual(await readPublicationPointer(store), after);
 });

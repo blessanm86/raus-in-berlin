@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { CheckpointUnknownMetadata, sha256, limits } from './store.mjs';
-import { blobObjectCache } from './object-cache.mjs';
+import { immutableObjectCache } from './object-cache.mjs';
 import {
   applyObjectGarbageCollection,
   collectObjectGarbage,
@@ -140,7 +140,7 @@ test('checkpoint runs reuse encrypted bodies, but still read the pointer and che
   const credential = 'synthetic test credential';
   async function restore(label, cacheToken = credential) {
     store.reads.length = store.heads.length = 0;
-    store.objectCache = blobObjectCache(dir, cacheToken);
+    store.objectCache = immutableObjectCache(dir, cacheToken);
     const meter = budget();
     const latest = await readLatestObjects(store, { budget: meter });
     const destination = join(parent, label);

@@ -16,7 +16,7 @@ import {
   prepareObjectUploads,
 } from './objects.mjs';
 import { retainOperationalState } from '../collection/retention-state.mjs';
-import { validateMaster } from './cli.mjs';
+import { validateMaster } from './master.mjs';
 const json = (value) => Buffer.from(JSON.stringify(value) + '\n');
 const hash = (value) => sha256(json(value));
 const hex = (value) => /^[a-f0-9]{64}$/.test(value ?? '');
