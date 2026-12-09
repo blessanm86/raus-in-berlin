@@ -15,9 +15,21 @@
   display: flex;
   flex: 1;
   align-items: center;
-  /* The result count lives in the summary below; the phone trigger sits right. */
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 12px;
+}
+/* The one visible count; the summary below keeps only its screen reader status. */
+.fp-bar-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fp-live-controls:has(.fp-live-bar) .fp-result > [role='status'] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .fp-bar-row > .fp-controls {
   flex: 1;

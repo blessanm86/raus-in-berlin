@@ -251,6 +251,9 @@ export function LiveProgrammeFilters({
     >
       <div className="fp-bar-row">
         {toolbar}
+        <span className="fp-bar-count">
+          {total} {total === 1 ? 'event' : 'events'}
+        </span>
         {!toolbar && (
           <MobileFilterPanel
             {...controls}
