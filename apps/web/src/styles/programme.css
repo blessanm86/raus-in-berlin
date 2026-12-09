@@ -450,6 +450,19 @@
   color: inherit;
   text-underline-offset: 0.2em;
 }
+/* Source link: a quiet mark beside the tagline with a 44px tap target. */
+.wg-footer .wg-source {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 -11px -11px 0;
+  color: var(--color-text-secondary);
+  border-radius: 3px;
+}
+.wg-footer .wg-source:hover {
+  color: var(--color-text-primary);
+}
 .wg-nojs {
   font: var(--type-body-small);
   letter-spacing: var(--type-body-small-tracking);
@@ -557,7 +570,7 @@ html:has([data-progressive-shell], [data-nojs-programme]) {
     align-self: center;
   }
   .wg-footer {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
     gap: 22px;
   }
 }
