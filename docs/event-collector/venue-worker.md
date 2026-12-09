@@ -2,8 +2,6 @@
 
 For new work, follow the [model policy](model-policy.md): Amp authors collectors and repairs. The operator below documents historical worker receipts and offline tools, not authority for new paid development. The transition supplies row facts and discovery/termination evidence; the host supplies occurrence identity, provenance, hashes, history and typed Berlin times. Historical `state-machine-v1` artifacts do not qualify for installation. Editing a worker artifact invalidates its receipt.
 
-Generated rows may emit source-backed plain-text `description` and `availability` (`available`, `sold_out`, or `unknown`). Omit them when there is no evidence; the host defaults to `null` and `unknown`. For a legacy port, a nonblank `occurrenceKey` overrides `nativeId` and `occurrenceUrl` for identity, verbatim and scoped to the source. A malformed explicit key rejects the row rather than silently changing identity. Match the prior catalog's key so reconciliation retains its observation ID. For unseen keys the host still generates the observation ID.
-
 ## Boundaries and evidence
 
 Apply the [model policy](model-policy.md) and `WorkerRequestSchema` for route, public seeds/hosts, prices and bounds (maxima: 16 attempts, 128 physical requests, 8 MiB received, 2 MiB per response, five minutes). Use the qualified Mac Docker runtime for paid venue repair and unreviewed compile/replay, never direct execution in an orb. Live dispatch requires pinned compiler/OS preflight, a one-use claim and settled `venue-development` accounting. Keep the exact model/source/billing receipts, prompts and full replay in ignored content-addressed storage. Never reuse claims or change financial serialization.
