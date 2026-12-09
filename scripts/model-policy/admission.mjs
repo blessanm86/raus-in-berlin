@@ -19,6 +19,9 @@ import {
 const collector = 'apps/event-collector/';
 const legacy = `${collector}src/venues/`;
 const legacyPredecessors = 'scripts/checkpoints/legacy-predecessors/';
+// Keep these in sync with venue-contract.ts, which enforces the structural bounds.
+const generatedRequestCap = 128;
+const legacyRequestCap = 1000;
 const templatePath = `${collector}src/maintenance/generated-adapter-template.json`;
 const hostedPinsPath = `${collector}src/maintenance/hosted-transition-pins.json`;
 const hostedTransitionPath = `${collector}src/maintenance/hosted-transition.ts`;
@@ -118,6 +121,22 @@ function coordinator(entry) {
 
 function withoutInstallationVersion({ version, registryVersion, ...bundle }) {
   return bundle;
+}
+
+function registeredRequestBudgets(registry) {
+  assert(Array.isArray(registry?.sources), 'Missing registered sources');
+  const budgets = new Map();
+  for (const { id, maxRequests } of registry.sources) {
+    assert(
+      typeof id === 'string' &&
+        !budgets.has(id) &&
+        Number.isSafeInteger(maxRequests) &&
+        maxRequests > 0,
+      'Invalid registered source request budget',
+    );
+    budgets.set(id, maxRequests);
+  }
+  return budgets;
 }
 
 function replayEvidencePath(path, affected, owners) {
@@ -352,6 +371,7 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
     hostedTransitionChange ||
     [
       'maintenance/transition-declarations.ts',
+      'maintenance/venue-contract.ts',
       'maintenance/venue-engine.ts',
       'maintenance/venue-row.ts',
       'sources/coverage-gate.ts',
@@ -695,6 +715,7 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
     );
     for (const path of generatedChanges) if (isCatalogShard(path)) generatedChanges.delete(path);
   }
+  let retiringLegacy;
   if (retirement) {
     const dir = retirement.retiresLegacy;
     const legacyDir = `${legacy}${dir}`;
@@ -757,6 +778,7 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
         record.registry.providers[0]?.id === row.providerId,
       'Legacy predecessor must match the retirement promotion and provider',
     );
+    retiringLegacy = { record, definition };
     const allowed = new Set([
       ...retiredFiles,
       ...(await retirementWiring(dir, readBefore, readAfter)),
@@ -958,6 +980,49 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
       'Generated bundle or parser differs from reviewed receipt',
     );
     assert(bundle.format === 'row-facts-v2', 'New generated installation requires row facts');
+    const budgets = registeredRequestBudgets(bundle.registry);
+    const totalRequests = [...budgets.values()].reduce((total, n) => total + n, 0);
+    if (totalRequests > generatedRequestCap) {
+      assert(totalRequests <= legacyRequestCap, 'Generated request budget exceeds legacy hard cap');
+      let predecessor;
+      if (retiringLegacy) {
+        const { record, definition } = retiringLegacy;
+        predecessor = registeredRequestBudgets(record.registry);
+        // The proposed record alone cannot attest to the budget of the deleted adapter.
+        const registered = [...definition.matchAll(/\bmaxRequests:\s*([1-9]\d*)\s*(?=[,}])/g)].map(
+          ([, value]) => Number(value),
+        );
+        assert.deepEqual(
+          [...predecessor.values()].sort(),
+          registered.sort(),
+          'Legacy predecessor request budgets differ from the trusted definition',
+        );
+      } else {
+        const cutover = accepted.find((entry) => entry.retiresLegacy === row.slug)?.packages?.[0];
+        if (
+          cutover &&
+          priorRows.some(
+            (prior) =>
+              prior.slug === row.slug &&
+              prior.providerId === row.providerId &&
+              prior.promotionHash === cutover.promotionHash,
+          )
+        ) {
+          const record = JSON.parse(await readBefore(`${legacyPredecessors}${row.slug}.json`));
+          assert.equal(
+            record.promotionHash,
+            cutover.promotionHash,
+            'Legacy predecessor promotion differs',
+          );
+          predecessor = registeredRequestBudgets(record.registry);
+        }
+      }
+      assert(
+        predecessor?.size === budgets.size &&
+          [...budgets].every(([id, maxRequests]) => predecessor.get(id) === maxRequests),
+        'Generated request budget above 128 must match the reviewed legacy predecessor',
+      );
+    }
     if (pkg.origin === 'agent' && engineRequalification) {
       const prior = JSON.parse(
         await readBefore(

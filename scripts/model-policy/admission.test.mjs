@@ -281,6 +281,7 @@ function generatedInstallation(
   runtimeCoreHash = h('core'),
   format = 'row-facts-v2',
   slug = 'synthetic',
+  maxRequests = 128,
 ) {
   const code = 'export function transition() { return {}; }\n';
   const providerId = `provider:${slug}`,
@@ -299,7 +300,7 @@ function generatedInstallation(
     parser: { code },
     registry: {
       providers: [{ id: providerId, coverageContractVersion: version }],
-      sources: [{ id: `source:${slug}`, adapterVersion: version }],
+      sources: [{ id: `source:${slug}`, adapterVersion: version, maxRequests }],
     },
   });
   const bundleHash = h(bundle);
@@ -347,8 +348,14 @@ function generatedInstallation(
   return { head, code, bundle, receipt, pkg, prefix, replay, catalog };
 }
 
-function agentGenerated() {
-  const { head, pkg, prefix, replay } = generatedInstallation();
+function agentGenerated(maxRequests) {
+  const { head, pkg, prefix, replay } = generatedInstallation(
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    maxRequests,
+  );
   delete head[prefix + 'worker-receipt.json'];
   const { workerReportHash, ...agentPackage } = pkg;
   head[policyPath] = policy({ origin: 'agent', packages: [agentPackage] });
@@ -436,8 +443,8 @@ test('agent generated creation requires a replay but no model receipt; worker or
   await assert.rejects(compare(head), /Missing committed CI replay/);
 });
 
-function legacyRetirement({ addition = false } = {}) {
-  const { head, pkg, replay } = agentGenerated();
+function legacyRetirement({ addition = false, maxRequests = 128, legacyMaxRequests = 128 } = {}) {
+  const { head, pkg, replay } = agentGenerated(maxRequests);
   const policyShard = 'scripts/model-policy/venues/synthetic.json';
   const catalogShard = `${generated}/synthetic/catalog.json`;
   const fixture = `${collector}/tests/fixtures/synthetic/legacy-parity.json`;
@@ -463,7 +470,7 @@ function legacyRetirement({ addition = false } = {}) {
   const readme = `${legacy}/synthetic/README.md`;
   const initial = {
     ...base,
-    [definition]: "const providers = [{ id: 'provider:synthetic' }];\n",
+    [definition]: `const providers = [{ id: 'provider:synthetic' }];\nconst sources = [{ maxRequests: ${legacyMaxRequests} }];\n`,
     [adapter('synthetic')]: 'legacy adapter',
     [readme]: 'legacy documentation',
     [two]: addition
@@ -497,7 +504,10 @@ function legacyRetirement({ addition = false } = {}) {
     [fixture]: parity,
     [predecessor]: JSON.stringify({
       promotionHash: agentPackage.promotionHash,
-      registry: { providers: [{ id: 'provider:synthetic' }] },
+      registry: {
+        providers: [{ id: 'provider:synthetic' }],
+        sources: [{ id: 'source:synthetic', maxRequests: legacyMaxRequests }],
+      },
     }),
   };
   delete initial[policyPath];
@@ -606,6 +616,45 @@ test('legacy retirement scopes a first active install to one complete directory 
   );
   await assert.rejects(compare(without(fixture), initial), /same-PR legacy parity fixture/);
   await assert.rejects(compare(without(replay), initial), /same-PR installed retirement replay/);
+});
+
+test('only a promotion-bound legacy budget can exceed 128, up to 1000', async () => {
+  await assert.rejects(
+    compare(agentGenerated(129).head),
+    /must match the reviewed legacy predecessor/,
+  );
+  for (const maxRequests of [200, 1000]) {
+    const { candidate, initial } = legacyRetirement({
+      maxRequests,
+      legacyMaxRequests: maxRequests,
+    });
+    assert.equal(await compare(candidate, initial), 'reviewed-generated-transition');
+  }
+  for (const maxRequests of [199, 201]) {
+    const { candidate, initial } = legacyRetirement({ maxRequests, legacyMaxRequests: 200 });
+    await assert.rejects(compare(candidate, initial), /must match the reviewed legacy predecessor/);
+  }
+  const { candidate, initial, predecessor } = legacyRetirement({
+    maxRequests: 201,
+    legacyMaxRequests: 200,
+  });
+  const record = JSON.parse(candidate[predecessor]);
+  record.registry.sources[0].maxRequests = 201;
+  await assert.rejects(
+    compare({ ...candidate, [predecessor]: JSON.stringify(record) }, initial),
+    /differ from the trusted definition/,
+  );
+  const overCap = legacyRetirement({ maxRequests: 1001, legacyMaxRequests: 1001 });
+  await assert.rejects(compare(overCap.candidate, overCap.initial), /exceeds legacy hard cap/);
+});
+
+test('a generated bundle contract change requires active install requalification', async () => {
+  const { head } = agentGenerated();
+  const contract = `${collector}/src/maintenance/venue-contract.ts`;
+  await assert.rejects(
+    compare({ ...head, [contract]: 'changed contract' }, head),
+    /requires a reviewed active replacement for: provider:synthetic/,
+  );
 });
 
 test('one PR adds and activates an exact generated bundle; rollback disables without rewriting it', async () => {
