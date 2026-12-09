@@ -234,6 +234,48 @@ async function checkHostedPins(readAfter, readBefore, hasPriorPins) {
   );
 }
 
+async function retirementWiring(dir, readBefore, readAfter) {
+  const paths = [];
+  const removed = { definition: 0, adapter: 0 };
+  for (const milestone of ['two', 'three']) {
+    const path = `${legacy}milestone-${milestone}-candidate.ts`;
+    const prior = await readBefore(path);
+    let expected = prior;
+    for (const kind of ['definition', 'adapter']) {
+      const imports = [
+        ...prior.matchAll(
+          new RegExp(`^import \\{([\\w$]+)\\} from '\\./${dir}/${kind}\\.js';\\n`, 'gm'),
+        ),
+      ];
+      if (!imports.length) continue;
+      assert.equal(imports.length, 1, `Ambiguous legacy retirement import: ${path}`);
+      const [[statement, symbol]] = imports;
+      // These trusted candidate modules wire imports into compact lists or the base adapter map.
+      const lists =
+        kind === 'definition'
+          ? /^(export const milestone\w+(?:Base|Addition)Registry=combine\(\[)(.*)(\]\);)$/gm
+          : /^(const baseAdapters=\{|export const milestoneThreeAdditionAdapters=Object\.fromEntries\(\[)(.*)(\};|\]\.map\(a=>\[a\.definition\.id,a\]\)\);)$/gm;
+      let matches = 0;
+      expected = expected.replace(statement, '').replace(lists, (_, start, list, end) => {
+        const member =
+          start === 'const baseAdapters={' ? `[${symbol}.definition.id]:${symbol}` : symbol;
+        const items = list.split(',');
+        const keep = items.filter((item) => item !== member);
+        matches += items.length - keep.length;
+        return start + keep.join(',') + end;
+      });
+      assert.equal(matches, 1, `Missing or ambiguous legacy retirement member: ${path}`);
+      removed[kind]++;
+    }
+    if (expected !== prior) {
+      assert.equal(await readAfter(path), expected, `Unexpected legacy retirement wiring: ${path}`);
+      paths.push(path);
+    }
+  }
+  assert.deepEqual(removed, { definition: 1, adapter: 1 }, 'Missing legacy retirement wiring');
+  return paths;
+}
+
 /** Operates only on Git data with rules supplied by the accepted base. */
 export async function assessVenueTree(tree, baseTree, readBlob, replayTests = new Set()) {
   const before = files(baseTree),
@@ -446,6 +488,17 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
     ),
   ].filter((name) => slug.test(name));
 
+  const retirement = added.find((entry) => entry?.retiresLegacy !== undefined);
+  if (retirement)
+    assert(
+      added.length === 1 &&
+        typeof retirement.retiresLegacy === 'string' &&
+        slug.test(retirement.retiresLegacy) &&
+        retirement.providerDirectories === undefined &&
+        Array.isArray(retirement.packages) &&
+        retirement.packages.length === 1,
+      'Legacy retirement requires one directory and one generated installation',
+    );
   const packages = new Map();
   for (const entry of added) {
     assert(
@@ -599,7 +652,8 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
       });
     }
   }
-  assert.equal(legacyChanges.size, 0, 'Legacy venue change lacks same-PR installation evidence');
+  if (!retirement)
+    assert.equal(legacyChanges.size, 0, 'Legacy venue change lacks same-PR installation evidence');
   if (!generatedChanges.size && !packages.size)
     return added.length ? 'reviewed-legacy-transition' : 'unchanged-venues';
 
@@ -630,6 +684,69 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
       'Existing generated registration order cannot change',
     );
     for (const path of generatedChanges) if (isCatalogShard(path)) generatedChanges.delete(path);
+  }
+  if (retirement) {
+    const dir = retirement.retiresLegacy;
+    const legacyDir = `${legacy}${dir}`;
+    const prefix = `${legacyDir}/`;
+    const retiredFiles = [...before.keys()].filter((path) => path.startsWith(prefix));
+    assert(
+      retiredFiles.length &&
+        retiredFiles.every((path) => regular(before.get(path))) &&
+        !tree.tree.some(({ path }) => path === legacyDir || path.startsWith(prefix)),
+      'Legacy retirement must delete the entire regular venue directory',
+    );
+    const definition = await readBefore(`${prefix}definition.ts`);
+    const ids = [...definition.matchAll(/\bid:\s*['"](provider:[\w.-]+)['"]/g)].map(([, id]) => id);
+    const [pkg] = retirement.packages;
+    const row = rows.find((row) => row.slug === dir && row.version === pkg.version);
+    assert(
+      pkg.slug === dir &&
+        row?.active &&
+        ids.length === 1 &&
+        ids[0] === row.providerId &&
+        !priorRows.some((prior) => prior.slug === dir || prior.providerId === row.providerId),
+      'Legacy retirement requires a new active installation for the same provider',
+    );
+    assert.deepEqual(
+      rows.filter((next) => next !== row),
+      priorRows,
+      'Legacy retirement cannot change other generated registrations',
+    );
+    const fixture = `${collector}tests/fixtures/${dir}/legacy-parity.json`;
+    assert(
+      !before.has(fixture) && regular(after.get(fixture)) && isHash(retirement.legacyParityHash),
+      'Missing or mismatched same-PR legacy parity fixture',
+    );
+    const parity = await readAfter(fixture);
+    assert.equal(digest(parity), retirement.legacyParityHash, 'Legacy parity fixture hash differs');
+    const cases = JSON.parse(parity);
+    assert(
+      Array.isArray(cases) &&
+        cases.length &&
+        cases.every(
+          (test) =>
+            Array.isArray(test?.input?.responses) &&
+            test.input.responses.length &&
+            isHash(test.expectedLegacyOutputSha256),
+        ),
+      'Legacy parity fixture requires recorded inputs and legacy output hashes',
+    );
+    const replay = `${collector}tests/${dir}-generated-replay.test.ts`;
+    assert(changes.includes(replay), 'Missing same-PR installed retirement replay');
+    const allowed = new Set([
+      ...retiredFiles,
+      ...(await retirementWiring(dir, readBefore, readAfter)),
+      ...(candidateCatalog.combined
+        ? [policyPath, catalogPath, indexPath]
+        : [venuePolicyPath(dir), venueCatalogPath(dir)]),
+      fixture,
+      replay,
+    ]);
+    const outside = changes.find(
+      (path) => !allowed.has(path) && !path.startsWith(`${generated}${dir}/${pkg.version}/`),
+    );
+    assert(!outside, `Legacy retirement changes files outside ${dir}: ${outside}`);
   }
   const old = new Map(priorRows.map((row) => [`${row.slug}/${row.version}`, row]));
   const engineRequalifications = new Map();
