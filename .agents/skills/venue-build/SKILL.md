@@ -1,6 +1,6 @@
 ---
 name: venue-build
-description: Builds and accepts event collectors for official venue programmes. Use for venue onboarding, source discovery and coverage, field extraction, or generated collector replacements; use venue-incident for a failed collection.
+description: Builds and accepts event collectors for official venue programmes. Use for venue onboarding, source discovery and coverage, field extraction, legacy-to-generated migrations, or generated collector replacements; use venue-incident for a failed collection.
 ---
 
 # Build a venue collector
@@ -23,8 +23,10 @@ Set a default event type for the venue ID in the [shared venue table](../../../a
 
 Author the collector and its tests yourself; do not make paid model calls or invoke hosted Sonnet repair. Admission is enforced by `scripts/model-policy/check.mjs` and CI; follow the [install contract](../../../docs/event-collector/model-policy.md#one-pr-admission--ble-333) or [replacement contract](../../../docs/event-collector/model-policy.md#agent-authored-generated-replacements--ble-428) when preparing the package.
 
+For an incumbent in `src/venues/`, read [Legacy cutover](legacy-cutover.md) before starting the generated install. The generated-to-generated successor route does not cover legacy retirement.
+
 ## Accept and ship
 
 - Run `pnpm venue:accept <slug>`; inspect the first failure. Check independent bounds and date cases, repeat stability, semantic changes and the required-response fault (root for atomic sources). It must preserve prior facts without promoting partial results. Use `--live` only for authorized isolated native parity; cite the count and capture hashes from its pass line. Offline tasks use supplied captures only.
-- For a new venue, review the bound evidence and copy the pass line's `install.files` from `install.directory` to their repo-relative paths. Include the replay test and safe fixtures in that PR; the build generates shared metadata. For replacements use the reviewed successor path. Ship only compatible defaults until any required [registry state operation](../../../docs/event-collector/storage-retention.md#v2-registry-changes) is verified.
+- For a new venue, review the bound evidence and copy the pass line's `install.files` from `install.directory` to their repo-relative paths. Include the replay test and safe fixtures in that PR; the build generates shared metadata. For an already-generated venue, use the reviewed successor path. Ship only compatible defaults until any required [registry state operation](../../../docs/event-collector/storage-retention.md#v2-registry-changes) is verified.
 - Follow the [PR workflow](../../../docs/development-workflow.md) and use `pnpm venue:ship <reviewed PR number>` after review and authorization. Report what native acceptance, exact-head replay, and main CI actually showed. Record automatic recollect, later full-run publication, or owner-only evidence as separate follow-ups; merge does not authorize a production dispatch, write, or release.
