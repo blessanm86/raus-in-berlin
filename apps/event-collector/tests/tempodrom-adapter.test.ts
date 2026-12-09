@@ -5,7 +5,11 @@ import {
   SourceOccurrenceSchema,
   type CollectionScope,
   type SourceOutcome,
+  resolveBerlinCivilTime,
 } from '@raus-in-berlin/events';
+import { reconcileIdentities } from '../src/events/identity.js';
+import { canonical } from '../src/maintenance/venue-data.js';
+import { buildVenueObservation } from '../src/maintenance/venue-row.js';
 import {
   tempodromRegistry,
   PROGRAMME,
@@ -65,6 +69,73 @@ function single(part: string, change?: (text: string) => string) {
     html = baseGraph.get(target)!;
   return p.parse(result(target, change ? change(html) : html)).observations;
 }
+
+it('reconciles generated row facts to exact legacy IDs, including repeat shows on one URL', () => {
+  const holiday = single('holiday_on_ice');
+  const first = holiday.find((o) => o.facts.schedule.show?.localDate === '2027-02-26')!;
+  const second = holiday.find((o) => o.facts.schedule.show?.localDate === '2027-02-27')!;
+  expect(first.identity.occurrenceKey).toBe(
+    'https://www.tempodrom.de/event/holiday_on_ice_2027-02-26_2027-03-14_00/|2027-02-26|16:00',
+  );
+  expect(second.eventUrl).toBe(first.eventUrl);
+  const [available] = single('azeem_');
+  expect(available?.facts.availability).toBe('available');
+  const legacy = [first, second, available!];
+  const incoming = legacy.map((o) => {
+    const { localDate: date, localTime: time } = o.facts.schedule.show!;
+    const { description, availability } = o.facts;
+    expect(description).toBeTruthy();
+    return SourceOccurrenceSchema.parse(
+      buildVenueObservation(
+        {
+          locator: '#performance',
+          title: o.facts.title,
+          show: { date, time },
+          room: o.facts.locationIds[0],
+          eventUrl: o.eventUrl,
+          occurrenceKey: o.identity.occurrenceKey,
+          description,
+          availability,
+        },
+        {
+          source,
+          scope: { kind: 'all-published' },
+          evidence: o.evidence[0]!,
+          referenceTime: stamp,
+          previous: new Map(),
+          locations: tempodromRegistry.locations,
+          index: 1,
+          warnings: [],
+        },
+        resolveBerlinCivilTime,
+        hash,
+        canonical,
+      ),
+    );
+  });
+  const { decisions, observations } = reconcileIdentities({
+    catalog: {
+      schemaVersion: 1,
+      venues: tempodromRegistry.venues,
+      locations: tempodromRegistry.locations,
+      sourceOccurrences: legacy,
+      occurrences: [],
+      revisions: [],
+    },
+    incoming,
+  });
+  expect(decisions.map(({ observationId, kind }) => [observationId, kind])).toEqual(
+    legacy.map(({ id }) => [id, 'existing']),
+  );
+  expect(observations).toHaveLength(legacy.length);
+  for (const o of legacy) {
+    expect(observations.find(({ id }) => o.id === id)?.facts).toMatchObject({
+      description: o.facts.description,
+      availability: o.facts.availability,
+    });
+  }
+});
+
 async function collect(
   options: {
     mutate?: (map: Map<string, string>) => void;
