@@ -441,6 +441,7 @@ function legacyRetirement({ addition = false } = {}) {
   const policyShard = 'scripts/model-policy/venues/synthetic.json';
   const catalogShard = `${generated}/synthetic/catalog.json`;
   const fixture = `${collector}/tests/fixtures/synthetic/legacy-parity.json`;
+  const predecessor = 'scripts/checkpoints/legacy-predecessors/synthetic.json';
   const parity = JSON.stringify([
     {
       input: { responses: [{ url: 'https://example.org/programme', body: '<p>Legacy event</p>' }] },
@@ -494,6 +495,10 @@ function legacyRetirement({ addition = false } = {}) {
     [two]: baseRegistry,
     [three]: baseAdapters + additionRegistry + additionAdapters,
     [fixture]: parity,
+    [predecessor]: JSON.stringify({
+      promotionHash: agentPackage.promotionHash,
+      registry: { providers: [{ id: 'provider:synthetic' }] },
+    }),
   };
   delete initial[policyPath];
   delete initial[`${generated}/catalog.json`];
@@ -507,6 +512,7 @@ function legacyRetirement({ addition = false } = {}) {
     readme,
     replay,
     fixture,
+    predecessor,
     policyShard,
     transition,
     three,
@@ -530,6 +536,7 @@ test('legacy retirement scopes a first active install to one complete directory 
     readme,
     replay,
     fixture,
+    predecessor,
     policyShard,
     transition,
     three,
@@ -542,8 +549,9 @@ test('legacy retirement scopes a first active install to one complete directory 
     /same provider/,
   );
   const { retiresLegacy, ...install } = transition;
+  const { [predecessor]: _predecessor, ...withoutPredecessor } = candidate;
   await assert.rejects(
-    compare({ ...candidate, [policyShard]: policy(install) }, initial),
+    compare({ ...withoutPredecessor, [policyShard]: policy(install) }, initial),
     /Legacy venue change lacks/,
   );
   await assert.rejects(
@@ -572,6 +580,26 @@ test('legacy retirement scopes a first active install to one complete directory 
   );
   const without = (path) =>
     Object.fromEntries(Object.entries(candidate).filter(([file]) => file !== path));
+  await assert.rejects(compare(without(predecessor), initial), /Missing legacy predecessor/);
+  await assert.rejects(
+    compare({ ...initial, [predecessor]: candidate[predecessor] }, initial),
+    /require a same-PR legacy retirement/,
+  );
+  const record = JSON.parse(candidate[predecessor]);
+  await assert.rejects(
+    compare(
+      { ...candidate, [predecessor]: JSON.stringify({ ...record, promotionHash: h('wrong') }) },
+      initial,
+    ),
+    /Legacy predecessor must match the retirement promotion and provider/,
+  );
+  await assert.rejects(
+    compare(
+      { ...candidate, [predecessor.replace('synthetic', 'other')]: candidate[predecessor] },
+      initial,
+    ),
+    /changes files outside.*legacy-predecessors\/other/,
+  );
   await assert.rejects(
     compare(without(adapter('beta')), initial),
     /changes files outside.*beta\/adapter/,
