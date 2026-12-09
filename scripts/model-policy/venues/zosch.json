@@ -25,6 +25,20 @@
           "replacesPromotionHash": "5d1690ee0127f411a5620479a79bd2f68369cd97c1b20c1bf094de9107da68b3"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "zosch",
+          "version": "zosch-programme-v3",
+          "bundleHash": "6efeed82b66a01d9959e44e2f58eb726eb9f8dbfe41270e0d3b04144c7bc3cb9",
+          "replayEvidenceHash": "0a7a9ffde9cc961d1d52d079cf5580fe036b4b9556093ae43ae744f8061812e0",
+          "replacesPromotionHash": "24228fd434db166ed9fcc4bd79caec40f1b17f59e52b0d14bf6eb101afd1a764",
+          "promotionHash": "8b36b2aba5201923ac2cd441badc63257ed8ade4b8a562e83f86f58fd6ec630e"
+        }
+      ],
+      "replayFixture": "tests/fixtures/zosch/programme-v1-replay.json"
     }
   ]
 }
