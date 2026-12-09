@@ -6,6 +6,8 @@
   /* The bar and the results must share a sticky containing block. */
   display: contents;
 }
+/* The pre-hydration strip reserves the live bar's height so events do not move. */
+.wg-home-browse [data-progressive-initial] .wg-list-progress,
 .fp-live-bar.wg-list-progress {
   height: var(--filter-bar-height);
   gap: 0;

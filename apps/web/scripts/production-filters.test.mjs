@@ -551,7 +551,12 @@ test('mid-list phone filters dismiss in place and apply at the start of the new 
     assert.equal(before, 1250);
     await clickPinned();
     const geometry = await panel.boundingBox();
-    assert.equal(geometry.y, 56, 'Panel must open immediately below the 56px pinned bar');
+    const pinned = await page.locator('.fp-live-bar').boundingBox();
+    assert.equal(
+      geometry.y,
+      pinned.y + pinned.height,
+      'Panel must open immediately below the pinned bar',
+    );
     assert.equal(await page.evaluate(() => scrollY), before);
     const search = panel.getByRole('searchbox', { name: 'Search events or venues' });
     const field = await search.evaluate((input) => {
@@ -1027,7 +1032,7 @@ test(
           const date = await root.locator('.wg-calendar').boundingBox();
           assert(Math.abs(progress.y) < 1);
           assert(date.y >= progress.y + progress.height - 1);
-          assert(date.y < 100);
+          assert(date.y <= progress.y + progress.height + 17);
           await page.getByRole('button', { name: 'Show more events', exact: true }).click();
           await settled(page);
           assert.equal(await root.locator('[data-event-id]').count(), 128);
