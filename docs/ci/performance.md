@@ -139,14 +139,14 @@ Collector tests run against fixed synthetic clocks, so they are treated as tree-
 Lessons:
 
 - A local `taskset` core pin does not reproduce the hosted 2-vCPU runner. The hosted suite gained nothing from a second worker, which suggests that its two vCPUs do not give independent throughput for this workload. Only hosted runs qualify a parallelism change.
-- The timed-out tests are registry-migration refusal checks that spawn real collector work. They pass serially, so the failures come from contention and not from the logic. Raising timeouts to make parallel runs pass would weaken them and is out of scope.
+- The timed-out tests are V2 registry-migration refusal checks that spawn real collector work. They pass serially, so the failures come from contention and not from the logic. Raising timeouts to make parallel runs pass would weaken them and is out of scope.
 - A real saving here needs less work rather than more workers: cheaper fixtures or setup in the slowest files (see the per-file table in the CI audit), or a larger runner, which is a paid change and needs separate authorization.
 
 ## Main push selection and replay trigger isolation — BLE-414
 
 This supersedes the all-lanes/fresh Browser default for main pushes under BLE-331 and BLE-357. A normal push uses `before...head`, the existing path rules and the Nx graph. An absent, zero, non-ancestor or unresolvable comparison selects all lanes instead of claiming affected-only coverage. This selection fallback does not bypass trusted admission or scanning: an event without a provable previous revision cannot deploy on that basis. Identical-tree PR reuse still applies to selected checks after a valid comparison. Trusted admission still forces the Node lane when it returns replays.
 
-Ordinary docs that no lane consumes run only `Select validation lanes`: trusted admission, Gitleaks and formatting still run, but there is no release. Skill and venue docs with test consumers retain Tooling. Web-only paths select Browser and deploy; collector-only paths select Node and Tooling, without a web deploy. Unknown paths and workflow edits still select all lanes. Manual and collector/Blob dispatches run all lanes, regardless of paths. The existing six-hour production release watch remains watch-only: it never ran the validation lanes or deployed. It now measures age from the oldest outstanding first-parent commit whose paths need Browser rather than treating skipped deployments as stale.
+Ordinary docs that no lane consumes run only `Select validation lanes`: trusted admission, Gitleaks and formatting still run, but there is no release. Skill and venue docs with test consumers retain Tooling. Web-only paths select Browser and deploy; collector-only paths select Node and Tooling, without a web deploy. Unknown paths and workflow edits still select all lanes. Manual and collector/publication dispatches run all lanes, regardless of paths. The existing six-hour production release watch remains watch-only: it never ran the validation lanes or deployed. It now measures age from the oldest outstanding first-parent commit whose paths need Browser rather than treating skipped deployments as stale.
 
 The native `Web checks and deployment` workflow still owns PR validation, previews and exact-head replay evidence. `Main and dispatched web checks` calls those same jobs for pushes and dispatches without triggering `Venue model boundary`. Native policy, the replay reporter's in-progress/completed deliveries, and the exact head/base/attempt proof are unchanged for PRs. There is no new CI service, cache, runner or test omission inside a selected lane.
 
@@ -161,14 +161,14 @@ Times are from hosted attempt-1 job metadata. Feedback is workflow creation to c
 | Collector PR #330, final head + merge push | 444s + 337s → ~444s + 40s | 856s → ~564s | 25 → ~17 | 13 → 7 |
 | Sunday collection + its data-PR preview dispatch | 1,064s → ~1,064s | 1,426s → ~1,426s | 30 → ~30 (14 collection + 16 preview) | 2 → 2 in this historical sample |
 
-PR #330's final native check and policy check triggered one run each. Four replay reporter runs 46377074907, 46377160643, 46377917449 and 46377926080 logged the same exact PR head/attempt. They used 46s and four rounded minutes. The merge push's six skipped reporter runs used no minutes and no longer start. The Sunday sample is older than the current downstream trigger setup; non-PR dispatches also avoid that trigger. No collection or Blob publication was dispatched for the timing study.
+PR #330's final native check and policy check triggered one run each. Four replay reporter runs 46377074907, 46377160643, 46377917449 and 46377926080 logged the same exact PR head/attempt. They used 46s and four rounded minutes. The merge push's six skipped reporter runs used no minutes and no longer start. The Sunday sample is older than the current downstream trigger setup; non-PR dispatches also avoid that trigger. No collection or publication was dispatched for the timing study.
 
 ### Post-merge verification
 
 PR #341 passed native validation, venue policy and the exact-head replay status before merging. Its verification section records the real hosted run and measured timings for the docs-only push that adds this note. That push changes only this file, so it should run trusted admission, Gitleaks and formatting in `Select validation lanes`, without starting a validation lane, deploying or creating a replay reporter run.
 
-## Release-only reuse and Blob dispatch — BLE-431
+## Release-only reuse and publication dispatch — BLE-431
 
 A main push still selects by path. A matching successful native PR attempt can now satisfy the whole Browser lane as well as Node and Tooling, but only for jobs it actually passed. Different trees, unavailable evidence, or selected jobs skipped by the PR still run the applicable checks; trusted admission can independently force Node replays. Docs-only pushes still run selection only.
 
-Production packages and verifies the current Blob pair in a separate release lane, even when Browser validation is reused. Nothing is taken from a PR run except check results. The deploy job still checks artifact source and checksums and refuses a superseded main SHA. Ordinary dispatch runs full validation. The collector requests `data-only=true` after publication or rollback, which runs release-only dispatch on main. No new CI service, paid runner, or cache is involved.
+Production packages and verifies the current publication pair in a separate release lane, even when Browser validation is reused. Nothing is taken from a PR run except check results. The deploy job still checks artifact source and checksums and refuses a superseded main SHA. Ordinary dispatch runs full validation. The collector requests `data-only=true` after publication or rollback, which runs release-only dispatch on main. No new CI service, paid runner, or cache is involved.

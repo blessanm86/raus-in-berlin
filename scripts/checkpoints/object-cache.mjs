@@ -7,7 +7,7 @@ const maxCacheBytes = 128 * 1024 ** 2;
 const overhead = 12 + 16; // GCM nonce and tag
 
 /** Actions base-branch caches are readable by PRs. Persist ciphertext and opaque names only. */
-export function blobObjectCache(directory, token) {
+export function immutableObjectCache(directory, token) {
   const key = hkdfSync('sha256', token, '', 'raus-in-berlin:blob-object-cache:v1', 64);
   const encryptionKey = Buffer.from(key, 0, 32);
   const nameKey = Buffer.from(key, 32, 32);
@@ -65,7 +65,7 @@ export function blobObjectCache(directory, token) {
         return;
       }
       try {
-        // Retain recently used entries; a growing cache must not outlive Blob retention unbounded.
+        // Retain recently used entries; a growing cache must not outlive remote retention unbounded.
         const entries = [];
         let total = bytes.length + overhead;
         for (const name of await readdir(directory)) {
@@ -92,7 +92,7 @@ export function blobObjectCache(directory, token) {
         });
         await rename(temp, path);
       } catch {
-        // The local cache is an optimization, never a prerequisite to accessing Blob.
+        // The local cache is an optimization, never a prerequisite to accessing storage.
         await discard(temp);
       }
     },

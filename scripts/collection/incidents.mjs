@@ -444,8 +444,8 @@ export async function syncProductionReleaseIncident({ github, core, context, env
       'run:published-data-mismatch',
       'Collector: published-data-mismatch',
       data === 'mismatch'
-        ? 'The public programme does not match the current Blob publication more than two hours after the pointer advanced.'
-        : 'The public programme now matches the current Blob publication.',
+        ? 'The public programme does not match the current R2 publication more than two hours after the pointer advanced.'
+        : 'The public programme now matches the current R2 publication.',
       data === 'current',
       [label, 'storage-or-publication'],
     );
@@ -593,7 +593,7 @@ export async function syncIncidents({
           fullObservation(true),
       collect === 'success' &&
         deploy === 'success' &&
-        'A guarded Blob publication passed and deployment was dispatched.',
+        'A guarded R2 publication passed and deployment was dispatched.',
     );
     const phase = guardFailed
       ? null
@@ -635,7 +635,7 @@ export async function syncIncidents({
         : 'unknown',
     );
 
-    // A successful Blob job only enqueues a deploy; the homepage still serves
+    // A successful dispatch job only enqueues a deploy; the homepage still serves
     // the old snapshot. The production watch verifies the pointer separately.
     if (deploy !== 'success') {
       let publishedAge;

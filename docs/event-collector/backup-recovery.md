@@ -89,7 +89,7 @@ The 28 October drill record includes the actual recovery outcome and a separate 
 
 1. Dispatch `registry-migration.yml` on merged main with `contract=ble194`, `mode=plan`. Review the sanitized `migration-summary` artifact, exact registry delta, zero event changes, next revision and `plannedMasterSha256`. Planning restores into a new isolated runner directory and writes no cloud objects.
 2. Dispatch the same merged code with `mode=apply-reviewed` and `reviewed_master_sha` equal to that exact planned hash. It rechecks the original checkpoint and full schema, proves no event delta with `planMasterUpdate`, uses the locked writer to advance once, retains the exact old master backup and CAS-publishes a new immutable checkpoint. A cold cloud restore verifies the new master and old backup before success.
-3. Run collector `verify-state`, then the intentional all-venue collection/publication. Verify the guarded Blob publication and resulting deployment; migration alone does not refresh or deploy event data.
+3. Run collector `verify-state`, then the intentional all-venue collection/publication. Verify the guarded publication and resulting deployment; migration alone does not refresh or deploy event data.
 
 A changed pointer/hash/revision/registry, unexpected event delta or wrong plan hash stops the operation. Do not retry an apply blindly: it may have committed before a later verification error. Inspect authority with `verify-state`. The one-use committed contract deliberately refuses subsequent checkpoints; any later registry change requires another reviewed contract/PR. No raw master, report, capture or token is uploaded as an Actions artifact. The Mac's dated backup is never read or overwritten by this workflow. Offline migration tests exercise the actual writer/checkpoint APIs with a synthetic history-bearing fixture; their checkpoint IDs and events are not production evidence.
 
@@ -100,7 +100,7 @@ Select `contract=ble211` for the separately pinned sequence-4/revision-4 to revi
 
 Coordinate activation with migration in a quiet collection window: verify the latest seven-provider checkpoint read-only, review/merge the activation PR after its checks, then dispatch the main-only plan, inspect its exact target/delta and planned master hash, and apply only that reviewed hash. Both workflows serialize in `collector-private-state`; normal collection remains fail-closed until migration completes. A moved checkpoint or any mismatch requires a new review, never a relaxed guard. Before merging, check for active collector jobs and proximity to the [weekly collection and retry schedule](scheduled-collection.md).
 
-After cold-restore proof, run strict `verify-state`, perform the model-free all-eight collection, and verify the resulting guarded Blob publication, deployed static artifact and coverage counts. The dated Mac master remains a backup, not the migration input. Raw private checkpoint data and credentials stay out of artifacts; sanitized workflow summaries retain the exact proof hashes.
+After cold-restore proof, run strict `verify-state`, perform the model-free all-eight collection, and verify the resulting guarded publication, deployed static artifact and coverage counts. The dated Mac master remains a backup, not the migration input. Raw private checkpoint data and credentials stay out of artifacts; sanitized workflow summaries retain the exact proof hashes.
 
 ### M2 compatible candidate planning (BLE-215)
 

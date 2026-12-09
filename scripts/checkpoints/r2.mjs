@@ -20,7 +20,7 @@ const reviewedKey =
 const revisionField = '_r2Revision';
 const status = (error) => error?.$metadata?.httpStatusCode;
 
-export function r2Client(env = process.env, jurisdiction = 'eu') {
+export function r2Client(env = process.env) {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = r2Credentials(env);
   if (
     !/^[a-f0-9]{32}$/.test(R2_ACCOUNT_ID ?? '') ||
@@ -30,7 +30,7 @@ export function r2Client(env = process.env, jurisdiction = 'eu') {
   )
     throw Error('Invalid private R2 configuration');
   return new S3Client({
-    endpoint: `https://${R2_ACCOUNT_ID}${jurisdiction === 'default' ? '' : '.eu'}.r2.cloudflarestorage.com`,
+    endpoint: `https://${R2_ACCOUNT_ID}.eu.r2.cloudflarestorage.com`,
     region: 'auto',
     forcePathStyle: true,
     maxAttempts: 1,
@@ -52,14 +52,13 @@ function r2Credentials(env = process.env) {
   }
 }
 
-// Production and copy have different fixed ceilings. Count requests before send,
-// including failures; disable SDK retries so a request cannot bypass accounting.
+// Count requests before send, including failures. SDK retries are disabled so a
+// request cannot bypass accounting.
 export function privateR2Store({
   client = r2Client(),
   bucket = r2Credentials().R2_BUCKET,
   limits = { put: 256, list: 100, delete: 1024 },
   readOnly = false,
-  rawCopy = false,
 } = {}) {
   const operations = { get: 0, head: 0, put: 0, list: 0, delete: 0 };
   let readBytes = 0,
@@ -147,7 +146,7 @@ export function privateR2Store({
         }
         if (size !== result.ContentLength) throw Error();
         let bytes = Buffer.concat(parts);
-        if (!rawCopy && pointers.has(key)) {
+        if (pointers.has(key)) {
           const pointer = JSON.parse(bytes);
           if (Object.hasOwn(pointer, revisionField)) {
             const { [revisionField]: revision, ...logical } = pointer;
@@ -175,8 +174,7 @@ export function privateR2Store({
       try {
         if (etag !== null && (typeof etag !== 'string' || !/^"[^"\r\n]+"$/.test(etag)))
           throw Error();
-        if (rawCopy && etag !== null) throw Error();
-        if (!rawCopy && pointers.has(key)) {
+        if (pointers.has(key)) {
           const pointer = JSON.parse(bytes);
           bytes = Buffer.from(
             JSON.stringify({ ...pointer, [revisionField]: randomUUID() }) +

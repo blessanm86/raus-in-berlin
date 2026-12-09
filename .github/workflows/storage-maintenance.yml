@@ -68,7 +68,6 @@ env:
   CI: 'true'
   NX_DAEMON: 'false'
   NX_NO_CLOUD: 'true'
-  VERCEL_BLOB_RETRIES: '0'
 jobs:
   maintenance:
     if: github.ref == 'refs/heads/main' && inputs.authorize_transfer
@@ -131,7 +130,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
       - name: Verify offline storage safeguards
-        run: node --test scripts/checkpoints/store.test.mjs scripts/checkpoints/registry-migration.test.mjs scripts/checkpoints/registry-migration-v2.test.mjs scripts/checkpoints/objects.test.mjs scripts/checkpoints/object-evidence.test.mjs scripts/checkpoints/object-gc.test.mjs scripts/checkpoints/object-migration.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs
+        run: node --test scripts/checkpoints/store.test.mjs scripts/checkpoints/registry-migration-v2.test.mjs scripts/checkpoints/objects.test.mjs scripts/checkpoints/object-evidence.test.mjs scripts/checkpoints/object-gc.test.mjs scripts/checkpoints/object-migration.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs
       - name: Select the dispatcher receipt transport independently of the operator
         env:
           DISPATCH_MAIN_SHA: ${{ github.sha }}

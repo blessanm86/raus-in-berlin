@@ -18,7 +18,7 @@ as `publication.data.generatedAt` from `raus-publication-watch`. The dashboard p
 since generation, and Dash0 checks for age over eight days or, separately, no valid observation
 in 18 hours. A missing, invalid or future marker emits no number; expect a gap until the first
 valid natural watch sample and verify it and both check bindings after rollout.
-The synthetic still tests public reachability; GitHub still owns release history, private Blob
+The synthetic still tests public reachability; GitHub still owns release history, private R2
 parity and rollback grace, issue recovery, and confirmation of uploaded SHA and bytes.
 All six check rules and the synthetic check bind directly to the dedicated email channel.
 

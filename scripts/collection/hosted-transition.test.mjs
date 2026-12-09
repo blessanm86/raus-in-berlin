@@ -36,9 +36,13 @@ import {
 import { exportPublicSnapshot } from '../../apps/event-collector/dist/snapshot/export.js';
 import { SourceTransport } from '../../apps/event-collector/dist/sources/transport.js';
 import { ProviderRegistrySchema } from '../../packages/events/dist/index.js';
-import { validateMaster } from '../checkpoints/cli.mjs';
+import { validateMaster } from '../checkpoints/master.mjs';
 import { saveObjectCheckpoint, TransferBudget } from '../checkpoints/objects.mjs';
-import { publishBlob, readBlobPublication, readPublicationPointer } from './blob-publication.mjs';
+import {
+  publishSnapshot,
+  readSnapshotPublication,
+  readPublicationPointer,
+} from './snapshot-publication.mjs';
 import { runCollection } from './run.mjs';
 
 const docker = (...args) =>
@@ -65,10 +69,8 @@ test('isolated worker cannot see synthetic credentials, read/write files, connec
   const root = await mkdtemp(join(tmpdir(), 'ble-isolation-qualification-'));
   const sentinelFile = join(root, 'host-only');
   await writeFile(sentinelFile, 'synthetic-fs-sentinel');
-  process.env.BLOB_READ_WRITE_TOKEN = 'synthetic-env-sentinel';
   process.env.PRIVATE_STORAGE_R2 = 'synthetic-r2-sentinel';
   t.after(async () => {
-    delete process.env.BLOB_READ_WRITE_TOKEN;
     delete process.env.PRIVATE_STORAGE_R2;
     await rm(root, { recursive: true, force: true });
   });
@@ -86,7 +88,7 @@ test('isolated worker cannot see synthetic credentials, read/write files, connec
         try { connect({host:'127.0.0.1',port:9}).on('error', e => resolve(e.code === 'ERR_ACCESS_DENIED')).on('connect', () => resolve(false)); }
         catch (e) { resolve(e.code === 'ERR_ACCESS_DENIED'); }
       });
-      return { credentialAbsent: !Object.hasOwn(process.env, 'BLOB_READ_WRITE_TOKEN') && !Object.hasOwn(process.env, 'PRIVATE_STORAGE_R2'),
+      return { credentialAbsent: !Object.hasOwn(process.env, 'PRIVATE_STORAGE_R2'),
         sandboxReadDenied: denied(() => readFileSync('/input/worker.mjs')),
         hostReadDenied: denied(() => readFileSync(sentinelFile)),
         writeDenied: denied(() => writeFileSync('/tmp/probe', 'synthetic')),
@@ -405,7 +407,7 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
         },
         usedBytes: () => [...blobs.values()].reduce((n, b) => n + b.bytes.length, 0),
       };
-      const previous = await publishBlob(store, null, bytes, provenanceBytes, {
+      const previous = await publishSnapshot(store, null, bytes, provenanceBytes, {
         bytes,
         provenanceBytes,
       });
@@ -451,7 +453,7 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
       const pointer = await readPublicationPointer(store);
       assert.equal(pointer.previous, previous);
       assert.equal(pointer.current, summary.publicationKey);
-      const { snapshot } = await readBlobPublication(store, pointer);
+      const { snapshot } = await readSnapshotPublication(store, pointer);
       assert.ok(snapshot.events.some((event) => event.title === 'Legacy replay show'));
       assert.equal(summary.checkpointSequence, 2);
       assert.equal(summary.collection.accepted, code === null ? 2 : 1);

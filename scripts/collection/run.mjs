@@ -22,7 +22,7 @@ import catalog from '../../apps/event-collector/dist/generated-venues/catalog.js
 import {
   parseCheckpointMaster,
   validateMaster as validateCheckpointMaster,
-} from '../checkpoints/cli.mjs';
+} from '../checkpoints/master.mjs';
 import { reviewedRegistryChange } from '../checkpoints/registry-delta.mjs';
 import { privateStorage } from '../checkpoints/private-storage.mjs';
 import {
@@ -57,11 +57,10 @@ import {
   committedPublication,
   guardPublication,
   PublicationGuardFailed,
-  publishBlob,
-  readBlobPublication,
+  publishSnapshot,
+  readSnapshotPublication,
   readPublicationPointer,
-  withBlobReadRetries,
-} from './blob-publication.mjs';
+} from './snapshot-publication.mjs';
 import { latestCollectionRun } from './source-run.mjs';
 import {
   compareFieldPresence,
@@ -324,8 +323,7 @@ async function runCheckpointedCollection({
   budget,
   masterPath,
 }) {
-  process.env.VERCEL_BLOB_RETRIES = '0';
-  const store = withBlobReadRetries(createStore());
+  const store = createStore();
   failureContext.store = store;
   const operationNow = services.clock();
   const checkpointReadBytes = {};
@@ -904,7 +902,7 @@ async function runCheckpointedCollection({
   const now = new Date().toISOString();
   const pointer = await readPublicationPointer(store);
   const baseline = pointer ? null : await committedPublication();
-  const prior = pointer ? await readBlobPublication(store, pointer) : baseline;
+  const prior = pointer ? await readSnapshotPublication(store, pointer) : baseline;
   const priorBytes = prior.bytes;
   summary.publicationBaselineBlobBytes = pointer
     ? priorBytes.length + prior.provenanceBytes.length
@@ -965,7 +963,7 @@ async function runCheckpointedCollection({
     sha256: sha256(bytes),
   };
   const provenanceBytes = Buffer.from(JSON.stringify(provenance, null, 2) + '\n');
-  summary.publicationKey = await publishBlob(store, pointer, bytes, provenanceBytes, baseline);
+  summary.publicationKey = await publishSnapshot(store, pointer, bytes, provenanceBytes, baseline);
   Object.assign(summary, {
     eventCount: provenance.eventCount,
     retainedStaleEvents: retained,

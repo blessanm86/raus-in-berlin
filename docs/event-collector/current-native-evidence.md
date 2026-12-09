@@ -42,20 +42,9 @@ The report path is derived from the exact run ID. The reader allows the V2 lates
 
 Set `exportBody` to false when an exact local copy is already available. The operator still requires the body’s authenticated manifest entry and checks its size against the sidecar. It materializes the body only for selections with `exportBody: true`. With false, an object can still arrive as part of a pack required for other selected slices.
 
-## Run after separate approval
+## Retired command
 
-Review the exact clean operator commit, plan file SHA-256, selection, and fresh private destination. Install the frozen dependencies before credential injection and run from the reviewed checkout with Node 24.22.0. Use the existing Infisical credential injection to supply the dedicated private Blob credential as `BLOB_READ_WRITE_TOKEN` to this local command. Create the output parent with mode `0700` and use a new child name.
-
-```bash
-CURRENT_NATIVE_EVIDENCE_APPROVED=true \
-CURRENT_NATIVE_EVIDENCE_HEAD='<exact reviewed operator commit>' \
-CURRENT_NATIVE_EVIDENCE_PLAN='<absolute private plan path>' \
-CURRENT_NATIVE_EVIDENCE_PLAN_SHA256='<exact reviewed SHA-256 of plan file bytes>' \
-CURRENT_NATIVE_EVIDENCE_OUTPUT='<absolute fresh child of an owner-only directory>' \
-node scripts/checkpoints/recover-current-native-evidence.mjs
-```
-
-Run once under that approval. The operator uses the existing GET-only reader with retry count zero. Success publishes one complete owner-only directory after the final authority check. On ordinary failure the directory is absent and scratch is removed. If the process is interrupted externally, inspect and clean any incomplete private scratch under the output parent according to the evidence handling policy. A stopped operation ends the approval. A changed authority requires a newly reviewed plan.
+BLE-479 removed the one-off command. The selection and verification rules below describe the retained recovery logic, not an approved invocation. Use [reviewed storage maintenance](storage-retention.md#selected-evidence-export) for authorized current-manifest path exports.
 
 ## Verify and hand off
 

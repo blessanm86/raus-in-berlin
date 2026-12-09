@@ -11,7 +11,7 @@ import { report } from '../../apps/event-collector/tests/fixtures/storage-domain
 import { reportPath } from '../collection/object-paths.mjs';
 import { registryDelta, registryHash, reviewedRegistryChange } from './registry-delta.mjs';
 import { migrateRegistryV2 } from './registry-migration-v2.mjs';
-import { blobObjectCache } from './object-cache.mjs';
+import { immutableObjectCache } from './object-cache.mjs';
 import {
   objectLatestKey,
   objectPointerReadLimit,
@@ -361,7 +361,7 @@ test('reviewed inactive registry apply changes exactly the two version fields an
     ['adapterVersion', 'coverageContractVersion'],
   );
   // Plan was reviewed cold; warm immutable entries must not alter its signed inputs.
-  f.store.objectCache = blobObjectCache(join(f.parent, 'cache'), 'synthetic cache credential');
+  f.store.objectCache = immutableObjectCache(join(f.parent, 'cache'), 'synthetic cache credential');
   for (const key of [
     f.base.pointer.manifest.key,
     ...f.base.manifest.files

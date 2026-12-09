@@ -13,7 +13,7 @@ import {
   TransferBudget,
 } from './objects.mjs';
 import { migrateObjectStorage } from './object-migration.mjs';
-import { validateMaster } from './cli.mjs';
+import { validateMaster } from './master.mjs';
 const sourceCommit = 'a'.repeat(40),
   now = '2026-11-19T12:00:00.000Z';
 function memory() {
