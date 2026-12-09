@@ -446,6 +446,10 @@
   grid-column: 1 / -1;
   color: var(--color-text-secondary);
 }
+.wg-footer a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
 .wg-nojs {
   font: var(--type-body-small);
   letter-spacing: var(--type-body-small-tracking);

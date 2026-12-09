@@ -21,6 +21,7 @@ const publicFiles = [
   'sitemap.xml',
   'social-card.png',
 ];
+const statusPage = 'status/index.html';
 const extensions = new Set([
   '.js',
   '.css',
@@ -54,7 +55,10 @@ export async function prepareVercelOutput({
     'Source and deployment directories must be separate',
   );
   assert(!(await lstat(source)).isSymbolicLink(), 'Artifact root must not be a symlink');
-  assert.deepEqual((await readdir(source)).sort(), ['_astro', 'programme', ...publicFiles].sort());
+  assert.deepEqual(
+    (await readdir(source)).sort(),
+    ['_astro', 'programme', 'status', ...publicFiles].sort(),
+  );
   const files = [];
   async function inspect(path = '') {
     for (const name of await readdir(join(source, path))) {
@@ -62,12 +66,18 @@ export async function prepareVercelOutput({
       const info = await lstat(join(source, file));
       assert(!info.isSymbolicLink(), 'Static artifacts must not contain symlinks');
       if (info.isDirectory()) {
-        assert(file === 'programme' || file === '_astro' || file.startsWith('_astro/'));
+        assert(
+          file === 'programme' ||
+            file === 'status' ||
+            file === '_astro' ||
+            file.startsWith('_astro/'),
+        );
         await inspect(file);
       } else {
         assert(info.isFile(), 'Only regular static files are deployable');
         assert(
           publicFiles.includes(file) ||
+            file === statusPage ||
             (file.startsWith('_astro/') && extensions.has(extname(file))) ||
             /^programme\/(?:index\.html|[a-f0-9]{16}\.json)$/.test(file),
           `Unexpected static file: ${file}`,
@@ -96,6 +106,7 @@ export async function prepareVercelOutput({
     await readFile(join(source, 'programme/index.html'), 'utf8'),
     /content="noindex,follow"/,
   );
+  assert.match(await readFile(join(source, statusPage), 'utf8'), /content="noindex,follow"/);
   const routes = (config.headers ?? []).map((rule) => {
     assert.equal(rule.source, '/(.*)', 'Review new header patterns before packaging');
     assert(
@@ -146,6 +157,7 @@ export async function prepareVercelOutput({
     { src: '^/404\\.html$', headers: noindex, dest: '/404.html', status: 404 },
     { src: '^/$', dest: '/index.html' },
     { src: '^/programme/?$', dest: '/programme/index.html' },
+    { src: '^/status/?$', dest: `/${statusPage}` },
     { handle: 'filesystem' },
     {
       src: '^/programme/[a-f0-9]{16}\\.json$',

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { StatusPage } from '../components/experiments/status-page/StatusPage';
+import { themeBackgrounds } from '../design/theme';
+import { publicSnapshot, renderedAt } from '../lib/saved-programme';
+import { statusBulletin, statusTimeZone } from '../lib/status-bulletin';
+import { weeklyStatus } from '../lib/weekly-status';
+
+const bulletin = statusBulletin(weeklyStatus, publicSnapshot.venues, renderedAt);
+---
+
+<BaseLayout
+  title="Collection status — Raus in Berlin"
+  description="See the latest scheduled collection and venue history for Raus in Berlin."
+  themeColor={themeBackgrounds.dark}
+  lightThemeColor={themeBackgrounds.light}
+  releaseSha={process.env.RELEASE_SHA ?? ''}
+>
+  {bulletin ? (
+    <StatusPage client:load bulletin={bulletin} timeZone={statusTimeZone} />
+  ) : (
+    <StatusPage bulletin={null} timeZone={statusTimeZone} />
+  )}
+</BaseLayout>

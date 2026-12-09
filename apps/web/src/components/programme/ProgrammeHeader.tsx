@@ -29,6 +29,12 @@ export function ProgrammeFooter({ real = false }: { real?: boolean }) {
         {real
           ? 'Listings from official venue sources. Check the venue before making plans.'
           : 'Demo data · fictional events'}
+        {real && (
+          <>
+            {' '}
+            · <a href="/status">Collection status</a>
+          </>
+        )}
       </span>
     </footer>
   );

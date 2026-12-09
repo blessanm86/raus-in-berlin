@@ -14,7 +14,7 @@
     "tokens": "node scripts/build-tokens.mjs",
     "test:a11y": "vitest run --config vitest.storybook.config.ts",
     "install-test-browser": "playwright install chromium",
-    "test:unit": "node scripts/verify-build.mjs && node --test scripts/impeccable-filters.test.mjs scripts/date-range.test.mjs scripts/filter-state.test.mjs scripts/programme-batches.test.mjs scripts/display-title.test.mjs scripts/public-events.test.mjs scripts/design-tokens.test.mjs",
+    "test:unit": "node scripts/verify-build.mjs && node --test scripts/impeccable-filters.test.mjs scripts/date-range.test.mjs scripts/filter-state.test.mjs scripts/programme-batches.test.mjs scripts/display-title.test.mjs scripts/public-events.test.mjs scripts/design-tokens.test.mjs scripts/status-bulletin.test.mjs",
     "test:browser": "node --test scripts/production-filters.test.mjs"
   },
   "dependencies": {

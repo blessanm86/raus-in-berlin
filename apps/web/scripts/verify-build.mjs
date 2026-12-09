@@ -205,6 +205,15 @@ console.log(
 );
 
 const home = await read('dist/index.html');
+const status = await read('dist/status/index.html');
+assert.match(home, /<footer[^>]*>[\s\S]*?<a href="\/status">Collection status<\/a>/);
+assert.match(status, /<h1[^>]*>Collection status<\/h1>/);
+assert.match(status, /content="noindex,follow"/);
+assert.doesNotMatch(status, /Fixture data/);
+if (!process.env.PUBLIC_SNAPSHOT_DIR) {
+  assert.match(status, /Status history is unavailable/);
+  assert.doesNotMatch(status, /<astro-island\b|Weekly collection succeeded/);
+}
 assert.match(home, /class="wg-programme"/);
 assert.match(home, /content="#191917"/);
 assert.doesNotMatch(home, /Fictional volume test|Demo data · fictional events|All sample events/);

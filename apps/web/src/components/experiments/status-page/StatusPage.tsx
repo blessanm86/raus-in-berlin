@@ -1,9 +1,17 @@
 import { useId, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { labels, latestSunday, oldestSunday, previousSunday, statusFixture } from './fixtures';
-import type { Scenario, VenueFixture, Week } from './fixtures';
+import type { BulletinVenue, Health, StatusBulletin, Week } from '../../../lib/status-bulletin';
 import '../../../styles/programme.css';
 import './status-page.css';
+
+const labels = {
+  healthy: 'Healthy',
+  degraded: 'Degraded',
+  failed: 'Failed',
+  blocked: 'Blocked',
+  'not-collected': 'Not collected',
+  'no-run': 'No run',
+} satisfies Record<Health, string>;
 
 const shortDate = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -24,7 +32,6 @@ const glyphs = {
   blocked: 'M4 5V4a2 2 0 0 1 4 0v1M3 5h6v5H3z',
   'not-collected': 'M3 6h6',
   'no-run': 'm3 9 6-6',
-  'before-added': 'M6 6v.1',
 };
 
 function Mark({ health }: { health: Week['health'] }) {
@@ -42,18 +49,20 @@ function Mark({ health }: { health: Week['health'] }) {
   );
 }
 
-function weekText({ sunday, health, accepted }: Week) {
-  return `${longDate.format(sunday)} · ${labels[health]} · ${accepted === null ? 'No event count' : `${accepted} accepted events`}`;
+function weekText({ day, health, accepted }: Week) {
+  return `${longDate.format(new Date(day))} · ${labels[health]} · ${accepted === null ? 'No event count' : `${accepted} accepted events`}`;
 }
 
-function History({ venue }: { venue: VenueFixture }) {
+function History({ venue }: { venue: BulletinVenue }) {
   const [cursor, setCursor] = useState(0);
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
   const active = hovered ?? focused ?? pinned;
-  const weeks = venue.history;
+  const weeks = venue.weeks;
   const reading = active === null ? undefined : weeks[active];
+  const newest = shortDate.format(new Date(weeks[0].day));
+  const oldest = shortDate.format(new Date(weeks.at(-1)!.day));
 
   function move(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Escape') {
@@ -77,16 +86,16 @@ function History({ venue }: { venue: VenueFixture }) {
       <div
         className="sp-strip"
         role="group"
-        aria-label={`${venue.name}: previous Sundays, newest first`}
+        aria-label={`${venue.name}: scheduled collections, newest first`}
         onKeyDown={move}
       >
         {weeks.map((week, i) => (
           <button
-            key={week.sunday.getTime()}
+            key={week.day}
             type="button"
             className="sp-cell"
             tabIndex={i === cursor ? 0 : -1}
-            aria-label={weekText(week)}
+            aria-label={`${i === 0 ? 'Latest: ' : ''}${weekText(week)}`}
             aria-pressed={pinned === i}
             onFocus={() => {
               setCursor(i);
@@ -106,16 +115,16 @@ function History({ venue }: { venue: VenueFixture }) {
       <p className="sp-reading">
         {reading
           ? weekText(reading)
-          : venue.recent
-            ? '2 past Sundays · 3 weeks incl. latest'
-            : `${shortDate.format(previousSunday)} to ${shortDate.format(oldestSunday)} · newest first`}
+          : weeks.length === 1
+            ? newest
+            : `${newest} to ${oldest} · newest first`}
       </p>
     </div>
   );
 }
 
-function Latest({ venue }: { venue: VenueFixture }) {
-  const { latest } = venue;
+function Latest({ venue }: { venue: BulletinVenue }) {
+  const [latest] = venue.weeks;
   return (
     <span className="sp-latest">
       <span>
@@ -125,15 +134,14 @@ function Latest({ venue }: { venue: VenueFixture }) {
       {latest.accepted !== null && <span>{latest.accepted} accepted</span>}
       {venue.drop && (
         <span className="sp-warning">
-          <Mark health="degraded" /> Count drop: 80 to 3
+          <Mark health="degraded" /> Count drop: {venue.drop.baseline} to {venue.drop.accepted}
         </span>
       )}
-      {venue.recent && <span>3 weeks tracked</span>}
     </span>
   );
 }
 
-function VenueRow({ venue }: { venue: VenueFixture }) {
+function VenueRow({ venue }: { venue: BulletinVenue }) {
   return (
     <div className="sp-row">
       <div>
@@ -145,105 +153,176 @@ function VenueRow({ venue }: { venue: VenueFixture }) {
   );
 }
 
-export function StatusPage({ scenario, theme }: { scenario: Scenario; theme?: 'dark' | 'light' }) {
-  const { venues, headline } = statusFixture(scenario);
+export function StatusPage({
+  bulletin,
+  timeZone,
+  fixture = false,
+  theme,
+}: {
+  bulletin: StatusBulletin;
+  timeZone: string;
+  fixture?: boolean;
+  theme?: 'dark' | 'light';
+}) {
   const titleId = useId();
-  const missed = scenario === 'missed';
-  const failed = scenario === 'run-failed';
-  const result = missed
-    ? 'no-run'
-    : failed
-      ? 'failed'
-      : scenario === 'venue-failed'
-        ? 'degraded'
-        : 'healthy';
-  const counts = (['healthy', 'degraded', 'failed'] as const).map((health) => ({
-    health,
-    total: venues.filter((venue) => venue.latest.health === health).length,
-  }));
-  const exceptions = venues.filter(
-    ({ latest, drop }) => !missed && !failed && (latest.health !== 'healthy' || drop),
+  return (
+    <div className="wg-programme sp" data-theme={theme}>
+      <div className="sp-shell">
+        <header className="sp-masthead">
+          <a className="sp-brand" href="/" aria-label="Raus in Berlin Home">
+            Raus in <strong>Berlin</strong>
+          </a>
+          {fixture && <p className="sp-fixture">Fixture data</p>}
+        </header>
+        <main aria-labelledby={titleId}>
+          <h1 id={titleId}>Collection status</h1>
+          {bulletin ? (
+            <Bulletin bulletin={bulletin} timeZone={timeZone} />
+          ) : (
+            <section className="sp-dispatch" aria-label="Status history">
+              <div className="sp-outcome">
+                <h2>
+                  <Mark health="not-collected" /> Status history is unavailable
+                </h2>
+                <p>There are no scheduled collection results to show in this build.</p>
+              </div>
+            </section>
+          )}
+        </main>
+        <footer>
+          {fixture ? (
+            'Raus in Berlin · Fictional venues and weekly results.'
+          ) : (
+            <a href="/">Browse upcoming events</a>
+          )}
+        </footer>
+      </div>
+    </div>
   );
+}
+
+function Bulletin({
+  bulletin,
+  timeZone,
+}: {
+  bulletin: NonNullable<StatusBulletin>;
+  timeZone: string;
+}) {
+  const { venues, outcome, day, startedAt, lastRecordedAt } = bulletin;
+  const missed = outcome === 'no-run';
+  const hasResults = !missed && venues.some(({ weeks }) => weeks[0].health !== 'not-collected');
+  const issue = (venue: BulletinVenue) => venue.weeks[0].health !== 'healthy';
+  const exceptions = hasResults ? venues.filter((venue) => issue(venue) || venue.drop) : [];
   const remaining = venues.filter((venue) => !exceptions.includes(venue));
+  const outcomes: Record<typeof outcome, Health> = {
+    published: venues.some(issue) ? 'degraded' : 'healthy',
+    'guard-stopped': 'blocked',
+    failed: 'failed',
+    stopped: 'degraded',
+    'no-run': 'no-run',
+  };
+  const result = outcomes[outcome];
+  const headline = {
+    published:
+      result === 'healthy' ? 'Weekly collection succeeded' : 'Collection published with issues',
+    'guard-stopped': 'Weekly collection blocked publication',
+    failed: 'Weekly collection failed',
+    stopped: 'Weekly collection stopped',
+    'no-run': 'This week’s collection did not run',
+  }[outcome];
+  const counts = (Object.keys(labels) as Health[])
+    .map((health) => ({
+      health,
+      total: venues.filter(({ weeks }) => weeks[0].health === health).length,
+    }))
+    .filter(
+      ({ health, total }) =>
+        total ||
+        (!missed &&
+          hasResults &&
+          (health === 'healthy' || health === 'degraded' || health === 'failed')),
+    );
+  const runDate = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+  const runTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  });
   const groups = [
-    ...(exceptions.length ? [{ label: 'Needs a look', rows: exceptions }] : []),
+    { label: 'Needs a look', rows: exceptions },
     { label: exceptions.length ? 'Other venues' : 'All venues', rows: remaining },
   ];
 
   return (
-    <main className="wg-programme sp" data-theme={theme} aria-labelledby={titleId}>
-      <div className="sp-shell">
-        <header className="sp-masthead">
-          <p className="sp-brand">
-            Raus in <strong>Berlin</strong>
-          </p>
-          <p className="sp-fixture">Fixture data</p>
-        </header>
-        <h1 id={titleId}>Collection status</h1>
-        <section className="sp-dispatch" aria-label="Latest scheduled collection">
-          <div className="sp-outcome">
-            <h2>
-              <Mark health={result} />
-              {headline}
-            </h2>
-            <p>
-              <time dateTime="2026-12-06">{longDate.format(latestSunday)}</time>
-              {!missed && ' · 06:00 Berlin time'}
-            </p>
-            {missed && <p>Last completed: {longDate.format(previousSunday)}.</p>}
-            {failed && <p>Stopped before venue results were recorded.</p>}
-            {scenario === 'venue-failed' && (
-              <p>One venue failed. The other venues were collected.</p>
+    <>
+      <section className="sp-dispatch" aria-label="Latest scheduled collection">
+        <div className="sp-outcome">
+          <h2>
+            <Mark health={result} />
+            {headline}
+          </h2>
+          <p>
+            {startedAt ? (
+              <time dateTime={startedAt}>
+                {runDate.format(new Date(startedAt))} · {runTime.format(new Date(startedAt))} Berlin
+                time
+              </time>
+            ) : (
+              <time dateTime={day}>{longDate.format(new Date(day))}</time>
             )}
-            {result === 'healthy' && <p>Scheduled collection of Berlin venue listings.</p>}
-          </div>
-          <ul className="sp-totals" aria-label="Venue results for the latest scheduled Sunday">
-            {counts.map(({ health, total }) => (
+          </p>
+          {missed && <p>Last recorded run: {runDate.format(new Date(lastRecordedAt))}.</p>}
+          {!missed && !hasResults && <p>No venue results were recorded.</p>}
+          {result === 'healthy' && <p>Scheduled collection of Berlin venue listings.</p>}
+        </div>
+        <ul className="sp-totals" aria-label="Venue results for the latest scheduled collection">
+          {counts.map(({ health, total }) => (
+            <li key={health}>
+              <Mark health={health} /> <strong>{total}</strong> {labels[health].toLowerCase()}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="sp-venues" aria-label="Venue results and history">
+        <div className="sp-section-head">
+          <h2>
+            Venue history <span>{venues.length}</span>
+          </h2>
+          <p>
+            The outlined cell shows the latest scheduled collection.{' '}
+            {venues.some(({ weeks }) => weeks.length > 1)
+              ? 'Scroll for older runs, or use the arrow keys when a cell has focus.'
+              : 'Only one collection is available in this history.'}
+          </p>
+          <ul className="sp-key" aria-label="History key">
+            {Object.entries(labels).map(([health, label]) => (
               <li key={health}>
-                <Mark health={health} /> <strong>{total}</strong> {labels[health].toLowerCase()}
+                <Mark health={health as Week['health']} /> {label}
               </li>
             ))}
-            {(missed || failed) && (
-              <li>
-                <Mark health={missed ? 'no-run' : 'not-collected'} />{' '}
-                <strong>{venues.length}</strong> {missed ? 'no run' : 'not collected'}
-              </li>
-            )}
           </ul>
-        </section>
-
-        <section className="sp-venues" aria-label="Venue results and history">
-          <div className="sp-section-head">
-            <h2>
-              Venue history <span>{venues.length}</span>
-            </h2>
-            <p>
-              Latest result first, then the previous 26 Sundays. Scroll the strip for older weeks.
-              With a keyboard, use the arrow keys.
-            </p>
-            <ul className="sp-key" aria-label="History key">
-              {Object.entries(labels).map(([health, label]) => (
-                <li key={health}>
-                  <Mark health={health as Week['health']} /> {label}
-                </li>
-              ))}
-            </ul>
-          </div>
-          {groups.map(({ label, rows }) => (
+        </div>
+        {groups
+          .filter(({ rows }) => rows.length)
+          .map(({ label, rows }) => (
             <section key={label} className="sp-group" aria-label={label}>
               <h3>
                 {label} <span>{rows.length}</span>
               </h3>
               {rows.map((venue) => (
-                <VenueRow key={venue.name} venue={venue} />
+                <VenueRow key={venue.id} venue={venue} />
               ))}
             </section>
           ))}
-        </section>
-        <footer>
-          Raus in Berlin · Storybook experiment with fictional venues and weekly results.
-        </footer>
-      </div>
-    </main>
+      </section>
+    </>
   );
 }
