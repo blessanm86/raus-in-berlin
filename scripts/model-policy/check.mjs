@@ -1,18 +1,19 @@
 import { assessVenueTree } from './admission.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { resolve } from 'node:path';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 
 const sha = /^[a-f0-9]{40}$/;
 const repositoryName = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
-const git = (cwd, args, maxBuffer, encoding) =>
+const git = (cwd, args, maxBuffer, encoding, timeout = 10000) =>
   execFileSync(
     'git',
     ['--no-replace-objects', '-c', `safe.directory=${realpathSync(cwd)}`, ...args],
-    { cwd, encoding, maxBuffer, timeout: 10000, stdio: ['ignore', 'pipe', 'pipe'] },
+    { cwd, encoding, maxBuffer, timeout, stdio: ['ignore', 'pipe', 'pipe'] },
   );
 
 function resolveCommit(cwd, revision) {
@@ -26,7 +27,7 @@ function resolveCommit(cwd, revision) {
 
 export function localTree(revision, cwd = process.cwd()) {
   assert.match(revision, sha, 'An exact commit SHA is required');
-  git(cwd, ['cat-file', '-e', `${revision}^{commit}`]);
+  assert.equal(git(cwd, ['cat-file', '-t', revision], undefined, 'utf8').trim(), 'commit');
   const entry = git(cwd, ['ls-tree', '-r', '-t', '-z', revision], 8 * 1024 * 1024, 'utf8');
   const records = entry
     .split('\0')
@@ -61,6 +62,29 @@ export function pullRequestRevision(event, repository) {
   return event.pull_request.head.sha;
 }
 
+export function requireGitHubStatus(response, expected, message) {
+  if ([403, 429].includes(response.status)) {
+    const retry = response.headers.get('retry-after');
+    const reset = response.headers.get('x-ratelimit-reset');
+    const until =
+      retry && /^\d+$/.test(retry)
+        ? Date.now() + Number(retry) * 1000
+        : retry
+          ? Date.parse(retry)
+          : reset &&
+              /^\d+$/.test(reset) &&
+              (response.status === 429 || response.headers.get('x-ratelimit-remaining') === '0')
+            ? Number(reset) * 1000
+            : NaN;
+    const date = new Date(until);
+    if (Number.isFinite(date.getTime()))
+      throw new Error(
+        `GitHub API rate-limited until ${date.toISOString()} (HTTP ${response.status})`,
+      );
+  }
+  assert(expected, message);
+}
+
 export async function githubJson(path, token, fetcher, limit = 8 * 1024 * 1024) {
   assert(token, 'Read-only repository token required');
   const response = await fetcher(`https://api.github.com/${path}`, {
@@ -68,7 +92,11 @@ export async function githubJson(path, token, fetcher, limit = 8 * 1024 * 1024) 
     redirect: 'error',
     signal: AbortSignal.timeout(20000),
   });
-  assert(response.ok, `Repository metadata unavailable (${response.status})`);
+  requireGitHubStatus(
+    response,
+    response.ok,
+    `Repository metadata unavailable (${response.status})`,
+  );
   const chunks = [];
   let bytes = 0;
   for await (const chunk of response.body) {
@@ -79,47 +107,40 @@ export async function githubJson(path, token, fetcher, limit = 8 * 1024 * 1024) 
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
-/** Candidate objects are fetched by exact SHA; neither comparison checks out or imports them. */
-export async function githubComparison({
-  repository,
-  base,
-  revision,
-  token,
-  fetcher = fetch,
-  replayTests,
-}) {
+/** Fetch Git objects from the public repository, outside the REST budget and without a worktree. */
+export async function githubComparison({ repository, base, revision, replayTests }) {
   assert.match(repository, repositoryName);
   assert.match(base, sha, 'Trusted base must be an exact commit SHA');
   assert.match(revision, sha, 'Candidate must be an exact commit SHA');
-  const read = (path, max) => githubJson(`repos/${repository}/git/${path}`, token, fetcher, max);
-  async function treeAt(id) {
-    const commit = await read(`commits/${id}`);
-    assert(commit.sha === id && sha.test(commit.tree?.sha), 'Missing or mismatched commit');
-    const tree = await read(`trees/${commit.tree.sha}?recursive=1`);
-    assert.equal(tree.sha, commit.tree.sha, 'Mismatched tree');
-    return tree;
+  const objects = await mkdtemp(join(tmpdir(), 'venue-policy-objects-'));
+  try {
+    git(objects, ['init', '--bare', '--object-format=sha1', '--template=']);
+    git(
+      objects,
+      [
+        '-c',
+        'credential.helper=',
+        '-c',
+        'http.extraHeader=',
+        '-c',
+        'fetch.fsckObjects=true',
+        'fetch',
+        '--depth=1',
+        '--no-tags',
+        '--no-recurse-submodules',
+        '--no-auto-maintenance',
+        '--no-write-fetch-head',
+        `https://github.com/${repository}.git`,
+        ...new Set([base, revision]),
+      ],
+      undefined,
+      undefined,
+      45000,
+    );
+    return await localComparison(base, revision, objects, replayTests);
+  } finally {
+    await rm(objects, { recursive: true, force: true });
   }
-  const [head, accepted] = await Promise.all([treeAt(revision), treeAt(base)]);
-  return assessVenueTree(
-    head,
-    accepted,
-    async (id, limit) => {
-      const blob = await read(`blobs/${id}`, limit * 2 + 4096);
-      assert(
-        blob.sha === id &&
-          blob.encoding === 'base64' &&
-          typeof blob.content === 'string' &&
-          Number.isSafeInteger(blob.size) &&
-          blob.size >= 0 &&
-          blob.size <= limit,
-        'Invalid repository blob',
-      );
-      const bytes = Buffer.from(blob.content, 'base64');
-      assert.equal(bytes.length, blob.size, 'Truncated repository blob');
-      return bytes;
-    },
-    replayTests,
-  );
 }
 
 export async function check(args, env = process.env) {
@@ -139,7 +160,6 @@ export async function check(args, env = process.env) {
       repository: env.GITHUB_REPOSITORY,
       base,
       revision,
-      token: env.GH_TOKEN,
       replayTests,
     });
   } else {
@@ -168,6 +188,8 @@ export async function check(args, env = process.env) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (process.argv.slice(2).some((arg) => ['--github-pr', '--deploy'].includes(arg)))
+    console.error('Venue admission GitHub REST requests: 0 (Git transport)');
   check(process.argv.slice(2))
     .then((result) => console.log(JSON.stringify(result)))
     .catch((error) => {

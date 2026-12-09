@@ -66,6 +66,18 @@ jobs:
           replays=$(jq -c '.replayTests // []' <<< "$result")
           echo "$result"
           echo "replays=$replays" >> "$GITHUB_OUTPUT"
+          mode=$(jq -r 'if (.replayTests | length) > 0 then "focused" elif .outcome == "reviewed-legacy-transition" then "legacy" else "none" end' <<< "$result")
+          echo "replay_mode=$mode" >> "$GITHUB_OUTPUT"
+      # The reporter trusts this evidence only when the exact base and head workflow blobs match.
+      - name: Trusted venue replay mode (none)
+        if: github.event_name == 'pull_request' && steps.admission.outputs.replay_mode == 'none'
+        run: ':'
+      - name: Trusted venue replay mode (focused)
+        if: github.event_name == 'pull_request' && steps.admission.outputs.replay_mode == 'focused'
+        run: ':'
+      - name: Trusted venue replay mode (legacy)
+        if: github.event_name == 'pull_request' && steps.admission.outputs.replay_mode == 'legacy'
+        run: ':'
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ env.RELEASE_SHA }}

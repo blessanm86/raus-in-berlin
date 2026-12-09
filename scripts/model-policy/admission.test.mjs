@@ -1134,9 +1134,7 @@ test('completion publishes only verified replay evidence for the live PR head an
   const repository = 'owner/project',
     owner = { id: 9, full_name: repository };
   const before = '1'.repeat(40),
-    revision = '2'.repeat(40),
-    beforeTree = '3'.repeat(40),
-    headTree = '4'.repeat(40);
+    revision = '2'.repeat(40);
   const workflow = '.github/workflows/web-deploy.yml';
   const baseObjects = tree(base),
     headObjects = tree(generatedInstallation().head);
@@ -1208,18 +1206,25 @@ test('completion publishes only verified replay evidence for the live PR head an
     nextMain = main,
     older = {},
     message,
+    action = 'completed',
+    mode,
+    requests,
+    trustedRevision = before,
   } = {}) {
     let prReads = 0,
       runReads = 0,
-      mainReads = 0;
+      mainReads = 0,
+      readsAndWrites = 0;
     const writes = [];
     const native = manual ? { ...current, pull_requests: [link] } : current;
     const jobs = [
       job('Select validation lanes', `Enforce trusted venue admission (${before})`),
       job('Node checks', 'Run required venue replay', 'Run events and collector tests'),
     ];
+    if (mode) jobs[0].steps.push({ name: `Trusted venue replay mode (${mode})`, ...passing });
     mutateJobs(jobs);
     const fetcher = async (url, options) => {
+      readsAndWrites++;
       const path = url.replace(`https://api.github.com/repos/${repository}/`, '');
       assert.equal(options.redirect, 'error');
       if (options.method === 'POST') {
@@ -1247,24 +1252,6 @@ test('completion publishes only verified replay evidence for the live PR head an
           ],
         });
       }
-      if (path === `git/commits/${before}`)
-        return Response.json({ sha: before, tree: { sha: beforeTree } });
-      if (path === `git/commits/${revision}`)
-        return Response.json({ sha: revision, tree: { sha: headTree } });
-      if (path === `git/trees/${beforeTree}?recursive=1`)
-        return Response.json({ ...initial, sha: beforeTree });
-      if (path === `git/trees/${headTree}?recursive=1`)
-        return Response.json({ ...candidate, sha: headTree });
-      if (path.startsWith('git/blobs/')) {
-        const sha = path.slice('git/blobs/'.length),
-          bytes = records.get(sha);
-        return Response.json({
-          sha,
-          size: bytes.length,
-          encoding: 'base64',
-          content: bytes.toString('base64'),
-        });
-      }
       if (path === `contents/${workflow}?ref=${before}`)
         return Response.json({ type: 'file', sha: '5'.repeat(40) });
       if (path === `contents/${workflow}?ref=${revision}`)
@@ -1276,8 +1263,16 @@ test('completion publishes only verified replay evidence for the live PR head an
       repository,
       token: 'fixture',
       fetcher,
+      trustedRevision,
+      compare: ({ replayTests }) => {
+        assert(
+          !mode || modifiedWorkflow || trustedRevision !== before,
+          'Matching trusted mode should skip a second comparison',
+        );
+        return assessVenueTree(candidate, initial, (sha) => records.get(sha), replayTests);
+      },
       eventName: 'workflow_run',
-      event: { repository: owner, workflow_run: { ...current, ...subject } },
+      event: { action, repository: owner, workflow_run: { ...current, ...subject } },
       ...manual,
     });
     if (error) await assert.rejects(result, error);
@@ -1295,7 +1290,56 @@ test('completion publishes only verified replay evidence for the live PR head an
       );
     else assert.deepEqual(writes, []);
     if (message) assert.equal(writes[0].description, `${message} (PR #44, base ${before})`);
+    if (requests !== undefined) assert.equal(readsAndWrites, requests);
   }
+  await t.test('only deliveries for PR completions fetch metadata', async () => {
+    await verify({ action: 'in_progress', requests: 0 });
+    await verify({ subject: { event: 'push' }, requests: 0 });
+  });
+  await t.test('only exact trusted mode replaces a second admission comparison', async () => {
+    await verify({
+      mode: 'none',
+      expected: 'success',
+      message: 'No venue replay required',
+      requests: 8,
+    });
+    await verify({
+      mode: 'focused',
+      expected: 'success',
+      message: 'Required venue replay passed',
+      requests: 8,
+    });
+    const skipReplay = (jobs) => {
+      jobs[1].steps.shift();
+    };
+    await verify({ mode: 'legacy', mutateJobs: skipReplay, expected: 'success' });
+    await verify({
+      mode: 'focused',
+      mutateJobs: skipReplay,
+      expected: 'failure',
+      error: /Required step did not pass/,
+    });
+    await verify({
+      mode: 'none',
+      modifiedWorkflow: true,
+      expected: 'failure',
+      error: /differs from the trusted base/,
+    });
+    await verify({
+      mode: 'none',
+      trustedRevision: revision,
+      expected: 'success',
+      message: 'Required venue replay passed',
+    });
+    await verify({
+      mode: 'none',
+      mutateJobs: (jobs) => {
+        jobs[0].steps[0].conclusion = 'skipped';
+      },
+      expected: 'failure',
+      error: /Required step did not pass/,
+    });
+  });
   await t.test('passing generated replay and ordinary workflow without venue changes', async () => {
     await verify({ expected: 'success' });
     await verify({ candidate: baseObjects, modifiedWorkflow: true, expected: 'success' });
