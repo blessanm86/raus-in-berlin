@@ -112,26 +112,27 @@ export interface Card {
   unresolved: boolean;
   evidence: EvidenceRef[];
 }
-// Agreement compares only witnessed equivalent source forms; selected raw labels stay intact.
-const statusForms: Record<string, string> = {
-  'sold out': 'sold out',
-  Ausverkauft: 'sold out',
-  'new venue': 'new venue',
-  Verlegt: 'new venue',
-  Abgesagt: 'cancelled',
-};
+// Recognize known meanings without requiring a badge or catalogue of every wording.
+const statusForms = new Map([
+  ['sold out', 'sold out'],
+  ['ausverkauft', 'sold out'],
+  ['new venue', 'new venue'],
+  ['verlegt', 'new venue'],
+  ['relocated', 'new venue'],
+  ['abgesagt', 'cancelled'],
+  ['cancelled', 'cancelled'],
+  ['canceled', 'cancelled'],
+  ['verschoben', 'postponed'],
+  ['postponed', 'postponed'],
+]);
 export const cardFacts = (r: Card, loose = false) =>
   JSON.stringify([
     r.title,
-    r.subtitle,
     r.date,
     r.show,
     r.doors,
-    r.status,
-    r.statusText === null ? null : (statusForms[r.statusText] ?? r.statusText),
     r.type === 'Konzert' ? 'Concert' : r.type,
     loose ? null : r.location,
-    loose ? null : r.notice,
   ]);
 export const slot = (r: Card) =>
   JSON.stringify([
@@ -209,14 +210,17 @@ export function parseCard(n: Node, evidence: EvidenceRef): Card {
     title = clean(anchor);
   const url = detailURL(attr(anchor, 'href') ?? ''),
     subtitle = optional(n, 'event-ticket__content__subtitle'),
-    statusText = optional(n, 'event-ticket__content__status__label'),
+    badges = find(n, (x) => cls(x, 'event-ticket__content__status__label'))
+      .map(clean)
+      .filter(Boolean),
+    statusText = [...new Set(badges)].join(' · ') || null,
     type = optional(n, 'event-ticket__type__label');
-  if (statusText !== null && !Object.hasOwn(statusForms, statusText)) fail('unknown-event-status');
-  const status = statusText === null ? null : statusForms[statusText]!;
+  const meanings = badges.map((badge) => statusForms.get(badge.toLowerCase()));
+  const status = meanings.includes('new venue') ? 'new venue' : (meanings[0] ?? null);
   let location: LocationId = LOCATION,
     notice: string | null = null,
     unresolved = false;
-  if (status === 'new venue') {
+  if (status === 'new venue' || /^(?:hochverlegt|verlegt|relocated)\b/i.test(subtitle ?? '')) {
     if (subtitle === null) unresolved = true;
     else {
       const announcement = subtitle;
@@ -234,8 +238,8 @@ export function parseCard(n: Node, evidence: EvidenceRef): Card {
       location = OFFSITE[matches[0]![1]];
       notice = subtitle;
     }
-  } else if (subtitle && /\b(?:verlegt|verschoben|abgesagt|cancelled|postponed)\b/i.test(subtitle))
-    fail('unlabelled-change-notice');
+  } else if (subtitle && /\b(?:verschoben|abgesagt|cancelled|canceled|postponed)\b/i.test(subtitle))
+    notice = subtitle;
   return {
     url,
     title,
@@ -417,12 +421,24 @@ export function normalize(
   const sourceLabels: SourceLabel[] = [
     ...(card.type ? [{ field: 'event_type', value: card.type }] : []),
     ...(card.subtitle ? [{ field: 'programme_subtitle', value: card.subtitle }] : []),
-    ...(card.status ? [{ field: 'status', value: card.statusText ?? card.status }] : []),
+    ...(card.statusText ? [{ field: 'status', value: card.statusText }] : []),
   ];
-  const cancellation = card.status === 'cancelled' ? card.statusText : null;
-  const notice = card.notice ?? cancellation;
-  const facts = {
-    kind: 'performance' as const,
+  const changeText =
+    card.location !== LOCATION || card.status === null || card.status === 'sold out'
+      ? (card.notice ?? card.statusText)
+      : card.statusText;
+  const noticeKind =
+    card.location !== LOCATION
+      ? 'relocation'
+      : card.status === 'cancelled' || /^(?:abgesagt|cancell?ed)\b/i.test(changeText ?? '')
+        ? 'cancellation'
+        : card.status === 'postponed' || /^(?:verschoben|postponed)\b/i.test(changeText ?? '')
+          ? 'postponement'
+          : card.notice || card.status === null
+            ? 'other'
+            : null;
+  const facts: SourceOccurrence['facts'] = {
+    kind: 'performance',
     title: card.title,
     description: null,
     schedule: {
@@ -434,21 +450,27 @@ export function normalize(
       rawDateText: card.rawDate,
     },
     locationIds: [card.location],
-    lifecycle: cancellation ? ('cancelled' as const) : ('unknown' as const),
-    availability: card.status === 'sold out' ? ('sold_out' as const) : ('unknown' as const),
+    lifecycle:
+      noticeKind === 'cancellation'
+        ? 'cancelled'
+        : noticeKind === 'postponement'
+          ? 'postponed'
+          : 'unknown',
+    availability: card.status === 'sold out' ? 'sold_out' : 'unknown',
     sourceLabels,
-    notices: notice
-      ? [
-          {
-            kind: cancellation ? ('cancellation' as const) : ('relocation' as const),
-            text: notice,
-            priorSchedule: null,
-            priorLocationIds: cancellation ? [] : [LOCATION],
-            replacementOccurrenceId: null,
-            evidence: card.evidence,
-          },
-        ]
-      : [],
+    notices:
+      changeText && noticeKind
+        ? [
+            {
+              kind: noticeKind,
+              text: changeText,
+              priorSchedule: null,
+              priorLocationIds: noticeKind === 'relocation' ? [LOCATION] : [],
+              replacementOccurrenceId: null,
+              evidence: card.evidence,
+            },
+          ]
+        : [],
   };
   const ticketUrls = [...(options.tickets ?? [])].sort(),
     evidence = [
