@@ -227,6 +227,45 @@ it('builds stable row identity and evidence in the staged graph without delegati
   ).toContain('transition-row-invalid');
 });
 
+it('stages a relocation with historical time and room without inventing a destination', async () => {
+  const notice = {
+    kind: 'relocation',
+    text: 'The event will no longer take place in the main hall.',
+    priorSchedule: { show: { date: '2026-10-25', time: '02:15' } },
+    priorLocationIds: ['location:synthetic'],
+  };
+  const row = { title: 'Relocated concert', locator: '#relocation', notices: [notice] };
+  const result = await rowGraph([row]);
+  expect(result.scopeComplete).toBe(false);
+  expect(result.diagnostics.map((d) => d.code)).toContain('required-room-missing');
+  expect(result.observations[0]?.facts).toMatchObject({
+    kind: 'notice',
+    locationIds: [],
+    schedule: { show: null },
+    notices: [
+      {
+        ...notice,
+        priorSchedule: {
+          show: {
+            localDate: '2026-10-25',
+            localTime: '02:15',
+            resolution: 'ambiguous',
+            instant: null,
+          },
+        },
+        replacementOccurrenceId: null,
+        evidence: [{ url: home, locator: '#relocation' }],
+      },
+    ],
+  });
+  const malformed = await rowGraph([
+    { ...row, notices: [{ ...notice, priorLocationIds: ['location:unregistered'] }] },
+  ]);
+  expect(malformed.scopeComplete).toBe(false);
+  expect(malformed.observations).toEqual([]);
+  expect(malformed.diagnostics.map((d) => d.code)).toContain('transition-row-invalid');
+});
+
 it('warns about aggregate optional field loss even when no previous key matches', async () => {
   const rows = Array.from({ length: 10 }, (_, i) => ({
     title: `Show ${i}`,
