@@ -345,7 +345,7 @@ const catalogItem = z.strictObject({
 });
 export const GeneratedCatalogSchema = z
   .array(catalogItem)
-  .max(256)
+  .max(1024)
   .superRefine((items, ctx) => {
     if (
       new Set(items.map((i) => i.slug + '/' + i.version)).size !== items.length ||

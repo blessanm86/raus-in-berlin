@@ -1010,6 +1010,17 @@ it('installer projections preserve exact model code and immutable source version
     ]),
   ).toContain("load:()=>import('./synthetic/v1/adapter.js')");
 });
+it('accepts 1,024 catalog rows and rejects the next row', () => {
+  const rows = Array.from({ length: 1025 }, (_, i) => ({
+    slug: 'synthetic',
+    version: `v${i + 1}`,
+    providerId: 'synthetic',
+    promotionHash: 'a'.repeat(64),
+    active: i === 0,
+  }));
+  expect(catalogIndex(rows.slice(0, 1024))).toContain("import('./synthetic/v1024/adapter.js')");
+  expect(() => catalogIndex(rows)).toThrow(/<=1024 items/);
+});
 it('a reviewed synthetic install writes an active exact package without activating existing inactive venues or allowing repository apply', async () => {
   const { dir, store, bundle, bundleHash, suite } = await setup();
   const { result } = await syntheticWorker({ orchestrateVenueWorker, store, root: dir });
