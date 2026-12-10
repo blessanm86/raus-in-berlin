@@ -110,11 +110,19 @@ const rowParser =
   'export function transition({state,context,response}) {' +
   'if ("previous" in context || "runId" in context || "captureHash" in response) throw Error("host metadata leaked");' +
   'const input=JSON.parse(response.body);' +
-  'return {state,page:{rows:Array.isArray(input)?input:input.rows,nonEventLocators:input.nonEventLocators,links:[],termination:"source-end",emptyEvidence:false,' +
+  'return {state,page:{rows:Array.isArray(input)?input:input.rows,nonEventLocators:input.nonEventLocators,links:input.links??[],termination:context.kind==="detail"?null:"source-end",emptyEvidence:false,' +
   'hydrationMatched:true,scopeProven:true,locationIds:["location:synthetic"],evidenceLocator:"#programme"}};}';
+const synthetic = syntheticBundle();
 const rowBundle = VenueBundleResponseSchema.parse({
-  ...syntheticBundle(),
+  ...synthetic,
   format: 'row-facts-v2',
+  contract: {
+    ...synthetic.contract,
+    sources: synthetic.contract.sources.map((source) => ({
+      ...source,
+      detailTriggers: [{ id: 'notice', when: 'Detail supplies the reschedule notice' }],
+    })),
+  },
   parser: { language: 'javascript-module', code: rowParser },
 });
 async function rowGraph(
@@ -124,15 +132,29 @@ async function rowGraph(
   referenceTime = '2026-10-22T10:00:00.000Z',
   scope: CollectionScope = { kind: 'all-published' },
 ) {
-  const source = rowBundle.registry.sources[0]!;
-  const wire = response(home, listing);
-  const input = ReplayInputSchema.parse({
-    sourceId: source.id,
+  return replayRows({
+    responses: [response(home, listing)],
+    previous,
     runId,
     referenceTime,
     scope,
-    previous,
-    responses: [wire],
+  });
+}
+
+async function replayRows(fields: {
+  responses: ReturnType<typeof response>[];
+  previous?: unknown;
+  runId?: string;
+  referenceTime?: string;
+  scope?: CollectionScope;
+}) {
+  const input = ReplayInputSchema.parse({
+    sourceId: rowBundle.registry.sources[0]!.id,
+    runId: 'run:rows',
+    referenceTime: now,
+    scope: { kind: 'all-published' },
+    previous: null,
+    ...fields,
   });
   const dir = await mkdtemp(join(tmpdir(), 'row-graph-'));
   dirs.push(dir);
@@ -157,6 +179,77 @@ async function rowGraph(
   );
   return SourceOutcomeSchema.parse(replay.source);
 }
+
+it.each(['both', 'programme only', 'row only', 'unknown row URL', 'unknown notice URL'] as const)(
+  'binds corroboration to earlier captured responses: %s',
+  async (variant) => {
+    const detailUrl = 'https://official.example/event/elvis';
+    const unobserved = 'https://official.example/event/unobserved';
+    const programme = response(home, {
+      rows: [],
+      links: [{ url: detailUrl, kind: 'detail', representation: 'json', reason: 'notice' }],
+    });
+    const detail = response(detailUrl, [
+      {
+        title: 'The Elvis Story',
+        locator: '#elvis',
+        eventUrl: detailUrl,
+        room: 'location:synthetic',
+        show: { date: '2027-05-31', time: '20:00' },
+        corroboratingUrls: [variant === 'unknown row URL' ? unobserved : home],
+        notices: [
+          {
+            kind: 'reschedule',
+            text: 'Vom 17.11.2026 auf den 31.05.2027 verschoben.',
+            priorSchedule: { show: { date: '2026-11-17', time: '20:00' } },
+            ...(variant !== 'row only' && {
+              evidenceUrls:
+                variant === 'both'
+                  ? [detailUrl, home]
+                  : [variant === 'unknown notice URL' ? unobserved : home],
+            }),
+          },
+        ],
+      },
+    ]);
+    const outcome = await replayRows({ responses: [programme, detail] });
+    expect(outcome.requestCount).toBe(2);
+    if (variant.startsWith('unknown')) {
+      expect(outcome.scopeComplete).toBe(false);
+      expect(outcome.observations).toEqual([]);
+      expect(outcome.diagnostics.map(({ code }) => code)).toContain(
+        'transition-evidence-reference',
+      );
+      return;
+    }
+    const observation = outcome.observations[0]!;
+    const expectedRef = (url: string, captureHash: string, locator: string) => ({
+      sourceId: 'source:synthetic',
+      runId: 'run:rows',
+      url,
+      captureHash,
+      locator,
+      excerpt: null,
+    });
+    const ownRef = expectedRef(detailUrl, detail.captureHash, '#elvis');
+    const programmeRef = expectedRef(home, programme.captureHash, '#programme');
+    expect(outcome.scopeComplete).toBe(true);
+    expect(observation.evidence).toEqual([ownRef, programmeRef]);
+    expect(observation.facts.notices).toMatchObject([
+      {
+        kind: 'reschedule',
+        text: 'Vom 17.11.2026 auf den 31.05.2027 verschoben.',
+        priorSchedule: { show: { localDate: '2026-11-17', localTime: '20:00' } },
+        evidence:
+          variant === 'both'
+            ? [ownRef, programmeRef]
+            : variant === 'programme only'
+              ? [programmeRef]
+              : [ownRef],
+      },
+    ]);
+  },
+);
 
 it.each([
   ['continuous range', null, '2027-01-31', true],
