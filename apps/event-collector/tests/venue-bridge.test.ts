@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
 import {
+  type CollectionScope,
   type CollectionReport,
   type ProviderRegistry,
   ProviderRegistrySchema,
@@ -121,6 +122,7 @@ async function rowGraph(
   previous: unknown = null,
   runId = 'run:rows',
   referenceTime = '2026-10-22T10:00:00.000Z',
+  scope: CollectionScope = { kind: 'all-published' },
 ) {
   const source = rowBundle.registry.sources[0]!;
   const wire = response(home, listing);
@@ -128,7 +130,7 @@ async function rowGraph(
     sourceId: source.id,
     runId,
     referenceTime,
-    scope: { kind: 'all-published' },
+    scope,
     previous,
     responses: [wire],
   });
@@ -155,6 +157,42 @@ async function rowGraph(
   );
   return SourceOutcomeSchema.parse(replay.source);
 }
+
+it.each([
+  ['continuous range', null, '2027-01-31', true],
+  ['range ending on the first scoped day', null, '2027-01-28', true],
+  ['range ending before scope', null, '2027-01-27', false],
+  ['discrete date-only slot', null, null, false],
+  ['timed performance with a later end', '20:15', '2027-01-31', false],
+] as const)('checks bounded scope for a %s', async (_case, time, end, inScope) => {
+  const outcome = await rowGraph(
+    [
+      {
+        title: 'Snooker German Masters',
+        locator: '#programme',
+        room: 'location:synthetic',
+        eventUrl: '/snooker',
+        show: { date: '2027-01-25', time },
+        end: end === null ? null : { date: end, time: null },
+      },
+    ],
+    null,
+    'run:rows',
+    '2026-10-30T07:47:25.412Z',
+    { kind: 'date-bounded', from: '2027-01-28', to: '2027-01-28' },
+  );
+  if (inScope) {
+    expect(outcome.status).toBe('success');
+    expect(outcome.observations).toHaveLength(1);
+    expect(outcome.observations[0]?.facts.schedule).toMatchObject({
+      show: { localDate: '2027-01-25', localTime: null },
+      end: { localDate: end, localTime: null },
+    });
+  } else {
+    expect(outcome.observations).toEqual([]);
+    expect(outcome.diagnostics.map(({ code }) => code)).toContain('transition-row-out-of-scope');
+  }
+});
 
 it('builds stable row identity and evidence in the staged graph without delegating clocks or history', async () => {
   const common = {
