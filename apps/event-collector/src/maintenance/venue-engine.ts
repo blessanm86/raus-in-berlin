@@ -31,6 +31,8 @@ export const VENUE_ENGINE_SOURCE = String.raw`async function drive(config, trans
  const queue=source.entryUrls.map(url=>({url:checkedUrl(url),kind:'page',representation:contract.entryRepresentation,reason:null,ancestors:[]}));
  const queued=new Map(queue.map(q=>[q.url,q.kind]));
  const edges=new Map(),captured=new Set();
+ const capturedEvidence=new Map();
+ const mergeEvidence=(a,b)=>[...new Map([...a,...b].map(e=>[stable(e),e])).values()];
  const reaches=(from,to,seen=new Set())=>{if(from===to)return true;if(seen.has(from))return false;seen.add(from);return [...(edges.get(from)||[])].some(next=>reaches(next,to,seen));};
  let state=JSON.parse(JSON.stringify(contract.initialState)),termination='unknown',duplicates=0,wireAttempts=0,receivedBytes=0;
  const observations=new Map(), ids=new Set(),visited=[],requests=[],proofs=[],empty=[],locations=new Set(),diagnostics=[],bodies=new Set();
@@ -75,11 +77,11 @@ export const VENUE_ENGINE_SOURCE = String.raw`async function drive(config, trans
    for(const id of page.locationIds){if(!source.servedLocationIds.includes(id))throw Error('unexpected-room');locations.add(id);}
    for(let index=0;index<rows.length;index++){
     const row=rows[index];
-    const item=rowFacts?buildObservation(row,{source,scope,evidence:ref,referenceTime,previous:previousRows,locations:registeredLocations,index:index+1,warnings},parsing.resolveBerlinCivilTime,hash,stable):row;
+    const item=rowFacts?buildObservation(row,{source,scope,evidence:ref,referenceTime,previous:previousRows,locations:registeredLocations,index:index+1,warnings,capturedEvidence},parsing.resolveBerlinCivilTime,hash,stable):row;
     if(rowFacts&&item===null)continue;
     if(!rowFacts&&(item.identity?.sourceId!==source.id||!Array.isArray(item.facts?.locationIds)||item.facts.locationIds.some(id=>!source.servedLocationIds.includes(id))||!Array.isArray(item.evidence)||!item.evidence.some(e=>e.captureHash===response.captureHash&&e.url===response.url)||[...item.evidence,...(item.facts.notices||[]).flatMap(n=>n.evidence)].some(e=>e.sourceId!==source.id||e.runId!==runId||!captured.has(e.url+'|'+e.captureHash))))throw Error('observation-provenance');
     const old=observations.get(item.identity.occurrenceKey);
-    if(old){if(old.id!==item.id||old.payloadHash!==item.payloadHash||(!rowFacts&&stable(old.facts)!==stable(item.facts)))throw Error('conflicting-occurrence');duplicates++;old.evidence=[...new Map([...old.evidence,...item.evidence].map(e=>[stable(e),e])).values()];if(rowFacts)for(const notice of old.facts.notices)notice.evidence=old.evidence;continue;}
+    if(old){if(old.id!==item.id||old.payloadHash!==item.payloadHash||(!rowFacts&&stable(old.facts)!==stable(item.facts)))throw Error('conflicting-occurrence');duplicates++;old.evidence=mergeEvidence(old.evidence,item.evidence);if(rowFacts)for(const [i,notice] of old.facts.notices.entries())notice.evidence=mergeEvidence(notice.evidence,item.facts.notices[i].evidence);continue;}
     if(ids.has(item.id))throw Error('duplicate-observation-id');ids.add(item.id);observations.set(item.identity.occurrenceKey,item);
    }
    let continuation=false;
@@ -98,6 +100,11 @@ export const VENUE_ENGINE_SOURCE = String.raw`async function drive(config, trans
     if(continuation&&page.termination)throw Error('premature-termination');
     if(page.termination){termination=page.termination;proofs.push(ref);}
     if(page.emptyEvidence)empty.push(ref);
+   }
+   if(rowFacts){
+    // Only completed responses can corroborate a later row. A URL with differing captures is ambiguous.
+    if(!capturedEvidence.has(ref.url))capturedEvidence.set(ref.url,ref);
+    else if(capturedEvidence.get(ref.url)?.captureHash!==ref.captureHash)capturedEvidence.set(ref.url,null);
    }
   }catch(error){if(!responseSeen)wireAttempts+=error?.sourceAttempts??1;termination='failed';fail(error instanceof Error?error.message:'transition-failed',currentEvidence?[currentEvidence]:[]);break;}
  }
