@@ -16,6 +16,7 @@ import { SourceError, SourceTransport, type SourceResult } from '../sources/tran
 import { canonical, digest } from './venue-data.js';
 import { VenueBundleResponseSchema, type VenueBundle } from './venue-contract.js';
 import { runVenueMachine, venueEngineHash } from './venue-engine.js';
+import { MAX_VENUE_GRAPH_BYTES } from './venue-response-limit.js';
 import type { VenueHelpers } from '../parsing/venue-helpers.js';
 import { venueParsingClosureHash } from './venue-parsing-stage.js';
 import { withHostedTransition } from './hosted-transition.js';
@@ -61,6 +62,7 @@ export function createVenueAdapter(
     async collect(request, services) {
       const startedAt = services.referenceTime ?? services.clock(),
         sources: SourceOutcome[] = [];
+      let receivedBytes = 0;
       for (const source of bundle.registry.sources) {
         const budget = {
           remainingRequests: source.maxRequests,
@@ -96,6 +98,8 @@ export function createVenueAdapter(
             },
             transition,
             async (wire) => {
+              if (receivedBytes > MAX_VENUE_GRAPH_BYTES)
+                throw Object.assign(Error('source-body-budget'), { sourceAttempts: 0 });
               const before = budget.remainingRequests;
               let page: SourceResult | undefined;
               try {
@@ -105,6 +109,17 @@ export function createVenueAdapter(
                   budget,
                   wire.representation ?? undefined,
                 );
+                receivedBytes += page.body.byteLength;
+                if (receivedBytes > MAX_VENUE_GRAPH_BYTES)
+                  return {
+                    url: page.url,
+                    status: page.status,
+                    contentType: page.contentType,
+                    body: '',
+                    captureHash: page.capture.sha256,
+                    attempts: page.attempts,
+                    errorCode: 'source-body-budget',
+                  };
                 return {
                   ...normalizedResponse(page),
                   ...(bundle.format === 'row-facts-v2' && page.capturedAt !== undefined
@@ -127,9 +142,12 @@ export function createVenueAdapter(
                   if (
                     record.sha256 !== error.capture.sha256 ||
                     record.runId !== request.runId ||
+                    !Number.isSafeInteger(record.bytes) ||
+                    record.bytes < 0 ||
                     !source.allowedHosts.includes(new URL(record.finalUrl).hostname)
                   )
                     throw Error('capture-provenance-invalid');
+                  receivedBytes += record.bytes;
                   return {
                     url: record.finalUrl,
                     status: record.status,
@@ -137,7 +155,10 @@ export function createVenueAdapter(
                     body: '',
                     captureHash: record.sha256,
                     attempts: record.attempts,
-                    errorCode: `source-${error.code}${error.status ? '-' + error.status : ''}`,
+                    errorCode:
+                      receivedBytes > MAX_VENUE_GRAPH_BYTES
+                        ? 'source-body-budget'
+                        : `source-${error.code}${error.status ? '-' + error.status : ''}`,
                   };
                 }
                 const failure = Object.assign(

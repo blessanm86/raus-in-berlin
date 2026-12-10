@@ -5,7 +5,11 @@ import { resolveBerlinCivilTime } from '@raus-in-berlin/events';
 import { venueParsingHelpers, type VenueHelpers } from '../parsing/venue-helpers.js';
 import { coverageGate } from '../sources/coverage-gate.js';
 import { canonical, digest } from './venue-data.js';
-import { MAX_VENUE_RESPONSE_BYTES, ZIG_ZAG_RESPONSE_LIMIT } from './venue-response-limit.js';
+import {
+  MAX_VENUE_GRAPH_BYTES,
+  MAX_VENUE_RESPONSE_BYTES,
+  ZIG_ZAG_RESPONSE_LIMIT,
+} from './venue-response-limit.js';
 import { buildVenueObservation } from './venue-row.js';
 export const VENUE_ENGINE_SOURCE = String.raw`async function drive(config, transition, get, hash, parsing, coverageGate, buildObservation) {
  // The embedded graph driver runs from the read-only stage; the installed runtime passes the same factory's result.
@@ -39,8 +43,8 @@ export const VENUE_ENGINE_SOURCE = String.raw`async function drive(config, trans
   try {
    const response=await get(request);responseSeen=true;wireAttempts+=response.attempts??1;currentEvidence={sourceId:source.id,runId,url:response.url,captureHash:response.captureHash,locator:'response',excerpt:null};if(wireAttempts>source.maxRequests)throw Error('request-cap');if(response.errorCode)throw Error(response.errorCode);
    const responseBytes=byteSize(response.body);
-   receivedBytes+=responseBytes;if(receivedBytes>8388608)throw Error('source-body-budget');
    if(responseBytes>maxResponseBytes)throw Error('response-size-limit');
+   receivedBytes+=responseBytes;if(receivedBytes>${MAX_VENUE_GRAPH_BYTES})throw Error('source-body-budget');
    if(response.status!==200)throw Error('source-http-'+response.status);
    checkedUrl(response.url);
    if(hash(response.body)!==response.captureHash)throw Error('capture-hash-mismatch');

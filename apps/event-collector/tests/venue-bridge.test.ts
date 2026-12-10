@@ -1,6 +1,6 @@
 import { mkdtemp, rm, readFile, readdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -16,6 +16,7 @@ import { createMaintenanceStore, canonical, digest } from '../src/maintenance/ca
 import { assertVenueParser } from '../src/maintenance/venue-syntax.js';
 import {
   VenueBundleResponseSchema,
+  ReplayGraphManifestSchema,
   ReplayInputSchema,
   VenueWorkerBundleResponseSchema,
 } from '../src/maintenance/venue-contract.js';
@@ -52,7 +53,12 @@ import {
   simulateVenueInstallation,
 } from '../src/maintenance/venue-install.js';
 import { COMPILER_FILES, COMPILER_VERSION } from '../src/maintenance/compiler-pin.js';
-import { ISOLATION_IMAGE, ISOLATION_VERSION } from '../src/maintenance/isolation.js';
+import {
+  HOSTED_LEGACY_REPLAY_IMAGE,
+  ISOLATION_IMAGE,
+  ISOLATION_VERSION,
+  createHostedVenueIsolation,
+} from '../src/maintenance/isolation.js';
 import { orchestrateVenueWorker } from '../src/maintenance/venue-worker.js';
 import {
   syntheticBundle,
@@ -65,6 +71,7 @@ import {
   row,
   response,
   expectedObservation,
+  expectedValue,
 } from '../acceptance/fixtures/venue-machine.mjs';
 const dirs: string[] = [];
 afterEach(async () => {
@@ -225,6 +232,45 @@ it('builds stable row identity and evidence in the staged graph without delegati
   expect(
     (await rowGraph([{ ...rows[0], payloadHash: 'forged' }])).diagnostics.map((d) => d.code),
   ).toContain('transition-row-invalid');
+});
+
+it('stages a relocation with historical time and room without inventing a destination', async () => {
+  const notice = {
+    kind: 'relocation',
+    text: 'The event will no longer take place in the main hall.',
+    priorSchedule: { show: { date: '2026-10-25', time: '02:15' } },
+    priorLocationIds: ['location:synthetic'],
+  };
+  const row = { title: 'Relocated concert', locator: '#relocation', notices: [notice] };
+  const result = await rowGraph([row]);
+  expect(result.scopeComplete).toBe(false);
+  expect(result.diagnostics.map((d) => d.code)).toContain('required-room-missing');
+  expect(result.observations[0]?.facts).toMatchObject({
+    kind: 'notice',
+    locationIds: [],
+    schedule: { show: null },
+    notices: [
+      {
+        ...notice,
+        priorSchedule: {
+          show: {
+            localDate: '2026-10-25',
+            localTime: '02:15',
+            resolution: 'ambiguous',
+            instant: null,
+          },
+        },
+        replacementOccurrenceId: null,
+        evidence: [{ url: home, locator: '#relocation' }],
+      },
+    ],
+  });
+  const malformed = await rowGraph([
+    { ...row, notices: [{ ...notice, priorLocationIds: ['location:unregistered'] }] },
+  ]);
+  expect(malformed.scopeComplete).toBe(false);
+  expect(malformed.observations).toEqual([]);
+  expect(malformed.diagnostics.map((d) => d.code)).toContain('transition-row-invalid');
 });
 
 it('warns about aggregate optional field loss even when no previous key matches', async () => {
@@ -516,10 +562,9 @@ it.each([
   [[1_327_571], 'success', 1, undefined],
   [[2_097_152], 'success', 1, undefined],
   [[2_097_153], 'failed', 0, 'response-size-limit'],
-  [Array<number>(4).fill(2_097_152), 'success', 4, undefined],
-  [[...Array<number>(4).fill(2_097_152), 512], 'partial', 4, 'source-body-budget'],
+  [[...Array<number>(4).fill(2_097_152), 512], 'success', 5, undefined],
 ] as const)(
-  'bounds individual and cumulative UTF-8 response bytes: %j',
+  'measures individual page limits in UTF-8 bytes: %j',
   async (sizes, status, parsedPages, code) => {
     const bundle = VenueBundleResponseSchema.parse(syntheticBundle());
     const responses = sizes.map((size, index) => {
@@ -562,6 +607,135 @@ it.each([
     );
     expect(result.diagnostics[0]?.code).toBe(code);
   },
+);
+
+it('retains the unreviewed limits and requires the exact reviewed raised attempt sum', () => {
+  const input = syntheticBundle();
+  const source = input.registry.sources[0]!;
+  source.maxRequests = 128;
+  source.maxDurationMs = 300_000;
+  expect(VenueBundleResponseSchema.safeParse(input).success).toBe(true);
+  source.maxRequests = 129;
+  expect(VenueBundleResponseSchema.safeParse(input).success).toBe(false);
+  expect(
+    VenueBundleResponseSchema.safeParse({ ...input, reviewedRequestBudget: 130 }).success,
+  ).toBe(false);
+  expect(
+    VenueBundleResponseSchema.safeParse({ ...input, reviewedRequestBudget: 129 }).success,
+  ).toBe(true);
+  expect(
+    VenueWorkerBundleResponseSchema.safeParse({ ...input, reviewedRequestBudget: 129 }).success,
+  ).toBe(false);
+  source.maxDurationMs++;
+  expect(
+    VenueBundleResponseSchema.safeParse({ ...input, reviewedRequestBudget: 129 }).success,
+  ).toBe(false);
+  source.maxDurationMs--;
+  source.maxRequests = 3_001;
+  expect(
+    VenueBundleResponseSchema.safeParse({ ...input, reviewedRequestBudget: 3_001 }).success,
+  ).toBe(false);
+});
+
+it('bounds saved raw bytes independently of response count', () => {
+  const input = scenarioInput(scenarios()[0]!);
+  const fullPage = { ...input.responses[0]!, body: 'é'.repeat(1024 * 1024) };
+  const fullGraph = Array.from({ length: 64 }, () => fullPage);
+  expect(ReplayInputSchema.safeParse({ ...input, responses: fullGraph }).success).toBe(true);
+  expect(
+    ReplayInputSchema.safeParse({ ...input, responses: [...fullGraph, input.responses[0]!] })
+      .success,
+  ).toBe(false);
+  const tinyPage = input.responses[0]!;
+  const fullCount = Array.from({ length: 3_000 }, () => tinyPage);
+  expect(ReplayInputSchema.safeParse({ ...input, responses: fullCount }).success).toBe(true);
+  expect(
+    ReplayInputSchema.safeParse({ ...input, responses: [...fullCount, tinyPage] }).success,
+  ).toBe(false);
+});
+
+// Exact-head generated CI pulls this image. Ordinary Node-only runs do not.
+it.skipIf(
+  !existsSync('/var/run/docker.sock') ||
+    spawnSync(
+      '/usr/bin/docker',
+      ['--host', 'unix:///var/run/docker.sock', 'image', 'inspect', HOSTED_LEGACY_REPLAY_IMAGE],
+      { stdio: 'ignore', timeout: 5000 },
+    ).status !== 0,
+)(
+  'replays a 145-page graph over 8 MiB inside the unchanged sandbox',
+  async () => {
+    const raw = syntheticBundle();
+    raw.registry.sources[0]!.maxRequests = 200;
+    const bundle = VenueBundleResponseSchema.parse({ ...raw, reviewedRequestBudget: 200 });
+    const pages = new Map<string, Buffer>();
+    const observations = [];
+    const responses = [];
+    const padding = 'é'.repeat(30_000);
+    for (let i = 0; i < 145; i++) {
+      const event = row(`show-${String(i).padStart(3, '0')}`, `Show ${i}`);
+      const page = response(i === 0 ? home : `${home}?page=${i}`, {
+        rows: [event],
+        next: i < 144 ? `${home}?page=${i + 1}` : null,
+        padding,
+      });
+      pages.set(page.captureHash, Buffer.from(page.body));
+      observations.push(expectedObservation(event, page));
+      responses.push(page);
+    }
+    expect([...pages.values()].reduce((bytes, page) => bytes + page.length, 0)).toBeGreaterThan(
+      8_388_608,
+    );
+    const input = ReplayGraphManifestSchema.parse({
+      ...scenarioInput(scenarios()[0]!),
+      responses: responses.map(({ body: _body, ...metadata }) => metadata),
+    });
+    const body = canonical(input);
+    const code = graphWrapper(bundle.parser.code, bundle);
+    const sandbox = createHostedVenueIsolation();
+    expect((await sandbox.verify()).verified).toBe(true);
+    const request = {
+      schemaVersion: 1 as const,
+      artifact: { language: 'javascript-module' as const, code, sha256: digest(code) },
+      fixtures: [{ id: 'large-graph', body, sha256: digest(body) }],
+    };
+    const graphPages = {
+      sourceId: input.sourceId,
+      hashes: responses.map(({ captureHash }) => captureHash),
+      async read(hash: string) {
+        return pages.get(hash)!;
+      },
+    };
+    expect(
+      await sandbox.executeGraphDigest(
+        request,
+        undefined,
+        venueParsingClosureHash(),
+        venueEngineHash(),
+        graphPages,
+      ),
+    ).toMatchObject({
+      status: 'accepted',
+      value: {
+        results: [{ value: { sha256: digest(canonical(expectedValue(responses, observations))) } }],
+      },
+    });
+    const lastHash = graphPages.hashes.at(-1)!;
+    pages.set(lastHash, Buffer.from('tampered page'));
+    expect(
+      await sandbox.executeGraphDigest(
+        request,
+        undefined,
+        venueParsingClosureHash(),
+        venueEngineHash(),
+        graphPages,
+      ),
+    ).toEqual({
+      status: 'rejected',
+      code: 'graph-page-hash-or-size',
+    });
+  },
+  45_000,
 );
 
 it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock'))(
@@ -795,6 +969,24 @@ it('held-out response overlap and incomplete per-source suites are rejected', as
   const bad = structuredClone(f.suite);
   bad.cases[1]!.inputHash = bad.cases[0]!.inputHash;
   await expect(freezeVenueReplaySuite(f.store, bad)).rejects.toThrow();
+
+  const [training, held] = scenarios();
+  const input = scenarioInput(held!);
+  const pages = await Promise.all(
+    input.responses.map(async ({ body, ...page }) => ({
+      ...page,
+      captureHash: await f.store.put(body),
+    })),
+  );
+  const manifest = ReplayGraphManifestSchema.parse({ ...input, responses: pages });
+  const suite = structuredClone(f.suite);
+  suite.cases[1]!.inputHash = await f.store.put(canonical(manifest));
+  await expect(freezeVenueReplaySuite(f.store, suite)).resolves.toMatch(/^[a-f0-9]{64}$/);
+  manifest.responses[1]!.captureHash = await f.store.put(training!.responses[0]!.body);
+  suite.cases[1]!.inputHash = await f.store.put(canonical(manifest));
+  await expect(freezeVenueReplaySuite(f.store, suite)).rejects.toThrow(
+    'Source-body train/held-out overlap',
+  );
 });
 it('installer projections preserve exact model code and immutable source versions; no synthetic installation enters a checkout', async () => {
   const bundle = syntheticBundle(),
@@ -817,6 +1009,17 @@ it('installer projections preserve exact model code and immutable source version
       },
     ]),
   ).toContain("load:()=>import('./synthetic/v1/adapter.js')");
+});
+it('accepts 1,024 catalog rows and rejects the next row', () => {
+  const rows = Array.from({ length: 1025 }, (_, i) => ({
+    slug: 'synthetic',
+    version: `v${i + 1}`,
+    providerId: 'synthetic',
+    promotionHash: 'a'.repeat(64),
+    active: i === 0,
+  }));
+  expect(catalogIndex(rows.slice(0, 1024))).toContain("import('./synthetic/v1024/adapter.js')");
+  expect(() => catalogIndex(rows)).toThrow(/<=1024 items/);
 });
 it('a reviewed synthetic install writes an active exact package without activating existing inactive venues or allowing repository apply', async () => {
   const { dir, store, bundle, bundleHash, suite } = await setup();
