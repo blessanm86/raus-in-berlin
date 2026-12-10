@@ -1,0 +1,95 @@
+{
+  "promotionHash": "a97cdc60d09b53276a68710b8cc977cede908cedb7e34beefe0d9a0e85cf100f",
+  "registry": {
+    "schemaVersion": 1,
+    "venues": [
+      {
+        "schemaVersion": 1,
+        "id": "venue:tempodrom",
+        "aliases": [],
+        "name": "Tempodrom",
+        "locationIds": [
+          "location:tempodrom-grosse-arena",
+          "location:tempodrom-kleine-arena",
+          "location:tempodrom-building"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "sourceUrls": ["https://www.tempodrom.de/programm-und-tickets/"]
+      }
+    ],
+    "locations": [
+      {
+        "schemaVersion": 1,
+        "id": "location:tempodrom-grosse-arena",
+        "aliases": [],
+        "name": "Große Arena",
+        "venueId": "venue:tempodrom",
+        "parentLocationId": null,
+        "address": "Möckernstr. 10, 10963 Berlin",
+        "sourceUrls": ["https://www.tempodrom.de/location/grosse-arena/"]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:tempodrom-kleine-arena",
+        "aliases": [],
+        "name": "Kleine Arena",
+        "venueId": "venue:tempodrom",
+        "parentLocationId": null,
+        "address": "Möckernstr. 10, 10963 Berlin",
+        "sourceUrls": ["https://www.tempodrom.de/location/kleine-arena/"]
+      },
+      {
+        "schemaVersion": 1,
+        "id": "location:tempodrom-building",
+        "aliases": [],
+        "name": "Tempodrom",
+        "venueId": "venue:tempodrom",
+        "parentLocationId": null,
+        "address": "Möckernstr. 10, 10963 Berlin",
+        "sourceUrls": ["https://www.tempodrom.de/location/"]
+      }
+    ],
+    "sources": [
+      {
+        "schemaVersion": 1,
+        "id": "source:tempodrom-programme",
+        "adapterVersion": "tempodrom-html-v2",
+        "origin": "venue-owned",
+        "venuePageUrl": "https://www.tempodrom.de/programm-und-tickets/",
+        "delegationUrl": null,
+        "allowedHosts": ["www.tempodrom.de"],
+        "entryUrls": ["https://www.tempodrom.de/programm-und-tickets/"],
+        "servedVenueIds": ["venue:tempodrom"],
+        "servedLocationIds": [
+          "location:tempodrom-grosse-arena",
+          "location:tempodrom-kleine-arena",
+          "location:tempodrom-building"
+        ],
+        "discovery": "html",
+        "terminationRule": "Unfiltered full programme visible/JSON-LD URL inventory agreement, every scope-overlapping primary detail required for room, performance table and labelled timing/status, identical structured fields and supported complete explicit performance table/room/status semantics. Known client controls filter existing cards.",
+        "emptyResultRule": "Unexplained empty programme rejected; filtered empty bounds require complete unfiltered listing inventory and all overlapping required details. No current zero-programme layout established.",
+        "maxRequests": 200,
+        "maxDurationMs": 300000
+      }
+    ],
+    "providers": [
+      {
+        "schemaVersion": 1,
+        "id": "provider:tempodrom",
+        "venueId": "venue:tempodrom",
+        "sourceIds": ["source:tempodrom-programme"],
+        "locationIds": [
+          "location:tempodrom-grosse-arena",
+          "location:tempodrom-kleine-arena",
+          "location:tempodrom-building"
+        ],
+        "state": "enabled",
+        "blockedReason": null,
+        "coverageContractVersion": "tempodrom-html-v2",
+        "acceptanceUnit": "whole-provider",
+        "fixturePaths": ["apps/event-collector/tests/fixtures/tempodrom/manifest.json"]
+      }
+    ]
+  }
+}

@@ -10,11 +10,15 @@
       "attemptReceiptHash": "f9d20244a0b36401a2f62cd971c0e94b401159173e385bf7ca304c44002abe58",
       "replayEvidenceHash": "8adaec1a122699ec9adeda85ff74b40cae46c3eb2d9ca86ba138021854bca1cd",
       "reviewHash": "41f027f9bc18987be585b496bb66ae6ecc8fb46384eb7c5d9af980395e0764a9",
-      "providerDirectories": ["tempodrom"]
+      "providerDirectories": [
+        "tempodrom"
+      ]
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/normalize.ts",
@@ -26,7 +30,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
@@ -46,7 +52,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
@@ -58,7 +66,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
@@ -74,7 +84,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
@@ -90,7 +102,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/definition.ts",
@@ -111,7 +125,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/definition.ts",
@@ -132,7 +148,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/definition.ts",
@@ -153,7 +171,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["tempodrom"],
+      "providerDirectories": [
+        "tempodrom"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/tempodrom/adapter.ts",
@@ -166,6 +186,20 @@
       ],
       "replayTest": "tests/tempodrom-adapter.test.ts",
       "replayFixture": "tests/fixtures/tempodrom/detail-crawl-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "tempodrom",
+          "version": "tempodrom-programme-v1",
+          "bundleHash": "a320223d174bb576e802a5a308b4846cc0799f6d40082223dd524adca68146dc",
+          "promotionHash": "a97cdc60d09b53276a68710b8cc977cede908cedb7e34beefe0d9a0e85cf100f",
+          "replayEvidenceHash": "51bc9a5e8c7d6bde2b97737cce0abea8da604f14281c3e1daa9ef854b96353e0"
+        }
+      ],
+      "retiresLegacy": "tempodrom",
+      "legacyParityHash": "b26cb457e7af15e62e57d3e941e0a9db5c462dde0a610b962c1a9492a803cf70"
     }
   ]
 }
