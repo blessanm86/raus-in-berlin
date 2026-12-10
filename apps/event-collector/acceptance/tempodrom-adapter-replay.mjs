@@ -60,8 +60,8 @@ const source = tempodromRegistry.sources[0],
   results = [],
   requests = [];
 const fixture = JSON.parse(
-    await readFile(join(repository, 'apps/event-collector/tests/fixtures/tempodrom/manifest.json')),
-  );
+  await readFile(join(repository, 'apps/event-collector/tests/fixtures/tempodrom/manifest.json')),
+);
 const fixturePage = (url, body, sha) => ({
   url,
   status: 200,
