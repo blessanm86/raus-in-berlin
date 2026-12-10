@@ -40,6 +40,8 @@ jobs:
       tooling: ${{ steps.select.outputs.tooling }}
       release: ${{ steps.select.outputs.release }}
       venue_replays: ${{ steps.admission.outputs.replays }}
+      venue_engine_members: ${{ steps.admission.outputs.engine_members }}
+      venue_base: ${{ steps.admission.outputs.base }}
     steps:
       # Validate using accepted policy before any candidate code executes. Keep
       # the BLE-358 sparse checkout out of the credential-bearing deploy job.
@@ -66,6 +68,8 @@ jobs:
           replays=$(jq -c '.replayTests // []' <<< "$result")
           echo "$result"
           echo "replays=$replays" >> "$GITHUB_OUTPUT"
+          echo "engine_members=$(jq -c '.engineMembers // []' <<< "$result")" >> "$GITHUB_OUTPUT"
+          echo "base=$(jq -er '.base' <<< "$result")" >> "$GITHUB_OUTPUT"
           mode=$(jq -r 'if (.replayTests | length) > 0 then "focused" elif .outcome == "reviewed-legacy-transition" then "legacy" else "none" end' <<< "$result")
           echo "replay_mode=$mode" >> "$GITHUB_OUTPUT"
       # The reporter trusts this evidence only when the exact base and head workflow blobs match.
@@ -282,12 +286,33 @@ jobs:
         if: needs.changes.outputs.venue_replays != '' && needs.changes.outputs.venue_replays != '[]'
         env:
           VENUE_REPLAYS: ${{ needs.changes.outputs.venue_replays }}
+          ENGINE_MEMBERS: ${{ needs.changes.outputs.venue_engine_members }}
+          VENUE_BASE: ${{ needs.changes.outputs.venue_base }}
         run: |
           replays=$(jq -er '.[]' <<< "$VENUE_REPLAYS")
           if grep -q -- '-generated-replay\.test\.ts$' <<< "$replays"; then
             sudo chown "$(id -u)" /var/run/docker.sock
             image=$(node --input-type=module -e 'import { HOSTED_LEGACY_REPLAY_IMAGE } from "./apps/event-collector/dist/maintenance/isolation.js"; console.log(HOSTED_LEGACY_REPLAY_IMAGE)')
             /usr/bin/docker --host unix:///var/run/docker.sock pull --platform linux/amd64 "$image"
+          fi
+          config=(--config ../../vitest.config.mts)
+          if [[ "$ENGINE_MEMBERS" != '[]' ]]; then
+            [[ "$VENUE_BASE" =~ ^[0-9a-f]{40}$ && "$(git rev-parse HEAD)" == "$RELEASE_SHA" ]]
+            scratch=$(mktemp -d)
+            incumbent="$scratch/incumbent"
+            trap 'git worktree remove --force "$incumbent"; rm -rf -- "$scratch"' EXIT
+            git fetch --no-tags --depth=1 origin "$VENUE_BASE"
+            git worktree add --detach "$incumbent" "$VENUE_BASE"
+            comparison="$incumbent/scripts/model-policy"
+            mapfile -t member_replays < <(jq -er '.[] | "tests/\(.slug)-generated-replay.test.ts"' <<< "$ENGINE_MEMBERS")
+            [[ ${#member_replays[@]} -gt 0 ]]
+            pnpm -C "$incumbent" install --offline --frozen-lockfile
+            pnpm -C "$incumbent" exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
+            VENUE_REPLAY_ROOT="$incumbent" VENUE_REPLAY_CAPTURE="$scratch/incumbent.ndjson" \
+              pnpm -C "$incumbent" --filter @raus-in-berlin/event-collector exec vitest run \
+              --config "$comparison/engine-comparison.vitest.mts" "${member_replays[@]}"
+            config=(--config "$comparison/engine-comparison.vitest.mts")
+            export VENUE_REPLAY_ROOT="$GITHUB_WORKSPACE" VENUE_REPLAY_CAPTURE="$scratch/successor.ndjson"
           fi
           while IFS= read -r replay; do
             [[ "$replay" =~ ^tests/([a-z][a-z0-9-]{0,63})-(generated-replay|adapter|acceptance)\.test\.ts$ ]]
@@ -296,12 +321,16 @@ jobs:
                 node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typescript/typescript-linux-x64/lib
             fi
             report=$(mktemp)
-            pnpm --filter @raus-in-berlin/event-collector exec vitest run --config ../../vitest.config.mts \
+            pnpm --filter @raus-in-berlin/event-collector exec vitest run "${config[@]}" \
               --reporter=json --outputFile="$report" "$replay"
             jq -e --arg path "$(realpath "apps/event-collector/$replay")" \
               '.success and any(.testResults[]; .name == $path and any(.assertionResults[]; .status == "passed"))' "$report"
             rm "$report"
           done <<< "$replays"
+          if [[ "$ENGINE_MEMBERS" != '[]' ]]; then
+            node "$comparison/engine-comparison.mjs" "$incumbent" "$GITHUB_WORKSPACE" \
+              "$scratch/incumbent.ndjson" "$scratch/successor.ndjson" "$ENGINE_MEMBERS"
+          fi
       - name: Run events and collector tests
         run: |
           pnpm --filter @raus-in-berlin/events exec vitest run --config ../../vitest.config.mts tests/revision-retention.test.ts

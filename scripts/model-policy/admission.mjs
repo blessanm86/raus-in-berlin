@@ -22,6 +22,19 @@ const legacyPredecessors = 'scripts/checkpoints/legacy-predecessors/';
 const templatePath = `${collector}src/maintenance/generated-adapter-template.json`;
 const hostedPinsPath = `${collector}src/maintenance/hosted-transition-pins.json`;
 const hostedTransitionPath = `${collector}src/maintenance/hosted-transition.ts`;
+const groupedEnginePaths = new Set([
+  ...[
+    'compiler-pin',
+    'transition-declarations',
+    'venue-contract',
+    'venue-engine',
+    'venue-row',
+    'venue-runtime',
+    'hosted-transition',
+  ].map((name) => `${collector}src/maintenance/${name}.ts`),
+  ...['coverage-gate', 'critical-fields'].map((name) => `${collector}src/sources/${name}.ts`),
+  `${collector}tests/venue-bridge.test.ts`,
+]);
 const workflowPaths = [
   '.github/workflows/collector.yml',
   '.github/workflows/web-deploy.yml',
@@ -51,7 +64,7 @@ const blobSha = (bytes) =>
     .update(`blob ${Buffer.byteLength(bytes)}\0`)
     .update(bytes)
     .digest('hex');
-const canonical = (value) =>
+export const canonical = (value) =>
   value === null || typeof value !== 'object'
     ? JSON.stringify(value)
     : Array.isArray(value)
@@ -278,7 +291,13 @@ async function retirementWiring(dir, readBefore, readAfter) {
 }
 
 /** Operates only on Git data with rules supplied by the accepted base. */
-export async function assessVenueTree(tree, baseTree, readBlob, replayTests = new Set()) {
+export async function assessVenueTree(
+  tree,
+  baseTree,
+  readBlob,
+  replayTests = new Set(),
+  comparison = {},
+) {
   const before = files(baseTree),
     after = files(tree);
   const readBefore = readAt(before, readBlob),
@@ -467,6 +486,8 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
         'scripts/model-policy/layout.mjs',
         'scripts/model-policy/admission.mjs',
         'scripts/model-policy/check.mjs',
+        'scripts/model-policy/engine-comparison.mjs',
+        'scripts/model-policy/engine-comparison.vitest.mts',
         'scripts/collection/compile-installed-venue.mjs',
         'nx.json',
         'vitest.config.mts',
@@ -509,10 +530,72 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
         retirement.packages.length === 1,
       'Legacy retirement requires one directory and one generated installation',
     );
+  const group = added.find((entry) => entry?.kind === 'engine-requalification');
+  if (group) {
+    assert(
+      added.length === 1 &&
+        group.origin === 'agent' &&
+        engineChange &&
+        !toolchainChange &&
+        !helperChange &&
+        !retirement &&
+        Object.keys(group).length === 4 &&
+        isHash(group.comparisonHash) &&
+        Array.isArray(group.packages) &&
+        active.length > 0 &&
+        group.packages.length === active.length,
+      'Grouped admission requires one whole-engine requalification',
+    );
+    const slugs = new Set(active.map((row) => row.slug));
+    const groupPaths = new Set(
+      proposedPolicy.combined
+        ? [policyPath, catalogPath, indexPath]
+        : [venuePolicyPath([...slugs].sort()[0]), ...[...slugs].map(venueCatalogPath)],
+    );
+    const successors = [];
+    for (const pkg of group.packages) {
+      assert(
+        pkg &&
+          slugs.delete(pkg.slug) &&
+          typeof pkg.version === 'string' &&
+          version.test(pkg.version) &&
+          isHash(pkg.outputHash) &&
+          isHash(pkg.replayInputsHash),
+        'Grouped engine admission must bind each active venue and its replay',
+      );
+      const replay = `${collector}tests/${pkg.slug}-generated-replay.test.ts`;
+      const fixtures = `${collector}tests/fixtures/${pkg.slug}/`;
+      const inputs = [
+        replay,
+        ...[...before.keys()].filter((path) => path.startsWith(fixtures)).sort(),
+      ];
+      assert(
+        inputs.every((path) => regular(before.get(path))) &&
+          pkg.replayInputsHash ===
+            digest(canonical(inputs.map((path) => [path, before.get(path).sha]))),
+        `Grouped engine replay or fixture evidence differs: ${pkg.slug}`,
+      );
+      successors.push(`${generated}${pkg.slug}/${pkg.version}/`);
+    }
+    assert.equal(
+      group.comparisonHash,
+      digest(canonical([...group.packages].sort((a, b) => (a.slug < b.slug ? -1 : 1)))),
+      'Grouped engine comparison does not bind every member proof',
+    );
+    const outside = changes.find(
+      (path) =>
+        !groupPaths.has(path) &&
+        !groupedEnginePaths.has(path) &&
+        !successors.some((prefix) => path.startsWith(prefix)),
+    );
+    assert(!outside, `Grouped engine requalification changes an unrelated path: ${outside}`);
+  }
   const packages = new Map();
   for (const entry of added) {
     assert(
-      entry && ['model-output', 'coordinator', 'agent'].includes(entry.origin),
+      entry &&
+        ['model-output', 'coordinator', 'agent'].includes(entry.origin) &&
+        (entry.kind === undefined || entry === group),
       'Missing venue change origin',
     );
     assert(
@@ -526,10 +609,12 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
     const dirs = entry.providerDirectories;
     const installs = entry.packages ?? [];
     assert(
-      Array.isArray(installs) && installs.length <= 16 && (installs.length || dirs?.length),
+      Array.isArray(installs) &&
+        (entry === group || installs.length <= 16) &&
+        (installs.length || dirs?.length),
       'Empty or invalid venue transition',
     );
-    if (entry.origin === 'agent')
+    if (entry.origin === 'agent' && entry !== group)
       assert(
         (dirs === undefined ? installs.length === 1 : installs.length === 0) &&
           entry.attemptReceiptHash === undefined,
@@ -636,7 +721,7 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
         }
       }
     }
-    if (entry.change !== 'behavior-preserving')
+    if (entry.change !== 'behavior-preserving' && entry !== group)
       assert(installs.length <= 1, 'Use one generated package per installation');
     for (const pkg of installs) {
       assert(
@@ -774,6 +859,7 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
   }
   const old = new Map(priorRows.map((row) => [`${row.slug}/${row.version}`, row]));
   const engineRequalifications = new Map();
+  const groupedMembers = [];
   if (engineChange && !toolchainChange && !helperChange) {
     for (const row of rows) {
       const key = `${row.slug}/${row.version}`;
@@ -811,6 +897,10 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
     );
     const incumbent = needsReplacement.get(row.providerId);
     const engineRequalification = engineRequalifications.has(key);
+    assert(
+      !group || engineRequalification,
+      'Grouped engine admission requires an active predecessor',
+    );
     if (pkg.origin === 'agent') {
       assert(pkg.workerReportHash === undefined, 'Agent admission cannot claim a worker report');
       assert(
@@ -971,6 +1061,13 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
             canonical(withoutInstallationVersion(prior)),
         'Agent engine requalification must preserve the reviewed parser, source contract and registry',
       );
+      if (group)
+        groupedMembers.push({
+          slug: row.slug,
+          providerId: row.providerId,
+          sourceIds: prior.registry.sources.map(({ id }) => id),
+          outputHash: pkg.outputHash,
+        });
     } else {
       assert(
         bundle.registryVersion === undefined,
@@ -1035,5 +1132,9 @@ export async function assessVenueTree(tree, baseTree, readBlob, replayTests = ne
   assert.equal(packages.size, 0, 'Unused generated admission evidence');
   assert.equal(generatedChanges.size, 0, 'Unexpected generated file change');
   requireRequalification();
+  if (group) {
+    comparison.members = groupedMembers;
+    return 'reviewed-engine-requalification';
+  }
   return 'reviewed-generated-transition';
 }
