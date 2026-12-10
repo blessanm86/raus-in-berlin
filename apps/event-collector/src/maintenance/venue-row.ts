@@ -228,12 +228,21 @@ export function buildVenueObservation(
   if (!show && (row.show != null || kind === 'performance' || (!notice && !notices.length)))
     return drop('missing-date');
   const date = show?.localDate;
-  if (
-    date &&
-    scope.kind === 'date-bounded' &&
-    ((scope.from && date < scope.from) || (scope.to && date > scope.to))
-  )
-    throw Error('transition-row-out-of-scope');
+  let overlappingEnd: EventFacts['schedule']['end'] = null;
+  if (show && scope.kind === 'date-bounded') {
+    if (scope.to && show.localDate > scope.to) throw Error('transition-row-out-of-scope');
+    if (scope.from && show.localDate < scope.from) {
+      // Date-only continuous runs remain in scope through their final civil day.
+      if (
+        kind !== 'notice' &&
+        show.resolution === 'date_only' &&
+        !rowWarnings.some(({ code }) => code === 'invalid-show-time')
+      )
+        overlappingEnd = clock(row.end, 'end');
+      if (overlappingEnd?.resolution !== 'date_only' || overlappingEnd.localDate < scope.from)
+        throw Error('transition-row-out-of-scope');
+    }
+  }
 
   if (row.occurrenceUrl != null && !occurrenceUrl)
     warn('invalid-occurrence-url', 'Unparseable occurrence URL');
@@ -280,7 +289,7 @@ export function buildVenueObservation(
   const schedule = {
     show,
     doors: clock(row.doors, 'doors'),
-    end: clock(row.end, 'end'),
+    end: overlappingEnd ?? clock(row.end, 'end'),
     rawDateText: optionalText(row.rawDateText, 'raw-date-text'),
   };
   if (row.doors != null && !schedule.doors) warn('invalid-doors', 'Unparseable doors');
