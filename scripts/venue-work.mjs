@@ -7,7 +7,9 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   generated,
+  policyOwner,
   slug as venueSlug,
+  validatePolicy,
   venueCatalogPath,
   venuePolicyPath,
 } from './model-policy/layout.mjs';
@@ -16,7 +18,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const collector = join(root, 'apps/event-collector');
 const scratch = join(root, '.local/event-collector/venue-work');
 const [command, slug, ...flags] = process.argv.slice(2);
-const usage = `pnpm venue:${command} <slug>${command === 'accept' ? ' [--live]' : ''}`;
+const legacy = flags.includes('--legacy');
+const usage = `pnpm venue:${command} <slug>${command === 'accept' ? ' [--legacy] [--live]' : ''}`;
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const json = (value) => JSON.stringify(value, null, 2) + '\n';
 let step = 'arguments';
@@ -27,7 +30,10 @@ try {
   else {
     assert(venueSlug.test(slug ?? ''), usage);
     assert(
-      !flags.length || (command === 'accept' && flags.length === 1 && flags[0] === '--live'),
+      !flags.length ||
+        (command === 'accept' &&
+          flags.length === new Set(flags).size &&
+          flags.every((flag) => flag === '--legacy' || flag === '--live')),
       usage,
     );
     const draft = join(scratch, slug);
@@ -61,13 +67,34 @@ try {
         await import('../apps/event-collector/dist/maintenance/venue-contract.js');
       const { venueAcceptance } =
         await import('../apps/event-collector/acceptance/venue-acceptance.ts');
+      const policyFile = join(root, venuePolicyPath(slug));
       const entry = generatedProviders.find((row) => row.slug === slug && row.active);
+      let history = [];
+      if (legacy) {
+        assert(
+          !generatedProviders.some((row) => row.slug === slug) &&
+            !existsSync(join(root, generated, slug)),
+          'Existing generated history requires the reviewed successor path',
+        );
+        assert(
+          existsSync(join(collector, 'src', 'venues', slug, 'definition.ts')),
+          'Legacy acceptance requires the incumbent definition before retirement',
+        );
+        if (existsSync(policyFile)) {
+          history = validatePolicy(await readJson(policyFile)).transitions;
+          assert(
+            history.length &&
+              history.every((transition) => policyOwner(transition) === slug) &&
+              !history.some((transition) => transition.packages?.length),
+            'Legacy acceptance requires an incumbent-only policy shard',
+          );
+        }
+      }
       let installed;
       if (entry) installed = await entry.load();
       else {
         assert(
-          !existsSync(join(root, generated, slug)) &&
-            !existsSync(join(root, venuePolicyPath(slug))),
+          !existsSync(join(root, generated, slug)) && (legacy || !existsSync(policyFile)),
           'Existing venue history requires the reviewed successor path',
         );
         const bundle = VenueBundleResponseSchema.parse({
@@ -92,17 +119,45 @@ try {
           adapter: createGeneratedAdapter(bundle),
         };
       }
+      const { defaultRegistry } = await import('../apps/event-collector/dist/cli/config.js');
+      const { additiveRegistryChange, projectLegacyCutover } =
+        await import('./checkpoints/registry-delta.mjs');
+      const current = await defaultRegistry();
+      const cutover = legacy
+        ? projectLegacyCutover(current, installed.registry, installed.bundle.providerId)
+        : null;
+      if (legacy) {
+        const { productionAdapters } =
+          await import('../apps/event-collector/dist/venues/registry.js');
+        assert(
+          installed.bundle.providerId === `provider:${slug}` &&
+            productionAdapters[installed.bundle.providerId] &&
+            cutover,
+          'Expected an exact version-only cutover of this venue’s legacy registry graph',
+        );
+      }
       const planFile = join(draft, 'acceptance.json');
       const plan = await readJson(
         existsSync(planFile) ? planFile : join(collector, 'acceptance/fixtures', `${slug}.json`),
       );
-      const [fixturePath] = installed.adapter.definition.fixturePaths;
+      const fixturePath = legacy
+        ? `tests/fixtures/${slug}/legacy-parity.json`
+        : installed.adapter.definition.fixturePaths[0];
       assert(
         fixturePath?.startsWith(`tests/fixtures/${slug}/`),
         'Set the replay suite in provider.fixturePaths',
       );
       const fixtureBytes = await readFile(join(collector, fixturePath), 'utf8');
-      const cases = JSON.parse(fixtureBytes);
+      let cases = JSON.parse(fixtureBytes);
+      if (legacy) {
+        assert(
+          Array.isArray(cases) &&
+            cases.length &&
+            cases.every((row) => /^[a-f0-9]{64}$/.test(row?.expectedLegacyOutputSha256 ?? '')),
+          'Legacy parity requires recorded incumbent output hashes',
+        );
+        cases = cases.map(({ expectedLegacyOutputSha256: _hash, ...row }) => row);
+      }
       assert(
         !Array.isArray(cases) ||
           !cases.some((row) => row?.input === null || row?.expected === null),
@@ -126,10 +181,6 @@ try {
       });
 
       step = 'registry delta';
-      const { defaultRegistry } = await import('../apps/event-collector/dist/cli/config.js');
-      const { additiveRegistryChange } = await import('./checkpoints/registry-delta.mjs');
-      const current = await defaultRegistry();
-      const after = entry ? current : combineGeneratedRegistry(current, [installed.bundle]);
       const before = entry
         ? Object.fromEntries(
             Object.entries(current).map(([key, value]) => [
@@ -140,15 +191,17 @@ try {
             ]),
           )
         : current;
-      const registry = additiveRegistryChange(
-        before,
-        after,
-        new Set([installed.bundle.providerId]),
-      );
+      const registry =
+        cutover?.registry ??
+        additiveRegistryChange(
+          before,
+          entry ? current : combineGeneratedRegistry(current, [installed.bundle]),
+          new Set([installed.bundle.providerId]),
+        );
       assert.deepEqual(
         registry?.providerIds,
         [installed.bundle.providerId],
-        'Expected only this venue’s disjoint additive graph',
+        'Expected only this venue’s registry change',
       );
       let install;
       if (!entry) {
@@ -160,6 +213,8 @@ try {
           plan,
           compilation,
           offline,
+          cutover,
+          history,
         });
       }
       console.log(
@@ -219,7 +274,7 @@ async function compileDraft(bundle) {
 async function stageInstall(
   bundle,
   registry,
-  { fixturePath, fixtureBytes, plan, compilation, offline },
+  { fixturePath, fixtureBytes, plan, compilation, offline, cutover, history },
 ) {
   const { GeneratedCatalogSchema, installationFiles } =
     await import('../apps/event-collector/dist/maintenance/venue-install.js');
@@ -240,6 +295,7 @@ async function stageInstall(
     plan,
     compilation,
     acceptance: offline,
+    ...(cutover && { legacyPredecessor: cutover.predecessor }),
   });
   const replayEvidenceHash = digest(replayEvidence);
   // This binds the bytes for review; the command itself cannot attest to reviewer approval.
@@ -254,11 +310,19 @@ async function stageInstall(
     [venuePolicyPath(slug)]: json({
       schemaVersion: 2,
       transitions: [
+        ...history,
         {
           origin: 'agent',
           packages: [{ slug, version, bundleHash, promotionHash, replayEvidenceHash }],
+          ...(cutover && { retiresLegacy: slug, legacyParityHash: digest(fixtureBytes) }),
         },
       ],
+    }),
+    ...(cutover && {
+      [`scripts/checkpoints/legacy-predecessors/${slug}.json`]: json({
+        promotionHash,
+        registry: cutover.predecessor,
+      }),
     }),
   };
   await writeFile(join(evidence, 'replay-evidence.json'), replayEvidence);

@@ -44,8 +44,12 @@ it('replays each active legacy provider by ID against its native fixture run', a
   const store = await evidenceStore();
   const fixture = await fifteenProviderFixture();
   const installed = await defaultServices();
-  const run = await collect({}, fixture.services);
-  expect(run.summary.accepted).toBe(15);
+  const generatedIds = new Set(
+    generatedProviders.filter((row) => row.active).map((row) => row.providerId),
+  );
+  const legacy = installed.registry.providers.filter((row) => !generatedIds.has(row.id));
+  const run = await collect({ venueIds: legacy.map(({ venueId }) => venueId) }, fixture.services);
+  expect(run.summary.accepted).toBe(legacy.length);
   const reportBytes = await readFile(run.reportPath!);
   const report = DetailedReportSchema.parse(JSON.parse(reportBytes.toString('utf8')));
   const reportHash = await store.put(reportBytes);
@@ -61,10 +65,6 @@ it('replays each active legacy provider by ID against its native fixture run', a
       bodyHash: await store.put(await readFile(join(captureDirectory, 'sha256', sidecar.sha256))),
     });
   }
-  const generatedIds = new Set(
-    generatedProviders.filter((row) => row.active).map((row) => row.providerId),
-  );
-  const legacy = installed.registry.providers.filter((row) => !generatedIds.has(row.id));
   expect(report.collection.results.map((row) => row.providerId).sort()).toEqual(
     legacy.map((row) => row.id).sort(),
   );

@@ -6,9 +6,9 @@ import { collect } from '../src/collector/collect.js';
 import { generatedProviders } from '../src/generated-venues/index.js';
 import { MasterSchema } from '../src/storage/master.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';
-import { milestoneThreeBaseRegistry } from '../src/venues/milestone-three-candidate.js';
 import { productionRegistry } from '../src/venues/registry.js';
 import { fifteenProviderFixture } from './helpers/fifteen-provider-fixture.js';
+import { tenProviderFixture } from './helpers/ten-provider-fixture.js';
 const expected = [
   'provider:heimathafen-neukoelln',
   'provider:schokoladen',
@@ -100,7 +100,7 @@ const canonical = (m: ReturnType<typeof MasterSchema.parse>) =>
       facts: { ...o.facts, notices: o.facts.notices.map(({ evidence, ...n }) => n) },
     }))
     .sort((a, b) => a.id.localeCompare(b.id));
-it('collects the fifteen legacy providers from scheduled defaults through genuine adapters', async () => {
+it('collects the first fifteen scheduled providers through their installed adapters', async () => {
   const f = await fifteenProviderFixture(),
     defaults = await defaultServices(),
     runtime = vi.fn(f.services.createRuntime!);
@@ -114,22 +114,26 @@ it('collects the fifteen legacy providers from scheduled defaults through genuin
   };
   const generated = generatedProviders.filter((row) => row.active);
   const generatedIds = new Set(generated.map((row) => row.providerId));
+  const laterGenerated = generated.filter((row) => !expected.includes(row.providerId));
   const generatedRegistries = await Promise.all(
-    generated.map(async (row) => (await row.load()).registry),
+    laterGenerated.map(async (row) => (await row.load()).registry),
   );
-  expect(defaults.registry.providers.map((p) => p.id)).toEqual([...expected, ...generatedIds]);
+  expect(defaults.registry.providers.map((p) => p.id)).toEqual([
+    ...expected,
+    ...laterGenerated.map(({ providerId }) => providerId),
+  ]);
   expect(
     Object.keys(defaults.adapters).filter((id) => !generatedIds.has(id)),
-    'Legacy production adapters: exact reviewed fifteen-provider membership',
-  ).toEqual(expected);
+    'Legacy production adapters retain their scheduled relative order',
+  ).toEqual(expected.filter((id) => !generatedIds.has(id)));
   expect(defaults.registry.sources.map((s) => s.id)).toEqual([
     ...expectedSources,
     ...generatedRegistries.flatMap((registry) => registry.sources.map((s) => s.id)),
   ]);
-  // Each generated replay owns its bundle; this fixture has only the fifteen legacy providers.
+  // This fixture has the first fifteen scheduled graphs, even when their adapters change.
   const request = {
     venueIds: defaults.registry.providers
-      .filter((p) => !generatedIds.has(p.id))
+      .filter((p) => expected.includes(p.id))
       .map((p) => p.venueId),
   };
   const result = await collect(request, services);
@@ -189,7 +193,7 @@ it('collects the fifteen legacy providers from scheduled defaults through genuin
       .filter((p) => p.selected)
       .map((p) => p.providerId)
       .sort(),
-  ).toEqual([...expected, ...generatedIds].sort());
+  ).toEqual([...expected, ...laterGenerated.map(({ providerId }) => providerId)].sort());
   expect(
     second
       .master!.sourceOccurrences.filter((o) => o.identity.sourceId === 'source:bi-nuu-programme')
@@ -218,9 +222,10 @@ it('collects the fifteen legacy providers from scheduled defaults through genuin
     captureDirectory: join(f.directory, 'historical/captures'),
     ledgerDirectory: join(f.directory, 'historical/ledgers'),
   };
+  const ten = await tenProviderFixture(f.services.clock());
   const historical = await collect(
     {},
-    { ...f.services, registry: milestoneThreeBaseRegistry, paths: oldPaths },
+    { ...f.services, registry: ten.services.registry, paths: oldPaths },
   );
   expect(historical.summary.accepted).toBe(10);
   const before = await readFile(oldPaths.masterPath);

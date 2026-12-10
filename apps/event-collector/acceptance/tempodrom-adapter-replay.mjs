@@ -4,21 +4,29 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { Socket } from 'node:net';
-import { tempodromRegistry } from '../dist/venues/tempodrom/definition.js';
-import { collectTempodromSource, createTempodromParser } from '../dist/venues/tempodrom/adapter.js';
-import { semanticFacts } from '../dist/venues/tempodrom/normalize.js';
-import { SourceTransport } from '../dist/sources/transport.js';
-const [rootArg, outArg] = process.argv.slice(2);
-assert(rootArg && outArg, 'Usage: node tempodrom-adapter-replay.mjs /audit-root /new-output');
+import { pathToFileURL } from 'node:url';
+const [rootArg, outArg, incumbentArg] = process.argv.slice(2);
+assert(
+  rootArg && outArg,
+  'Usage: node tempodrom-adapter-replay.mjs /audit-root /new-output [/built-incumbent-worktree]',
+);
 const root = resolve(rootArg),
   out = resolve(outArg);
-await mkdir(out, { recursive: false });
 globalThis.fetch = async () => {
   throw Error('Offline proof forbids network');
 };
 Socket.prototype.connect = function () {
   throw Error('Offline proof forbids socket');
 };
+const repository = resolve(incumbentArg ?? resolve(import.meta.dirname, '../../..'));
+const compiled = (path) => pathToFileURL(join(repository, 'apps/event-collector/dist', path));
+const { tempodromRegistry } = await import(compiled('venues/tempodrom/definition.js'));
+const { collectTempodromSource, createTempodromParser } = await import(
+  compiled('venues/tempodrom/adapter.js')
+);
+const { semanticFacts } = await import(compiled('venues/tempodrom/normalize.js'));
+const { SourceTransport } = await import(compiled('sources/transport.js'));
+await mkdir(out, { recursive: false });
 const digest = (b) => createHash('sha256').update(b).digest('hex'),
   saved = new Map(),
   manifests = [];
@@ -51,10 +59,9 @@ const source = tempodromRegistry.sources[0],
   stamp = new Date().toISOString(),
   results = [],
   requests = [];
-const repository = resolve(import.meta.dirname, '../../..'),
-  fixture = JSON.parse(
-    await readFile(join(repository, 'apps/event-collector/tests/fixtures/tempodrom/manifest.json')),
-  );
+const fixture = JSON.parse(
+  await readFile(join(repository, 'apps/event-collector/tests/fixtures/tempodrom/manifest.json')),
+);
 const fixturePage = (url, body, sha) => ({
   url,
   status: 200,

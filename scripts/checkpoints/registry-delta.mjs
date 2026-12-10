@@ -129,19 +129,31 @@ async function installedGraph(root, row, pkg) {
 
 function ownGraph(registry, provider) {
   const sources = registry.sources.filter((row) => provider.sourceIds.includes(row.id));
+  const served = new Set(sources.flatMap((row) => row.servedLocationIds));
+  const offsite = new Set(
+    registry.locations
+      .filter((row) => row.venueId === null && served.has(row.id))
+      .map((row) => row.id),
+  );
   if (
     provider.state !== 'enabled' ||
     sources.some((row) => !same(row.servedVenueIds, [provider.venueId])) ||
     registry.providers.some(
       (row) =>
         row.id !== provider.id && row.sourceIds.some((id) => provider.sourceIds.includes(id)),
+    ) ||
+    registry.sources.some(
+      (row) =>
+        !provider.sourceIds.includes(row.id) && row.servedLocationIds.some((id) => offsite.has(id)),
     )
   )
     return null;
   return {
     schemaVersion: registry.schemaVersion,
     venues: registry.venues.filter((row) => row.id === provider.venueId),
-    locations: registry.locations.filter((row) => row.venueId === provider.venueId),
+    locations: registry.locations.filter(
+      (row) => row.venueId === provider.venueId || offsite.has(row.id),
+    ),
     sources,
     providers: [provider],
   };
@@ -152,6 +164,36 @@ function withoutVersions(graph) {
     ...graph,
     providers: graph.providers.map(({ coverageContractVersion: _version, ...row }) => row),
     sources: graph.sources.map(({ adapterVersion: _version, ...row }) => row),
+  };
+}
+
+/** Project the first generated install into the exact slots of its legacy incumbent. */
+export function projectLegacyCutover(before, generated, providerId) {
+  const provider = before.providers.find((row) => row.id === providerId);
+  const predecessor = provider && ownGraph(before, provider);
+  if (
+    !predecessor ||
+    same(predecessor, generated) ||
+    !same(withoutVersions(predecessor), withoutVersions(generated))
+  )
+    return null;
+
+  const sources = new Map(generated.sources.map((row) => [row.id, row]));
+  const after = ProviderRegistrySchema.parse({
+    ...before,
+    providers: before.providers.map((row) => (row === provider ? generated.providers[0] : row)),
+    sources: before.sources.map((row) => sources.get(row.id) ?? row),
+  });
+  return {
+    predecessor,
+    registry: {
+      providerIds: [providerId],
+      rowCounts: Object.fromEntries(collections.map((key) => [key, 0])),
+      oldRegistrySha256: registryHash(before),
+      newRegistrySha256: registryHash(after),
+      deltaSha256: sha256(stableJson(registryDelta(before, after))),
+    },
+    after,
   };
 }
 

@@ -62,6 +62,7 @@ export function legacyDetailReplay(
                 status: 200,
                 body,
                 attempts: 1,
+                capturedAt: now,
                 contentType: 'text/html',
                 capture: {
                   sha256: createHash('sha256').update(body).digest('hex'),

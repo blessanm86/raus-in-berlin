@@ -23,12 +23,15 @@ const suite = z
     }),
   )
   .min(1);
+const responseEdit = z.strictObject({
+  response: z.number().int().nonnegative(),
+  before: z.string().min(1),
+  after: z.string().min(1),
+});
 const acceptancePlan = z.strictObject({
   seedCase: z.string().min(1),
-  change: z.strictObject({
-    response: z.number().int().nonnegative(),
-    before: z.string().min(1),
-    after: z.string().min(1),
+  change: responseEdit.extend({
+    corroboratingEdits: z.array(responseEdit).min(1).optional(),
     occurrenceKey: z.string().min(1),
     title: z.string().min(1),
   }),
@@ -257,21 +260,27 @@ export async function venueAcceptance({
     'Repeat did not retain current observation provenance',
   );
 
-  const { response, before, after, occurrenceKey, title } = config.change;
+  const { occurrenceKey, title, corroboratingEdits = [], ...change } = config.change;
+  const edits = [change, ...corroboratingEdits];
   const input = structuredClone(seed.input);
-  const changedResponse = input.responses[response];
-  assert(
-    changedResponse && before !== after && changedResponse.body.split(before).length === 2,
-    'Semantic control must replace a unique string in the specified response',
-  );
-  changedResponse.body = changedResponse.body.replace(before, () => after);
-  const hash = digest(changedResponse.body);
-  assert.notEqual(
-    hash,
-    changedResponse.captureHash,
-    'Semantic control did not change the response hash',
-  );
-  changedResponse.captureHash = hash;
+  for (const { response, before, after } of edits) {
+    const changedResponse = input.responses[response];
+    assert(
+      changedResponse && before !== after && changedResponse.body.split(before).length === 2,
+      'Semantic control must replace a unique string in the specified response',
+    );
+    changedResponse.body = changedResponse.body.replace(before, () => after);
+  }
+  for (const response of new Set(edits.map((edit) => edit.response))) {
+    const changedResponse = input.responses[response]!;
+    const hash = digest(changedResponse.body);
+    assert.notEqual(
+      hash,
+      changedResponse.captureHash,
+      'Semantic control did not change the response hash',
+    );
+    changedResponse.captureHash = hash;
+  }
   const changed = sourceFacts(accepted(await run('changed', input)).sourceOccurrences);
   const original = sourceFacts(baseline.sourceOccurrences);
   const target = original.findIndex((row) => row.identity.occurrenceKey === occurrenceKey);
@@ -297,9 +306,8 @@ export async function venueAcceptance({
   );
 
   setStep('required-response fault');
-  // For a multi-response graph, offer a changed fact before the fault when the
-  // semantic-control response is in the prefix. It must not replace prior facts.
-  const changeInPrefix = response < seed.input.responses.length - 1;
+  // Offer a changed fact before the fault only when every corroborating edit arrives first.
+  const changeInPrefix = edits.every(({ response }) => response < seed.input.responses.length - 1);
   const failed = await run('saved', changeInPrefix ? input : seed.input, true);
   const preserved = reviewedMaster(failed);
   const outcome = failed.collection?.results[0];

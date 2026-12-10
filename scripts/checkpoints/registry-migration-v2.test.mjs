@@ -9,7 +9,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MasterSchema, stableJson } from '../../apps/event-collector/dist/storage/master.js';
 import { report } from '../../apps/event-collector/tests/fixtures/storage-domain.ts';
 import { reportPath } from '../collection/object-paths.mjs';
-import { registryDelta, registryHash, reviewedRegistryChange } from './registry-delta.mjs';
+import {
+  projectLegacyCutover,
+  registryDelta,
+  registryHash,
+  reviewedRegistryChange,
+} from './registry-delta.mjs';
 import { migrateRegistryV2 } from './registry-migration-v2.mjs';
 import { immutableObjectCache } from './object-cache.mjs';
 import {
@@ -34,6 +39,45 @@ const git = (cwd, ...args) =>
   execFileSync('git', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
     .toString()
     .trim();
+
+test('legacy acceptance stages a version-only projection at the incumbent registry slots', () => {
+  const predecessor = structuredClone(report.registry);
+  const offsiteId = 'location:fixture-offsite';
+  predecessor.locations.push({
+    ...predecessor.locations[0],
+    id: offsiteId,
+    venueId: null,
+    parentLocationId: null,
+  });
+  predecessor.sources[0].servedLocationIds.push(offsiteId);
+  const neighbor = (prefix) =>
+    JSON.parse(
+      JSON.stringify(predecessor).replace(/(venue|location|provider|source):/g, `$1:${prefix}-`),
+    );
+  const left = neighbor('left');
+  const right = neighbor('right');
+  const before = { schemaVersion: 1 };
+  for (const key of ['venues', 'locations', 'sources', 'providers'])
+    before[key] = [...left[key], ...predecessor[key], ...right[key]];
+
+  const candidate = structuredClone(predecessor);
+  candidate.providers[0].coverageContractVersion = 'generated-v1';
+  candidate.sources[0].adapterVersion = 'generated-hash';
+  const projected = projectLegacyCutover(before, candidate, 'provider:fixture');
+  assert.deepEqual(projected.predecessor, predecessor);
+  const expected = structuredClone(before);
+  expected.providers[1].coverageContractVersion = 'generated-v1';
+  expected.sources[1].adapterVersion = 'generated-hash';
+  assert.deepEqual(projected.after, expected);
+  assert.equal(projected.registry.oldRegistrySha256, registryHash(before));
+  assert.equal(projected.registry.newRegistrySha256, registryHash(expected));
+  assert.equal(projectLegacyCutover(before, candidate, 'provider:left-fixture'), null);
+  const shared = structuredClone(before);
+  shared.sources[0].servedLocationIds.push(offsiteId);
+  assert.equal(projectLegacyCutover(shared, candidate, 'provider:fixture'), null);
+  candidate.sources[0].maxRequests -= 1;
+  assert.equal(projectLegacyCutover(before, candidate, 'provider:fixture'), null);
+});
 
 test('automatic registry adoption requires a forward chain and an exact owned predecessor', async (t) => {
   const directory = await mkdtemp(join(tmpdir(), 'reviewed-successor-'));
