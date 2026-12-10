@@ -2,7 +2,7 @@
 export const COMPILER_VERSION = '7.0.2';
 export const COMPILER_PACKAGE_INTEGRITY = 'sha512-Qh4eU4/y3yDjnfjjyPYihMj5/ODIlmt+Bzu17OI+fiSRDW57QmU5SiN63exPRNJPKUzcc1INa1NXdrJ+MqHjUQ==';
 // The trusted row-facts entry point and its declarations are staged as contract.mts.
-export const TRANSITION_CONTRACT_SHA256 = '9599ebefdaa03a2cdbdbf34700256b2f42215d7250c278ed2fb193f8cd666f4b';
+export const TRANSITION_CONTRACT_SHA256 = 'ee55e17b7b02e3c2832720eb90c463f3cc42aafae9c152da78907f7d7d2a6a55';
 export const COMPILER_FILES = [
   {
     "name": "tsc",

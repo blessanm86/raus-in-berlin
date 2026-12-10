@@ -28,7 +28,12 @@ import {
 import { venueParsingHelpers } from '../parsing/venue-helpers.js';
 import { stageVenueParsing } from './venue-parsing-stage.js';
 import { stageVenueEngine } from './venue-engine.js';
-import { MAX_VENUE_RESPONSE_BYTES } from './venue-response-limit.js';
+import {
+  MAX_VENUE_GRAPH_BYTES,
+  MAX_VENUE_GRAPH_REQUESTS,
+  MAX_VENUE_RESPONSE_BYTES,
+  venueResponseLimit,
+} from './venue-response-limit.js';
 import {
   LEGACY_HTML_PACKAGE_CAP,
   LEGACY_PACKAGE_SPECIFIERS,
@@ -159,6 +164,11 @@ export const GraphRequestSchema = z
         fail('Graph fixture hash/size invalid');
   });
 export type GraphRequest = z.infer<typeof GraphRequestSchema>;
+type GraphPages = {
+  sourceId: string;
+  hashes: readonly string[];
+  read: (hash: string) => Promise<Buffer>;
+};
 // This staging limit is for a host-pinned, unchanged baseline bundle.
 export const LEGACY_BASELINE_CAPTURE_BYTES = 256 * 1024;
 
@@ -526,7 +536,11 @@ if(typeof candidate.parse!=='function')throw new Error('parse export required');
 const results=[];
 for(const fixture of request.fixtures){
  const body=await readFile('/input/'+fixture.file,'utf8');
- const value=await candidate.parse(Object.freeze({fixtureId:fixture.id,body,hash}));
+ const readPage=fixture.pageCount===undefined?undefined:async index=>{
+  if(!Number.isSafeInteger(index)||index<0||index>=fixture.pageCount)throw new Error('invalid graph page index');
+  return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await readFile('/input/pages/'+index));
+ };
+ const value=await candidate.parse(Object.freeze({fixtureId:fixture.id,body,hash,...(readPage?{readPage}:{})}));
  const encoded=canonical(value);
  if(typeof encoded!=='string'||Buffer.byteLength(encoded)>8388608)throw new Error('graph result cap');
  results.push({fixtureId:fixture.id,value:{sha256:hash(encoded),bytes:Buffer.byteLength(encoded)}});
@@ -1043,11 +1057,13 @@ try {
     signal?: AbortSignal,
     expectedHelperClosureHash?: string,
     expectedEngineHash?: string,
+    pages?: GraphPages,
   ) {
     const request = GraphRequestSchema.parse(raw);
     return executeRequest(request, GraphDigestSchema, true, signal, undefined, {}, undefined, {
       expectedHelperClosureHash,
       expectedEngineHash,
+      pages,
     });
   }
   async function executeLegacyGraphDigest(
@@ -1084,6 +1100,7 @@ try {
     venueGraph?: {
       expectedHelperClosureHash: string | undefined;
       expectedEngineHash: string | undefined;
+      pages: GraphPages | undefined;
     },
   ): Promise<
     | { status: 'accepted'; value: T; candidateHash: string; fixtureHashes: string[] }
@@ -1121,6 +1138,27 @@ try {
           return { status: 'unavailable', code: 'venue-helper-closure-drift' };
         if (!(await stageVenueEngine(input, venueGraph.expectedEngineHash)))
           return { status: 'unavailable', code: 'venue-engine-drift' };
+        const { pages } = venueGraph;
+        if (pages) {
+          if (pages.hashes.length > MAX_VENUE_GRAPH_REQUESTS)
+            return { status: 'rejected', code: 'graph-page-count' };
+          const directory = join(input, 'pages');
+          await mkdir(directory, { mode: 0o755 });
+          let bytes = 0;
+          for (const [index, hash] of pages.hashes.entries()) {
+            signal?.throwIfAborted();
+            const body = await pages.read(hash);
+            bytes += body.length;
+            if (
+              body.length > venueResponseLimit(pages.sourceId) ||
+              bytes > MAX_VENUE_GRAPH_BYTES ||
+              sha(body) !== hash
+            )
+              return { status: 'rejected', code: 'graph-page-hash-or-size' };
+            await writeFile(join(directory, String(index)), body, { mode: 0o444 });
+          }
+          await chmod(directory, 0o555);
+        }
       }
       if (legacy) {
         await stageLegacyModules(input, legacy.modules);
@@ -1142,7 +1180,11 @@ try {
         join(input, 'request.json'),
         JSON.stringify({
           artifactFile,
-          fixtures: request.fixtures.map((f) => ({ id: f.id, file: `${f.id}.txt` })),
+          fixtures: request.fixtures.map((f) => ({
+            id: f.id,
+            file: `${f.id}.txt`,
+            pageCount: venueGraph?.pages?.hashes.length,
+          })),
         }),
         { mode: 0o444 },
       );

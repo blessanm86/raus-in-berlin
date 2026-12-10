@@ -18,6 +18,11 @@ import { RunSummarySchema, summarizeRun } from '../storage/master.js';
 import type { MaintenanceStore } from './candidates.js';
 import { loadReplayReport } from './replay-report.js';
 import { canonical, digest } from './venue-data.js';
+import {
+  MAX_VENUE_GRAPH_BYTES,
+  MAX_VENUE_GRAPH_REQUESTS,
+  venueResponseLimit,
+} from './venue-response-limit.js';
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/);
 const graphSchema = z.strictObject({
@@ -27,7 +32,7 @@ const graphSchema = z.strictObject({
   responses: z
     .array(z.strictObject({ sidecarHash: hash, bodyHash: hash }))
     .min(1)
-    .max(1000),
+    .max(MAX_VENUE_GRAPH_REQUESTS),
 });
 const suiteSchema = z.strictObject({
   schemaVersion: z.literal(1),
@@ -158,6 +163,7 @@ async function readGraph(store: Store, graphHash: string, providerId: string, se
 
   const responses = [];
   let bytes = 0;
+  const maxBody = venueResponseLimit(sources.length === 1 ? sources[0]!.id : '');
   let previousCaptureTime = Date.parse(collection.startedAt);
   for (const { sidecarHash, bodyHash } of graph.responses) {
     const [sidecar, body] = await Promise.all([
@@ -168,7 +174,9 @@ async function readGraph(store: Store, graphHash: string, providerId: string, se
     const url = new URL(sidecar.requestedUrl);
     const time = Date.parse(sidecar.capturedAt);
     if (
-      bytes > 8 * 1024 * 1024 ||
+      bytes > MAX_VENUE_GRAPH_BYTES ||
+      body.length > maxBody ||
+      digest(body) !== bodyHash ||
       sidecar.bytes !== body.length ||
       sidecar.sha256 !== bodyHash ||
       sidecar.runId !== collection.runId ||
@@ -188,7 +196,7 @@ async function readGraph(store: Store, graphHash: string, providerId: string, se
       throw new Error('Recorded response does not match the direct one-attempt graph');
     }
     previousCaptureTime = time;
-    responses.push({ sidecar, body, bodyHash });
+    responses.push({ sidecar, bodyHash });
   }
 
   const previousSources = new Map<string, SourceOutcome>();
@@ -229,6 +237,7 @@ async function readGraph(store: Store, graphHash: string, providerId: string, se
     previousSources,
     provider,
     graphHash,
+    store,
   };
 }
 
@@ -250,6 +259,7 @@ async function executeGraph(graph: Awaited<ReturnType<typeof readGraph>>) {
     hosts,
     previousSources,
     provider,
+    store,
   } = graph;
   const directory = await mkdtemp(join(tmpdir(), 'provider-replay-'));
   let consumed = 0;
@@ -280,7 +290,12 @@ async function executeGraph(graph: Awaited<ReturnType<typeof readGraph>>) {
           throw new SourceError('policy', 'Unexpected recorded request');
         }
         consumed++;
-        const { sidecar, body } = row;
+        const { sidecar, bodyHash } = row;
+        const body = await store.blob(bodyHash);
+        if (body.length !== sidecar.bytes || digest(body) !== bodyHash) {
+          mismatch = true;
+          throw new SourceError('policy', 'Recorded body changed after validation');
+        }
         const response = new Response(
           [204, 205, 304].includes(sidecar.status) ? null : new Uint8Array(body),
           {

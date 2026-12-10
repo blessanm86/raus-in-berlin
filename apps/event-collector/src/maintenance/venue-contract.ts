@@ -1,6 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { assertVenueParser } from './venue-syntax.js';
 import { TRANSITION_DECLARATIONS } from './transition-declarations.js';
-import { MAX_VENUE_RESPONSE_BYTES, ZIG_ZAG_RESPONSE_LIMIT } from './venue-response-limit.js';
+import {
+  MAX_VENUE_GRAPH_BYTES,
+  MAX_VENUE_GRAPH_REQUESTS,
+  venueResponseLimit,
+} from './venue-response-limit.js';
 import { z } from 'zod';
 import {
   ProviderIdSchema,
@@ -39,14 +44,17 @@ export const CoverageContractSchema = z.strictObject({
 });
 export const ROW_FACTS_FORMAT = 'row-facts-v2';
 const version = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,95}$/);
+const venueSlug = /^[a-z][a-z0-9-]{0,63}$/;
 const venueBundle = z.strictObject({
   schemaVersion: z.literal(1),
   format: z.enum(['state-machine-v1', ROW_FACTS_FORMAT]),
-  slug: z.string().regex(/^[a-z][a-z0-9-]{0,63}$/),
+  slug: z.string().regex(venueSlug),
   providerId: ProviderIdSchema,
   version,
   // Trusted admission permits this only for an exact engine requalification.
   registryVersion: version.optional(),
+  // Agent-authored installs can ask reviewers to approve a specific higher sum.
+  reviewedRequestBudget: z.number().int().min(129).max(MAX_VENUE_GRAPH_REQUESTS).optional(),
   registry: ProviderRegistrySchema,
   contract: CoverageContractSchema,
   parser: z.strictObject({
@@ -54,6 +62,23 @@ const venueBundle = z.strictObject({
     code: z.string().min(1).max(49152),
   }),
 });
+const predecessorSchema = z.strictObject({
+  promotionHash: venueHash,
+  registry: ProviderRegistrySchema,
+});
+function legacyPredecessor(slug: string) {
+  if (!venueSlug.test(slug)) return undefined;
+  const path = new URL(
+    `../../../../scripts/checkpoints/legacy-predecessors/${slug}.json`,
+    import.meta.url,
+  );
+  try {
+    return predecessorSchema.parse(JSON.parse(readFileSync(path, 'utf8'))).registry;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
+    return undefined;
+  }
+}
 function checkVenueBundle(b: z.infer<typeof venueBundle>, ctx: RefinementCtx) {
   const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
   try {
@@ -63,11 +88,36 @@ function checkVenueBundle(b: z.infer<typeof venueBundle>, ctx: RefinementCtx) {
   }
   if (Buffer.byteLength(JSON.stringify(b)) > 110000) fail('Complete bundle exceeds byte cap');
   if (Buffer.byteLength(b.parser.code) > 49152) fail('Parser byte cap exceeded');
-  if (
-    b.registry.sources.reduce((n, s) => n + s.maxRequests, 0) > 128 ||
-    b.registry.sources.reduce((n, s) => n + s.maxDurationMs, 0) > 300000
-  )
+  const requests = b.registry.sources.reduce((n, s) => n + s.maxRequests, 0);
+  const duration = b.registry.sources.reduce((n, s) => n + s.maxDurationMs, 0);
+  const legacy = legacyPredecessor(b.slug);
+  if (requests > MAX_VENUE_GRAPH_REQUESTS)
     fail('Generated provider request/time bounds exceed supported caps');
+  if (legacy) {
+    if (
+      b.reviewedRequestBudget !== undefined ||
+      legacy.providers.length !== 1 ||
+      legacy.providers[0]?.id !== b.providerId ||
+      legacy.sources.length !== b.registry.sources.length ||
+      b.registry.sources.some(
+        (source) =>
+          !legacy.sources.some(
+            (prior) =>
+              prior.id === source.id &&
+              prior.maxRequests === source.maxRequests &&
+              prior.maxDurationMs === source.maxDurationMs,
+          ),
+      )
+    )
+      fail('Generated source budgets must match the reviewed legacy predecessor');
+  } else if (
+    (b.reviewedRequestBudget === undefined
+      ? requests > 128
+      : requests !== b.reviewedRequestBudget) ||
+    duration > 300000
+  ) {
+    fail('Generated provider request/time bounds exceed supported caps');
+  }
   if (
     b.registry.providers.length !== 1 ||
     b.registry.providers[0]?.id !== b.providerId ||
@@ -102,45 +152,49 @@ function checkVenueBundle(b: z.infer<typeof venueBundle>, ctx: RefinementCtx) {
 }
 export const VenueBundleResponseSchema = venueBundle.superRefine(checkVenueBundle);
 export const VenueWorkerBundleResponseSchema = venueBundle
-  .omit({ registryVersion: true })
+  .omit({ registryVersion: true, reviewedRequestBudget: true })
   .superRefine(checkVenueBundle);
 export type VenueBundle = z.infer<typeof VenueBundleResponseSchema>;
-export const ReplayInputSchema = z
-  .strictObject({
-    sourceId: SourceIdSchema,
-    runId: z.string().regex(/^run:[A-Za-z0-9._-]+$/),
-    scope: CollectionScopeSchema,
-    referenceTime: z.iso.datetime(),
-    previous: SourceOutcomeSchema.nullable(),
-    responses: z
-      .array(
-        z.strictObject({
-          url: z.url(),
-          requestedUrl: z.url().optional(),
-          status: z.number().int().min(100).max(599),
-          contentType: z.string().nullable(),
-          body: z.string(),
-          captureHash: venueHash,
-          fetchedAt: z.iso.datetime().optional(),
-          representation: z.enum(['html', 'json']).nullable(),
-          attempts: z.number().int().min(1).max(128).optional(),
-          safePaginationHeaders: z.record(z.string(), z.string()).optional(),
-        }),
-      )
-      .max(128),
+const replayContext = z.strictObject({
+  sourceId: SourceIdSchema,
+  runId: z.string().regex(/^run:[A-Za-z0-9._-]+$/),
+  scope: CollectionScopeSchema,
+  referenceTime: z.iso.datetime(),
+  previous: SourceOutcomeSchema.nullable(),
+});
+const replayResponse = z.strictObject({
+  url: z.url(),
+  requestedUrl: z.url().optional(),
+  status: z.number().int().min(100).max(599),
+  contentType: z.string().nullable(),
+  captureHash: venueHash,
+  fetchedAt: z.iso.datetime().optional(),
+  representation: z.enum(['html', 'json']).nullable(),
+  attempts: z.number().int().min(1).max(MAX_VENUE_GRAPH_REQUESTS).optional(),
+  safePaginationHeaders: z.record(z.string(), z.string()).optional(),
+});
+// Body blobs use captureHash as their store key. Only metadata is kept in the manifest.
+export const ReplayGraphManifestSchema = replayContext.extend({
+  responses: z.array(replayResponse).max(MAX_VENUE_GRAPH_REQUESTS),
+});
+export const ReplayInputSchema = replayContext
+  .extend({
+    responses: z.array(replayResponse.extend({ body: z.string() })).max(MAX_VENUE_GRAPH_REQUESTS),
   })
   .superRefine(({ sourceId, responses }, ctx) => {
-    const limit =
-      sourceId === ZIG_ZAG_RESPONSE_LIMIT.sourceId
-        ? ZIG_ZAG_RESPONSE_LIMIT.bytes
-        : MAX_VENUE_RESPONSE_BYTES;
-    for (const [index, { body }] of responses.entries())
-      if (Buffer.byteLength(body) > limit)
+    let total = 0;
+    for (const [index, { body }] of responses.entries()) {
+      const bytes = Buffer.byteLength(body);
+      total += bytes;
+      if (bytes > venueResponseLimit(sourceId))
         ctx.addIssue({
           code: 'custom',
           path: ['responses', index, 'body'],
           message: 'Response exceeds byte limit',
         });
+    }
+    if (total > MAX_VENUE_GRAPH_BYTES)
+      ctx.addIssue({ code: 'custom', path: ['responses'], message: 'Graph exceeds byte limit' });
   });
 export const VenueReplaySuiteSchema = z
   .strictObject({
@@ -201,6 +255,8 @@ export const TRANSITION_PROTOCOL = `In parser.code, declare the pure transition 
 
 Use these exact compiler-provided types in JSDoc; do not redeclare or import them. Annotate input as TransitionInput, helpers as TransitionHelpers, and the return as TransitionResult (or Promise<TransitionResult> for async). Initialize rows with /** @type {RowFact[]} */ const rows = []; declare separately built rows as RowFact before assigning optional properties. Use typed input.response.body directly; only narrow values that can actually be unknown, absent or null, including regex captures under noUncheckedIndexedAccess. Do not erase types with any.
 ${TRANSITION_DECLARATIONS}
-Use a source row selector or native position as locator. Use YYYY-MM-DD dates and HH:mm or HH:mm:ss clocks. Emit show for a known programme date, even when the clock is null; an undated row needs source noticeText. Emit only in-scope dated rows. Supply room only as a source-backed registered location ID, and retain noticeText without inferring status. Supply plain-text description and typed availability only when supported by the source. Supply nativeId or occurrenceUrl only when proven to identify a single performance; production or ticket links shared by separate performances are not occurrence identifiers. For a legacy port, supply occurrenceKey only to preserve the exact source-scoped key for one occurrence. It overrides nativeId and occurrenceUrl for identity. The host builds evidence, observation IDs, hashes, seen timestamps and Berlin typed times from the published facts; return none of those fields.
+Use a source row selector or native position as locator. Use YYYY-MM-DD dates and HH:mm or HH:mm:ss clocks. Emit show for a known programme date, even when the clock is null; an undated row needs source noticeText or structured notices. Emit only in-scope dated rows. Supply room only as a source-backed registered location ID. Supply plain-text description and typed availability only when supported by the source. Supply nativeId or occurrenceUrl only when proven to identify a single performance; production or ticket links shared by separate performances are not occurrence identifiers. For a legacy port, supply occurrenceKey only to preserve the exact source-scoped key for one occurrence. It overrides nativeId and occurrenceUrl for identity. The host builds evidence, observation IDs, hashes, seen timestamps and Berlin typed times from the published facts; return none of those fields.
+
+Preserve sourceLabels as literal field/value pairs. Set lifecycle explicitly only when the source establishes it. Use kind: 'notice' for a dated notice that is not a performance. Use noticeText for a literal badge the host should classify, or notices for explicitly typed notices, never both. State priorSchedule with the same civil clocks as the main schedule and priorLocationIds with registered IDs; omit unknown prior facts. A relocation needs a proven destination to set room. Never supply evidence or a replacement ID in a notice.
 
 Use helpers rather than reimplementing parsing primitives. germanMonthNumber(name, abbreviated=false) matches exact German month names and returns 0 for no match. dateFromParts(day, month, year) formats matched numeric strings; validate them against your source grammar. parseHtml(body), attr(node,name), tag(node,name), cls(node,name), and findNodes(root,predicate) give DOM access. createHtmlReaders({hidden,isBlock}) returns find, one, text, and clean; supply the source-specific visibility and block rules. decodeEntities(text) decodes literal entities; cleanText(text) collapses whitespace.`;

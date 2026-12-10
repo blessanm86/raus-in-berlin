@@ -4,6 +4,7 @@ import {
   RunIdSchema,
   SourceOccurrenceSchema,
   type CollectionScope,
+  type EventSchedule,
   type SourceOutcome,
   resolveBerlinCivilTime,
 } from '@raus-in-berlin/events';
@@ -70,7 +71,7 @@ function single(part: string, change?: (text: string) => string) {
   return p.parse(result(target, change ? change(html) : html)).observations;
 }
 
-it('reconciles generated row facts to exact legacy IDs, including repeat shows on one URL', () => {
+it('reconciles generated row facts to exact saved Tempodrom IDs, schedules, labels and notices', async () => {
   const holiday = single('holiday_on_ice');
   const first = holiday.find((o) => o.facts.schedule.show?.localDate === '2027-02-26')!;
   const second = holiday.find((o) => o.facts.schedule.show?.localDate === '2027-02-27')!;
@@ -80,22 +81,62 @@ it('reconciles generated row facts to exact legacy IDs, including repeat shows o
   expect(second.eventUrl).toBe(first.eventUrl);
   const [available] = single('azeem_');
   expect(available?.facts.availability).toBe('available');
-  const legacy = [first, second, available!];
+  // The old Jenke page is linked from the current detail, not the programme.
+  const { outcome } = await collect();
+  expect(outcome.status).toBe('success');
+  const jenke = outcome.observations.find((o) => o.eventUrl === url('jenke_von_wilmsdorff_2026'));
+  expect(first.id).toBe(
+    'observation:tempodrom-b0ef071741421b52f76e0ea260cf4cc66cd7c48eba1744003894f4db123aaeb2',
+  );
+  expect(first.facts.sourceLabels).toHaveLength(8);
+  expect(jenke?.id).toBe(
+    'observation:tempodrom-fe1e65a6e5773347cbefabfcf447ea017f741f6b3022ce53c0e5ffdf018cbfb1',
+  );
+  expect(jenke?.facts).toMatchObject({
+    kind: 'notice',
+    lifecycle: 'rescheduled',
+    notices: [
+      {
+        kind: 'reschedule',
+        priorSchedule: {
+          show: { instant: '2026-04-11T18:00:00.000Z' },
+          doors: { instant: '2026-04-11T17:00:00.000Z' },
+          end: null,
+        },
+        priorLocationIds: [SMALL],
+        replacementOccurrenceId: null,
+      },
+    ],
+  });
+  const rowSchedule = ({ show, doors, end, rawDateText }: EventSchedule) => {
+    const clock = (t: EventSchedule['show']) =>
+      t && { date: t.localDate, time: t.localTime, rawTimeText: t.rawText };
+    return { show: clock(show), doors: clock(doors), end: clock(end), rawDateText };
+  };
+  const legacy = [first, second, available!, jenke!];
   const incoming = legacy.map((o) => {
-    const { localDate: date, localTime: time } = o.facts.schedule.show!;
-    const { description, availability } = o.facts;
+    const { kind, description, availability, lifecycle, sourceLabels, notices, schedule } = o.facts;
     expect(description).toBeTruthy();
     return SourceOccurrenceSchema.parse(
       buildVenueObservation(
         {
           locator: '#performance',
           title: o.facts.title,
-          show: { date, time },
+          ...rowSchedule(schedule),
           room: o.facts.locationIds[0],
           eventUrl: o.eventUrl,
           occurrenceKey: o.identity.occurrenceKey,
           description,
           availability,
+          kind,
+          lifecycle,
+          sourceLabels,
+          notices: notices.map(({ kind, text, priorLocationIds, priorSchedule }) => ({
+            kind,
+            text,
+            priorLocationIds,
+            priorSchedule: priorSchedule && rowSchedule(priorSchedule),
+          })),
         },
         {
           source,
@@ -128,11 +169,27 @@ it('reconciles generated row facts to exact legacy IDs, including repeat shows o
     legacy.map(({ id }) => [id, 'existing']),
   );
   expect(observations).toHaveLength(legacy.length);
+  // The public snapshot omits host-specific clock interpretation and capture evidence.
+  const publishedSchedule = ({ show, doors, end, rawDateText }: EventSchedule) => {
+    const clock = (t: EventSchedule['show']) => {
+      if (!t) return null;
+      const { interpretation: _interpretation, ...publicClock } = t;
+      return publicClock;
+    };
+    return { show: clock(show), doors: clock(doors), end: clock(end), rawDateText };
+  };
+  const publishedFacts = ({ schedule, notices, ...rest }: (typeof legacy)[number]['facts']) => ({
+    ...rest,
+    schedule: publishedSchedule(schedule),
+    notices: notices.map(({ evidence: _evidence, priorSchedule, ...notice }) => ({
+      ...notice,
+      priorSchedule: priorSchedule && publishedSchedule(priorSchedule),
+    })),
+  });
   for (const o of legacy) {
-    expect(observations.find(({ id }) => o.id === id)?.facts).toMatchObject({
-      description: o.facts.description,
-      availability: o.facts.availability,
-    });
+    expect(publishedFacts(observations.find(({ id }) => o.id === id)!.facts)).toEqual(
+      publishedFacts(o.facts),
+    );
   }
 });
 
