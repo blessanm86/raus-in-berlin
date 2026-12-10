@@ -13,6 +13,7 @@ import {
 import { gateLegacyProviders as gateProvidersWithRowLimit } from '../parsing/event-rows.js';
 import { gateProviders } from '../sources/gate-providers.js';
 import { SourceError, SourceTransport, type SourceResult } from '../sources/transport.js';
+import type { ProviderSignals } from '../observability/signals.js';
 import { canonical, digest } from './venue-data.js';
 import { VenueBundleResponseSchema, type VenueBundle } from './venue-contract.js';
 import { runVenueMachine, venueEngineHash } from './venue-engine.js';
@@ -25,6 +26,7 @@ export interface GeneratedServices {
   clock: () => string;
   referenceTime?: string;
   signal?: AbortSignal;
+  telemetry?: ProviderSignals;
   previousSources?: ReadonlyMap<string, SourceOutcome>;
 }
 export type VenueTransition = (input: unknown, helpers: VenueHelpers) => unknown;
@@ -96,7 +98,15 @@ export function createVenueAdapter(
                 stateBytes: bundle.contract.stateBytes,
               },
             },
-            transition,
+            (input, helpers) => {
+              const extract = () => transition(input, helpers);
+              return services.telemetry
+                ? services.telemetry.stage('extraction', extract, {
+                    sourceId: source.id,
+                    adapterVersion,
+                  })
+                : extract();
+            },
             async (wire) => {
               if (receivedBytes > MAX_VENUE_GRAPH_BYTES)
                 throw Object.assign(Error('source-body-budget'), { sourceAttempts: 0 });

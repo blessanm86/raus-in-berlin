@@ -259,6 +259,10 @@ Use a source row selector or native position as locator. Use YYYY-MM-DD dates an
 
 Use row.corroboratingUrls to add earlier responses that corroborate the row. A typed notice defaults to the emitting response; when citing earlier responses, set notice.evidenceUrls to all responses that prove its text, including the emitting response only if it supports the notice. Use exact response.url values. The host resolves these references to captures from this source graph without fetching more URLs.
 
+For a literal, unrecognized programme badge on a detail row with typed notices, use kind 'other', cite the one earlier programme entry in evidenceUrls, and set programmeBadgeLocator to the badge's locator there. The host emits unrecognized-status-notice without changing the notice or occurrence facts.
+
+Use fallbackRoom only for a location served by this source when the event is at the venue but no room is known. It replaces the default fallback, emits room-fallback, and never supplies the destination of a relocation.
+
 Preserve sourceLabels as literal field/value pairs. Set lifecycle explicitly only when the source establishes it. Use kind: 'notice' for a dated notice that is not a performance. Use noticeText for a literal badge the host should classify, or notices for explicitly typed notices, never both. State priorSchedule with the same civil clocks as the main schedule and priorLocationIds with registered IDs; omit unknown prior facts. A relocation needs a proven destination to set room. Never supply evidence or a replacement ID in a notice.
 
 Use helpers rather than reimplementing parsing primitives. germanMonthNumber(name, abbreviated=false) matches exact German month names and returns 0 for no match. dateFromParts(day, month, year) formats matched numeric strings; validate them against your source grammar. parseHtml(body), attr(node,name), tag(node,name), cls(node,name), and findNodes(root,predicate) give DOM access. createHtmlReaders({hidden,isBlock}) returns find, one, text, and clean; supply the source-specific visibility and block rules. decodeEntities(text) decodes literal entities; cleanText(text) collapses whitespace.`;

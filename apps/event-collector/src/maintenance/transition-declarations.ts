@@ -64,6 +64,8 @@ export const TRANSITION_DECLARATIONS = `declare global {
     kind: 'cancellation' | 'postponement' | 'reschedule' | 'relocation' | 'other'; text: string;
     priorSchedule?: RowSchedule | null; priorLocationIds?: string[] | null;
     evidenceUrls?: string[];
+    /** Location of an unrecognized badge in the one earlier programme entry capture cited in evidenceUrls. */
+    programmeBadgeLocator?: string;
   };
   type RowFact = {
     title: string; locator: string; rawDateText?: string | null;
@@ -74,7 +76,10 @@ export const TRANSITION_DECLARATIONS = `declare global {
     sourceLabels?: { field: string; value: string }[] | null;
     notices?: RowNotice[] | null;
     show?: RowClock | null; doors?: RowClock | null; end?: RowClock | null;
+    /** Date-only show with source clock evidence that could not be corroborated. */
+    unusableShowTime?: true;
     room?: string | null; noticeText?: string | null; nativeId?: string | null;
+    fallbackRoom?: string;
     eventUrl?: string | null; occurrenceUrl?: string | null; occurrenceKey?: string | null;
     detailUrl?: string | null;
     ticketUrls?: string[];
