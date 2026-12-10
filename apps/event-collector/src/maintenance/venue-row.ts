@@ -207,6 +207,7 @@ export function buildVenueObservation(
         'priorSchedule',
         'priorLocationIds',
         'evidenceUrls',
+        'programmeBadgeLocator',
       ]);
       const noticeKind = noticeKinds.find((value) => value === notice.kind);
       const literal = text(notice.text);
@@ -236,13 +237,33 @@ export function buildVenueObservation(
           priorLocationIds.push(location.id);
         }
       }
+      const noticeEvidence = evidenceFrom(notice.evidenceUrls, false);
+      if (notice.programmeBadgeLocator !== undefined) {
+        const badgeLocator = text(notice.programmeBadgeLocator);
+        const [programme] = noticeEvidence;
+        if (
+          noticeKind !== 'other' ||
+          !badgeLocator ||
+          noticeEvidence.length !== 1 ||
+          !programme ||
+          programme.url === ref.url ||
+          !source.entryUrls.includes(programme.url)
+        )
+          throw Error('transition-programme-badge');
+        const badge = classifyNotice(literal, recognizeNotice, {
+          ...programme,
+          locator: badgeLocator,
+        });
+        if (!('diagnostic' in badge)) throw Error('transition-programme-badge');
+        rowWarnings.push(badge.diagnostic);
+      }
       notices.push({
         kind: noticeKind,
         text: literal,
         priorSchedule,
         priorLocationIds,
         replacementOccurrenceId: null,
-        evidence: evidenceFrom(notice.evidenceUrls, false),
+        evidence: noticeEvidence,
       });
     }
   }

@@ -64,6 +64,8 @@ export const TRANSITION_DECLARATIONS = `declare global {
     kind: 'cancellation' | 'postponement' | 'reschedule' | 'relocation' | 'other'; text: string;
     priorSchedule?: RowSchedule | null; priorLocationIds?: string[] | null;
     evidenceUrls?: string[];
+    /** Location of an unrecognized badge in the one earlier programme entry capture cited in evidenceUrls. */
+    programmeBadgeLocator?: string;
   };
   type RowFact = {
     title: string; locator: string; rawDateText?: string | null;

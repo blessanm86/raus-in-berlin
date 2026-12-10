@@ -254,6 +254,71 @@ it.each(['both', 'programme only', 'row only', 'unknown row URL', 'unknown notic
   },
 );
 
+it('warns from the earlier programme capture without changing typed notice facts', async () => {
+  const detailUrl = 'https://official.example/event/elvis';
+  const programme = response(home, {
+    rows: [],
+    links: [{ url: detailUrl, kind: 'detail', representation: 'json', reason: 'notice' }],
+  });
+  const badge = { kind: 'other', text: 'Abendkasse in Vorbereitung', evidenceUrls: [home] };
+  const locator = '.elvis .no-tickets';
+  const replay = (evidenceUrls?: string[]) =>
+    replayRows({
+      responses: [
+        programme,
+        response(detailUrl, [
+          {
+            title: 'The Elvis Story',
+            locator: '#elvis',
+            eventUrl: detailUrl,
+            room: 'location:synthetic',
+            lifecycle: 'unknown',
+            show: { date: '2027-05-31', time: '20:00' },
+            notices: [
+              evidenceUrls ? { ...badge, evidenceUrls, programmeBadgeLocator: locator } : badge,
+              {
+                kind: 'reschedule',
+                text: 'New date',
+                priorSchedule: { show: { date: '2026-11-17', time: '19:00' } },
+              },
+            ],
+          },
+        ]),
+      ],
+    });
+  const baseline = await replay();
+  const warned = await replay([home]);
+  expect(baseline.diagnostics).toEqual([]);
+  expect(warned.scopeComplete).toBe(true);
+  // Fixture output is embedded in the synthetic detail response, so its hash changes.
+  const facts = (outcome: typeof warned) =>
+    outcome.observations.map(({ id, payloadHash, facts }) => ({
+      id,
+      payloadHash,
+      facts: {
+        ...facts,
+        notices: facts.notices.map(({ evidence, ...notice }) => ({
+          ...notice,
+          urls: evidence.map(({ url }) => url),
+        })),
+      },
+    }));
+  expect(facts(warned)).toEqual(facts(baseline));
+  expect(warned.diagnostics).toEqual([
+    expect.objectContaining({
+      code: 'unrecognized-status-notice',
+      evidence: [
+        expect.objectContaining({ url: home, captureHash: programme.captureHash, locator }),
+      ],
+    }),
+  ]);
+  for (const url of [detailUrl, 'https://official.example/unfetched']) {
+    const rejected = await replay([url]);
+    expect(rejected.scopeComplete).toBe(false);
+    expect(rejected.observations).toEqual([]);
+  }
+});
+
 it.each([
   ['continuous range', null, '2027-01-31', true],
   ['range ending on the first scoped day', null, '2027-01-28', true],
