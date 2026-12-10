@@ -40,7 +40,7 @@ export function localTree(revision, cwd = process.cwd()) {
   return { truncated: false, tree: records };
 }
 
-export function localComparison(base, revision, cwd = process.cwd(), replayTests) {
+export function localComparison(base, revision, cwd = process.cwd(), replayTests, comparison) {
   return assessVenueTree(
     localTree(revision, cwd),
     localTree(base, cwd),
@@ -49,6 +49,7 @@ export function localComparison(base, revision, cwd = process.cwd(), replayTests
       return git(cwd, ['cat-file', 'blob', id], max);
     },
     replayTests,
+    comparison,
   );
 }
 
@@ -108,7 +109,7 @@ export async function githubJson(path, token, fetcher, limit = 8 * 1024 * 1024) 
 }
 
 /** Fetch Git objects from the public repository, outside the REST budget and without a worktree. */
-export async function githubComparison({ repository, base, revision, replayTests }) {
+export async function githubComparison({ repository, base, revision, replayTests, comparison }) {
   assert.match(repository, repositoryName);
   assert.match(base, sha, 'Trusted base must be an exact commit SHA');
   assert.match(revision, sha, 'Candidate must be an exact commit SHA');
@@ -137,7 +138,7 @@ export async function githubComparison({ repository, base, revision, replayTests
       undefined,
       45000,
     );
-    return await localComparison(base, revision, objects, replayTests);
+    return await localComparison(base, revision, objects, replayTests, comparison);
   } finally {
     await rm(objects, { recursive: true, force: true });
   }
@@ -146,6 +147,7 @@ export async function githubComparison({ repository, base, revision, replayTests
 export async function check(args, env = process.env) {
   const worktree = resolve(fileURLToPath(new URL('../..', import.meta.url)));
   const replayTests = new Set();
+  const comparison = {};
   let base, revision, outcome;
   if (args.length === 1 && ['--github-pr', '--deploy'].includes(args[0])) {
     // --deploy is the compatibility name used by BLE-358's trusted-base checkout.
@@ -161,6 +163,7 @@ export async function check(args, env = process.env) {
       base,
       revision,
       replayTests,
+      comparison,
     });
   } else {
     if (args.length === 1 && args[0] && !args[0].startsWith('-')) {
@@ -175,7 +178,7 @@ export async function check(args, env = process.env) {
     }
     revision = resolveCommit(worktree, revision);
     base = resolveCommit(worktree, base);
-    outcome = await localComparison(base, revision, worktree, replayTests);
+    outcome = await localComparison(base, revision, worktree, replayTests, comparison);
   }
   return {
     schemaVersion: 2,
@@ -183,6 +186,7 @@ export async function check(args, env = process.env) {
     revision,
     outcome,
     replayTests: [...replayTests],
+    ...(comparison.members && { engineMembers: comparison.members }),
     modelOriginClaimed: false,
   };
 }

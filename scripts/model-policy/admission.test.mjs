@@ -6,8 +6,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { assessVenueTree, policyPath } from './admission.mjs';
+import { assessVenueTree, canonical, policyPath } from './admission.mjs';
 import { localComparison } from './check.mjs';
+import { compareEngineReplays } from './engine-comparison.mjs';
 import { reportReplayStatus } from './replay-status.mjs';
 
 const collector = 'apps/event-collector';
@@ -1059,6 +1060,155 @@ test('shared engine drift admits both active replacements but not an unrelated r
   await assert.rejects(
     compare(withRetired(first.valid, changed), retiredBase),
     /must preserve the reviewed parser, source contract and registry/,
+  );
+
+  // Each recorded input binds its path as well as its bytes, including external fixtures.
+  const groupBase = { ...retiredBase, [second.fixture]: 'fixture bytes' };
+  const blobId = (input) =>
+    createHash('sha1')
+      .update(`blob ${Buffer.byteLength(input)}\0${input}`)
+      .digest('hex');
+  const baselineEntries = JSON.parse(retiredBase[policyPath]).transitions;
+  const entries = JSON.parse(valid[policyPath]).transitions.slice(baselineEntries.length);
+  const evidence = (head = valid) =>
+    JSON.parse(head[policyPath])
+      .transitions.slice(baselineEntries.length)
+      .flatMap(({ packages }) => packages)
+      .map((member) => ({
+        ...member,
+        replayInputsHash: h(
+          JSON.stringify(
+            (member.slug === 'second' ? [second.replay, second.fixture] : [first.replay]).map(
+              (path) => [path, blobId(groupBase[path])],
+            ),
+          ),
+        ),
+        outputHash: h(`saved engine output for ${member.slug}`),
+      }));
+  const grouped = (packages) => ({
+    origin: 'agent',
+    kind: 'engine-requalification',
+    packages,
+    comparisonHash: h(canonical(packages)),
+  });
+  const groupedHead = (entry, head = valid) => ({
+    ...head,
+    [second.fixture]: groupBase[second.fixture],
+    [policyPath]: policy(...baselineEntries, entry),
+  });
+  const group = grouped(evidence());
+  const comparison = {};
+  assert.equal(
+    await assessVenueTree(
+      tree(groupedHead(group)),
+      tree(groupBase),
+      (sha) => records.get(sha),
+      new Set(),
+      comparison,
+    ),
+    'reviewed-engine-requalification',
+  );
+  assert.deepEqual(
+    comparison.members,
+    group.packages.map(({ slug, outputHash }) => ({
+      slug,
+      providerId: `provider:${slug}`,
+      sourceIds: [`source:${slug}`],
+      outputHash,
+    })),
+  );
+  await assert.rejects(
+    compare(groupedHead(grouped(group.packages.slice(0, 1))), groupBase),
+    /whole-engine/,
+  );
+  await assert.rejects(
+    compare(
+      groupedHead(grouped([group.packages[0], { ...group.packages[1], slug: 'other' }])),
+      groupBase,
+    ),
+    /each active venue/,
+  );
+  await assert.rejects(
+    compare(groupedHead({ ...group, comparisonHash: h('unrelated results') }), groupBase),
+    /does not bind every member/,
+  );
+  await assert.rejects(
+    compare(
+      groupedHead({
+        ...group,
+        packages: [{ ...group.packages[0], replayInputsHash: h('old bytes') }, group.packages[1]],
+      }),
+      groupBase,
+    ),
+    /fixture evidence differs/,
+  );
+  await assert.rejects(
+    compare({ ...groupedHead(group), [second.fixture]: 'new fixture' }, groupBase),
+    /unrelated path/,
+  );
+  await assert.rejects(
+    compare(
+      { ...groupedHead(group), [`${collector}/src/maintenance/secret.ts`]: 'unrelated code' },
+      groupBase,
+    ),
+    /unrelated path/,
+  );
+  const changedParser = withRetired(first.valid, changed);
+  await assert.rejects(
+    compare(groupedHead(grouped(evidence(changedParser)), changedParser), groupBase),
+    /must preserve the reviewed parser/,
+  );
+  await assert.rejects(
+    compare(
+      groupedHead({ origin: 'agent', packages: entries.flatMap(({ packages }) => packages) }),
+      groupBase,
+    ),
+    /must cover one generated installation/,
+  );
+});
+
+test('engine comparison refuses changed, missing and self-attested replay output', () => {
+  const graph = { config: { source: { id: 'source:test' } }, result: { title: 'Incumbent' } };
+  const provider = {
+    provider: { providerId: 'provider:test', sources: [{ sourceId: 'source:test' }] },
+  };
+  // The two canonical records in lexicographic order, with the complete graph first.
+  const captured =
+    '["{\\"config\\":{\\"source\\":{\\"id\\":\\"source:test\\"}},\\"result\\":{\\"title\\":\\"Incumbent\\"}}","{\\"provider\\":{\\"providerId\\":\\"provider:test\\",\\"sources\\":[{\\"sourceId\\":\\"source:test\\"}]}}"]';
+  const members = [
+    {
+      slug: 'test',
+      sourceIds: ['source:test'],
+      providerId: 'provider:test',
+      outputHash: h(captured),
+    },
+  ];
+  compareEngineReplays(members, [graph, provider], [provider, graph]);
+  assert.throws(
+    () => compareEngineReplays(members, [graph, provider], [provider]),
+    /Missing installed replay/,
+  );
+  assert.throws(
+    () =>
+      compareEngineReplays(
+        members,
+        [graph, provider],
+        [{ ...graph, result: { title: 'Changed' } }, provider],
+      ),
+    /output differs/,
+  );
+  assert.throws(
+    () => compareEngineReplays(members, [graph, provider], [graph, provider, provider]),
+    /output differs/,
+  );
+  assert.throws(
+    () =>
+      compareEngineReplays(
+        [{ ...members[0], outputHash: h('claimed') }],
+        [graph, provider],
+        [graph, provider],
+      ),
+    /does not match reviewed evidence/,
   );
 });
 

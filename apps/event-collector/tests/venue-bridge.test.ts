@@ -111,7 +111,7 @@ const rowParser =
   'if ("previous" in context || "runId" in context || "captureHash" in response) throw Error("host metadata leaked");' +
   'const input=JSON.parse(response.body);' +
   'return {state,page:{rows:Array.isArray(input)?input:input.rows,nonEventLocators:input.nonEventLocators,links:input.links??[],termination:context.kind==="detail"?null:"source-end",emptyEvidence:false,' +
-  'hydrationMatched:true,scopeProven:true,locationIds:["location:synthetic"],evidenceLocator:"#programme"}};}';
+  'hydrationMatched:true,scopeProven:true,locationIds:input.locationIds??["location:synthetic"],evidenceLocator:"#programme"}};}';
 const synthetic = syntheticBundle();
 const rowBundle = VenueBundleResponseSchema.parse({
   ...synthetic,
@@ -141,15 +141,18 @@ async function rowGraph(
   });
 }
 
-async function replayRows(fields: {
-  responses: ReturnType<typeof response>[];
-  previous?: unknown;
-  runId?: string;
-  referenceTime?: string;
-  scope?: CollectionScope;
-}) {
+async function replayRows(
+  fields: {
+    responses: ReturnType<typeof response>[];
+    previous?: unknown;
+    runId?: string;
+    referenceTime?: string;
+    scope?: CollectionScope;
+  },
+  bundle = rowBundle,
+) {
   const input = ReplayInputSchema.parse({
-    sourceId: rowBundle.registry.sources[0]!.id,
+    sourceId: bundle.registry.sources[0]!.id,
     runId: 'run:rows',
     referenceTime: now,
     scope: { kind: 'all-published' },
@@ -160,7 +163,7 @@ async function replayRows(fields: {
   dirs.push(dir);
   await stageVenueParsing(dir);
   expect(await stageVenueEngine(dir, venueEngineHash())).toBe(true);
-  await writeFile(join(dir, 'graph.mjs'), graphWrapper(rowParser, rowBundle));
+  await writeFile(join(dir, 'graph.mjs'), graphWrapper(rowParser, bundle));
   const replay = JSON.parse(
     execFileSync(
       process.execPath,
@@ -250,6 +253,71 @@ it.each(['both', 'programme only', 'row only', 'unknown row URL', 'unknown notic
     ]);
   },
 );
+
+it('warns from the earlier programme capture without changing typed notice facts', async () => {
+  const detailUrl = 'https://official.example/event/elvis';
+  const programme = response(home, {
+    rows: [],
+    links: [{ url: detailUrl, kind: 'detail', representation: 'json', reason: 'notice' }],
+  });
+  const badge = { kind: 'other', text: 'Abendkasse in Vorbereitung', evidenceUrls: [home] };
+  const locator = '.elvis .no-tickets';
+  const replay = (evidenceUrls?: string[]) =>
+    replayRows({
+      responses: [
+        programme,
+        response(detailUrl, [
+          {
+            title: 'The Elvis Story',
+            locator: '#elvis',
+            eventUrl: detailUrl,
+            room: 'location:synthetic',
+            lifecycle: 'unknown',
+            show: { date: '2027-05-31', time: '20:00' },
+            notices: [
+              evidenceUrls ? { ...badge, evidenceUrls, programmeBadgeLocator: locator } : badge,
+              {
+                kind: 'reschedule',
+                text: 'New date',
+                priorSchedule: { show: { date: '2026-11-17', time: '19:00' } },
+              },
+            ],
+          },
+        ]),
+      ],
+    });
+  const baseline = await replay();
+  const warned = await replay([home]);
+  expect(baseline.diagnostics).toEqual([]);
+  expect(warned.scopeComplete).toBe(true);
+  // Fixture output is embedded in the synthetic detail response, so its hash changes.
+  const facts = (outcome: typeof warned) =>
+    outcome.observations.map(({ id, payloadHash, facts }) => ({
+      id,
+      payloadHash,
+      facts: {
+        ...facts,
+        notices: facts.notices.map(({ evidence, ...notice }) => ({
+          ...notice,
+          urls: evidence.map(({ url }) => url),
+        })),
+      },
+    }));
+  expect(facts(warned)).toEqual(facts(baseline));
+  expect(warned.diagnostics).toEqual([
+    expect.objectContaining({
+      code: 'unrecognized-status-notice',
+      evidence: [
+        expect.objectContaining({ url: home, captureHash: programme.captureHash, locator }),
+      ],
+    }),
+  ]);
+  for (const url of [detailUrl, 'https://official.example/unfetched']) {
+    const rejected = await replay([url]);
+    expect(rejected.scopeComplete).toBe(false);
+    expect(rejected.observations).toEqual([]);
+  }
+});
 
 it.each([
   ['continuous range', null, '2027-01-31', true],
@@ -659,6 +727,74 @@ it('stages row field fallbacks, invalid optionals and typed literal notices in g
       ['row-dropped-missing-event-url', 'row:5'],
     ]),
   );
+});
+
+it('keeps an uncorroborated clock date-only and warns only for that row', async () => {
+  const show = { date: '2026-10-25', time: null, rawTimeText: 'Beginn 19:45 Uhr' };
+  const source = await rowGraph([
+    { title: 'Visible clock', locator: '#visible', nativeId: 'a', show, unusableShowTime: true },
+    { title: 'Date only', locator: '#date', nativeId: 'b', show: { ...show, rawTimeText: null } },
+  ]);
+  expect(source.status).toBe('success');
+  expect(source.observations.map(({ facts }) => facts.schedule.show)).toMatchObject([
+    { localDate: '2026-10-25', localTime: null, instant: null, rawText: 'Beginn 19:45 Uhr' },
+    { localDate: '2026-10-25', localTime: null, instant: null, rawText: null },
+  ]);
+  expect(
+    source.diagnostics
+      .filter(({ code }) => code.includes('show-time'))
+      .map(({ code, evidence }) => [code, evidence[0]?.locator]),
+  ).toEqual([['unusable-show-time', '#visible']]);
+});
+
+it('warns when a row selects a served fallback instead of the first registered room', async () => {
+  const bundle = structuredClone(rowBundle);
+  const main = bundle.registry.locations[0]!;
+  const building = ProviderRegistrySchema.shape.locations.element.parse({
+    ...main,
+    id: 'location:synthetic-building',
+    name: 'Synthetic building',
+  });
+  bundle.registry.locations.push(building);
+  bundle.registry.sources[0]!.servedLocationIds.push(building.id);
+  bundle.registry.venues[0]!.locationIds.push(building.id);
+  bundle.registry.providers[0]!.locationIds.push(building.id);
+  const first = {
+    title: 'Fallback performance',
+    show: { date: '2026-11-21', time: '20:00' },
+    locator: '#fallback',
+    fallbackRoom: building.id,
+    nativeId: 'a',
+  };
+  const page = response(home, {
+    locationIds: [main.id, building.id],
+    rows: [
+      first,
+      { ...first, locator: '#known', nativeId: 'b', room: main.id },
+      { ...first, locator: '#default', nativeId: 'c', fallbackRoom: undefined },
+    ],
+  });
+  const source = await replayRows({ responses: [page] }, bundle);
+  expect(source.status, JSON.stringify(source.diagnostics)).toBe('success');
+  expect(source.observations.map(({ facts }) => facts.locationIds)).toEqual([
+    [building.id],
+    [main.id],
+    [main.id],
+  ]);
+  expect(
+    source.diagnostics
+      .filter(({ code }) => code === 'room-fallback')
+      .map(({ evidence }) => [evidence[0]?.locator, evidence[0]?.captureHash]),
+  ).toEqual([
+    ['#fallback', page.captureHash],
+    ['#default', page.captureHash],
+  ]);
+
+  const invalid = await replayRows({
+    responses: [response(home, [{ ...first, fallbackRoom: building.id }])],
+  });
+  expect(invalid.observations).toEqual([]);
+  expect(invalid.diagnostics.map(({ code }) => code)).toContain('transition-fallback-room');
 });
 
 it('same shared engine replays full pagination, future dates, changed layout and previous-good facts', async () => {

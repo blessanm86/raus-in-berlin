@@ -23,9 +23,11 @@ const rowFields = new Set([
   'corroboratingUrls',
   'rawDateText',
   'show',
+  'unusableShowTime',
   'doors',
   'end',
   'room',
+  'fallbackRoom',
   'noticeText',
   'nativeId',
   'eventUrl',
@@ -205,6 +207,7 @@ export function buildVenueObservation(
         'priorSchedule',
         'priorLocationIds',
         'evidenceUrls',
+        'programmeBadgeLocator',
       ]);
       const noticeKind = noticeKinds.find((value) => value === notice.kind);
       const literal = text(notice.text);
@@ -234,13 +237,33 @@ export function buildVenueObservation(
           priorLocationIds.push(location.id);
         }
       }
+      const noticeEvidence = evidenceFrom(notice.evidenceUrls, false);
+      if (notice.programmeBadgeLocator !== undefined) {
+        const badgeLocator = text(notice.programmeBadgeLocator);
+        const [programme] = noticeEvidence;
+        if (
+          noticeKind !== 'other' ||
+          !badgeLocator ||
+          noticeEvidence.length !== 1 ||
+          !programme ||
+          programme.url === ref.url ||
+          !source.entryUrls.includes(programme.url)
+        )
+          throw Error('transition-programme-badge');
+        const badge = classifyNotice(literal, recognizeNotice, {
+          ...programme,
+          locator: badgeLocator,
+        });
+        if (!('diagnostic' in badge)) throw Error('transition-programme-badge');
+        rowWarnings.push(badge.diagnostic);
+      }
       notices.push({
         kind: noticeKind,
         text: literal,
         priorSchedule,
         priorLocationIds,
         replacementOccurrenceId: null,
-        evidence: evidenceFrom(notice.evidenceUrls, false),
+        evidence: noticeEvidence,
       });
     }
   }
@@ -250,6 +273,18 @@ export function buildVenueObservation(
   // An explicitly undated notice is not a performance with a broken date.
   if (!show && (row.show != null || kind === 'performance' || (!notice && !notices.length)))
     return drop('missing-date');
+  if (row.unusableShowTime !== undefined) {
+    if (
+      row.unusableShowTime !== true ||
+      show?.resolution !== 'date_only' ||
+      rowWarnings.some(({ code }) => code === 'invalid-show-time')
+    )
+      throw Error('transition-row-invalid');
+    warn(
+      'unusable-show-time',
+      'Optional show clock was not corroborated; retaining the Berlin date',
+    );
+  }
   const date = show?.localDate;
   let overlappingEnd: EventFacts['schedule']['end'] = null;
   if (show && scope.kind === 'date-bounded') {
@@ -259,6 +294,7 @@ export function buildVenueObservation(
       if (
         kind !== 'notice' &&
         show.resolution === 'date_only' &&
+        row.unusableShowTime !== true &&
         !rowWarnings.some(({ code }) => code === 'invalid-show-time')
       )
         overlappingEnd = clock(row.end, 'end');
@@ -302,11 +338,15 @@ export function buildVenueObservation(
     }
   }
   const statedRoom = source.servedLocationIds.find((id) => id === row.room);
+  const fallbackRoom = source.servedLocationIds.find((id) => id === row.fallbackRoom);
+  if (row.fallbackRoom !== undefined && !fallbackRoom) throw Error('transition-fallback-room');
   const mainRoom =
     locations.find((loc) => source.servedLocationIds.includes(loc.id) && !loc.parentLocationId)
       ?.id ?? source.servedLocationIds[0];
   // No registered destination on a relocation is not evidence that it is at the main room.
-  const room = statedRoom ?? (notices.some((n) => n.kind === 'relocation') ? undefined : mainRoom);
+  const room =
+    statedRoom ??
+    (notices.some((n) => n.kind === 'relocation') ? undefined : (fallbackRoom ?? mainRoom));
   if (!statedRoom && room)
     warn('room-fallback', 'No recognized room; using the main venue location');
   const schedule = {
