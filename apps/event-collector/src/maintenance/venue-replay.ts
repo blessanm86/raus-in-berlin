@@ -8,6 +8,7 @@ import {
 } from './isolation.js';
 import {
   CoverageContractSchema,
+  ReplayGraphManifestSchema,
   ReplayInputSchema,
   VenueBundleResponseSchema,
   VenueReplaySuiteSchema,
@@ -16,6 +17,7 @@ import {
 import { VENUE_ENGINE_SOURCE, venueEngineHash } from './venue-engine.js';
 import { generatedRuntimeContractHash } from './venue-runtime.js';
 import { venueParsingClosureHash } from './venue-parsing-stage.js';
+import { MAX_VENUE_GRAPH_BYTES, venueResponseLimit } from './venue-response-limit.js';
 const pin = z.strictObject({ sha256: venueHash, bytes: z.number().int().nonnegative() });
 export const VenueReplayReportSchema = z.strictObject({
   schemaVersion: z.literal(1),
@@ -40,19 +42,33 @@ export const VenueReplayReportSchema = z.strictObject({
     }),
   ),
 });
+function decodeReplayInput(body: string) {
+  const raw: unknown = JSON.parse(body);
+  const manifest = ReplayGraphManifestSchema.safeParse(raw);
+  return manifest.success
+    ? { input: manifest.data, externalPages: true as const }
+    : { input: ReplayInputSchema.parse(raw), externalPages: false as const };
+}
 /** Original graph inputs enter the container; expected facts and hashes remain host-side. */
 export async function freezeVenueReplaySuite(store: MaintenanceStore, raw: unknown) {
   const suite = VenueReplaySuiteSchema.parse(raw),
     bundle = await store.load(suite.bundleHash, VenueBundleResponseSchema);
-  const bodies = new Map<string, string>();
+  const bodies = new Map<string, Set<string>>();
+  const sources = new Map<string, string>();
   for (const item of suite.cases) {
     const bytes = await store.blob(item.inputHash),
-      input = ReplayInputSchema.parse(JSON.parse(bytes.toString()));
-    if (!bundle.registry.sources.some((s) => s.id === input.sourceId))
-      throw Error('Unknown replay source');
+      { input } = decodeReplayInput(bytes.toString());
+    const source = bundle.registry.sources.find((s) => s.id === input.sourceId);
+    if (!source) throw Error('Unknown replay source');
+    sources.set(item.id, source.id);
+    let total = 0;
     for (const response of input.responses) {
-      if (digest(response.body) !== response.captureHash) throw Error('Capture mismatch');
-      const source = bundle.registry.sources.find((s) => s.id === input.sourceId)!;
+      const body =
+        'body' in response ? Buffer.from(response.body) : await store.blob(response.captureHash);
+      if (digest(body) !== response.captureHash) throw Error('Capture mismatch');
+      total += body.length;
+      if (body.length > venueResponseLimit(source.id) || total > MAX_VENUE_GRAPH_BYTES)
+        throw Error('Replay graph byte cap exceeded');
       for (const address of [response.url, response.requestedUrl ?? response.url]) {
         const url = new URL(address);
         if (
@@ -68,13 +84,7 @@ export async function freezeVenueReplaySuite(store: MaintenanceStore, raw: unkno
           throw Error('Unapproved replay source URL');
       }
     }
-    bodies.set(
-      item.id,
-      input.responses
-        .map((r) => r.captureHash)
-        .sort()
-        .join(','),
-    );
+    bodies.set(item.id, new Set(input.responses.map((r) => r.captureHash)));
     if (
       item.expectation.kind === 'value' &&
       (item.expectation.value.source.sourceId !== input.sourceId ||
@@ -88,35 +98,27 @@ export async function freezeVenueReplaySuite(store: MaintenanceStore, raw: unkno
     suite.cases.some(
       (c) =>
         c.split === 'held-out' &&
-        training.some((t) =>
-          bodies
-            .get(t.id)!
-            .split(',')
-            .some((h) => bodies.get(c.id)!.split(',').includes(h)),
-        ),
+        training.some((t) => [...bodies.get(t.id)!].some((h) => bodies.get(c.id)!.has(h))),
     )
   )
     throw Error('Source-body train/held-out overlap');
   for (const source of bundle.registry.sources)
     for (const split of ['training', 'held-out', 'changed-layout', 'previous-good']) {
-      let found = false;
-      for (const item of suite.cases.filter((c) => c.split === split)) {
-        const input = ReplayInputSchema.parse(
-          JSON.parse((await store.blob(item.inputHash)).toString()),
-        );
-        if (
-          input.sourceId === source.id &&
-          (split === 'changed-layout' || item.expectation.value.source.status === 'success')
+      if (
+        !suite.cases.some(
+          (item) =>
+            item.split === split &&
+            sources.get(item.id) === source.id &&
+            (split === 'changed-layout' || item.expectation.value.source.status === 'success'),
         )
-          found = true;
-      }
-      if (!found) throw Error('Every source needs every regression split');
+      )
+        throw Error('Every source needs every regression split');
     }
   return store.save(VenueReplaySuiteSchema, suite);
 }
 export function graphWrapper(parserCode: string, bundle: unknown) {
   const artifact = VenueBundleResponseSchema.parse(bundle);
-  return `${parserCode}\nconst __drive=${VENUE_ENGINE_SOURCE};\n/** @param {any} input */\nexport async function parse(input){const scenario=JSON.parse(input.body);const bundle=JSON.parse(${JSON.stringify(canonical({ format: artifact.format, registry: artifact.registry, contract: artifact.contract }))});const source=bundle.registry.sources.find(s=>s.id===scenario.sourceId);const contract=bundle.contract.sources.find(s=>s.sourceId===scenario.sourceId);const used=new Set();const result=await __drive({source,format:bundle.format,registeredLocations:bundle.registry.locations,runId:scenario.runId,scope:scenario.scope,referenceTime:scenario.referenceTime,previous:scenario.previous,contract:{...contract,initialState:bundle.contract.initialState,stateBytes:bundle.contract.stateBytes}},transition,async request=>{const index=scenario.responses.findIndex((r,i)=>!used.has(i)&&(r.requestedUrl??r.url)===request.url&&r.representation===request.representation);if(index<0)throw Error('missing-frozen-response');used.add(index);return scenario.responses[index];},input.hash);if(used.size!==scenario.responses.length)throw Error('unused-required-response');return result;}\n`;
+  return `${parserCode}\nconst __drive=${VENUE_ENGINE_SOURCE};\n/** @param {any} input */\nexport async function parse(input){const scenario=JSON.parse(input.body);const bundle=JSON.parse(${JSON.stringify(canonical({ format: artifact.format, registry: artifact.registry, contract: artifact.contract }))});const source=bundle.registry.sources.find(s=>s.id===scenario.sourceId);const contract=bundle.contract.sources.find(s=>s.sourceId===scenario.sourceId);const used=new Set();const result=await __drive({source,format:bundle.format,registeredLocations:bundle.registry.locations,runId:scenario.runId,scope:scenario.scope,referenceTime:scenario.referenceTime,previous:scenario.previous,contract:{...contract,initialState:bundle.contract.initialState,stateBytes:bundle.contract.stateBytes}},transition,async request=>{const index=scenario.responses.findIndex((r,i)=>!used.has(i)&&(r.requestedUrl??r.url)===request.url&&r.representation===request.representation);if(index<0)throw Error('missing-frozen-response');used.add(index);const response=scenario.responses[index];return input.readPage?{...response,body:await input.readPage(index)}:response;},input.hash);if(used.size!==scenario.responses.length)throw Error('unused-required-response');return result;}\n`;
 }
 export async function replayVenueBundle(
   store: MaintenanceStore,
@@ -158,6 +160,7 @@ export async function replayVenueBundle(
     if ((compilation as { status: string }).status === 'passed') {
       for (const item of suite.cases) {
         const body = (await store.blob(item.inputHash)).toString();
+        const { input, externalPages } = decodeReplayInput(body);
         const actual = await isolation.executeGraphDigest(
           {
             schemaVersion: 1,
@@ -167,6 +170,13 @@ export async function replayVenueBundle(
           options.signal,
           helperClosureHash,
           engineHash,
+          externalPages
+            ? {
+                sourceId: input.sourceId,
+                hashes: input.responses.map((response) => response.captureHash),
+                read: store.blob,
+              }
+            : undefined,
         );
         const expected = digest(canonical(item.expectation.value));
         const actualHash =

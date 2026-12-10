@@ -4,9 +4,13 @@ For new work, follow the [model policy](model-policy.md): Amp authors collectors
 
 Generated rows may emit source-backed plain-text `description` and `availability` (`available`, `sold_out`, or `unknown`). Omit them when there is no evidence; the host defaults to `null` and `unknown`. For a legacy port, a nonblank `occurrenceKey` overrides `nativeId` and `occurrenceUrl` for identity, verbatim and scoped to the source. A malformed explicit key rejects the row rather than silently changing identity. Match the prior catalog's key so reconciliation retains its observation ID. For unseen keys the host still generates the observation ID.
 
+Rows may also carry literal `sourceLabels`, source-backed `lifecycle`, and typed `notices`. For a reschedule or relocation, use `priorSchedule` and `priorLocationIds` for prior facts proven by the source; keep the current schedule and location on the row. The host attaches observation evidence to the notices and resolves prior civil time. Leave optional fields out when the source does not prove them.
+
 ## Boundaries and evidence
 
 Apply the [model policy](model-policy.md) and `WorkerRequestSchema` for route, public seeds/hosts, prices and bounds (maxima: 16 attempts, 128 physical requests, 8 MiB received, 2 MiB per response, five minutes). Use the qualified Mac Docker runtime for paid venue repair and unreviewed compile/replay, never direct execution in an orb. Live dispatch requires pinned compiler/OS preflight, a one-use claim and settled `venue-development` accounting. Keep the exact model/source/billing receipts, prompts and full replay in ignored content-addressed storage. Never reuse claims or change financial serialization.
+
+The generated collector limits are separate from worker discovery. Each provider run can process at most 128 MiB of decoded response bodies across all sources, with 2 MiB per page (4 MiB for Zig Zag only) and no change to the parser state or sandbox. New installs default to 128 wire attempts and a 300 s sum of source durations. An agent-authored install that needs more attempts states the exact proposed sum in `reviewedRequestBudget` for review; model output cannot set it. A legacy retirement uses the exact per-source requests and durations in `scripts/checkpoints/legacy-predecessors/<slug>.json`. The unconditional ceiling is 3,000 attempts per provider.
 
 Generation never executes or promotes the module. Offline simulation uses injected replies, forbids credentials and cannot install into a repository; it proves plumbing, not worker quality, real provenance or live coverage. The syntax check is not a sandbox.
 
@@ -19,6 +23,10 @@ Build the collector. Run `node apps/event-collector/dist/maintenance/command.js 
 3. **Replay:** `venue-replay` takes `{bundleHash,suiteHash}`, `--compiler` and `--isolation`. It compiles the original module and runs the full graph in the pinned OS boundary. Missing runtime, mismatched inputs/results, timeout and resource failures cannot pass. Retain the report and the compiler/runtime bindings.
 4. **Review and plan:** `venue-review` binds the worker/replay/registry hashes, predecessor, reviewer and attestation. It reconstructs original route, settlement and replay evidence and checks registry composition. `venue-plan` takes `{promotionHash,catalog}` using the build-generated catalog. It prepares an exact v1 plan for the package, worker report and registration. Re-plan if the accepted catalog changes.
 5. **Install in one PR:** on a clean task branch from refreshed main, run `venue-install --checkout ABS_TASK_CHECKOUT` with `{planHash}`. It revalidates the plan against committed metadata and writes the package and venue-local catalog and policy files. Commit those files and `tests/<slug>-generated-replay.test.ts` exercising the installed version with independent results and commit-safe fixtures. Apply the admission and activation gates. A replacement deactivates the prior version without rewriting its package files.
+
+Save larger replay inputs as a `ReplayGraphManifestSchema` object: use the same response metadata, omit all inline `body` fields, and store the original UTF-8 body bytes separately under each response's `captureHash`. That manifest's digest is the case's `inputHash`. Freeze and staging check body hashes and sizes without holding all bodies in memory; the graph runner reads one requested page at a time. Saved graphs allow 3,000 responses and 128 MiB of raw bodies with the same per-page limit as collection. The older inline format still works for small inputs. Keep committed fixtures to the smallest subset that proves parity.
+
+Installed-provider replay uses the same response and body ceilings. It still requires direct, single-attempt responses and exact report and sidecar matches. Preflight checks each raw body and retains only its hash and sidecar; replay reads each body again as the installed adapter requests it.
 
 ### Hosted Monarch operator — BLE-409
 

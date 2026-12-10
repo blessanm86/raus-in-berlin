@@ -12,9 +12,13 @@ import type { VenueHelpers } from '../parsing/venue-helpers.js';
 import { classifyNotice, droppedRow, type RowDropReason } from '../sources/field-diagnostics.js';
 
 const rowFields = new Set([
+  'kind',
   'title',
   'description',
   'availability',
+  'lifecycle',
+  'sourceLabels',
+  'notices',
   'locator',
   'rawDateText',
   'show',
@@ -31,6 +35,19 @@ const rowFields = new Set([
 ]);
 const clockFields = new Set(['date', 'time', 'rawTimeText']);
 const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value : null);
+const lifecycles = ['scheduled', 'cancelled', 'postponed', 'rescheduled', 'unknown'] as const;
+const noticeKinds = ['cancellation', 'postponement', 'reschedule', 'relocation', 'other'] as const;
+
+function rowRecord(value: unknown, fields: string[]): Record<string, unknown> {
+  if (
+    !value ||
+    typeof value !== 'object' ||
+    Array.isArray(value) ||
+    Object.keys(value).some((key) => !fields.includes(key))
+  )
+    throw Error('transition-row-invalid');
+  return value as Record<string, unknown>;
+}
 
 function recognizeNotice(
   value: string,
@@ -113,7 +130,11 @@ export function buildVenueObservation(
     if (value != null && !result) warn(`invalid-${field}`, `Unparseable ${field}`);
     return result;
   };
-  const clock = (value: unknown, field: 'show' | 'doors' | 'end') => {
+  const clock = (
+    value: unknown,
+    field: 'show' | 'doors' | 'end',
+    prior = false,
+  ): EventFacts['schedule']['show'] => {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
     if (Object.keys(value).some((key) => !clockFields.has(key)))
       throw Error('transition-row-invalid');
@@ -126,7 +147,7 @@ export function buildVenueObservation(
         ? time
         : null;
     if (time != null && localTime === null) {
-      if (field !== 'show') return null;
+      if (prior || field !== 'show') return null;
       warn('invalid-show-time', 'Unparseable show time; retaining the Berlin date');
     }
     return {
@@ -139,17 +160,89 @@ export function buildVenueObservation(
     };
   };
 
+  const explicitLifecycle = lifecycles.find((value) => value === row.lifecycle);
+  if (row.lifecycle != null && explicitLifecycle === undefined)
+    throw Error('transition-row-invalid');
+  const kind = row.kind;
+  if (kind != null && kind !== 'performance' && kind !== 'notice')
+    throw Error('transition-row-invalid');
+  const sourceLabels: EventFacts['sourceLabels'] = [];
+  if (row.sourceLabels != null) {
+    if (!Array.isArray(row.sourceLabels)) throw Error('transition-row-invalid');
+    for (const label of row.sourceLabels) {
+      const { field, value } = rowRecord(label, ['field', 'value']);
+      const name = text(field);
+      const literal = text(value);
+      if (!name || !literal) throw Error('transition-row-invalid');
+      sourceLabels.push({ field: name, value: literal });
+    }
+  }
+  const notices: EventFacts['notices'] = [];
+  if (row.notices != null) {
+    if (!Array.isArray(row.notices) || row.noticeText != null)
+      throw Error('transition-row-invalid');
+    for (const entry of row.notices) {
+      const notice = rowRecord(entry, ['kind', 'text', 'priorSchedule', 'priorLocationIds']);
+      const noticeKind = noticeKinds.find((value) => value === notice.kind);
+      const literal = text(notice.text);
+      if (!noticeKind || !literal) throw Error('transition-row-invalid');
+      let priorSchedule: EventFacts['schedule'] | null = null;
+      if (notice.priorSchedule != null) {
+        const prior = rowRecord(notice.priorSchedule, ['show', 'doors', 'end', 'rawDateText']);
+        const priorClock = (field: 'show' | 'doors' | 'end') => {
+          const time = clock(prior[field], field, true);
+          if (prior[field] != null && !time) throw Error('transition-row-invalid');
+          return time;
+        };
+        priorSchedule = {
+          show: priorClock('show'),
+          doors: priorClock('doors'),
+          end: priorClock('end'),
+          rawDateText: optionalText(prior.rawDateText, 'prior-raw-date-text'),
+        };
+      }
+      const priorLocationIds: EventFacts['locationIds'] = [];
+      if (notice.priorLocationIds != null) {
+        if (!Array.isArray(notice.priorLocationIds)) throw Error('transition-row-invalid');
+        for (const id of notice.priorLocationIds) {
+          const location = locations.find((location) => location.id === id);
+          if (!location || priorLocationIds.includes(location.id))
+            throw Error('transition-row-invalid');
+          priorLocationIds.push(location.id);
+        }
+      }
+      notices.push({
+        kind: noticeKind,
+        text: literal,
+        priorSchedule,
+        priorLocationIds,
+        replacementOccurrenceId: null,
+        evidence: [ref],
+      });
+    }
+  }
   const notice = optionalText(row.noticeText, 'status-notice');
+  if (kind === 'notice' && !notices.length && !notice) throw Error('transition-row-invalid');
   const show = clock(row.show, 'show');
   // An explicitly undated notice is not a performance with a broken date.
-  if (!show && (row.show != null || !notice)) return drop('missing-date');
+  if (!show && (row.show != null || kind === 'performance' || (!notice && !notices.length)))
+    return drop('missing-date');
   const date = show?.localDate;
-  if (
-    date &&
-    scope.kind === 'date-bounded' &&
-    ((scope.from && date < scope.from) || (scope.to && date > scope.to))
-  )
-    throw Error('transition-row-out-of-scope');
+  let overlappingEnd: EventFacts['schedule']['end'] = null;
+  if (show && scope.kind === 'date-bounded') {
+    if (scope.to && show.localDate > scope.to) throw Error('transition-row-out-of-scope');
+    if (scope.from && show.localDate < scope.from) {
+      // Date-only continuous runs remain in scope through their final civil day.
+      if (
+        kind !== 'notice' &&
+        show.resolution === 'date_only' &&
+        !rowWarnings.some(({ code }) => code === 'invalid-show-time')
+      )
+        overlappingEnd = clock(row.end, 'end');
+      if (overlappingEnd?.resolution !== 'date_only' || overlappingEnd.localDate < scope.from)
+        throw Error('transition-row-out-of-scope');
+    }
+  }
 
   if (row.occurrenceUrl != null && !occurrenceUrl)
     warn('invalid-occurrence-url', 'Unparseable occurrence URL');
@@ -166,7 +259,6 @@ export function buildVenueObservation(
     warn('event-url-fallback', 'No event URL; using the official programme URL');
   }
 
-  const notices: EventFacts['notices'] = [];
   let lifecycle: EventFacts['lifecycle'] = 'unknown';
   if (notice) {
     const status = classifyNotice(notice, recognizeNotice, ref);
@@ -191,13 +283,13 @@ export function buildVenueObservation(
     locations.find((loc) => source.servedLocationIds.includes(loc.id) && !loc.parentLocationId)
       ?.id ?? source.servedLocationIds[0];
   // No registered destination on a relocation is not evidence that it is at the main room.
-  const room = statedRoom ?? (notices[0]?.kind === 'relocation' ? undefined : mainRoom);
+  const room = statedRoom ?? (notices.some((n) => n.kind === 'relocation') ? undefined : mainRoom);
   if (!statedRoom && room)
     warn('room-fallback', 'No recognized room; using the main venue location');
   const schedule = {
     show,
     doors: clock(row.doors, 'doors'),
-    end: clock(row.end, 'end'),
+    end: overlappingEnd ?? clock(row.end, 'end'),
     rawDateText: optionalText(row.rawDateText, 'raw-date-text'),
   };
   if (row.doors != null && !schedule.doors) warn('invalid-doors', 'Unparseable doors');
@@ -227,14 +319,14 @@ export function buildVenueObservation(
   if (row.availability != null && row.availability !== availability)
     warn('invalid-availability', 'Unparseable availability');
   const attributes = {
-    kind: show ? 'performance' : 'notice',
+    kind: kind ?? (show ? 'performance' : 'notice'),
     title,
     description: optionalText(row.description, 'description'),
     schedule,
     locationIds: room ? [room] : [],
-    lifecycle,
+    lifecycle: explicitLifecycle ?? lifecycle,
     availability,
-    sourceLabels: [],
+    sourceLabels,
   };
   const detailUrl = url(row.detailUrl);
   if (row.detailUrl != null && !detailUrl) warn('invalid-detail-url', 'Unparseable detail URL');

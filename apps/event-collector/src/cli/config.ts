@@ -3,6 +3,7 @@ import { promisify } from 'node:util';
 import { dirname, join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
+import type { ProviderRegistry } from '@raus-in-berlin/events';
 import { productionRegistry, productionAdapters } from '../venues/registry.js';
 import { generatedProviders } from '../generated-venues/index.js';
 import catalog from '../generated-venues/catalog.json' with { type: 'json' };
@@ -27,6 +28,52 @@ const installationReceipt = z.strictObject({
   runtimeContractHash: venueHash,
   helperClosureHash: venueHash,
 });
+
+// These are the original scheduled registry slots, independent of adapter kind
+// or catalog order. Adoption compares the entire stored registry, including order.
+const legacyVenueRank = new Map(
+  [
+    'heimathafen-neukoelln',
+    'schokoladen',
+    'cassiopeia',
+    'pfefferberg-theater',
+    'kesselhaus',
+    'badehaus',
+    'astra-kulturhaus',
+    'tempodrom',
+    'columbiahalle',
+    'comedy-cafe-berlin',
+    'lido',
+    'privatclub',
+    'columbia-theater',
+    'bi-nuu',
+    'gretchen',
+  ].map((slug, rank) => [`venue:${slug}`, rank]),
+);
+
+export function orderScheduledRegistry(registry: ProviderRegistry): ProviderRegistry {
+  const sourceVenues = new Map(
+    registry.providers.flatMap((provider) =>
+      provider.sourceIds.map((id) => [id, provider.venueId] as const),
+    ),
+  );
+  const servedLocationVenues = new Map(
+    registry.sources.flatMap((source) =>
+      source.servedLocationIds.map((id) => [id, sourceVenues.get(source.id)] as const),
+    ),
+  );
+  const rank = (id: string | undefined) => legacyVenueRank.get(id ?? '') ?? legacyVenueRank.size;
+  const order = <T>(rows: T[], venue: (row: T) => string | undefined) =>
+    rows.toSorted((a, b) => rank(venue(a)) - rank(venue(b)));
+
+  return {
+    ...registry,
+    venues: order(registry.venues, (row) => row.id),
+    providers: order(registry.providers, (row) => row.venueId),
+    sources: order(registry.sources, (row) => sourceVenues.get(row.id)),
+    locations: order(registry.locations, (row) => row.venueId ?? servedLocationVenues.get(row.id)),
+  };
+}
 
 async function generatedInstallations() {
   const active = generatedProviders.filter((row) => row.active);
@@ -75,7 +122,7 @@ async function generatedInstallations() {
     structuredClone(productionRegistry),
     installations.map(({ bundle }) => bundle),
   );
-  return { installations, registry };
+  return { installations, registry: orderScheduledRegistry(registry) };
 }
 
 /** Project scheduled defaults without loading generated adapters or probing Docker. */
