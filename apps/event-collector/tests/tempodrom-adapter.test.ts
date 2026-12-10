@@ -147,6 +147,7 @@ it('reconciles generated row facts to exact saved Tempodrom IDs, schedules, labe
           locations: tempodromRegistry.locations,
           index: 1,
           warnings: [],
+          capturedEvidence: new Map(),
         },
         resolveBerlinCivilTime,
         hash,

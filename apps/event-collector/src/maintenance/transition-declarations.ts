@@ -63,9 +63,11 @@ export const TRANSITION_DECLARATIONS = `declare global {
   type RowNotice = {
     kind: 'cancellation' | 'postponement' | 'reschedule' | 'relocation' | 'other'; text: string;
     priorSchedule?: RowSchedule | null; priorLocationIds?: string[] | null;
+    evidenceUrls?: string[];
   };
   type RowFact = {
     title: string; locator: string; rawDateText?: string | null;
+    corroboratingUrls?: string[];
     description?: string | null; availability?: 'available' | 'sold_out' | 'unknown' | null;
     kind?: 'performance' | 'notice' | null;
     lifecycle?: 'scheduled' | 'cancelled' | 'postponed' | 'rescheduled' | 'unknown' | null;

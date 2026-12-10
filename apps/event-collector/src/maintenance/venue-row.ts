@@ -20,6 +20,7 @@ const rowFields = new Set([
   'sourceLabels',
   'notices',
   'locator',
+  'corroboratingUrls',
   'rawDateText',
   'show',
   'doors',
@@ -74,6 +75,7 @@ export function buildVenueObservation(
     locations: readonly Location[];
     index: number;
     warnings: Diagnostic[];
+    capturedEvidence: ReadonlyMap<string, EvidenceRef | null>;
   },
   resolveTime: VenueHelpers['resolveBerlinCivilTime'],
   hash: (text: string) => string,
@@ -90,6 +92,21 @@ export function buildVenueObservation(
   const locator = text(row.locator);
   if (!locator) throw Error('transition-row-invalid');
   const ref = { ...evidence, locator };
+  const evidenceFrom = (references: unknown, includeCurrent: boolean) => {
+    if (references === undefined) return [ref];
+    if (!Array.isArray(references) || !references.length)
+      throw Error('transition-evidence-reference');
+    const refs = new Map<string, EvidenceRef>();
+    if (includeCurrent) refs.set(ref.url, ref);
+    for (const url of references) {
+      const captured =
+        typeof url === 'string' && (url === ref.url ? ref : context.capturedEvidence.get(url));
+      if (!captured) throw Error('transition-evidence-reference');
+      refs.set(captured.url, captured);
+    }
+    return [...refs.values()];
+  };
+  const rowEvidence = evidenceFrom(row.corroboratingUrls, true);
   const url = (value: unknown) => {
     const input = text(value);
     if (!input || !URL.canParse(input, evidence.url)) return null;
@@ -182,7 +199,13 @@ export function buildVenueObservation(
     if (!Array.isArray(row.notices) || row.noticeText != null)
       throw Error('transition-row-invalid');
     for (const entry of row.notices) {
-      const notice = rowRecord(entry, ['kind', 'text', 'priorSchedule', 'priorLocationIds']);
+      const notice = rowRecord(entry, [
+        'kind',
+        'text',
+        'priorSchedule',
+        'priorLocationIds',
+        'evidenceUrls',
+      ]);
       const noticeKind = noticeKinds.find((value) => value === notice.kind);
       const literal = text(notice.text);
       if (!noticeKind || !literal) throw Error('transition-row-invalid');
@@ -217,7 +240,7 @@ export function buildVenueObservation(
         priorSchedule,
         priorLocationIds,
         replacementOccurrenceId: null,
-        evidence: [ref],
+        evidence: evidenceFrom(notice.evidenceUrls, false),
       });
     }
   }
@@ -348,7 +371,7 @@ export function buildVenueObservation(
     detailUrl,
     ticketUrls,
     facts: { ...attributes, notices },
-    evidence: [ref],
+    evidence: rowEvidence,
     payloadHash,
     firstSeenAt: firstSeen && firstSeen <= referenceTime ? firstSeen : referenceTime,
     lastSeenAt: referenceTime,
