@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { attr, cls, createHtmlReaders, parseHtmlBytes, tag } from '../src/parsing/html.js';
+import {
+  attr,
+  cls,
+  createHtmlReaders,
+  parseHtmlBytes,
+  rawNodeText,
+  tag,
+} from '../src/parsing/html.js';
 import * as columbia from '../src/venues/columbiahalle/html.js';
-import * as tempodrom from '../src/venues/tempodrom/html.js';
 import * as pfefferberg from '../src/venues/pfefferberg-theater/html.js';
-import { structured } from '../src/venues/tempodrom/normalize.js';
 
 const bytes = (html: string) => new TextEncoder().encode(html);
 
@@ -69,13 +74,20 @@ describe('shared DOM mechanics with explicit provider policy', () => {
     );
   });
   it('keeps selected raw JSON-LD traversal separate from visible text', () => {
-    const doc = tempodrom.document(
+    const doc = parseHtmlBytes(
       bytes(
         '<script type="application/ld+json">{"@type":"Event","name":"Selected","description":"Source","url":"https://www.tempodrom.de/event/selected/","startDate":"2027-01-01T20:00:00","endDate":"2027-01-01T22:00:00","eventStatus":"EventScheduled","location":{}}</script><p>Visible programme</p>',
       ),
     );
-    expect(tempodrom.find(doc, (n) => tag(n, 'script'))).toEqual([]);
-    expect(tempodrom.clean(doc)).toBe('Visible programme');
-    expect(structured(doc).map((event) => event.name)).toEqual(['Selected']);
+    const reader = createHtmlReaders({
+      hidden: (n) => tag(n, 'script'),
+      isBlock: (n) => tag(n, 'p'),
+    });
+    const script = (n: typeof doc) => tag(n, 'script') && attr(n, 'type') === 'application/ld+json';
+    expect(reader.find(doc, script)).toEqual([]);
+    expect(reader.clean(doc)).toBe('Visible programme');
+    expect(
+      reader.find(doc, script, true).map((node) => JSON.parse(rawNodeText(node)).name),
+    ).toEqual(['Selected']);
   });
 });

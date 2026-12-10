@@ -1,4 +1,3 @@
-import { milestoneTwoCandidateRegistry } from '../src/venues/milestone-two-candidate.js';
 import { readFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -10,7 +9,7 @@ import {
   type CollectionScope,
   type SourceOutcome,
 } from '@raus-in-berlin/events';
-import { productionRegistry, productionAdapters } from '../src/venues/registry.js';
+import { defaultRegistry } from '../src/cli/config.js';
 import { SourceTransport } from '../src/sources/transport.js';
 import { collectAstraSource } from '../src/venues/astra-kulturhaus/adapter.js';
 import {
@@ -276,7 +275,7 @@ describe('Astra upcoming listing-first discovery', () => {
   });
 });
 
-it('preserves the historical ten-provider wiring including upcoming Astra as current defaults expand', () => {
+it('preserves the historical ten-provider wiring including upcoming Astra as current defaults expand', async () => {
   const ids = [
     'provider:heimathafen-neukoelln',
     'provider:schokoladen',
@@ -289,10 +288,9 @@ it('preserves the historical ten-provider wiring including upcoming Astra as cur
     'provider:columbiahalle',
     'provider:comedy-cafe-berlin',
   ];
-  expect(milestoneTwoCandidateRegistry.providers.map((p) => p.id)).toEqual(ids);
-  expect(productionRegistry.providers.slice(0, 10).map((p) => p.id)).toEqual(ids);
-  expect(Object.keys(productionAdapters).slice(0, 10)).toEqual(ids);
-  expect(productionRegistry.sources.find((s) => s.id === SOURCE)!.entryUrls).toEqual([HOME]);
+  const registry = await defaultRegistry();
+  expect(registry.providers.slice(0, 10).map((p) => p.id)).toEqual(ids);
+  expect(registry.sources.find((s) => s.id === SOURCE)!.entryUrls).toEqual([HOME]);
 });
 
 it('rejects JSON-negotiated HTML fragments instead of treating them as complete programme pages', async () => {

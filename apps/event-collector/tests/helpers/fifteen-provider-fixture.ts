@@ -3,10 +3,6 @@ import { vi } from 'vitest';
 import { tenProviderFixture } from './ten-provider-fixture.js';
 import { graph as lidoGraph } from '../lido-fixture.js';
 import { graph as biNuuGraph } from '../bi-nuu-fixture.js';
-import {
-  milestoneThreeCandidateRegistry as registry,
-  milestoneThreeCandidateAdapters as adapters,
-} from '../../src/venues/milestone-three-candidate.js';
 import { HOME as PRIVAT } from '../../src/venues/privatclub/definition.js';
 import { HOME as COLUMBIA } from '../../src/venues/columbia-theater/definition.js';
 import { HOME as GRETCHEN } from '../../src/venues/gretchen/definition.js';
@@ -15,7 +11,7 @@ const load = (name: string) =>
   JSON.parse(readFileSync(new URL('../fixtures/' + name + '/cases.json', import.meta.url), 'utf8'));
 /** Finite synthetic complete envelopes around original selected fields. These are NOT native/full-source coverage evidence. */
 export async function fifteenProviderFixture() {
-  const previous = await tenProviderFixture('2026-11-18T19:30:00.000Z'),
+  const previous = await tenProviderFixture('2026-11-18T19:30:00.000Z', 15),
     graph = new Map<string, string | Uint8Array>([...lidoGraph(), ...biNuuGraph()]);
   const privatclubEnvelope = (
     rows: any[],
@@ -60,8 +56,6 @@ export async function fifteenProviderFixture() {
   });
   const services = {
     ...previous.services,
-    registry,
-    adapters,
     allocateRunId: () => `run:m3-fifteen-${++runs}`,
     createRuntime: (c: Parameters<NonNullable<typeof previous.services.createRuntime>>[0]) => ({
       clock: previous.services.clock,

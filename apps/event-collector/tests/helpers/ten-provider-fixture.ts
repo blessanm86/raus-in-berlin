@@ -4,13 +4,12 @@ import { InMemorySpanExporter } from '@opentelemetry/sdk-trace';
 import { badehausFixture } from './badehaus-acceptance-fixture.js';
 import { SourceTransport } from '../../src/sources/transport.js';
 import { createCollectorTelemetry } from '../../src/observability/telemetry.js';
-import { productionAdapters } from '../../src/venues/registry.js';
+import { defaultServices } from '../../src/cli/config.js';
 import { DE, EN } from '../../src/venues/columbiahalle/definition.js';
 import { columbiahalleAdapter } from '../../src/venues/columbiahalle/adapter.js';
 import { PROGRAMME as COMEDY, API } from '../../src/venues/comedy-cafe-berlin/definition.js';
 import { comedyCafeAdapter, apiURL } from '../../src/venues/comedy-cafe-berlin/adapter.js';
 import { HOME as ASTRA } from '../../src/venues/astra-kulturhaus/definition.js';
-import { PROGRAMME as TEMPO } from '../../src/venues/tempodrom/definition.js';
 const load = (name: string) =>
   JSON.parse(readFileSync(new URL('../fixtures/' + name, import.meta.url), 'utf8'));
 const columbia = load('columbiahalle-audit/source-projections.json') as {
@@ -33,15 +32,29 @@ const columbia = load('columbiahalle-audit/source-projections.json') as {
       fragments: { role: string; html: string }[];
     }[];
   };
-import { milestoneTwoCandidateRegistry } from '../../src/venues/milestone-two-candidate.js';
 const cleanup: (() => Promise<unknown>)[] = [];
 afterEach(async () => {
   await Promise.all(cleanup.splice(0).map((f) => f()));
 });
 /** Genuine ten adapters/controller; all fixtures are explicitly bounded synthetic subset envelopes around original fields. Not live/full-graph quality proof. */
-export async function tenProviderFixture(referenceTime = '2026-11-16T08:05:09.807Z') {
+export async function tenProviderFixture(
+  referenceTime = '2026-11-16T08:05:09.807Z',
+  slots: 10 | 15 = 10,
+) {
+  const defaults = await defaultServices();
+  const providers = defaults.registry.providers.slice(0, slots);
+  const venueIds = new Set(providers.map(({ venueId }) => venueId));
+  const sourceIds = new Set(providers.flatMap((provider) => provider.sourceIds));
+  const sources = defaults.registry.sources.filter(({ id }) => sourceIds.has(id));
+  const locationIds = new Set(sources.flatMap((source) => source.servedLocationIds));
+  const registry = {
+    ...defaults.registry,
+    providers,
+    sources,
+    venues: defaults.registry.venues.filter(({ id }) => venueIds.has(id)),
+    locations: defaults.registry.locations.filter(({ id }) => locationIds.has(id)),
+  };
   const previous = await badehausFixture(),
-    registry = milestoneTwoCandidateRegistry,
     spans = new InMemorySpanExporter(),
     telemetry = createCollectorTelemetry({
       enabled: true,
@@ -54,7 +67,10 @@ export async function tenProviderFixture(referenceTime = '2026-11-16T08:05:09.80
     graph = new Map<string, string>([
       [DE, columbia.programme.de],
       [EN, columbia.programme.en],
-      [TEMPO, tempo.programme],
+      [
+        sources.find((row) => row.id === 'source:tempodrom-programme')!.entryUrls[0]!,
+        tempo.programme,
+      ],
       [tempo.url, tempo.detail],
       [COMEDY, comedy.programme],
       [
@@ -127,7 +143,7 @@ export async function tenProviderFixture(referenceTime = '2026-11-16T08:05:09.80
     registry,
     adapters: {
       ...Object.fromEntries(
-        Object.entries(productionAdapters).filter(([id]) =>
+        Object.entries(defaults.adapters).filter(([id]) =>
           registry.providers.some((p) => p.id === id),
         ),
       ),

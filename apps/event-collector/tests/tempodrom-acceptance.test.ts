@@ -5,11 +5,11 @@ import { join } from 'node:path';
 import { afterEach, expect, it, vi } from 'vitest';
 import { ProviderRegistrySchema } from '@raus-in-berlin/events';
 import { InMemorySpanExporter } from '@opentelemetry/sdk-trace';
+import { defaultRegistry } from '../src/cli/config.js';
 import { collect, type CollectServices } from '../src/collector/collect.js';
+import { generatedProviders } from '../src/generated-venues/index.js';
 import { SourceTransport } from '../src/sources/transport.js';
 import { productionAdapters } from '../src/venues/registry.js';
-import { tempodromAdapter } from '../src/venues/tempodrom/adapter.js';
-import { tempodromRegistry, PROGRAMME } from '../src/venues/tempodrom/definition.js';
 import { schokoladenRegistry } from '../src/venues/schokoladen/definition.js';
 import { createCollectorTelemetry } from '../src/observability/telemetry.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';
@@ -26,18 +26,28 @@ const rooms = JSON.parse(load('tempodrom/room-fallback-reland.json')) as Record<
 >;
 const feed = load('schokoladen-audit/heldout-feed.json'),
   html = load('schokoladen-audit/heldout-programme.html');
-const registry = ProviderRegistrySchema.parse({
-  schemaVersion: 1,
-  venues: [...tempodromRegistry.venues, ...schokoladenRegistry.venues],
-  locations: [...tempodromRegistry.locations, ...schokoladenRegistry.locations],
-  sources: [...tempodromRegistry.sources, ...schokoladenRegistry.sources],
-  providers: [...tempodromRegistry.providers, ...schokoladenRegistry.providers],
-});
 const cleanup: (() => Promise<unknown>)[] = [];
 afterEach(async () => {
   await Promise.all(cleanup.splice(0).map((f) => f()));
 });
 async function setup(detail = fixture.detail) {
+  const defaults = await defaultRegistry();
+  const venue = 'venue:tempodrom';
+  const provider = defaults.providers.find((row) => row.venueId === venue)!;
+  const sources = defaults.sources.filter((row) => provider.sourceIds.includes(row.id));
+  const programme = sources[0]!.entryUrls[0];
+  const generated = generatedProviders.find((row) => row.active && row.providerId === provider.id);
+  const adapter = generated ? (await generated.load()).adapter : productionAdapters[provider.id]!;
+  const registry = ProviderRegistrySchema.parse({
+    schemaVersion: 1,
+    venues: [...defaults.venues.filter((row) => row.id === venue), ...schokoladenRegistry.venues],
+    locations: [
+      ...defaults.locations.filter((row) => row.venueId === venue),
+      ...schokoladenRegistry.locations,
+    ],
+    sources: [...sources, ...schokoladenRegistry.sources],
+    providers: [provider, ...schokoladenRegistry.providers],
+  });
   const directory = await mkdtemp(join(tmpdir(), 'tempodrom-accept-'));
   cleanup.push(() => rm(directory, { recursive: true, force: true }));
   let failed = false,
@@ -51,7 +61,7 @@ async function setup(detail = fixture.detail) {
   cleanup.push(() => telemetry.shutdown());
   const fetch = vi.fn(async (input: string | URL | Request) => {
     const u = String(input);
-    if (u === PROGRAMME)
+    if (u === programme)
       return new Response(fixture.programme, { headers: { 'content-type': 'text/html' } });
     if (u === fixture.url)
       return new Response(failed ? 'sensitive failure' : detail, {
@@ -67,7 +77,7 @@ async function setup(detail = fixture.detail) {
   const clock = () => '2026-11-16T04:25:27.044Z';
   const services: CollectServices = {
     registry,
-    adapters: { ...productionAdapters, [tempodromAdapter.definition.id]: tempodromAdapter },
+    adapters: { ...productionAdapters, [provider.id]: adapter },
     clock,
     allocateRunId: () => `run:tempodrom-accept-${++runs}`,
     telemetry,
