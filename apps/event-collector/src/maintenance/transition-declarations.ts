@@ -74,7 +74,10 @@ export const TRANSITION_DECLARATIONS = `declare global {
     sourceLabels?: { field: string; value: string }[] | null;
     notices?: RowNotice[] | null;
     show?: RowClock | null; doors?: RowClock | null; end?: RowClock | null;
+    /** Date-only show with source clock evidence that could not be corroborated. */
+    unusableShowTime?: true;
     room?: string | null; noticeText?: string | null; nativeId?: string | null;
+    fallbackRoom?: string;
     eventUrl?: string | null; occurrenceUrl?: string | null; occurrenceKey?: string | null;
     detailUrl?: string | null;
     ticketUrls?: string[];
