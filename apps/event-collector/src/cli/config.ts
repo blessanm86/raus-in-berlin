@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { z } from 'zod';
 import type { ProviderRegistry } from '@raus-in-berlin/events';
-import { productionRegistry, productionAdapters } from '../venues/registry.js';
+import { productionRegistry } from '../venues/registry.js';
 import { generatedProviders } from '../generated-venues/index.js';
 import catalog from '../generated-venues/catalog.json' with { type: 'json' };
 import {
@@ -148,6 +148,7 @@ export async function defaultServices(): Promise<CollectServices> {
   ]);
   const root = dirname(stdout.trim());
   const local = join(root, '.local', 'event-collector');
+  const { productionAdapters } = await import('../venues/adapters.js');
   const adapters: Record<string, CollectServices['adapters'][string]> = { ...productionAdapters };
   const providerRuntimeFailures: NonNullable<CollectServices['providerRuntimeFailures']> = {};
   const { installations, registry } = await generatedInstallations();

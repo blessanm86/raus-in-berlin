@@ -7,7 +7,8 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { collect, type CollectServices } from '../src/collector/collect.js';
 import { SourceTransport } from '../src/sources/transport.js';
 import { heimathafenRegistry } from '../src/venues/heimathafen-neukoelln/definition.js';
-import { productionRegistry, productionAdapters } from '../src/venues/registry.js';
+import { productionRegistry } from '../src/venues/registry.js';
+import { productionAdapters } from '../src/venues/adapters.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';
 import {
   createCollectorTelemetry,

@@ -8,7 +8,7 @@ import { ProviderRegistrySchema, type SourceOccurrence } from '@raus-in-berlin/e
 import { InMemorySpanExporter } from '@opentelemetry/sdk-trace';
 import { collect, type CollectServices } from '../../src/collector/collect.js';
 import { SourceTransport } from '../../src/sources/transport.js';
-import { productionAdapters } from '../../src/venues/registry.js';
+import { productionAdapters } from '../../src/venues/adapters.js';
 import { kesselhausRegistry } from '../../src/venues/kesselhaus/definition.js';
 import { heimathafenRegistry } from '../../src/venues/heimathafen-neukoelln/definition.js';
 import { schokoladenRegistry } from '../../src/venues/schokoladen/definition.js';

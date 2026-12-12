@@ -128,7 +128,7 @@ try {
         : null;
       if (legacy) {
         const { productionAdapters } =
-          await import('../apps/event-collector/dist/venues/registry.js');
+          await import('../apps/event-collector/dist/venues/adapters.js');
         assert(
           installed.bundle.providerId === `provider:${slug}` &&
             productionAdapters[installed.bundle.providerId] &&

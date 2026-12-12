@@ -1,7 +1,8 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { expect, it } from 'vitest';
 import { collect } from '../src/collector/collect.js';
-import { productionRegistry, productionAdapters } from '../src/venues/registry.js';
+import { productionRegistry } from '../src/venues/registry.js';
+import { productionAdapters } from '../src/venues/adapters.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';
 import { writePublicSnapshot } from '../src/snapshot/write.js';
 import {

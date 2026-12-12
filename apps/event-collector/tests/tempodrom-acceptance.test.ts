@@ -9,7 +9,7 @@ import { defaultRegistry } from '../src/cli/config.js';
 import { collect, type CollectServices } from '../src/collector/collect.js';
 import { generatedProviders } from '../src/generated-venues/index.js';
 import { SourceTransport } from '../src/sources/transport.js';
-import { productionAdapters } from '../src/venues/registry.js';
+import { productionAdapters } from '../src/venues/adapters.js';
 import { schokoladenRegistry } from '../src/venues/schokoladen/definition.js';
 import { createCollectorTelemetry } from '../src/observability/telemetry.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';

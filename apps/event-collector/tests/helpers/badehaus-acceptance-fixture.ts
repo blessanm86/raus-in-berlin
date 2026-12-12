@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, vi } from 'vitest';
 import { InMemorySpanExporter } from '@opentelemetry/sdk-trace';
 import { fixture as fiveFixture, milestoneOneRegistry } from './five-provider-fixture.js';
-import { productionAdapters } from '../../src/venues/registry.js';
+import { productionAdapters } from '../../src/venues/adapters.js';
 import { ProviderRegistrySchema } from '@raus-in-berlin/events';
 import { badehausRegistry } from '../../src/venues/badehaus/definition.js';
 import { SourceTransport } from '../../src/sources/transport.js';

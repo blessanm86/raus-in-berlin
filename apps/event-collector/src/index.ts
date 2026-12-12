@@ -13,3 +13,4 @@ export * from './observability/telemetry.js';
 export * from './observability/otlp.js';
 
 export * from './venues/registry.js';
+export { productionAdapters } from './venues/adapters.js';
