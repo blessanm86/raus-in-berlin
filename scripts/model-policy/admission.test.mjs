@@ -609,6 +609,45 @@ test('legacy retirement scopes a first active install to one complete directory 
   await assert.rejects(compare(without(replay), initial), /same-PR installed retirement replay/);
 });
 
+test('legacy retirement validates relocated adapter wiring only when the trusted base has it', async () => {
+  const adapters = `${legacy}/adapters.ts`;
+  const split = (paths, three) => {
+    const lines = paths[three].match(/[^\n]+\n/g);
+    const wiring = (line) =>
+      /\/adapter\.js';|^const baseAdapters=|^export const milestoneThreeAdditionAdapters=/.test(
+        line,
+      );
+    return {
+      ...paths,
+      [three]: lines.filter((line) => !wiring(line)).join(''),
+      [adapters]: lines.filter(wiring).join(''),
+    };
+  };
+  for (const addition of [false, true]) {
+    const { initial, candidate, three, replay } = legacyRetirement({ addition });
+    const trusted = split(initial, three);
+    const retired = split(candidate, three);
+    const replays = new Set();
+    assert.equal(
+      await assessVenueTree(tree(retired), tree(trusted), (sha) => records.get(sha), replays),
+      'reviewed-generated-transition',
+    );
+    assert.deepEqual([...replays], [replay.slice(collector.length + 1)]);
+    await assert.rejects(
+      compare(retired, initial),
+      /Unexpected legacy retirement wiring|changes files outside/,
+    );
+    await assert.rejects(
+      compare(candidate, trusted),
+      /Expected regular file|Unexpected legacy retirement wiring/,
+    );
+    await assert.rejects(
+      compare({ ...retired, [adapters]: retired[adapters] + 'runOtherCode();\n' }, trusted),
+      /Unexpected legacy retirement wiring.*adapters\.ts/,
+    );
+  }
+});
+
 test('one PR adds and activates an exact generated bundle; rollback disables without rewriting it', async () => {
   const { head, code, bundle, receipt, pkg, prefix, replay, catalog } = generatedInstallation();
   const replays = new Set();

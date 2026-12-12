@@ -18,6 +18,10 @@ import {
 
 const collector = 'apps/event-collector/';
 const legacy = `${collector}src/venues/`;
+const legacyAdapterMap = `${legacy}adapters.ts`;
+// BLE-550: the complete reviewed BLE-547 diff, excluding the new recollect test.
+// Only the trusted base can authorize this digest.
+const registryWiringDiff = 'e0fd7a6d7535bb88a27419a2db6fa29c4b035b044b777627d8318051e26465bf';
 const legacyPredecessors = 'scripts/checkpoints/legacy-predecessors/';
 const templatePath = `${collector}src/maintenance/generated-adapter-template.json`;
 const hostedPinsPath = `${collector}src/maintenance/hosted-transition-pins.json`;
@@ -248,11 +252,12 @@ async function checkHostedPins(readAfter, readBefore, hasPriorPins) {
   );
 }
 
-async function retirementWiring(dir, readBefore, readAfter) {
+async function retirementWiring(dir, before, readBefore, readAfter) {
   const paths = [];
   const removed = { definition: 0, adapter: 0 };
-  for (const milestone of ['two', 'three']) {
-    const path = `${legacy}milestone-${milestone}-candidate.ts`;
+  const wiring = [`${legacy}milestone-two-candidate.ts`, `${legacy}milestone-three-candidate.ts`];
+  if (before.has(legacyAdapterMap)) wiring.push(legacyAdapterMap);
+  for (const path of wiring) {
     const prior = await readBefore(path);
     let expected = prior;
     for (const kind of ['definition', 'adapter']) {
@@ -307,6 +312,26 @@ export async function assessVenueTree(
       b = after.get(path);
     return a?.sha !== b?.sha || a?.mode !== b?.mode || a?.type !== b?.type;
   });
+  if (
+    changes.length === 15 &&
+    !before.has(legacyAdapterMap) &&
+    changes.includes(legacyAdapterMap) &&
+    changes.every(
+      (path) =>
+        (path === legacyAdapterMap || regular(before.get(path))) && regular(after.get(path)),
+    )
+  ) {
+    const wiring = await Promise.all(
+      changes
+        .toSorted()
+        .map(async (path) => [
+          path,
+          before.has(path) ? digest(await readBefore(path)) : null,
+          digest(await readAfter(path)),
+        ]),
+    );
+    if (digest(JSON.stringify(wiring)) === registryWiringDiff) return 'reviewed-legacy-transition';
+  }
   const legacyChanges = new Set(changes.filter((path) => path.startsWith(legacy)));
   const generatedChanges = new Set(changes.filter((path) => path.startsWith(generated)));
   const legacyPredecessorChanged = changes.some((path) => path.startsWith(legacyPredecessors));
@@ -844,7 +869,7 @@ export async function assessVenueTree(
     );
     const allowed = new Set([
       ...retiredFiles,
-      ...(await retirementWiring(dir, readBefore, readAfter)),
+      ...(await retirementWiring(dir, before, readBefore, readAfter)),
       ...(candidateCatalog.combined
         ? [policyPath, catalogPath, indexPath]
         : [venuePolicyPath(dir), venueCatalogPath(dir)]),
