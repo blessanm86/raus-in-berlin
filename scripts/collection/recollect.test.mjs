@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { registerHooks } from 'node:module';
 import test from 'node:test';
 import { dispatchMergedVenues } from './recollect.mjs';
 
@@ -78,6 +79,24 @@ function fixture(pr = {}, bundle = {}) {
   };
   return { args, calls };
 }
+
+test('the merged-venue registry is readable without loading legacy adapter modules', async () => {
+  const venues = new URL('../../apps/event-collector/dist/venues/', import.meta.url);
+  const hooks = registerHooks({
+    load(url, context, nextLoad) {
+      const adapter =
+        url.startsWith(venues.href) && /^.+\/adapter\.js$/.test(url.slice(venues.href.length));
+      assert(!adapter, `Registry import loaded legacy adapter: ${url}`);
+      return nextLoad(url, context);
+    },
+  });
+  try {
+    const { productionRegistry } = await import(new URL('registry.js', venues));
+    assert(Array.isArray(productionRegistry.providers), 'Expected the registry provider list');
+  } finally {
+    hooks.deregister();
+  }
+});
 
 test('maps both sides of renames and active generated bundles to deduplicated venue dispatches', async () => {
   const { args, calls } = fixture();
