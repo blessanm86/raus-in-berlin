@@ -325,6 +325,9 @@ export function createSchokoladenParser(input: { runId: RunId; timestamp: string
       if (number < advertisedLast) fail('missing-advertised-page');
       if (html.size !== feed!.size || matched !== feed!.size)
         fail('calendar-programme-inventory-mismatch');
+      // Source agreement proves inventory; normalization must account for every matched pair.
+      const dropped = warnings.filter(({ code }) => code.startsWith('row-dropped-')).length;
+      if (candidates.length + dropped !== matched) fail('unaccounted-programme-performance');
       const explicitEmpty =
         !feed!.size &&
         /\bKeine (?:Veranstaltungen|Events)\b|\bNo (?:upcoming )?events\b/i.test(clean(document));

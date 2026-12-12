@@ -15,6 +15,7 @@ import { heimathafenRegistry } from '../src/venues/heimathafen-neukoelln/definit
 import { createCollectorTelemetry } from '../src/observability/telemetry.js';
 import { exportPublicSnapshot } from '../src/snapshot/export.js';
 import { SONNET_MODEL } from '../src/events/classification/sonnet.js';
+import * as schokoladenRows from '../src/venues/schokoladen/normalize.js';
 import './real-collect-acceptance-setup.js';
 const load = (path: string) => readFileSync(new URL('./fixtures/' + path, import.meta.url), 'utf8');
 const feed = JSON.parse(load('schokoladen-audit/heldout-feed.json')) as {
@@ -257,6 +258,44 @@ it('isolates Schokoladen failure while preserving Heimathafen accepted facts in 
       f.spans.getFinishedSpans().map((s) => ({ attributes: s.attributes, events: s.events })),
     ),
   ).not.toContain('sensitive upstream source content');
+});
+it('quarantines a silent post-match omission without marking prior performances missing', async () => {
+  const omitted = JSON.parse(load('schokoladen-audit/silent-omission.json')) as {
+    productionId: number;
+    date: string;
+  };
+  const f = await fixture();
+  const request = { allPublished: true, venueIds: ['venue:schokoladen'] };
+  const before = await collect(request, f.services);
+  const prior = before.master!.sourceOccurrences;
+  expect(before.summary.accepted).toBe(1);
+  expect(prior).toHaveLength(4); // The held-out manifest has four distinct performances.
+  expect(
+    prior.some(
+      (row) =>
+        row.identity.productionId === String(omitted.productionId) &&
+        row.facts.schedule.show?.localDate === omitted.date,
+    ),
+  ).toBe(true);
+
+  // Leave both saved responses intact. Simulate normalization emitting neither a row nor a drop.
+  const normalize = schokoladenRows.normalize;
+  const fault = vi
+    .spyOn(schokoladenRows, 'normalize')
+    .mockImplementation((row, ...args) =>
+      row.id === omitted.productionId && row.date === omitted.date ? [] : normalize(row, ...args),
+    );
+  try {
+    const after = await collect(request, f.services);
+    expect(after.collection?.results[0]?.disposition).toBe('quarantined');
+    expect(after.collection?.results[0]?.sources[0]?.diagnostics.map(({ code }) => code)).toContain(
+      'unaccounted-programme-performance',
+    );
+    expect(after.summary).toMatchObject({ missing: 0, stale: 4 });
+    expect(after.master?.sourceOccurrences).toEqual(prior);
+  } finally {
+    fault.mockRestore();
+  }
 });
 it('dry-run retains capture evidence but writes no master/report/cache/ledger and never dispatches models', async () => {
   const f = await fixture();
