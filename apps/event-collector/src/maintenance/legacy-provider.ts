@@ -13,6 +13,7 @@ import { legacyBaselineFindings } from '../sources/legacy-coverage.js';
 import { SourceError, type SourceBudget, type SourceTransport } from '../sources/transport.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
 import { gretchenRegistry } from '../venues/gretchen/definition.js';
+import { heimathafenRegistry } from '../venues/heimathafen-neukoelln/definition.js';
 import { privatclubRegistry } from '../venues/privatclub/definition.js';
 import { schokoladenRegistry } from '../venues/schokoladen/definition.js';
 import { ISOLATION_LIMITS } from './isolation.js';
@@ -30,6 +31,7 @@ import {
 const registries = {
   columbiahalle: columbiahalleRegistry,
   gretchen: gretchenRegistry,
+  'heimathafen-neukoelln': heimathafenRegistry,
   privatclub: privatclubRegistry,
   schokoladen: schokoladenRegistry,
 } as const;
