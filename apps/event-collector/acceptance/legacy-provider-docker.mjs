@@ -9,6 +9,8 @@ import { SourceTransport } from '../dist/sources/transport.js';
 import { columbiahalleAdapter } from '../dist/venues/columbiahalle/adapter.js';
 import { DE, EN } from '../dist/venues/columbiahalle/definition.js';
 import { gretchenAdapter } from '../dist/venues/gretchen/adapter.js';
+import { heimathafenAdapter } from '../dist/venues/heimathafen-neukoelln/adapter.js';
+import { API as WP, SOURCE as WP_SOURCE } from '../dist/venues/heimathafen-neukoelln/definition.js';
 import { privatclubAdapter } from '../dist/venues/privatclub/adapter.js';
 import { schokoladenAdapter } from '../dist/venues/schokoladen/adapter.js';
 import { CALENDAR, HOME } from '../dist/venues/schokoladen/definition.js';
@@ -40,6 +42,7 @@ console.log(
 const adapters = {
   columbiahalle: columbiahalleAdapter,
   gretchen: gretchenAdapter,
+  'heimathafen-neukoelln': heimathafenAdapter,
   privatclub: privatclubAdapter,
   schokoladen: schokoladenAdapter,
 };
@@ -65,9 +68,9 @@ const bundles = Object.fromEntries(
         timeout: 15000,
         maxBuffer: 4 * 1024 * 1024,
         input: `
-import { ${venue}Adapter } from './apps/event-collector/src/venues/${venue}/adapter.ts';
+import { ${venue === 'heimathafen-neukoelln' ? 'heimathafen' : venue}Adapter as adapter } from './apps/event-collector/src/venues/${venue}/adapter.ts';
 import { runLegacyProviderWorker } from './apps/event-collector/src/maintenance/legacy-provider-worker.ts';
-runLegacyProviderWorker(${venue}Adapter).catch(() => { process.exitCode = 1; process.stdin.pause(); });
+runLegacyProviderWorker(adapter).catch(() => { process.exitCode = 1; process.stdin.pause(); });
 `,
       },
     ),
@@ -135,9 +138,17 @@ const fixtureTransport = (runId, graph, requests, { failure, now } = {}) =>
     fetch: async (url, options) => {
       assert(graph.has(url), 'unexpected route in fixture replay');
       requests.push([url, options.headers.accept]);
-      return new Response(url === failure ? 'Controlled 503' : graph.get(url), {
+      const reply = graph.get(url);
+      const { body, headers } =
+        typeof reply === 'string'
+          ? {
+              body: reply,
+              headers: { 'content-type': url === CALENDAR ? 'application/json' : 'text/html' },
+            }
+          : reply;
+      return new Response(url === failure ? 'Controlled 503' : body, {
         status: url === failure ? 503 : 200,
-        headers: { 'content-type': url === CALENDAR ? 'application/json' : 'text/html' },
+        headers: url === failure && typeof reply !== 'string' ? undefined : headers,
       });
     },
     sleep: async () => {},
@@ -359,6 +370,111 @@ const early = await schoko('calendar-503', schokoGraph, [CALENDAR, CALENDAR, CAL
   disposition: 'quarantined',
 });
 assert.deepEqual(performances(early), []);
+
+// Keep saved posts and their terms intact. Context-only posts and unused terms fill
+// page 1 so every endpoint must read a second page. This is not a native WP dump.
+const wpFixture = 'heimathafen-audit/';
+const wpManifest = fixture(wpFixture + 'heldout-manifest.json');
+const wpRecords = fixture(wpFixture + 'heldout-records.json');
+const wpTerms = fixture(wpFixture + 'heldout-terms.json');
+const filler = (count, fields) =>
+  Array.from({ length: count }, (_, i) => ({ ...fields, id: 900000 + i }));
+const wpUrl = (kind, page) => `${WP}${kind}?per_page=100&page=${page}`;
+const wpKinds = ['events_cat', 'events_tag', 'events'];
+const wpGraph = new Map();
+for (const kind of wpKinds) {
+  const rows =
+    kind === 'events'
+      ? [
+          ...filler(98, {
+            events_cat: [],
+            events_tag: [],
+            acf: { event_performances: false, event_note: '', event_text_fields: false },
+          }),
+          ...wpRecords,
+        ]
+      : [
+          ...filler(100, { name: `${kind} fixture padding` }),
+          ...wpTerms.filter((t) => t.taxonomy === kind),
+        ];
+  for (const page of [1, 2]) {
+    wpGraph.set(wpUrl(kind, page), {
+      body: JSON.stringify(page === 1 ? rows.slice(0, 100) : rows.slice(100)),
+      headers: {
+        'content-type': 'application/json',
+        'X-WP-Total': String(rows.length),
+        'X-WP-TotalPages': '2',
+        Link: `<${WP}${kind}?page=${page === 1 ? 2 : 1}&per_page=100>; rel="${page === 1 ? 'next' : 'prev'}"`,
+      },
+    });
+  }
+}
+const wpRoutes = [1, 2].flatMap((page) => wpKinds.map((kind) => wpUrl(kind, page)));
+const wp = (label, graph, urls, options = {}) =>
+  parity('heimathafen-neukoelln', label, graph, {
+    expectRequests: urls.length,
+    expectTrace: urls.map((url) => [url, 'application/json,text/html,text/plain;q=0.9']),
+    ...options,
+  });
+const wpPrior = await wp('paginated-complete', wpGraph, wpRoutes);
+const wpIdentity = (rows) => rows.map((row) => [row.productionId, row.occurrenceKey]).sort();
+assert.deepEqual(
+  wpIdentity(wpPrior.observations.map((row) => row.identity)),
+  wpIdentity(wpManifest.expectations),
+);
+const wpProof = (e, url) =>
+  e.sourceId === WP_SOURCE && e.url === url && e.captureHash === digest(wpGraph.get(url).body);
+for (const row of wpPrior.observations)
+  for (const url of wpRoutes)
+    assert(
+      row.evidence.some((e) => wpProof(e, url)),
+      `missing inventory receipt: ${url}`,
+    );
+const wpPriorSnapshot = JSON.stringify(wpPrior);
+const wpRepeat = await wp('paginated-prior', wpGraph, wpRoutes, { previous: wpPrior });
+assert.deepEqual(identity(wpRepeat), identity(wpPrior));
+
+const wpLast = wpUrl('events', 2);
+for (const [label, url, header, value, code] of [
+  [
+    'missing-count',
+    wpUrl('events_cat', 2),
+    'X-WP-Total',
+    undefined,
+    'missing-or-invalid-pagination-totals',
+  ],
+  [
+    'missing-pages',
+    wpUrl('events_tag', 2),
+    'X-WP-TotalPages',
+    undefined,
+    'missing-or-invalid-pagination-totals',
+  ],
+  ['contradictory-pages', wpLast, 'X-WP-TotalPages', '1', 'inconsistent-page-total'],
+  ['changed-count', wpLast, 'X-WP-Total', '102', 'inventory-changed-or-repeated-page'],
+]) {
+  const reply = wpGraph.get(url);
+  const headers = { ...reply.headers };
+  if (value === undefined) delete headers[header];
+  else headers[header] = value;
+  const rejected = await wp(label, new Map(wpGraph).set(url, { ...reply, headers }), wpRoutes, {
+    previous: wpPrior,
+    disposition: 'quarantined',
+  });
+  assert.deepEqual(rejected.observations, []);
+  assert.equal(rejected.scopeComplete, false);
+  assert(
+    rejected.diagnostics.some((d) => d.code === code && d.evidence.some((e) => wpProof(e, url))),
+  );
+}
+const wpOutage = await wp('last-page-503', wpGraph, [...wpRoutes, wpLast, wpLast], {
+  previous: wpPrior,
+  failure: wpLast,
+  disposition: 'quarantined',
+});
+assert.deepEqual(wpOutage.observations, []);
+assert.equal(wpOutage.scopeComplete, false);
+assert.equal(JSON.stringify(wpPrior), wpPriorSnapshot);
 
 // Keep native links, card structure, and all other saved fields. Removing three dates
 // from 15 cards reaches exactly 20%; removing one more crosses only the percentage cap.
