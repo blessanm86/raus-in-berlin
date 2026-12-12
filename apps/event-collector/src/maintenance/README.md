@@ -129,6 +129,22 @@ does not pull an image.
 node apps/event-collector/acceptance/legacy-replay.mjs /ABS/runtime-config.json /ABS/pinned-compiler/package/lib
 ```
 
+## Offline whole-venue Docker qualification (BLE-548)
+
+Columbiahalle, Gretchen and Privatclub can run their unchanged adapters in a separate fixture-only interactive profile. There is no collection wiring, host fallback, or Kesselhaus archive path. The runner stages a fixed entrypoint and one pinned-build adapter bundle. It reuses the parser sandbox's Docker create policy and pre-start daemon inspection, and owns the interactive attach and removal outside the generated runtime's pinned file set. The full legacy replay image permits Crawlee's `ps` child process. This has Docker isolation and does not claim the generated worker's Node permission boundary.
+
+The guest requests a URL and representation one at a time. The host's injected `SourceTransport` owns physical requests, allowed hosts at every hop, time limits and captures. The bridge sends only bounded bytes, selected pagination headers and opaque hashes, never capture paths. Independent frame, byte, request and compute limits apply. The result binds coverage and observations to host receipts, checks prior data against the same source, adapter and scope, and reruns the provider gate host-side. Cancellation aborts an outstanding transport request; a bad frame, nonzero exit or unconfirmed removal discards the result. A receipt authenticates the captured response, not the truth of a guest extraction.
+
+On Linux amd64 with a user-owned Docker socket, prepare the repository's pinned toolchain and the exact image, then run from the repository root:
+
+```sh
+docker pull --platform linux/amd64 docker.io/library/node@sha256:0d41de3612a3aab1befe508106436a86bb0231232050406ff9e850f1bf489ad0
+pnpm --filter @raus-in-berlin/event-collector build
+node apps/event-collector/acceptance/legacy-provider-docker.mjs
+```
+
+The harness compares serialized provider results and physical request traces with the unchanged adapter on the host, using fixture-only fetch in both cases. It checks complete and failed programmes, prior identities and count-drop quarantine, and runs protocol, cancellation and Docker controls. The 74-row Gretchen sizing case matches the archived audit's row count and 206,916-byte programme size using a reconstructed envelope and inert padding. This measures bounded fixture transport and compute only. Full native routine graphs, production timing and capacity, and the Kesselhaus archive remain unqualified.
+
 ## Offline replay of installed providers
 
 Build the collector, then run `node apps/event-collector/acceptance/provider-replay.mjs EVIDENCE_DIR graph GRAPH_SHA256 PROVIDER_ID` or replace `graph GRAPH_SHA256 PROVIDER_ID` with `suite SUITE_SHA256`. Use only an authorized local `.local/event-collector/maintenance/<case>/` evidence store. The replay never retrieves evidence or contacts a source; it supplies ordered saved responses to the native transport for the installed adapter. It does not execute candidate code or grant repair, retry, or installation eligibility.

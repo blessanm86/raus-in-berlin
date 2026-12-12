@@ -1,0 +1,318 @@
+import { z } from 'zod';
+import {
+  CollectionScopeSchema,
+  InstantSchema,
+  RunIdSchema,
+  SourceOutcomeSchema,
+  type CollectionScope,
+  type EvidenceRef,
+  type SourceOutcome,
+} from '@raus-in-berlin/events';
+import { gateProviders } from '../sources/gate-providers.js';
+import { SourceError, type SourceBudget, type SourceTransport } from '../sources/transport.js';
+import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
+import { gretchenRegistry } from '../venues/gretchen/definition.js';
+import { privatclubRegistry } from '../venues/privatclub/definition.js';
+import { ISOLATION_LIMITS } from './isolation.js';
+import { createOfflineLegacyProviderIsolation } from './legacy-provider-isolation.js';
+import {
+  legacyChannel,
+  LegacyBrokerError,
+  LEGACY_BODY_BYTES,
+  LEGACY_GET_LIMIT,
+  LEGACY_TOTAL_BODY_BYTES,
+  type ReplyFrame,
+  type StartFrame,
+} from './legacy-provider-wire.js';
+
+const registries = {
+  columbiahalle: columbiahalleRegistry,
+  gretchen: gretchenRegistry,
+  privatclub: privatclubRegistry,
+} as const;
+const getFrame = z.strictObject({
+  type: z.literal('get'),
+  id: z.number().int(),
+  sourceId: z.string().max(96),
+  url: z.string().max(4096).url(),
+  representation: z.enum(['html', 'json']).optional(),
+});
+const resultFrame = z.strictObject({
+  type: z.literal('result'),
+  sources: z.tuple([SourceOutcomeSchema]),
+  peak: z.number().int().positive().max(ISOLATION_LIMITS.memoryBytes),
+});
+const closedFrame = z.strictObject({ type: z.literal('closed') });
+const key = (runId: string, url: string, hash: string) => JSON.stringify([runId, url, hash]);
+const refs = (row: SourceOutcome['observations'][number]) => [
+  ...row.evidence,
+  ...row.facts.notices.flatMap((notice) => notice.evidence),
+];
+
+/** Offline qualification API. The caller supplies a built guest bundle and a fixture-only transport. */
+export function createOfflineLegacyProviderRunner() {
+  const isolate = createOfflineLegacyProviderIsolation();
+  return async (input: {
+    venue: keyof typeof registries;
+    bundle: Uint8Array;
+    runId: string;
+    scope: CollectionScope;
+    referenceTime: string;
+    transport: Pick<SourceTransport, 'get'>;
+    previous?: SourceOutcome;
+    signal?: AbortSignal;
+  }) => {
+    const { venue, transport, signal } = input;
+    if (!Object.hasOwn(registries, venue)) throw new LegacyBrokerError('isolation-unavailable');
+    const registry = registries[venue];
+    const source = registry.sources[0]!;
+    const start: StartFrame = {
+      type: 'start',
+      version: 1,
+      runId: RunIdSchema.parse(input.runId),
+      scope: CollectionScopeSchema.parse(input.scope),
+      referenceTime: InstantSchema.parse(input.referenceTime),
+    };
+    const sameScope = (scope: CollectionScope) =>
+      JSON.stringify(scope) === JSON.stringify(start.scope);
+    const prior = new Set<string>();
+    if (input.previous) {
+      const previous = SourceOutcomeSchema.parse(input.previous);
+      if (
+        previous.sourceId !== source.id ||
+        previous.adapterVersion !== source.adapterVersion ||
+        previous.status !== 'success' ||
+        previous.runId === start.runId ||
+        !sameScope(previous.requestedScope)
+      )
+        throw new LegacyBrokerError('invalid-outcome');
+      start.previous = previous;
+      for (const row of previous.observations)
+        for (const e of refs(row))
+          if (e.sourceId === source.id) prior.add(key(e.runId, e.url, e.captureHash));
+    }
+    const budget: SourceBudget = {
+      sourceId: source.id,
+      remainingRequests: source.maxRequests,
+      allowedHosts: source.allowedHosts,
+      deadline: Date.now() + source.maxDurationMs,
+    };
+    const wall = AbortSignal.timeout(source.maxDurationMs);
+    const deadline = signal ? AbortSignal.any([signal, wall]) : wall;
+    const reason = () => (signal?.aborted ? 'cancelled' : 'wall-time-cap');
+    try {
+      return await isolate(input.bundle, deadline, async (child) => {
+        const began = performance.now();
+        const stop = new AbortController();
+        const channel = legacyChannel(child.stdout, child.stdin, (error) => {
+          stop.abort(error);
+          child.kill('SIGKILL');
+        });
+        const abort = () => channel.fail(reason());
+        deadline.addEventListener('abort', abort, { once: true });
+        if (deadline.aborted) abort();
+        let closing = false;
+        const closed = new Promise<number | null>((resolve) => {
+          child.on('error', () => channel.fail('worker-exit'));
+          child.on('close', (code) => {
+            if (!closing || code !== 0) channel.fail('worker-exit');
+            resolve(code);
+          });
+        });
+        let stderr = 0;
+        child.stderr.on('data', (chunk: Buffer) => {
+          if ((stderr += chunk.length) > ISOLATION_LIMITS.stderrBytes) channel.fail('frame-cap');
+        });
+        const turn = async (send: unknown) => {
+          const timer = setTimeout(() => channel.fail('compute-time-cap'), 5000);
+          try {
+            return await channel.receive(send);
+          } finally {
+            clearTimeout(timer);
+          }
+        };
+        const receipts = new Set<string>(),
+          errors = new Set<string>(),
+          visited = new Set<string>();
+        let failed = false,
+          cursor = 1,
+          bytes = 0;
+        try {
+          let frame = await turn(start);
+          while (frame && typeof frame === 'object' && 'type' in frame && frame.type === 'get') {
+            const parsed = getFrame.safeParse(frame);
+            if (!parsed.success || parsed.data.id !== cursor || parsed.data.sourceId !== source.id)
+              throw channel.fail('protocol');
+            if (cursor++ > LEGACY_GET_LIMIT) throw channel.fail('request-cap');
+            channel.check();
+            const { id, url, representation } = parsed.data;
+            const target = new URL(url);
+            if (
+              !['http:', 'https:'].includes(target.protocol) ||
+              target.username ||
+              target.password ||
+              target.port ||
+              !source.allowedHosts.includes(target.hostname)
+            )
+              throw channel.fail('protocol');
+            target.hash = '';
+            let reply: ReplyFrame;
+            let interrupt: () => void;
+            const cancelled = new Promise<never>((_, reject) => {
+              interrupt = () => reject(stop.signal.reason);
+              stop.signal.addEventListener('abort', interrupt, { once: true });
+            });
+            try {
+              const {
+                url: final,
+                status,
+                contentType,
+                body,
+                attempts,
+                capture,
+                capturedAt,
+                safePaginationHeaders,
+              } = await Promise.race([
+                cancelled,
+                Promise.resolve().then(() => {
+                  stop.signal.throwIfAborted();
+                  return transport.get(target.href, stop.signal, budget, representation);
+                }),
+              ]);
+              if (
+                body.byteLength > LEGACY_BODY_BYTES ||
+                (bytes += body.byteLength) > LEGACY_TOTAL_BODY_BYTES
+              )
+                throw channel.fail('body-cap');
+              const hash = capture.sha256;
+              receipts.add(key(start.runId, final, hash));
+              visited.add(target.href);
+              const headers =
+                safePaginationHeaders &&
+                Object.fromEntries(
+                  (['x-wp-total', 'x-wp-totalpages', 'link'] as const).flatMap((name) => {
+                    const value = safePaginationHeaders[name];
+                    return value !== undefined && value.length <= 16_384 ? [[name, value]] : [];
+                  }),
+                );
+              reply = {
+                type: 'reply',
+                id,
+                remaining: budget.remainingRequests,
+                response: {
+                  url: final,
+                  status,
+                  contentType,
+                  attempts,
+                  hash,
+                  body: Buffer.from(body).toString('base64'),
+                  ...(capturedAt && { capturedAt }),
+                  ...(headers && { safePaginationHeaders: headers }),
+                },
+              };
+            } catch (error) {
+              channel.check();
+              if (!(error instanceof SourceError)) throw channel.fail('host-transport');
+              failed = true;
+              const hash = error.capture?.sha256;
+              if (hash) errors.add(key(start.runId, target.href, hash));
+              reply = {
+                type: 'reply',
+                id,
+                remaining: budget.remainingRequests,
+                error: {
+                  code: error.code,
+                  ...(error.status !== undefined && { status: error.status }),
+                  ...(hash && { hash }),
+                },
+              };
+            } finally {
+              stop.signal.removeEventListener('abort', interrupt!);
+            }
+            frame = await turn(reply);
+          }
+          const parsed = resultFrame.safeParse(frame);
+          if (!parsed.success) throw channel.fail('invalid-outcome');
+          const {
+            sources: [outcome],
+            peak,
+          } = parsed.data;
+          const requestCount = source.maxRequests - budget.remainingRequests;
+          const bound = (e: EvidenceRef, allowPrior = false, allowError = false) => {
+            const receipt = key(e.runId, e.url, e.captureHash);
+            return (
+              e.sourceId === source.id &&
+              (receipts.has(receipt) ||
+                (allowPrior && prior.has(receipt)) ||
+                (allowError && errors.has(receipt)))
+            );
+          };
+          if (
+            outcome.sourceId !== source.id ||
+            outcome.adapterVersion !== source.adapterVersion ||
+            outcome.runId !== start.runId ||
+            outcome.startedAt !== start.referenceTime ||
+            outcome.finishedAt !== start.referenceTime ||
+            !sameScope(outcome.requestedScope) ||
+            outcome.requestCount !== requestCount ||
+            (outcome.status === 'success' &&
+              (failed || source.entryUrls.some((url) => !visited.has(url)))) ||
+            !outcome.scopeEvidence.every((e) => bound(e)) ||
+            outcome.partitions.some(
+              (p) =>
+                !sameScope(p.scope) ||
+                p.visitedUrls.some((url) => !visited.has(url)) ||
+                [...p.terminationEvidence, ...p.emptyEvidence].some((e) => !bound(e)) ||
+                p.warnings.some((d) => d.evidence.some((e) => !bound(e, false, true))),
+            ) ||
+            outcome.diagnostics.some((d) => d.evidence.some((e) => !bound(e, false, true))) ||
+            outcome.observations.some(
+              (row) =>
+                !row.evidence.some((e) => bound(e)) || refs(row).some((e) => !bound(e, true)),
+            )
+          )
+            throw channel.fail('invalid-outcome');
+          let result;
+          try {
+            [result] = gateProviders({
+              registry,
+              runId: start.runId,
+              scope: start.scope,
+              startedAt: start.referenceTime,
+              finishedAt: start.referenceTime,
+              sources: [outcome],
+            });
+          } catch {
+            throw channel.fail('invalid-outcome');
+          }
+          closing = true;
+          if (!closedFrame.safeParse(await turn({ type: 'close' })).success)
+            throw channel.fail('protocol');
+          child.stdin.end();
+          const timer = setTimeout(() => channel.fail('compute-time-cap'), 5000);
+          try {
+            if ((await closed) !== 0) throw channel.fail('worker-exit');
+            channel.check();
+          } finally {
+            clearTimeout(timer);
+          }
+          return {
+            result: result!,
+            measurement: {
+              peakBytes: peak,
+              bodyBytes: bytes,
+              requestCount,
+              attachedMs: Math.round(performance.now() - began),
+            },
+          };
+        } finally {
+          stop.abort();
+          deadline.removeEventListener('abort', abort);
+        }
+      });
+    } catch (error) {
+      if (error instanceof LegacyBrokerError) throw error;
+      throw new LegacyBrokerError(deadline.aborted ? reason() : 'isolation-unavailable');
+    }
+  };
+}
