@@ -129,7 +129,15 @@ async function parity(
   venue,
   label,
   graph,
-  { ids, failure, previous, expectRequests, disposition = 'accepted', bundle = bundles[venue] },
+  {
+    ids,
+    failure,
+    previous,
+    expectRequests,
+    disposition = 'accepted',
+    rowDrops,
+    bundle = bundles[venue],
+  },
 ) {
   const runId = `run:${venue}-${label}`;
   const host = (requests, now) =>
@@ -168,6 +176,33 @@ async function parity(
     transport: host(brokerRequests),
     previous,
   });
+  if (rowDrops !== undefined) {
+    const observed = (candidate) => ({
+      status: candidate.sources[0].status,
+      rows: candidate.sources[0].observations.length,
+      drops: candidate.sources[0].diagnostics
+        .map((d) => d.code)
+        .filter((code) => code.startsWith('row-dropped-')),
+      disposition: candidate.disposition,
+      reasons: candidate.reasons.map((d) => d.code),
+      acceptedPartitions: candidate.acceptedPartitions,
+    });
+    const hostResult = observed(direct),
+      dockerResult = observed(result);
+    console.log(JSON.stringify({ venue, label, direct: hostResult, docker: dockerResult }));
+    assert.deepEqual(hostResult, {
+      status: 'success',
+      rows: ids.length,
+      drops: Array(rowDrops).fill('row-dropped-missing-date'),
+      disposition,
+      reasons: disposition === 'accepted' ? [] : ['row-drop-limit-exceeded'],
+      acceptedPartitions:
+        disposition === 'accepted'
+          ? [{ sourceId: 'source:gretchen-programme', partitionId: 'source-programme' }]
+          : [],
+    });
+    assert.deepEqual(dockerResult, hostResult, `${label}: Docker lost legacy gate parity`);
+  }
   const serialized = JSON.stringify(result);
   assert.equal(
     digest(serialized),
@@ -211,6 +246,24 @@ async function parity(
     }),
   );
   return result.sources[0];
+}
+
+// Keep native links, card structure, and all other saved fields. Removing three dates
+// from 15 cards reaches exactly 20%; removing one more crosses only the percentage cap.
+const rowDropCases = greCases.slice(0, 15);
+for (const [label, missing, disposition] of [
+  ['row-drop-at-limit', ['3516', '3622', '3614'], 'accepted'],
+  ['row-drop-over-limit', ['3516', '3622', '3614', '3547'], 'quarantined'],
+]) {
+  const programme = rowDropCases.map((row) =>
+    missing.includes(row.id) ? { ...row, date: '' } : row,
+  );
+  await parity('gretchen', label, new Map([[gre, gretchen(programme)]]), {
+    expectRequests: 1,
+    ids: rowDropCases.map((row) => row.id).filter((id) => !missing.includes(id)),
+    rowDrops: missing.length,
+    disposition,
+  });
 }
 
 for (const [venue, graph, ids, failAt, requests] of [

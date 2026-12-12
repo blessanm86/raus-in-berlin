@@ -8,7 +8,7 @@ import {
   type EvidenceRef,
   type SourceOutcome,
 } from '@raus-in-berlin/events';
-import { gateProviders } from '../sources/gate-providers.js';
+import { gateLegacyProviders } from '../parsing/event-rows.js';
 import { SourceError, type SourceBudget, type SourceTransport } from '../sources/transport.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
 import { gretchenRegistry } from '../venues/gretchen/definition.js';
@@ -274,7 +274,7 @@ export function createOfflineLegacyProviderRunner() {
             throw channel.fail('invalid-outcome');
           let result;
           try {
-            [result] = gateProviders({
+            [result] = gateLegacyProviders({
               registry,
               runId: start.runId,
               scope: start.scope,
