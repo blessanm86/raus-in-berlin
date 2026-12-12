@@ -60,6 +60,18 @@
       ],
       "replayTest": "tests/schokoladen-adapter.test.ts",
       "replayFixture": "tests/fixtures/schokoladen-audit/missing-clock.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["schokoladen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/schokoladen/adapter.ts",
+          "sourceHash": "e97d4c493d57fe167fa79db72e806750eeb18edb62240c386689c5be163ab334"
+        }
+      ],
+      "replayTest": "tests/schokoladen-acceptance.test.ts",
+      "replayFixture": "tests/fixtures/schokoladen-audit/silent-omission.json"
     }
   ]
 }
