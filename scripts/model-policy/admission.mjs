@@ -21,7 +21,7 @@ const legacy = `${collector}src/venues/`;
 const legacyAdapterMap = `${legacy}adapters.ts`;
 // BLE-550: the complete reviewed BLE-547 diff, excluding the new recollect test.
 // Only the trusted base can authorize this digest.
-const registryWiringDiff = 'e0fd7a6d7535bb88a27419a2db6fa29c4b035b044b777627d8318051e26465bf';
+const registryWiringDiff = 'b93c6b2de2131b5c431b6c63e028fde37f2d7428fa581c33f755502bcc0043ae';
 const legacyPredecessors = 'scripts/checkpoints/legacy-predecessors/';
 const templatePath = `${collector}src/maintenance/generated-adapter-template.json`;
 const hostedPinsPath = `${collector}src/maintenance/hosted-transition-pins.json`;
