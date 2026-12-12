@@ -16,10 +16,11 @@ const venue = 'venue:tempodrom',
   out = resolve(destination);
 await mkdir(out, { recursive: false, mode: 0o700 });
 const load = (path) => import(pathToFileURL(join(root, path)).href);
-const { collect } = await load('apps/event-collector/dist/collector/collect.js');
-const { productionRegistry: registry, productionAdapters: adapters } = await load(
-  'apps/event-collector/dist/venues/registry.js',
-);
+const {
+  collect,
+  productionRegistry: registry,
+  productionAdapters: adapters,
+} = await load('apps/event-collector/dist/index.js');
 const { SourceError } = await load('apps/event-collector/dist/sources/transport.js');
 const hash = (b) => createHash('sha256').update(b).digest('hex');
 const paths = (directory) => ({

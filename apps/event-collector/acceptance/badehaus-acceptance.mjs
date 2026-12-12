@@ -5,10 +5,8 @@ import { join, resolve } from 'node:path';
 import { Socket } from 'node:net';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import {
-  productionRegistry as currentProductionRegistry,
-  productionAdapters,
-} from '../dist/venues/registry.js';
+import { productionRegistry as currentProductionRegistry } from '../dist/venues/registry.js';
+import { productionAdapters } from '../dist/venues/adapters.js';
 import { ProviderRegistrySchema } from '@raus-in-berlin/events';
 import { heimathafenRegistry } from '../dist/venues/heimathafen-neukoelln/definition.js';
 import { schokoladenRegistry } from '../dist/venues/schokoladen/definition.js';
