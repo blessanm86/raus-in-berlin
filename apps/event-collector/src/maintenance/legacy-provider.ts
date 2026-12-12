@@ -14,6 +14,7 @@ import { SourceError, type SourceBudget, type SourceTransport } from '../sources
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
 import { gretchenRegistry } from '../venues/gretchen/definition.js';
 import { privatclubRegistry } from '../venues/privatclub/definition.js';
+import { schokoladenRegistry } from '../venues/schokoladen/definition.js';
 import { ISOLATION_LIMITS } from './isolation.js';
 import { createOfflineLegacyProviderIsolation } from './legacy-provider-isolation.js';
 import {
@@ -30,6 +31,7 @@ const registries = {
   columbiahalle: columbiahalleRegistry,
   gretchen: gretchenRegistry,
   privatclub: privatclubRegistry,
+  schokoladen: schokoladenRegistry,
 } as const;
 const getFrame = z.strictObject({
   type: z.literal('get'),

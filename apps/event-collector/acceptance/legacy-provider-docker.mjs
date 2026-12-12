@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { compileFunction } from 'node:vm';
 import { createOfflineLegacyProviderRunner } from '../dist/maintenance/legacy-provider.js';
 import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
 import { SourceTransport } from '../dist/sources/transport.js';
@@ -10,14 +12,16 @@ import { columbiahalleAdapter } from '../dist/venues/columbiahalle/adapter.js';
 import { DE, EN } from '../dist/venues/columbiahalle/definition.js';
 import { gretchenAdapter } from '../dist/venues/gretchen/adapter.js';
 import { privatclubAdapter } from '../dist/venues/privatclub/adapter.js';
+import { schokoladenAdapter } from '../dist/venues/schokoladen/adapter.js';
+import { CALENDAR, HOME } from '../dist/venues/schokoladen/definition.js';
 
-// This witness runs the unchanged adapters with real SourceTransport on both sides.
-// The only substitute is fetch: every URL must match the saved fixture graph.
+// Both sides use real SourceTransport and saved fixture fetch. Only the explicitly
+// faulted controls alter what an adapter emits.
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const esbuild = root + 'node_modules/.pnpm/esbuild@0.28.2/node_modules/esbuild/bin/esbuild';
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
-const fixture = (path) =>
-  JSON.parse(readFileSync(new URL(`../tests/fixtures/${path}`, import.meta.url)));
+const saved = (path) => readFileSync(new URL(`../tests/fixtures/${path}`, import.meta.url), 'utf8');
+const fixture = (path) => JSON.parse(saved(path));
 const docker = (...args) =>
   execFileSync('/usr/bin/docker', ['--host', 'unix:///var/run/docker.sock', ...args], {
     encoding: 'utf8',
@@ -39,35 +43,36 @@ const adapters = {
   columbiahalle: columbiahalleAdapter,
   gretchen: gretchenAdapter,
   privatclub: privatclubAdapter,
+  schokoladen: schokoladenAdapter,
 };
+const bundle = (input, cwd = root) =>
+  execFileSync(
+    esbuild,
+    [
+      '--bundle',
+      '--format=cjs',
+      '--platform=node',
+      '--target=node24',
+      '--minify',
+      '--keep-names',
+      '--log-level=error',
+      '--legal-comments=none',
+      '--loader=ts',
+      `--alias:@raus-in-berlin/events=${root}packages/events/src/index.ts`,
+      '--sourcefile=qualification.ts',
+    ],
+    { cwd, timeout: 15000, maxBuffer: 4 * 1024 * 1024, input },
+  );
+const startWorker = (adapter) =>
+  `runLegacyProviderWorker(${adapter}).catch(() => { process.exitCode = 1; process.stdin.pause(); });`;
 const bundles = Object.fromEntries(
   Object.keys(adapters).map((venue) => [
     venue,
-    execFileSync(
-      esbuild,
-      [
-        '--bundle',
-        '--format=cjs',
-        '--platform=node',
-        '--target=node24',
-        '--minify',
-        '--keep-names',
-        '--log-level=error',
-        '--legal-comments=none',
-        '--alias:@raus-in-berlin/events=./packages/events/src/index.ts',
-        '--sourcefile=qualification.ts',
-      ],
-      {
-        cwd: root,
-        timeout: 15000,
-        maxBuffer: 4 * 1024 * 1024,
-        input: `
+    bundle(`
 import { ${venue}Adapter } from './apps/event-collector/src/venues/${venue}/adapter.ts';
 import { runLegacyProviderWorker } from './apps/event-collector/src/maintenance/legacy-provider-worker.ts';
-runLegacyProviderWorker(${venue}Adapter).catch(() => { process.exitCode = 1; process.stdin.pause(); });
-`,
-      },
-    ),
+${startWorker(`${venue}Adapter`)}
+`),
   ]),
 );
 const referenceTime = '2026-11-18T18:00:00.000Z';
@@ -134,7 +139,7 @@ const fixtureTransport = (runId, graph, requests, { failure, now } = {}) =>
       requests.push([url, options.headers.accept]);
       return new Response(url === failure ? 'Controlled 503' : graph.get(url), {
         status: url === failure ? 503 : 200,
-        headers: { 'content-type': 'text/html' },
+        headers: { 'content-type': url === CALENDAR ? 'application/json' : 'text/html' },
       });
     },
     sleep: async () => {},
@@ -151,15 +156,17 @@ async function parity(
     failure,
     previous,
     expectRequests,
+    expectTrace,
     disposition = 'accepted',
     rowDrops,
     bundle = bundles[venue],
+    directAdapter = adapters[venue],
   },
 ) {
   const runId = `run:${venue}-${label}`;
   const directRequests = [],
     brokerRequests = [];
-  const direct = await adapters[venue].collect(
+  const direct = await directAdapter.collect(
     { runId, scope },
     {
       transport: fixtureTransport(runId, graph, directRequests, {
@@ -214,6 +221,7 @@ async function parity(
     `${venue} ${label}: serialized result mismatch`,
   );
   assert.deepEqual(brokerRequests, directRequests);
+  if (expectTrace) assert.deepEqual(brokerRequests, expectTrace);
   assert.equal(
     result.disposition,
     disposition,
@@ -221,6 +229,11 @@ async function parity(
   );
   assert.equal(result.sources[0].requestCount, expectRequests);
   assert.equal(brokerRequests.length, expectRequests);
+  if (disposition === 'quarantined') assert.deepEqual(result.acceptedPartitions, []);
+  if (venue === 'schokoladen' && disposition === 'accepted')
+    assert.deepEqual(result.acceptedPartitions, [
+      { sourceId: 'source:schokoladen-programme', partitionId: 'source-programme' },
+    ]);
   if (ids)
     assert.deepEqual(
       result.sources[0].observations.map((row) => row.identity.nativePerformanceId).sort(),
@@ -234,7 +247,6 @@ async function parity(
           d.evidence.some((e) => e.url === failure && e.captureHash === digest('Controlled 503')),
       ),
     );
-    assert.deepEqual(result.acceptedPartitions, []);
   }
   assert.equal(containers(), baselineContainers);
   console.log(
@@ -246,11 +258,152 @@ async function parity(
       resultBytes: Buffer.byteLength(serialized),
       resultHash: digest(serialized),
       bundleHash: digest(bundle),
+      ...(expectTrace && { trace: brokerRequests, acceptedPartitions: result.acceptedPartitions }),
       ...measurement,
     }),
   );
   return result.sources[0];
 }
+
+// BLE-549's held-out projections are four performances, including three dates of
+// one recurring production. They are not a complete native catalogue capture.
+const schokoFixture = 'schokoladen-audit/';
+const manifest = fixture(schokoFixture + 'heldout-manifest.json');
+const feedBody = saved(schokoFixture + 'heldout-feed.json');
+const htmlBody = saved(schokoFixture + 'heldout-programme.html');
+assert.equal(digest(feedBody), manifest.fixtureSHA256['heldout-feed.json']);
+assert.equal(digest(htmlBody), manifest.fixtureSHA256['heldout-programme.html']);
+const schokoGraph = new Map([
+  [CALENDAR, feedBody],
+  [HOME, htmlBody],
+]);
+const schoko = (label, graph, urls, options = {}) =>
+  parity('schokoladen', label, graph, {
+    expectRequests: urls.length,
+    // The incumbent leaves representation unset for both JSON and HTML; the
+    // broker must preserve transport negotiation, not force an HTML-only Accept.
+    expectTrace: urls.map((url) => [url, 'application/json,text/html,text/plain;q=0.9']),
+    ...options,
+  });
+const schokoRoutes = [CALENDAR, HOME];
+const schokoPrior = await schoko('complete', schokoGraph, schokoRoutes);
+const performances = (outcome) =>
+  outcome.observations
+    .map((row) => [row.identity.productionId, row.facts.schedule.show.localDate])
+    .sort();
+const expectedPerformances = [
+  ...manifest.expected.production12Dates.map((date) => ['12', date]),
+  ['8017', manifest.expected.foodDate],
+];
+assert.deepEqual(performances(schokoPrior), expectedPerformances);
+assert.equal(new Set(schokoPrior.observations.map((row) => row.identity.occurrenceKey)).size, 4);
+const identity = (outcome) =>
+  outcome.observations.map((row) => [row.id, row.identity, row.payloadHash]);
+const schokoRepeat = await schoko('prior', schokoGraph, schokoRoutes, { previous: schokoPrior });
+assert.deepEqual(identity(schokoRepeat), identity(schokoPrior));
+
+const feed = JSON.parse(feedBody);
+const duplicate = await schoko(
+  'exact-feed-duplicate',
+  new Map(schokoGraph).set(CALENDAR, JSON.stringify([...feed, feed[0]])),
+  schokoRoutes,
+  { previous: schokoPrior },
+);
+assert.equal(duplicate.partitions[0].duplicateCount, 1);
+assert.deepEqual(identity(duplicate), identity(schokoPrior));
+
+const omitted = fixture(schokoFixture + 'silent-omission.json');
+const reducedFeed = JSON.stringify(
+  feed.filter(({ id, date }) => id !== omitted.productionId || date !== omitted.date),
+);
+const cards = htmlBody.split(/(?=^<div class="event">)/m);
+assert.equal(cards.length, 4);
+const reducedHtml = cards
+  .filter((card) => !card.includes(`data-event-date="${omitted.date}"`))
+  .join('');
+const expectedRemaining = expectedPerformances.slice(0, 3);
+const inventoryMismatch = new Map(schokoGraph).set(CALENDAR, reducedFeed);
+const agreed = await schoko(
+  'agreed-exclusion',
+  new Map(inventoryMismatch).set(HOME, reducedHtml),
+  schokoRoutes,
+  { previous: schokoPrior },
+);
+assert.deepEqual(performances(agreed), expectedRemaining);
+const mismatch = await schoko('feed-only-discrepancy', inventoryMismatch, schokoRoutes, {
+  previous: schokoPrior,
+  disposition: 'quarantined',
+});
+assert.deepEqual(performances(mismatch), expectedRemaining);
+assert(mismatch.diagnostics.some((d) => d.code === 'calendar-programme-inventory-mismatch'));
+
+const schokoNext = HOME + '?page=2';
+const pagedGraph = new Map(schokoGraph)
+  .set(HOME, cards[0] + '<a href="?page=2" rel="next">Next</a>')
+  .set(schokoNext, cards.slice(1).join(''));
+const paged = await schoko('paginated-complete', pagedGraph, [...schokoRoutes, schokoNext], {
+  previous: schokoPrior,
+});
+assert.deepEqual(identity(paged), identity(schokoPrior));
+const late = await schoko(
+  'second-page-503',
+  pagedGraph,
+  [...schokoRoutes, schokoNext, schokoNext, schokoNext],
+  {
+    failure: schokoNext,
+    previous: schokoPrior,
+    disposition: 'quarantined',
+  },
+);
+assert.deepEqual(performances(late), [expectedPerformances[0]]);
+const early = await schoko('calendar-503', schokoGraph, [CALENDAR, CALENDAR, CALENDAR], {
+  failure: CALENDAR,
+  previous: schokoPrior,
+  disposition: 'quarantined',
+});
+assert.deepEqual(performances(early), []);
+
+// Recreate the existing post-match fault, without editing adapters on disk or
+// changing either saved response. Direct and Docker use the same test build.
+const schokoSourceDir = new URL('../src/venues/schokoladen/', import.meta.url);
+const adapterSource = readFileSync(new URL('adapter.ts', schokoSourceDir), 'utf8');
+const normalizeCall = 'normalize(row, page, [...proofs], input.timestamp, (d) => warnings.push(d))';
+assert.equal(
+  adapterSource.split(normalizeCall).length,
+  2,
+  'silent-omission fault must affect one call',
+);
+const faultyAdapter = adapterSource.replace(
+  normalizeCall,
+  `(row.id === ${JSON.stringify(omitted.productionId)} && row.date === ${JSON.stringify(omitted.date)} ? [] : ${normalizeCall})`,
+);
+const omissionBundle = bundle(
+  `${faultyAdapter}
+import { runLegacyProviderWorker } from '../../maintenance/legacy-provider-worker.ts';
+export function startFaultProbe() { ${startWorker('schokoladenAdapter')} }
+`,
+  fileURLToPath(schokoSourceDir),
+);
+const probeModule = { exports: {} };
+compileFunction(omissionBundle.toString(), ['require', 'module', 'exports'])(
+  createRequire(import.meta.url),
+  probeModule,
+  probeModule.exports,
+);
+const silent = await schoko('silent-post-match-omission', schokoGraph, schokoRoutes, {
+  previous: schokoPrior,
+  disposition: 'quarantined',
+  directAdapter: probeModule.exports.schokoladenAdapter,
+  bundle: Buffer.concat([omissionBundle, Buffer.from('\nmodule.exports.startFaultProbe();\n')]),
+});
+assert.deepEqual(performances(silent), expectedRemaining);
+assert(
+  silent.diagnostics.some(
+    (d) =>
+      d.code === 'unaccounted-programme-performance' &&
+      d.evidence.some((e) => e.url === HOME && e.captureHash === digest(htmlBody)),
+  ),
+);
 
 // Keep native links, card structure, and all other saved fields. Removing three dates
 // from 15 cards reaches exactly 20%; removing one more crosses only the percentage cap.
@@ -281,8 +434,6 @@ for (const [venue, graph, ids, failAt, requests] of [
     expectRequests: requests,
     previous: pass,
   });
-  const identity = (outcome) =>
-    outcome.observations.map((row) => [row.id, row.identity, row.payloadHash]);
   assert.deepEqual(identity(repeat), identity(pass));
   const failed = await parity(venue, 'required-request-failed', graph, {
     failure: failAt,
