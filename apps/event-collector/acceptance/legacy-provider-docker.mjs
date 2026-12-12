@@ -125,6 +125,23 @@ const largeGraph = new Map([
   ],
 ]);
 
+const fixtureTransport = (runId, graph, requests, { failure, now } = {}) =>
+  new SourceTransport({
+    runId,
+    allowedHosts: [...new Set([...graph.keys()].map((url) => new URL(url).host))],
+    fetch: async (url, options) => {
+      assert(graph.has(url), 'unexpected route in fixture replay');
+      requests.push([url, options.headers.accept]);
+      return new Response(url === failure ? 'Controlled 503' : graph.get(url), {
+        status: url === failure ? 503 : 200,
+        headers: { 'content-type': 'text/html' },
+      });
+    },
+    sleep: async () => {},
+    recordedCaptureTime: () => referenceTime,
+    now,
+  });
+
 async function parity(
   venue,
   label,
@@ -140,28 +157,15 @@ async function parity(
   },
 ) {
   const runId = `run:${venue}-${label}`;
-  const host = (requests, now) =>
-    new SourceTransport({
-      runId,
-      allowedHosts: [...new Set([...graph.keys()].map((url) => new URL(url).host))],
-      fetch: async (url, options) => {
-        assert(graph.has(url), 'unexpected route in fixture replay');
-        requests.push([url, options.headers.accept]);
-        return new Response(url === failure ? 'Controlled 503' : graph.get(url), {
-          status: url === failure ? 503 : 200,
-          headers: { 'content-type': 'text/html' },
-        });
-      },
-      sleep: async () => {},
-      recordedCaptureTime: () => referenceTime,
-      now,
-    });
   const directRequests = [],
     brokerRequests = [];
   const direct = await adapters[venue].collect(
     { runId, scope },
     {
-      transport: host(directRequests, () => Date.parse(referenceTime)),
+      transport: fixtureTransport(runId, graph, directRequests, {
+        failure,
+        now: () => Date.parse(referenceTime),
+      }),
       clock: () => referenceTime,
       referenceTime,
       ...(previous && { previous, previousSources: new Map([[previous.sourceId, previous]]) }),
@@ -173,7 +177,7 @@ async function parity(
     runId,
     scope,
     referenceTime,
-    transport: host(brokerRequests),
+    transport: fixtureTransport(runId, graph, brokerRequests, { failure }),
     previous,
   });
   if (rowDrops !== undefined) {
@@ -306,6 +310,107 @@ const drop = await parity('gretchen', 'count-drop', greGraph, {
 assert(drop.diagnostics.some((d) => d.code === 'count-drop-review'));
 
 const prefix = (source) => Buffer.concat([Buffer.from(source + '\n'), bundles.gretchen]);
+const overrideOutcome = (transform) =>
+  prefix(`
+  const write = process.stdout.write.bind(process.stdout);
+  process.stdout.write = (line, ...args) => {
+    if (line.startsWith('{"type":"result"')) {
+      const frame = JSON.parse(line);
+      (${transform.toString()})(frame.sources[0]);
+      line = JSON.stringify(frame) + '\\n';
+    }
+    return write(line, ...args);
+  };
+`);
+const tenCases = greCases.slice(0, 10);
+const tenGraph = new Map([[gre, gretchen(tenCases)]]);
+const ten = await parity('gretchen', 'baseline-ten', tenGraph, {
+  ids: tenCases.map((c) => c.id),
+  expectRequests: 1,
+});
+const seven = tenCases.slice(0, 7);
+await parity('gretchen', 'count-at-70-percent', new Map([[gre, gretchen(seven)]]), {
+  previous: ten,
+  ids: seven.map((c) => c.id),
+  expectRequests: 1,
+});
+const optionalClockLoss = tenCases.map((row) =>
+  row.id === '3516' ? { ...row, date: row.date.replace('Show: 20.30', '') } : row,
+);
+const optional = await parity(
+  'gretchen',
+  'optional-clock-loss',
+  new Map([[gre, gretchen(optionalClockLoss)]]),
+  { previous: ten, ids: tenCases.map((c) => c.id), expectRequests: 1 },
+);
+assert(optional.diagnostics.some((d) => d.code === 'optional-field-loss'));
+
+// Corrupt only the guest result; all transport receipts come from the real run.
+// Both frames claim source success and would promote a partition without the host check.
+const baselineProbes = [];
+for (const [label, graph, previous, bundle] of [
+  [
+    'false-success-count-drop',
+    greGraph,
+    large,
+    overrideOutcome((outcome) => {
+      const assert = require('node:assert/strict');
+      const [partition] = outcome.partitions;
+      assert.equal(outcome.observations.length, 17);
+      assert.equal(outcome.status, 'partial');
+      assert(outcome.diagnostics.some((d) => d.code === 'count-drop-review'));
+      outcome.status = 'success';
+      outcome.scopeComplete = partition.complete = true;
+      outcome.scopeEvidence = partition.terminationEvidence;
+      outcome.diagnostics = outcome.diagnostics.filter((d) => d.code !== 'count-drop-review');
+      partition.warnings = partition.warnings.filter((d) => d.code !== 'count-drop-review');
+    }),
+  ],
+  [
+    'false-success-required-location-loss',
+    tenGraph,
+    ten,
+    overrideOutcome((outcome) => {
+      const assert = require('node:assert/strict');
+      assert.equal(outcome.status, 'success');
+      assert.equal(outcome.observations.length, 10);
+      const row = outcome.observations.find((item) => item.identity.nativePerformanceId === '3516');
+      assert(row.facts.locationIds.length > 0);
+      assert.deepEqual(row.facts.notices, []);
+      row.facts.locationIds = [];
+      row.payloadHash = require('node:crypto')
+        .createHash('sha256')
+        .update(JSON.stringify({ facts: row.facts }))
+        .digest('hex');
+    }),
+  ],
+]) {
+  const runId = `run:${label}`,
+    requests = [];
+  const observed = await run({
+    venue: 'gretchen',
+    runId,
+    scope,
+    referenceTime,
+    previous,
+    bundle,
+    transport: fixtureTransport(runId, graph, requests),
+  }).then(
+    ({ result }) => ({
+      disposition: result.disposition,
+      sourceStatus: result.sources[0].status,
+      rows: result.sources[0].observations.length,
+      acceptedPartitions: result.acceptedPartitions,
+    }),
+    (error) => ({ code: error.code }),
+  );
+  assert.equal(requests.length, 1);
+  assert.equal(containers(), baselineContainers);
+  console.log(JSON.stringify({ label, priorRows: previous.observations.length, ...observed }));
+  baselineProbes.push(observed);
+}
+assert.deepEqual(baselineProbes, [{ code: 'invalid-outcome' }, { code: 'invalid-outcome' }]);
+
 const hostOnly = 'BLE548_SYNTHETIC_HOST_ONLY';
 process.env[hostOnly] = 'fixture sentinel';
 try {

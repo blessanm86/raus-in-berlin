@@ -9,6 +9,7 @@ import {
   type SourceOutcome,
 } from '@raus-in-berlin/events';
 import { gateLegacyProviders } from '../parsing/event-rows.js';
+import { legacyBaselineFindings } from '../sources/legacy-coverage.js';
 import { SourceError, type SourceBudget, type SourceTransport } from '../sources/transport.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
 import { gretchenRegistry } from '../venues/gretchen/definition.js';
@@ -272,6 +273,12 @@ export function createOfflineLegacyProviderRunner() {
             )
           )
             throw channel.fail('invalid-outcome');
+          // Incomplete outcomes cannot promote. Check a claimed success against the
+          // validated host baseline without rewriting the guest's diagnostics.
+          if (outcome.status === 'success' && start.previous) {
+            for (const { blocking } of legacyBaselineFindings(outcome, start.previous))
+              if (blocking) throw channel.fail('invalid-outcome');
+          }
           let result;
           try {
             [result] = gateLegacyProviders({
