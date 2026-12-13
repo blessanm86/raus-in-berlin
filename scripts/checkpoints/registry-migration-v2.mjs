@@ -3,28 +3,25 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { defaultRegistry } from '../../apps/event-collector/dist/cli/config.js';
-import {
-  MasterSchema,
-  stableJson,
-  summarizeRun,
-} from '../../apps/event-collector/dist/storage/master.js';
-import { readDetailedCollection } from '../../apps/event-collector/dist/collector/report.js';
+import { MasterSchema, stableJson } from '../../apps/event-collector/dist/storage/master.js';
 import { localTree } from '../model-policy/check.mjs';
 import { validateCatalog } from '../model-policy/admission.mjs';
 import { policyDirectory, policyPath, readCatalog } from '../model-policy/layout.mjs';
-import { operationReportPaths, reportPath } from '../collection/object-paths.mjs';
+import { operationReportPaths } from '../collection/object-paths.mjs';
 import { writeTransferFailure } from '../collection/transfer-receipt.mjs';
 import { registryDelta, registryHash } from './registry-delta.mjs';
-import { limits, sha256 } from './store.mjs';
+import { sha256 } from './store.mjs';
 import {
   TransferBudget,
   objectPointerReadLimit,
+  reviewedCheckpointId,
   prepareObjectCheckpoint,
   readLatestObjects,
   restoreObjectPaths,
   saveObjectCheckpoint,
 } from './objects.mjs';
 import { privateStorage } from './private-storage.mjs';
+import { selectedObjectBytes, verifyReports } from './verification.mjs';
 
 const HASH = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{40}$/;
@@ -210,51 +207,6 @@ function updatedMaster(current, review) {
   return proposal;
 }
 
-function selectedObjectBytes(manifest, paths) {
-  const byPath = new Map(manifest.files.map((file) => [file.path, file]));
-  const selected = new Map();
-  let decodedBytes = 0;
-  for (const path of paths) {
-    const { object, size } = byPath.get(path) ?? fail('Selected verification report is missing');
-    selected.set(object.key, object.size);
-    decodedBytes += size;
-  }
-  if (decodedBytes > limits.restore) fail('Selected verification exceeds decoded restore bound');
-  return [...selected.values()].reduce((total, size) => total + size, 0);
-}
-
-async function verifyReports(root, master, reports) {
-  for (const run of master.runs.filter((run) => reports.includes(reportPath(run.runId)))) {
-    const detailed = await readDetailedCollection(join(root, 'data/runs'), run.runId);
-    if (!same(summarizeRun(detailed), run))
-      fail('Restored report differs from retained run summary');
-  }
-}
-
-// UUIDv8: replaying one exact reviewed transition reuses its identity, while
-// changes to authority, review, output or time select another collision-resistant ID.
-function migrationCheckpointId(base, operatorCommit, reviewSha256, referenceTime, masterSha256) {
-  const bytes = Buffer.from(
-    sha256(
-      stableJson([
-        'registry-migration-v2',
-        base.pointer.manifest.sha256,
-        base.etag,
-        operatorCommit,
-        reviewSha256,
-        referenceTime,
-        masterSha256,
-      ]),
-    ).slice(0, 32),
-    'hex',
-  );
-  bytes[6] = (bytes[6] & 0x0f) | 0x80;
-  bytes[8] = (bytes[8] & 0x3f) | 0x80;
-  return bytes
-    .toString('hex')
-    .replace(/^(........)(....)(....)(....)(............)$/, '$1-$2-$3-$4-$5');
-}
-
 function checkpointEstimate(base, prepared, paths) {
   const { manifest, pointer, pointerBytes, newObjectCount, uploadBytes } = prepared;
   const master = manifest.files.find((file) => file.path === MASTER);
@@ -372,7 +324,17 @@ export async function migrateRegistryV2({
   const paths = [MASTER, ...reports];
   // Even a fixed-width random UUID can change the gzip size between plan and apply.
   const checkpointId = base.pointer.manifest.key.endsWith('.gz')
-    ? migrationCheckpointId(base, operatorCommit, reviewSha256, referenceTime, masterSha256)
+    ? reviewedCheckpointId(
+        stableJson([
+          'registry-migration-v2',
+          base.pointer.manifest.sha256,
+          base.etag,
+          operatorCommit,
+          reviewSha256,
+          referenceTime,
+          masterSha256,
+        ]),
+      )
     : undefined;
   const context = {
     root: writeRoot,

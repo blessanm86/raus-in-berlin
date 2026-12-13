@@ -16,6 +16,8 @@ import {
   reviewedRegistryChange,
 } from './registry-delta.mjs';
 import { migrateRegistryV2 } from './registry-migration-v2.mjs';
+import { transitionCheckpointEncoding } from './encoding-transition.mjs';
+import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 import { immutableObjectCache } from './object-cache.mjs';
 import {
   objectLatestKey,
@@ -25,7 +27,7 @@ import {
   saveObjectCheckpoint,
   TransferBudget,
 } from './objects.mjs';
-import { readLatest, sha256 } from './store.mjs';
+import { limits, readLatest, sha256 } from './store.mjs';
 
 const ticket = 'BLE-123';
 const seedTime = '2026-11-25T12:00:00.000Z';
@@ -199,6 +201,13 @@ function memoryStore() {
     async usedBytes() {
       return [...blobs.values()].reduce((sum, blob) => sum + blob.bytes.length, 0);
     },
+    async inventory() {
+      return [...blobs].map(([key, { bytes }]) => ({
+        key,
+        size: bytes.length,
+        uploadedAt: seedTime,
+      }));
+    },
   };
 }
 
@@ -358,12 +367,215 @@ async function fixture(
     pins,
     authority,
     parent,
+    seed,
     migrate,
     detailedPath,
     commitReview,
     validateMaster,
   };
 }
+
+async function encodingFixture(t, { historical = false } = {}) {
+  const f = await fixture(t);
+  let base = f.base;
+  if (historical) {
+    await saveObjectCheckpoint({
+      store: f.store,
+      root: f.seed,
+      base,
+      sourceCommit: f.pins.operatorCommit,
+      now: seedTime,
+      validateMaster: f.validateMaster,
+      budget: new TransferBudget(limit),
+      indexRecovery: true,
+    });
+    base = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  }
+  const authority = {
+    manifestSha256: base.pointer.manifest.sha256,
+    etagSha256: sha256(base.etag),
+    masterSha256: f.authority.masterSha256,
+    registrySha256: registryHash(f.master.registry),
+  };
+  f.store.reads.length = 0;
+  f.store.writes.length = 0;
+  const transition = (name, options = {}) =>
+    transitionCheckpointEncoding({
+      store: f.store,
+      root: join(f.parent, name),
+      mode: 'plan',
+      operatorCommit: f.pins.operatorCommit,
+      referenceTime,
+      authority,
+      writerWindowSha256: sha256('synthetic writer window'),
+      loadScheduledRegistry: async () => f.master.registry,
+      ...options,
+    });
+  const apply = (plan, options = {}) =>
+    transition('apply', {
+      mode: 'apply',
+      reviewedPlanSha256: plan.planSha256,
+      writerWindowConfirmed: true,
+      ...options,
+    });
+  return { ...f, base, authority, transition, apply };
+}
+
+test('encoding-only transition replays the exact plan, verifies an orphan conflict and cold-restores mixed roots', async (t) => {
+  const f = await encodingFixture(t, { historical: true });
+  const plan = await f.transition('plan');
+  assert.deepEqual(await f.transition('repeat'), plan);
+  assert.deepEqual(plan.plan.verificationPaths, [masterPath, f.detailedPath]);
+  assert.deepEqual(f.store.writes, []);
+  const target = plan.plan.result.descriptor.key;
+  // Simulate the immutable upload succeeding just before its acknowledgement is lost.
+  const put = f.store.put.bind(f.store);
+  f.store.put = async (key, bytes, etag) => {
+    await put(key, bytes, etag);
+    if (key === target) throw Error('Lost immutable upload response');
+  };
+  const existingKeys = [...f.store.blobs.keys()];
+  f.store.reads.length = 0;
+  const applied = await f.apply(plan);
+  assert.equal(applied.cas, 'committed');
+  assert.equal(applied.stage, 'verified');
+  assert.deepEqual(applied.plan, plan.plan);
+  assert.deepEqual(f.store.writes, [target, objectLatestKey]);
+  assert.deepEqual([...f.store.blobs.keys()], [...existingKeys, target]);
+  const reads = f.store.reads.slice();
+  assert.equal(
+    reads.filter((key) => key === target).length,
+    3,
+    'conflict, cold verification and cold GC each GET the target',
+  );
+  assert.equal(reads.filter((key) => key === f.base.pointer.manifest.key).length, 2);
+  const historical = f.base.manifest.retained[0];
+  assert(historical.objects, 'older root carries an index, but cold GC must read the full body');
+  assert(reads.includes(historical.manifest.key));
+  const latest = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.deepEqual(latest.pointer.manifest, plan.plan.result.descriptor);
+  assert.deepEqual(latest.manifest.files, f.base.manifest.files);
+  assert.deepEqual(latest.manifest.retained, [
+    { manifest: f.base.pointer.manifest, createdAt: seedTime },
+    historical,
+  ]);
+  for (const path of plan.plan.verificationPaths)
+    assert.deepEqual(
+      await readFile(join(f.parent, 'apply/verified', path)),
+      await readFile(join(f.seed, path)),
+    );
+  for (const phase of ['preparation', 'verification', 'gc']) {
+    assert.equal(applied.transfer[phase].maxBytes, plan.plan.limits[`${phase}GetBytes`]);
+    assert.ok(applied.transfer[phase].receivedBytes <= plan.plan.estimates[`${phase}GetBytes`]);
+  }
+  await assert.rejects(
+    f.apply(plan, { root: join(f.parent, 'replay') }),
+    /at authority \(CAS not-attempted\)/,
+  );
+});
+
+test('encoding-only apply stops for missing approval, authority drift, a stale review or quota drift', async (t) => {
+  const f = await encodingFixture(t);
+  const plan = await f.transition('plan');
+  await assert.rejects(
+    f.apply(plan, { writerWindowConfirmed: false }),
+    /at context \(CAS not-attempted\)/,
+  );
+  await assert.rejects(
+    f.apply(plan, { authority: { ...f.authority, etagSha256: sha256('stale') } }),
+    /at authority \(CAS not-attempted\)/,
+  );
+  await assert.rejects(
+    f.apply(plan, { loadScheduledRegistry: async () => f.review.target }),
+    /at master \(CAS not-attempted\)/,
+  );
+  await assert.rejects(
+    f.apply(plan, { referenceTime: '2026-11-26T12:00:00.001Z' }),
+    /at review \(CAS not-attempted\)/,
+  );
+  f.store.usedBytes = async () => limits.store - plan.plan.estimates.additionalStoreBytes + 1;
+  await assert.rejects(
+    f.apply(plan, { root: join(f.parent, 'quota') }),
+    /at save \(CAS not-attempted\)/,
+  );
+  assert.deepEqual(f.store.writes, []);
+  assert.equal(f.store.blobs.get(objectLatestKey).etag, f.base.etag);
+});
+
+test('encoding-only plan preflights the entire cold verification read before a large report GET', async (t) => {
+  const f = await encodingFixture(t);
+  const manifest = structuredClone(f.base.manifest);
+  const report = manifest.files.find(({ path }) => path === f.detailedPath);
+  report.object.size = limit - 1;
+  const bytes = Buffer.from(JSON.stringify(manifest) + '\n');
+  const digest = sha256(bytes);
+  const key = `collector/v2/manifests/${digest}.json`;
+  const pointer = Buffer.from(
+    JSON.stringify({ schemaVersion: 2, manifest: { key, sha256: digest, size: bytes.length } }),
+  );
+  await f.store.put(key, bytes, null);
+  await f.store.put(objectLatestKey, pointer, f.base.etag);
+  const etag = f.store.blobs.get(objectLatestKey).etag;
+  f.store.writes.length = 0;
+  await assert.rejects(
+    f.transition('too-large', {
+      authority: { ...f.authority, manifestSha256: digest, etagSha256: sha256(etag) },
+    }),
+    (error) => error.evidence.stage === 'preflight' && /Transfer budget/.test(error.cause.message),
+  );
+  assert(!f.store.reads.includes(report.object.key));
+  assert.deepEqual(f.store.writes, []);
+});
+
+test('encoding-only failure evidence distinguishes interruption before, during and after CAS', async (t) => {
+  for (const [fault, stage, cas, committed] of [
+    ['immutable', 'save', 'not-attempted', false],
+    ['conflict', 'pointer-cas', 'rejected', false],
+    ['lost-response', 'pointer-cas', 'unknown', true],
+    ['corrupt-report', 'cold-verification', 'committed', true],
+    ['missing-root', 'cold-gc-plan', 'committed', true],
+    ['authority-drift', 'cold-gc-plan', 'committed', true],
+  ])
+    await t.test(fault, async (t) => {
+      const f = await encodingFixture(t, { historical: true });
+      const plan = await f.transition('plan');
+      const target = plan.plan.result.descriptor.key;
+      const reportKey = f.base.manifest.files.find(({ path }) => path === f.detailedPath).object
+        .key;
+      if (fault === 'authority-drift') {
+        const inventory = f.store.inventory.bind(f.store);
+        f.store.inventory = async () => {
+          f.store.blobs.get(objectLatestKey).etag = 'concurrent-authority-revision';
+          return inventory();
+        };
+      }
+      const put = f.store.put.bind(f.store);
+      f.store.put = async (key, bytes, etag) => {
+        if (fault === 'immutable' && key === target) throw Error('Interrupted upload');
+        if (fault === 'conflict' && key === objectLatestKey)
+          throw new PrivateStoreCompareAndSwapConflict();
+        await put(key, bytes, etag);
+        if (key === objectLatestKey) {
+          if (fault === 'lost-response') throw Error('Lost CAS acknowledgement');
+          if (fault === 'corrupt-report') f.store.blobs.get(reportKey).bytes.fill(0);
+          if (fault === 'missing-root')
+            f.store.blobs.delete(f.base.manifest.retained[0].manifest.key);
+        }
+      };
+      await assert.rejects(f.apply(plan), (error) => {
+        assert.equal(error.evidence.stage, stage);
+        assert.equal(error.evidence.cas, cas);
+        assert.deepEqual(error.evidence.proposed, plan.plan.result.descriptor);
+        return true;
+      });
+      const pointer = JSON.parse(f.store.blobs.get(objectLatestKey).bytes);
+      assert.equal(pointer.manifest.key, committed ? target : f.base.pointer.manifest.key);
+      assert.deepEqual(
+        f.store.writes,
+        committed ? [target, objectLatestKey] : fault === 'immutable' ? [] : [target],
+      );
+    });
+});
 
 test('the registry operator receipt names the failed check without recording input values', async (t) => {
   const scratch = await mkdtemp(join(tmpdir(), 'registry-receipt-'));
