@@ -62,7 +62,11 @@ export async function runMaintenance(env = process.env) {
         expectedManifestSha256: env.STORAGE_MANIFEST_SHA256,
         paths: JSON.parse(env.STORAGE_EVIDENCE_PATHS ?? 'null'),
         budget,
-        validateMaster: (await import('./master.mjs')).validateMaster,
+        validateMaster: async (bytes) => {
+          const { defaultRegistry } = await import('../../apps/event-collector/dist/cli/config.js');
+          const { validateMaster } = await import('./master.mjs');
+          return validateMaster(bytes, { registry: await defaultRegistry() });
+        },
       });
     } else if (mode === 'gc-plan') {
       const latest = await readLatestObjects(store, { budget });
