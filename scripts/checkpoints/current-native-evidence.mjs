@@ -247,7 +247,7 @@ export async function recoverCurrentNativeEvidence({ reader, output, plan, budge
   );
   await validateCurrentEvidenceOutput(output);
   const manifestKey = `${objectPrefix}manifests/${plan.currentManifestSha256}.json`;
-  const authorityKeys = [objectLatestKey, manifestKey];
+  const authorityKeys = [objectLatestKey, manifestKey, `${manifestKey}.gz`];
   const allowed = new Set(authorityKeys);
   const store = Object.freeze({
     get(key, maxBytes, options) {

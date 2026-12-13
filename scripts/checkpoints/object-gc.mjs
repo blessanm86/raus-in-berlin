@@ -3,6 +3,7 @@ import { sha256 } from './store.mjs';
 import {
   TransferBudget,
   objectLatestKey,
+  isImmutableCheckpointKey,
   legacyObjectLatestKey,
   objectPolicy,
   readLatestObjects,
@@ -14,8 +15,6 @@ import { summarizeStorageInventory } from './storage-inventory.mjs';
 
 const json = (value) => Buffer.from(JSON.stringify(value) + '\n');
 const HASH = /^[a-f0-9]{64}$/;
-const KEY =
-  /^collector\/(?:v2\/(?:objects\/[a-f0-9]{64}\.gz|manifests\/[a-f0-9]{64}\.json)|v1\/(?:archives\/[a-f0-9]{64}\.json\.gz|manifests\/[a-f0-9]{64}\.json))$/;
 const fail = (message) => {
   throw new Error(message);
 };
@@ -61,7 +60,7 @@ function validatePlan(plan, reviewedPlanSha256) {
   for (const item of plan.candidates) {
     if (
       !item ||
-      !KEY.test(item.key) ||
+      !isImmutableCheckpointKey(item.key) ||
       !Number.isSafeInteger(item.size) ||
       item.size < 0 ||
       keys.has(item.key) ||

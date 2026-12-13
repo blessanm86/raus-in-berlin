@@ -8,6 +8,7 @@ import {
   S3Client,
 } from '@aws-sdk/client-s3';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
+import { isImmutableCheckpointKey } from './objects.mjs';
 
 const pointers = new Set([
   'collector/latest.json',
@@ -15,8 +16,6 @@ const pointers = new Set([
   'collector/v2/latest.json',
   'public-programme/v1/latest.json',
 ]);
-const reviewedKey =
-  /^collector\/(?:v2\/(?:objects\/[a-f0-9]{64}\.gz|manifests\/[a-f0-9]{64}\.json)|v1\/(?:archives\/[a-f0-9]{64}\.json\.gz|manifests\/[a-f0-9]{64}\.json))$/;
 const revisionField = '_r2Revision';
 const status = (error) => error?.$metadata?.httpStatusCode;
 
@@ -196,7 +195,7 @@ export function privateR2Store({
       }
     },
     async deleteReviewedObject(key) {
-      if (!reviewedKey.test(key))
+      if (!isImmutableCheckpointKey(key))
         throw Error('Only reviewed immutable checkpoint garbage may be deleted');
       try {
         await send('delete', DeleteObjectCommand, { Key: key });

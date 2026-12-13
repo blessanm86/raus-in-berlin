@@ -63,6 +63,33 @@ synthetic same-version master, with exact bytes and rejected version, nested
 field, dependency and unapproved-path controls. Existing CAS and GC checks stay
 in their existing suites.
 
+### Compressed V2 manifests (BLE-564)
+
+The December 12 manifest used 16,572,817 of 16,777,216 bytes; its 36,562 file
+rows accounted for 16,360,297 bytes. The four retained manifests ranged from
+16,555,746 to 16,674,331 bytes, so a small net increase can exhaust the writer
+cap even if some runs shrink the manifest. Cold verification of the master and
+latest report used 33,118,638 of 33,554,432 GET bytes. Raising the manifest cap
+alone would leave verification and two-root recovery exposed to that growth.
+
+The new code reads both `.json` and `.json.gz` V2 manifests. In either encoding,
+the manifest SHA-256 pins the same canonical JSON. A compressed descriptor also
+pins the exact stored SHA-256 and byte count. Reads authenticate the stored bytes
+before decoding, cap decoded JSON at 64 MiB, then verify the JSON hash and schema.
+The 16 MiB stored-body cap, 100,000 validated file-row cap, per-operation GET
+budgets, recovery window, and deletion criteria stay unchanged. An operation can
+still stop if its selected payloads and manifests exceed its GET budget.
+
+This PR is preparation only. Plain authority still writes plain JSON; no hosted
+caller opts in to the first compressed write. Before separately authorizing that
+write, verify that scheduled collection, manual verification, GC, and pinned
+recovery all use a reader-capable revision, and that no old pinned attempt can
+run against new authority. Confirm the current selected read sizes and available
+budget for the first write and cold reads. New writes based on compressed
+authority stay compressed. Once a compressed current or retained root exists,
+roll back application changes only to a build that keeps both readers; turning
+off an opt-in or reverting to older code will not convert stored authority.
+
 ## Configuration and verification
 
 Hosted workflows set `PRIVATE_STORAGE_BACKEND=r2` and load the dedicated bucket

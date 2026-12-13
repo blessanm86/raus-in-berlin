@@ -2,9 +2,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import {
   objectLatestKey,
+  objectManifestKeyPattern,
   objectPolicy,
   objectPrefix,
   readLatestObjects,
+  readObjectManifest,
   restoreObjectPaths,
   TransferBudget,
 } from './objects.mjs';
@@ -144,7 +146,8 @@ export async function recoverRetainedEvidence({ reader, output, plan, budget, no
       hash.test(currentHash) &&
       hash.test(historical?.sha256) &&
       historical.sha256 !== currentHash &&
-      historical.key === objectPrefix + 'manifests/' + historical.sha256 + '.json' &&
+      typeof historical.key === 'string' &&
+      objectManifestKeyPattern.exec(historical.key)?.[1] === historical.sha256 &&
       Number.isSafeInteger(historical.size) &&
       historical.size > 0 &&
       historical.size <= limits.metadata &&
@@ -161,9 +164,9 @@ export async function recoverRetainedEvidence({ reader, output, plan, budget, no
     'Exact retained recovery plan required',
   );
 
-  // Start with just the mutable pointer and the one pinned current manifest.
+  // The digest pins the current manifest in either supported encoding.
   const currentKey = objectPrefix + 'manifests/' + currentHash + '.json';
-  const allowed = new Set([objectLatestKey, currentKey]);
+  const allowed = new Set([objectLatestKey, currentKey, `${currentKey}.gz`]);
   const store = Object.freeze({
     get(key, maxBytes, options) {
       requireFact(allowed.has(key), 'Read outside reviewed recovery selection');
@@ -188,12 +191,7 @@ export async function recoverRetainedEvidence({ reader, output, plan, budget, no
   );
 
   allowed.add(historical.key);
-  const result = await budget.get(store, historical.key, historical.size, { useCache: true });
-  requireFact(
-    result?.bytes.length === historical.size && sha256(result.bytes) === historical.sha256,
-    'Historical manifest hash or size differs',
-  );
-  const manifest = JSON.parse(result.bytes);
+  const manifest = await readObjectManifest(store, retained.manifest, budget);
   requireFact(
     manifest.sequence === pin.checkpointSequence &&
       manifest.sequence < current.manifest.sequence &&
