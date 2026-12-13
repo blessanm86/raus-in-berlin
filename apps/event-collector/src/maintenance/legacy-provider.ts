@@ -4,6 +4,7 @@ import {
   InstantSchema,
   RunIdSchema,
   SourceOutcomeSchema,
+  berlinTimeAt,
   type CollectionScope,
   type EvidenceRef,
   type SourceOutcome,
@@ -14,6 +15,7 @@ import { SourceError, type SourceBudget, type SourceTransport } from '../sources
 import { biNuuRegistry } from '../venues/bi-nuu/definition.js';
 import { columbiaTheaterRegistry } from '../venues/columbia-theater/definition.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
+import { comedyCafeRegistry } from '../venues/comedy-cafe-berlin/definition.js';
 import { gretchenRegistry } from '../venues/gretchen/definition.js';
 import { heimathafenRegistry } from '../venues/heimathafen-neukoelln/definition.js';
 import { lidoRegistry } from '../venues/lido/definition.js';
@@ -35,6 +37,7 @@ const registries = {
   'bi-nuu': biNuuRegistry,
   'columbia-theater': columbiaTheaterRegistry,
   columbiahalle: columbiahalleRegistry,
+  'comedy-cafe-berlin': comedyCafeRegistry,
   gretchen: gretchenRegistry,
   'heimathafen-neukoelln': heimathafenRegistry,
   lido: lidoRegistry,
@@ -84,6 +87,20 @@ export function createOfflineLegacyProviderRunner() {
       scope: CollectionScopeSchema.parse(input.scope),
       referenceTime: InstantSchema.parse(input.referenceTime),
     };
+    let datedEntry: string | undefined;
+    if (venue === 'comedy-cafe-berlin') {
+      // Shift the Berlin calendar date, not the instant (a DST day need not be 24 hours).
+      const day = new Date(`${berlinTimeAt(Date.parse(start.referenceTime)).date}T00:00:00Z`);
+      day.setUTCDate(day.getUTCDate() - 1);
+      const api = new URL(source.entryUrls[0]!);
+      api.search = new URLSearchParams({
+        per_page: '25',
+        starts_after: `${day.toISOString().slice(0, 10)} 00:00:00`,
+        strict_dates: 'true',
+      }).toString();
+      datedEntry = api.href;
+    }
+    const entryUrls = datedEntry ? [datedEntry, ...source.entryUrls.slice(1)] : source.entryUrls;
     const sameScope = (scope: CollectionScope) =>
       JSON.stringify(scope) === JSON.stringify(start.scope);
     const prior = new Set<string>();
@@ -157,6 +174,8 @@ export function createOfflineLegacyProviderRunner() {
             if (cursor++ > LEGACY_GET_LIMIT) throw channel.fail('request-cap');
             channel.check();
             const { id, url, representation } = parsed.data;
+            if (id === 1 && datedEntry && (url !== datedEntry || representation !== 'json'))
+              throw channel.fail('protocol');
             const target = new URL(url);
             if (
               !['http:', 'https:'].includes(target.protocol) ||
@@ -267,7 +286,7 @@ export function createOfflineLegacyProviderRunner() {
             !sameScope(outcome.requestedScope) ||
             outcome.requestCount !== requestCount ||
             (outcome.status === 'success' &&
-              (failed || source.entryUrls.some((url) => !visited.has(url)))) ||
+              (failed || entryUrls.some((url) => !visited.has(url)))) ||
             !outcome.scopeEvidence.every((e) => bound(e)) ||
             outcome.partitions.some(
               (p) =>

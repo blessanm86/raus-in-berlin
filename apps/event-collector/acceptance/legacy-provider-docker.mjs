@@ -10,6 +10,12 @@ import { biNuuAdapter } from '../dist/venues/bi-nuu/adapter.js';
 import { columbiaTheaterAdapter } from '../dist/venues/columbia-theater/adapter.js';
 import { columbiahalleAdapter } from '../dist/venues/columbiahalle/adapter.js';
 import { DE, EN } from '../dist/venues/columbiahalle/definition.js';
+import { comedyCafeAdapter } from '../dist/venues/comedy-cafe-berlin/adapter.js';
+import {
+  API,
+  PROGRAMME,
+  SOURCE as COMEDY_SOURCE,
+} from '../dist/venues/comedy-cafe-berlin/definition.js';
 import { gretchenAdapter } from '../dist/venues/gretchen/adapter.js';
 import { heimathafenAdapter } from '../dist/venues/heimathafen-neukoelln/adapter.js';
 import { API as WP, SOURCE as WP_SOURCE } from '../dist/venues/heimathafen-neukoelln/definition.js';
@@ -47,6 +53,7 @@ const adapters = {
   'bi-nuu': biNuuAdapter,
   'columbia-theater': columbiaTheaterAdapter,
   columbiahalle: columbiahalleAdapter,
+  'comedy-cafe-berlin': comedyCafeAdapter,
   gretchen: gretchenAdapter,
   'heimathafen-neukoelln': heimathafenAdapter,
   lido: lidoAdapter,
@@ -56,6 +63,7 @@ const adapters = {
 const exportNames = {
   'bi-nuu': 'biNuu',
   'columbia-theater': 'columbiaTheater',
+  'comedy-cafe-berlin': 'comedyCafe',
   'heimathafen-neukoelln': 'heimathafen',
 };
 const bundles = Object.fromEntries(
@@ -159,7 +167,7 @@ const fixtureTransport = (runId, graph, requests, { failure, now } = {}) =>
             }
           : reply;
       return new Response(url === failure ? 'Controlled 503' : body, {
-        status: url === failure ? 503 : 200,
+        status: url === failure ? 503 : (reply.status ?? 200),
         headers: url === failure && typeof reply !== 'string' ? undefined : headers,
       });
     },
@@ -256,6 +264,10 @@ async function parity(
     assert.deepEqual(result.acceptedPartitions, [
       { sourceId: 'source:schokoladen-programme', partitionId: 'source-programme' },
     ]);
+  if (venue === 'comedy-cafe-berlin' && disposition === 'accepted')
+    assert.deepEqual(result.acceptedPartitions, [
+      { sourceId: COMEDY_SOURCE, partitionId: 'source-programme' },
+    ]);
   if (ids)
     assert.deepEqual(
       result.sources[0].observations.map((row) => row.identity.nativePerformanceId).sort(),
@@ -288,6 +300,97 @@ async function parity(
 }
 
 await runBatchCases(parity, fixture);
+
+const comedy = fixture('comedy-cafe-berlin-audit/source-projections.json');
+const comedyVenue = 'comedy-cafe-berlin';
+const comedyTime = '2026-11-16T07:12:27.496Z';
+const comedyScope = (from) => ({ kind: 'date-bounded', from, to: null });
+const datedAPI = (previousDay) =>
+  `${API}?per_page=25&starts_after=${previousDay}+00%3A00%3A00&strict_dates=true`;
+const comedyFirst = datedAPI('2026-11-15');
+const comedySecond = comedyFirst + '&page=2';
+const echoBase = `${API}/?per_page=25&status=publish&starts_after=2026-11-15+01%3A00%3A00`;
+const comedyPage = (rows, page = 1, total = 8) => ({
+  body: JSON.stringify({
+    events: rows,
+    total,
+    total_pages: total > 25 ? 2 : 1,
+    rest_url: echoBase + '&page=' + page,
+    ...(total > 25 && page === 1 ? { next_rest_url: echoBase + '&page=2' } : {}),
+  }),
+  headers: { 'content-type': 'application/json' },
+});
+const comedyGraph = new Map([
+  [comedyFirst, comedyPage(comedy.apiRows)],
+  [PROGRAMME, comedy.programme],
+]);
+const runComedy = (label, graph, urls, options = {}) =>
+  parity(comedyVenue, label, graph, {
+    scope: comedyScope('2026-11-16'),
+    referenceTime: comedyTime,
+    expectRequests: urls.length,
+    expectTrace: urls.map((url) => [url, url === PROGRAMME ? 'text/html' : 'application/json']),
+    ...options,
+  });
+const comedyIds = comedy.expected.map((row) => row.nativeId);
+const comedyRoutes = [comedyFirst, PROGRAMME];
+const comedyPrior = await runComedy('complete', comedyGraph, comedyRoutes, { ids: comedyIds });
+const comedyRepeat = await runComedy('prior', comedyGraph, comedyRoutes, {
+  ids: comedyIds,
+  previous: comedyPrior,
+});
+const rowIdentity = ({ id, identity, payloadHash }) => [id, identity, payloadHash];
+assert.deepEqual(
+  comedyRepeat.observations.map(rowIdentity),
+  comedyPrior.observations.map(rowIdentity),
+);
+
+// Pad page 1 with previous-day overlap rows, keeping the expected upcoming inventory unchanged.
+const overlap = Array.from({ length: 18 }, (_, i) => {
+  const id = 900000 + i;
+  const globalId = `www.comedycafeberlin.com?id=${id}`;
+  return {
+    ...comedy.apiRows[0],
+    id,
+    global_id: globalId,
+    global_id_lineage: [globalId],
+    url: new URL(`/event/overlap-${id}/`, API).href,
+    start_date: '2026-11-15 20:00:00',
+    end_date: '2026-11-15 21:00:00',
+    utc_start_date: '2026-11-15 19:00:00',
+    utc_end_date: '2026-11-15 20:00:00',
+  };
+});
+const paginated = new Map(comedyGraph)
+  .set(comedyFirst, comedyPage([...overlap, ...comedy.apiRows.slice(0, 7)], 1, 26))
+  .set(comedySecond, comedyPage(comedy.apiRows.slice(7), 2, 26));
+await runComedy('strict-api-pagination', paginated, [comedyFirst, comedySecond, PROGRAMME], {
+  ids: comedyIds,
+});
+
+for (const [label, referenceTime, scopeStart, previousDay] of [
+  ['access-refusal', comedyTime, '2026-11-16', '2026-11-15'],
+  // Berlin is on March 30 while UTC is still on March 29; 24 elapsed hours would land on March 28 locally.
+  ['spring-dst-refusal', '2026-03-29T22:30:00Z', '2026-03-30', '2026-03-29'],
+  // Berlin is still on October 25. Both a fixed UTC+2 clock and using scope.from would give the wrong day.
+  ['fall-dst-refusal', '2026-10-25T22:30:00Z', '2026-10-26', '2026-10-24'],
+]) {
+  const url = datedAPI(previousDay);
+  const body = 'Controlled access refusal';
+  const refused = await runComedy(label, new Map([[url, { body, status: 403 }]]), [url], {
+    scope: comedyScope(scopeStart),
+    referenceTime,
+    disposition: 'quarantined',
+    ids: [],
+  });
+  assert(
+    refused.diagnostics.some(
+      (d) =>
+        d.code === 'transport-http-403' &&
+        d.evidence.some((e) => e.url === url && e.captureHash === digest(body)),
+    ),
+  );
+}
 
 // BLE-549's held-out projections are four performances, including three dates of
 // one recurring production. They are not a complete native catalogue capture.
@@ -695,6 +798,27 @@ async function rejection(label, code, body, transport = noFetch, signal) {
   await assert.rejects(run({ ...request, bundle: Buffer.from(body), transport, signal }), { code });
   assert.equal(containers(), baselineContainers);
   console.log(JSON.stringify({ label, code, removed: true }));
+}
+for (const [label, url, representation = 'json'] of [
+  ['wrong-first-day', datedAPI('2026-11-14')],
+  ['wrong-first-page-size', comedyFirst.replace('per_page=25', 'per_page=50')],
+  ['missing-first-strict-dates', comedyFirst.replace('&strict_dates=true', '')],
+  ['first-request-skips-page', comedySecond],
+  ['wrong-first-representation', comedyFirst, 'html'],
+]) {
+  await assert.rejects(
+    run({
+      venue: comedyVenue,
+      runId: 'run:comedy-first-request',
+      scope: comedyScope('2026-11-16'),
+      referenceTime: comedyTime,
+      bundle: Buffer.from(sent({ ...firstGet, sourceId: COMEDY_SOURCE, url, representation })),
+      transport: noFetch,
+    }),
+    { code: 'protocol' },
+  );
+  assert.equal(containers(), baselineContainers);
+  console.log(JSON.stringify({ venue: comedyVenue, label, code: 'protocol', removed: true }));
 }
 const matchingTransport = () =>
   new SourceTransport({
