@@ -1,12 +1,5 @@
 import type { SourceOutcome } from '@raus-in-berlin/events';
 import { attr, cls, findNodes, parseHtmlBytes, tag, type HtmlNode } from '../parsing/html.js';
-import {
-  isRedirectStatus,
-  SourceError,
-  SourceTransport,
-  type SourceBudget,
-  type SourceOptions,
-} from '../sources/transport.js';
 import { hosts } from '../venues/cassiopeia/definition.js';
 
 const isDetail = (url: URL) => /^\/event\/[^/]+\/?$/.test(url.pathname);
@@ -92,48 +85,6 @@ export function cassiopeiaRoutes(entry: string) {
     },
     complete(visited: ReadonlySet<string>) {
       return [...routes].every((url) => visited.has(url));
-    },
-  };
-}
-
-export type CassiopeiaFixture = Required<Pick<SourceOptions, 'fetch'>> &
-  Pick<SourceOptions, 'now' | 'sleep' | 'recordedCaptureTime'>;
-
-/** Use the native transport unchanged. Refuse a disallowed Location before it can use another attempt. */
-export function createCassiopeiaTransport(runId: string, fixture: CassiopeiaFixture) {
-  // The broker awaits each GET before granting the next turn.
-  let active: ((url: URL) => boolean) | undefined;
-  const transport = new SourceTransport({
-    ...fixture,
-    runId,
-    allowedHosts: hosts,
-    async fetch(input, init) {
-      const allows = active;
-      const url = new URL(String(input));
-      if (!allows?.(url)) throw new SourceError('policy', 'Request outside source routes');
-      const response = await fixture.fetch(input, init);
-      const location = isRedirectStatus(response.status) && response.headers.get('location');
-      const next = location && URL.parse(location, url.href);
-      if (next && !allows(next)) {
-        void response.body?.cancel().catch(() => {});
-        throw new SourceError('policy', 'Redirect outside source routes');
-      }
-      return response;
-    },
-  });
-  return {
-    async get(
-      target: URL,
-      signal: AbortSignal,
-      budget: SourceBudget,
-      routes: ReturnType<typeof cassiopeiaRoutes>,
-    ) {
-      active = (url) => routes.allows(url, target);
-      try {
-        return await transport.get(target.href, signal, budget);
-      } finally {
-        active = undefined;
-      }
     },
   };
 }

@@ -28,6 +28,7 @@ import { schokoladenAdapter } from '../dist/venues/schokoladen/adapter.js';
 import { CALENDAR, HOME } from '../dist/venues/schokoladen/definition.js';
 import { runBatchCases } from './legacy-provider-batch-cases.mjs';
 import { runCassiopeiaCases } from './legacy-provider-cassiopeia-cases.mjs';
+import { runPfefferbergCases } from './legacy-provider-pfefferberg-cases.mjs';
 
 // Both sides use real SourceTransport and saved fixture fetch. Only the explicitly
 // faulted controls alter what an adapter emits.
@@ -78,6 +79,7 @@ const hostVenueModules = JSON.parse(
   ),
 );
 assert(hostVenueModules.includes('cassiopeia/definition.js'));
+assert(hostVenueModules.includes('pfefferberg-theater/definition.js'));
 console.log(JSON.stringify({ label: 'host-venue-imports', modules: hostVenueModules }));
 
 console.log(
@@ -107,6 +109,7 @@ const exportNames = {
   'columbia-theater': 'columbiaTheater',
   'comedy-cafe-berlin': 'comedyCafe',
   'heimathafen-neukoelln': 'heimathafen',
+  'pfefferberg-theater': 'pfefferberg',
 };
 const bundleAdapter = (venue, adapter = 'adapter') =>
   execFileSync(
@@ -366,6 +369,7 @@ async function parity(
   return result.sources[0];
 }
 
+await runPfefferbergCases({ run, bundleAdapter, fixture, fixtureOptions, containers });
 await runCassiopeiaCases({ run, bundleAdapter, fixture, fixtureOptions, containers });
 await runBatchCases(parity, fixture, saved);
 

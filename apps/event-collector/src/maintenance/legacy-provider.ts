@@ -22,15 +22,12 @@ import { comedyCafeRegistry } from '../venues/comedy-cafe-berlin/definition.js';
 import { gretchenRegistry } from '../venues/gretchen/definition.js';
 import { heimathafenRegistry } from '../venues/heimathafen-neukoelln/definition.js';
 import { lidoRegistry } from '../venues/lido/definition.js';
+import { pfefferbergRegistry } from '../venues/pfefferberg-theater/definition.js';
 import { privatclubRegistry } from '../venues/privatclub/definition.js';
 import { schokoladenRegistry } from '../venues/schokoladen/definition.js';
 import { ISOLATION_LIMITS } from './isolation.js';
-import {
-  cassiopeiaNoticeLoss,
-  cassiopeiaRoutes,
-  createCassiopeiaTransport,
-  type CassiopeiaFixture,
-} from './legacy-cassiopeia.js';
+import { cassiopeiaNoticeLoss, cassiopeiaRoutes } from './legacy-cassiopeia.js';
+import { pfefferbergConflict, pfefferbergRoutes } from './legacy-pfefferberg.js';
 import { createOfflineLegacyProviderIsolation } from './legacy-provider-isolation.js';
 import {
   legacyChannel,
@@ -41,6 +38,7 @@ import {
   type ReplyFrame,
   type StartFrame,
 } from './legacy-provider-wire.js';
+import { createLegacyRouteTransport, type LegacyRouteFixture } from './legacy-route-transport.js';
 
 const registries = {
   'astra-kulturhaus': astraRegistry,
@@ -53,9 +51,11 @@ const registries = {
   gretchen: gretchenRegistry,
   'heimathafen-neukoelln': heimathafenRegistry,
   lido: lidoRegistry,
+  'pfefferberg-theater': pfefferbergRegistry,
   privatclub: privatclubRegistry,
   schokoladen: schokoladenRegistry,
 } as const;
+type RoutedVenue = 'cassiopeia' | 'pfefferberg-theater';
 const getFrame = z.strictObject({
   type: z.literal('get'),
   id: z.number().int(),
@@ -65,7 +65,7 @@ const getFrame = z.strictObject({
 });
 const resultFrame = z.strictObject({
   type: z.literal('result'),
-  sources: z.array(SourceOutcomeSchema).min(1).max(2),
+  sources: z.array(SourceOutcomeSchema).min(1).max(3),
   peak: z.number().int().positive().max(ISOLATION_LIMITS.memoryBytes),
 });
 const closedFrame = z.strictObject({ type: z.literal('closed') });
@@ -88,9 +88,9 @@ export function createOfflineLegacyProviderRunner() {
       previousSources?: ReadonlyMap<string, SourceOutcome>;
       signal?: AbortSignal;
     } & (
-      | { venue: 'cassiopeia'; fixture: CassiopeiaFixture }
+      | { venue: RoutedVenue; fixture: LegacyRouteFixture }
       | {
-          venue: Exclude<keyof typeof registries, 'cassiopeia'>;
+          venue: Exclude<keyof typeof registries, RoutedVenue>;
           transport: Pick<SourceTransport, 'get'>;
         }
     ),
@@ -106,13 +106,17 @@ export function createOfflineLegacyProviderRunner() {
       scope: CollectionScopeSchema.parse(input.scope),
       referenceTime: InstantSchema.parse(input.referenceTime),
     };
-    if (input.venue === 'cassiopeia' && typeof input.fixture?.fetch !== 'function')
+    if (
+      (venue === 'cassiopeia' || venue === 'pfefferberg-theater') &&
+      (!('fixture' in input) || typeof input.fixture?.fetch !== 'function')
+    )
       throw new LegacyBrokerError('isolation-unavailable');
-    const cassiopeia =
-      input.venue === 'cassiopeia'
-        ? createCassiopeiaTransport(start.runId, input.fixture)
-        : undefined;
-    const now = input.venue === 'cassiopeia' ? (input.fixture.now ?? Date.now) : Date.now;
+    const routeTransport =
+      'fixture' in input &&
+      createLegacyRouteTransport(start.runId, input.fixture, [
+        ...new Set(registry.sources.flatMap((source) => source.allowedHosts)),
+      ]);
+    const now = ('fixture' in input && input.fixture.now) || Date.now;
     if (
       venue === 'astra-kulturhaus' &&
       (start.scope.kind !== 'date-bounded' ||
@@ -137,9 +141,17 @@ export function createOfflineLegacyProviderRunner() {
       JSON.stringify(scope) === JSON.stringify(start.scope);
     if (input.previous && (!single || input.previousSources))
       throw new LegacyBrokerError('invalid-outcome');
+    const pfefferbergInventories = new Map(
+      venue === 'pfefferberg-theater'
+        ? registry.sources.map((source) => [source.id, pfefferbergRoutes(source, start.scope)])
+        : [],
+    );
     const states = new Map(
       registry.sources.map((source) => {
-        const routes = venue === 'cassiopeia' ? cassiopeiaRoutes(source.entryUrls[0]!) : undefined;
+        const routes =
+          venue === 'cassiopeia'
+            ? cassiopeiaRoutes(source.entryUrls[0]!)
+            : pfefferbergInventories.get(source.id);
         const budget: SourceBudget = {
           sourceId: source.id,
           remainingRequests: source.maxRequests,
@@ -273,9 +285,13 @@ export function createOfflineLegacyProviderRunner() {
                 cancelled,
                 Promise.resolve().then(() => {
                   stop.signal.throwIfAborted();
-                  return input.venue === 'cassiopeia'
-                    ? cassiopeia!.get(target, stop.signal, budget, routes!)
-                    : input.transport.get(target.href, stop.signal, budget, representation);
+                  if (routes && routeTransport)
+                    return routeTransport.get(target, stop.signal, budget, (url) =>
+                      routes.allows(url, target),
+                    );
+                  if ('transport' in input)
+                    return input.transport.get(target.href, stop.signal, budget, representation);
+                  throw channel.fail('protocol');
                 }),
               ]);
               const finalUrl = routes && URL.parse(final);
@@ -291,7 +307,14 @@ export function createOfflineLegacyProviderRunner() {
               visited.add(target.href);
               if (routes && finalUrl) {
                 if (status === 200 && contentType?.includes('text/html'))
-                  routes.visit(finalUrl, body);
+                  routes.visit(finalUrl, body, {
+                    sourceId: source.id,
+                    runId: start.runId,
+                    url: final,
+                    captureHash: hash,
+                    locator: 'response',
+                    excerpt: null,
+                  });
                 else state.failed = true;
               }
               const headers =
@@ -360,6 +383,7 @@ export function createOfflineLegacyProviderRunner() {
             } = state;
             const outcome = byId.get(sourceId);
             if (!outcome) throw channel.fail('invalid-outcome');
+            const inventory = pfefferbergInventories.get(sourceId);
             const requestCount = source.maxRequests - budget.remainingRequests;
             const bound = (e: EvidenceRef, allowPrior = false, allowError = false) => {
               const receipt = key(e.runId, e.url, e.captureHash);
@@ -392,7 +416,9 @@ export function createOfflineLegacyProviderRunner() {
               outcome.diagnostics.some((d) => d.evidence.some((e) => !bound(e, false, true))) ||
               outcome.observations.some(
                 (row) =>
-                  !row.evidence.some((e) => bound(e)) || refs(row).some((e) => !bound(e, true)),
+                  !row.evidence.some((e) => bound(e)) ||
+                  refs(row).some((e) => !bound(e, true)) ||
+                  inventory?.supports(row) === false,
               )
             )
               throw channel.fail('invalid-outcome');
@@ -427,6 +453,10 @@ export function createOfflineLegacyProviderRunner() {
           }
           let result;
           try {
+            const conflict =
+              venue === 'pfefferberg-theater'
+                ? pfefferbergConflict(outcomes, pfefferbergInventories)
+                : null;
             [result] = gateLegacyProviders({
               registry,
               runId: start.runId,
@@ -435,6 +465,11 @@ export function createOfflineLegacyProviderRunner() {
               finishedAt: start.referenceTime,
               sources: outcomes,
             });
+            if (conflict) {
+              if (result!.disposition !== 'quarantined' || result!.acceptedPartitions.length > 0)
+                throw new Error('Calendar conflict must quarantine the provider');
+              result!.reasons.push(conflict);
+            }
           } catch {
             throw channel.fail('invalid-outcome');
           }
