@@ -154,6 +154,15 @@ const requireBudget = (budget) => {
   if (!(budget instanceof TransferBudget)) fail('Explicit transfer budget is required');
   return budget;
 };
+// UUIDv8: the same exact reviewed transition reuses its collision-resistant ID.
+export function reviewedCheckpointId(reviewIdentity) {
+  const bytes = Buffer.from(sha256(reviewIdentity).slice(0, 32), 'hex');
+  bytes[6] = (bytes[6] & 0x0f) | 0x80;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  return bytes
+    .toString('hex')
+    .replace(/^(........)(....)(....)(....)(............)$/, '$1-$2-$3-$4-$5');
+}
 function descriptor(d, kind) {
   const compressed = kind === 'manifests' && typeof d?.key === 'string' && d.key.endsWith('.gz');
   const suffix = kind === 'objects' ? 'gz' : compressed ? 'json.gz' : 'json';

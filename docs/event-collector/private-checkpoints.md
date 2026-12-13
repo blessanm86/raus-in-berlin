@@ -90,6 +90,47 @@ authority stay compressed. Once a compressed current or retained root exists,
 roll back application changes only to a build that keeps both readers; turning
 off an opt-in or reverting to older code will not convert stored authority.
 
+### First compressed write remains separately gated (BLE-568 / BLE-569)
+
+The encoding-only library has no CLI, hosted workflow, storage credentials or
+scheduled caller. It uses the normal V2 sequence and recovery window, keeps the
+entire file inventory and exact master bytes, and accepts only plain current
+authority. It has no collection, publication, cleanup or pointer-rewind path.
+
+Before rollout, the owner must approve the exact operator revision on `main`
+and a paused writer window, then approve a fresh plan digest from that window.
+Qualify every effective reader and writer against the dual-reader floor. Drain
+or exclude old queued, in-flight and rerunnable scheduled/manual/scoped jobs,
+automatic recollect and retry, weekly backfill, storage maintenance and registry
+jobs, and local export/recovery operators. Retire stale plans and old fence
+receipts. GitHub concurrency does not cover old code pins or local operators.
+The caller must independently enforce the pause and exact clean revision; a
+window attestation in the library does not pause any writer.
+
+The plan pins the plain manifest and ETag digest, exact master and scheduled
+registry digests, operator revision, reference time, window digest, proposed
+wire descriptor and transfer reservations. Recompute it inside the same window.
+The separate limits are 32 MiB for preparing and committing (including a fresh
+pointer check and a possible immutable conflict GET), 32 MiB for cold master
+and required report verification, and 96 MiB for cold mixed-root GC planning.
+The library preflights all three and checks the 4 GiB store cap again on apply.
+The GC estimate includes every retained manifest, fresh pointer reads and a
+possible V1 marker. None of these checks relies on persistent cache or the
+recovery index. Confirm margin with fresh measurements, including any diagnostic
+baseline reports, and check selected recovery and the next collector run under
+their own budgets. December 12 sizes or synthetic compression ratios do not
+authorize rollout or a preceding recollect.
+
+Apply can create only the reviewed immutable manifest and conditionally replace
+`latest`. Keep the writer window closed until cold verification and GC planning
+both pass. Before CAS, a stop leaves authority unchanged, though the immutable
+upload can remain. A confirmed CAS conflict means this write lost; a lost
+receipt or unknown CAS result requires a fresh read to establish authority.
+After a committed CAS with a failed check, keep writers paused and investigate
+the saved descriptor and phase receipt. Do not automatically retry, delete or rewind. Roll forward,
+or roll back application behavior while keeping dual readers for every current
+or retained compressed root. GC apply and fence recovery need separate review.
+
 ## Configuration and verification
 
 Hosted workflows set `PRIVATE_STORAGE_BACKEND=r2` and load the dedicated bucket
