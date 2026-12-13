@@ -15,6 +15,7 @@ import { SourceError, type SourceBudget, type SourceTransport } from '../sources
 import { astraRegistry } from '../venues/astra-kulturhaus/definition.js';
 import { badehausRegistry } from '../venues/badehaus/definition.js';
 import { biNuuRegistry } from '../venues/bi-nuu/definition.js';
+import { cassiopeiaRegistry } from '../venues/cassiopeia/definition.js';
 import { columbiaTheaterRegistry } from '../venues/columbia-theater/definition.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
 import { comedyCafeRegistry } from '../venues/comedy-cafe-berlin/definition.js';
@@ -24,6 +25,12 @@ import { lidoRegistry } from '../venues/lido/definition.js';
 import { privatclubRegistry } from '../venues/privatclub/definition.js';
 import { schokoladenRegistry } from '../venues/schokoladen/definition.js';
 import { ISOLATION_LIMITS } from './isolation.js';
+import {
+  cassiopeiaNoticeLoss,
+  cassiopeiaRoutes,
+  createCassiopeiaTransport,
+  type CassiopeiaFixture,
+} from './legacy-cassiopeia.js';
 import { createOfflineLegacyProviderIsolation } from './legacy-provider-isolation.js';
 import {
   legacyChannel,
@@ -39,6 +46,7 @@ const registries = {
   'astra-kulturhaus': astraRegistry,
   badehaus: badehausRegistry,
   'bi-nuu': biNuuRegistry,
+  cassiopeia: cassiopeiaRegistry,
   'columbia-theater': columbiaTheaterRegistry,
   columbiahalle: columbiahalleRegistry,
   'comedy-cafe-berlin': comedyCafeRegistry,
@@ -57,7 +65,7 @@ const getFrame = z.strictObject({
 });
 const resultFrame = z.strictObject({
   type: z.literal('result'),
-  sources: z.tuple([SourceOutcomeSchema]),
+  sources: z.array(SourceOutcomeSchema).min(1).max(2),
   peak: z.number().int().positive().max(ISOLATION_LIMITS.memoryBytes),
 });
 const closedFrame = z.strictObject({ type: z.literal('closed') });
@@ -70,20 +78,27 @@ const refs = (row: SourceOutcome['observations'][number]) => [
 /** Offline qualification API. The caller supplies a built guest bundle and a fixture-only transport. */
 export function createOfflineLegacyProviderRunner() {
   const isolate = createOfflineLegacyProviderIsolation();
-  return async (input: {
-    venue: keyof typeof registries;
-    bundle: Uint8Array;
-    runId: string;
-    scope: CollectionScope;
-    referenceTime: string;
-    transport: Pick<SourceTransport, 'get'>;
-    previous?: SourceOutcome;
-    signal?: AbortSignal;
-  }) => {
-    const { venue, transport, signal } = input;
+  return async (
+    input: {
+      bundle: Uint8Array;
+      runId: string;
+      scope: CollectionScope;
+      referenceTime: string;
+      previous?: SourceOutcome;
+      previousSources?: ReadonlyMap<string, SourceOutcome>;
+      signal?: AbortSignal;
+    } & (
+      | { venue: 'cassiopeia'; fixture: CassiopeiaFixture }
+      | {
+          venue: Exclude<keyof typeof registries, 'cassiopeia'>;
+          transport: Pick<SourceTransport, 'get'>;
+        }
+    ),
+  ) => {
+    const { venue, signal } = input;
     if (!Object.hasOwn(registries, venue)) throw new LegacyBrokerError('isolation-unavailable');
     const registry = registries[venue];
-    const source = registry.sources[0]!;
+    const single = registry.sources.length === 1;
     const start: StartFrame = {
       type: 'start',
       version: 1,
@@ -91,6 +106,13 @@ export function createOfflineLegacyProviderRunner() {
       scope: CollectionScopeSchema.parse(input.scope),
       referenceTime: InstantSchema.parse(input.referenceTime),
     };
+    if (input.venue === 'cassiopeia' && typeof input.fixture?.fetch !== 'function')
+      throw new LegacyBrokerError('isolation-unavailable');
+    const cassiopeia =
+      input.venue === 'cassiopeia'
+        ? createCassiopeiaTransport(start.runId, input.fixture)
+        : undefined;
+    const now = input.venue === 'cassiopeia' ? (input.fixture.now ?? Date.now) : Date.now;
     if (
       venue === 'astra-kulturhaus' &&
       (start.scope.kind !== 'date-bounded' ||
@@ -103,7 +125,7 @@ export function createOfflineLegacyProviderRunner() {
       // Shift the Berlin calendar date, not the instant (a DST day need not be 24 hours).
       const day = new Date(`${berlinTimeAt(Date.parse(start.referenceTime)).date}T00:00:00Z`);
       day.setUTCDate(day.getUTCDate() - 1);
-      const api = new URL(source.entryUrls[0]!);
+      const api = new URL(registry.sources[0]!.entryUrls[0]!);
       api.search = new URLSearchParams({
         per_page: '25',
         starts_after: `${day.toISOString().slice(0, 10)} 00:00:00`,
@@ -111,32 +133,66 @@ export function createOfflineLegacyProviderRunner() {
       }).toString();
       datedEntry = api.href;
     }
-    const entryUrls = datedEntry ? [datedEntry, ...source.entryUrls.slice(1)] : source.entryUrls;
     const sameScope = (scope: CollectionScope) =>
       JSON.stringify(scope) === JSON.stringify(start.scope);
-    const prior = new Set<string>();
-    if (input.previous) {
-      const previous = SourceOutcomeSchema.parse(input.previous);
+    if (input.previous && (!single || input.previousSources))
+      throw new LegacyBrokerError('invalid-outcome');
+    const states = new Map(
+      registry.sources.map((source) => {
+        const routes = venue === 'cassiopeia' ? cassiopeiaRoutes(source.entryUrls[0]!) : undefined;
+        const budget: SourceBudget = {
+          sourceId: source.id,
+          remainingRequests: source.maxRequests,
+          allowedHosts: source.allowedHosts,
+          deadline: 0,
+        };
+        return [
+          source.id,
+          {
+            source,
+            routes,
+            budget,
+            entryUrls: datedEntry ? [datedEntry, ...source.entryUrls.slice(1)] : source.entryUrls,
+            previous: undefined as SourceOutcome | undefined,
+            prior: new Set<string>(),
+            receipts: new Set<string>(),
+            errors: new Set<string>(),
+            visited: new Set<string>(),
+            failed: false,
+          },
+        ];
+      }),
+    );
+    const supplied = input.previous
+      ? [[input.previous.sourceId, input.previous] as const]
+      : (input.previousSources ?? []);
+    const priors: SourceOutcome[] = [];
+    for (const [id, candidate] of supplied) {
+      const state = states.get(id as SourceOutcome['sourceId']);
+      const parsed = SourceOutcomeSchema.safeParse(candidate);
       if (
-        previous.sourceId !== source.id ||
-        previous.adapterVersion !== source.adapterVersion ||
-        previous.status !== 'success' ||
-        previous.runId === start.runId ||
-        !sameScope(previous.requestedScope)
+        !state ||
+        !parsed.success ||
+        parsed.data.sourceId !== id ||
+        parsed.data.adapterVersion !== state.source.adapterVersion ||
+        parsed.data.status !== 'success' ||
+        parsed.data.runId === start.runId ||
+        !sameScope(parsed.data.requestedScope)
       )
         throw new LegacyBrokerError('invalid-outcome');
-      start.previous = previous;
+      const previous = parsed.data;
+      state.previous = previous;
+      priors.push(previous);
       for (const row of previous.observations)
         for (const e of refs(row))
-          if (e.sourceId === source.id) prior.add(key(e.runId, e.url, e.captureHash));
+          if (e.sourceId === id) state.prior.add(key(e.runId, e.url, e.captureHash));
     }
-    const budget: SourceBudget = {
-      sourceId: source.id,
-      remainingRequests: source.maxRequests,
-      allowedHosts: source.allowedHosts,
-      deadline: Date.now() + source.maxDurationMs,
-    };
-    const wall = AbortSignal.timeout(source.maxDurationMs);
+    if (single) {
+      const source = registry.sources[0]!;
+      if (priors[0]) start.previous = priors[0];
+      states.get(source.id)!.budget.deadline = Date.now() + source.maxDurationMs;
+    } else if (priors.length) start.previousSources = priors;
+    const wall = AbortSignal.timeout(single ? registry.sources[0]!.maxDurationMs : 300_000);
     const deadline = signal ? AbortSignal.any([signal, wall]) : wall;
     const reason = () => (signal?.aborted ? 'cancelled' : 'wall-time-cap');
     try {
@@ -170,18 +226,16 @@ export function createOfflineLegacyProviderRunner() {
             clearTimeout(timer);
           }
         };
-        const receipts = new Set<string>(),
-          errors = new Set<string>(),
-          visited = new Set<string>();
-        let failed = false,
-          cursor = 1,
+        let cursor = 1,
           bytes = 0;
         try {
           let frame = await turn(start);
           while (frame && typeof frame === 'object' && 'type' in frame && frame.type === 'get') {
             const parsed = getFrame.safeParse(frame);
-            if (!parsed.success || parsed.data.id !== cursor || parsed.data.sourceId !== source.id)
-              throw channel.fail('protocol');
+            if (!parsed.success || parsed.data.id !== cursor) throw channel.fail('protocol');
+            const state = states.get(parsed.data.sourceId as SourceOutcome['sourceId']);
+            if (!state) throw channel.fail('protocol');
+            const { source, routes, budget, receipts, errors, visited } = state;
             if (cursor++ > LEGACY_GET_LIMIT) throw channel.fail('request-cap');
             channel.check();
             const { id, url, representation } = parsed.data;
@@ -193,10 +247,12 @@ export function createOfflineLegacyProviderRunner() {
               target.username ||
               target.password ||
               target.port ||
-              !source.allowedHosts.includes(target.hostname)
+              !source.allowedHosts.includes(target.hostname) ||
+              (routes && (representation !== undefined || !routes.allows(target)))
             )
               throw channel.fail('protocol');
             target.hash = '';
+            if (!budget.deadline) budget.deadline = now() + source.maxDurationMs;
             let reply: ReplyFrame;
             let interrupt: () => void;
             const cancelled = new Promise<never>((_, reject) => {
@@ -217,9 +273,14 @@ export function createOfflineLegacyProviderRunner() {
                 cancelled,
                 Promise.resolve().then(() => {
                   stop.signal.throwIfAborted();
-                  return transport.get(target.href, stop.signal, budget, representation);
+                  return input.venue === 'cassiopeia'
+                    ? cassiopeia!.get(target, stop.signal, budget, routes!)
+                    : input.transport.get(target.href, stop.signal, budget, representation);
                 }),
               ]);
+              const finalUrl = routes && URL.parse(final);
+              if (routes && (!finalUrl || !routes.allows(finalUrl, target)))
+                throw channel.fail('protocol');
               if (
                 body.byteLength > LEGACY_BODY_BYTES ||
                 (bytes += body.byteLength) > LEGACY_TOTAL_BODY_BYTES
@@ -228,6 +289,11 @@ export function createOfflineLegacyProviderRunner() {
               const hash = capture.sha256;
               receipts.add(key(start.runId, final, hash));
               visited.add(target.href);
+              if (routes && finalUrl) {
+                if (status === 200 && contentType?.includes('text/html'))
+                  routes.visit(finalUrl, body);
+                else state.failed = true;
+              }
               const headers =
                 safePaginationHeaders &&
                 Object.fromEntries(
@@ -254,7 +320,7 @@ export function createOfflineLegacyProviderRunner() {
             } catch (error) {
               channel.check();
               if (!(error instanceof SourceError)) throw channel.fail('host-transport');
-              failed = true;
+              state.failed = true;
               const hash = error.capture?.sha256;
               if (hash) errors.add(key(start.runId, target.href, hash));
               reply = {
@@ -273,69 +339,91 @@ export function createOfflineLegacyProviderRunner() {
             frame = await turn(reply);
           }
           const parsed = resultFrame.safeParse(frame);
-          if (!parsed.success) throw channel.fail('invalid-outcome');
-          const {
-            sources: [outcome],
-            peak,
-          } = parsed.data;
-          const requestCount = source.maxRequests - budget.remainingRequests;
-          const bound = (e: EvidenceRef, allowPrior = false, allowError = false) => {
-            const receipt = key(e.runId, e.url, e.captureHash);
-            return (
-              e.sourceId === source.id &&
-              (receipts.has(receipt) ||
-                (allowPrior && prior.has(receipt)) ||
-                (allowError && errors.has(receipt)))
-            );
-          };
-          if (
-            outcome.sourceId !== source.id ||
-            outcome.adapterVersion !== source.adapterVersion ||
-            outcome.runId !== start.runId ||
-            outcome.startedAt !== start.referenceTime ||
-            outcome.finishedAt !== start.referenceTime ||
-            !sameScope(outcome.requestedScope) ||
-            outcome.requestCount !== requestCount ||
-            (outcome.status === 'success' &&
-              (failed || entryUrls.some((url) => !visited.has(url)))) ||
-            !outcome.scopeEvidence.every((e) => bound(e)) ||
-            outcome.partitions.some(
-              (p) =>
-                !sameScope(p.scope) ||
-                p.visitedUrls.some((url) => !visited.has(url)) ||
-                [...p.terminationEvidence, ...p.emptyEvidence].some((e) => !bound(e)) ||
-                p.warnings.some((d) => d.evidence.some((e) => !bound(e, false, true))),
-            ) ||
-            outcome.diagnostics.some((d) => d.evidence.some((e) => !bound(e, false, true))) ||
-            outcome.observations.some(
-              (row) =>
-                !row.evidence.some((e) => bound(e)) || refs(row).some((e) => !bound(e, true)),
-            )
-          )
+          if (!parsed.success || parsed.data.sources.length !== states.size)
             throw channel.fail('invalid-outcome');
-          // Incomplete outcomes cannot promote. Check a claimed success against the
-          // validated host baseline without rewriting the guest's diagnostics.
-          if (outcome.status === 'success' && start.previous) {
-            for (const { blocking } of legacyBaselineFindings(outcome, start.previous))
-              if (blocking) throw channel.fail('invalid-outcome');
-            if (venue === 'astra-kulturhaus') {
-              // Astra's upcoming contract also protects identity and notice kinds on matching rows.
-              const current = new Map(
-                outcome.observations.map((o) => [o.identity.occurrenceKey, o]),
+          const { sources, peak } = parsed.data;
+          const byId = new Map(sources.map((outcome) => [outcome.sourceId, outcome]));
+          const outcomes: SourceOutcome[] = [];
+          let totalRequests = 0;
+          for (const [sourceId, state] of states) {
+            const {
+              source,
+              entryUrls,
+              routes,
+              budget,
+              prior,
+              receipts,
+              errors,
+              visited,
+              failed,
+              previous,
+            } = state;
+            const outcome = byId.get(sourceId);
+            if (!outcome) throw channel.fail('invalid-outcome');
+            const requestCount = source.maxRequests - budget.remainingRequests;
+            const bound = (e: EvidenceRef, allowPrior = false, allowError = false) => {
+              const receipt = key(e.runId, e.url, e.captureHash);
+              return (
+                e.sourceId === source.id &&
+                (receipts.has(receipt) ||
+                  (allowPrior && prior.has(receipt)) ||
+                  (allowError && errors.has(receipt)))
               );
-              for (const before of start.previous.observations) {
-                const after = current.get(before.identity.occurrenceKey);
-                if (
-                  after &&
-                  (before.id !== after.id ||
-                    before.identity.keyStrength !== after.identity.keyStrength ||
-                    before.facts.notices.some(
-                      (n) => !after.facts.notices.some((v) => v.kind === n.kind),
-                    ))
-                )
-                  throw channel.fail('invalid-outcome');
+            };
+            if (
+              outcome.adapterVersion !== source.adapterVersion ||
+              outcome.runId !== start.runId ||
+              outcome.startedAt !== start.referenceTime ||
+              outcome.finishedAt !== start.referenceTime ||
+              !sameScope(outcome.requestedScope) ||
+              outcome.requestCount !== requestCount ||
+              (outcome.status === 'success' &&
+                (failed ||
+                  entryUrls.some((url) => !visited.has(url)) ||
+                  routes?.complete(visited) === false)) ||
+              !outcome.scopeEvidence.every((e) => bound(e)) ||
+              outcome.partitions.some(
+                (p) =>
+                  !sameScope(p.scope) ||
+                  p.visitedUrls.some((url) => !visited.has(url)) ||
+                  [...p.terminationEvidence, ...p.emptyEvidence].some((e) => !bound(e)) ||
+                  p.warnings.some((d) => d.evidence.some((e) => !bound(e, false, true))),
+              ) ||
+              outcome.diagnostics.some((d) => d.evidence.some((e) => !bound(e, false, true))) ||
+              outcome.observations.some(
+                (row) =>
+                  !row.evidence.some((e) => bound(e)) || refs(row).some((e) => !bound(e, true)),
+              )
+            )
+              throw channel.fail('invalid-outcome');
+            // Incomplete outcomes cannot promote. Check a claimed success against the
+            // validated host baseline without rewriting the guest's diagnostics.
+            if (outcome.status === 'success' && previous) {
+              for (const { blocking } of legacyBaselineFindings(outcome, previous))
+                if (blocking) throw channel.fail('invalid-outcome');
+              if (venue === 'cassiopeia' && cassiopeiaNoticeLoss(previous, outcome))
+                throw channel.fail('invalid-outcome');
+              if (venue === 'astra-kulturhaus') {
+                // Astra's upcoming contract also protects identity and notice kinds on matching rows.
+                const current = new Map(
+                  outcome.observations.map((o) => [o.identity.occurrenceKey, o]),
+                );
+                for (const before of previous.observations) {
+                  const after = current.get(before.identity.occurrenceKey);
+                  if (
+                    after &&
+                    (before.id !== after.id ||
+                      before.identity.keyStrength !== after.identity.keyStrength ||
+                      before.facts.notices.some(
+                        (n) => !after.facts.notices.some((v) => v.kind === n.kind),
+                      ))
+                  )
+                    throw channel.fail('invalid-outcome');
+                }
               }
             }
+            outcomes.push(outcome);
+            totalRequests += requestCount;
           }
           let result;
           try {
@@ -345,7 +433,7 @@ export function createOfflineLegacyProviderRunner() {
               scope: start.scope,
               startedAt: start.referenceTime,
               finishedAt: start.referenceTime,
-              sources: [outcome],
+              sources: outcomes,
             });
           } catch {
             throw channel.fail('invalid-outcome');
@@ -366,7 +454,7 @@ export function createOfflineLegacyProviderRunner() {
             measurement: {
               peakBytes: peak,
               bodyBytes: bytes,
-              requestCount,
+              requestCount: totalRequests,
               attachedMs: Math.round(performance.now() - began),
             },
           };

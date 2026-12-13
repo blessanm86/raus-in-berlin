@@ -14,6 +14,7 @@ export type StartFrame = {
   scope: CollectionScope;
   referenceTime: string;
   previous?: SourceOutcome;
+  previousSources?: SourceOutcome[];
 };
 export type GetFrame = {
   type: 'get';
