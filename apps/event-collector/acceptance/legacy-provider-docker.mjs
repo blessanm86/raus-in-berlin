@@ -8,6 +8,7 @@ import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
 import { SourceTransport } from '../dist/sources/transport.js';
 import { astraAdapter } from '../dist/venues/astra-kulturhaus/adapter.js';
 import { HOME as ASTRA_HOME } from '../dist/venues/astra-kulturhaus/definition.js';
+import { badehausAdapter } from '../dist/venues/badehaus/adapter.js';
 import { biNuuAdapter } from '../dist/venues/bi-nuu/adapter.js';
 import { columbiaTheaterAdapter } from '../dist/venues/columbia-theater/adapter.js';
 import { columbiahalleAdapter } from '../dist/venues/columbiahalle/adapter.js';
@@ -53,6 +54,7 @@ console.log(
 
 const adapters = {
   'astra-kulturhaus': astraAdapter,
+  badehaus: badehausAdapter,
   'bi-nuu': biNuuAdapter,
   'columbia-theater': columbiaTheaterAdapter,
   columbiahalle: columbiahalleAdapter,
@@ -179,6 +181,30 @@ const fixtureTransport = (runId, graph, requests, { failure, now } = {}) =>
     now,
   });
 
+function checkSourceBudget(transport, requests, { sourceId, maxRequests }) {
+  let shared;
+  let deadline;
+  return {
+    async get(url, signal, budget, representation) {
+      assert(budget);
+      if (!shared) {
+        shared = budget;
+        deadline = budget.deadline;
+        assert(Number.isFinite(deadline));
+      }
+      assert.equal(budget, shared);
+      assert.equal(budget.deadline, deadline);
+      assert.equal(budget.sourceId, sourceId);
+      assert.equal(budget.remainingRequests, maxRequests - requests.length);
+      try {
+        return await transport.get(url, signal, budget, representation);
+      } finally {
+        assert.equal(budget.remainingRequests, maxRequests - requests.length);
+      }
+    },
+  };
+}
+
 async function parity(
   venue,
   label,
@@ -189,6 +215,7 @@ async function parity(
     previous,
     expectRequests,
     expectTrace,
+    expectBudget,
     disposition = 'accepted',
     rowDrops,
     bundle = bundles[venue],
@@ -199,13 +226,14 @@ async function parity(
   const runId = `run:${venue}-${label}`;
   const directRequests = [],
     brokerRequests = [];
+  const replay = (requests, now) => {
+    const transport = fixtureTransport(runId, graph, requests, { failure, now });
+    return expectBudget ? checkSourceBudget(transport, requests, expectBudget) : transport;
+  };
   const direct = await adapters[venue].collect(
     { runId, scope: requestedScope },
     {
-      transport: fixtureTransport(runId, graph, directRequests, {
-        failure,
-        now: () => Date.parse(timestamp),
-      }),
+      transport: replay(directRequests, () => Date.parse(timestamp)),
       clock: () => timestamp,
       referenceTime: timestamp,
       ...(previous && { previous, previousSources: new Map([[previous.sourceId, previous]]) }),
@@ -217,7 +245,7 @@ async function parity(
     runId,
     scope: requestedScope,
     referenceTime: timestamp,
-    transport: fixtureTransport(runId, graph, brokerRequests, { failure }),
+    transport: replay(brokerRequests),
     previous,
   });
   if (rowDrops !== undefined) {
@@ -302,7 +330,7 @@ async function parity(
   return result.sources[0];
 }
 
-await runBatchCases(parity, fixture);
+await runBatchCases(parity, fixture, saved);
 
 const astraVenue = 'astra-kulturhaus';
 const astraScope = { kind: 'date-bounded', from: '2026-11-09', to: null };

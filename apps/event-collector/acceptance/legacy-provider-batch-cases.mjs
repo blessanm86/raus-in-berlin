@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { HOME as BADEHAUS } from '../dist/venues/badehaus/definition.js';
 import { DE as BI_DE, EN as BI_EN } from '../dist/venues/bi-nuu/definition.js';
 import { HOME as THEATER } from '../dist/venues/columbia-theater/definition.js';
 import { HOME as LIDO, LOCATION, OFFSITE } from '../dist/venues/lido/definition.js';
@@ -17,7 +18,107 @@ const identities = (outcome) =>
 const bound = (e, url, body) =>
   e.url === url && e.captureHash === createHash('sha256').update(body).digest('hex');
 
-export async function runBatchCases(parity, fixture) {
+async function runBadehausCases(parity, fixture, saved) {
+  // Controlled listing and pagination envelopes around three saved detail projections.
+  const slugs = ['campa-record-release', 'anna-erhard', 'atr-party-3'];
+  const details = slugs.map((slug) => `${BADEHAUS}events/${slug}/`);
+  const listings = fixture('badehaus/listing-cards.json');
+  const rows = details.map((url) => listings.find((row) => row.url === url));
+  const names = ['events', 'concerts', 'parties', 'highlights'];
+  const roots = names.map((name) => `${BADEHAUS}${name}/`);
+  const nav = roots
+    .map((url, i) => `<a class="button_slide" href="${url}">${names[i]}</a>`)
+    .join('');
+  const card = ({ url, title, dateTimeLabel }) =>
+    `<div><div class="eventlistimg"></div><div class="nomargin"><p class="eventinfo">${dateTimeLabel.split(' | TICKETS')[0]}</p><h2><a href="${url}">${title}</a></h2></div></div>`;
+  const concert = `${roots[0]}categories/concert/`;
+  const party = `${roots[0]}categories/party/`;
+  const continuation = `${concert}?pno=2`;
+  const category = (i, pagination = '') => {
+    const { url, title, dateTimeLabel } = rows[i];
+    const [, date, time] = /(\d{2}\.\d{2}\.\d{4}) \| (\d{2}:\d{2})/.exec(dateTimeLabel);
+    return `<div class="em-category-single"><h3>Kommende Veranstaltungen</h3><ul><li><a href="${url}">${title}</a> - ${date} - ${time} - 23:59</li></ul>${pagination}</div>`;
+  };
+  const concertPager = (page, link) =>
+    `<div class="em-pagination"><span class="page-numbers current">${page}</span>${link}</div>`;
+  const graph = new Map([
+    ...roots.map((url, i) => [
+      url,
+      `<h1>${names[i]}</h1>${nav}<div class="em-list em-events-list">${
+        [rows, rows.slice(0, 2), rows.slice(2), []][i].map(card).join('') || 'Keine Veranstaltungen'
+      }</div>`,
+    ]),
+    ...details.map((url, i) => [url, saved(`badehaus/${slugs[i]}.html`)]),
+    [
+      concert,
+      category(0, concertPager(1, `<a class="next page-numbers" href="${continuation}">Next</a>`)),
+    ],
+    [party, category(2)],
+    [
+      continuation,
+      category(1, concertPager(2, `<a class="prev page-numbers" href="${concert}">Previous</a>`)),
+    ],
+  ]);
+  const urls = [...roots, ...details, concert, party, continuation];
+  const sourceId = 'source:badehaus-programme';
+  const run = (label, responses, options = {}, routes = urls) =>
+    parity('badehaus', label, responses, {
+      expectBudget: { sourceId, maxRequests: 160 },
+      expectRequests: routes.length,
+      expectTrace: routes.map((url) => [url, 'application/json,text/html,text/plain;q=0.9']),
+      referenceTime: '2026-10-30T01:09:12.136Z',
+      scope: { kind: 'date-bounded', from: '2026-10-30', to: null },
+      ...options,
+    });
+  const ids = ['4973', '5029', '5039'];
+  const prior = await run('category-continuation', graph, { ids });
+  assert.equal(prior.sourceId, sourceId);
+  assert.deepEqual(
+    prior.partitions.map((p) => [p.id, p.complete]),
+    [['source-programme', true]],
+  );
+  for (const url of [...roots, concert, party, continuation])
+    assert(
+      prior.observations.every((row) => row.evidence.some((e) => bound(e, url, graph.get(url)))),
+    );
+  const priorSnapshot = JSON.stringify(prior);
+  const repeat = await run('prior', graph, { ids, previous: prior });
+  assert.deepEqual(identities(repeat), identities(prior));
+
+  const failure = await run(
+    'late-category-503',
+    graph,
+    {
+      previous: prior,
+      failure: continuation,
+      disposition: 'quarantined',
+      ids,
+    },
+    [...urls, continuation, continuation],
+  );
+  assert.equal(failure.scopeComplete, false);
+
+  const body = 'Controlled missing required listing root';
+  const missing = await run(
+    'missing-root-404',
+    new Map(graph).set(roots[3], { body, status: 404 }),
+    {
+      previous: prior,
+      disposition: 'quarantined',
+      ids,
+    },
+  );
+  assert.equal(missing.scopeComplete, false);
+  assert(
+    missing.diagnostics.some(
+      (d) => d.code === 'transport-http-404' && d.evidence.some((e) => bound(e, roots[3], body)),
+    ),
+  );
+  assert.equal(JSON.stringify(prior), priorSnapshot);
+}
+
+export async function runBatchCases(parity, fixture, saved) {
+  await runBadehausCases(parity, fixture, saved);
   const theatreRows = fixture('columbia-theater/cases.json');
   const theatreGraph = (rows) =>
     new Map([
