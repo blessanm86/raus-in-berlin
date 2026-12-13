@@ -157,30 +157,30 @@ const largeGraph = new Map([
   ],
 ]);
 
-const fixtureTransport = (runId, graph, requests, { failure, now } = {}) =>
-  new SourceTransport({
-    runId,
-    allowedHosts: [...new Set([...graph.keys()].map((url) => new URL(url).host))],
-    fetch: async (url, options) => {
-      assert(graph.has(url), 'unexpected route in fixture replay');
-      requests.push([url, options.headers.accept]);
-      const reply = graph.get(url);
-      const { body, headers } =
-        typeof reply === 'string'
-          ? {
-              body: reply,
-              headers: { 'content-type': url === CALENDAR ? 'application/json' : 'text/html' },
-            }
-          : reply;
-      return new Response(url === failure ? 'Controlled 503' : body, {
-        status: url === failure ? 503 : (reply.status ?? 200),
-        headers: url === failure && typeof reply !== 'string' ? undefined : headers,
-      });
-    },
-    sleep: async () => {},
-    recordedCaptureTime: () => referenceTime,
-    now,
-  });
+const fixtureOptions = (runId, graph, requests, { failure, now } = {}) => ({
+  runId,
+  allowedHosts: [...new Set([...graph.keys()].map((url) => new URL(url).host))],
+  fetch: async (url, options) => {
+    assert(graph.has(url), 'unexpected route in fixture replay');
+    requests.push([url, options.headers.accept]);
+    const reply = graph.get(url);
+    const { body, headers } =
+      typeof reply === 'string'
+        ? {
+            body: reply,
+            headers: { 'content-type': url === CALENDAR ? 'application/json' : 'text/html' },
+          }
+        : reply;
+    return new Response(url === failure ? 'Controlled 503' : body, {
+      status: url === failure ? 503 : (reply.status ?? 200),
+      headers: url === failure && typeof reply !== 'string' ? undefined : headers,
+    });
+  },
+  sleep: async () => {},
+  recordedCaptureTime: () => referenceTime,
+  now,
+});
+const fixtureTransport = (...args) => new SourceTransport(fixtureOptions(...args));
 
 function checkSourceBudget(transport, requests, { sourceId, maxRequests }) {
   let shared;
@@ -331,7 +331,7 @@ async function parity(
   return result.sources[0];
 }
 
-await runCassiopeiaCases({ run, bundleAdapter, fixture, fixtureTransport, containers });
+await runCassiopeiaCases({ run, bundleAdapter, fixture, fixtureOptions, containers });
 await runBatchCases(parity, fixture, saved);
 
 const astraVenue = 'astra-kulturhaus';

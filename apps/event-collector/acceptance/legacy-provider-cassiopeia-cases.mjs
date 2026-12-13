@@ -8,7 +8,7 @@ export async function runCassiopeiaCases({
   run,
   bundleAdapter,
   fixture,
-  fixtureTransport,
+  fixtureOptions,
   containers,
 }) {
   const venue = 'cassiopeia';
@@ -48,13 +48,13 @@ export async function runCassiopeiaCases({
     const params = request(label);
     const directTrace = [],
       trace = [];
-    const fixtureHost = fixtureTransport(params.runId, input, trace, { failure });
-    const bySource = new Map();
     const direct = await cassiopeiaAdapter.collect(params, {
-      transport: fixtureTransport(params.runId, input, directTrace, {
-        failure,
-        now: () => Date.parse(referenceTime),
-      }),
+      transport: new SourceTransport(
+        fixtureOptions(params.runId, input, directTrace, {
+          failure,
+          now: () => Date.parse(referenceTime),
+        }),
+      ),
       previousSources,
       referenceTime,
       clock: () => referenceTime,
@@ -62,33 +62,7 @@ export async function runCassiopeiaCases({
     const { result, measurement } = await run({
       ...params,
       previousSources,
-      transport: {
-        async get(url, signal, budget, representation) {
-          const id = url === garden ? GARDEN : CLUB;
-          assert.equal(budget.sourceId, id);
-          const seen = bySource.get(id) ?? { budget, deadline: budget.deadline, attempts: 0 };
-          if (!bySource.has(id)) {
-            assert(
-              budget.deadline > Date.now() + 175_000 && budget.deadline <= Date.now() + 180_000,
-            );
-            if (id === GARDEN) {
-              assert.notEqual(budget, bySource.get(CLUB).budget);
-              assert(budget.deadline > bySource.get(CLUB).deadline);
-            }
-            bySource.set(id, seen);
-          }
-          assert.equal(budget, seen.budget);
-          assert.equal(budget.deadline, seen.deadline);
-          assert.equal(budget.remainingRequests, 160 - seen.attempts);
-          const before = trace.length;
-          try {
-            return await fixtureHost.get(url, signal, budget, representation);
-          } finally {
-            seen.attempts += trace.length - before;
-            assert.equal(budget.remainingRequests, 160 - seen.attempts);
-          }
-        },
-      },
+      fixture: fixtureOptions(params.runId, input, trace, { failure }),
     });
     const json = JSON.stringify(result);
     assert.equal(json, JSON.stringify(direct), `${label}: serialized provider result differs`);
@@ -197,7 +171,7 @@ export async function runCassiopeiaCases({
     await assert.rejects(
       run({
         ...params,
-        transport: fixtureTransport(params.runId, input, trace, { failure }),
+        fixture: fixtureOptions(params.runId, input, trace, { failure }),
         ...opts,
       }),
       { code },
@@ -303,9 +277,7 @@ export async function runCassiopeiaCases({
   const redirect = request('same-host-cross-source-redirect');
   const { result: denied } = await run({
     ...redirect,
-    transport: new SourceTransport({
-      runId: redirect.runId,
-      allowedHosts: [new URL(HOME).hostname],
+    fixture: {
       sleep: async () => {},
       fetch: async (url) => {
         redirectTrace.push(url);
@@ -314,7 +286,7 @@ export async function runCassiopeiaCases({
           ? new Response(null, { status: 302, headers: { location: club } })
           : new Response(graph.get(url), { headers: { 'content-type': 'text/html' } });
       },
-    }),
+    },
   });
   // Club fetches all linked detail pages before the garden's cross-source redirect is denied.
   assert.deepEqual(redirectTrace, urls);
@@ -325,6 +297,29 @@ export async function runCassiopeiaCases({
     physicalRequests: redirectTrace.length,
     removed: true,
   });
+
+  const timeout = request('per-source-deadline');
+  const timeoutTrace = [];
+  let now = Date.parse(referenceTime);
+  const { result: expired } = await run({
+    ...timeout,
+    fixture: {
+      ...fixtureOptions(timeout.runId, graph, timeoutTrace, { now: () => now }),
+      recordedCaptureTime: () => {
+        // Complete the Club root at the source deadline, inside the provider deadline.
+        if (timeoutTrace.length === 1) now += 180_000;
+        return referenceTime;
+      },
+    },
+  });
+  assert.deepEqual(
+    timeoutTrace.map(([url]) => url),
+    [club, garden],
+  );
+  assert(expired.sources[0].diagnostics.some((d) => d.code === 'transport-timeout'));
+  assert.equal(expired.sources[1].status, 'success');
+  assert.deepEqual(expired.acceptedPartitions, []);
+  report('per-source-deadline', { physicalRequests: timeoutTrace.length, removed: true });
 
   // 53 three-attempt 503s leave one Club attempt. Garden still has its full budget.
   const clubLimits = Array.from({ length: 54 }, () => [CLUB, club]);

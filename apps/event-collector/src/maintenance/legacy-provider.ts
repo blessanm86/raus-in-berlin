@@ -25,7 +25,12 @@ import { lidoRegistry } from '../venues/lido/definition.js';
 import { privatclubRegistry } from '../venues/privatclub/definition.js';
 import { schokoladenRegistry } from '../venues/schokoladen/definition.js';
 import { ISOLATION_LIMITS } from './isolation.js';
-import { cassiopeiaNoticeLoss, cassiopeiaRoutes } from './legacy-cassiopeia.js';
+import {
+  cassiopeiaNoticeLoss,
+  cassiopeiaRoutes,
+  createCassiopeiaTransport,
+  type CassiopeiaFixture,
+} from './legacy-cassiopeia.js';
 import { createOfflineLegacyProviderIsolation } from './legacy-provider-isolation.js';
 import {
   legacyChannel,
@@ -73,18 +78,24 @@ const refs = (row: SourceOutcome['observations'][number]) => [
 /** Offline qualification API. The caller supplies a built guest bundle and a fixture-only transport. */
 export function createOfflineLegacyProviderRunner() {
   const isolate = createOfflineLegacyProviderIsolation();
-  return async (input: {
-    venue: keyof typeof registries;
-    bundle: Uint8Array;
-    runId: string;
-    scope: CollectionScope;
-    referenceTime: string;
-    transport: Pick<SourceTransport, 'get'>;
-    previous?: SourceOutcome;
-    previousSources?: ReadonlyMap<string, SourceOutcome>;
-    signal?: AbortSignal;
-  }) => {
-    const { venue, transport, signal } = input;
+  return async (
+    input: {
+      bundle: Uint8Array;
+      runId: string;
+      scope: CollectionScope;
+      referenceTime: string;
+      previous?: SourceOutcome;
+      previousSources?: ReadonlyMap<string, SourceOutcome>;
+      signal?: AbortSignal;
+    } & (
+      | { venue: 'cassiopeia'; fixture: CassiopeiaFixture }
+      | {
+          venue: Exclude<keyof typeof registries, 'cassiopeia'>;
+          transport: Pick<SourceTransport, 'get'>;
+        }
+    ),
+  ) => {
+    const { venue, signal } = input;
     if (!Object.hasOwn(registries, venue)) throw new LegacyBrokerError('isolation-unavailable');
     const registry = registries[venue];
     const single = registry.sources.length === 1;
@@ -95,6 +106,13 @@ export function createOfflineLegacyProviderRunner() {
       scope: CollectionScopeSchema.parse(input.scope),
       referenceTime: InstantSchema.parse(input.referenceTime),
     };
+    if (input.venue === 'cassiopeia' && typeof input.fixture?.fetch !== 'function')
+      throw new LegacyBrokerError('isolation-unavailable');
+    const cassiopeia =
+      input.venue === 'cassiopeia'
+        ? createCassiopeiaTransport(start.runId, input.fixture)
+        : undefined;
+    const now = input.venue === 'cassiopeia' ? (input.fixture.now ?? Date.now) : Date.now;
     if (
       venue === 'astra-kulturhaus' &&
       (start.scope.kind !== 'date-bounded' ||
@@ -127,7 +145,6 @@ export function createOfflineLegacyProviderRunner() {
           remainingRequests: source.maxRequests,
           allowedHosts: source.allowedHosts,
           deadline: 0,
-          ...(routes && { allowsUrl: routes.allows }),
         };
         return [
           source.id,
@@ -235,7 +252,7 @@ export function createOfflineLegacyProviderRunner() {
             )
               throw channel.fail('protocol');
             target.hash = '';
-            if (!budget.deadline) budget.deadline = Date.now() + source.maxDurationMs;
+            if (!budget.deadline) budget.deadline = now() + source.maxDurationMs;
             let reply: ReplyFrame;
             let interrupt: () => void;
             const cancelled = new Promise<never>((_, reject) => {
@@ -256,7 +273,9 @@ export function createOfflineLegacyProviderRunner() {
                 cancelled,
                 Promise.resolve().then(() => {
                   stop.signal.throwIfAborted();
-                  return transport.get(target.href, stop.signal, budget, representation);
+                  return input.venue === 'cassiopeia'
+                    ? cassiopeia!.get(target, stop.signal, budget, routes!)
+                    : input.transport.get(target.href, stop.signal, budget, representation);
                 }),
               ]);
               const finalUrl = routes && URL.parse(final);
