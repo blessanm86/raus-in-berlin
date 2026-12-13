@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
@@ -18,6 +18,7 @@ import {
 } from './registry-delta.mjs';
 import { migrateRegistryV2 } from './registry-migration-v2.mjs';
 import { transitionCheckpointEncoding } from './encoding-transition.mjs';
+import { runIsolatedEncodingOperator } from './isolated-encoding-operator.mjs';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 import { immutableObjectCache } from './object-cache.mjs';
 import {
@@ -372,6 +373,7 @@ async function fixture(
     review,
     pins,
     authority,
+    cwd,
     parent,
     seed,
     migrate,
@@ -426,6 +428,182 @@ async function encodingFixture(t, { historical = false } = {}) {
     });
   return { ...f, base, authority, transition, apply };
 }
+
+async function isolatedEncodingFixture(t) {
+  const f = await encodingFixture(t);
+  git(f.cwd, 'update-ref', 'refs/remotes/origin/main', f.pins.operatorCommit);
+  const scratchParent = join(f.parent, 'scratch');
+  await mkdir(scratchParent, { mode: 0o700 });
+  const window = {
+    opensAt: '2026-11-26T11:00:00.000Z',
+    expiresAt: '2026-11-26T13:00:00.000Z',
+    exclusionSha256: sha256('synthetic writer exclusion evidence'),
+  };
+  let clock = Date.parse('2026-11-26T12:10:00.000Z');
+  const run = (input) =>
+    runIsolatedEncodingOperator({
+      cwd: f.cwd,
+      mode: 'plan',
+      operatorCommit: f.pins.operatorCommit,
+      referenceTime,
+      window,
+      authority: f.authority,
+      scratchParent,
+      store: f.store,
+      loadScheduledRegistry: async () => f.master.registry,
+      now: () => clock,
+      ...input,
+    });
+  const approve = ({ planSha256 }) => ({
+    planSha256,
+    approvedAt: '2026-11-26T12:15:00.000Z',
+  });
+  const oldPointer = await f.store.get(objectLatestKey, objectPointerReadLimit);
+  f.store.reads.length = 0;
+  return {
+    ...f,
+    clockAt: (time) => (clock = Date.parse(time)),
+    scratchParent,
+    window,
+    run,
+    approve,
+    oldPointer,
+    current: () => f.store.get(objectLatestKey, objectPointerReadLimit),
+  };
+}
+
+test('isolated encoding rejects stale, historical, mismatched and dirty checkout pins before storage', async (t) => {
+  const f = await isolatedEncodingFixture(t);
+  const head = f.pins.operatorCommit;
+  const older = git(f.cwd, 'rev-parse', 'HEAD^');
+  const denied = { evidence: { stage: 'checkout', cas: 'not-attempted' } };
+  await assert.rejects(f.run({ operatorCommit: older }), denied);
+  await assert.rejects(f.run({ operatorCommit: 'a'.repeat(40) }), denied);
+  git(f.cwd, 'checkout', '-q', '--detach', older);
+  await assert.rejects(f.run({ operatorCommit: older }), denied);
+  git(f.cwd, 'checkout', '-q', '--detach', head);
+  await writeFile(join(f.cwd, 'untracked.mjs'), '// dirty');
+  await assert.rejects(f.run(), denied);
+  assert.deepEqual(f.store.reads, []);
+  assert.deepEqual(f.store.writes, []);
+  assert.deepEqual(await readdir(f.scratchParent), []);
+});
+
+test('isolated encoding plans read-only and requires separate exact in-window approval', async (t) => {
+  const f = await isolatedEncodingFixture(t);
+  const closed = { evidence: { stage: 'window', cas: 'not-attempted' } };
+  await assert.rejects(f.run({ window: undefined }), closed);
+  f.clockAt(f.window.expiresAt);
+  await assert.rejects(f.run(), closed);
+  assert.deepEqual(f.store.reads, []);
+  f.clockAt('2026-11-26T12:10:00.000Z');
+  const plan = await f.run();
+  assert.equal(plan.stage, 'planned');
+  const approval = f.approve(plan);
+  const unapproved = { evidence: { stage: 'approval', cas: 'not-attempted' } };
+  await assert.rejects(f.run({ mode: 'apply' }), unapproved);
+  await assert.rejects(f.run({ mode: 'apply', approval }), unapproved, 'approval is in the future');
+  f.clockAt('2026-11-26T12:20:00.000Z');
+  const stale = /stopped at review \(CAS not-attempted\)/;
+  await assert.rejects(
+    f.run({ mode: 'apply', approval: { ...approval, planSha256: 'b'.repeat(64) } }),
+    stale,
+  );
+  await assert.rejects(
+    f.run({ mode: 'apply', approval, referenceTime: '2026-11-26T12:00:01.000Z' }),
+    stale,
+  );
+  await assert.rejects(
+    f.run({
+      mode: 'apply',
+      approval,
+      window: { ...f.window, expiresAt: '2026-11-26T13:01:00.000Z' },
+    }),
+    stale,
+  );
+  f.clockAt(f.window.expiresAt);
+  await assert.rejects(f.run({ mode: 'apply', approval }), closed);
+  assert.deepEqual(await f.current(), f.oldPointer);
+  assert.deepEqual(f.store.writes, []);
+  assert.deepEqual(await readdir(f.scratchParent), []);
+
+  f.clockAt('2026-11-26T12:20:00.000Z');
+  const applied = await f.run({ mode: 'apply', approval });
+  assert.equal(applied.stage, 'verified');
+  assert.equal(applied.cas, 'committed');
+  assert.equal(applied.planSha256, plan.planSha256);
+  const latest = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.match(latest.pointer.manifest.key, /\.json\.gz$/);
+  assert.deepEqual(latest.manifest.files, f.base.manifest.files);
+  assert.deepEqual(latest.manifest.retained[0].manifest, f.base.pointer.manifest);
+  assert.deepEqual(f.store.writes, [latest.pointer.manifest.key, objectLatestKey]);
+  assert.deepEqual(await readdir(f.scratchParent), []);
+  t.diagnostic(
+    `control: plan=${applied.planSha256}; CAS=${applied.cas}; ETag ${f.oldPointer.etag} -> ${latest.etag}`,
+  );
+});
+
+test('isolated encoding expiry after immutable upload leaves old checkpoint current', async (t) => {
+  const f = await isolatedEncodingFixture(t);
+  const plan = await f.run();
+  const approval = f.approve(plan);
+  f.clockAt('2026-11-26T12:20:00.000Z');
+  const target = plan.plan.result.descriptor;
+  const put = f.store.put.bind(f.store);
+  f.store.put = async (key, bytes, etag) => {
+    await put(key, bytes, etag);
+    if (key === target.key) f.clockAt(f.window.expiresAt);
+  };
+  await assert.rejects(f.run({ mode: 'apply', approval }), (error) => {
+    assert.equal(error.evidence.stage, 'write-window');
+    assert.equal(error.evidence.blockedWrite, 'pointer-cas');
+    assert.equal(error.evidence.cas, 'not-attempted');
+    assert.equal(error.evidence.planSha256, plan.planSha256);
+    return true;
+  });
+  assert.deepEqual(f.store.writes, [target.key]);
+  assert.equal(sha256(f.store.blobs.get(target.key).bytes), target.wireSha256);
+  const current = await f.current();
+  assert.deepEqual(current, f.oldPointer);
+  assert.deepEqual(await readdir(f.scratchParent), []);
+  t.diagnostic(
+    `expired at ${f.window.expiresAt} after immutable upload (wire SHA-256 ${target.wireSha256}); pointer writes=0; ETag ${current.etag}; pointer SHA-256 ${sha256(current.bytes)}`,
+  );
+});
+
+test('isolated encoding does not retry or rewind when pointer CAS response is lost', async (t) => {
+  const f = await isolatedEncodingFixture(t);
+  const plan = await f.run();
+  f.clockAt('2026-11-26T12:20:00.000Z');
+  const put = f.store.put.bind(f.store);
+  const attempted = [];
+  f.store.put = async (key, bytes, etag) => {
+    attempted.push(key);
+    await put(key, bytes, etag);
+    if (key === objectLatestKey) throw Error('sensitive synthetic storage response');
+  };
+  await assert.rejects(f.run({ mode: 'apply', approval: f.approve(plan) }), (error) => {
+    assert.equal(error.message, 'Isolated encoding operator stopped at pointer-cas (CAS unknown)');
+    assert.equal(error.cause, undefined);
+    assert.deepEqual(Object.keys(error.evidence).sort(), [
+      'cas',
+      'planSha256',
+      'stage',
+      'transfer',
+    ]);
+    return true;
+  });
+  const target = plan.plan.result.descriptor;
+  assert.deepEqual(attempted, [target.key, objectLatestKey]);
+  const current = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.notEqual(current.etag, f.oldPointer.etag);
+  assert.deepEqual(current.pointer.manifest, target);
+  assert.deepEqual(current.manifest.retained[0].manifest, f.base.pointer.manifest);
+  assert.deepEqual(await readdir(f.scratchParent), []);
+  t.diagnostic(
+    `lost CAS response: reported unknown; pointer attempts=1; cold read found ${target.sha256} at ETag ${current.etag}`,
+  );
+});
 
 function mockEncodingR2(blobs, { readOnly = false, priorFailures = 0, coldPageSize = 2 } = {}) {
   const requests = [];
