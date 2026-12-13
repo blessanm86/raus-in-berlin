@@ -13,6 +13,7 @@ import { gateLegacyProviders } from '../parsing/event-rows.js';
 import { legacyBaselineFindings } from '../sources/legacy-coverage.js';
 import { SourceError, type SourceBudget, type SourceTransport } from '../sources/transport.js';
 import { astraRegistry } from '../venues/astra-kulturhaus/definition.js';
+import { badehausRegistry } from '../venues/badehaus/definition.js';
 import { biNuuRegistry } from '../venues/bi-nuu/definition.js';
 import { columbiaTheaterRegistry } from '../venues/columbia-theater/definition.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
@@ -36,6 +37,7 @@ import {
 
 const registries = {
   'astra-kulturhaus': astraRegistry,
+  badehaus: badehausRegistry,
   'bi-nuu': biNuuRegistry,
   'columbia-theater': columbiaTheaterRegistry,
   columbiahalle: columbiahalleRegistry,

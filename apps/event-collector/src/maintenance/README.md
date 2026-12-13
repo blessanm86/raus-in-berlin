@@ -159,6 +159,8 @@ BLE-557 qualifies Comedy Café Berlin offline. The broker derives its exact firs
 
 BLE-559 qualifies Astra only for the scheduled scope: from the fixed reference time's Berlin calendar day onward, with no end date. The broker rejects other scopes before transport. It adds Astra's same-key row ID, key strength and notice-kind checks to the generic host baseline policy. The saved subset accepts nine performances with three listings and one required detail, and retains the listing candidates without promoting a partition after a required-detail 503. The harness checks honest guest quarantine and independent broker rejection on prior identity and notice changes. The subset does not size production or qualify archive use.
 
+BLE-560 qualifies Badehaus offline. The harness checks that all four listing roots, event details and category continuations draw from a single 160-attempt source budget with one deadline. Replay of three saved details in a controlled listing and category graph checks prior identity and the second concert page. A missing highlights root or a final category 503 leaves no accepted partitions. These fixtures do not establish full native body size or hosted timing margin after the earlier run stopped at 106 physical requests, and do not resolve issue #82.
+
 Other single-source venues still need their own saved graph and failure controls. The Kesselhaus archive contract allows 12,000 requests and two hours. Any archive run that needs over 128 GETs would hit this profile's bridge ceiling; archive sizing and qualification remain separate. Multi-source providers need a separate result and routing contract. This change widens no limits.
 
 ## Offline replay of installed providers
