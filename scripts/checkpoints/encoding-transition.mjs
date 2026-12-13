@@ -68,10 +68,10 @@ export async function transitionCheckpointEncoding({
       !Number.isFinite(Date.parse(referenceTime)) ||
       new Date(referenceTime).toISOString() !== referenceTime ||
       !hash(writerWindowSha256) ||
-      !hash(authority?.manifestSha256) ||
-      !hash(authority?.etagSha256) ||
-      !hash(authority?.masterSha256) ||
-      !hash(authority?.registrySha256) ||
+      ((writing || authority !== undefined) &&
+        !['manifestSha256', 'etagSha256', 'masterSha256', 'registrySha256'].every((key) =>
+          hash(authority?.[key]),
+        )) ||
       (writing && (writerWindowConfirmed !== true || !hash(reviewedPlanSha256)))
     )
       throw Error('Exact transition pins and explicit apply approval are required');
@@ -80,20 +80,26 @@ export async function transitionCheckpointEncoding({
     const reader = { get: (...args) => store.get(...args) };
     stage = 'authority';
     const base = await readLatestObjects(reader, { budget: preparation });
+    const manifest = base?.pointer.manifest;
+    const masterSha256 = base?.manifest.files.find(({ path }) => path === masterPath)?.sha256;
+    if (!manifest?.key.endsWith('.json') || !/^"[^"\r\n]+"$/.test(base.etag) || !masterSha256)
+      throw Error('Plain checkpoint authority with a quoted ETag and master is required');
+    const etagSha256 = sha256(base.etag);
     if (
-      base?.pointer.manifest.sha256 !== authority.manifestSha256 ||
-      !base.pointer.manifest.key.endsWith('.json') ||
-      sha256(base.etag) !== authority.etagSha256 ||
-      base.manifest.files.find(({ path }) => path === masterPath)?.sha256 !== authority.masterSha256
+      authority &&
+      (manifest.sha256 !== authority.manifestSha256 ||
+        etagSha256 !== authority.etagSha256 ||
+        masterSha256 !== authority.masterSha256)
     )
       throw Error('Pinned plain checkpoint authority differs');
 
     stage = 'master';
     const registry = await loadScheduledRegistry();
-    if (digest(registry) !== authority.registrySha256)
+    const registrySha256 = digest(registry);
+    if (authority && registrySha256 !== authority.registrySha256)
       throw Error('Pinned scheduled registry differs');
     const validate = async (bytes) => {
-      if (sha256(bytes) !== authority.masterSha256) throw Error('Pinned master bytes differ');
+      if (sha256(bytes) !== masterSha256) throw Error('Pinned master bytes differ');
       return validateMaster(bytes, { registry });
     };
     await mkdir(root, { mode: 0o700 });
@@ -116,10 +122,10 @@ export async function transitionCheckpointEncoding({
       referenceTime,
       writerWindowSha256,
       authority: {
-        descriptor: base.pointer.manifest,
-        etagSha256: authority.etagSha256,
-        masterSha256: authority.masterSha256,
-        registrySha256: authority.registrySha256,
+        descriptor: manifest,
+        etagSha256,
+        masterSha256,
+        registrySha256,
       },
     };
     const context = {
@@ -165,7 +171,7 @@ export async function transitionCheckpointEncoding({
     const additionalStoreBytes = proposed.size + objectPointerReadLimit;
     stage = 'quota';
     const quota = async () => {
-      const used = await store.usedBytes();
+      const used = await store.usedBytesWithRescanHeadroom();
       if (!Number.isSafeInteger(used) || used < 0) throw Error('Invalid storage quota measurement');
       storeUsedBytes = used;
       if (used + additionalStoreBytes > limits.store)
@@ -200,6 +206,12 @@ export async function transitionCheckpointEncoding({
     planSha256 = digest(plan);
     if (!writing) {
       await quota();
+      // Recheck mutable authority under the existing pointer reservation. A
+      // changed pointer must not trigger a download of another manifest.
+      stage = 'authority-recheck';
+      const current = await preparation.get(reader, objectLatestKey, objectPointerReadLimit);
+      if (current?.etag !== base.etag || !same(JSON.parse(current.bytes), base.pointer))
+        throw Error('Authority changed during encoding transition plan');
       stage = 'planned';
       return { plan, ...evidence() };
     }

@@ -107,9 +107,20 @@ receipts. GitHub concurrency does not cover old code pins or local operators.
 The caller must independently enforce the pause and exact clean revision; a
 window attestation in the library does not pause any writer.
 
-The plan pins the plain manifest and ETag digest, exact master and scheduled
-registry digests, operator revision, reference time, window digest, proposed
-wire descriptor and transfer reservations. Recompute it inside the same window.
+Plan with a bucket-scoped Object Read only credential and the frozen R2
+reader. It returns a full-bucket byte tally, including receipts and orphans,
+without returning inventory rows or exposing PUT or DELETE. The adapter's
+`readOnly` option does not reduce the credential's permissions.
+
+The plan derives the plain manifest SHA and exact quoted ETag digest from one
+authenticated pointer and manifest read. It validates the restored master
+against its file hash and the scheduled registry, then rechecks the pointer
+without downloading another manifest. The plan also binds the operator revision,
+reference time, window digest, proposed wire descriptor and transfer reservations.
+Review only a successful `planned` result. Apply requires the four authority
+pins (including the manifest SHA from the descriptor), the reviewed plan digest
+and explicit window confirmation. It recomputes the plan inside the same window.
+
 The separate limits are 32 MiB for preparing and committing (including a fresh
 pointer check and a possible immutable conflict GET), 32 MiB for cold master
 and required report verification, and 96 MiB for cold mixed-root GC planning.
@@ -120,6 +131,16 @@ recovery index. Confirm margin with fresh measurements, including any diagnostic
 baseline reports, and check selected recovery and the next collector run under
 their own budgets. December 12 sizes or synthetic compression ratios do not
 authorize rollout or a preceding recollect.
+
+Plan and apply each measure quota with a complete LIST scan. Before any PUT,
+apply checks that the same adapter has room for a cold GC inventory scan under
+the shared hard cap of 100 LIST attempts, including previous failed attempts.
+It budgets the actual quota scan's page attempts plus one page for a possible new
+manifest row. The read-only plan runs the same headroom check on its measurement.
+`MaxKeys` is an upper bound, so short pages count and a later scan may still need
+more pages than estimated. Malformed pagination or budget exhaustion fails closed.
+If the cold scan exhausts the cap after CAS, treat it as a committed transition
+with failed verification and keep writers paused.
 
 Apply can create only the reviewed immutable manifest and conditionally replace
 `latest`. Keep the writer window closed until cold verification and GC planning

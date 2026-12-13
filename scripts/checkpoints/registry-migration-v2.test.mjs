@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { Readable } from 'node:stream';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { MasterSchema, stableJson } from '../../apps/event-collector/dist/storage/master.js';
@@ -28,6 +29,7 @@ import {
   saveObjectCheckpoint,
   TransferBudget,
 } from './objects.mjs';
+import { privateR2Store } from './r2.mjs';
 import { limits, readLatest, sha256 } from './store.mjs';
 
 const ticket = 'BLE-123';
@@ -196,11 +198,14 @@ function memoryStore() {
     async put(key, bytes, etag) {
       await this.beforePut?.(key);
       assert.equal(blobs.get(key)?.etag ?? null, etag, 'CAS conflict');
-      blobs.set(key, { bytes: Buffer.from(bytes), etag: String(++version) });
+      blobs.set(key, { bytes: Buffer.from(bytes), etag: `"${++version}"` });
       writes.push(key);
     },
     async usedBytes() {
       return [...blobs.values()].reduce((sum, blob) => sum + blob.bytes.length, 0);
+    },
+    async usedBytesWithRescanHeadroom() {
+      return this.usedBytes();
     },
     async inventory() {
       return [...blobs].map(([key, { bytes }]) => ({
@@ -422,6 +427,152 @@ async function encodingFixture(t, { historical = false } = {}) {
   return { ...f, base, authority, transition, apply };
 }
 
+function mockEncodingR2(blobs, { readOnly = false, priorFailures = 0, coldPageSize = 2 } = {}) {
+  const requests = [];
+  let committed = false;
+  const serviceError = (httpStatusCode) =>
+    Object.assign(Error(), { $metadata: { httpStatusCode } });
+  const store = privateR2Store({
+    bucket: 'synthetic',
+    readOnly,
+    client: {
+      async send({ constructor: { name }, input }) {
+        requests.push([name, input.Key]);
+        const blob = blobs.get(input.Key);
+        switch (name) {
+          case 'GetObjectCommand':
+            if (!blob) throw serviceError(404);
+            return {
+              ETag: blob.etag,
+              ContentLength: blob.bytes.length,
+              Body: Readable.from([blob.bytes]),
+            };
+          case 'ListObjectsV2Command': {
+            if (priorFailures > 0) {
+              priorFailures--;
+              throw serviceError(503);
+            }
+            const start = Number(input.ContinuationToken ?? 0);
+            const end = start + (committed ? coldPageSize : 2);
+            const IsTruncated = end < blobs.size;
+            return {
+              IsTruncated,
+              ...(IsTruncated && { NextContinuationToken: String(end) }),
+              Contents: [...blobs.keys()]
+                .sort()
+                .slice(start, end)
+                .map((key) => ({
+                  Key: key,
+                  Size: blobs.get(key).bytes.length,
+                  LastModified: new Date(seedTime),
+                })),
+            };
+          }
+          case 'PutObjectCommand': {
+            if (blob ? input.IfMatch !== blob.etag : input.IfNoneMatch !== '*')
+              throw serviceError(412);
+            blobs.set(input.Key, { bytes: input.Body, etag: `"${sha256(input.Body)}"` });
+            if (input.Key === objectLatestKey) committed = true;
+            return {};
+          }
+          default:
+            assert.fail(name);
+        }
+      },
+    },
+  });
+  return { store, requests };
+}
+
+test('read-only R2 plan captures exact authority with one manifest GET and rechecks latest', async (t) => {
+  const f = await encodingFixture(t);
+  const blobs = f.store.blobs;
+  blobs.set('unrelated/receipt', { bytes: Buffer.alloc(137) });
+  const { store, requests } = mockEncodingR2(blobs, { readOnly: true });
+  const result = await f.transition('readonly-plan', { authority: undefined, store });
+  assert.equal(result.stage, 'planned');
+  const { manifestSha256, ...pins } = f.authority;
+  assert.deepEqual(result.plan.authority, { descriptor: f.base.pointer.manifest, ...pins });
+  assert.equal(result.plan.authority.descriptor.sha256, manifestSha256);
+  assert.equal(result.storeUsedBytes, await f.store.usedBytes());
+  const masterKey = f.base.manifest.files.find(({ path }) => path === masterPath).object.key;
+  assert.deepEqual(
+    requests.filter(([name]) => name === 'GetObjectCommand').map(([, key]) => key),
+    [objectLatestKey, f.base.pointer.manifest.key, masterKey, objectLatestKey],
+  );
+  assert.equal(store.usage().operations.put + store.usage().operations.delete, 0);
+
+  const { store: next, requests: driftRequests } = mockEncodingR2(blobs, { readOnly: true });
+  await assert.rejects(
+    f.transition('drifted-plan', {
+      authority: undefined,
+      store: {
+        get: next.get,
+        async usedBytesWithRescanHeadroom() {
+          const used = await next.usedBytesWithRescanHeadroom();
+          blobs.get(objectLatestKey).etag = '"changed-revision"';
+          return used;
+        },
+      },
+    }),
+    /at authority-recheck \(CAS not-attempted\)/,
+  );
+  assert.equal(driftRequests.filter(([, key]) => key === f.base.pointer.manifest.key).length, 1);
+});
+
+test('R2 transition shares its hard LIST cap across quota and cold GC', async (t) => {
+  for (const [scenario, rows, priorFailures, coldPageSize, attempts, stage, cas] of [
+    ['exactly 100 attempts', 98, 1, 2, 100, 'verified', 'committed'],
+    ['reserve for one new row', 100, 0, 2, 50, 'save', 'not-attempted'],
+    ['count prior failed attempts', 98, 2, 2, 51, 'save', 'not-attempted'],
+    ['later scan needs more pages', 98, 1, 1, 100, 'cold-gc-plan', 'committed'],
+  ])
+    await t.test(scenario, async (t) => {
+      const f = await encodingFixture(t);
+      const blobs = f.store.blobs;
+      while (blobs.size < 98) blobs.set(`other/${blobs.size}`, { bytes: Buffer.alloc(1) });
+      const reader = mockEncodingR2(blobs, { readOnly: true }).store;
+      const plan = await f.transition('plan', { authority: undefined, store: reader });
+      while (blobs.size < rows) blobs.set(`other/${blobs.size}`, { bytes: Buffer.alloc(1) });
+      const { store, requests } = mockEncodingR2(blobs, { priorFailures, coldPageSize });
+      for (let i = 0; i < priorFailures; i++)
+        await assert.rejects(store.usedBytes(), /Private R2 inventory failed/);
+
+      const { authority } = plan.plan;
+      const options = {
+        store,
+        authority: { ...authority, manifestSha256: authority.descriptor.sha256 },
+      };
+      const target = plan.plan.result.descriptor.key;
+      const committed = cas === 'committed';
+      if (stage === 'verified') {
+        const result = await f.apply(plan, options);
+        assert.equal(result.stage, stage);
+        assert.equal(result.cas, cas);
+      } else {
+        await assert.rejects(f.apply(plan, options), (error) => {
+          assert.equal(error.evidence.stage, stage);
+          assert.equal(error.evidence.cas, cas);
+          assert.deepEqual(error.evidence.proposed, plan.plan.result.descriptor);
+          assert.match(
+            error.cause.message,
+            committed ? /r2-list-budget-exceeded/ : /Insufficient R2 LIST headroom/,
+          );
+          return true;
+        });
+      }
+      assert.deepEqual(
+        requests.filter(([name]) => name === 'PutObjectCommand').map(([, key]) => key),
+        committed ? [target, objectLatestKey] : [],
+      );
+      assert.equal(requests.filter(([name]) => name === 'ListObjectsV2Command').length, attempts);
+      assert.equal(
+        JSON.parse(blobs.get(objectLatestKey).bytes).manifest.key,
+        committed ? target : f.base.pointer.manifest.key,
+      );
+    });
+});
+
 test('encoding-only transition replays the exact plan, verifies an orphan conflict and cold-restores mixed roots', async (t) => {
   const f = await encodingFixture(t, { historical: true });
   await f.store.put(legacyObjectLatestKey, Buffer.from('{}'), null);
@@ -493,6 +644,7 @@ test('encoding-only transition replays the exact plan, verifies an orphan confli
 test('encoding-only apply stops for missing approval, authority drift, a stale review or quota drift', async (t) => {
   const f = await encodingFixture(t);
   const plan = await f.transition('plan');
+  await assert.rejects(f.apply(plan, { authority: undefined }), /at context \(CAS not-attempted\)/);
   await assert.rejects(
     f.apply(plan, { writerWindowConfirmed: false }),
     /at context \(CAS not-attempted\)/,
