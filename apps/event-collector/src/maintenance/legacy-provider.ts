@@ -27,7 +27,11 @@ import { privatclubRegistry } from '../venues/privatclub/definition.js';
 import { schokoladenRegistry } from '../venues/schokoladen/definition.js';
 import { ISOLATION_LIMITS } from './isolation.js';
 import { cassiopeiaNoticeLoss, cassiopeiaRoutes } from './legacy-cassiopeia.js';
-import { pfefferbergConflict, pfefferbergRoutes } from './legacy-pfefferberg.js';
+import {
+  pfefferbergConflict,
+  pfefferbergNoticeLoss,
+  pfefferbergRoutes,
+} from './legacy-pfefferberg.js';
 import { createOfflineLegacyProviderIsolation } from './legacy-provider-isolation.js';
 import {
   legacyChannel,
@@ -428,6 +432,8 @@ export function createOfflineLegacyProviderRunner() {
               for (const { blocking } of legacyBaselineFindings(outcome, previous))
                 if (blocking) throw channel.fail('invalid-outcome');
               if (venue === 'cassiopeia' && cassiopeiaNoticeLoss(previous, outcome))
+                throw channel.fail('invalid-outcome');
+              if (venue === 'pfefferberg-theater' && pfefferbergNoticeLoss(previous, outcome))
                 throw channel.fail('invalid-outcome');
               if (venue === 'astra-kulturhaus') {
                 // Astra's upcoming contract also protects identity and notice kinds on matching rows.

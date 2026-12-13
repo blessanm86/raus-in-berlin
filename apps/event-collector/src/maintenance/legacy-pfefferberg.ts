@@ -166,3 +166,17 @@ export function pfefferbergConflict(
   }
   return evidence.length ? conflict(evidence) : null;
 }
+
+/** Pfefferberg treats notice kinds as required on the same native performance. */
+export function pfefferbergNoticeLoss(before: SourceOutcome, after: SourceOutcome) {
+  const prior = new Map(
+    before.observations.map((row) => [row.identity.nativePerformanceId, row.facts.notices]),
+  );
+  return after.observations.some(({ identity, facts }) => {
+    const id = identity.nativePerformanceId;
+    return (
+      id !== null &&
+      prior.get(id)?.some((notice) => !facts.notices.some((n) => n.kind === notice.kind))
+    );
+  });
+}

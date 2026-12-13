@@ -90,7 +90,7 @@ export async function runPfefferbergCases({
       failure,
       previousSources,
       requestedScope = scope,
-      conflict = false,
+      quarantined = !!failure,
     } = {},
   ) {
     const params = { ...request(label), scope: requestedScope };
@@ -128,12 +128,10 @@ export async function runPfefferbergCases({
       result.sources.map((s) => s.sourceId),
       sources,
     );
-    assert.equal(result.disposition, failure || conflict ? 'quarantined' : 'accepted');
+    assert.equal(result.disposition, quarantined ? 'quarantined' : 'accepted');
     assert.deepEqual(
       result.acceptedPartitions,
-      failure || conflict
-        ? []
-        : sources.map((sourceId) => ({ sourceId, partitionId: 'source-programme' })),
+      quarantined ? [] : sources.map((sourceId) => ({ sourceId, partitionId: 'source-programme' })),
     );
     report(label, {
       disposition: result.disposition,
@@ -172,6 +170,45 @@ export async function runPfefferbergCases({
       assert.deepEqual([...new Set(row.evidence.map((e) => e.url))], [roots[i], row.eventUrl]);
     }
   }
+
+  // Apply the same explicit notice to both saved responsive copies of one selected occurrence.
+  const cancelledUrl = rows[0][0].url;
+  const cancelled = new Map(graph).set(
+    cancelledUrl,
+    graph.get(cancelledUrl).replaceAll('<h4', '<h3>+++ Abgesagt +++</h3><h4'),
+  );
+  const cancellationBaseline = await parity('cancellation-baseline', { input: cancelled });
+  const cancellationPrior = new Map(cancellationBaseline.sources.map((s) => [s.sourceId, s]));
+  const cancellationRetained = await parity('cancellation-retained', {
+    input: cancelled,
+    previousSources: cancellationPrior,
+  });
+  const cancelledRow = cancellationRetained.sources[0].observations[0];
+  assert.equal(cancelledRow.identity.nativePerformanceId, 'eventdate:27910');
+  assert.deepEqual(
+    cancelledRow.facts.notices.map((n) => n.kind),
+    ['cancellation'],
+  );
+  const cancellationLost = await parity('cancellation-lost', {
+    previousSources: cancellationPrior,
+    quarantined: true,
+  });
+  const afterLoss = cancellationLost.sources[0];
+  assert.equal(afterLoss.status, 'partial');
+  const samePerformance = afterLoss.observations.find(
+    (row) => row.identity.nativePerformanceId === 'eventdate:27910',
+  );
+  assert.equal(samePerformance.id, cancelledRow.id);
+  assert.deepEqual(samePerformance.facts.notices, []);
+  const loss = afterLoss.diagnostics.find(
+    (d) => d.code === 'normalized-critical-field-loss-review',
+  );
+  assert.deepEqual(loss.evidence, samePerformance.evidence);
+  assert.deepEqual(
+    cancellationLost.sources.slice(1).map((s) => s.status),
+    ['success', 'success'],
+  );
+
   const late = await parity('late-detail-503', {
     previousSources: prior,
     failure: special.url,
@@ -206,7 +243,7 @@ export async function runPfefferbergCases({
     const result = await parity(label, {
       input: conflictGraph,
       expected: conflictUrls,
-      conflict: true,
+      quarantined: true,
       ...options,
     });
     const reason = result.reasons.at(-1);
@@ -264,6 +301,19 @@ export async function runPfefferbergCases({
     );
     report(label, { code, physicalRequests: trace.length, removed: true });
   }
+  await reject('guest-skips-cancellation-baseline', 'invalid-outcome', {
+    previousSources: cancellationPrior,
+    bundle: bundleAdapter(
+      venue,
+      `({ ...adapter, async collect(request, services) {
+      const result = await adapter.collect(request, { ...services, previousSources: undefined });
+      const row = result.sources[0].observations.find((o) => o.identity.nativePerformanceId === 'eventdate:27910');
+      // A changed occurrence key must not hide a loss on the same native performance.
+      row.identity.occurrenceKey += ':changed';
+      return result;
+    } })`,
+    ),
+  });
   await reject('guest-hides-conflict', 'invalid-outcome', {
     input: conflictGraph,
     expected: conflictUrls,
