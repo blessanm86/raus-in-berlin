@@ -21,9 +21,11 @@ export async function runLegacyProviderWorker(adapter: ProviderAdapter<ProviderR
     {
       clock: () => start.referenceTime,
       referenceTime: start.referenceTime,
-      ...(start.previous && {
-        previous: start.previous,
-        previousSources: new Map([[start.previous.sourceId, start.previous]]),
+      ...(start.previous && { previous: start.previous }),
+      ...((start.previous || start.previousSources) && {
+        previousSources: new Map(
+          (start.previousSources ?? [start.previous!]).map((source) => [source.sourceId, source]),
+        ),
       }),
       transport: {
         async get(url, signal, budget, representation) {

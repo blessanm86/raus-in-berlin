@@ -27,6 +27,7 @@ import { privatclubAdapter } from '../dist/venues/privatclub/adapter.js';
 import { schokoladenAdapter } from '../dist/venues/schokoladen/adapter.js';
 import { CALENDAR, HOME } from '../dist/venues/schokoladen/definition.js';
 import { runBatchCases } from './legacy-provider-batch-cases.mjs';
+import { runCassiopeiaCases } from './legacy-provider-cassiopeia-cases.mjs';
 
 // Both sides use real SourceTransport and saved fixture fetch. Only the explicitly
 // faulted controls alter what an adapter emits.
@@ -330,6 +331,7 @@ async function parity(
   return result.sources[0];
 }
 
+await runCassiopeiaCases({ run, bundleAdapter, fixture, fixtureTransport, containers });
 await runBatchCases(parity, fixture, saved);
 
 const astraVenue = 'astra-kulturhaus';

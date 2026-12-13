@@ -36,6 +36,7 @@ export interface SourceBudget {
   deadline: number;
   allowedHosts?: readonly string[];
   sourceId?: string;
+  allowsUrl?: (url: URL, requested: URL) => boolean;
 }
 /** A caller-owned tally stays empty until the native transport receives HTTP headers. */
 export interface RedirectCounts {
@@ -239,6 +240,8 @@ export class SourceTransport {
             check();
             if (budget?.allowedHosts && (!budget.allowedHosts.includes(url.hostname) || url.port))
               throw new SourceError('policy', 'Redirect outside source hosts');
+            if (budget?.allowsUrl?.(url, original) === false)
+              throw new SourceError('policy', 'Request outside source routes');
             try {
               release = await this.acquire(url.host, signal);
             } catch (error) {

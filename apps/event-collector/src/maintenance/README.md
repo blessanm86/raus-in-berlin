@@ -161,7 +161,11 @@ BLE-559 qualifies Astra only for the scheduled scope: from the fixed reference t
 
 BLE-560 qualifies Badehaus offline. The harness checks that all four listing roots, event details and category continuations draw from a single 160-attempt source budget with one deadline. Replay of three saved details in a controlled listing and category graph checks prior identity and the second concert page. A missing highlights root or a final category 503 leaves no accepted partitions. These fixtures do not establish full native body size or hosted timing margin after the earlier run stopped at 106 physical requests, and do not resolve issue #82.
 
-Other single-source venues still need their own saved graph and failure controls. The Kesselhaus archive contract allows 12,000 requests and two hours. Any archive run that needs over 128 GETs would hit this profile's bridge ceiling; archive sizing and qualification remain separate. Multi-source providers need a separate result and routing contract. This change widens no limits.
+BLE-561 qualifies Cassiopeia offline. One guest runs Club and Sommergarten. Each calendar starts from its registered root, learns its own routes from visible listing links, and spends its own 160 physical attempts and 180-second fetch deadline. The host checks each redirect hop against that calendar's routes. It binds prior outcomes and receipts by source, validates the exact registered outcome set, checks normalized count and notice regressions, and gates both calendars together. The calendars share the same bridge ceilings and a five-minute provider deadline.
+
+The saved Club projections and an explicit-empty Sommergarten fixture produce four and zero rows respectively, from seven physical GETs and 28,629 relayed body bytes. A late Sommergarten 503 takes three Garden attempts after Club's six and promotes neither partition. The harness also checks a controlled Club pagination split and canonical-host detail redirect, same-host cross-calendar denial, forged outcomes and receipts, and aggregate request and byte limits. These fixtures do not qualify full native inventories or production capacity.
+
+Other venues still need their own saved graph and failure controls. The Kesselhaus archive contract allows 12,000 requests and two hours. Any archive run that needs over 128 GETs would hit this profile's bridge ceiling; archive sizing and qualification remain separate. This change widens no limits.
 
 ## Offline replay of installed providers
 
