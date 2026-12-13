@@ -18,6 +18,8 @@ const pointers = new Set([
 ]);
 const revisionField = '_r2Revision';
 const status = (error) => error?.$metadata?.httpStatusCode;
+const maxListAttempts = 100;
+const maxListKeys = 1000;
 
 export function r2Client(env = process.env) {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = r2Credentials(env);
@@ -56,16 +58,17 @@ function r2Credentials(env = process.env) {
 export function privateR2Store({
   client = r2Client(),
   bucket = r2Credentials().R2_BUCKET,
-  limits = { put: 256, list: 100, delete: 1024 },
+  limits = { put: 256, delete: 1024 },
   readOnly = false,
 } = {}) {
+  const listLimit = Math.min(maxListAttempts, limits.list ?? maxListAttempts);
   const operations = { get: 0, head: 0, put: 0, list: 0, delete: 0 };
   let readBytes = 0,
     writtenBytes = 0,
     budgetExceeded;
   async function send(kind, Command, input) {
     if (budgetExceeded && ['put', 'list', 'delete'].includes(kind)) throw Error(budgetExceeded);
-    if (operations[kind] >= (limits[kind] ?? Infinity)) {
+    if (operations[kind] >= (kind === 'list' ? listLimit : (limits[kind] ?? Infinity))) {
       budgetExceeded ??= `r2-${kind}-budget-exceeded`;
       throw Error(budgetExceeded);
     }
@@ -77,37 +80,65 @@ export function privateR2Store({
   async function inventory() {
     const files = [];
     const cursors = new Set();
+    const keys = new Set();
     let cursor;
     try {
       do {
         const response = await send('list', ListObjectsV2Command, {
           ContinuationToken: cursor,
-          MaxKeys: 1000,
+          MaxKeys: maxListKeys,
         });
-        for (const object of response.Contents ?? []) {
+        const { IsTruncated, NextContinuationToken, Contents = [], KeyCount } = response;
+        if (
+          typeof IsTruncated !== 'boolean' ||
+          !Array.isArray(Contents) ||
+          Contents.length > maxListKeys ||
+          (KeyCount !== undefined && KeyCount !== Contents.length) ||
+          (IsTruncated
+            ? typeof NextContinuationToken !== 'string' ||
+              !NextContinuationToken.trim() ||
+              cursors.has(NextContinuationToken)
+            : NextContinuationToken !== undefined)
+        )
+          throw Error();
+        for (const object of Contents) {
           if (
+            typeof object.Key !== 'string' ||
             !object.Key ||
+            keys.has(object.Key) ||
             !Number.isSafeInteger(object.Size) ||
             object.Size < 0 ||
             !object.LastModified
           )
             throw Error();
+          keys.add(object.Key);
           files.push({
             key: object.Key,
             size: object.Size,
             uploadedAt: object.LastModified.toISOString(),
           });
         }
-        cursor = response.IsTruncated ? response.NextContinuationToken : undefined;
-        if (response.IsTruncated && (!cursor || cursors.has(cursor))) throw Error();
-        cursors.add(cursor);
+        cursor = NextContinuationToken;
+        if (cursor) cursors.add(cursor);
       } while (cursor);
       return files;
     } catch {
       throw Error(budgetExceeded ?? 'Private R2 inventory failed');
     }
   }
+  async function usedBytes(reserveRescan) {
+    const start = operations.list;
+    const files = await inventory();
+    // Estimate a rescan from actual attempts, plus one page for a possible new
+    // manifest row. R2 may paginate differently; send() still enforces the cap.
+    const rescanPages = operations.list - start + 1;
+    if (reserveRescan && operations.list + rescanPages > listLimit)
+      throw Error('Insufficient R2 LIST headroom for checkpoint inventory rescan');
+    return files.reduce((sum, { size }) => sum + size, 0);
+  }
   const reader = {
+    usedBytes: () => usedBytes(false),
+    usedBytesWithRescanHeadroom: () => usedBytes(true),
     usage: () => ({
       readBytes,
       writtenBytes,
@@ -166,9 +197,6 @@ export function privateR2Store({
   return {
     ...reader,
     inventory,
-    async usedBytes() {
-      return (await inventory()).reduce((sum, { size }) => sum + size, 0);
-    },
     async put(key, bytes, etag) {
       try {
         if (etag !== null && (typeof etag !== 'string' || !/^"[^"\r\n]+"$/.test(etag)))

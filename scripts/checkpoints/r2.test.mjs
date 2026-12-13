@@ -45,9 +45,53 @@ test('private storage requires explicit R2 and keeps the read-only capability', 
   assert.throws(() => privateStorage(), /PRIVATE_STORAGE_BACKEND must be r2/);
   env.PRIVATE_STORAGE_BACKEND = 'r2';
   const reader = privateStorage({ readOnly: true });
+  assert.equal(Object.isFrozen(reader), true);
   assert.equal(typeof reader.get, 'function');
-  assert.equal(reader.put, undefined);
+  assert.equal(typeof reader.usedBytes, 'function');
+  for (const key of ['put', 'deleteReviewedObject', 'inventory'])
+    assert.equal(key in reader, false);
   assert.equal(typeof privateStorage().put, 'function');
+});
+
+test('read-only R2 quota refuses incomplete or malformed pagination', async (t) => {
+  for (const [name, secondPage, error] of [
+    ['missing truncation flag', {}, /Private R2 inventory failed/],
+    ['missing next token', { IsTruncated: true }, /Private R2 inventory failed/],
+    [
+      'looping token',
+      { IsTruncated: true, NextContinuationToken: 'page-2' },
+      /Private R2 inventory failed/,
+    ],
+    [
+      'token on final page',
+      { IsTruncated: false, NextContinuationToken: 'page-3' },
+      /Private R2 inventory failed/,
+    ],
+    ['budget exhausted', null, /r2-list-budget-exceeded/],
+  ])
+    await t.test(name, async () => {
+      const tokens = [];
+      const store = privateR2Store({
+        bucket: 'synthetic',
+        limits: { list: secondPage ? 2 : 1 },
+        readOnly: true,
+        client: {
+          async send({ constructor, input }) {
+            assert.equal(constructor.name, 'ListObjectsV2Command');
+            tokens.push(input.ContinuationToken);
+            return tokens.length === 1
+              ? {
+                  IsTruncated: true,
+                  NextContinuationToken: 'page-2',
+                  Contents: [{ Key: 'other/receipt', Size: 137, LastModified: new Date(0) }],
+                }
+              : secondPage;
+          },
+        },
+      });
+      await assert.rejects(store.usedBytes(), error);
+      assert.deepEqual(tokens, secondPage ? [undefined, 'page-2'] : [undefined]);
+    });
 });
 
 test('content-derived ETags reject old writers after checkpoint fence release and publication rollback', async () => {
