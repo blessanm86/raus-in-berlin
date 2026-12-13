@@ -20,6 +20,7 @@ import { transitionCheckpointEncoding } from './encoding-transition.mjs';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 import { immutableObjectCache } from './object-cache.mjs';
 import {
+  legacyObjectLatestKey,
   objectLatestKey,
   objectPointerReadLimit,
   readLatestObjects,
@@ -423,6 +424,8 @@ async function encodingFixture(t, { historical = false } = {}) {
 
 test('encoding-only transition replays the exact plan, verifies an orphan conflict and cold-restores mixed roots', async (t) => {
   const f = await encodingFixture(t, { historical: true });
+  await f.store.put(legacyObjectLatestKey, Buffer.from('{}'), null);
+  f.store.writes.length = 0;
   const plan = await f.transition('plan');
   assert.deepEqual(await f.transition('repeat'), plan);
   assert.deepEqual(plan.plan.verificationPaths, [masterPath, f.detailedPath]);
@@ -435,6 +438,12 @@ test('encoding-only transition replays the exact plan, verifies an orphan confli
     if (key === target) throw Error('Lost immutable upload response');
   };
   const existingKeys = [...f.store.blobs.keys()];
+  const requests = [];
+  const get = f.store.get.bind(f.store);
+  f.store.get = (key, maxBytes) => {
+    requests.push({ key, maxBytes });
+    return get(key, maxBytes);
+  };
   f.store.reads.length = 0;
   const applied = await f.apply(plan);
   assert.equal(applied.cas, 'committed');
@@ -443,6 +452,7 @@ test('encoding-only transition replays the exact plan, verifies an orphan confli
   assert.deepEqual(f.store.writes, [target, objectLatestKey]);
   assert.deepEqual([...f.store.blobs.keys()], [...existingKeys, target]);
   const reads = f.store.reads.slice();
+  const gcRequests = requests.slice(-applied.transfer.gc.attempts);
   assert.equal(
     reads.filter((key) => key === target).length,
     3,
@@ -464,6 +474,12 @@ test('encoding-only transition replays the exact plan, verifies an orphan confli
       await readFile(join(f.parent, 'apply/verified', path)),
       await readFile(join(f.seed, path)),
     );
+  assert(gcRequests.some(({ key }) => key === legacyObjectLatestKey));
+  assert.equal(
+    gcRequests.reduce((sum, { maxBytes }) => sum + maxBytes, 0),
+    plan.plan.estimates.gcGetBytes,
+    'the reviewed GC estimate covers the requested bounds with a V1 listing',
+  );
   for (const phase of ['preparation', 'verification', 'gc']) {
     assert.equal(applied.transfer[phase].maxBytes, plan.plan.limits[`${phase}GetBytes`]);
     assert.ok(applied.transfer[phase].receivedBytes <= plan.plan.estimates[`${phase}GetBytes`]);
@@ -566,6 +582,8 @@ test('encoding-only failure evidence distinguishes interruption before, during a
         assert.equal(error.evidence.stage, stage);
         assert.equal(error.evidence.cas, cas);
         assert.deepEqual(error.evidence.proposed, plan.plan.result.descriptor);
+        if (fault === 'authority-drift')
+          assert.match(error.cause.message, /Authority changed during garbage collection plan/);
         return true;
       });
       const pointer = JSON.parse(f.store.blobs.get(objectLatestKey).bytes);

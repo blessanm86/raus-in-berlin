@@ -153,8 +153,8 @@ export async function transitionCheckpointEncoding({
     const upcomingWriterGetBytes = objectPointerReadLimit + proposed.size;
     const verificationGetBytes =
       2 * objectPointerReadLimit + proposed.size + selectedObjectBytes(prepared.manifest, paths);
-    // Include a possible V1 marker and both fresh pointer reads. Count every retained
-    // root even when the manifest has a recovery index or the store has a disk cache.
+    // Reserve the initial pointer read, a possible V1 marker and the GC planner's
+    // final authority check. Count every retained root even with a recovery index.
     const gcGetBytes =
       3 * objectPointerReadLimit +
       proposed.size +
@@ -273,9 +273,6 @@ export async function transitionCheckpointEncoding({
       now: referenceTime,
       useRecoveryIndex: false,
     });
-    const gcFinal = await readLatestObjects(coldReader, { budget: gc });
-    if (gcFinal?.etag !== latest.etag || !same(gcFinal.pointer, latest.pointer))
-      throw Error('Authority changed during cold GC planning');
     stage = 'verified';
     return { plan, ...evidence() };
   } catch (cause) {
