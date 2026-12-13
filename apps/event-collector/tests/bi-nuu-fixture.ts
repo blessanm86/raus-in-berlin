@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import type { SourceResult } from '../src/sources/transport.js';
-import { EN, DE } from '../src/venues/bi-nuu/definition.js';
+import { EN, DE } from '../src/venues/bi-nuu/definition.ts';
 export interface Case {
   name: string;
   item: Record<string, any>;

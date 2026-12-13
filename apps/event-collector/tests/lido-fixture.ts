@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { parseDocument } from 'htmlparser2';
 import { findAll, getOuterHTML } from 'domutils';
-import { HOME } from '../src/venues/lido/definition.js';
+import { HOME } from '../src/venues/lido/definition.ts';
 export const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/lido-audit/fields.json', import.meta.url), 'utf8'),
 ) as {
