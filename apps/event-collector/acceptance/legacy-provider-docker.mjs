@@ -6,14 +6,18 @@ import { fileURLToPath } from 'node:url';
 import { createOfflineLegacyProviderRunner } from '../dist/maintenance/legacy-provider.js';
 import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
 import { SourceTransport } from '../dist/sources/transport.js';
+import { biNuuAdapter } from '../dist/venues/bi-nuu/adapter.js';
+import { columbiaTheaterAdapter } from '../dist/venues/columbia-theater/adapter.js';
 import { columbiahalleAdapter } from '../dist/venues/columbiahalle/adapter.js';
 import { DE, EN } from '../dist/venues/columbiahalle/definition.js';
 import { gretchenAdapter } from '../dist/venues/gretchen/adapter.js';
 import { heimathafenAdapter } from '../dist/venues/heimathafen-neukoelln/adapter.js';
 import { API as WP, SOURCE as WP_SOURCE } from '../dist/venues/heimathafen-neukoelln/definition.js';
+import { lidoAdapter } from '../dist/venues/lido/adapter.js';
 import { privatclubAdapter } from '../dist/venues/privatclub/adapter.js';
 import { schokoladenAdapter } from '../dist/venues/schokoladen/adapter.js';
 import { CALENDAR, HOME } from '../dist/venues/schokoladen/definition.js';
+import { runBatchCases } from './legacy-provider-batch-cases.mjs';
 
 // Both sides use real SourceTransport and saved fixture fetch. Only the explicitly
 // faulted controls alter what an adapter emits.
@@ -40,11 +44,19 @@ console.log(
 );
 
 const adapters = {
+  'bi-nuu': biNuuAdapter,
+  'columbia-theater': columbiaTheaterAdapter,
   columbiahalle: columbiahalleAdapter,
   gretchen: gretchenAdapter,
   'heimathafen-neukoelln': heimathafenAdapter,
+  lido: lidoAdapter,
   privatclub: privatclubAdapter,
   schokoladen: schokoladenAdapter,
+};
+const exportNames = {
+  'bi-nuu': 'biNuu',
+  'columbia-theater': 'columbiaTheater',
+  'heimathafen-neukoelln': 'heimathafen',
 };
 const bundles = Object.fromEntries(
   Object.keys(adapters).map((venue) => [
@@ -68,7 +80,7 @@ const bundles = Object.fromEntries(
         timeout: 15000,
         maxBuffer: 4 * 1024 * 1024,
         input: `
-import { ${venue === 'heimathafen-neukoelln' ? 'heimathafen' : venue}Adapter as adapter } from './apps/event-collector/src/venues/${venue}/adapter.ts';
+import { ${exportNames[venue] ?? venue}Adapter as adapter } from './apps/event-collector/src/venues/${venue}/adapter.ts';
 import { runLegacyProviderWorker } from './apps/event-collector/src/maintenance/legacy-provider-worker.ts';
 runLegacyProviderWorker(adapter).catch(() => { process.exitCode = 1; process.stdin.pause(); });
 `,
@@ -169,20 +181,22 @@ async function parity(
     disposition = 'accepted',
     rowDrops,
     bundle = bundles[venue],
+    scope: requestedScope = scope,
+    referenceTime: timestamp = referenceTime,
   },
 ) {
   const runId = `run:${venue}-${label}`;
   const directRequests = [],
     brokerRequests = [];
   const direct = await adapters[venue].collect(
-    { runId, scope },
+    { runId, scope: requestedScope },
     {
       transport: fixtureTransport(runId, graph, directRequests, {
         failure,
-        now: () => Date.parse(referenceTime),
+        now: () => Date.parse(timestamp),
       }),
-      clock: () => referenceTime,
-      referenceTime,
+      clock: () => timestamp,
+      referenceTime: timestamp,
       ...(previous && { previous, previousSources: new Map([[previous.sourceId, previous]]) }),
     },
   );
@@ -190,8 +204,8 @@ async function parity(
     venue,
     bundle,
     runId,
-    scope,
-    referenceTime,
+    scope: requestedScope,
+    referenceTime: timestamp,
     transport: fixtureTransport(runId, graph, brokerRequests, { failure }),
     previous,
   });
@@ -272,6 +286,8 @@ async function parity(
   );
   return result.sources[0];
 }
+
+await runBatchCases(parity, fixture);
 
 // BLE-549's held-out projections are four performances, including three dates of
 // one recurring production. They are not a complete native catalogue capture.

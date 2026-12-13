@@ -11,9 +11,12 @@ import {
 import { gateLegacyProviders } from '../parsing/event-rows.js';
 import { legacyBaselineFindings } from '../sources/legacy-coverage.js';
 import { SourceError, type SourceBudget, type SourceTransport } from '../sources/transport.js';
+import { biNuuRegistry } from '../venues/bi-nuu/definition.js';
+import { columbiaTheaterRegistry } from '../venues/columbia-theater/definition.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
 import { gretchenRegistry } from '../venues/gretchen/definition.js';
 import { heimathafenRegistry } from '../venues/heimathafen-neukoelln/definition.js';
+import { lidoRegistry } from '../venues/lido/definition.js';
 import { privatclubRegistry } from '../venues/privatclub/definition.js';
 import { schokoladenRegistry } from '../venues/schokoladen/definition.js';
 import { ISOLATION_LIMITS } from './isolation.js';
@@ -29,9 +32,12 @@ import {
 } from './legacy-provider-wire.js';
 
 const registries = {
+  'bi-nuu': biNuuRegistry,
+  'columbia-theater': columbiaTheaterRegistry,
   columbiahalle: columbiahalleRegistry,
   gretchen: gretchenRegistry,
   'heimathafen-neukoelln': heimathafenRegistry,
+  lido: lidoRegistry,
   privatclub: privatclubRegistry,
   schokoladen: schokoladenRegistry,
 } as const;
