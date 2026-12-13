@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { SourceTransport } from '../dist/sources/transport.js';
 import { cassiopeiaAdapter } from '../dist/venues/cassiopeia/adapter.js';
-import { CLUB, GARDEN, HOME } from '../dist/venues/cassiopeia/definition.js';
+import {
+  BUILDING,
+  CLUB,
+  GARDEN,
+  GARDEN_LOCATION,
+  HOME,
+} from '../dist/venues/cassiopeia/definition.js';
 
 export async function runCassiopeiaCases({
   run,
@@ -43,7 +49,7 @@ export async function runCassiopeiaCases({
   });
   async function parity(
     label,
-    { input = graph, expected = urls, previousSources, failure, reasons = [] } = {},
+    { input = graph, expected = urls, rows = [4, 0], previousSources, failure, reasons = [] } = {},
   ) {
     const params = request(label);
     const directTrace = [],
@@ -75,14 +81,15 @@ export async function runCassiopeiaCases({
       result.sources.map((s) => s.sourceId),
       [CLUB, GARDEN],
     );
+    const gardenStart = expected.indexOf(garden);
     assert.deepEqual(
       result.sources.map((s) => s.requestCount),
-      [expected.filter((u) => u !== garden).length, failure ? 3 : 1],
+      [gardenStart, expected.length - gardenStart],
     );
     assert.equal(measurement.requestCount, expected.length);
     assert.deepEqual(
       result.sources.map((s) => s.observations.length),
-      [4, 0],
+      rows,
     );
     assert.deepEqual(
       result.reasons.map((d) => d.code),
@@ -134,6 +141,100 @@ export async function runCassiopeiaCases({
       .get(GARDEN)
       .diagnostics.some(
         (d) => d.code === 'transport-http-503' && d.evidence.some((e) => e.url === garden),
+      ),
+  );
+
+  // Preserve the saved markup shape but use distinct, controlled titles, routes, rooms and tickets.
+  const gardenEvents = [fixtures[0], fixtures[3]].map(({ card, detail, expected }, i) => {
+    const url = HOME + `event/offline-garden-${i + 1}`;
+    const title = `Controlled Garden set ${i + 1}`;
+    return {
+      url,
+      title,
+      card: card
+        .replace(new URL(expected.url).pathname, new URL(url).pathname)
+        .replaceAll(expected.title, title),
+      detail: detail
+        .replaceAll(expected.canonicalURL, url)
+        .replaceAll(expected.title, title)
+        .replaceAll('Cassiopeia Berlin', 'Cassiopeia Sommergarten')
+        .replaceAll(
+          expected.ticketURL,
+          `https://www.eventim.de/noapp/event/offline-garden-${900000 + i}`,
+        ),
+    };
+  });
+  const hiddenDetail = HOME + 'event/offline-hidden-garden';
+  const populated = new Map(graph).set(
+    garden,
+    listing(
+      gardenEvents,
+      1,
+      1,
+      `<div hidden><div class="event-item"><a class="event-wrapper" href="${hiddenDetail}">Hidden</a></div></div>`,
+    ),
+  );
+  for (const { url, detail } of gardenEvents) populated.set(url, detail);
+  const both = {
+    input: populated,
+    expected: [...urls, ...gardenEvents.map((e) => e.url)],
+    rows: [4, 2],
+  };
+  const populatedPrior = await parity('both-populated', both);
+  const populatedRepeat = await parity('both-populated-repeat', {
+    ...both,
+    previousSources: populatedPrior,
+  });
+  for (const sourceId of [CLUB, GARDEN])
+    assert.deepEqual(
+      identities(populatedRepeat.get(sourceId)),
+      identities(populatedPrior.get(sourceId)),
+    );
+  const clubRows = populatedRepeat.get(CLUB).observations;
+  const gardenRows = populatedRepeat.get(GARDEN).observations;
+  assert.deepEqual(identities(populatedRepeat.get(CLUB)), identities(previousSources.get(CLUB)));
+  for (const row of clubRows) {
+    assert.equal(row.identity.sourceId, CLUB);
+    assert.deepEqual(row.facts.locationIds, [BUILDING]);
+  }
+  for (const { url, title } of gardenEvents) {
+    const row = gardenRows.find((o) => o.eventUrl === url);
+    assert(row, `Garden must own ${url}`);
+    assert.equal(row.detailUrl, url);
+    assert.equal(row.facts.title, title);
+    assert.deepEqual(row.facts.locationIds, [GARDEN_LOCATION]);
+    assert.equal(row.identity.sourceId, GARDEN);
+    assert(
+      clubRows.every(
+        (clubRow) =>
+          clubRow.id !== row.id && clubRow.identity.occurrenceKey !== row.identity.occurrenceKey,
+      ),
+    );
+    assert.deepEqual([...new Set(row.evidence.map((e) => e.url))].sort(), [garden, url].sort());
+  }
+  const failedDetail = gardenEvents[1].url;
+  const lateDetail = await parity('late-garden-detail-503', {
+    ...both,
+    previousSources: populatedPrior,
+    failure: failedDetail,
+    expected: [...both.expected, failedDetail, failedDetail],
+    rows: [4, 1],
+    reasons: ['source-not-accepted'],
+  });
+  assert.equal(lateDetail.get(CLUB).status, 'success');
+  assert.notEqual(lateDetail.get(GARDEN).status, 'success');
+  assert.equal(lateDetail.get(GARDEN).observations[0].eventUrl, gardenEvents[0].url);
+  assert(
+    lateDetail
+      .get(GARDEN)
+      .diagnostics.some(
+        (d) =>
+          d.code === 'transport-http-503' &&
+          d.evidence.some(
+            (e) =>
+              e.url === failedDetail &&
+              e.captureHash === createHash('sha256').update('Controlled 503').digest('hex'),
+          ),
       ),
   );
 

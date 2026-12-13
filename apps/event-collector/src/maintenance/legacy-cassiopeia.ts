@@ -1,4 +1,5 @@
 import type { SourceOutcome } from '@raus-in-berlin/events';
+import { attr, cls, findNodes, parseHtmlBytes, tag, type HtmlNode } from '../parsing/html.js';
 import {
   isRedirectStatus,
   SourceError,
@@ -7,24 +8,43 @@ import {
   type SourceOptions,
 } from '../sources/transport.js';
 import { hosts } from '../venues/cassiopeia/definition.js';
-import { attr, cls, document, find, official, tag } from '../venues/cassiopeia/html.js';
 
 const isDetail = (url: URL) => /^\/event\/[^/]+\/?$/.test(url.pathname);
+
+// These checks belong to the host. Venue parser changes cannot grant guest routes.
+const allowedUrl = (url: URL) =>
+  ['http:', 'https:'].includes(url.protocol) &&
+  hosts.includes(url.hostname) &&
+  !url.port &&
+  !url.username &&
+  !url.password &&
+  !url.href.includes('#') &&
+  ![...url.searchParams.keys()].some((key) =>
+    /^(token|access_token|api.?key|authorization|password|secret|signature)$/i.test(key),
+  );
+
+const findVisible = (root: HtmlNode, test: (node: HtmlNode) => boolean) =>
+  findNodes(
+    root,
+    test,
+    (node) =>
+      ['script', 'style', 'template', 'noscript'].some((name) => tag(node, name)) ||
+      attr(node, 'hidden') !== undefined ||
+      attr(node, 'aria-hidden')?.toLowerCase() === 'true' ||
+      cls(node, 'w-condition-invisible') ||
+      cls(node, 'd-none') ||
+      /(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important)?\s*(?:;|$)/i.test(
+        attr(node, 'style') ?? '',
+      ),
+  );
 
 /** Authorize routes from the requested calendar's own visible collection, never the guest. */
 export function cassiopeiaRoutes(entry: string) {
   const root = new URL(entry);
   const routes = new Set([entry]);
-  const officialUrl = (href: string, base?: string) => {
-    try {
-      return official(href, base);
-    } catch {
-      return null;
-    }
-  };
   return {
     allows(url: URL, requested = url) {
-      if (!routes.has(requested.href) || !officialUrl(url.href)) return false;
+      if (!routes.has(requested.href) || !allowedUrl(url)) return false;
       // The adapter permits a detail's canonical spelling on the other registered host.
       return (
         url.href === requested.href ||
@@ -35,18 +55,21 @@ export function cassiopeiaRoutes(entry: string) {
     },
     visit(url: URL, body: Uint8Array) {
       if (url.origin !== root.origin || url.pathname !== root.pathname) return;
-      const collections = find(
-        document(body),
+      const collections = findVisible(
+        parseHtmlBytes(body),
         (node) => cls(node, 'event-list-wrapper') && cls(node, 'w-dyn-list'),
       );
       if (collections.length !== 1) return;
       const collection = collections[0]!;
       const learn = (href: string | undefined, matches: (candidate: URL) => boolean) => {
-        const candidate = href?.trim() && officialUrl(href, url.href);
-        if (candidate && matches(candidate)) routes.add(candidate.href);
+        const candidate = href?.trim() && URL.parse(href, url.href);
+        if (candidate && allowedUrl(candidate) && matches(candidate)) routes.add(candidate.href);
       };
       const [currentKey, currentPage] = [...url.searchParams][0] ?? [null, '1'];
-      const next = find(collection, (node) => tag(node, 'a') && cls(node, 'w-pagination-next'));
+      const next = findVisible(
+        collection,
+        (node) => tag(node, 'a') && cls(node, 'w-pagination-next'),
+      );
       if (next.length === 1)
         learn(
           attr(next[0]!, 'href'),
@@ -62,8 +85,8 @@ export function cassiopeiaRoutes(entry: string) {
                 /^\d+$/.test(page),
             ),
         );
-      for (const row of find(collection, (node) => cls(node, 'event-item'))) {
-        const links = find(row, (node) => tag(node, 'a') && cls(node, 'event-wrapper'));
+      for (const row of findVisible(collection, (node) => cls(node, 'event-item'))) {
+        const links = findVisible(row, (node) => tag(node, 'a') && cls(node, 'event-wrapper'));
         if (links.length === 1) learn(attr(links[0]!, 'href'), isDetail);
       }
     },

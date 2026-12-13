@@ -45,6 +45,41 @@ const containers = () => docker('ps', '-aq', '--filter', 'label=ble-legacy-provi
 const baselineContainers = containers();
 const run = createOfflineLegacyProviderRunner();
 assert.equal(execFileSync(esbuild, ['--version'], { encoding: 'utf8' }).trim(), '0.28.2');
+
+// The direct adapter oracle above is intentionally outside this fresh-process host graph check.
+const hostEntry = new URL('../dist/maintenance/legacy-provider.js', import.meta.url);
+const venueRoot = new URL('../dist/venues/', import.meta.url).href;
+const hostVenueModules = JSON.parse(
+  execFileSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '--eval',
+      `
+  import assert from 'node:assert/strict';
+  import { registerHooks } from 'node:module';
+  const venueRoot = ${JSON.stringify(venueRoot)};
+  const venueModules = new Set();
+  registerHooks({ resolve(specifier, context, nextResolve) {
+    const resolved = nextResolve(specifier, context);
+    if (resolved.url.startsWith(venueRoot)) {
+      const path = resolved.url.slice(venueRoot.length);
+      assert.match(path, /^[^/]+\\/definition\\.js$/, 'Non-definition venue import in offline host');
+      venueModules.add(path);
+    }
+    return resolved;
+  } });
+  const { createOfflineLegacyProviderRunner } = await import(${JSON.stringify(hostEntry.href)});
+  createOfflineLegacyProviderRunner();
+  console.log(JSON.stringify([...venueModules].sort()));
+`,
+    ],
+    { encoding: 'utf8', timeout: 5000 },
+  ),
+);
+assert(hostVenueModules.includes('cassiopeia/definition.js'));
+console.log(JSON.stringify({ label: 'host-venue-imports', modules: hostVenueModules }));
+
 console.log(
   JSON.stringify({
     engine: docker('version', '--format', '{{.Server.Version}}').trim(),
