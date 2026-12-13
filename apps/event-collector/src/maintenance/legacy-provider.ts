@@ -12,6 +12,7 @@ import {
 import { gateLegacyProviders } from '../parsing/event-rows.js';
 import { legacyBaselineFindings } from '../sources/legacy-coverage.js';
 import { SourceError, type SourceBudget, type SourceTransport } from '../sources/transport.js';
+import { astraRegistry } from '../venues/astra-kulturhaus/definition.js';
 import { biNuuRegistry } from '../venues/bi-nuu/definition.js';
 import { columbiaTheaterRegistry } from '../venues/columbia-theater/definition.js';
 import { columbiahalleRegistry } from '../venues/columbiahalle/definition.js';
@@ -34,6 +35,7 @@ import {
 } from './legacy-provider-wire.js';
 
 const registries = {
+  'astra-kulturhaus': astraRegistry,
   'bi-nuu': biNuuRegistry,
   'columbia-theater': columbiaTheaterRegistry,
   columbiahalle: columbiahalleRegistry,
@@ -87,6 +89,13 @@ export function createOfflineLegacyProviderRunner() {
       scope: CollectionScopeSchema.parse(input.scope),
       referenceTime: InstantSchema.parse(input.referenceTime),
     };
+    if (
+      venue === 'astra-kulturhaus' &&
+      (start.scope.kind !== 'date-bounded' ||
+        start.scope.from !== berlinTimeAt(Date.parse(start.referenceTime)).date ||
+        start.scope.to !== null)
+    )
+      throw new LegacyBrokerError('unsupported-scope');
     let datedEntry: string | undefined;
     if (venue === 'comedy-cafe-berlin') {
       // Shift the Berlin calendar date, not the instant (a DST day need not be 24 hours).
@@ -307,6 +316,24 @@ export function createOfflineLegacyProviderRunner() {
           if (outcome.status === 'success' && start.previous) {
             for (const { blocking } of legacyBaselineFindings(outcome, start.previous))
               if (blocking) throw channel.fail('invalid-outcome');
+            if (venue === 'astra-kulturhaus') {
+              // Astra's upcoming contract also protects identity and notice kinds on matching rows.
+              const current = new Map(
+                outcome.observations.map((o) => [o.identity.occurrenceKey, o]),
+              );
+              for (const before of start.previous.observations) {
+                const after = current.get(before.identity.occurrenceKey);
+                if (
+                  after &&
+                  (before.id !== after.id ||
+                    before.identity.keyStrength !== after.identity.keyStrength ||
+                    before.facts.notices.some(
+                      (n) => !after.facts.notices.some((v) => v.kind === n.kind),
+                    ))
+                )
+                  throw channel.fail('invalid-outcome');
+              }
+            }
           }
           let result;
           try {

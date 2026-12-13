@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { createOfflineLegacyProviderRunner } from '../dist/maintenance/legacy-provider.js';
 import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
 import { SourceTransport } from '../dist/sources/transport.js';
+import { astraAdapter } from '../dist/venues/astra-kulturhaus/adapter.js';
+import { HOME as ASTRA_HOME } from '../dist/venues/astra-kulturhaus/definition.js';
 import { biNuuAdapter } from '../dist/venues/bi-nuu/adapter.js';
 import { columbiaTheaterAdapter } from '../dist/venues/columbia-theater/adapter.js';
 import { columbiahalleAdapter } from '../dist/venues/columbiahalle/adapter.js';
@@ -50,6 +52,7 @@ console.log(
 );
 
 const adapters = {
+  'astra-kulturhaus': astraAdapter,
   'bi-nuu': biNuuAdapter,
   'columbia-theater': columbiaTheaterAdapter,
   columbiahalle: columbiahalleAdapter,
@@ -61,40 +64,40 @@ const adapters = {
   schokoladen: schokoladenAdapter,
 };
 const exportNames = {
+  'astra-kulturhaus': 'astra',
   'bi-nuu': 'biNuu',
   'columbia-theater': 'columbiaTheater',
   'comedy-cafe-berlin': 'comedyCafe',
   'heimathafen-neukoelln': 'heimathafen',
 };
-const bundles = Object.fromEntries(
-  Object.keys(adapters).map((venue) => [
-    venue,
-    execFileSync(
-      esbuild,
-      [
-        '--bundle',
-        '--format=cjs',
-        '--platform=node',
-        '--target=node24',
-        '--minify',
-        '--keep-names',
-        '--log-level=error',
-        '--legal-comments=none',
-        '--alias:@raus-in-berlin/events=./packages/events/src/index.ts',
-        '--sourcefile=qualification.ts',
-      ],
-      {
-        cwd: root,
-        timeout: 15000,
-        maxBuffer: 4 * 1024 * 1024,
-        input: `
+const bundleAdapter = (venue, adapter = 'adapter') =>
+  execFileSync(
+    esbuild,
+    [
+      '--bundle',
+      '--format=cjs',
+      '--platform=node',
+      '--target=node24',
+      '--minify',
+      '--keep-names',
+      '--log-level=error',
+      '--legal-comments=none',
+      '--alias:@raus-in-berlin/events=./packages/events/src/index.ts',
+      '--sourcefile=qualification.ts',
+    ],
+    {
+      cwd: root,
+      timeout: 15000,
+      maxBuffer: 4 * 1024 * 1024,
+      input: `
 import { ${exportNames[venue] ?? venue}Adapter as adapter } from './apps/event-collector/src/venues/${venue}/adapter.ts';
 import { runLegacyProviderWorker } from './apps/event-collector/src/maintenance/legacy-provider-worker.ts';
-runLegacyProviderWorker(adapter).catch(() => { process.exitCode = 1; process.stdin.pause(); });
+runLegacyProviderWorker(${adapter}).catch(() => { process.exitCode = 1; process.stdin.pause(); });
 `,
-      },
-    ),
-  ]),
+    },
+  );
+const bundles = Object.fromEntries(
+  Object.keys(adapters).map((venue) => [venue, bundleAdapter(venue)]),
 );
 const referenceTime = '2026-11-18T18:00:00.000Z';
 const scope = { kind: 'all-published' };
@@ -301,6 +304,137 @@ async function parity(
 
 await runBatchCases(parity, fixture);
 
+const astraVenue = 'astra-kulturhaus';
+const astraScope = { kind: 'date-bounded', from: '2026-11-09', to: null };
+const astraTime = '2026-11-09T18:00:00.000Z';
+const astraRows = fixture('astra-audit/examples.json').cases.filter(({ captureId }) =>
+  ['0016', '0017', '0018', '0019', '0020', '0021', '0022', '0023', '0028', '0029'].includes(
+    captureId,
+  ),
+);
+const astraMonth = ASTRA_HOME + '?month=11&year=2026';
+const astraTail = ASTRA_HOME + '?coming=2026-12-01';
+const requiredDetail = astraRows.find((row) => row.captureId === '0016');
+const astraListing = (rows) => `<main class="page-content">
+  <p>Explicit finite fixture subset</p>
+  <nav class="month-filter__list"><a href="/">All</a><a href="/?month=11&amp;year=2026">November</a><a href="/?coming=2026-12-01">All later</a></nav>
+  ${rows.map((row) => row.card.html).join('')}
+</main>`;
+const astraGraph = new Map([
+  [ASTRA_HOME, astraListing(astraRows)],
+  [astraMonth, astraListing(astraRows.filter((row) => row.captureId === '0028'))],
+  [astraTail, astraListing(astraRows.filter((row) => !['0016', '0028'].includes(row.captureId)))],
+  [
+    requiredDetail.url,
+    `<main class="page-content">${requiredDetail.fragments.map((f) => f.html).join('')}</main>`,
+  ],
+]);
+const astraTrace = [...astraGraph.keys()].map((url) => [url, 'text/html']);
+const astraRequest = { venue: astraVenue, scope: astraScope, referenceTime: astraTime };
+const runAstra = (label, options = {}, trace = astraTrace) =>
+  parity(astraVenue, label, astraGraph, {
+    ...astraRequest,
+    expectRequests: trace.length,
+    expectTrace: trace,
+    ...options,
+  });
+const rowIdentity = ({ id, identity, payloadHash }) => [id, identity, payloadHash];
+const astraPrior = await runAstra('complete');
+assert.equal(astraPrior.scopeComplete, true);
+assert.deepEqual(
+  astraPrior.observations.map((row) => row.identity.occurrenceKey).sort(),
+  astraRows
+    .filter((row) => row !== requiredDetail)
+    .map((row) => row.url)
+    .sort(),
+);
+const astraAgain = await runAstra('prior', { previous: astraPrior });
+assert.deepEqual(
+  astraAgain.observations.map(rowIdentity),
+  astraPrior.observations.map(rowIdentity),
+);
+const failedAstra = await runAstra(
+  'required-detail-503',
+  {
+    previous: astraPrior,
+    failure: requiredDetail.url,
+    disposition: 'quarantined',
+  },
+  [...astraTrace, astraTrace.at(-1), astraTrace.at(-1)],
+);
+assert.equal(failedAstra.scopeComplete, false);
+assert.deepEqual(
+  failedAstra.observations.map(rowIdentity),
+  astraPrior.observations.map(rowIdentity),
+);
+
+// Disable only the guest's baseline comparison to exercise the independent host check.
+const astraWithoutGuestBaseline = bundleAdapter(
+  astraVenue,
+  `{
+  ...adapter,
+  collect(request, services) { return adapter.collect(request, { ...services, previousSources: undefined }); },
+}`,
+);
+await runAstra('host-baseline-control', {
+  previous: astraPrior,
+  bundle: astraWithoutGuestBaseline,
+});
+for (const [label, change] of [
+  [
+    'changed-row-id',
+    (row) => {
+      row.id = 'observation:controlled-other-astra-id';
+    },
+  ],
+  [
+    'changed-key-strength',
+    (row) => {
+      row.identity.keyStrength = 'fallback';
+    },
+  ],
+  [
+    'lost-notice',
+    (row) =>
+      row.facts.notices.push({
+        kind: 'cancellation',
+        text: 'Abgesagt',
+        priorSchedule: null,
+        priorLocationIds: [],
+        replacementOccurrenceId: null,
+        evidence: row.evidence,
+      }),
+  ],
+]) {
+  const previous = structuredClone(astraPrior);
+  change(previous.observations[0]);
+  const quarantined = await runAstra(label, { previous, disposition: 'quarantined' });
+  assert(quarantined.diagnostics.some((d) => d.code === 'upcoming-required-fact-loss-review'));
+  const runId = `run:astra-host-${label}`;
+  const requests = [];
+  await assert.rejects(
+    run({
+      ...astraRequest,
+      runId,
+      previous,
+      bundle: astraWithoutGuestBaseline,
+      transport: fixtureTransport(runId, astraGraph, requests),
+    }),
+    { code: 'invalid-outcome' },
+  );
+  assert.deepEqual(requests, astraTrace);
+  assert.equal(containers(), baselineContainers);
+  console.log(
+    JSON.stringify({
+      venue: astraVenue,
+      label: `host-${label}`,
+      code: 'invalid-outcome',
+      trace: requests,
+      removed: true,
+    }),
+  );
+}
+
 const comedy = fixture('comedy-cafe-berlin-audit/source-projections.json');
 const comedyVenue = 'comedy-cafe-berlin';
 const comedyTime = '2026-11-16T07:12:27.496Z';
@@ -339,7 +473,6 @@ const comedyRepeat = await runComedy('prior', comedyGraph, comedyRoutes, {
   ids: comedyIds,
   previous: comedyPrior,
 });
-const rowIdentity = ({ id, identity, payloadHash }) => [id, identity, payloadHash];
 assert.deepEqual(
   comedyRepeat.observations.map(rowIdentity),
   comedyPrior.observations.map(rowIdentity),
@@ -794,6 +927,29 @@ const noFetch = {
     assert.fail('worker must not fetch');
   },
 };
+for (const [label, scope, referenceTime = astraTime] of [
+  ['historical-berlin-day', astraScope, '2026-11-09T23:30:00.000Z'],
+  ['future-start', { ...astraScope, from: '2026-11-10' }],
+  ['unbounded-start', { ...astraScope, from: null, to: '2026-11-30' }],
+  ['bounded-end', { ...astraScope, to: '2026-11-30' }],
+  ['all-published', { kind: 'all-published' }],
+]) {
+  await assert.rejects(
+    run({
+      ...astraRequest,
+      runId: 'run:astra-scope',
+      scope,
+      referenceTime,
+      bundle: bundles[astraVenue],
+      transport: noFetch,
+    }),
+    { code: 'unsupported-scope' },
+  );
+  assert.equal(containers(), baselineContainers);
+  console.log(
+    JSON.stringify({ venue: astraVenue, label, code: 'unsupported-scope', removed: true }),
+  );
+}
 async function rejection(label, code, body, transport = noFetch, signal) {
   await assert.rejects(run({ ...request, bundle: Buffer.from(body), transport, signal }), { code });
   assert.equal(containers(), baselineContainers);

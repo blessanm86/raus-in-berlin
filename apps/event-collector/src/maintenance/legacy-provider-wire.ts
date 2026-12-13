@@ -38,6 +38,7 @@ export class LegacyBrokerError extends Error {
       | 'wall-time-cap'
       | 'compute-time-cap'
       | 'worker-exit'
+      | 'unsupported-scope'
       | 'invalid-outcome'
       | 'host-transport'
       | 'isolation-unavailable'
