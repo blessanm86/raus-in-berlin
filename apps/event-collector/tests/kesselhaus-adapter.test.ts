@@ -219,6 +219,58 @@ describe('Kesselhaus deterministic adapter with synthetic source graph', () => {
     expect(outcome.partitions[0]!.visitedUrls).toContain(`${CALENDAR}?part=2002-10`);
     expect(outcome.partitions[0]!.emptyEvidence).toHaveLength(302);
   }, 20000);
+  it('reports the nonterminal navigation root once without changing coverage proof', async () => {
+    const { rootHtml, monthHtml, inScopeDate, outOfScopeDate, month } = JSON.parse(
+      readFileSync(
+        new URL('./fixtures/kesselhaus-adapter/navigation-root.json', import.meta.url),
+        'utf8',
+      ),
+    );
+    const monthUrl = `${CALENDAR}?part=${month}`;
+    const replay = (date: string, root = rootHtml) =>
+      kesselhausAdapter.collect(
+        { runId, scope: { kind: 'date-bounded', from: date, to: date } },
+        {
+          clock: () => timestamp,
+          transport: {
+            get: async (url) => {
+              if (url === CALENDAR) return response(url, root);
+              expect(url).toBe(monthUrl);
+              return response(url, monthHtml);
+            },
+          },
+        },
+      );
+    const rootRef = {
+      sourceId: SOURCE,
+      runId,
+      url: CALENDAR,
+      captureHash: hash(rootHtml),
+      locator: 'enabled-year-month-navigation',
+      excerpt: null,
+    };
+    const rootDiagnostics = (source: SourceOutcome) =>
+      source.diagnostics
+        .flatMap((d) => d.evidence)
+        .filter((ref) => ref.locator === rootRef.locator);
+    const nonterminal = await replay(inScopeDate);
+    expect(nonterminal.disposition).toBe('accepted');
+    const source = nonterminal.sources[0]!;
+    expect(source.partitions[0]!.visitedUrls).toEqual([CALENDAR, monthUrl]);
+    expect(source.scopeEvidence.map((ref) => ref.captureHash)).toEqual([hash(monthHtml)]);
+    expect(source.partitions[0]!.terminationEvidence).toEqual(source.scopeEvidence);
+    expect(rootDiagnostics(source)).toEqual([rootRef]);
+
+    const terminal = await replay(outOfScopeDate);
+    expect(terminal.disposition).toBe('accepted');
+    expect(terminal.sources[0]!.partitions[0]!.termination).toBe('explicit-empty');
+    expect(terminal.sources[0]!.scopeEvidence).toEqual([rootRef]);
+    expect(rootDiagnostics(terminal.sources[0]!)).toEqual([]);
+
+    const invalid = await replay(inScopeDate, '<script id="serverApp-state">{}</script>');
+    expect(invalid.disposition).toBe('quarantined');
+    expect(rootDiagnostics(invalid.sources[0]!)).toEqual([]);
+  });
   it('ignores unrelated preload hydration and resolves only exact target query', () => {
     const p = parser(),
       state = month('2026-10', [native()]);
