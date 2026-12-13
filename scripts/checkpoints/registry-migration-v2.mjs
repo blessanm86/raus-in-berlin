@@ -231,6 +231,30 @@ async function verifyReports(root, master, reports) {
   }
 }
 
+// UUIDv8: replaying one exact reviewed transition reuses its identity, while
+// changes to authority, review, output or time select another collision-resistant ID.
+function migrationCheckpointId(base, operatorCommit, reviewSha256, referenceTime, masterSha256) {
+  const bytes = Buffer.from(
+    sha256(
+      stableJson([
+        'registry-migration-v2',
+        base.pointer.manifest.sha256,
+        base.etag,
+        operatorCommit,
+        reviewSha256,
+        referenceTime,
+        masterSha256,
+      ]),
+    ).slice(0, 32),
+    'hex',
+  );
+  bytes[6] = (bytes[6] & 0x0f) | 0x80;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  return bytes
+    .toString('hex')
+    .replace(/^(........)(....)(....)(....)(............)$/, '$1-$2-$3-$4-$5');
+}
+
 function checkpointEstimate(base, prepared, paths) {
   const { manifest, pointer, pointerBytes, newObjectCount, uploadBytes } = prepared;
   const master = manifest.files.find((file) => file.path === MASTER);
@@ -346,6 +370,10 @@ export async function migrateRegistryV2({
   };
   const reports = operationReportPaths(proposal, { mode: 'verify-state', now: referenceTime });
   const paths = [MASTER, ...reports];
+  // Even a fixed-width random UUID can change the gzip size between plan and apply.
+  const checkpointId = base.pointer.manifest.key.endsWith('.gz')
+    ? migrationCheckpointId(base, operatorCommit, reviewSha256, referenceTime, masterSha256)
+    : undefined;
   const context = {
     root: writeRoot,
     base,
@@ -353,6 +381,7 @@ export async function migrateRegistryV2({
     now: referenceTime,
     validateMaster,
     maxNewObjects: 1,
+    checkpointId,
   };
   const prepared = await prepareObjectCheckpoint(context);
   onCheck?.('checkpoint-inventory');
@@ -392,7 +421,12 @@ export async function migrateRegistryV2({
     newRegistrySha256: review.newRegistrySha256,
     ...(review.activation === undefined ? {} : { activation: review.activation }),
     delta: review.delta,
-    result: { masterSha256, revision: proposal.revision, sequence: base.manifest.sequence + 1 },
+    result: {
+      masterSha256,
+      revision: proposal.revision,
+      sequence: base.manifest.sequence + 1,
+      ...(checkpointId ? { checkpointId, manifest: prepared.pointer.manifest } : {}),
+    },
     verificationPaths: paths,
     estimate,
     transferLimit: budget.maxBytes,
@@ -409,12 +443,14 @@ export async function migrateRegistryV2({
     preflight(actual) {
       if (!same(checkpointEstimate(base, actual, paths), estimate))
         fail('Checkpoint upload or transfer estimate changed');
+      if (checkpointId && !same(actual.pointer.manifest, plan.result.manifest))
+        fail('Checkpoint manifest differs from the exact reviewed plan');
       budget.preflight(estimate.remainingGetBytes);
     },
   });
   onCheck?.('saved-authority');
   const latest = await readLatestObjects(store, { budget });
-  if (latest?.pointer.manifest.sha256 !== saved.pointer.manifest.sha256)
+  if (!latest || !same(latest.pointer.manifest, saved.pointer.manifest))
     fail('Checkpoint authority changed during verification');
   onCheck?.('cold-restore');
   const coldRoot = join(root, 'verified');

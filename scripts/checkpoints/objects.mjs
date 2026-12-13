@@ -16,6 +16,15 @@ export const objectPrefix = 'collector/v2/';
 export const objectLatestKey = `${objectPrefix}latest.json`;
 export const objectPointerReadLimit = 4096;
 export const legacyObjectLatestKey = 'collector/v1/latest.json';
+export const objectManifestKeyPattern = /^collector\/v2\/manifests\/([a-f0-9]{64})\.json(\.gz)?$/;
+const objectKeyPattern = /^collector\/v2\/objects\/[a-f0-9]{64}\.gz$/;
+const legacyImmutableKeyPattern =
+  /^collector\/v1\/(?:archives\/[a-f0-9]{64}\.json\.gz|manifests\/[a-f0-9]{64}\.json)$/;
+export const isImmutableCheckpointKey = (key) =>
+  objectKeyPattern.test(key) ||
+  objectManifestKeyPattern.test(key) ||
+  legacyImmutableKeyPattern.test(key);
+const maxDecodedManifestBytes = 64 * 1024 ** 2;
 export const objectPolicy = Object.freeze({
   recoveryDays: 14,
   previousCheckpoints: 4,
@@ -65,10 +74,9 @@ export class TransferBudget {
     if (!integer(bytes) || this.reservedBytes + bytes > this.maxBytes)
       fail('Transfer budget exhausted before download');
   }
-  async get(store, key, maxBytes, { diskHash, ...options } = {}) {
-    const manifestHash =
-      options.useCache === true &&
-      /^collector\/v2\/manifests\/([a-f0-9]{64})\.json$/.exec(key)?.[1];
+  async get(store, key, maxBytes, { diskHash, manifestWireHash, ...options } = {}) {
+    const match = options.useCache === true && objectManifestKeyPattern.exec(key);
+    const manifestHash = match && (match[2] ? manifestWireHash : match[1]);
     const cached = manifestHash && this.#manifestCache.get(store)?.get(key);
     if (cached) {
       if (!integer(maxBytes) || cached.bytes.length > maxBytes)
@@ -147,12 +155,14 @@ const requireBudget = (budget) => {
   return budget;
 };
 function descriptor(d, kind) {
-  const suffix = kind === 'objects' ? 'gz' : 'json';
+  const compressed = kind === 'manifests' && typeof d?.key === 'string' && d.key.endsWith('.gz');
+  const suffix = kind === 'objects' ? 'gz' : compressed ? 'json.gz' : 'json';
   if (
     !d ||
     !HASH.test(d.sha256) ||
     !integer(d.size) ||
     d.size > (kind === 'objects' ? limits.archive : limits.metadata) ||
+    (compressed && (typeof d.wireSha256 !== 'string' || !HASH.test(d.wireSha256))) ||
     d.key !== `${objectPrefix}${kind}/${d.sha256}.${suffix}`
   )
     fail('Invalid object checkpoint descriptor');
@@ -252,8 +262,12 @@ function stateSchema(latest) {
   if (!latest || latest.pointer?.schemaVersion !== 2)
     fail('Expected explicit v2 checkpoint; migrate legacy state first');
   const d = descriptor(latest.pointer.manifest, 'manifests'),
-    body = json(latest.manifest);
-  if (body.length !== d.size || sha256(body) !== d.sha256)
+    body = json(latest.manifest),
+    compressed = d.key.endsWith('.gz');
+  if (
+    (compressed ? body.length > maxDecodedManifestBytes : body.length !== d.size) ||
+    sha256(body) !== d.sha256
+  )
     fail('Manifest does not match authenticated pointer');
   return manifestSchema(latest.manifest);
 }
@@ -269,13 +283,30 @@ const manifestFields = [
 ];
 async function verified(store, d, kind, budget, diskCache = true) {
   descriptor(d, kind);
+  const wireHash = kind === 'manifests' && d.key.endsWith('.gz') ? d.wireSha256 : d.sha256;
   const value = await requireBudget(budget).get(store, d.key, d.size, {
     useCache: true,
-    diskHash: diskCache ? d.sha256 : undefined,
+    diskHash: diskCache ? wireHash : undefined,
+    manifestWireHash: kind === 'manifests' ? wireHash : undefined,
   });
-  if (!value || value.bytes.length !== d.size || sha256(value.bytes) !== d.sha256)
-    fail('Object checkpoint hash mismatch or missing blob');
+  if (!value || value.bytes.length !== d.size || sha256(value.bytes) !== wireHash)
+    fail(
+      kind === 'manifests'
+        ? 'Object manifest hash mismatch or missing blob'
+        : 'Object checkpoint hash mismatch or missing blob',
+    );
   return value.bytes;
+}
+// The manifest pin identifies the canonical JSON across encodings. Authenticate
+// wire bytes before decompression, and verify the JSON pin before exposing rows.
+export async function readObjectManifest(store, d, budget, diskCache = true) {
+  const wire = await verified(store, d, 'manifests', budget, diskCache);
+  if (!d.key.endsWith('.gz')) return manifestSchema(JSON.parse(wire));
+  const body = gunzipSync(wire, { maxOutputLength: maxDecodedManifestBytes });
+  if (sha256(body) !== d.sha256) fail('Decoded manifest hash mismatch');
+  const manifest = manifestSchema(JSON.parse(body));
+  if (!body.equals(json(manifest))) fail('Noncanonical object checkpoint manifest');
+  return manifest;
 }
 export async function readLatestObjects(store, { budget, diskCache = true } = {}) {
   const current = await requireBudget(budget).get(store, objectLatestKey, objectPointerReadLimit, {
@@ -287,11 +318,9 @@ export async function readLatestObjects(store, { budget, diskCache = true } = {}
     fail('Invalid object latest pointer');
   if (pointer.maintenance !== undefined)
     fail('Private checkpoint maintenance fence is active; collector remains paused');
-  const manifest = manifestSchema(
-    JSON.parse(await verified(store, pointer.manifest, 'manifests', budget, diskCache)),
-  );
+  const manifest = await readObjectManifest(store, pointer.manifest, budget, diskCache);
   const latest = { etag: current.etag, pointer, manifest };
-  stateSchema(latest);
+  if (!pointer.manifest.key.endsWith('.gz')) stateSchema(latest);
   return latest;
 }
 function recoveryObjects(manifest) {
@@ -302,9 +331,7 @@ function recoveryObjects(manifest) {
   return { captures: [...captures].sort(), other: [...other].sort() };
 }
 async function readRecoveryManifest(store, root, budget) {
-  const manifest = manifestSchema(
-    JSON.parse(await verified(store, root.manifest, 'manifests', budget)),
-  );
+  const manifest = await readObjectManifest(store, root.manifest, budget);
   assertKnownCheckpointFields(manifest, manifestFields);
   if (manifest.createdAt !== root.createdAt) fail('Recovery checkpoint timestamp mismatch');
   return manifest;
@@ -460,17 +487,30 @@ export async function prepareObjectUploads({
   };
 }
 
-function encodeManifest(manifest) {
-  let body = json(manifest);
-  if (body.length > limits.metadata && manifest.retained.some((r) => r.objects)) {
+function encodeManifest(manifest, compressed) {
+  let canonical = json(manifest);
+  const wire = () =>
+    !compressed
+      ? canonical
+      : canonical.length <= maxDecodedManifestBytes
+        ? gzipSync(canonical)
+        : null;
+  let body = wire();
+  if ((!body || body.length > limits.metadata) && manifest.retained.some((r) => r.objects)) {
     manifest.retained = manifest.retained.map(({ objects, ...r }) => r);
-    body = json(manifest);
+    canonical = json(manifest);
+    body = wire();
   }
-  if (body.length > limits.metadata) fail('Object manifest bound exceeded');
-  const digest = sha256(body);
+  if (!body || body.length > limits.metadata) fail('Object manifest bound exceeded');
+  const digest = sha256(canonical);
   const pointer = {
     schemaVersion: 2,
-    manifest: { key: `${objectPrefix}manifests/${digest}.json`, sha256: digest, size: body.length },
+    manifest: {
+      key: `${objectPrefix}manifests/${digest}.json${compressed ? '.gz' : ''}`,
+      sha256: digest,
+      size: body.length,
+      ...(compressed ? { wireSha256: sha256(body) } : {}),
+    },
   };
   return { pointer, manifest, body, pointerBytes: json(pointer) };
 }
@@ -484,6 +524,8 @@ export async function prepareObjectCheckpoint({
   removePaths = [],
   now,
   maxNewObjects,
+  compressManifest = false,
+  checkpointId = randomUUID(),
 }) {
   if (!/^[a-f0-9]{40}$/.test(sourceCommit) || !date(now) || typeof validateMaster !== 'function')
     fail('Invalid checkpoint save context');
@@ -543,14 +585,15 @@ export async function prepareObjectCheckpoint({
     : [];
   const manifest = manifestSchema({
     schemaVersion: 2,
-    checkpointId: randomUUID(),
+    checkpointId,
     sequence: (previous?.sequence ?? 0) + 1,
     createdAt: now,
     sourceCommit,
     files: [...merged.values()].sort((a, b) => a.path.localeCompare(b.path)),
     retained,
   });
-  return { ...encodeManifest(manifest), uploads, local, newObjectCount, uploadBytes };
+  const compressed = compressManifest || base?.pointer.manifest.key.endsWith('.gz');
+  return { ...encodeManifest(manifest, compressed), uploads, local, newObjectCount, uploadBytes };
 }
 
 /** Preserve nonmaterialized descriptors. Explicit removals are supplied only by reviewed retention policy. */
@@ -569,6 +612,8 @@ export async function saveObjectCheckpoint({
   preflight,
   reclaimHeadroom,
   indexRecovery = false,
+  compressManifest = false,
+  checkpointId,
   provesNoChange,
 }) {
   requireBudget(budget);
@@ -599,6 +644,8 @@ export async function saveObjectCheckpoint({
     removePaths,
     now,
     maxNewObjects,
+    compressManifest,
+    checkpointId,
   });
   const { manifest, uploads, local, newObjectCount, uploadBytes } = prepared;
   const assertCurrent = async () => {
@@ -636,7 +683,9 @@ export async function saveObjectCheckpoint({
             i === 0 ? base.manifest : await readRecoveryManifest(store, r, budget),
           ),
         };
-  const { pointer, body, pointerBytes } = indexRecovery ? encodeManifest(manifest) : prepared;
+  const { pointer, body, pointerBytes } = indexRecovery
+    ? encodeManifest(manifest, prepared.pointer.manifest.key.endsWith('.gz'))
+    : prepared;
   await preflight?.({ pointer, manifest, pointerBytes, newObjectCount, uploadBytes });
   const headroomError = 'Private storage headroom exhausted; no objects deleted';
   const requiredBytes = uploadBytes + body.length + pointerBytes.length;
@@ -660,7 +709,10 @@ export async function saveObjectCheckpoint({
       await store.put(key, bytes, null);
     } catch {
       // An interrupted prior attempt may have already created identical immutable content.
-      const expected = { key, sha256: sha256(bytes), size: bytes.length };
+      const expected =
+        kind === 'manifests'
+          ? pointer.manifest
+          : { key, sha256: sha256(bytes), size: bytes.length };
       const existing = await verified(store, expected, kind, budget);
       if (!existing.equals(bytes)) fail('Immutable object conflict');
       return;
@@ -771,13 +823,9 @@ export async function planObjectGarbageCollection({
     if (rootSizes.has(item.key) && rootSizes.get(item.key) !== item.size)
       fail('Retained manifest listing size mismatch');
     if (item.key.startsWith('collector/v1/')) {
-      const immutableLegacy =
-        /^collector\/v1\/(?:archives\/[a-f0-9]{64}\.json\.gz|manifests\/[a-f0-9]{64}\.json)$/.test(
-          item.key,
-        );
       if (
         legacyExpired &&
-        immutableLegacy &&
+        legacyImmutableKeyPattern.test(item.key) &&
         Date.parse(now) - Date.parse(item.uploadedAt) > objectPolicy.recoveryDays * DAY
       )
         candidates.push({ key: item.key, size: item.size });
@@ -787,7 +835,8 @@ export async function planObjectGarbageCollection({
     if (!item.key.startsWith(objectPrefix)) continue;
     if (
       item.key !== objectLatestKey &&
-      !/^collector\/v2\/(?:objects\/[a-f0-9]{64}\.gz|manifests\/[a-f0-9]{64}\.json)$/.test(item.key)
+      !objectKeyPattern.test(item.key) &&
+      !objectManifestKeyPattern.test(item.key)
     )
       fail('Unexpected v2 storage key');
     if (

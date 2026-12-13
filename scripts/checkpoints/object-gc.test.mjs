@@ -26,7 +26,7 @@ const now = '2026-01-20T00:00:00.000Z',
   token = 'f'.repeat(64);
 const meter = () => new TransferBudget(10 * 1024 ** 2);
 const validateMaster = (bytes) => assert.equal(JSON.parse(bytes).schemaVersion, 1);
-async function fixture(t) {
+async function fixture(t, mixed = false) {
   const parent = await mkdtemp(join(tmpdir(), 'gc-apply-test-'));
   t.after(() => rm(parent, { recursive: true, force: true }));
   const root = join(parent, 'source');
@@ -68,18 +68,24 @@ async function fixture(t) {
       blobs.delete(key);
     },
   };
-  await saveObjectCheckpoint({
+  const context = {
     store,
     root,
-    base: null,
     sourceCommit,
     validateMaster,
-    bootstrap: true,
-    budget: meter(),
     now: old,
-  });
+  };
+  await saveObjectCheckpoint({ ...context, base: null, bootstrap: true, budget: meter() });
+  if (mixed) {
+    for (let i = 0; i < 2; i++) {
+      const budget = meter();
+      const base = await readLatestObjects(store, { budget });
+      await saveObjectCheckpoint({ ...context, base, budget, compressManifest: true });
+    }
+  }
   const state = await readLatestObjects(store, { budget: meter() });
   const garbage = ['b', 'c'].map((c) => `collector/v2/objects/${c.repeat(64)}.gz`);
+  if (mixed) garbage.unshift(`collector/v2/manifests/${'d'.repeat(64)}.json.gz`);
   for (const key of garbage) blobs.set(key, { bytes: Buffer.from('garbage'), uploadedAt: old });
   const plan = await planObjectGarbageCollection({
     store,
@@ -100,15 +106,16 @@ async function fixture(t) {
   return { root, store, state, plan, garbage, apply };
 }
 test('reviewed apply deletes exact unreachable keys and releases maintenance preserving shared authority', async (t) => {
-  const f = await fixture(t),
+  const f = await fixture(t, true),
     rootKeys = [
       objectLatestKey,
       f.state.pointer.manifest.key,
+      ...f.state.manifest.retained.map((root) => root.manifest.key),
       ...f.state.manifest.files.map((f) => f.object.key),
     ];
   const result = await f.apply();
   assert.deepEqual(result.deletedKeys, f.garbage);
-  assert.equal(result.deletedBytes, 14);
+  assert.equal(result.deletedBytes, 21);
   assert.equal(result.maintenanceReleased, true);
   for (const key of rootKeys) assert(f.store.blobs.has(key));
   assert.deepEqual(f.store.deletes, f.garbage);

@@ -1774,6 +1774,7 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
     now: clock(),
     budget: new TransferBudget(32 * 1024 ** 2),
     validateMaster: (bytes, opts) => validateMaster(bytes, { ...opts, registry }),
+    compressManifest: true,
   });
   const snapshot = exportPublicSnapshot(seed.master, { now: clock() });
   assert.equal(snapshot.events.length, 2);
@@ -1837,6 +1838,7 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   );
   const summary = JSON.parse(await readFile(join(fullRoot, 'publication/summary.json')));
   assert.equal(summary.coverageTotal, 3);
+  assert.match(summary.checkpoint.key, /\.json\.gz$/);
 });
 
 for (const changed of [false, true]) {

@@ -243,6 +243,7 @@ async function currentFixture(t, variant = '') {
     budget: budget(),
     bootstrap: true,
     now: currentFinished,
+    compressManifest: variant === 'compressed',
   });
   const plan = {
     schemaVersion: 1,
@@ -301,7 +302,7 @@ async function currentFixture(t, variant = '') {
 }
 
 test('current evidence exports only the exact original sidecars and opted-in bodies with scoped graph receipts', async (t) => {
-  const f = await currentFixture(t);
+  const f = await currentFixture(t, 'compressed');
   const receipt = await f.run();
   assert.deepEqual(
     receipt.sources.map((s) => [s.sourceId, s.coverage, s.selectedResponses, s.selectedAttempts]),
@@ -594,6 +595,7 @@ async function retainedFixture(t, variant, sidecarCount = 2) {
     budget: budget(),
     bootstrap: true,
     now: retainedEnd,
+    compressManifest: variant === 'compressed',
   });
   await unlink(join(root, reportPath(retainedRun)));
   const second = await saveObjectCheckpoint({
@@ -652,7 +654,7 @@ async function retainedFixture(t, variant, sidecarCount = 2) {
 }
 
 test('recover only the pinned historical report and response pack using a GET-only capability', async (t) => {
-  const fixture = await retainedFixture(t);
+  const fixture = await retainedFixture(t, 'compressed');
   const receipt = await fixture.run();
   const { reads, first, second, output } = fixture;
   const objectKeys = ['data/runs/', captureRoot + '/sha256/'].map(
@@ -687,6 +689,17 @@ test('recover only the pinned historical report and response pack using a GET-on
     await readFile(join(output, 'receipt.json'), 'utf8'),
     /PRIVATE REPORT DETAIL|unrelated\.example/,
   );
+});
+
+test('compressed retained recovery rejects a different historical wire pin before reading that root', async (t) => {
+  const fixture = await retainedFixture(t, 'compressed');
+  fixture.plan.candidate.manifest = {
+    ...fixture.plan.candidate.manifest,
+    wireSha256: 'b'.repeat(64),
+  };
+  await assert.rejects(fixture.run(), /Exact retained root required/);
+  assert.deepEqual(fixture.reads, [objectLatestKey, fixture.second.pointer.manifest.key]);
+  assert.deepEqual(await readdir(fixture.parent), ['seed']);
 });
 
 test('wrong authority, fence, missing root, expiry and wrong historical coordinates stop before payload GET', async (t) => {

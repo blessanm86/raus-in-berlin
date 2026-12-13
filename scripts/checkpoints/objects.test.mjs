@@ -96,6 +96,56 @@ function repin(state, change) {
   };
   return changed;
 }
+test('compressed checkpoints keep the canonical pin, use wire budgets, and remain writable', async (t) => {
+  const f = await fixture(t);
+  const plain = await f.save(null);
+  assert.match(plain.pointer.manifest.key, /\.json$/);
+  const saved = await f.save(await latest(f.store), { compressManifest: true });
+  const { manifest: descriptor } = saved.pointer;
+  const canonical = Buffer.from(JSON.stringify(saved.manifest) + '\n');
+  const pointerSize = f.store.blobs.get(objectLatestKey).bytes.length;
+  const wire = f.store.blobs.get(descriptor.key).bytes;
+  assert.match(descriptor.key, /\.json\.gz$/);
+  assert.equal(descriptor.sha256, sha256(canonical));
+  assert.equal(descriptor.size, wire.length);
+  assert(wire.length < canonical.length);
+  assert.deepEqual(saved.manifest.retained[0].manifest, plain.pointer.manifest);
+
+  // Leave room for two fresh pointer reads and only one immutable body.
+  const meter = new TransferBudget(4096 + pointerSize + wire.length);
+  const state = await readLatestObjects(f.store, { budget: meter });
+  assert.deepEqual(await readLatestObjects(f.store, { budget: meter }), state);
+  assert.equal(meter.receivedBytes, 2 * pointerSize + wire.length);
+  assert.equal(meter.summary().manifestCacheHits, 1);
+  const next = await f.save(state);
+  assert.match(next.pointer.manifest.key, /\.json\.gz$/);
+  assert.deepEqual(next.manifest.retained[0].manifest, descriptor);
+});
+
+test('compressed readers reject wrong wire bytes, the wrong JSON pin and oversized decoded output', async (t) => {
+  const f = await fixture(t);
+  const saved = await f.save(null, { compressManifest: true });
+  const { manifest: descriptor } = saved.pointer;
+  const blob = f.store.blobs.get(descriptor.key);
+  const pointer = f.store.blobs.get(objectLatestKey);
+  blob.bytes = Buffer.alloc(descriptor.size);
+  await assert.rejects(latest(f.store), /hash mismatch/);
+
+  const replaceWire = (decoded) => {
+    blob.bytes = gzipSync(decoded);
+    pointer.bytes = Buffer.from(
+      JSON.stringify({
+        schemaVersion: 2,
+        manifest: { ...descriptor, size: blob.bytes.length, wireSha256: sha256(blob.bytes) },
+      }),
+    );
+  };
+  replaceWire(JSON.stringify({ ...saved.manifest, sequence: 42 }) + '\n');
+  await assert.rejects(latest(f.store), /Decoded manifest hash mismatch/);
+  replaceWire(Buffer.alloc(64 * 1024 ** 2 + 1));
+  await assert.rejects(latest(f.store), { code: 'ERR_BUFFER_TOO_LARGE' });
+});
+
 test('selected master restore does not read captures/backups; content hashes and immutable caching survive', async (t) => {
   const f = await fixture(t),
     capture = Buffer.from('evidence'.repeat(1000));
