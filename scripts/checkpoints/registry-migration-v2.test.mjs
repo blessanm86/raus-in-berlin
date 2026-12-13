@@ -202,7 +202,10 @@ function memoryStore() {
   };
 }
 
-async function fixture(t, { withMonarch = false, largeCheckpoint = false } = {}) {
+async function fixture(
+  t,
+  { withMonarch = false, largeCheckpoint = false, compressManifest = false } = {},
+) {
   const parent = await mkdtemp(join(tmpdir(), 'registry-v2-'));
   t.after(() => rm(parent, { recursive: true, force: true }));
   const cwd = join(parent, 'repository');
@@ -299,6 +302,7 @@ async function fixture(t, { withMonarch = false, largeCheckpoint = false } = {})
     validateMaster,
     now: seedTime,
     budget: new TransferBudget(limit),
+    compressManifest,
   });
   if (largeCheckpoint) {
     // Grow the authenticated inventory without materializing thousands of files.
@@ -469,6 +473,41 @@ test('reviewed inactive registry apply changes exactly the two version fields an
     /authority changed/,
   );
   await assert.rejects(readLatest(f.store), /[Vv]2/);
+});
+
+test('a cold compressed registry migration replays the exact reviewed manifest and transfer estimate', async (t) => {
+  const f = await fixture(t, { compressManifest: true });
+  const { plan, planSha256 } = await f.migrate();
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const repeat = await f.migrate();
+    assert.deepEqual(repeat.plan, plan);
+    assert.equal(repeat.planSha256, planSha256);
+  }
+  const later = await f.migrate({ referenceTime: '2026-11-26T12:00:00.001Z' });
+  assert.notEqual(later.plan.result.checkpointId, plan.result.checkpointId);
+  await assert.rejects(
+    f.migrate({ mode: 'apply', reviewedPlanSha256: later.planSha256 }),
+    /exact reviewed plan/,
+  );
+  assert.deepEqual(f.store.writes, []);
+
+  const applied = await f.migrate({ mode: 'apply', reviewedPlanSha256: planSha256 });
+  const latest = await readLatestObjects(f.store, { budget: new TransferBudget(limit) });
+  assert.deepEqual(applied.plan, plan);
+  assert.equal(applied.planSha256, planSha256);
+  assert.equal(applied.coldRestoreVerified, true);
+  assert.match(latest.pointer.manifest.key, /\.json\.gz$/);
+  assert.deepEqual(latest.pointer.manifest, plan.result.manifest);
+  assert.equal(latest.manifest.checkpointId, plan.result.checkpointId);
+  assert.notEqual(latest.manifest.checkpointId, f.base.manifest.checkpointId);
+  assert.deepEqual(latest.manifest.retained[0].manifest, f.base.pointer.manifest);
+  assert.equal(
+    plan.estimate.manifestBytes,
+    f.store.blobs.get(latest.pointer.manifest.key).bytes.length,
+  );
+  assert.ok(
+    applied.transfer.receivedBytes <= plan.initialGetBytes + plan.estimate.remainingGetBytes,
+  );
 });
 
 test('unadmitted or tampered reviews, changed code, stale pins and unexpected source changes stop before writes', async (t) => {

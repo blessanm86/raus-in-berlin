@@ -139,6 +139,9 @@ export async function recoverRetainedEvidence({ reader, output, plan, budget, no
   const pin = plan?.candidate;
   const historical = pin?.manifest;
   const currentHash = plan?.lastRecordedCurrentManifestSha256;
+  const historicalKey =
+    typeof historical?.key === 'string' && objectManifestKeyPattern.exec(historical.key);
+  const compressed = Boolean(historicalKey?.[2]);
   requireFact(
     budget instanceof TransferBudget &&
       budget.maxBytes <= recoveryBytes &&
@@ -146,8 +149,9 @@ export async function recoverRetainedEvidence({ reader, output, plan, budget, no
       hash.test(currentHash) &&
       hash.test(historical?.sha256) &&
       historical.sha256 !== currentHash &&
-      typeof historical.key === 'string' &&
-      objectManifestKeyPattern.exec(historical.key)?.[1] === historical.sha256 &&
+      historicalKey?.[1] === historical.sha256 &&
+      (!compressed ||
+        (typeof historical.wireSha256 === 'string' && hash.test(historical.wireSha256))) &&
       Number.isSafeInteger(historical.size) &&
       historical.size > 0 &&
       historical.size <= limits.metadata &&
@@ -180,7 +184,8 @@ export async function recoverRetainedEvidence({ reader, output, plan, budget, no
     (r) =>
       r.manifest.key === historical.key &&
       r.manifest.sha256 === historical.sha256 &&
-      r.manifest.size === historical.size,
+      r.manifest.size === historical.size &&
+      (!compressed || r.manifest.wireSha256 === historical.wireSha256),
     'Exact retained root required',
   );
   const expiresAt = Date.parse(retained.createdAt) + objectPolicy.recoveryDays * day;
@@ -238,7 +243,7 @@ export async function recoverRetainedEvidence({ reader, output, plan, budget, no
     await restoreObjectPaths({
       store,
       root: scratch,
-      latest: { pointer: { schemaVersion: 2, manifest: historical }, manifest },
+      latest: { pointer: { schemaVersion: 2, manifest: retained.manifest }, manifest },
       paths: selected.map((f) => f.path),
       budget,
       createRoot: false,

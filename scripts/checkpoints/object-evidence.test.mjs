@@ -691,6 +691,17 @@ test('recover only the pinned historical report and response pack using a GET-on
   );
 });
 
+test('compressed retained recovery rejects a different historical wire pin before reading that root', async (t) => {
+  const fixture = await retainedFixture(t, 'compressed');
+  fixture.plan.candidate.manifest = {
+    ...fixture.plan.candidate.manifest,
+    wireSha256: 'b'.repeat(64),
+  };
+  await assert.rejects(fixture.run(), /Exact retained root required/);
+  assert.deepEqual(fixture.reads, [objectLatestKey, fixture.second.pointer.manifest.key]);
+  assert.deepEqual(await readdir(fixture.parent), ['seed']);
+});
+
 test('wrong authority, fence, missing root, expiry and wrong historical coordinates stop before payload GET', async (t) => {
   const cases = [
     [

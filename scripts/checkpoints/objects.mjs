@@ -525,6 +525,7 @@ export async function prepareObjectCheckpoint({
   now,
   maxNewObjects,
   compressManifest = false,
+  checkpointId = randomUUID(),
 }) {
   if (!/^[a-f0-9]{40}$/.test(sourceCommit) || !date(now) || typeof validateMaster !== 'function')
     fail('Invalid checkpoint save context');
@@ -584,7 +585,7 @@ export async function prepareObjectCheckpoint({
     : [];
   const manifest = manifestSchema({
     schemaVersion: 2,
-    checkpointId: randomUUID(),
+    checkpointId,
     sequence: (previous?.sequence ?? 0) + 1,
     createdAt: now,
     sourceCommit,
@@ -612,6 +613,7 @@ export async function saveObjectCheckpoint({
   reclaimHeadroom,
   indexRecovery = false,
   compressManifest = false,
+  checkpointId,
   provesNoChange,
 }) {
   requireBudget(budget);
@@ -643,6 +645,7 @@ export async function saveObjectCheckpoint({
     now,
     maxNewObjects,
     compressManifest,
+    checkpointId,
   });
   const { manifest, uploads, local, newObjectCount, uploadBytes } = prepared;
   const assertCurrent = async () => {
