@@ -21,7 +21,7 @@ const status = (error) => error?.$metadata?.httpStatusCode;
 const maxListAttempts = 100;
 const maxListKeys = 1000;
 
-export function r2Client(env = process.env) {
+export function r2Client(env = process.env, { requestHandler } = {}) {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = r2Credentials(env);
   if (
     !/^[a-f0-9]{32}$/.test(R2_ACCOUNT_ID ?? '') ||
@@ -38,6 +38,7 @@ export function r2Client(env = process.env) {
     requestChecksumCalculation: 'WHEN_REQUIRED',
     responseChecksumValidation: 'WHEN_REQUIRED',
     credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
+    ...(requestHandler !== undefined && { requestHandler }),
   });
 }
 

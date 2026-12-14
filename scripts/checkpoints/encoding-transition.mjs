@@ -34,6 +34,7 @@ export async function transitionCheckpointEncoding({
   operatorCommit,
   referenceTime,
   authority,
+  storageTargetSha256,
   writerWindowSha256,
   writerWindowConfirmed,
   reviewedPlanSha256,
@@ -67,6 +68,7 @@ export async function transitionCheckpointEncoding({
       typeof referenceTime !== 'string' ||
       !Number.isFinite(Date.parse(referenceTime)) ||
       new Date(referenceTime).toISOString() !== referenceTime ||
+      (storageTargetSha256 !== undefined && !hash(storageTargetSha256)) ||
       !hash(writerWindowSha256) ||
       ((writing || authority !== undefined) &&
         !['manifestSha256', 'etagSha256', 'masterSha256', 'registrySha256'].every((key) =>
@@ -121,6 +123,7 @@ export async function transitionCheckpointEncoding({
       operatorCommit,
       referenceTime,
       writerWindowSha256,
+      ...(storageTargetSha256 !== undefined && { storageTargetSha256 }),
       authority: {
         descriptor: manifest,
         etagSha256,
