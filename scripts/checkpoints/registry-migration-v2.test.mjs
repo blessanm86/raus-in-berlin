@@ -7,6 +7,7 @@ import { dirname, join } from 'node:path';
 import { Readable } from 'node:stream';
 import { test } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { defaultRegistry } from '../../apps/event-collector/dist/cli/config.js';
 import { MasterSchema, stableJson } from '../../apps/event-collector/dist/storage/master.js';
 import { report } from '../../apps/event-collector/tests/fixtures/storage-domain.ts';
 import { reportPath } from '../collection/object-paths.mjs';
@@ -19,6 +20,7 @@ import {
 import { migrateRegistryV2 } from './registry-migration-v2.mjs';
 import { transitionCheckpointEncoding } from './encoding-transition.mjs';
 import { runIsolatedEncodingOperator } from './isolated-encoding-operator.mjs';
+import { runIsolatedR2EncodingOperator } from './isolated-encoding-r2.mjs';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
 import { immutableObjectCache } from './object-cache.mjs';
 import {
@@ -220,7 +222,12 @@ function memoryStore() {
 
 async function fixture(
   t,
-  { withMonarch = false, largeCheckpoint = false, compressManifest = false } = {},
+  {
+    withMonarch = false,
+    largeCheckpoint = false,
+    compressManifest = false,
+    scheduled = false,
+  } = {},
 ) {
   const parent = await mkdtemp(join(tmpdir(), 'registry-v2-'));
   t.after(() => rm(parent, { recursive: true, force: true }));
@@ -256,6 +263,18 @@ async function fixture(
     })
       .update('registry transfer test')
       .digest('base64');
+  }
+  if (scheduled) {
+    const registry = await defaultRegistry();
+    Object.assign(input.master, {
+      registry,
+      venues: registry.venues,
+      locations: registry.locations,
+      sourceOccurrences: [],
+      occurrences: [],
+      revisions: [],
+      runs: [],
+    });
   }
   const master = MasterSchema.parse({ ...input.master, revision: 7 });
   const target = structuredClone(master.registry);
@@ -383,8 +402,8 @@ async function fixture(
   };
 }
 
-async function encodingFixture(t, { historical = false } = {}) {
-  const f = await fixture(t);
+async function encodingFixture(t, { historical = false, ...options } = {}) {
+  const f = await fixture(t, options);
   let base = f.base;
   if (historical) {
     await saveObjectCheckpoint({
@@ -429,8 +448,8 @@ async function encodingFixture(t, { historical = false } = {}) {
   return { ...f, base, authority, transition, apply };
 }
 
-async function isolatedEncodingFixture(t) {
-  const f = await encodingFixture(t);
+async function isolatedEncodingFixture(t, options) {
+  const f = await encodingFixture(t, options);
   git(f.cwd, 'update-ref', 'refs/remotes/origin/main', f.pins.operatorCommit);
   const scratchParent = join(f.parent, 'scratch');
   await mkdir(scratchParent, { mode: 0o700 });
@@ -603,6 +622,163 @@ test('isolated encoding does not retry or rewind when pointer CAS response is lo
   t.diagnostic(
     `lost CAS response: reported unknown; pointer attempts=1; cold read found ${target.sha256} at ETag ${current.etag}`,
   );
+});
+
+test('isolated R2 encoding signs explicit requests and bounds writes across apply outcomes', async (t) => {
+  for (const outcome of ['committed', 'expired', 'lost-response']) {
+    await t.test(outcome, async (t) => {
+      const f = await isolatedEncodingFixture(t, { scheduled: true });
+      const blobs = f.store.blobs;
+      blobs.set('unrelated/receipt', { bytes: Buffer.alloc(137) });
+      const usedBytes = await f.store.usedBytes();
+      let clock = Date.parse('2026-11-26T12:20:00.000Z');
+      t.mock.method(Date, 'now', () => clock);
+      const connection = {
+        accountId: 'a'.repeat(32),
+        bucket: 'synthetic-encoding-bucket',
+        accessKeyId: 'offline-synthetic-id',
+        secretAccessKey: 'offline-synthetic-secret',
+      };
+      const requests = [];
+      const response = (statusCode, bytes = Buffer.alloc(0), headers = {}) => ({
+        response: {
+          statusCode,
+          headers: { 'content-length': String(bytes.length), ...headers },
+          body: Readable.from([bytes]),
+        },
+      });
+      async function run(input = {}) {
+        const { connection: target = connection } = input;
+        let destroyed = 0;
+        const requestHandler = {
+          async handle({ method, hostname, path, headers, body, query }) {
+            const prefix = `/${target.bucket}`;
+            assert.equal(hostname, `${target.accountId}.eu.r2.cloudflarestorage.com`);
+            assert.match(headers.authorization, /Credential=offline-synthetic-id\//);
+            assert.ok(path.startsWith(`${prefix}/`), 'path-style access stays in the named bucket');
+            const key = decodeURIComponent(path.slice(prefix.length + 1));
+            const blob = blobs.get(key);
+            if (method === 'GET' && query['list-type'] === '2') {
+              requests.push(['LIST']);
+              const entries = [...blobs].map(
+                ([name, { bytes }]) =>
+                  `<Contents><Key>${name}</Key><Size>${bytes.length}</Size><LastModified>${seedTime}</LastModified></Contents>`,
+              );
+              return response(
+                200,
+                Buffer.from(
+                  `<ListBucketResult><IsTruncated>false</IsTruncated><KeyCount>${entries.length}</KeyCount>${entries.join('')}</ListBucketResult>`,
+                ),
+              );
+            }
+            if (method === 'GET') {
+              requests.push(['GET', key]);
+              return blob
+                ? response(200, blob.bytes, { etag: blob.etag })
+                : response(404, Buffer.from('<Error><Code>NoSuchKey</Code></Error>'));
+            }
+            requests.push([method, key, headers['if-none-match'], headers['if-match']]);
+            assert.equal(method, 'PUT');
+            assert.equal(blob ? headers['if-match'] : headers['if-none-match'], blob?.etag ?? '*');
+            blobs.set(key, { bytes: Buffer.from(body), etag: `"${sha256(body)}"` });
+            if (outcome === 'expired' && key !== objectLatestKey)
+              clock = Date.parse(f.window.expiresAt);
+            if (outcome === 'lost-response' && key === objectLatestKey)
+              throw Object.assign(Error('private backend detail'), { code: 'ECONNRESET' });
+            return response(200);
+          },
+          destroy() {
+            destroyed++;
+          },
+        };
+        try {
+          return await runIsolatedR2EncodingOperator(
+            {
+              connection,
+              cwd: f.cwd,
+              operatorCommit: f.pins.operatorCommit,
+              referenceTime,
+              window: f.window,
+              scratchParent: f.scratchParent,
+              authority: f.authority,
+              mode: 'plan',
+              ...input,
+            },
+            { requestHandler },
+          );
+        } finally {
+          assert.equal(destroyed, input.connection === null ? 0 : 1);
+          assert.deepEqual(await readdir(f.scratchParent), []);
+        }
+      }
+
+      const plan = await run();
+      assert.equal(plan.stage, 'planned');
+      assert.deepEqual(plan.r2Usage.operations, { get: 4, head: 0, put: 0, list: 1, delete: 0 });
+      assert.equal(plan.quota.usedBytes, usedBytes);
+      assert.deepEqual(
+        requests.map(([method]) => method),
+        ['GET', 'GET', 'GET', 'LIST', 'GET'],
+      );
+      const target = plan.plan.result.descriptor;
+      const approval = f.approve(plan);
+      const apply = { mode: 'apply', approval };
+      requests.length = 0;
+      if (outcome === 'committed') {
+        await assert.rejects(run({ connection: null }), {
+          evidence: {
+            stage: 'connection',
+            cas: 'not-attempted',
+            quota: { limitBytes: limits.store },
+          },
+        });
+        await assert.rejects(
+          run({ ...apply, approval: { ...approval, planSha256: 'a'.repeat(63) } }),
+          /stopped at approval/,
+        );
+        assert.deepEqual(requests, []);
+        await assert.rejects(
+          run({ ...apply, connection: { ...connection, bucket: 'another-synthetic-bucket' } }),
+          /stopped at review/,
+        );
+        assert.ok(requests.every(([method]) => method === 'GET'));
+        requests.length = 0;
+      }
+      let evidence;
+      if (outcome === 'committed') {
+        evidence = await run(apply);
+        assert.equal(evidence.stage, 'verified');
+        assert.equal(evidence.cas, 'committed');
+      } else {
+        await assert.rejects(run(apply), (error) => {
+          assert.equal(error.cause, undefined);
+          assert.doesNotMatch(
+            JSON.stringify(error) + error.message,
+            /private backend detail|offline-synthetic|synthetic-encoding-bucket/,
+          );
+          evidence = error.evidence;
+          assert.equal(evidence.stage, outcome === 'expired' ? 'write-window' : 'pointer-cas');
+          assert.equal(evidence.cas, outcome === 'expired' ? 'not-attempted' : 'unknown');
+          return true;
+        });
+      }
+      const expected = [['PUT', target.key, '*', undefined]];
+      if (outcome !== 'expired')
+        expected.push(['PUT', objectLatestKey, undefined, f.oldPointer.etag]);
+      assert.deepEqual(
+        requests.filter(([method]) => method !== 'GET' && method !== 'LIST'),
+        expected,
+      );
+      assert.equal(evidence.planSha256, plan.planSha256);
+      assert.equal(evidence.r2Usage.operations.put, expected.length);
+      assert.equal(evidence.quota.usedBytes, usedBytes);
+      assert.equal(sha256(blobs.get(target.key).bytes), target.wireSha256);
+      const current = await f.current();
+      if (outcome === 'expired') assert.deepEqual(current, f.oldPointer);
+      else assert.deepEqual(JSON.parse(current.bytes).manifest, target);
+      t.diagnostic(`${evidence.stage}, CAS ${evidence.cas}, ${expected.length} conditional PUTs`);
+    });
+  }
 });
 
 function mockEncodingR2(blobs, { readOnly = false, priorFailures = 0, coldPageSize = 2 } = {}) {
