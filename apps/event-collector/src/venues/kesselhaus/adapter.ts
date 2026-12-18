@@ -263,17 +263,23 @@ export function createCalendarParser(request: {
             : null;
         const to = scope?.kind === 'date-bounded' && scope.to ? scope.to.slice(0, 7) : null;
         expected = advertised.filter((part) => (!from || part >= from) && (!to || part <= to));
+        result.evidenceLocator = 'enabled-year-month-navigation';
         if (!expected.length) {
           result.termination = 'explicit-empty';
           result.emptyEvidence = true;
           result.scopeProven = true;
           result.locationIds = kesselhausRegistry.sources[0]!.servedLocationIds;
+        } else {
+          diagnostics.push({
+            code: 'calendar-navigation',
+            message: 'Enabled calendar navigation establishes the month request graph',
+            evidence: [evidence(page, result.evidenceLocator)],
+          });
         }
         result.links = expected!.map((part) => ({
           url: `${CALENDAR}?part=${part}`,
           kind: 'month',
         }));
-        result.evidenceLocator = 'enabled-year-month-navigation';
         return result;
       }
       const part = url.searchParams.get('part');
