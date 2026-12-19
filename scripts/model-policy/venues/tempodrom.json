@@ -200,6 +200,20 @@
       ],
       "retiresLegacy": "tempodrom",
       "legacyParityHash": "b26cb457e7af15e62e57d3e941e0a9db5c462dde0a610b962c1a9492a803cf70"
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/tempodrom/optional-table-doors.html",
+      "packages": [
+        {
+          "slug": "tempodrom",
+          "version": "tempodrom-programme-v2",
+          "bundleHash": "f6098517531c37317f41b0c0a650dd36b1de4359f8e3007c846d2ef2391c8560",
+          "promotionHash": "a4d7743ee0fc907d6164084f795ad77f6be6a7ef4d231f94177c50f7bc736875",
+          "replayEvidenceHash": "900cb8fbd2ab2db832038f929eee7a38cb7e86151f5fb25948761091cbca8a1a",
+          "replacesPromotionHash": "a97cdc60d09b53276a68710b8cc977cede908cedb7e34beefe0d9a0e85cf100f"
+        }
+      ]
     }
   ]
 }
