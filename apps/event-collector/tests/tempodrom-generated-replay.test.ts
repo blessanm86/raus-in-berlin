@@ -460,6 +460,39 @@ describe.skipIf(!available)('Tempodrom source-derived positive fields', () => {
       ).toBe('13:00');
     }
   });
+  it('keeps all 25 Holiday on Ice slots without turning “usually” into doors times', async () => {
+    const before = 'Der Einlass ist jeweils 1 Stunde vorher.';
+    const after = 'Der Einlass ist meistens 1 Stunde vorher.';
+    const target = url('holiday_on_ice');
+    const { outcome: original, requested: originalRequests } = await (baseline ??= collect());
+    const { outcome, provider, requested } = await collect({
+      mutate: mutation('holiday_on_ice', before, after),
+    });
+    expect(provider.disposition).toBe('accepted');
+    expect(outcome.scopeComplete).toBe(true);
+    expect(requested).toEqual(originalRequests);
+
+    const slots = original.observations.filter((o) => o.eventUrl === target);
+    expect(slots).toHaveLength(25);
+    // The capture evidence and payload hash change with the edited description and doors.
+    expect(
+      outcome.observations
+        .filter((o) => o.eventUrl === target)
+        .map(({ evidence: _evidence, payloadHash: _hash, ...o }) => o),
+    ).toEqual(
+      slots.map(({ evidence: _evidence, payloadHash: _hash, ...o }) => ({
+        ...o,
+        facts: {
+          ...o.facts,
+          description: o.facts.description!.replace(before, after),
+          schedule: { ...o.facts.schedule, doors: null },
+        },
+      })),
+    );
+    expect(outcome.observations.filter((o) => o.eventUrl !== target)).toEqual(
+      original.observations.filter((o) => o.eventUrl !== target),
+    );
+  });
   it('keeps separately published DSO identity distinct from circus child slots', async () => {
     const [dso] = await single('roncalli_und');
     const circus = await single('roncalli_weihnachts');
