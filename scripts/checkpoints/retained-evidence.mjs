@@ -80,11 +80,12 @@ export function selectReportSource(report, pin) {
     'Pinned source run or request context differs',
   );
 
-  return source;
+  return { provider, source };
 }
 
-export function sourceEvidence(source) {
+export function sourceEvidence(source, reasons = []) {
   return [
+    ...reasons.flatMap((reason) => reason.evidence),
     ...source.scopeEvidence,
     ...source.partitions.flatMap((p) => [
       ...p.terminationEvidence,
@@ -98,7 +99,7 @@ export function sourceEvidence(source) {
 }
 
 function reportContext(report, pin) {
-  const source = selectReportSource(report, pin);
+  const { source } = selectReportSource(report, pin);
   requireFact(
     Array.isArray(source.partitions) &&
       source.partitions.length > 0 &&

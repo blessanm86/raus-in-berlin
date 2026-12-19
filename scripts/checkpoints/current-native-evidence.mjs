@@ -187,7 +187,7 @@ function classifySources(report, runId, matches) {
   }
   return [...groups.values()].map((group) => {
     const { providerId, sourceId } = group[0].pin;
-    const source = selectReportSource(report, { runId, providerId, sourceId });
+    const { source } = selectReportSource(report, { runId, providerId, sourceId });
     requireFact(
       Array.isArray(source.partitions) &&
         source.partitions.length > 0 &&

@@ -4,8 +4,13 @@ import { createHash } from 'node:crypto';
 import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, unlink } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { objectLatestKey, saveObjectCheckpoint, TransferBudget } from './objects.mjs';
-import { exportObjectEvidence } from './object-evidence.mjs';
+import {
+  objectLatestKey,
+  objectPointerReadLimit,
+  saveObjectCheckpoint,
+  TransferBudget,
+} from './objects.mjs';
+import { exportDiagnosticEvidence, exportObjectEvidence } from './object-evidence.mjs';
 import {
   currentEvidenceBounds,
   recoverCurrentNativeEvidence,
@@ -119,7 +124,7 @@ const runtime = { maxRequests: 12000, runTimeoutMs: 900000 };
 const currentStarted = '2026-11-24T18:01:08.103Z';
 const currentFinished = '2026-11-24T18:01:08.836Z';
 
-async function currentFixture(t, variant = '') {
+async function currentFixture(t, variant = '', asDiagnostic = false) {
   const parent = await mkdtemp(join(tmpdir(), 'current-evidence-'));
   t.after(() => rm(parent, { recursive: true, force: true }));
   const root = join(parent, 'seed');
@@ -211,7 +216,13 @@ async function currentFixture(t, variant = '') {
   tempodrom.requestCount = 152;
   tempodrom.partitions[0].visitedUrls.push('https://www.tempodrom.de/event/unselected/');
   await put(captureRoot + '/runs/other-run/invalid.json', 'unrelated and deliberately invalid');
-  const report = JSON.stringify({
+  if (variant === 'large-diagnostic') {
+    const sibling = createHash('shake256', { outputLength: 256 * 1024 })
+      .update('synthetic')
+      .digest();
+    await put(`${captureRoot}/sha256/${sha256(sibling)}`, sibling);
+  }
+  let detailed = {
     schemaVersion: 1,
     committed: true,
     commitOutcome: 'committed',
@@ -225,7 +236,64 @@ async function currentFixture(t, variant = '') {
         sources: [source],
       })),
     },
-  });
+  };
+  if (asDiagnostic) {
+    // Start with a real DetailedReportSchema fixture, including the embedded registry.
+    ({ detailed } = JSON.parse(
+      await readFile(
+        new URL(
+          '../../apps/event-collector/acceptance/fixtures/recovery-drill.json',
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    ));
+    const { collection } = detailed;
+    const [provider] = collection.results;
+    const [source] = provider.sources;
+    const diagnosis = (evidence) => ({
+      code: 'layout-changed',
+      message: 'Synthetic diagnostic',
+      evidence,
+    });
+    const ref = (i, sourceId = source.sourceId, runId = currentRun) => ({
+      sourceId,
+      runId,
+      url: `https://example.invalid/programme?page=${i}`,
+      locator: 'main',
+      excerpt: null,
+      captureHash: selections[i].responseSha256,
+    });
+    collection.runId = provider.runId = source.runId = currentRun;
+    Object.assign(source, {
+      status: 'partial',
+      scopeComplete: false,
+      scopeEvidence: [],
+      observations: [],
+      partitions: [],
+      requestCount: 3,
+      diagnostics: [
+        diagnosis([ref(2), { ...ref(2), url: 'https://example.invalid/duplicate-body' }]),
+      ],
+    });
+    const sibling = 'source:sibling';
+    collection.registry.providers[0].sourceIds.push(sibling);
+    collection.registry.sources.push({ ...collection.registry.sources[0], id: sibling });
+    provider.sources.push({
+      ...source,
+      sourceId: sibling,
+      diagnostics: [diagnosis([ref(0, sibling)])],
+    });
+    Object.assign(provider, {
+      disposition: 'quarantined',
+      health: 'failed',
+      acceptedPartitions: [],
+      reasons: [diagnosis([ref(3), ref(4, sibling), ref(5, source.sourceId, 'run:other')])],
+    });
+    Object.assign(detailed.summary, { accepted: 0, rejected: 1, additions: 0 });
+    detailed.classifications = [];
+  }
+  const report = JSON.stringify(detailed);
   await put(reportPath(currentRun), report);
   const blobs = new Map(),
     reads = [];
@@ -298,8 +366,184 @@ async function currentFixture(t, variant = '') {
     );
     return { ...plan, currentManifestSha256: sha };
   }
-  return { parent, output, reads, plan, saved, nativeBytes, bodyBytes, run, replaceManifest };
+  const diagnostic = (options = {}) =>
+    exportDiagnosticEvidence({
+      reader,
+      output,
+      expectedManifestSha256: plan.currentManifestSha256,
+      runId: currentRun,
+      reportSha256: plan.originalReport.sha256,
+      providerId: 'provider:fixture',
+      sourceId: 'source:programme',
+      captureHashes: selections.slice(2, 4).map((s) => s.responseSha256),
+      ...options,
+    });
+  return {
+    parent,
+    output,
+    reads,
+    plan,
+    saved,
+    nativeBytes,
+    bodyBytes,
+    run,
+    replaceManifest,
+    report,
+    diagnostic,
+    blobs,
+  };
 }
+
+test('diagnostic export fits the large-manifest case and restores selected packed bodies only once', async (t) => {
+  const f = await currentFixture(t, 'large-diagnostic', true);
+  const { path: reportPath, sha256: reportSha256 } = f.plan.originalReport;
+  const [first, second] = f.plan.selections.slice(2, 4).map((s) => s.responseSha256);
+  const paths = [first, second].map((hash) => `${captureRoot}/sha256/${hash}`);
+  const [bodyEntry, siblingEntry] = paths.map((path) =>
+    f.saved.manifest.files.find((e) => e.path === path),
+  );
+  assert.equal(bodyEntry.object.key, siblingEntry.object.key, 'fixture bodies share a pack');
+  const manifest = await f.replaceManifest((files) => {
+    const sidecar = files.find((entry) => entry.path.endsWith('/random-0.json'));
+    const entry = (i) => ({
+      ...sidecar,
+      path: `${captureRoot}/runs/filler/${String(i).padStart(8, '0')}.json`,
+    });
+    const count = Math.floor(
+      (16_700_000 - f.saved.pointer.manifest.size) / (JSON.stringify(entry(0)).length + 1),
+    );
+    for (let i = 0; i < count; i++) files.push(entry(i));
+  });
+  const key = `collector/v2/manifests/${manifest.currentManifestSha256}.json`;
+  const reportKey = f.saved.manifest.files.find((entry) => entry.path === reportPath).object.key;
+  const receipt = await f.diagnostic({
+    expectedManifestSha256: manifest.currentManifestSha256,
+    captureHashes: [first, second, first],
+  });
+  assert.deepEqual(f.reads, [
+    objectLatestKey,
+    key,
+    reportKey,
+    bodyEntry.object.key,
+    objectLatestKey,
+  ]);
+  assert.deepEqual(receipt.report, { path: reportPath, sha256: reportSha256 });
+  assert.deepEqual(receipt.captures, [
+    { path: paths[0], sha256: first },
+    { path: paths[1], sha256: second },
+  ]);
+  assert.equal(receipt.transfer.manifestCacheHits, 1);
+  const actual = f.reads.reduce((sum, k) => sum + f.blobs.get(k).bytes.length, 0);
+  assert.equal(receipt.transfer.receivedBytes, actual);
+  assert.ok(actual < 32 * 1024 ** 2 && actual + f.blobs.get(key).bytes.length > 32 * 1024 ** 2);
+  assert.equal(await readFile(join(f.output, reportPath), 'utf8'), f.report);
+  for (const [i, path] of paths.entries())
+    assert.deepEqual(await readFile(join(f.output, path)), f.bodyBytes[2 + i]);
+  assert.deepEqual(
+    (await readdir(join(f.output, captureRoot, 'sha256'))).sort(),
+    [first, second].sort(),
+  );
+  assert.deepEqual(await readdir(join(f.output, captureRoot)), ['sha256']);
+  assert.deepEqual(await readdir(f.parent), ['private-output', 'seed']);
+  t.diagnostic(`Manifest ${f.blobs.get(key).bytes.length} bytes; ${actual} bytes across five GETs`);
+});
+
+test('diagnostic report-only export reads no capture or master pack', async (t) => {
+  const f = await currentFixture(t, 'compressed', true);
+  const path = f.plan.originalReport.path;
+  const reportKey = f.saved.manifest.files.find((entry) => entry.path === path).object.key;
+  const receipt = await f.diagnostic({ captureHashes: [] });
+  assert.deepEqual(f.reads, [
+    objectLatestKey,
+    f.saved.pointer.manifest.key,
+    reportKey,
+    objectLatestKey,
+  ]);
+  assert.deepEqual(receipt.captures, []);
+  assert.deepEqual(await readdir(f.output), ['data']);
+  assert.deepEqual(await readdir(join(f.output, 'data')), ['runs']);
+  assert.equal(await readFile(join(f.output, path), 'utf8'), f.report);
+});
+
+test('diagnostic export requires the exact report source and fresh authority before delivering anything', async (t) => {
+  for (const [variant, select, error, count] of [
+    [
+      '',
+      (f) => ({ captureHashes: [f.plan.selections[0].responseSha256] }),
+      /lacks pinned source/,
+      3,
+    ],
+    [
+      '',
+      (f) => ({ captureHashes: [f.plan.selections[4].responseSha256] }),
+      /lacks pinned source/,
+      3,
+    ],
+    [
+      '',
+      (f) => ({ captureHashes: [f.plan.selections[5].responseSha256] }),
+      /lacks pinned source/,
+      3,
+    ],
+    ['', () => ({ sourceId: 'source:other' }), /Unique pinned source/, 3],
+    ['', () => ({ reportSha256: '0'.repeat(64) }), /Pinned report entry/, 2],
+    ['drift', () => ({}), /Authority changed/, 5],
+    ['advanced-manifest', () => ({}), /outside reviewed/, 5],
+  ]) {
+    const f = await currentFixture(t, variant, true);
+    await assert.rejects(f.diagnostic(select(f)), error);
+    assert.equal(f.reads.length, count);
+    assert.deepEqual(await readdir(f.parent), ['seed']);
+  }
+});
+
+test('diagnostic export preflights the joint decoded and wire limits before payload GETs', async (t) => {
+  const f = await currentFixture(t, '', true);
+  const [first, second] = f.plan.selections.slice(2, 4).map((s) => s.responseSha256);
+  await assert.rejects(
+    f.diagnostic({
+      captureHashes: Array.from({ length: 64 }, (_, i) => String(i).padStart(64, '0')),
+    }),
+    /path bound/,
+  );
+  assert.deepEqual(f.reads, []);
+  const { path, sha256: reportSha256 } = f.plan.originalReport;
+  const report = f.saved.manifest.files.find((entry) => entry.path === path);
+  const pack = f.saved.manifest.files.find(
+    (entry) => entry.path === `${captureRoot}/sha256/${first}`,
+  ).object;
+  const bytes =
+    f.blobs.get(objectLatestKey).bytes.length +
+    f.saved.pointer.manifest.size +
+    report.object.size +
+    pack.size +
+    objectPointerReadLimit;
+  await assert.rejects(f.diagnostic({ budget: new TransferBudget(bytes - 1) }), /budget exhausted/);
+  assert.deepEqual(f.reads.splice(0), [objectLatestKey, f.saved.pointer.manifest.key]);
+  const oversize = await f.replaceManifest((entries) => {
+    for (const [i, digest] of [reportSha256, first, second].entries()) {
+      const file = entries.find((entry) => entry.sha256 === digest);
+      const sha256 = String(i).repeat(64);
+      file.offset = 0;
+      file.size = 96 * 1024 ** 2;
+      file.object = {
+        key: `collector/v2/objects/${sha256}.gz`,
+        sha256,
+        size: 1024,
+        decodedSize: file.size,
+      };
+    }
+  });
+  await assert.rejects(
+    f.diagnostic({ expectedManifestSha256: oversize.currentManifestSha256 }),
+    /decoded size exceeds/,
+  );
+  assert.deepEqual(f.reads, [
+    objectLatestKey,
+    `collector/v2/manifests/${oversize.currentManifestSha256}.json`,
+  ]);
+  assert.deepEqual(await readdir(f.parent), ['seed']);
+});
 
 test('current evidence exports only the exact original sidecars and opted-in bodies with scoped graph receipts', async (t) => {
   const f = await currentFixture(t, 'compressed');
