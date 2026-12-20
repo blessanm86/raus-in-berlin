@@ -2169,5 +2169,1434 @@
         }
       ]
     }
+  },
+  {
+    "id": "two-month-separator",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-two-month-separator",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-16",
+        "to": null
+      },
+      "referenceTime": "2026-12-16T08:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T08:00:00.000Z",
+          "body": "<!doctype html><html><head></head><body><table class=\"progtab\"><tr><td colspan=\"2\" class=\"progtop\"></td></tr><tr><td colspan=\"2\" class=\"mon firstmon\"><div><b>Dezember</b> <span>2026</span></div></td></tr><tr class=\"event\" id=\"202612182130\"><td><span class=\"datum\">18.12.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 1</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202612182130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202612272130\"><td><span class=\"datum\">27.12.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 2</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"trkk\"><td colspan=\"2\" class=\"progfo first\"><div><img src=\"/decorative.png\" alt=\"\"><br></div></td></tr><tr><td colspan=\"2\" class=\"mon\"><div><b>Januar</b> <span>2027</span></div></td></tr><tr class=\"event\" id=\"202701042130\"><td><span class=\"datum\">04.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 3</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701052130\"><td><span class=\"datum\">05.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 4</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701052130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202701072130\"><td><span class=\"datum\">07.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 5</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701082130\"><td><span class=\"datum\">08.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 6</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701082130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202701142130\"><td><span class=\"datum\">14.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 7</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701152130\"><td><span class=\"datum\">15.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 8</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701212130\"><td><span class=\"datum\">21.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 9</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701212130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202701222130\"><td><span class=\"datum\">22.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 10</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701282130\"><td><span class=\"datum\">28.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 11</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701302130\"><td><span class=\"datum\">30.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 12</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701302130\">Flyer</a></div></td></tr><tr class=\"trkk\"><td colspan=\"2\" class=\"progfo first\"><div><img src=\"/decorative.png\" alt=\"\"><br></div></td></tr><tr><td colspan=\"2\" class=\"progfo\"><div><img src=\"/decorative.png\" alt=\"\"></div></td></tr><tr><td colspan=\"2\" class=\"progfo tex\"><div><span></span></div></td></tr><tr><td colspan=\"2\" class=\"progfo\"><div><img src=\"/decorative.png\" alt=\"\"></div></td></tr></table><table><tr><td>Layout 1</td></tr><tr><td>Layout 2</td></tr><tr><td>Layout 3</td></tr></table></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "adapterVersion": "supamolly-programme-v1",
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "event-url-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202612272130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No event URL; using the official programme URL"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202612272130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "event-url-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701042130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No event URL; using the official programme URL"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701042130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701052130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "event-url-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701072130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No event URL; using the official programme URL"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701072130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701082130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "event-url-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701142130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No event URL; using the official programme URL"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701142130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "event-url-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701152130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No event URL; using the official programme URL"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701152130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701212130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "event-url-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701222130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No event URL; using the official programme URL"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701222130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "event-url-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701282130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No event URL; using the official programme URL"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701282130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        },
+        {
+          "code": "room-fallback",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701302130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "No recognized room; using the main venue location"
+        }
+      ],
+      "finishedAt": "2026-12-16T08:00:00.000Z",
+      "observations": [
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?programm=202612182130",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202612182130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "18.12.",
+              "show": {
+                "instant": "2026-12-18T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2026-12-18",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 1"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:e94605094a0939835e4e00fcbe1601ae550e725c58bd20593d1f02b2a0c16ae1",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202612182130",
+            "occurrenceKey": "native:202612182130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "1fc66a30472db5203efd0a1c01d1f5b32bc44476a2f164b1ea13ebff91ec550b",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202612272130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "27.12.",
+              "show": {
+                "instant": "2026-12-27T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2026-12-27",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 2"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:bd34358479c611f2ef8b89b57fe168937bf64d8f5971852ca548e0bd495ddb9d",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202612272130",
+            "occurrenceKey": "native:202612272130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "1be5b1c86f71b67b5dab658a22c9bc50c257879426ccd31148365168e02e6765",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701042130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "04.01.",
+              "show": {
+                "instant": "2027-01-04T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-04",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 3"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:fa977b8bf513968d8326da0a3cdce94d4ca79d979b34c4a6eb6338ca4b7f5a41",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701042130",
+            "occurrenceKey": "native:202701042130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "f27812629db3788b6e8759c904c18f929adbee1fba286095b9c31765f957ffc7",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?programm=202701052130",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701052130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "05.01.",
+              "show": {
+                "instant": "2027-01-05T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-05",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 4"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:17df1541aa812990d1c1b1ff9a2a8eaaf56460d90a02e9a985f997d76d98c184",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701052130",
+            "occurrenceKey": "native:202701052130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "82d2fca309d34857d1918e2243c9bf0a0cbb89f036fd66ae6d0efddaca481ff6",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701072130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "07.01.",
+              "show": {
+                "instant": "2027-01-07T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-07",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 5"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:b36236700a64aa80b0df592c910e91091f380cf96424ad72c3ec6893f02ba33f",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701072130",
+            "occurrenceKey": "native:202701072130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "8e2f060c77858d1ce74204310cdb1edc0a6781c68f0d0b15cccb38af406821c1",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?programm=202701082130",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701082130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "08.01.",
+              "show": {
+                "instant": "2027-01-08T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-08",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 6"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:6020d413c4d75275c4ba0c00e44e1219fbe9b5acb4c1b737f54fe64d02c246af",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701082130",
+            "occurrenceKey": "native:202701082130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "53bc18d014bef829a54ef116e876381c06baa63df5d3e381e266968e934c218b",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701142130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "14.01.",
+              "show": {
+                "instant": "2027-01-14T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-14",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 7"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:d81fa91fbedf57b44b9bee48f5e0059919f793be2928f31fbea24e576e05f439",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701142130",
+            "occurrenceKey": "native:202701142130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "7ee3278131993472145e30cbd723974a23aea90659992e59b6c86da36a25b9cf",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701152130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "15.01.",
+              "show": {
+                "instant": "2027-01-15T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-15",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 8"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:e6b7aeacd5cacab68c9e168d20525f27e6bfd923ef592a4b8e2bf9dedf7ef5e9",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701152130",
+            "occurrenceKey": "native:202701152130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "f01a9f61de9403f45d5354ce8d5113ece88bcabae6986ef2b71f0975be258323",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?programm=202701212130",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701212130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "21.01.",
+              "show": {
+                "instant": "2027-01-21T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-21",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 9"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:79a32d5dc6016978c329e97911fb682e89835b3f63de47cd571bda38ac22b2a4",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701212130",
+            "occurrenceKey": "native:202701212130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "8740308046853e89f67d50e44bc052c78fb4965219e4684b59e7fafaf22657b7",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701222130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "22.01.",
+              "show": {
+                "instant": "2027-01-22T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-22",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 10"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:e81e6d7f95ec955723c366df4e62a2b21761d3a4c48acedbb974ad018444fb67",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701222130",
+            "occurrenceKey": "native:202701222130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "2c08e346b981283aa5b3125046c15d9d2bc1bb21995e03bf81c7fc90977f61e2",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?l=de&p=programm",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701282130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "28.01.",
+              "show": {
+                "instant": "2027-01-28T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-28",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 11"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:4911d0f4ceb36ab4c7f00d8ff478aeabc77004c4fa040318a19186b84c7db9e7",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701282130",
+            "occurrenceKey": "native:202701282130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "451035c984d0759641462f92f85e7b7284e071eb9b7813d0b98c56432bdefd9a",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        },
+        {
+          "detailUrl": null,
+          "eventUrl": "https://supamolly.de/index.php?programm=202701302130",
+          "evidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab tr[id=\"202701302130\"]",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "facts": {
+            "availability": "unknown",
+            "description": null,
+            "kind": "performance",
+            "lifecycle": "unknown",
+            "locationIds": [
+              "location:supamolly"
+            ],
+            "notices": [],
+            "schedule": {
+              "doors": null,
+              "end": null,
+              "rawDateText": "30.01.",
+              "show": {
+                "instant": "2027-01-30T19:45:00.000Z",
+                "interpretation": "source-berlin-clock",
+                "localDate": "2027-01-30",
+                "localTime": "20:45",
+                "offset": "+01:00",
+                "rawText": "20:45",
+                "resolution": "resolved",
+                "timezone": "Europe/Berlin"
+              }
+            },
+            "sourceLabels": [],
+            "title": "Synthetic performance 12"
+          },
+          "firstSeenAt": "2026-12-16T08:00:00.000Z",
+          "id": "observation:2f7904e18f9d4b2f92bdf93c50c8886bd944ffc6411dfc360c579c5fedfba657",
+          "identity": {
+            "aliases": [],
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "202701302130",
+            "occurrenceKey": "native:202701302130",
+            "productionId": null,
+            "sourceId": "source:supamolly-programme"
+          },
+          "lastConfirmedAt": "2026-12-16T08:00:00.000Z",
+          "lastConfirmedRunId": "run:supamolly-two-month-separator",
+          "lastSeenAt": "2026-12-16T08:00:00.000Z",
+          "payloadHash": "19ba514e3b3c4429d911fd76c9399cd39dfcf10fd41e2b937637e21a41a3dc90",
+          "schemaVersion": 1,
+          "ticketUrls": []
+        }
+      ],
+      "partitions": [
+        {
+          "complete": true,
+          "detailFailureCount": 0,
+          "duplicateCount": 0,
+          "emptyEvidence": [],
+          "id": "source-programme",
+          "locationIds": [
+            "location:supamolly"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 12,
+          "scope": {
+            "from": "2026-12-16",
+            "kind": "date-bounded",
+            "to": null
+          },
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+              "excerpt": null,
+              "locator": "table.progtab > programme footer",
+              "runId": "run:supamolly-two-month-separator",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202612182130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "event-url-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202612272130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No event URL; using the official programme URL"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202612272130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "event-url-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701042130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No event URL; using the official programme URL"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701042130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701052130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "event-url-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701072130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No event URL; using the official programme URL"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701072130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701082130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "event-url-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701142130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No event URL; using the official programme URL"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701142130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "event-url-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701152130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No event URL; using the official programme URL"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701152130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701212130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "event-url-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701222130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No event URL; using the official programme URL"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701222130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "event-url-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701282130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No event URL; using the official programme URL"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701282130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            },
+            {
+              "code": "room-fallback",
+              "evidence": [
+                {
+                  "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+                  "excerpt": null,
+                  "locator": "table.progtab tr[id=\"202701302130\"]",
+                  "runId": "run:supamolly-two-month-separator",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "No recognized room; using the main venue location"
+            }
+          ]
+        }
+      ],
+      "requestCount": 1,
+      "requestedScope": {
+        "from": "2026-12-16",
+        "kind": "date-bounded",
+        "to": null
+      },
+      "runId": "run:supamolly-two-month-separator",
+      "schemaVersion": 1,
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "captureHash": "c791c9d4dda2b4d8e827105dfa5594b30bb73dee94bcac6df790d76df9795743",
+          "excerpt": null,
+          "locator": "table.progtab > programme footer",
+          "runId": "run:supamolly-two-month-separator",
+          "sourceId": "source:supamolly-programme",
+          "url": "https://supamolly.de/index.php?l=de&p=programm"
+        }
+      ],
+      "sourceId": "source:supamolly-programme",
+      "startedAt": "2026-12-16T08:00:00.000Z",
+      "status": "success"
+    }
+  },
+  {
+    "id": "two-month-separator-reveal",
+    "input": {
+      "sourceId": "source:supamolly-programme",
+      "runId": "run:supamolly-two-month-separator-reveal",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-16",
+        "to": null
+      },
+      "referenceTime": "2026-12-16T08:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://supamolly.de/index.php?l=de&p=programm",
+          "captureHash": "c087f16c9e53a9e1aa5aedfe7235aea858386b345a9b56c9038d5496f48510d0",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T08:00:00.000Z",
+          "body": "<!doctype html><html><head></head><body><table class=\"progtab\"><tr><td colspan=\"2\" class=\"progtop\"></td></tr><tr><td colspan=\"2\" class=\"mon firstmon\"><div><b>Dezember</b> <span>2026</span></div></td></tr><tr class=\"event\" id=\"202612182130\"><td><span class=\"datum\">18.12.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 1</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202612182130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202612272130\"><td><span class=\"datum\">27.12.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 2</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"trkk\"><td colspan=\"2\" class=\"progfo first\"><div data-href=\"?month=2027-02\"><img src=\"/decorative.png\" alt=\"\"><br></div></td></tr><tr><td colspan=\"2\" class=\"mon\"><div><b>Januar</b> <span>2027</span></div></td></tr><tr class=\"event\" id=\"202701042130\"><td><span class=\"datum\">04.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 3</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701052130\"><td><span class=\"datum\">05.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 4</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701052130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202701072130\"><td><span class=\"datum\">07.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 5</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701082130\"><td><span class=\"datum\">08.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 6</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701082130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202701142130\"><td><span class=\"datum\">14.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 7</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701152130\"><td><span class=\"datum\">15.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 8</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701212130\"><td><span class=\"datum\">21.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 9</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701212130\">Flyer</a></div></td></tr><tr class=\"event\" id=\"202701222130\"><td><span class=\"datum\">22.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 10</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701282130\"><td><span class=\"datum\">28.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 11</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a></td></tr><tr class=\"event\" id=\"202701302130\"><td><span class=\"datum\">30.01.</span><span class=\"uhr\">20:45</span></td><td><div class=\"tit\">Synthetic performance 12</div><a href=\"https://example.invalid/artist\">Artist, not an event URL</a><div class=\"flyer_small_frame\"><a href=\"index.php?programm=202701302130\">Flyer</a></div></td></tr><tr class=\"trkk\"><td colspan=\"2\" class=\"progfo first\"><div><img src=\"/decorative.png\" alt=\"\"><br></div></td></tr><tr><td colspan=\"2\" class=\"progfo\"><div><img src=\"/decorative.png\" alt=\"\"></div></td></tr><tr><td colspan=\"2\" class=\"progfo tex\"><div><span></span></div></td></tr><tr><td colspan=\"2\" class=\"progfo\"><div><img src=\"/decorative.png\" alt=\"\"></div></td></tr></table><table><tr><td>Layout 1</td></tr><tr><td>Layout 2</td></tr><tr><td>Layout 3</td></tr></table></body></html>"
+        }
+      ]
+    },
+    "expected": {
+      "adapterVersion": "supamolly-programme-v1",
+      "diagnostics": [
+        {
+          "code": "supamolly-unresolved-continuation",
+          "evidence": [
+            {
+              "captureHash": "c087f16c9e53a9e1aa5aedfe7235aea858386b345a9b56c9038d5496f48510d0",
+              "excerpt": null,
+              "locator": "response",
+              "runId": "run:supamolly-two-month-separator-reveal",
+              "sourceId": "source:supamolly-programme",
+              "url": "https://supamolly.de/index.php?l=de&p=programm"
+            }
+          ],
+          "message": "supamolly-unresolved-continuation"
+        },
+        {
+          "code": "termination-proof-required",
+          "evidence": [],
+          "message": "termination-proof-required"
+        },
+        {
+          "code": "unexplained-empty",
+          "evidence": [],
+          "message": "unexplained-empty"
+        }
+      ],
+      "finishedAt": "2026-12-16T08:00:00.000Z",
+      "observations": [],
+      "partitions": [
+        {
+          "complete": false,
+          "detailFailureCount": 0,
+          "duplicateCount": 0,
+          "emptyEvidence": [],
+          "id": "source-programme",
+          "locationIds": [],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "scope": {
+            "from": "2026-12-16",
+            "kind": "date-bounded",
+            "to": null
+          },
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://supamolly.de/index.php?l=de&p=programm"
+          ],
+          "warnings": [
+            {
+              "code": "supamolly-unresolved-continuation",
+              "evidence": [
+                {
+                  "captureHash": "c087f16c9e53a9e1aa5aedfe7235aea858386b345a9b56c9038d5496f48510d0",
+                  "excerpt": null,
+                  "locator": "response",
+                  "runId": "run:supamolly-two-month-separator-reveal",
+                  "sourceId": "source:supamolly-programme",
+                  "url": "https://supamolly.de/index.php?l=de&p=programm"
+                }
+              ],
+              "message": "supamolly-unresolved-continuation"
+            },
+            {
+              "code": "termination-proof-required",
+              "evidence": [],
+              "message": "termination-proof-required"
+            },
+            {
+              "code": "unexplained-empty",
+              "evidence": [],
+              "message": "unexplained-empty"
+            }
+          ]
+        }
+      ],
+      "requestCount": 1,
+      "requestedScope": {
+        "from": "2026-12-16",
+        "kind": "date-bounded",
+        "to": null
+      },
+      "runId": "run:supamolly-two-month-separator-reveal",
+      "schemaVersion": 1,
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "sourceId": "source:supamolly-programme",
+      "startedAt": "2026-12-16T08:00:00.000Z",
+      "status": "partial"
+    }
   }
 ]
