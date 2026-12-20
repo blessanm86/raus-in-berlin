@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npx --yes --package=node@26.13.1 --package=pnpm@12.23.0 --call \"node --version && pnpm --version && pnpm install --frozen-lockfile\"",
-  "buildCommand": "npx --yes --package=node@26.13.1 --package=pnpm@12.23.0 --call \"pnpm run build:web\"",
+  "installCommand": "npx --yes --package=node@26.15.1 --package=pnpm@12.23.0 --call \"node --version && pnpm --version && pnpm install --frozen-lockfile\"",
+  "buildCommand": "npx --yes --package=node@26.15.1 --package=pnpm@12.23.0 --call \"pnpm run build:web\"",
   "outputDirectory": "apps/web/dist-hosted",
   "functions": {
     "api/weekly-collection.mjs": {
