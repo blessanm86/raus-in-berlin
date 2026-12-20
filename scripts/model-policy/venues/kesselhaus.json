@@ -60,6 +60,18 @@
       ],
       "replayTest": "tests/kesselhaus-adapter.test.ts",
       "replayFixture": "tests/fixtures/kesselhaus-audit/detail-crawl-replay.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["kesselhaus"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/kesselhaus/adapter.ts",
+          "sourceHash": "d5a0ccbb160859632f73ca13994e68f2631f3c629a4e2ab89d43053eb0b50c54"
+        }
+      ],
+      "replayTest": "tests/kesselhaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/kesselhaus-adapter/navigation-root.json"
     }
   ]
 }
