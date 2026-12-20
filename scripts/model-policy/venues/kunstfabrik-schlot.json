@@ -90,6 +90,20 @@
           "replacesPromotionHash": "9be31c20b71495afd72a699f22a81cc456f142e046524045752fb6a87f7de62d"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "kunstfabrik-schlot",
+          "version": "kunstfabrik-schlot-programme-v10",
+          "bundleHash": "4fbbf076ca54039bbd1db0b52c9603e2e183355f29b7eb79deffbd2fc630c768",
+          "promotionHash": "3ddb448904a7738e1d9c7946bf98d3e264afd5e7b740a8e68ea9c88f028a3fc6",
+          "replayEvidenceHash": "d4ddb46dc41e926dcd83836879930413c2e1c42180ded112e99d70a9f3234094",
+          "replacesPromotionHash": "81c53ea23767dd552094bb1c30e5b036c24a9b0012c090600c52e96f1cff0f6d"
+        }
+      ],
+      "replayFixture": "tests/fixtures/kunstfabrik-schlot/programme-v1-replay.json"
     }
   ]
 }
