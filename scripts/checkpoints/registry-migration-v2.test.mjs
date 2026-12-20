@@ -19,6 +19,7 @@ import {
 } from './registry-delta.mjs';
 import { migrateRegistryV2 } from './registry-migration-v2.mjs';
 import { transitionCheckpointEncoding } from './encoding-transition.mjs';
+import { runHostedEncodingApply } from './hosted-encoding-apply.mjs';
 import { runIsolatedEncodingOperator } from './isolated-encoding-operator.mjs';
 import { runIsolatedR2EncodingOperator } from './isolated-encoding-r2.mjs';
 import { PrivateStoreCompareAndSwapConflict } from './conflict.mjs';
@@ -625,7 +626,13 @@ test('isolated encoding does not retry or rewind when pointer CAS response is lo
 });
 
 test('isolated R2 encoding signs explicit requests and bounds writes across apply outcomes', async (t) => {
-  for (const outcome of ['committed', 'expired', 'lost-response']) {
+  for (const outcome of [
+    'committed',
+    'expired',
+    'lost-response',
+    'hosted',
+    'hosted-lost-response',
+  ]) {
     await t.test(outcome, async (t) => {
       const f = await isolatedEncodingFixture(t, { scheduled: true });
       const blobs = f.store.blobs;
@@ -647,7 +654,7 @@ test('isolated R2 encoding signs explicit requests and bounds writes across appl
           body: Readable.from([bytes]),
         },
       });
-      async function run(input = {}) {
+      async function run(input = {}, hosted) {
         const { connection: target = connection } = input;
         let destroyed = 0;
         const requestHandler = {
@@ -683,7 +690,7 @@ test('isolated R2 encoding signs explicit requests and bounds writes across appl
             blobs.set(key, { bytes: Buffer.from(body), etag: `"${sha256(body)}"` });
             if (outcome === 'expired' && key !== objectLatestKey)
               clock = Date.parse(f.window.expiresAt);
-            if (outcome === 'lost-response' && key === objectLatestKey)
+            if (outcome.endsWith('lost-response') && key === objectLatestKey)
               throw Object.assign(Error('private backend detail'), { code: 'ECONNRESET' });
             return response(200);
           },
@@ -692,6 +699,7 @@ test('isolated R2 encoding signs explicit requests and bounds writes across appl
           },
         };
         try {
+          if (hosted) return await hosted(requestHandler);
           return await runIsolatedR2EncodingOperator(
             {
               connection,
@@ -707,7 +715,7 @@ test('isolated R2 encoding signs explicit requests and bounds writes across appl
             { requestHandler },
           );
         } finally {
-          assert.equal(destroyed, input.connection === null ? 0 : 1);
+          assert.equal(destroyed, hosted || input.connection !== null ? 1 : 0);
           assert.deepEqual(await readdir(f.scratchParent), []);
         }
       }
@@ -724,6 +732,66 @@ test('isolated R2 encoding signs explicit requests and bounds writes across appl
       const approval = f.approve(plan);
       const apply = { mode: 'apply', approval };
       requests.length = 0;
+      const hosted = outcome.startsWith('hosted');
+      const dispatch = {
+        eventName: 'workflow_dispatch',
+        ref: 'refs/heads/main',
+        attempt: '1',
+        runId: '123',
+        commit: f.pins.operatorCommit,
+        cwd: f.cwd,
+        scratchParent: f.scratchParent,
+      };
+      const grant = {
+        freshMainCommit: dispatch.commit,
+        storageTargetSha256: sha256(`r2-eu:${connection.accountId}:${connection.bucket}`),
+        connection,
+        authority: f.authority,
+        referenceTime,
+        window: f.window,
+        approval,
+      };
+      if (outcome === 'hosted') {
+        // Even a real reviewed digest on the dispatch cannot replace either external decision.
+        const forged = { ...dispatch, ...grant };
+        const requestHandler = { handle: t.mock.fn(() => assert.fail('contacted storage')) };
+        await assert.rejects(runHostedEncodingApply(forged, { requestHandler }), /external grant/);
+        for (const [override, error] of [
+          [{ approval: undefined }, /independent plan approval/],
+          [{ freshMainCommit: 'b'.repeat(40) }, /fresh main/],
+          [{ connection: { ...connection, bucket: 'wrong-bucket' } }, /approved storage target/],
+        ]) {
+          await assert.rejects(
+            runHostedEncodingApply(forged, {
+              requestHandler,
+              redeemApprovedGrant: async () => ({ ...grant, ...override }),
+            }),
+            error,
+          );
+        }
+        let redemptions = 0;
+        const redeemApprovedGrant = async () => {
+          redemptions++;
+          throw Error('private grant service detail');
+        };
+        for (const override of [
+          { ref: 'refs/heads/topic' },
+          { attempt: '2' },
+          { eventName: 'push' },
+        ])
+          await assert.rejects(
+            runHostedEncodingApply({ ...dispatch, ...override }, { redeemApprovedGrant }),
+            /first-attempt main dispatch/,
+          );
+        assert.equal(redemptions, 0);
+        await assert.rejects(runHostedEncodingApply(dispatch, { redeemApprovedGrant }), (error) => {
+          assert.equal(error.message, 'Hosted encoding apply could not redeem an approved grant');
+          assert.equal(error.cause, undefined);
+          return true;
+        });
+        assert.equal(requestHandler.handle.mock.callCount(), 0);
+        assert.deepEqual(await f.current(), f.oldPointer);
+      }
       if (outcome === 'committed') {
         await assert.rejects(run({ connection: null }), {
           evidence: {
@@ -745,7 +813,25 @@ test('isolated R2 encoding signs explicit requests and bounds writes across appl
         requests.length = 0;
       }
       let evidence;
-      if (outcome === 'committed') {
+      if (hosted) {
+        const execution = run({}, (requestHandler) =>
+          runHostedEncodingApply(dispatch, {
+            requestHandler,
+            async redeemApprovedGrant(binding) {
+              assert.deepEqual(binding, { runId: '123', commit: f.pins.operatorCommit });
+              return grant;
+            },
+          }),
+        );
+        if (outcome === 'hosted') assert.equal(await execution, 'verified');
+        else
+          await assert.rejects(execution, (error) => {
+            assert.equal(error.message, 'Hosted encoding apply stopped (CAS unknown)');
+            assert.equal(error.cause, undefined);
+            assert.deepEqual(Object.keys(error), []);
+            return true;
+          });
+      } else if (outcome === 'committed') {
         evidence = await run(apply);
         assert.equal(evidence.stage, 'verified');
         assert.equal(evidence.cas, 'committed');
@@ -769,14 +855,16 @@ test('isolated R2 encoding signs explicit requests and bounds writes across appl
         requests.filter(([method]) => method !== 'GET' && method !== 'LIST'),
         expected,
       );
-      assert.equal(evidence.planSha256, plan.planSha256);
-      assert.equal(evidence.r2Usage.operations.put, expected.length);
-      assert.equal(evidence.quota.usedBytes, usedBytes);
+      if (evidence) {
+        assert.equal(evidence.planSha256, plan.planSha256);
+        assert.equal(evidence.r2Usage.operations.put, expected.length);
+        assert.equal(evidence.quota.usedBytes, usedBytes);
+        t.diagnostic(`${evidence.stage}, CAS ${evidence.cas}, ${expected.length} conditional PUTs`);
+      }
       assert.equal(sha256(blobs.get(target.key).bytes), target.wireSha256);
       const current = await f.current();
       if (outcome === 'expired') assert.deepEqual(current, f.oldPointer);
       else assert.deepEqual(JSON.parse(current.bytes).manifest, target);
-      t.diagnostic(`${evidence.stage}, CAS ${evidence.cas}, ${expected.length} conditional PUTs`);
     });
   }
 });
