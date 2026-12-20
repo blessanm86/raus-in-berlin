@@ -199,7 +199,8 @@ export function createVenueAdapter(
         ) as { source: unknown };
         // The transition and archived graph fixtures retain the authored source version.
         const outcome = SourceOutcomeSchema.parse(value.source);
-        sources.push({ ...outcome, adapterVersion });
+        // Native sidecars can be captured after the fixed replay reference time.
+        sources.push({ ...outcome, adapterVersion, finishedAt: services.clock() });
       }
       const gate = bundle.format === 'row-facts-v2' ? gateProvidersWithRowLimit : gateProviders;
       return gate({
