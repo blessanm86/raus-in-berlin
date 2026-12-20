@@ -460,6 +460,39 @@ describe.skipIf(!available)('Tempodrom source-derived positive fields', () => {
       ).toBe('13:00');
     }
   });
+  it('keeps all 25 Holiday on Ice slots without turning “usually” into doors times', async () => {
+    const before = 'Der Einlass ist jeweils 1 Stunde vorher.';
+    const after = 'Der Einlass ist meistens 1 Stunde vorher.';
+    const target = url('holiday_on_ice');
+    const { outcome: original, requested: originalRequests } = await (baseline ??= collect());
+    const { outcome, provider, requested } = await collect({
+      mutate: mutation('holiday_on_ice', before, after),
+    });
+    expect(provider.disposition).toBe('accepted');
+    expect(outcome.scopeComplete).toBe(true);
+    expect(requested).toEqual(originalRequests);
+
+    const slots = original.observations.filter((o) => o.eventUrl === target);
+    expect(slots).toHaveLength(25);
+    // The capture evidence and payload hash change with the edited description and doors.
+    expect(
+      outcome.observations
+        .filter((o) => o.eventUrl === target)
+        .map(({ evidence: _evidence, payloadHash: _hash, ...o }) => o),
+    ).toEqual(
+      slots.map(({ evidence: _evidence, payloadHash: _hash, ...o }) => ({
+        ...o,
+        facts: {
+          ...o.facts,
+          description: o.facts.description!.replace(before, after),
+          schedule: { ...o.facts.schedule, doors: null },
+        },
+      })),
+    );
+    expect(outcome.observations.filter((o) => o.eventUrl !== target)).toEqual(
+      original.observations.filter((o) => o.eventUrl !== target),
+    );
+  });
   it('keeps separately published DSO identity distinct from circus child slots', async () => {
     const [dso] = await single('roncalli_und');
     const circus = await single('roncalli_weihnachts');
@@ -488,6 +521,86 @@ describe.skipIf(!available)('Tempodrom source-derived positive fields', () => {
     }
   });
 });
+
+it.skipIf(!available)(
+  'accepts all 34 scoped starts without borrowing doors from elsewhere',
+  async () => {
+    const target = 'https://www.tempodrom.de/event/synthetic-table-doors/';
+    const title = 'Synthetic Tempodrom performances';
+    const start = '2027-02-01';
+    const end = '2027-02-17';
+    const data = `<script type="application/ld+json">${JSON.stringify({
+      '@type': 'Event',
+      url: target,
+      name: title,
+      description: 'Synthetic programme',
+      startDate: start,
+      endDate: end,
+      eventStatus: 'EventScheduled',
+      location: {
+        name: 'Tempodrom Berlin',
+        address: {
+          streetAddress: 'Möckernstr. 10',
+          postalCode: '10963',
+          addressLocality: 'Berlin',
+          addressCountry: 'DE',
+        },
+      },
+    })}</script>`;
+    const body = readFileSync(
+      new URL('./fixtures/tempodrom/optional-table-doors.html', import.meta.url),
+      'utf8',
+    );
+    const { outcome, provider, requested } = await collect({
+      scope: { kind: 'date-bounded', from: start, to: end },
+      mutate(graph) {
+        graph.clear();
+        graph.set(
+          PROGRAMME,
+          `<link rel="canonical" href="${PROGRAMME}">
+        <h1>Programm &amp; Tickets</h1>${data}<div class="event-list-program">
+        <div class="event-item" data-href="${target}">
+        <a class="stretched-link" href="${target}"><h3>${title}</h3></a></div></div>`,
+        );
+        graph.set(
+          target,
+          `<link rel="canonical" href="${target}">${data}
+        <div class="side-teaser-menu"><h1>${title}</h1><h2>Synthetic programme</h2>
+        <dl><dt>Ort</dt><dd>Große Arena</dd></dl>
+        <div class="date txt">01. Feb. 2027 bis 17. Feb. 2027</div></div>${body}`,
+        );
+      },
+    });
+    expect(requested).toEqual([PROGRAMME, target]);
+    expect(outcome.diagnostics).toEqual([]);
+    expect(outcome.scopeComplete).toBe(true);
+    expect(provider.disposition).toBe('accepted');
+    const expected = Array.from(
+      { length: 17 },
+      (_, i) => `2027-02-${String(i + 1).padStart(2, '0')}`,
+    ).flatMap((date) =>
+      ['09:05', '19:40'].map((time) => [date, time, `${target}|${date}|${time}`]),
+    );
+    expect(
+      outcome.observations
+        .map((o) => [
+          o.facts.schedule.show?.localDate,
+          o.facts.schedule.show?.localTime,
+          o.identity.occurrenceKey,
+        ])
+        .sort(),
+    ).toEqual(expected.sort());
+    for (const o of outcome.observations) {
+      expect(o.facts).toMatchObject({
+        title,
+        locationIds: [LARGE],
+        lifecycle: 'scheduled',
+        schedule: { doors: null, end: null },
+      });
+    }
+  },
+);
+
 describe.skipIf(!available)(
   'Tempodrom controlled layout/field and source failure boundaries',
   () => {
@@ -512,12 +625,6 @@ describe.skipIf(!available)(
         'holiday_on_ice',
         '16:00 Uhr + 19:30 Uhr',
         '16:00 Uhr + VIP 19:30 Uhr',
-      ],
-      [
-        'unqualified relative doors',
-        'holiday_on_ice',
-        'Der Einlass ist jeweils 1 Stunde vorher.',
-        'Der Einlass ist meistens 1 Stunde vorher.',
       ],
       [
         'unknown Marillion programmes',
