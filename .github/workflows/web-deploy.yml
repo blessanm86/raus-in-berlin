@@ -56,7 +56,7 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         if: github.event_name != 'pull_request' || github.event.pull_request.base.ref == 'main'
         with:
-          node-version: '26.13.1'
+          node-version: '26.15.1'
       # The completion handler binds replay selection to this admission base via the jobs API.
       - name: Enforce trusted venue admission (${{ github.event.pull_request.base.sha || github.event.before || 'main' }})
         id: admission
@@ -270,7 +270,7 @@ jobs:
           test "$(node --version)" = "v$(node -p 'require("./package.json").engines.node')"
           test "$(pnpm --version)" = "$(node -p 'require("./package.json").engines.pnpm')"
       - name: Validate workflow sparse checkout imports offline
-        run: node --experimental-vm-modules --disable-warning=ExperimentalWarning --test scripts/ci/sparse-checkout.test.mjs
+        run: node --experimental-vm-modules --disable-warning=ExperimentalWarning --test scripts/ci/sparse-checkout.test.mjs scripts/model-policy/requalify-node.test.mjs
       - name: Typecheck collector and events
         run: pnpm exec nx run-many -t typecheck -p @raus-in-berlin/event-collector @raus-in-berlin/events --skip-nx-cache
       - name: Validate private checkpoint recovery offline
@@ -306,11 +306,7 @@ jobs:
             comparison="$incumbent/scripts/model-policy"
             mapfile -t member_replays < <(jq -er '.[] | "tests/\(.slug)-generated-replay.test.ts"' <<< "$ENGINE_MEMBERS")
             [[ ${#member_replays[@]} -gt 0 ]]
-            pnpm -C "$incumbent" install --offline --frozen-lockfile
-            pnpm -C "$incumbent" exec nx run @raus-in-berlin/event-collector:build --skip-nx-cache
-            VENUE_REPLAY_ROOT="$incumbent" VENUE_REPLAY_CAPTURE="$scratch/incumbent.ndjson" \
-              pnpm -C "$incumbent" --filter @raus-in-berlin/event-collector exec vitest run \
-              --config "$comparison/engine-comparison.vitest.mts" "${member_replays[@]}"
+            bash "$comparison/capture-incumbent.sh" "$scratch/incumbent.ndjson" "${member_replays[@]}"
             config=(--config "$comparison/engine-comparison.vitest.mts")
             export VENUE_REPLAY_ROOT="$GITHUB_WORKSPACE" VENUE_REPLAY_CAPTURE="$scratch/successor.ndjson"
           fi
@@ -328,7 +324,7 @@ jobs:
             rm "$report"
           done <<< "$replays"
           if [[ "$ENGINE_MEMBERS" != '[]' ]]; then
-            node "$comparison/engine-comparison.mjs" "$incumbent" "$GITHUB_WORKSPACE" \
+            node "$comparison/engine-comparison.mjs" "$scratch/incumbent.ndjson.registry" "$GITHUB_WORKSPACE" \
               "$scratch/incumbent.ndjson" "$scratch/successor.ndjson" "$ENGINE_MEMBERS"
           fi
       - name: Run events and collector tests
@@ -423,7 +419,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '26.13.1'
+          node-version: '26.15.1'
       - name: Check public homepage and production release age
         env:
           UPLOAD_OUTCOME: ${{ needs.deploy.outputs.upload-outcome }}
@@ -449,7 +445,7 @@ jobs:
     steps:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '26.13.1'
+          node-version: '26.15.1'
       - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
         with:
           name: static-deployment

@@ -20,13 +20,24 @@ const credentials = {
 };
 
 test('the R2 client uses the EU account endpoint without SDK retries', async (t) => {
-  const client = r2Client(credentials);
+  const client = r2Client({
+    PRIVATE_STORAGE_R2: JSON.stringify({
+      ...credentials,
+      R2_SESSION_TOKEN: 'unused-hosted-field',
+      sessionToken: 'unused-sdk-field',
+    }),
+    AWS_SESSION_TOKEN: 'unused-aws-field',
+  });
   t.after(() => client.destroy());
   assert.equal(
     (await client.config.endpoint()).hostname,
     `${credentials.R2_ACCOUNT_ID}.eu.r2.cloudflarestorage.com`,
   );
   assert.equal(await client.config.maxAttempts(), 1);
+  const identity = await client.config.credentials();
+  assert.equal(identity.accessKeyId, credentials.R2_ACCESS_KEY_ID);
+  assert.equal(identity.secretAccessKey, credentials.R2_SECRET_ACCESS_KEY);
+  assert.equal(identity.sessionToken, undefined);
 });
 
 test('private storage requires explicit R2 and keeps the read-only capability', (t) => {

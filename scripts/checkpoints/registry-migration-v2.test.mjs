@@ -491,6 +491,107 @@ async function isolatedEncodingFixture(t, options) {
   };
 }
 
+test('isolated R2 encoding plan uses only the explicitly supplied temporary credential', async (t) => {
+  const f = await isolatedEncodingFixture(t, { scheduled: true });
+  t.mock.method(Date, 'now', () => Date.parse('2026-11-26T12:20:00.000Z'));
+  const connection = {
+    accountId: 'a'.repeat(32),
+    bucket: 'synthetic-session-bucket',
+    accessKeyId: 'offline-temp-id',
+    secretAccessKey: 'offline-temp-key',
+    sessionToken: 'offline-session-token+/=',
+  };
+  const requests = [];
+  let denied = false;
+  const response = (statusCode, bytes, etag) => ({
+    response: {
+      statusCode,
+      headers: { 'content-length': String(bytes.length), ...(etag && { etag }) },
+      body: Readable.from([bytes]),
+    },
+  });
+  const requestHandler = {
+    async handle({ method, path, query, headers }) {
+      const list = query['list-type'] === '2';
+      requests.push({ method, list, headers });
+      if (denied)
+        return response(
+          403,
+          Buffer.from(
+            `<Error><Code>AccessDenied</Code><Message>${connection.sessionToken}</Message></Error>`,
+          ),
+        );
+      if (list) {
+        const entries = [...f.store.blobs].map(
+          ([key, { bytes }]) =>
+            `<Contents><Key>${key}</Key><Size>${bytes.length}</Size><LastModified>${seedTime}</LastModified></Contents>`,
+        );
+        return response(
+          200,
+          Buffer.from(
+            `<ListBucketResult><IsTruncated>false</IsTruncated>${entries.join('')}</ListBucketResult>`,
+          ),
+        );
+      }
+      const key = decodeURIComponent(path.slice(`/${connection.bucket}/`.length));
+      const { bytes, etag } = f.store.blobs.get(key);
+      return response(200, bytes, etag);
+    },
+    destroy() {},
+  };
+  const run = (input) =>
+    runIsolatedR2EncodingOperator(
+      {
+        connection,
+        mode: 'plan',
+        cwd: f.cwd,
+        operatorCommit: f.pins.operatorCommit,
+        referenceTime,
+        window: f.window,
+        scratchParent: f.scratchParent,
+        authority: f.authority,
+        ...input,
+      },
+      { requestHandler },
+    );
+  const noCredential = /offline-temp-|offline-session-token/;
+  const plan = await run();
+  assert.equal(plan.stage, 'planned');
+  assert.doesNotMatch(JSON.stringify(plan), noCredential);
+  assert.deepEqual(
+    requests.map(({ method }) => method),
+    Array(5).fill('GET'),
+  );
+  assert.deepEqual(
+    requests.map(({ list }) => list),
+    [false, false, false, true, false],
+  );
+  for (const { headers } of requests.splice(0)) {
+    assert.match(headers.authorization, /Credential=offline-temp-id\//);
+    assert.equal(headers['x-amz-security-token'], connection.sessionToken);
+    assert.match(headers.authorization, /SignedHeaders=[^,]*\bx-amz-security-token\b/);
+  }
+
+  const invalid = /stopped at connection \(CAS not-attempted\)/;
+  for (const sessionToken of [undefined, null, 0, '', ' ', 'token\n'])
+    await assert.rejects(run({ connection: { ...connection, sessionToken } }), invalid);
+  await assert.rejects(run({ mode: 'apply', approval: f.approve(plan) }), invalid);
+  assert.deepEqual(requests, []);
+
+  denied = true;
+  await assert.rejects(run(), (error) => {
+    assert.doesNotMatch(error.message + JSON.stringify(error), noCredential);
+    assert.equal(error.cause, undefined);
+    assert.equal(error.evidence.cas, 'not-attempted');
+    return true;
+  });
+  assert.deepEqual(
+    requests.map(({ method, list }) => [method, list]),
+    [['GET', false]],
+  );
+  assert.deepEqual(await readdir(f.scratchParent), []);
+});
+
 test('isolated encoding rejects stale, historical, mismatched and dirty checkout pins before storage', async (t) => {
   const f = await isolatedEncodingFixture(t);
   const head = f.pins.operatorCommit;

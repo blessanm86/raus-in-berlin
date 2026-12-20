@@ -20,13 +20,15 @@ export async function runIsolatedR2EncodingOperator(
   let client, store, result, usedBytes;
   let failure;
   try {
-    const { accountId, bucket, accessKeyId, secretAccessKey } = connection ?? {};
+    const { accountId, bucket, accessKeyId, secretAccessKey, sessionToken } = connection ?? {};
     if (
       ![accountId, bucket, accessKeyId, secretAccessKey].every(
         (v) => typeof v === 'string' && v.trim(),
       )
     )
       throw Error();
+    const hasSession = Object.hasOwn(connection, 'sessionToken');
+    if (hasSession && mode !== 'plan') throw Error();
     client = r2Client(
       {
         R2_ACCOUNT_ID: accountId,
@@ -34,7 +36,7 @@ export async function runIsolatedR2EncodingOperator(
         R2_ACCESS_KEY_ID: accessKeyId,
         R2_SECRET_ACCESS_KEY: secretAccessKey,
       },
-      { requestHandler },
+      { requestHandler, ...(hasSession && { sessionToken }) },
     );
     const writing = mode === 'apply';
     store = privateR2Store({

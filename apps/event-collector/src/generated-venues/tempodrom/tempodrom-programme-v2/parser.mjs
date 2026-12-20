@@ -325,6 +325,7 @@ function performanceSlots(body,title,start,end,description,rawHeader,paragraphs,
       for (const [time] of times) slots.push(clock(date,time.padStart(5,'0'),raw));
     }
     relativeDoors = paragraphs.find(p => /^Einlass findet jeweils 1 Stunde vorher statt\./.test(p) || /^Der Einlass ist jeweils 1 Stunde vorher\.$/.test(p));
+    if (!relativeDoors) fail('unproven-table-doors');
   } else if (start.time === null && /^MARILLION$/i.test(title)) {
     if (!paragraphs.includes('2 Tage hintereinander. 2 verschiedene Programme. Eine große Fan-Party !') || Date.parse(end)-Date.parse(start.date) !== 86400000) fail('unproven-two-programme-dates');
     for (const date of [start.date,end]) slots.push(clock(date,null,rawHeader+' / '+paragraphs[1]));

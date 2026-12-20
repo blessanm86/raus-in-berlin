@@ -1,18 +1,25 @@
 {
   "rows": [
     {
-      "slug": "tempodrom",
-      "version": "tempodrom-programme-v1",
-      "providerId": "provider:tempodrom",
+      "active": false,
       "promotionHash": "a97cdc60d09b53276a68710b8cc977cede908cedb7e34beefe0d9a0e85cf100f",
-      "active": false
+      "providerId": "provider:tempodrom",
+      "slug": "tempodrom",
+      "version": "tempodrom-programme-v1"
     },
     {
-      "slug": "tempodrom",
-      "version": "tempodrom-programme-v2",
+      "active": false,
+      "promotionHash": "6991fc2b71e09311085749aa00bfe75327c8864bf5182d28f1a3f11ec23a73c0",
       "providerId": "provider:tempodrom",
-      "promotionHash": "76de7319b7bdc0967bc9a20c391a2a22d089c9bb0ff0e619eeaf8401d605e671",
-      "active": true
+      "slug": "tempodrom",
+      "version": "tempodrom-programme-v2"
+    },
+    {
+      "active": true,
+      "promotionHash": "07f9a9e03667e4b9e322e4d954bbf83303690317ff22e39421ed753584b4801c",
+      "providerId": "provider:tempodrom",
+      "slug": "tempodrom",
+      "version": "tempodrom-programme-v3"
     }
   ]
 }
