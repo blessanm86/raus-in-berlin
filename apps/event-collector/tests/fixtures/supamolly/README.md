@@ -10,3 +10,11 @@ BLE-92 · Berlin scope frozen at 2026-12-06.
 ## Replay evidence
 
 The native response matched the official discovery capture SHA-256 `cf6b9df3878c502ae4475dae1ce9fdddead3982ddd7fcd58d0d54c4a56cb261e`. `programme-v1-replay.json` uses sanitized table excerpts of the six captured rows; five are in scope. The training and held-out inputs use separate bodies; synthetic controls add a conflicting date, date-only cancellation, repeat performance in a later month, reordered duplicate, bounded and empty windows, missing footer and advertised continuation. The previous-good excerpt covers all six slots, including the out-of-scope one. `pnpm venue:accept supamolly --live` additionally verifies the native GET, unchanged repeat, a title revision without identity churn, and a failed root response that preserves prior observations. No model calls are required.
+
+### v11 distinguishes month dividers from the closing footer
+
+The four-row closing suffix has a `tr.trkk` opener with a `progfo.first` cell, then `progfo`, `progfo.tex`, and `progfo`. The identical opener inside the programme counts as a divider only between populated month sections, with the next month heading immediately after it. v11 still accepts the earlier two-row `progfo.first` / `progfo.tex` suffix. Other suffixes, such as `progfo.first` / `progfo` / `progfo.tex`, are unsupported even if v10 would have accepted them.
+
+BLE-587 keeps the seven prior cases and adds two synthetic cases. The 20-row case expects all 12 native identities across the two months, five directly joined flyers, seven official programme fallbacks, and 12 registered-venue fallbacks. Its expectations come from the same hand-specified events in a v10-supported layout. The paired case adds a reveal target to the early divider and expects incomplete coverage with no observations.
+
+The coordinator replayed the full retained Dec 16 body in the pinned isolate (v10: 0 and quarantined; v11: 12 and complete) and the Dec 9 previous-good body (both: 4 and complete, with identical event facts). Both body replays used original scope and reference time with synthetic HTTP metadata. They do not establish native response-metadata parity. No retained source body was added to the repository.
