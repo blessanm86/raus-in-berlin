@@ -21,13 +21,17 @@ const status = (error) => error?.$metadata?.httpStatusCode;
 const maxListAttempts = 100;
 const maxListKeys = 1000;
 
-export function r2Client(env = process.env, { requestHandler } = {}) {
+export function r2Client(env = process.env, options = {}) {
+  const { requestHandler, sessionToken } = options;
+  const hasSession = Object.hasOwn(options, 'sessionToken');
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET } = r2Credentials(env);
   if (
     !/^[a-f0-9]{32}$/.test(R2_ACCOUNT_ID ?? '') ||
     !/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(R2_BUCKET ?? '') ||
     !R2_ACCESS_KEY_ID ||
-    !R2_SECRET_ACCESS_KEY
+    !R2_SECRET_ACCESS_KEY ||
+    (hasSession &&
+      (typeof sessionToken !== 'string' || !sessionToken || /[^!-~]/.test(sessionToken)))
   )
     throw Error('Invalid private R2 configuration');
   return new S3Client({
@@ -37,7 +41,11 @@ export function r2Client(env = process.env, { requestHandler } = {}) {
     maxAttempts: 1,
     requestChecksumCalculation: 'WHEN_REQUIRED',
     responseChecksumValidation: 'WHEN_REQUIRED',
-    credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
+    credentials: {
+      accessKeyId: R2_ACCESS_KEY_ID,
+      secretAccessKey: R2_SECRET_ACCESS_KEY,
+      ...(hasSession && { sessionToken }),
+    },
     ...(requestHandler !== undefined && { requestHandler }),
   });
 }
