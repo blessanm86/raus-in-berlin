@@ -34,6 +34,10 @@ For a forward Node 26 upgrade to 26.15.1 or later, use one `node-requalification
 
 Upgrade auxiliary admission, reporting and publication jobs separately. Changing only their existing literal Node pins to a patched release does not change the installed collector runtime. Collection and installed replay must both use the package pin.
 
+To prepare the batch, start a fresh Linux x64 worktree at accepted `main` with Docker and no production credentials. Update only `package.json`, `mise.toml`, `vercel.json` (both build commands) and the hosted tuple above. Verify the official Linux AMD64 image digest. Activate the target Node and pinned pnpm, install frozen dependencies and run `bash scripts/model-policy/requalify-node.sh` from the root.
+
+The command builds both trees, downloads and checksum-checks the old Node if needed, runs installed replays against recorded inputs, and checks the effective registries under their own Node versions. Only matching results produce a group proof. Review the diff and run trusted-base admission on the commit. If interrupted, retain the failed worktree for diagnosis and retry from a clean one. CI independently compiles and replays each successor. Never deploy from this command.
+
 ### Generated engine drift — BLE-337
 
 Engine, row projection, coverage-gate and critical-field source edits follow the same installed replay and replacement rule even if compiled pins are unchanged. An otherwise valid stale engine/core receipt quarantines only that provider without loading its wrapper; last accepted facts remain. Integrity errors abort before checkpoint or publication writes, and uncontained isolation failure is fatal.
@@ -49,7 +53,7 @@ Use one `origin: agent`, `kind: engine-requalification` entry for a whole-engine
 - `replayInputsHash`: SHA-256 of the canonical `[path, Git blob ID]` pairs for the incumbent replay test followed by its `tests/fixtures/<slug>/` paths in lexical order. Inlined fixtures are covered by the test's blob ID.
 - `outputHash`: the digest from `replayMemberHash` in [`engine-comparison.mjs`](../../scripts/model-policy/engine-comparison.mjs), over the complete canonical graph and provider outputs. `comparisonHash` is the SHA-256 of the canonical packages array sorted by slug, including all member proofs.
 
-Trusted admission checks membership, unchanged per-venue replay inputs, and immutable parser, source and registry contracts. It allows only the engine/runtime, its focused bridge test, and the immutable successors and their metadata. The existing secret-free required replay step independently records both revisions with the accepted-base capture config. It refuses missing or different outcomes, mismatched recorded digests, or an effective registry change. The 512-entry history cap and ordinary one-package agent entry stay unchanged. Do not use a group for a toolchain change, new venue, or parser replacement.
+Trusted admission checks membership, unchanged per-venue replay inputs, and immutable parser, source and registry contracts. It allows only the engine/runtime, its focused bridge test, and the immutable successors and their metadata. The existing secret-free required replay step independently records both revisions with the accepted-base capture config. It refuses missing or different outcomes, mismatched recorded digests, or an effective registry change. The 512-entry history cap and ordinary one-package agent entry stay unchanged. Do not use an engine group for a toolchain change, new venue, or parser replacement.
 
 ### Exact-head replay status
 

@@ -194,7 +194,7 @@ export function catalogIndex(rows) {
 }
 
 const nodePin = /^\d+\.\d+\.\d+$/;
-function forwardNode26(from, to) {
+export function forwardNode26(from, to) {
   const release = (value) => /^26\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(value);
   const previous = release(from),
     next = release(to);

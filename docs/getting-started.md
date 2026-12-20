@@ -28,7 +28,7 @@ For a local venue admission check, run `node scripts/model-policy/check.mjs HEAD
 
 ### Shared tooling and browser tests
 
-Expected versions: Node **26.13.1** (LTS) and pnpm **12.23.0** (stable). `mise.toml` and `package.json` pin both tools; pnpm enforces them through `engineStrict`. Use `pnpm install --frozen-lockfile` rather than updating `pnpm-lock.yaml` during routine setup. Installation may need network access; build/typecheck do not make venue or model API requests.
+Use the exact Node and pnpm versions in `mise.toml` and `package.json`. pnpm enforces them through `engineStrict`. Use `pnpm install --frozen-lockfile` rather than updating `pnpm-lock.yaml` during routine setup. Installation may need network access; build/typecheck do not make venue or model API requests.
 
 The project-local `activate_aggressive` setting keeps mise tools ahead of competing Node installations in child-process PATH without changing global mise settings. Shell activation is optional: `mise exec --` also works in Orca, ordinary terminals, or CI when mise is on PATH.
 
