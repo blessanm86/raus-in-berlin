@@ -141,7 +141,7 @@ private store; see [the storage operator handoff](storage-retention.md#migration
 ## Installed generated transition isolation (BLE-368)
 
 Generated adapters run one fresh Linux container per source graph. On GitHub's
-`ubuntu-24.04` x64 runner the collector uses the pinned Node 26.13.1 image by
+`ubuntu-24.04` x64 runner the collector uses the [pinned Node image](../../apps/event-collector/src/maintenance/hosted-transition-pins.json) by
 digest. The runner preloads it before the credential-bearing step only when the
 catalog has an active generated installation. The collector never pulls on
 demand or falls back to importing a generated parser on the host.

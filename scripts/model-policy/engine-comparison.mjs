@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { canonical, digest } from './admission.mjs';
 
-async function records(path) {
+export async function records(path) {
   const { size } = await stat(path);
   assert(size > 0 && size <= 64 * 1024 * 1024, 'Missing or oversized engine replay output');
   const bytes = await readFile(path, 'utf8');
@@ -43,19 +43,20 @@ export function compareEngineReplays(members, incumbent, successor) {
   }
 }
 
+export async function registry(root) {
+  const { defaultRegistry } = await import(
+    pathToFileURL(resolve(root, 'apps/event-collector/dist/cli/config.js')).href
+  );
+  return canonical(await defaultRegistry());
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [incumbentRoot, successorRoot, incumbentCapture, successorCapture, plan] =
+  const [incumbentRegistry, successorRoot, incumbentCapture, successorCapture, plan] =
     process.argv.slice(2);
-  const registry = async (root) => {
-    const { defaultRegistry } = await import(
-      pathToFileURL(resolve(root, 'apps/event-collector/dist/cli/config.js')).href
-    );
-    return canonical(await defaultRegistry());
-  };
   const [incumbent, successor, oldRegistry, newRegistry] = await Promise.all([
     records(incumbentCapture),
     records(successorCapture),
-    registry(incumbentRoot),
+    readFile(incumbentRegistry, 'utf8'),
     registry(successorRoot),
   ]);
   const members = JSON.parse(plan);
