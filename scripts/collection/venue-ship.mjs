@@ -12,6 +12,22 @@ const gh = (...args) => run('gh', ...args);
 const api = (path) => JSON.parse(gh('api', `repos/${repository}/${path}`));
 const passed = (item) => item?.status === 'completed' && item.conclusion === 'success';
 
+export function pendingCollection(request = api) {
+  // Dispatchers run on PR branches. Check them first, then the main runs they create.
+  for (const workflow of ['collector-recollect.yml', 'collector.yml']) {
+    const branch = workflow === 'collector.yml' ? '&branch=main' : '';
+    for (let page = 1; ; page++) {
+      const { workflow_runs: runs, total_count } = request(
+        `actions/workflows/${workflow}/runs?exclude_pull_requests=true&per_page=30&page=${page}${branch}`,
+      );
+      const pending = runs.find((run) => run.status !== 'completed');
+      if (pending) return pending;
+      if (page * 30 >= total_count) break;
+      assert(runs.length, 'Incomplete collector workflow history');
+    }
+  }
+}
+
 export function shouldRebase({ fork, main, head, mergeable }, directory = cwd) {
   if (fork === main) return false;
   if (mergeable === false) return true;
@@ -172,6 +188,12 @@ async function main(args) {
             ),
           'Native check did not pass against the validated base',
         );
+        const pending = pendingCollection();
+        if (pending) {
+          console.log(`Waiting for ${pending.status} collection: ${pending.html_url}`);
+          await setTimeout(60_000);
+          continue;
+        }
         const final = pull();
         checkPR(final);
         assert(

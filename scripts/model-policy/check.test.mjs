@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
-import { replayMatches, shouldRebase } from '../collection/venue-ship.mjs';
+import { pendingCollection, replayMatches, shouldRebase } from '../collection/venue-ship.mjs';
 import { check, githubJson, localComparison, localTree, pullRequestRevision } from './check.mjs';
 
 const base = 'b'.repeat(40),
@@ -14,6 +14,34 @@ const repository = 'owner/repo';
 const generated = 'apps/event-collector/src/generated-venues';
 const legacy = 'apps/event-collector/src/venues';
 const policy = 'scripts/model-policy/policy.json';
+
+test('shipping waits for PR dispatchers and unfinished main collections even without jobs', () => {
+  const dispatcher = { head_branch: 'venue-fix', status: 'in_progress' };
+  const writer = { head_branch: 'main', status: 'queued' };
+  const completed = { status: 'completed', conclusion: 'failure' };
+  const request = (path) => {
+    const { pathname, searchParams } = new URL(path, 'https://api.github.com');
+    const runs = pathname.endsWith('/collector-recollect.yml/runs')
+      ? [dispatcher]
+      : [...Array(30).fill(completed), writer];
+    const branch = searchParams.get('branch');
+    const size = Number(searchParams.get('per_page'));
+    const offset = (Number(searchParams.get('page')) - 1) * size;
+    return {
+      total_count: runs.length,
+      workflow_runs: runs
+        .slice(offset, offset + size)
+        .filter((r) => !branch || (r.head_branch ?? 'main') === branch),
+    };
+  };
+  assert.equal(pendingCollection(request), dispatcher);
+  dispatcher.status = 'completed';
+  assert.equal(pendingCollection(request), writer);
+  writer.status = 'pending';
+  assert.equal(pendingCollection(request), writer);
+  writer.status = 'completed';
+  assert.equal(pendingCollection(request), undefined);
+});
 
 test('venue shipping keeps a clean divergent head unless paths overlap or GitHub reports conflict', async () => {
   const cwd = await mkdtemp(join(tmpdir(), 'venue-ship-paths-'));
