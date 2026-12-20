@@ -24,6 +24,9 @@ import { withHostedTransition } from './hosted-transition.js';
 export interface GeneratedServices {
   transport: Pick<SourceTransport, 'get'>;
   clock: () => string;
+  /** Frozen graph time, separate from the clock used to stamp source completion.
+   * If omitted, the graph uses the initial clock reading for both source timestamps.
+   */
   referenceTime?: string;
   signal?: AbortSignal;
   telemetry?: ProviderSignals;
@@ -62,7 +65,8 @@ export function createVenueAdapter(
   return {
     definition,
     async collect(request, services) {
-      const startedAt = services.referenceTime ?? services.clock(),
+      const { referenceTime } = services;
+      const startedAt = referenceTime ?? services.clock(),
         sources: SourceOutcome[] = [];
       let receivedBytes = 0;
       for (const source of bundle.registry.sources) {
@@ -199,7 +203,11 @@ export function createVenueAdapter(
         ) as { source: unknown };
         // The transition and archived graph fixtures retain the authored source version.
         const outcome = SourceOutcomeSchema.parse(value.source);
-        sources.push({ ...outcome, adapterVersion });
+        sources.push({
+          ...outcome,
+          adapterVersion,
+          finishedAt: referenceTime === undefined ? outcome.finishedAt : services.clock(),
+        });
       }
       const gate = bundle.format === 'row-facts-v2' ? gateProvidersWithRowLimit : gateProviders;
       return gate({

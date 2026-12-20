@@ -79,6 +79,7 @@ it.each([
   ['transport', crossed, 'quarantined', 'source-http-404'],
   ['aggregate', future, 'quarantined', 'row-dropped-missing-title'],
   ['premature', future, 'quarantined', 'detail-start-proof-invalid'],
+  ['standalone', crossed, 'accepted', null],
 ] as const)(
   '%s detail: native and offline results match',
   async (id, fetchedAt, disposition, diagnostic) => {
@@ -118,8 +119,25 @@ it.each([
         });
       },
     });
-    const result = await adapter.collect(request, { transport, clock: () => referenceTime });
+    const finishedAt = '2026-11-20T19:00:01.000Z';
+    const result = await adapter.collect(request, {
+      ...(id === 'standalone' ? {} : { referenceTime }),
+      clock: () => new Date(clock).toISOString(),
+      transport: {
+        async get(...args) {
+          try {
+            return await transport.get(...args);
+          } finally {
+            // The last request returns after its body and sidecar have been captured.
+            if (visits.length === ids.length + 1) clock = Date.parse(finishedAt);
+          }
+        },
+      },
+    });
     const source = result.sources[0]!;
+    expect(source.startedAt).toBe(referenceTime);
+    expect(source.finishedAt).toBe(id === 'standalone' ? referenceTime : finishedAt);
+    expect(result.finishedAt).toBe(finishedAt);
     expect(visits).toEqual([home, ...ids.map((key) => `${home}/${key}`)]);
     expect(result.disposition).toBe(disposition);
     expect(source.observations).toHaveLength(5);
@@ -173,6 +191,11 @@ it.each([
         { cwd: dir, encoding: 'utf8' },
       ),
     );
-    expect({ ...replay.source, adapterVersion: source.adapterVersion }).toEqual(source);
+    // Frozen graph replay has no live completion time; every other field must match.
+    expect({
+      ...source,
+      adapterVersion: replay.source.adapterVersion,
+      finishedAt: referenceTime,
+    }).toEqual(replay.source);
   },
 );
