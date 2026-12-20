@@ -898,7 +898,7 @@ test('agent Monarch replacement requires exact predecessor, same-PR fixture, and
       { ...candidate, [`${collector}/src/maintenance/venue-runtime.ts`]: 'edited runtime' },
       initial,
     ),
-    /cannot also change its compiler or replay runtime/,
+    /cannot change installed replay evidence/,
   );
   await assert.rejects(
     compare({ ...candidate, [parsingPath]: 'edited shared helper' }, initial),
@@ -1226,6 +1226,40 @@ test('shared engine drift admits both active replacements but not an unrelated r
       outputHash,
     })),
   );
+  const { [first.engine]: unchangedEngine, ...runtimeGroup } = groupedHead(group);
+  const runtimeOnlyGroup = {
+    ...runtimeGroup,
+    [`${collector}/src/maintenance/venue-runtime.ts`]: 'updated runtime',
+    [`${collector}/tests/generated-response-clock.test.ts`]: 'focused clock regression',
+  };
+  const runtimeReplays = new Set();
+  const runtimeComparison = {};
+  assert.equal(
+    await assessVenueTree(
+      tree(runtimeOnlyGroup),
+      tree(groupBase),
+      (sha) => records.get(sha),
+      runtimeReplays,
+      runtimeComparison,
+    ),
+    'reviewed-engine-requalification',
+  );
+  assert.deepEqual(
+    [...runtimeReplays],
+    [
+      'tests/monarch-generated-replay.test.ts',
+      'tests/second-generated-replay.test.ts',
+      'tests/other-generated-replay.test.ts',
+    ],
+  );
+  assert.deepEqual(runtimeComparison, comparison);
+  await assert.rejects(
+    compare(
+      { ...runtimeOnlyGroup, [`${collector}/tests/another-clock.test.ts`]: 'unrelated test' },
+      groupBase,
+    ),
+    /unrelated path: .*another-clock\.test\.ts/,
+  );
   await assert.rejects(
     compare(groupedHead(grouped(group.packages.slice(0, 1))), groupBase),
     /whole-engine/,
@@ -1412,6 +1446,7 @@ test('engine inputs require installed replays and a freshly reviewed immutable r
   const { candidate, current, next, replacement, transitions } = generatedReplacement();
   const paths = [
     'maintenance/venue-engine.ts',
+    'maintenance/venue-runtime.ts',
     'maintenance/venue-row.ts',
     'sources/coverage-gate.ts',
     'sources/critical-fields.ts',

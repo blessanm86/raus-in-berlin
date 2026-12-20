@@ -37,6 +37,7 @@ const groupedEnginePaths = new Set([
     'hosted-transition',
   ].map((name) => `${collector}src/maintenance/${name}.ts`),
   ...['coverage-gate', 'critical-fields'].map((name) => `${collector}src/sources/${name}.ts`),
+  `${collector}tests/generated-response-clock.test.ts`,
   `${collector}tests/venue-bridge.test.ts`,
 ]);
 const workflowPaths = [
@@ -438,6 +439,7 @@ export async function assessVenueTree(
       'maintenance/transition-declarations.ts',
       'maintenance/venue-engine.ts',
       'maintenance/venue-row.ts',
+      'maintenance/venue-runtime.ts',
       'sources/coverage-gate.ts',
       'sources/critical-fields.ts',
     ].some((path) => changes.includes(`${collector}src/${path}`));
