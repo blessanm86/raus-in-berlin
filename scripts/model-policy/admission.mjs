@@ -194,6 +194,43 @@ export function catalogIndex(rows) {
 }
 
 const nodePin = /^\d+\.\d+\.\d+$/;
+function forwardNode26(from, to) {
+  const release = (value) => /^26\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(value);
+  const previous = release(from),
+    next = release(to);
+  if (!previous || !next) return false;
+  const [, minor, patch] = next.map(Number);
+  return (
+    Number.isSafeInteger(minor) &&
+    Number.isSafeInteger(patch) &&
+    (minor > 15 || (minor === 15 && patch >= 1)) &&
+    (minor > Number(previous[1]) || (minor === Number(previous[1]) && patch > Number(previous[2])))
+  );
+}
+
+// These jobs report status or publish artifacts. They never execute installed collectors.
+// Keep newly added pins and all collection and replay jobs subject to requalification.
+function auxiliaryPins(path, before, after) {
+  const jobs =
+    path === workflowPaths[1]
+      ? ['changes', 'public-release', 'deploy']
+      : path === workflowPaths[2]
+        ? ['replay']
+        : [];
+  for (const job of jobs) {
+    const block = new RegExp(`^  ${job}:\\n(?:    .*\\n|\\n)*`, 'm');
+    const pin = /^          node-version: '(\d+\.\d+\.\d+)'$/m;
+    const priorJob = before.match(block)?.[0];
+    const old = priorJob?.match(pin);
+    const current = after.match(block)?.[0].match(pin);
+    if (old && current && forwardNode26(old[1], current[1])) {
+      after = after.replace(block, (body) =>
+        body.replace(pin, old[0]) === priorJob ? priorJob : body,
+      );
+    }
+  }
+  return after;
+}
 const workflowNodePins = (yaml) =>
   yaml.match(/^\s+node-version(?:-file)?:[^\n]*/gm)?.map((line) => line.trim()) ?? [];
 const toolchain = (pkg) => [
@@ -357,9 +394,12 @@ export async function assessVenueTree(
   // Retiring a job that used an existing pin does not change the toolchain.
   const distinctPins = (yaml) => canonical([...new Set(workflowNodePins(yaml))].sort());
   const workflowPinChanges = await Promise.all(
-    changedWorkflows.map(
-      async (path) => distinctPins(await readBefore(path)) !== distinctPins(await readAfter(path)),
-    ),
+    changedWorkflows.map(async (path) => {
+      const prior = await readBefore(path);
+      return (
+        distinctPins(prior) !== distinctPins(auxiliaryPins(path, prior, await readAfter(path)))
+      );
+    }),
   );
   const compilerPin = `${collector}src/maintenance/compiler-pin.ts`;
   const compilerPinChanged = changes.includes(compilerPin);
@@ -555,13 +595,52 @@ export async function assessVenueTree(
         retirement.packages.length === 1,
       'Legacy retirement requires one directory and one generated installation',
     );
-  const group = added.find((entry) => entry?.kind === 'engine-requalification');
+  const group = added.find((entry) =>
+    ['engine-requalification', 'node-requalification'].includes(entry?.kind),
+  );
+  const nodeGroup = group?.kind === 'node-requalification';
+  const nodePaths = new Set(['package.json', 'mise.toml', hostedPinsPath]);
   if (group) {
+    if (nodeGroup) {
+      assert(
+        nodeOnlyPackageChange &&
+          changedHostedPins &&
+          !engineChange &&
+          forwardNode26(oldPackage.engines.node, newPackage.engines.node),
+        'Expected a forward, patched Node 26 release',
+      );
+      const prior = JSON.parse(await readBefore(hostedPinsPath));
+      const pins = JSON.parse(await readAfter(hostedPinsPath));
+      assert.equal(prior.hostNode, oldPackage.engines.node);
+      assert.deepEqual(pins, {
+        hostNode: newPackage.engines.node,
+        isolateNode: newPackage.engines.node,
+        image: pins.image,
+      });
+      assert.equal(
+        await readAfter('mise.toml'),
+        (await readBefore('mise.toml')).replace(
+          `node = "${prior.hostNode}"`,
+          `node = "${pins.hostNode}"`,
+        ),
+        'Unrelated mise change',
+      );
+      if (before.has('vercel.json')) {
+        assert.equal(
+          await readAfter('vercel.json'),
+          (await readBefore('vercel.json')).replaceAll(
+            `--package=node@${prior.hostNode} `,
+            `--package=node@${pins.hostNode} `,
+          ),
+          'Only the Vercel build Node pin may change',
+        );
+        nodePaths.add('vercel.json');
+      }
+    }
     assert(
       added.length === 1 &&
         group.origin === 'agent' &&
-        engineChange &&
-        !toolchainChange &&
+        (nodeGroup || (engineChange && !toolchainChange)) &&
         !helperChange &&
         !retirement &&
         Object.keys(group).length === 4 &&
@@ -610,7 +689,7 @@ export async function assessVenueTree(
     const outside = changes.find(
       (path) =>
         !groupPaths.has(path) &&
-        !groupedEnginePaths.has(path) &&
+        !(nodeGroup ? nodePaths : groupedEnginePaths).has(path) &&
         !successors.some((prefix) => path.startsWith(prefix)),
     );
     assert(!outside, `Grouped engine requalification changes an unrelated path: ${outside}`);
@@ -885,7 +964,7 @@ export async function assessVenueTree(
   const old = new Map(priorRows.map((row) => [`${row.slug}/${row.version}`, row]));
   const engineRequalifications = new Map();
   const groupedMembers = [];
-  if (engineChange && !toolchainChange && !helperChange) {
+  if (nodeGroup || (engineChange && !toolchainChange && !helperChange)) {
     for (const row of rows) {
       const key = `${row.slug}/${row.version}`;
       const pkg = packages.get(key);
@@ -1000,7 +1079,7 @@ export async function assessVenueTree(
                   ))) &&
             !path.startsWith(`${generated}${key}/`) &&
             !(engineRequalification
-              ? sharedEnginePath(path) ||
+              ? (nodeGroup ? nodePaths.has(path) : sharedEnginePath(path)) ||
                 [...engineRequalifications.keys()].some((other) =>
                   path.startsWith(`${generated}${other}/`),
                 )
@@ -1159,7 +1238,7 @@ export async function assessVenueTree(
   requireRequalification();
   if (group) {
     comparison.members = groupedMembers;
-    return 'reviewed-engine-requalification';
+    return nodeGroup ? 'reviewed-node-requalification' : 'reviewed-engine-requalification';
   }
   return 'reviewed-generated-transition';
 }

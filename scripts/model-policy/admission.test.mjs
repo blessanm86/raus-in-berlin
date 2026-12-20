@@ -1136,6 +1136,76 @@ test('shared engine drift admits both active replacements but not an unrelated r
     [policyPath]: policy(...baselineEntries, entry),
   });
   const group = grouped(evidence());
+  // A Node upgrade must bind the same providers without admitting engine or fixture edits.
+  const { initial: runtime, bumped, pins, scheduled, pr, hosted } = hostedNodeBump();
+  const baseline = {
+    ...runtime,
+    ...groupBase,
+    'vercel.json': '{"buildCommand":"npx --package=node@26.13.1 build"}',
+  };
+  const upgraded = {
+    ...baseline,
+    ...groupedHead({ ...group, kind: 'node-requalification' }),
+    'vercel.json': '{"buildCommand":"npx --package=node@26.15.1 build"}',
+    'package.json': bumped['package.json'].replace('26.13.2', '26.15.1'),
+    'mise.toml': bumped['mise.toml'].replace('26.13.2', '26.15.1'),
+    [pins]: hosted('26.15.1', '26.15.1', h('new image')),
+  };
+  delete upgraded[first.engine];
+  const plan = {};
+  assert.equal(
+    await assessVenueTree(
+      tree(upgraded),
+      tree(baseline),
+      (sha) => records.get(sha),
+      new Set(),
+      plan,
+    ),
+    'reviewed-node-requalification',
+  );
+  assert.deepEqual(
+    plan.members.map((member) => member.slug),
+    ['monarch', 'second'],
+  );
+  for (const target of ['26.13.0', '26.15.0', '27.0.0']) {
+    const invalid = { ...upgraded };
+    for (const file of ['package.json', 'mise.toml', pins])
+      invalid[file] = invalid[file].replaceAll('26.15.1', target);
+    await assert.rejects(compare(invalid, baseline), /forward, patched Node/);
+  }
+  await assert.rejects(
+    compare({ ...upgraded, [first.engine]: 'changed' }, baseline),
+    /forward, patched Node/,
+  );
+  await assert.rejects(
+    compare({ ...upgraded, 'mise.toml': upgraded['mise.toml'] + 'extra = true' }, baseline),
+    /Unrelated mise/,
+  );
+  await assert.rejects(
+    compare({ ...upgraded, [second.fixture]: 'changed' }, baseline),
+    /unrelated path/,
+  );
+  await assert.rejects(compare({ ...upgraded, [pr]: runtime[pr] + '\n' }, baseline), /CI gates/);
+  await assert.rejects(compare({ ...upgraded, 'vercel.json': '{}' }, baseline), /Vercel build/);
+  const auxiliary = runtime[pr].replaceAll(/node-version: '[\d.]+'/g, "node-version: '26.13.1'");
+  assert.notEqual(auxiliary.replaceAll('26.13.1', '26.15.1'), auxiliary);
+  assert.equal(
+    await compare(
+      {
+        ...runtime,
+        [pr]: auxiliary.replaceAll("node-version: '26.13.1'", "node-version: '26.15.1'"),
+      },
+      { ...runtime, [pr]: auxiliary },
+    ),
+    'unchanged-venues',
+  );
+  await assert.rejects(
+    compare(
+      { ...runtime, [scheduled]: runtime[scheduled] + workflowPinJob("node-version: '26.15.1'") },
+      runtime,
+    ),
+    /reviewed active replacement/,
+  );
   const comparison = {};
   assert.equal(
     await assessVenueTree(

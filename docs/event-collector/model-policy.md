@@ -30,6 +30,10 @@ Changes to collector parsing helpers, event civil time or the staged HTML packag
 
 Keep exact Node pins in `package.json`, `mise.toml` and the [hosted tuple](../../apps/event-collector/src/maintenance/hosted-transition-pins.json) aligned; even a patch bump needs both tuple pins and a new immutable isolate image. Keep the trusted replay workflow unchanged. A toolchain change requires an immutable, reviewed replacement for every previously active package (same provider and slug, fresh replay evidence, `replacesPromotionHash`, prior row disabled and retained). A tuple change also needs a new runtime core verified against the actual installed wrapper and image in CI.
 
+For a forward Node 26 upgrade to 26.15.1 or later, use one `node-requalification` entry with the same member and comparison proofs as the engine group below. Only the exact Node pins, official image digest, Vercel build pin and immutable replacements may change. Keep every parser, fixture, registry identity and CI gate unchanged. Replay the accepted and proposed trees under their respective pinned runtimes before approval. Never use this path for other toolchain changes.
+
+Upgrade auxiliary admission, reporting and publication jobs separately. Changing only their existing literal Node pins to a patched release does not change the installed collector runtime. Collection and installed replay must both use the package pin.
+
 ### Generated engine drift — BLE-337
 
 Engine, row projection, coverage-gate and critical-field source edits follow the same installed replay and replacement rule even if compiled pins are unchanged. An otherwise valid stale engine/core receipt quarantines only that provider without loading its wrapper; last accepted facts remain. Integrity errors abort before checkpoint or publication writes, and uncontained isolation failure is fatal.
