@@ -317,10 +317,15 @@ function performanceSlots(body,title,start,end,description,rawHeader,paragraphs,
     if (!wrapper || wrapperRows.some(row => (row.children ?? []).filter(n => n.name).length !== 1) ||
         wrapperCells.length !== wrapperRows.length || wrapperCells.some(n => n !== wrapper && r.clean(n)) ||
         extras.some(n => !h.tag(n,'p') && r.clean(n)) || r.clean(outer) !== wrapperRows.map(r.clean).filter(Boolean).join(' ')) fail('unsupported-performance-table');
+    // The only prose in this layout is the orchestra marker's explanatory note.
+    const notes = extras.map(r.clean).filter(Boolean);
+    const [note] = notes;
+    if (notes.length > 1 || (note && ((note.match(/\*/g) ?? []).length !== 1 ||
+        !/(?:shows|vorstellungen).*mit.{0,55}symphonie[- ]orchester/i.test(note) ||
+        /\d|\b(?:uhr|beginn|einlass|abgesagt|absage|entfällt|entfallen|verlegt|verschoben|ausverkauft|cancelled|canceled|postponed)\b|fällt.{0,80} aus|findet.{0,80} nicht statt/i.test(note)))) fail('unexpected-performance-table-prose');
     const [heading,...dataRows] = innerRows;
     const cells = (/** @type {Node} */ row) => r.find(row,n => h.tag(n,'td') || h.tag(n,'th')).map(r.clean);
     if (!heading || JSON.stringify(cells(heading)) !== '["Datum","Beginn"]') fail('unsupported-table-row');
-    const note = extras.filter(n => h.tag(n,'p') && r.clean(n).includes('*'));
     const parts = new Set();
     let marked = false;
     for (const row of dataRows) {
@@ -346,7 +351,7 @@ function performanceSlots(body,title,start,end,description,rawHeader,paragraphs,
         }
       }
     }
-    if (marked && (note.length !== 1 || !/(?:shows|vorstellungen).*mit.{0,55}symphonie[- ]orchester/i.test(r.clean(note[0] ?? table)) || /abgesagt|verlegt|verschoben|entfällt/i.test(r.clean(note[0] ?? table)))) fail('unproven-starred-performance-owner');
+    if (marked !== Boolean(note)) fail('unproven-starred-performance-owner');
   } else if (tables[0]) {
     if (start.time !== null || tables.length !== 1 || !(/Spielzeiten \(Beginn\)/.test(description) || /Spielplan \d{4} mit Beginnzeiten/.test(description))) fail('unsupported-performance-table');
     for (const row of r.find(tables[0],n => h.tag(n,'tr'))) {
