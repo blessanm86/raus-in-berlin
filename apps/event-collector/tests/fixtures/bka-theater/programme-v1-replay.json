@@ -282,8 +282,8 @@
       "responses": [
         {
           "url": "https://www.bka-theater.de/spielplan.php",
-          "body": "<div class=\"bka-spielplan-menue-monate\"><a href=\"#month202612\">202612</a><a href=\"#month202711\">202711</a></div><main><section class=\"bka-spielplan-section\" id=\"month202612\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4402\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261210\">10.12.</span><span class=\"event-time\">11:00</span></div><a class=\"event-title\" href=\"/prg/16?tid=4402\"><h2>Platypus</h2></a><span class=\"description\">Stück: London Calling</span><a class=\"bka-spielplan-btn\" href=\"https://platypus-theater.de/de/tickets/190?play=London Calling&date=10.12.2026 - 11:00 Uhr&venue=BKA-Theater&price_single=10.00€&price_groups=&price_groups_discount=9.00€&groups_from_brandenburg=9.00€\" title=\"Tickets Ausverkauft,&#013;Restkarten und Warteliste möglich\"><svg class=\"bka-ticket bka-ticket-rot\"></svg></a></div></section><section class=\"bka-spielplan-section\" id=\"month202711\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202711\" data-tid=\"4747\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20271121\">21.11.<span>27</span></span><span class=\"event-time\">19:00</span></div><a class=\"event-title\" href=\"/prg/452?tid=4747\"><h2>Robert Alan:</h2><h3>AUA – Das war schön</h3></a><a class=\"bka-spielplan-btn\" href=\"https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4986\"><svg class=\"bka-ticket\"></svg></a></div></section></main><!-- footer start --><footer></footer>",
-          "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+          "body": "<div class=\"bka-spielplan-menue-monate\"><a href=\"#month202612\">202612</a><a href=\"#month202711\">202711</a></div><main><section class=\"bka-spielplan-section\" id=\"month202612\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202612\" data-tid=\"4402\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20261210\">10.12.</span><span class=\"event-time\">11:00</span></div><a class=\"event-title\" href=\"/prg/16?tid=4402&amp;prg=platypus-theater\"><h2>Platypus</h2></a><span class=\"description\">Stück: London Calling</span><a class=\"bka-spielplan-btn\" href=\"https://platypus-theater.de/de/tickets/190?play=London Calling&date=10.12.2026 - 11:00 Uhr&venue=BKA-Theater&price_single=10.00€&price_groups=&price_groups_discount=9.00€&groups_from_brandenburg=9.00€\" title=\"Tickets Ausverkauft,&#013;Restkarten und Warteliste möglich\"><svg class=\"bka-ticket bka-ticket-rot\"></svg></a></div></section><section class=\"bka-spielplan-section\" id=\"month202711\"><div class=\"bka-spielplan-row event-wrapper\" data-month=\"month202711\" data-tid=\"4747\"><div class=\"bka-spielplan-zeit\"><span class=\"event-date\" data-eventdate=\"20271121\">21.11.<span>27</span></span><span class=\"event-time\">19:00</span></div><a class=\"event-title\" href=\"/prg/452?tid=4747\"><h2>Robert Alan:</h2><h3>AUA – Das war schön</h3></a><a class=\"bka-spielplan-btn\" href=\"https://bka-theater-webshop.comfortticket.de/de/veranstaltung/0d60aa6d-479d-4320-8251-af131be95f9c/4986\"><svg class=\"bka-ticket\"></svg></a></div></section></main><!-- footer start --><footer></footer>",
+          "captureHash": "b3133b905bd776ec42c400ec6561000e5eadb7b4a15be7e1ccfc41569da9f9e9",
           "contentType": "text/html; charset=utf-8",
           "representation": "html",
           "status": 200,
@@ -310,7 +310,7 @@
           "sourceId": "source:bka-theater-programme",
           "runId": "run:bka-held-out",
           "url": "https://www.bka-theater.de/spielplan.php",
-          "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+          "captureHash": "b3133b905bd776ec42c400ec6561000e5eadb7b4a15be7e1ccfc41569da9f9e9",
           "locator": ".bka-spielplan-section",
           "excerpt": null
         }
@@ -334,7 +334,7 @@
               "sourceId": "source:bka-theater-programme",
               "runId": "run:bka-held-out",
               "url": "https://www.bka-theater.de/spielplan.php",
-              "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+              "captureHash": "b3133b905bd776ec42c400ec6561000e5eadb7b4a15be7e1ccfc41569da9f9e9",
               "locator": ".bka-spielplan-section",
               "excerpt": null
             }
@@ -359,7 +359,7 @@
                   "sourceId": "source:bka-theater-programme",
                   "runId": "run:bka-held-out",
                   "url": "https://www.bka-theater.de/spielplan.php",
-                  "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+                  "captureHash": "b3133b905bd776ec42c400ec6561000e5eadb7b4a15be7e1ccfc41569da9f9e9",
                   "locator": "data-tid:4402",
                   "excerpt": null
                 }
@@ -372,7 +372,7 @@
         {
           "schemaVersion": 1,
           "id": "observation:7ac155b5923fc0d89c316334c2f43524e389a510da04881ceef320d57211c3da",
-          "eventUrl": "https://www.bka-theater.de/prg/16?tid=4402",
+          "eventUrl": "https://www.bka-theater.de/prg/16?tid=4402&prg=platypus-theater",
           "detailUrl": null,
           "ticketUrls": [
             "https://platypus-theater.de/de/tickets/190?play=London%20Calling&date=10.12.2026%20-%2011:00%20Uhr&venue=BKA-Theater&price_single=10.00%E2%82%AC&price_groups=&price_groups_discount=9.00%E2%82%AC&groups_from_brandenburg=9.00%E2%82%AC"
@@ -414,7 +414,7 @@
                     "sourceId": "source:bka-theater-programme",
                     "runId": "run:bka-held-out",
                     "url": "https://www.bka-theater.de/spielplan.php",
-                    "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+                    "captureHash": "b3133b905bd776ec42c400ec6561000e5eadb7b4a15be7e1ccfc41569da9f9e9",
                     "locator": "data-tid:4402",
                     "excerpt": null
                   }
@@ -435,12 +435,12 @@
               "sourceId": "source:bka-theater-programme",
               "runId": "run:bka-held-out",
               "url": "https://www.bka-theater.de/spielplan.php",
-              "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+              "captureHash": "b3133b905bd776ec42c400ec6561000e5eadb7b4a15be7e1ccfc41569da9f9e9",
               "locator": "data-tid:4402",
               "excerpt": null
             }
           ],
-          "payloadHash": "cbd306c979794df3bc75687b3362430a38a3a35935c19bfa38d826aa5857b3ca",
+          "payloadHash": "93afd22c031839b68030762eeddbf093465dc083102932f80da27d2b12747076",
           "firstSeenAt": "2026-12-08T04:23:53.000Z",
           "lastSeenAt": "2026-12-08T04:23:53.000Z",
           "lastConfirmedAt": "2026-12-08T04:23:53.000Z",
@@ -456,7 +456,7 @@
               "sourceId": "source:bka-theater-programme",
               "runId": "run:bka-held-out",
               "url": "https://www.bka-theater.de/spielplan.php",
-              "captureHash": "5161ac8eb9b56deb0a39186ba5134551c15f23fc4c550ed1d4a88c1f6cfb127e",
+              "captureHash": "b3133b905bd776ec42c400ec6561000e5eadb7b4a15be7e1ccfc41569da9f9e9",
               "locator": "data-tid:4402",
               "excerpt": null
             }

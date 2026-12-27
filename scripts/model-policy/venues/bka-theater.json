@@ -77,6 +77,20 @@
           "replacesPromotionHash": "c5e27fe33014c220b744a6b293993c68f478ddbf769c7d7cbf159f6bdf435072"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "bka-theater",
+          "version": "bka-theater-programme-v10",
+          "bundleHash": "2f5b6cbc332a386bc15671a462a0d268220756983e32d47d8f5ed8f5fe3a1861",
+          "promotionHash": "8611f9a68871332f2782a3c382ba2b1cf0340a318f2ce1586097a72caf915ad2",
+          "replayEvidenceHash": "ff2340b03be54027d27c135269f5d8b9a317a73eb688a99f87e139c6e186d61d",
+          "replacesPromotionHash": "f112c71f5ce3a099dc4c7ae7e499378334a394db746ec87ea763cb0bf27b7eb2"
+        }
+      ],
+      "replayFixture": "tests/fixtures/bka-theater/programme-v1-replay.json"
     }
   ]
 }
