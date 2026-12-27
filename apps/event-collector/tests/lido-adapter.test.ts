@@ -20,6 +20,13 @@ import { fixture, graph, removeCard, TODAY, ALEX, ALEX2 } from './lido-fixture.j
 import { german, germanGraph, CASSIA } from './lido-german-fixture.js';
 import { legacyDetailReplay } from './legacy-detail-replay.js';
 
+const relocation = JSON.parse(
+  await readFile(
+    new URL('./fixtures/lido-audit/directional-relocation.json', import.meta.url),
+    'utf8',
+  ),
+) as { subtitle: string; announcement: string };
+
 legacyDetailReplay(
   new URL('./fixtures/lido-audit/detail-crawl-replay.json', import.meta.url),
   lidoAdapter,
@@ -444,6 +451,77 @@ describe('Lido mixed representation across required views', () => {
     expect(after.outcome.status).toBe('success');
     expect(after.outcome.observations).toHaveLength(14);
     expect(row(after.outcome, '2026-12-06-senta').facts.notices).toEqual([]);
+  });
+});
+describe('Lido same-slot relocation using a selected detail', () => {
+  const slug = '2026-12-09-oathbreaker';
+  const url = HOME + 'events/' + slug;
+  const original = fixture.cards.find((c) => c.url === url)!.html;
+  const promotional = original.replace('HOCHVERLEGT INS KESSELHAUS.', relocation.subtitle);
+  const withoutBadge = promotional.replace('>new venue</div>', '></div>');
+  const change =
+    (announcement: string, onlyMonth: boolean, wrongTitle = false) =>
+    (g: Map<string, string>) => {
+      for (const [key, body] of g)
+        g.set(key, body.replace(original, onlyMonth && key === HOME ? withoutBadge : promotional));
+      const header = (onlyMonth ? withoutBadge : promotional)
+        .replace('<article ', '<header ')
+        .replace('</article>', '</header>')
+        .replace(/>OATHBREAKER<\/a>/i, wrongTitle ? '>Other artist</a>' : '$&');
+      g.set(
+        url,
+        `<html><body>${header}<div class="event-description__text">${announcement}</div><div class="event-purchase"></div></body></html>`,
+      );
+    };
+  it.each([false, true])(
+    'resolves the destination even with month-only badge: %s',
+    async (onlyMonth) => {
+      const r = await source({ mutate: change(relocation.announcement, onlyMonth) });
+      expect(r.requested).toContain(url);
+      expect(r.outcome.status, r.outcome.diagnostics.map((d) => d.code).join(', ')).toBe('success');
+      expect(row(r.outcome, slug).facts).toMatchObject({
+        locationIds: [OFFSITE['COLUMBIA THEATER']],
+        schedule: { show: { localDate: '2026-12-09' } },
+        notices: [
+          { kind: 'relocation', text: relocation.announcement, priorLocationIds: [LOCATION] },
+        ],
+      });
+    },
+  );
+  it.each([
+    'Das Konzert wurde vom Columbia Theater verlegt!',
+    'Das Konzert wurde vom Lido ins Unbekannt verlegt!',
+    'Das Konzert wurde nicht vom Lido ins Columbia Theater verlegt!',
+    'Das Konzert wurde vielleicht vom Lido ins Columbia Theater verlegt!',
+    `${relocation.announcement} Die Show wurde in den Festsaal Kreuzberg verlegt.`,
+    `${relocation.announcement} Die Show wurde ins Unbekannt verlegt.`,
+    'Das Konzert wurde vom 25.02. auf den 16.11. verschoben!',
+  ])('does not close inventory with unresolved claims: %s', async (announcement) => {
+    const r = await source({ mutate: change(announcement, true) });
+    expect(r.requested).toContain(url);
+    expect(r.outcome.scopeComplete).toBe(false);
+    expect(r.outcome.status).not.toBe('success');
+  });
+  it('does not use a destination from a different selected title', async () => {
+    const r = await source({ mutate: change(relocation.announcement, false, true) });
+    expect(r.requested).toContain(url);
+    expect(r.outcome.scopeComplete).toBe(false);
+    expect(r.outcome.status).not.toBe('success');
+  });
+  it('rejects disagreement between a detail subtitle and its body', async () => {
+    const r = await source({
+      mutate(g) {
+        change(relocation.announcement, false)(g);
+        g.set(url, g.get(url)!.replace(relocation.subtitle, 'HOCHVERLEGT INS KESSELHAUS.'));
+      },
+    });
+    expect(r.requested).toContain(url);
+    expect(r.outcome.scopeComplete).toBe(false);
+  });
+  it('keeps the graph incomplete when the moved slot detail cannot be read', async () => {
+    const r = await source({ mutate: change(relocation.announcement, true), fail: url });
+    expect(r.requested).toContain(url);
+    expect(r.outcome.scopeComplete).toBe(false);
   });
 });
 describe('Lido incomplete source boundaries', () => {
