@@ -27,6 +27,7 @@ import {
 } from '../src/events/classification/sonnet.js';
 import type { ModelSettings } from '../src/models/openrouter.js';
 import { runCollectorCli } from '../src/cli/app.js';
+import { LegacyBrokerError } from '../src/maintenance/legacy-provider-wire.js';
 import { report as fixtureReport } from './fixtures/storage-domain.js';
 const directories: string[] = [];
 afterEach(async () => {
@@ -1284,6 +1285,42 @@ it.each(['title', 'localDate', 'eventUrl'] as const)(
     );
   },
 );
+
+it.each([
+  [new LegacyBrokerError('isolation-unavailable'), 'legacy-provider-isolation-unavailable'],
+  [new LegacyBrokerError('cleanup-unconfirmed'), 'legacy-provider-cleanup-unconfirmed'],
+  [new LegacyBrokerError('worker-exit'), 'provider-output-rejected'],
+  [
+    Object.assign(new Error('legacy-provider-cleanup-unconfirmed'), {
+      name: 'LegacyBrokerError',
+      code: 'cleanup-unconfirmed',
+    }),
+    'provider-output-rejected',
+  ],
+] as const)('persists only allowlisted host isolation failures (%s)', async (error, code) => {
+  const f = await fixture();
+  const prior = await collect({}, f.services);
+  expect(prior.summary.accepted).toBe(1);
+  f.adapter.collect.mockRejectedValueOnce(error);
+
+  const failed = await collect({}, f.services);
+  expect(failed.committed).toBe(true);
+  const report = DetailedReportSchema.parse(JSON.parse(await readFile(failed.reportPath!, 'utf8')));
+  expect(report.collection.results[0]).toMatchObject({
+    disposition: 'quarantined',
+    sources: [],
+    acceptedPartitions: [],
+    reasons: [{ code, message: code, evidence: [] }],
+  });
+  expect(failed.summary).toMatchObject({
+    accepted: 0,
+    additions: 0,
+    updates: 0,
+    missing: 0,
+    stale: 1,
+  });
+  expect(failed.master?.sourceOccurrences).toEqual(prior.master?.sourceOccurrences);
+});
 
 it.each([
   { change: 'description', warning: 'description' },
