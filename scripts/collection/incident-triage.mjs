@@ -1,6 +1,8 @@
 const access = /^(?:transport|source)-(?:http|timeout)-(?:401|403)$/;
 const rateLimited = /^(?:transport|source)-(?:http|timeout)-429$/;
-const transient = /^(?:transport|source)-(?:network|timeout(?:-5\d\d)?|http-5\d\d)$/;
+// A generated source deadline is venue-scoped only after successful isolation cleanup.
+const transient =
+  /^(?:(?:transport|source)-(?:network|timeout(?:-5\d\d)?|http-5\d\d)|generated-transition-venue-rejected-source-timeout)$/;
 const storage = new Set(['transport-capture', 'source-capture', 'source-baseline-unavailable']);
 export const validTraceId = (value) =>
   typeof value === 'string' &&

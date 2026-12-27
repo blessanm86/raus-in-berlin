@@ -2717,8 +2717,28 @@ test('persistent parser failure opens an incident without dispatching repair', a
 test('scheduled transient incidents dispatch one publication-eligible retry at six hours and close only the recovered provider', async () => {
   const { records, sync, sweep, dispatches, reads } = harness();
   const first = failureFor({ codes: ['transport-http-502'] });
-  const second = failureFor({ codes: ['transport-timeout'] }, 2);
-  await sync({ summary: summaryOf(first, second) });
+  const second = failureFor(
+    { codes: ['generated-transition-venue-rejected-source-timeout'], observations: 0, requests: 0 },
+    2,
+  );
+  const controls = [
+    'generated-transition-venue-rejected-timeout',
+    'generated-transition-venue-rejected-input-size',
+    'generated-transition-venue-rejected-output-size',
+    'generated-transition-isolation-failed',
+    'provider-output-rejected',
+  ].map((code, index) =>
+    failureFor({
+      providerId: `provider:control-${index}`,
+      venueId: `venue:control-${index}`,
+      codes: [code],
+    }),
+  );
+  assert.deepEqual(await sync({ summary: summaryOf(first, second, ...controls) }), []);
+  assert.deepEqual(
+    records.map((issue) => issue.labels.at(-1)),
+    ['transient', 'transient', ...controls.map(() => 'unknown')],
+  );
   const priorReads = reads.issues;
   for (const schedule of ['0 9 * * 3', '17 6 * * 2', '47 12-22/2 * * 2', '47 0,2 * * 3'])
     await sweep({ schedule });
@@ -2764,7 +2784,7 @@ test('scheduled transient incidents dispatch one publication-eligible retry at s
   });
   assert.deepEqual(
     records.map((issue) => issue.state),
-    ['closed', 'open'],
+    ['closed', 'open', ...controls.map(() => 'open')],
   );
   assert.match(records[0].comments.at(-1).body, /Provider accepted again/);
   await sync({ runId: 103, summary: summaryOf(second), hours: 7 });

@@ -190,10 +190,21 @@ describe('Badehaus controlled field and safety boundaries', () => {
     });
     expect(o.facts.schedule.doors).toBeNull();
   });
+  it('preserves a standalone minimum age in the description without treating it as a doors clock', () => {
+    const body = readFileSync(
+      new URL('./fixtures/badehaus/minimum-age-admission.html', import.meta.url),
+      'utf8',
+    );
+    const o = parse(baseCard(), body);
+    expect(o.facts.schedule.doors?.localTime).toBe('19:30');
+    expect(o.facts.schedule.show?.localTime).toBe('20:15');
+    expect(o.facts.description).toContain('Einlass ab 16 Jahren!');
+  });
   it.each([
     '<p>Beginn 25:00</p>',
     '<p>Doors 7</p>',
     '<p>Einlass 19:99</p>',
+    '<p>Einlass ab 19</p>',
     '<p>Start 13 PM</p>',
     '<p>Beginn 19:00</p><p>Beginn 20:00</p>',
   ])('rejects invalid/competing labelled timing %s', (body) => {
