@@ -76,6 +76,7 @@ import {
   reviewBaseline,
 } from './baseline-review.js';
 import { GeneratedTransitionIsolationError } from '../maintenance/hosted-transition.js';
+import { LegacyBrokerError } from '../maintenance/legacy-provider-wire.js';
 const BaselineApprovalSchema = z.strictObject({
   providerId: ProviderResultSchema.shape.providerId,
   fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
@@ -726,7 +727,13 @@ export async function collect(
                             observation: candidate.data,
                           });
                       }
-                value = rejected(provider.id, 'provider-output-rejected');
+                // The host broker constructs these errors locally; guest frames are data.
+                const code =
+                  error instanceof LegacyBrokerError &&
+                  (error.code === 'isolation-unavailable' || error.code === 'cleanup-unconfirmed')
+                    ? `legacy-provider-${error.code}`
+                    : 'provider-output-rejected';
+                value = rejected(provider.id, code);
               }
             }
             emitSignal(
