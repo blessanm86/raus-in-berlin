@@ -90,6 +90,20 @@
           "replacesPromotionHash": "56f9a94732911cc2460134801df133cd0d694b99f7631b5d315aea9f7749817e"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "panda-platforma",
+          "version": "panda-platforma-programme-v11",
+          "bundleHash": "de23842e615c2d8df4e7150f9b3b85968c165a124c70f725b3bbc9782f181b9e",
+          "replayEvidenceHash": "8302619de52c3e4e521b483d45c6e66b1a5cdbdd53508972b2363aef36511ca5",
+          "replacesPromotionHash": "2bb174091c9758ec30877211651ab5853a4395a6bcc261b43c20de4fdca06736",
+          "promotionHash": "6a7d8c308485ca2b64d449ac23cdcd994b4031f56c5937d151b0f8fbac6c2622"
+        }
+      ],
+      "replayFixture": "tests/fixtures/panda-platforma/title-quotes.json"
     }
   ]
 }
