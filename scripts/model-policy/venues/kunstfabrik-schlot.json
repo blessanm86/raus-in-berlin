@@ -104,6 +104,20 @@
         }
       ],
       "replayFixture": "tests/fixtures/kunstfabrik-schlot/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "kunstfabrik-schlot",
+          "version": "kunstfabrik-schlot-programme-v12",
+          "bundleHash": "e5e16f1f39b3298be208dcad2ac47f963dd0617f28a2a3e864a317efff17f787",
+          "promotionHash": "c0a8f27e4a72281d3088f9f6e2604948fedc48bb559e51281c0e0111ed3d1cce",
+          "replayEvidenceHash": "4020ff19b124ca3a95a07e244dc521fb6982f8103599fae29618c561d33534c0",
+          "replacesPromotionHash": "108f8ea46d57a999f9bc7d76c4c6ce6460f7be00ed7b9c7df0a81e94996c5360"
+        }
+      ],
+      "replayFixture": "tests/fixtures/kunstfabrik-schlot/programme-v1-replay.json"
     }
   ]
 }
