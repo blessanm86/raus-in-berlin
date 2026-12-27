@@ -327,11 +327,11 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
         ? `${description[5]}-${String(month).padStart(2, '0')}-${description[3]!.padStart(2, '0')}`
         : null;
     const date = start?.[1] ?? descriptionDate;
+    const part1 = find(header, (n) => cls(n, 'datum_part1')).map(clean),
+      part2 = find(header, (n) => cls(n, 'datum_part2')).map(clean);
     if (date) {
       civilTime(date, null, date);
       const dt = new Date(date + 'T12:00:00Z');
-      const part1 = find(header, (n) => cls(n, 'datum_part1')).map(clean),
-        part2 = find(header, (n) => cls(n, 'datum_part2')).map(clean);
       if (
         part1.length > 1 ||
         part2.length > 1 ||
@@ -420,6 +420,10 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
         evidence: [selected],
       });
     } else if (statusText.length) fail('unexpected-status-text');
+    const english = (d: string) => {
+      const [y, m, day] = d.split('-');
+      return `${Number(day)} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(m) - 1]} ${y}`;
+    };
     for (const office of find(card, (n) => cls(n, 'officetext')).map(clean)) {
       if (!office) continue;
       if (!date) {
@@ -444,10 +448,6 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
           parts = value.split('.');
         const priorDate = `${parts[2]}-${parts[1]}-${parts[0]}`;
         prior = civilTime(priorDate, null, value);
-        const english = (d: string) => {
-          const [y, m, day] = d.split('-');
-          return `${Number(day)} ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(m) - 1]} ${y}`;
-        };
         const lead = old[1] ? `Das Konzert wurde vom ${value} auf den ${old[2]} verschoben.` : null;
         const allowed = lead
           ? [
@@ -463,8 +463,25 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
           if (`${p[2]}-${p[1]}-${p[0]}` !== date) fail('reschedule-target-conflict');
         }
         lifecycle = 'rescheduled';
-      } else if (/verschoben|verlegt|abgesagt|cancel|postpon|resched|new venue/i.test(office))
-        fail('unsupported-change-notice');
+      } else if (/verschoben|verlegt|abgesagt|cancel|postpon|resched|new venue/i.test(office)) {
+        const history =
+          /^Alle gekauften Tickets für das wegen Krankheit abgesagten Konzertes vom ((\d{2})\.(\d{2})\.(\d{4})) sind auch für dieses Konzert gültig\. All tickets purchased for the concert on (\d{1,2} [A-Za-z]+ \d{4}), which was cancelled due to illness, are also valid for this concert\.$/.exec(
+            office,
+          );
+        const historyDate = history && `${history[4]}-${history[3]}-${history[2]}`;
+        if (
+          !historyDate ||
+          !visibleTitle ||
+          !jsonTitle ||
+          !part1[0] ||
+          !part2[0] ||
+          historyDate >= date ||
+          history[5] !== english(historyDate)
+        )
+          fail('unsupported-change-notice');
+        // This date belongs to a different concert, not a prior schedule of this occurrence.
+        civilTime(historyDate, null, history[1]!);
+      }
       notices.push({
         kind: prior ? 'reschedule' : 'other',
         text: office,
