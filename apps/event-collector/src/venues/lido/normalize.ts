@@ -233,11 +233,23 @@ export function parseCard(n: Node, evidence: EvidenceRef): Card {
         ],
       ];
       const matches = patterns.filter(([pattern]) => pattern.test(announcement));
-      if (matches.length !== 1 || /\b(?:nicht|vielleicht|wenn|eventuell)\b/i.test(announcement))
-        fail('unsupported-relocation-notice');
-      location = OFFSITE[matches[0]![1]];
-      notice = subtitle;
+      if (
+        matches.length === 0 &&
+        !/\b(?:hochverlegt|verlegt|relocated|new venue|verschoben|abgesagt|cancell?ed|postponed|rescheduled)\b/i.test(
+          announcement,
+        )
+      ) {
+        // A promotional subtitle cannot settle the move indicated by the badge.
+        unresolved = true;
+      } else {
+        if (matches.length !== 1 || /\b(?:nicht|vielleicht|wenn|eventuell)\b/i.test(announcement))
+          fail('unsupported-relocation-notice');
+        location = OFFSITE[matches[0]![1]];
+        notice = subtitle;
+      }
     }
+    if (meanings.includes('cancelled') || meanings.includes('postponed'))
+      fail('unsupported-relocation-notice');
   } else if (subtitle && /\b(?:verschoben|abgesagt|cancelled|canceled|postponed)\b/i.test(subtitle))
     notice = subtitle;
   return {
@@ -350,33 +362,58 @@ export interface Detail {
   tickets: string[];
   eventim: string | null;
 }
-export function parseDetail(body: Uint8Array, evidence: EvidenceRef): Detail {
+export function parseDetail(body: Uint8Array, evidence: EvidenceRef, listingMove = false): Detail {
   const doc = document(body),
     card = parseCard(
       one(doc, (n) => tag(n, 'header') && cls(n, 'event-ticket'), 'missing-detail-selected-card'),
       evidence,
     );
   if (card.url !== evidence.url) fail('detail-selected-identity-mismatch');
-  if (card.unresolved) {
-    const names = Object.keys(OFFSITE) as (keyof typeof OFFSITE)[];
+  // A badge without a destination can only use a directional claim in this event's detail.
+  if (card.unresolved || listingMove) {
+    const hasDestination = card.location !== LOCATION;
+    if (
+      card.status === 'cancelled' ||
+      card.status === 'postponed' ||
+      (!hasDestination && card.notice)
+    )
+      fail('unsupported-relocation-notice');
+    card.unresolved = !hasDestination;
     const blocks = find(doc, (n) => cls(n, 'event-description__text')).map((n) =>
       clean(n).split(/(?<=[.!?])\s+/),
     );
-    const sentences = blocks.flatMap((b) => b.map((s) => ({ s, b })));
-    const hits = sentences
-      .map(({ s, b }) => ({ s, b, to: names.filter((k) => s.toUpperCase().includes(k)) }))
-      .filter((h) => /\b(?:hoch)?verlegt\b/i.test(h.s) && h.to.length > 0);
-    const dest = new Set(hits.flatMap((h) => h.to));
+    const changes = blocks.flatMap((block) =>
+      block
+        .filter((line) =>
+          /\b(?:hochverlegt|verlegt|relocated|verschoben|abgesagt|cancell?ed|postponed|rescheduled)\b/i.test(
+            line,
+          ),
+        )
+        .map((line) => ({ line, block })),
+    );
     if (
-      dest.size > 1 ||
-      hits.some(
-        (h) => h.to.length > 1 || /\b(?:nicht|vielleicht|wenn|eventuell|oder|falls)\b/i.test(h.s),
+      (hasDestination && changes.length) ||
+      changes.some(({ line }) => /\b(?:hochverlegt|verlegt|relocated)\b/i.test(line))
+    ) {
+      const destinations = changes.map(({ line }) => {
+        const match =
+          /^(?:Das Konzert|Die Show) wurde (?:vom Lido )?(?:ins|in den) (.+) (?:hoch)?verlegt[.!]$/i.exec(
+            line,
+          );
+        const name = match?.[1]?.toUpperCase();
+        if (!name || !Object.hasOwn(OFFSITE, name)) return fail('unsupported-relocation-notice');
+        return OFFSITE[name as keyof typeof OFFSITE];
+      });
+      const destination = destinations[0]!;
+      if (
+        destinations.some((value) => value !== destination) ||
+        (hasDestination && card.location !== destination) ||
+        !card.title ||
+        !card.date
       )
-    )
-      fail('unsupported-relocation-notice');
-    if (hits.length) {
-      card.location = OFFSITE[[...dest][0]!];
-      card.notice = hits[0]!.b.join(' ');
+        fail('unsupported-relocation-notice');
+      card.location = destination;
+      card.notice = changes[0]!.block.join(' ');
       card.unresolved = false;
       card.evidence = [
         ...card.evidence,

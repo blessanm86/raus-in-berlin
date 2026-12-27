@@ -86,20 +86,41 @@ export function createLidoParser(
             old.date = row.date;
             old.rawDate = row.rawDate;
           }
+          if (row.unresolved || old.unresolved) {
+            if (
+              [row, old].some(
+                (r) => r.status === 'cancelled' || r.status === 'postponed' || r.notice,
+              )
+            )
+              fail('selected-inventory-field-conflict');
+            if (row.unresolved && !old.unresolved) {
+              old.unresolved = true;
+              old.status = row.status;
+              old.statusText = row.statusText;
+            }
+          }
           old.evidence.push(...row.evidence);
         } else rows.set(row.url, { ...row, evidence: [...row.evidence] });
       }
     for (const row of rows.values()) {
       const d = details.get(row.url)?.card;
       if (d && (!row.date || row.unresolved)) {
-        if (!row.date && d.date) {
-          row.date = d.date;
-          row.rawDate = d.rawDate;
-        }
-        if (row.unresolved && !d.unresolved) {
+        if (row.unresolved && !d.unresolved && d.location !== LOCATION) {
+          if (
+            !row.title ||
+            !row.date ||
+            !d.title ||
+            !d.date ||
+            cardFacts(row, true) !== cardFacts(d, true)
+          )
+            fail('listing-detail-selected-field-conflict');
           row.location = d.location;
           row.notice = d.notice;
           row.unresolved = false;
+        }
+        if (!row.date && d.date) {
+          row.date = d.date;
+          row.rawDate = d.rawDate;
         }
         row.evidence.push(...d.evidence);
       }
@@ -340,8 +361,8 @@ export function createLidoParser(
       } else {
         if (!scheduledDetails.has(page.url) || details.has(page.url))
           fail('unexpected-detail-response');
-        const detail = parseDetail(page.body, evidence),
-          known = mergedRows().get(page.url);
+        const known = mergedRows().get(page.url),
+          detail = parseDetail(page.body, evidence, known?.unresolved);
         if (!detail.card.title && (known?.unresolved || detail.card.unresolved))
           fail('relocation-destination-unresolved');
         if (detail.card.date && detail.card.show) detailTimes.set(page.url, observedAt);
@@ -359,6 +380,8 @@ export function createLidoParser(
           )
             fail('listing-detail-selected-field-conflict');
           if (!detail.card.date && known.date) {
+            if (known.unresolved && detail.card.location !== LOCATION)
+              fail('listing-detail-selected-field-conflict');
             detail.card.date = known.date;
             detail.card.rawDate = known.rawDate;
           }
