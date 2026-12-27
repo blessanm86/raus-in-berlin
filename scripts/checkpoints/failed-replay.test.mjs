@@ -132,6 +132,7 @@ async function collectFixture({
   ms = 0,
   mode,
   sourceStatus = 'failed',
+  neighbors = [],
   bodies = responses.map((r) => Buffer.from(r.body)),
 }) {
   const registry = structuredClone(fixtureRegistry);
@@ -139,6 +140,71 @@ async function collectFixture({
   if (['interleaved', 'unowned', 'foreign', 'swap'].includes(mode)) {
     registry.sources.push({ ...registry.sources[0], id: 'source:second', adapterVersion: '2' });
     definition.sourceIds.push('source:second');
+  }
+  const neighborAdapters = {};
+  for (const [position, count] of neighbors) {
+    const venueId = `venue:${position}`;
+    const sourceId = `source:${position}`;
+    const providerId = `provider:${position}`;
+    const provider = {
+      ...definition,
+      id: providerId,
+      venueId,
+      sourceIds: [sourceId],
+      locationIds: [],
+    };
+    registry.venues.push({
+      ...registry.venues[0],
+      id: venueId,
+      aliases: [],
+      name: position,
+      locationIds: [],
+    });
+    registry.sources.push({
+      ...registry.sources[0],
+      id: sourceId,
+      servedVenueIds: [venueId],
+      servedLocationIds: [],
+    });
+    registry.providers.splice(position === 'before' ? 0 : registry.providers.length, 0, provider);
+    neighborAdapters[providerId] = {
+      definition: provider,
+      async collect({ runId, scope }, { transport, clock }) {
+        for (let i = 0; i < count; i++) await transport.get(urls[0]);
+        const common = {
+          schemaVersion: 1,
+          runId,
+          startedAt: clock(),
+          finishedAt: clock(),
+          requestedScope: scope,
+        };
+        const reasons = [
+          { code: 'other-rejection', message: 'Unrelated test provider', evidence: [] },
+        ];
+        return {
+          ...common,
+          providerId,
+          disposition: 'quarantined',
+          health: 'failed',
+          acceptedPartitions: [],
+          reasons,
+          sources: [
+            {
+              ...common,
+              sourceId,
+              adapterVersion: '1',
+              status: 'failed',
+              scopeComplete: false,
+              scopeEvidence: [],
+              requestCount: count,
+              partitions: [],
+              observations: [],
+              diagnostics: reasons,
+            },
+          ],
+        };
+      },
+    };
   }
   const { sourceIds } = definition;
   const paths = {
@@ -188,6 +254,7 @@ async function collectFixture({
         return { clock, transport };
       },
       adapters: {
+        ...neighborAdapters,
         [definition.id]: {
           definition,
           async collect({ runId, scope }, runtime) {
@@ -285,7 +352,10 @@ async function collectFixture({
     },
   );
   assert.equal(result.committed, true, JSON.stringify(result.diagnostics));
-  assert.equal(result.collection.results[0].sources.length, sourceIds.length);
+  assert.equal(
+    result.collection.results.find((p) => p.providerId === definition.id).sources.length,
+    sourceIds.length,
+  );
   return {
     result,
     paths,
@@ -341,6 +411,60 @@ test('cold replay retains a quarantined partial source only with complete direct
   const cold = join(scratch, 'cold');
   await restore(store, cold, await latest(store), [reportPath(result.runId)]);
   assert.deepEqual(await readFile(join(cold, reportPath(result.runId))), report);
+});
+
+test('provider overflow is isolated and the binding admits only whole graphs within 32 slots', async (t) => {
+  const scratch = await temp(t);
+  for (const [label, neighbors, expected] of [
+    [
+      'overflow',
+      [
+        ['before', 33],
+        ['after', 33],
+      ],
+      [['provider:fixture', 2]],
+    ],
+    [
+      'exact',
+      [['before', 30]],
+      [
+        ['provider:before', 30],
+        ['provider:fixture', 2],
+      ],
+    ],
+    ['one-slot-short', [['before', 31]], [['provider:before', 31]]],
+  ]) {
+    const { result, paths, sealed } = await collectFixture({
+      root: join(scratch, label),
+      neighbors,
+    });
+    assert(sealed, label);
+    const { graphs } = sealed.binding;
+    assert.deepEqual(
+      graphs.map((g) => [g.providerId, g.requests.length]),
+      expected,
+      label,
+    );
+    assert.deepEqual(
+      graphs.flatMap((g) => g.requests.map((r) => r.slot)),
+      Array.from({ length: expected.reduce((sum, [, n]) => sum + n, 0) }, (_, i) => i),
+    );
+    if (label === 'exact') {
+      const first = result.replayRequests[0].capture;
+      const target = result.replayRequests.find((r) => r.providerId === 'provider:fixture');
+      const original = target.capture;
+      target.capture = first;
+      assert.equal(await sealFailedReplayInputs(result, paths.captureDirectory), null, 'alias');
+      target.capture = original;
+      await rm(result.replayRequests[29].capture.provenancePath);
+      const remaining = await sealFailedReplayInputs(result, paths.captureDirectory);
+      assert.deepEqual(
+        remaining.binding.graphs.map((g) => g.providerId),
+        ['provider:fixture'],
+      );
+      assert.equal(remaining.contents.size, 4, 'no bytes from the rejected graph');
+    }
+  }
 });
 
 test('real capture slots bind identical responses to their source; unsafe or incomplete graphs stay optional', async (t) => {

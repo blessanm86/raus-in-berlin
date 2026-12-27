@@ -197,8 +197,8 @@ const snapshotCapture = ({ sha256, bodyPath, provenancePath }: Capture): Capture
 export interface CollectResult {
   /** Validated configured ceilings; honoring them is the trusted injected runtime's responsibility. */
   sourceRuntime: SourceRuntimePolicy | null;
-  /** Null means the opt-in recorder overflowed. Missing captures stay in their slots. */
-  replayRequests?: ReplayRequest[] | null;
+  /** Provider-local slots from the opt-in recorder; overflowing providers are omitted. */
+  replayRequests?: ReplayRequest[];
   sourceRedirects?: SourceRedirectObservation[];
   failedRequests?: Map<
     string,
@@ -456,6 +456,8 @@ export async function collect(
         return full;
       };
       for (const provider of selected) {
+        // Overflow disqualifies this provider's evidence, not the other providers' slots.
+        let providerReplay: ReplayRequest[] | undefined = result.replayRequests && [];
         const redirectCounts = new Map<string, Partial<RedirectCounts>>();
         const failedRequests = new Map<
           string,
@@ -568,16 +570,16 @@ export async function collect(
                     inStage(services.telemetry, { ...info, stage: 'fetch' }, async () => {
                       const sourceId = budget?.sourceId ?? sourceContext?.id;
                       let replay: ReplayRequest | undefined;
-                      if (result.replayRequests) {
-                        if (result.replayRequests.length === maxReplayRequestSlots)
-                          result.replayRequests = null;
+                      if (providerReplay) {
+                        if (providerReplay.length === maxReplayRequestSlots)
+                          providerReplay = undefined;
                         else {
                           replay = {
-                            slot: result.replayRequests.length,
+                            slot: providerReplay.length,
                             providerId: provider.id,
                             sourceId,
                           };
-                          result.replayRequests.push(replay);
+                          providerReplay.push(replay);
                         }
                       }
                       let counts =
@@ -882,6 +884,8 @@ export async function collect(
           if (failedRequests.size)
             (result.failedRequests ??= new Map()).set(provider.id, failedRequests);
         }
+        if (value.disposition === 'quarantined' && providerReplay?.some((r) => r.capture))
+          result.replayRequests?.push(...providerReplay);
         results.push(value);
         await hook({
           type: 'provider-finish',
