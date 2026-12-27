@@ -1,0 +1,1770 @@
+[
+  {
+    "id": "nested-schedule",
+    "input": {
+      "sourceId": "source:tempodrom-programme",
+      "runId": "run:tempodrom-nested-schedule",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2027-01-26T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/programm-und-tickets/\"><h1>Programm &amp; Tickets</h1><script type=\"application/ld+json\">[{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}},{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-orchestra/\",\"name\":\"Roncalli und Symphonie-Orchester Test\",\"description\":\"Synthetic orchestra event\",\"startDate\":\"2027-02-02T16:20:00\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}]</script><div class=\"event-list-program\"><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-series/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><h3>Roncalli Weihnachtscircus Test</h3></a></div><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><h3>Roncalli und Symphonie-Orchester Test</h3></a><span class=\"event-info-times\">Beginn: 16:20 Uhr</span></div></div>",
+          "status": 200,
+          "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-series/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli Weihnachtscircus Test</h1><h2>Synthetic series</h2><div class=\"date txt\">01. Feb. 2027 bis 02. Feb. 2027</div><dl><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\"><table><thead><tr><th></th></tr></thead><tbody><tr><td><table><tbody><tr><th>Datum</th><th>Beginn</th></tr><tr><td>01.02.2027</td><td>9:05, 19:40 Uhr</td></tr><tr><td>02.02.2027</td><td>16:20*, 20:45 Uhr</td></tr></tbody></table><p></p><p>Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.</p></td></tr></tbody></table></div>",
+          "status": 200,
+          "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-orchestra/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-orchestra/\",\"name\":\"Roncalli und Symphonie-Orchester Test\",\"description\":\"Synthetic orchestra event\",\"startDate\":\"2027-02-02T16:20:00\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli und Symphonie-Orchester Test</h1><h2>Synthetic orchestra event</h2><div class=\"date txt\">Dienstag, 02. Feb. 2027</div><dl><dt>Beginn</dt><dd>16:20 Uhr</dd><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\">Synthetic orchestra event</div>",
+          "status": 200,
+          "captureHash": "bd41cacab2c12df13770559a81b6f773ddfdfaa86be228445a95a3e1f4cb2f60",
+          "contentType": "text/html",
+          "representation": "html"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:tempodrom-programme",
+      "adapterVersion": "tempodrom-programme-v5",
+      "runId": "run:tempodrom-nested-schedule",
+      "startedAt": "2027-01-26T09:00:00.000Z",
+      "finishedAt": "2027-01-26T09:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:tempodrom-programme",
+          "runId": "run:tempodrom-nested-schedule",
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+          "locator": ".event-list-program",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:tempodrom-grosse-arena",
+            "location:tempodrom-kleine-arena",
+            "location:tempodrom-building"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.tempodrom.de/programm-und-tickets/",
+            "https://www.tempodrom.de/event/synthetic-series/",
+            "https://www.tempodrom.de/event/synthetic-orchestra/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a2c26e5f437ccf3a73bfd92468546221bd33177b74d5bc5b1295cf61dfd474ab",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-orchestra/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-orchestra/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-orchestra/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli und Symphonie-Orchester Test",
+            "description": "Synthetic orchestra event",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-02",
+                "localTime": "16:20",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-02T15:20:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn 16:20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Roncalli und Symphonie-Orchester Test Synthetic orchestra event Dienstag, 02. Feb. 2027 Beginn16:20 UhrOrtGroße Arena"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic orchestra event"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/event/synthetic-orchestra/",
+              "captureHash": "bd41cacab2c12df13770559a81b6f773ddfdfaa86be228445a95a3e1f4cb2f60",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "838f10bcbe2c484aa77a696438049e7cbeeb3cbc2e17d9b0c53874abcbd39f43",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-nested-schedule"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9837d2097bc2b87349361b2e3e91ac451c52bcf77a06a39d3bfaf2d78499d940",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-01|09:05",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Datum Beginn 01.02.2027 9:05, 19:40 Uhr 02.02.2027 16:20*, 20:45 Uhr Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-01",
+                "localTime": "09:05",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-01T08:05:00.000Z",
+                "offset": "+01:00",
+                "rawText": "01.02.2027 9:05, 19:40 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "01.02.2027 9:05, 19:40 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "86a0cf925fa97f58dffc4621b8ee5fe073d62469f3b8532fe3799be1caa16282",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-nested-schedule"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c922dc2c8ba463d14503eac87577989a2db2fdc3a212675552e5e84b57478a6a",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-01|19:40",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Datum Beginn 01.02.2027 9:05, 19:40 Uhr 02.02.2027 16:20*, 20:45 Uhr Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-01",
+                "localTime": "19:40",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-01T18:40:00.000Z",
+                "offset": "+01:00",
+                "rawText": "01.02.2027 9:05, 19:40 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "01.02.2027 9:05, 19:40 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b9e09643857d1ec1be659bab03bc2333a6e4f383e72651c399798a85421e8ff3",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-nested-schedule"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f6c010740c365de05001b8d995da02ddf8b3e3cc714e7f348d9520a325f773f3",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-02|20:45",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Datum Beginn 01.02.2027 9:05, 19:40 Uhr 02.02.2027 16:20*, 20:45 Uhr Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-02",
+                "localTime": "20:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-02T19:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "02.02.2027 16:20*, 20:45 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "02.02.2027 16:20*, 20:45 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-nested-schedule",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "52704e8cf7091c24a4b08fe8238e332360e727e08530f6a5d92f04ff9b3110c5",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-nested-schedule"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "single-timed",
+    "input": {
+      "sourceId": "source:tempodrom-programme",
+      "runId": "run:tempodrom-single-timed",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2027-01-26T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/programm-und-tickets/\"><h1>Programm &amp; Tickets</h1><script type=\"application/ld+json\">[{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-single/\",\"name\":\"Synthetic standalone performance\",\"description\":\"Synthetic standalone text\",\"startDate\":\"2027-02-01T19:10:00\",\"endDate\":\"2027-02-01\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}]</script><div class=\"event-list-program\"><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-single/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-single/\"><h3>Synthetic standalone performance</h3></a><span class=\"event-info-times\">Beginn: 19:10 Uhr</span></div></div>",
+          "status": 200,
+          "captureHash": "88904e90b5f70a34ba9a340089220962c80464586f4112b7df8ebcf32c3d976a",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-single/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-single/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-single/\",\"name\":\"Synthetic standalone performance\",\"description\":\"Synthetic standalone text\",\"startDate\":\"2027-02-01T19:10:00\",\"endDate\":\"2027-02-01\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Synthetic standalone performance</h1><h2>Synthetic standalone text</h2><div class=\"date txt\">Montag, 01. Feb. 2027</div><dl><dt>Beginn</dt><dd>19:10 Uhr</dd><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\">Synthetic standalone text</div>",
+          "status": 200,
+          "captureHash": "4138e036123ea2f8713db1420c52e7cebf845cac13eccfd7656dc0cfe9395dce",
+          "contentType": "text/html",
+          "representation": "html"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:tempodrom-programme",
+      "adapterVersion": "tempodrom-programme-v5",
+      "runId": "run:tempodrom-single-timed",
+      "startedAt": "2027-01-26T09:00:00.000Z",
+      "finishedAt": "2027-01-26T09:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:tempodrom-programme",
+          "runId": "run:tempodrom-single-timed",
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "captureHash": "88904e90b5f70a34ba9a340089220962c80464586f4112b7df8ebcf32c3d976a",
+          "locator": ".event-list-program",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:tempodrom-grosse-arena",
+            "location:tempodrom-kleine-arena",
+            "location:tempodrom-building"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-single-timed",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "88904e90b5f70a34ba9a340089220962c80464586f4112b7df8ebcf32c3d976a",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.tempodrom.de/programm-und-tickets/",
+            "https://www.tempodrom.de/event/synthetic-single/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:137506701d0d4f8ac2c0d596d48fa51cd523bb6a43d84e58f73d60110d3faf8d",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-single/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-single/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-single/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Synthetic standalone performance",
+            "description": "Synthetic standalone text",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-01",
+                "localTime": "19:10",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-01T18:10:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn 19:10 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Synthetic standalone performance Synthetic standalone text Montag, 01. Feb. 2027 Beginn19:10 UhrOrtGroße Arena"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic standalone text"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-single-timed",
+              "url": "https://www.tempodrom.de/event/synthetic-single/",
+              "captureHash": "4138e036123ea2f8713db1420c52e7cebf845cac13eccfd7656dc0cfe9395dce",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-single-timed",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "88904e90b5f70a34ba9a340089220962c80464586f4112b7df8ebcf32c3d976a",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "9481ded6430fc9f84cd071a333a00149b55748b56836cd96e686e7c18df173e8",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-single-timed"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "previous-three-column",
+    "input": {
+      "sourceId": "source:tempodrom-programme",
+      "runId": "run:tempodrom-previous-three-column",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2027-01-26T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/programm-und-tickets/\"><h1>Programm &amp; Tickets</h1><script type=\"application/ld+json\">[{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}},{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-orchestra/\",\"name\":\"Roncalli und Symphonie-Orchester Test\",\"description\":\"Synthetic orchestra event\",\"startDate\":\"2027-02-02T16:20:00\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}]</script><div class=\"event-list-program\"><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-series/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><h3>Roncalli Weihnachtscircus Test</h3></a></div><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><h3>Roncalli und Symphonie-Orchester Test</h3></a><span class=\"event-info-times\">Beginn: 16:20 Uhr</span></div></div>",
+          "status": 200,
+          "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-series/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli Weihnachtscircus Test</h1><h2>Synthetic series</h2><div class=\"date txt\">01. Feb. 2027 bis 02. Feb. 2027</div><dl><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\"><table><tbody><tr><th>Tag</th><th>Datum</th><th>Spielzeiten (Beginn)</th></tr><tr><td>Mo</td><td>01.02.2027</td><td>9:05 + 19:40 Uhr</td></tr><tr><td>Di</td><td>02.02.2027</td><td>20:45 Uhr</td></tr></tbody></table></div>",
+          "status": 200,
+          "captureHash": "0592e446ae8065c75d0d4739c97ee3136d7d55d252f718f0f35db298d6fe82d1",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-orchestra/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-orchestra/\",\"name\":\"Roncalli und Symphonie-Orchester Test\",\"description\":\"Synthetic orchestra event\",\"startDate\":\"2027-02-02T16:20:00\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli und Symphonie-Orchester Test</h1><h2>Synthetic orchestra event</h2><div class=\"date txt\">Dienstag, 02. Feb. 2027</div><dl><dt>Beginn</dt><dd>16:20 Uhr</dd><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\">Synthetic orchestra event</div>",
+          "status": 200,
+          "captureHash": "bd41cacab2c12df13770559a81b6f773ddfdfaa86be228445a95a3e1f4cb2f60",
+          "contentType": "text/html",
+          "representation": "html"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:tempodrom-programme",
+      "adapterVersion": "tempodrom-programme-v5",
+      "runId": "run:tempodrom-previous-three-column",
+      "startedAt": "2027-01-26T09:00:00.000Z",
+      "finishedAt": "2027-01-26T09:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:tempodrom-programme",
+          "runId": "run:tempodrom-previous-three-column",
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+          "locator": ".event-list-program",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:tempodrom-grosse-arena",
+            "location:tempodrom-kleine-arena",
+            "location:tempodrom-building"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.tempodrom.de/programm-und-tickets/",
+            "https://www.tempodrom.de/event/synthetic-series/",
+            "https://www.tempodrom.de/event/synthetic-orchestra/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a2c26e5f437ccf3a73bfd92468546221bd33177b74d5bc5b1295cf61dfd474ab",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-orchestra/",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-orchestra/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-orchestra/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli und Symphonie-Orchester Test",
+            "description": "Synthetic orchestra event",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-02",
+                "localTime": "16:20",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-02T15:20:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Beginn 16:20 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Roncalli und Symphonie-Orchester Test Synthetic orchestra event Dienstag, 02. Feb. 2027 Beginn16:20 UhrOrtGroße Arena"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic orchestra event"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/event/synthetic-orchestra/",
+              "captureHash": "bd41cacab2c12df13770559a81b6f773ddfdfaa86be228445a95a3e1f4cb2f60",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "838f10bcbe2c484aa77a696438049e7cbeeb3cbc2e17d9b0c53874abcbd39f43",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-previous-three-column"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9837d2097bc2b87349361b2e3e91ac451c52bcf77a06a39d3bfaf2d78499d940",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-01|09:05",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Tag Datum Spielzeiten (Beginn) Mo 01.02.2027 9:05 + 19:40 Uhr Di 02.02.2027 20:45 Uhr",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-01",
+                "localTime": "09:05",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-01T08:05:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Mo 01.02.2027 9:05 + 19:40 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo 01.02.2027 9:05 + 19:40 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "0592e446ae8065c75d0d4739c97ee3136d7d55d252f718f0f35db298d6fe82d1",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "a141935e4cf44460dfd1c418946f37f4fca4bab4569b35eceb871bc749e16184",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-previous-three-column"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c922dc2c8ba463d14503eac87577989a2db2fdc3a212675552e5e84b57478a6a",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-01|19:40",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Tag Datum Spielzeiten (Beginn) Mo 01.02.2027 9:05 + 19:40 Uhr Di 02.02.2027 20:45 Uhr",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-01",
+                "localTime": "19:40",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-01T18:40:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Mo 01.02.2027 9:05 + 19:40 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mo 01.02.2027 9:05 + 19:40 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "0592e446ae8065c75d0d4739c97ee3136d7d55d252f718f0f35db298d6fe82d1",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "adf1a1a04bc92423fe66178dbce47d96001885494249370c4d80f10ada0e186d",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-previous-three-column"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f6c010740c365de05001b8d995da02ddf8b3e3cc714e7f348d9520a325f773f3",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-02|20:45",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Tag Datum Spielzeiten (Beginn) Mo 01.02.2027 9:05 + 19:40 Uhr Di 02.02.2027 20:45 Uhr",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-02",
+                "localTime": "20:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-02T19:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "Di 02.02.2027 20:45 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Di 02.02.2027 20:45 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "0592e446ae8065c75d0d4739c97ee3136d7d55d252f718f0f35db298d6fe82d1",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-previous-three-column",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "27b5b78ce22925f15ac63aa4584e7bad81cfa83e54b30019da240e9f3c66120a",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-previous-three-column"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "missing-owner",
+    "input": {
+      "sourceId": "source:tempodrom-programme",
+      "runId": "run:tempodrom-missing-owner",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2027-01-26T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/programm-und-tickets/\"><h1>Programm &amp; Tickets</h1><script type=\"application/ld+json\">[{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}]</script><div class=\"event-list-program\"><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-series/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><h3>Roncalli Weihnachtscircus Test</h3></a></div></div>",
+          "status": 200,
+          "captureHash": "2e0377e169c1929dc024bb7ed87abd60fff4ea725c6e203c94c6f7719a6d14c5",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-series/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli Weihnachtscircus Test</h1><h2>Synthetic series</h2><div class=\"date txt\">01. Feb. 2027 bis 02. Feb. 2027</div><dl><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\"><table><thead><tr><th></th></tr></thead><tbody><tr><td><table><tbody><tr><th>Datum</th><th>Beginn</th></tr><tr><td>01.02.2027</td><td>9:05, 19:40 Uhr</td></tr><tr><td>02.02.2027</td><td>16:20*, 20:45 Uhr</td></tr></tbody></table><p></p><p>Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.</p></td></tr></tbody></table></div>",
+          "status": 200,
+          "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+          "contentType": "text/html",
+          "representation": "html"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:tempodrom-programme",
+      "adapterVersion": "tempodrom-programme-v5",
+      "runId": "run:tempodrom-missing-owner",
+      "startedAt": "2027-01-26T09:00:00.000Z",
+      "finishedAt": "2027-01-26T09:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:tempodrom-grosse-arena",
+            "location:tempodrom-kleine-arena",
+            "location:tempodrom-building"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-missing-owner",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "2e0377e169c1929dc024bb7ed87abd60fff4ea725c6e203c94c6f7719a6d14c5",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.tempodrom.de/programm-und-tickets/",
+            "https://www.tempodrom.de/event/synthetic-series/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unproven-starred-performance-owner",
+              "message": "unproven-starred-performance-owner",
+              "evidence": [
+                {
+                  "sourceId": "source:tempodrom-programme",
+                  "runId": "run:tempodrom-missing-owner",
+                  "url": "https://www.tempodrom.de/event/synthetic-series/",
+                  "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "unproven-starred-performance-owner",
+          "message": "unproven-starred-performance-owner",
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-missing-owner",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing-marker",
+    "input": {
+      "sourceId": "source:tempodrom-programme",
+      "runId": "run:tempodrom-missing-marker",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2027-01-26T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/programm-und-tickets/\"><h1>Programm &amp; Tickets</h1><script type=\"application/ld+json\">[{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}},{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-orchestra/\",\"name\":\"Roncalli und Symphonie-Orchester Test\",\"description\":\"Synthetic orchestra event\",\"startDate\":\"2027-02-02T16:20:00\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}]</script><div class=\"event-list-program\"><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-series/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><h3>Roncalli Weihnachtscircus Test</h3></a></div><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><h3>Roncalli und Symphonie-Orchester Test</h3></a><span class=\"event-info-times\">Beginn: 16:20 Uhr</span></div></div>",
+          "status": 200,
+          "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-series/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli Weihnachtscircus Test</h1><h2>Synthetic series</h2><div class=\"date txt\">01. Feb. 2027 bis 02. Feb. 2027</div><dl><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\"><table><thead><tr><th></th></tr></thead><tbody><tr><td><table><tbody><tr><th>Datum</th><th>Beginn</th></tr><tr><td>01.02.2027</td><td>9:05, 19:40 Uhr</td></tr><tr><td>02.02.2027</td><td>16:20, 20:45 Uhr</td></tr></tbody></table><p></p><p>Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.</p></td></tr></tbody></table></div>",
+          "status": 200,
+          "captureHash": "37e5974a7e88b748f73bb55d4c37a7c40f48250eb1a0ac7578d1de8d52ff052d",
+          "contentType": "text/html",
+          "representation": "html"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:tempodrom-programme",
+      "adapterVersion": "tempodrom-programme-v5",
+      "runId": "run:tempodrom-missing-marker",
+      "startedAt": "2027-01-26T09:00:00.000Z",
+      "finishedAt": "2027-01-26T09:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:tempodrom-grosse-arena",
+            "location:tempodrom-kleine-arena",
+            "location:tempodrom-building"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-missing-marker",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.tempodrom.de/programm-und-tickets/",
+            "https://www.tempodrom.de/event/synthetic-series/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unproven-starred-performance-owner",
+              "message": "unproven-starred-performance-owner",
+              "evidence": [
+                {
+                  "sourceId": "source:tempodrom-programme",
+                  "runId": "run:tempodrom-missing-marker",
+                  "url": "https://www.tempodrom.de/event/synthetic-series/",
+                  "captureHash": "37e5974a7e88b748f73bb55d4c37a7c40f48250eb1a0ac7578d1de8d52ff052d",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "required-graph-incomplete",
+              "message": "required-graph-incomplete",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "unproven-starred-performance-owner",
+          "message": "unproven-starred-performance-owner",
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-missing-marker",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "37e5974a7e88b748f73bb55d4c37a7c40f48250eb1a0ac7578d1de8d52ff052d",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "required-graph-incomplete",
+          "message": "required-graph-incomplete",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "owner-detail-unavailable",
+    "input": {
+      "sourceId": "source:tempodrom-programme",
+      "runId": "run:tempodrom-owner-detail-unavailable",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2027-01-26T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/programm-und-tickets/\"><h1>Programm &amp; Tickets</h1><script type=\"application/ld+json\">[{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}},{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-orchestra/\",\"name\":\"Roncalli und Symphonie-Orchester Test\",\"description\":\"Synthetic orchestra event\",\"startDate\":\"2027-02-02T16:20:00\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}]</script><div class=\"event-list-program\"><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-series/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><h3>Roncalli Weihnachtscircus Test</h3></a></div><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><h3>Roncalli und Symphonie-Orchester Test</h3></a><span class=\"event-info-times\">Beginn: 16:20 Uhr</span></div></div>",
+          "status": 200,
+          "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-series/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli Weihnachtscircus Test</h1><h2>Synthetic series</h2><div class=\"date txt\">01. Feb. 2027 bis 02. Feb. 2027</div><dl><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\"><table><thead><tr><th></th></tr></thead><tbody><tr><td><table><tbody><tr><th>Datum</th><th>Beginn</th></tr><tr><td>01.02.2027</td><td>9:05, 19:40 Uhr</td></tr><tr><td>02.02.2027</td><td>16:20*, 20:45 Uhr</td></tr></tbody></table><p></p><p>Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.</p></td></tr></tbody></table></div>",
+          "status": 200,
+          "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-orchestra/",
+          "body": "Service unavailable",
+          "status": 503,
+          "captureHash": "60bbf0436e6db773ac9b5c4e238b59cb7c246ab8aa1dbbf900fa07a26201b919",
+          "contentType": "text/html",
+          "representation": "html"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:tempodrom-programme",
+      "adapterVersion": "tempodrom-programme-v5",
+      "runId": "run:tempodrom-owner-detail-unavailable",
+      "startedAt": "2027-01-26T09:00:00.000Z",
+      "finishedAt": "2027-01-26T09:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:tempodrom-grosse-arena",
+            "location:tempodrom-kleine-arena",
+            "location:tempodrom-building"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.tempodrom.de/programm-und-tickets/",
+            "https://www.tempodrom.de/event/synthetic-series/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 1,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "source-http-503",
+              "message": "source-http-503",
+              "evidence": [
+                {
+                  "sourceId": "source:tempodrom-programme",
+                  "runId": "run:tempodrom-owner-detail-unavailable",
+                  "url": "https://www.tempodrom.de/event/synthetic-orchestra/",
+                  "captureHash": "60bbf0436e6db773ac9b5c4e238b59cb7c246ab8aa1dbbf900fa07a26201b919",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "required-graph-incomplete",
+              "message": "required-graph-incomplete",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:9837d2097bc2b87349361b2e3e91ac451c52bcf77a06a39d3bfaf2d78499d940",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-01|09:05",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Datum Beginn 01.02.2027 9:05, 19:40 Uhr 02.02.2027 16:20*, 20:45 Uhr Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-01",
+                "localTime": "09:05",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-01T08:05:00.000Z",
+                "offset": "+01:00",
+                "rawText": "01.02.2027 9:05, 19:40 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "01.02.2027 9:05, 19:40 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "86a0cf925fa97f58dffc4621b8ee5fe073d62469f3b8532fe3799be1caa16282",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-owner-detail-unavailable"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c922dc2c8ba463d14503eac87577989a2db2fdc3a212675552e5e84b57478a6a",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-01|19:40",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Datum Beginn 01.02.2027 9:05, 19:40 Uhr 02.02.2027 16:20*, 20:45 Uhr Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-01",
+                "localTime": "19:40",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-01T18:40:00.000Z",
+                "offset": "+01:00",
+                "rawText": "01.02.2027 9:05, 19:40 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "01.02.2027 9:05, 19:40 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "b9e09643857d1ec1be659bab03bc2333a6e4f383e72651c399798a85421e8ff3",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-owner-detail-unavailable"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f6c010740c365de05001b8d995da02ddf8b3e3cc714e7f348d9520a325f773f3",
+          "identity": {
+            "sourceId": "source:tempodrom-programme",
+            "occurrenceKey": "https://www.tempodrom.de/event/synthetic-series/|2027-02-02|20:45",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "eventUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "detailUrl": "https://www.tempodrom.de/event/synthetic-series/",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Roncalli Weihnachtscircus Test",
+            "description": "Datum Beginn 01.02.2027 9:05, 19:40 Uhr 02.02.2027 16:20*, 20:45 Uhr Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-02",
+                "localTime": "20:45",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-02T19:45:00.000Z",
+                "offset": "+01:00",
+                "rawText": "02.02.2027 16:20*, 20:45 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "02.02.2027 16:20*, 20:45 Uhr"
+            },
+            "locationIds": [
+              "location:tempodrom-grosse-arena"
+            ],
+            "lifecycle": "scheduled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "source_status",
+                "value": "EventScheduled"
+              },
+              {
+                "field": "subtitle",
+                "value": "Synthetic series"
+              },
+              {
+                "field": "room",
+                "value": "Große Arena"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "c379eaa1984adce57e587df3c12b86133e416d18e06429f2f1f6041793ce3487",
+              "locator": "#event-txt-1",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "52704e8cf7091c24a4b08fe8238e332360e727e08530f6a5d92f04ff9b3110c5",
+          "firstSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastSeenAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedAt": "2027-01-26T09:00:00.000Z",
+          "lastConfirmedRunId": "run:tempodrom-owner-detail-unavailable"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "source-http-503",
+          "message": "source-http-503",
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-owner-detail-unavailable",
+              "url": "https://www.tempodrom.de/event/synthetic-orchestra/",
+              "captureHash": "60bbf0436e6db773ac9b5c4e238b59cb7c246ab8aa1dbbf900fa07a26201b919",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "required-graph-incomplete",
+          "message": "required-graph-incomplete",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "outer-table-hides-clock",
+    "input": {
+      "sourceId": "source:tempodrom-programme",
+      "runId": "run:tempodrom-outer-table-hides-clock",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2027-01-26T09:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.tempodrom.de/programm-und-tickets/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/programm-und-tickets/\"><h1>Programm &amp; Tickets</h1><script type=\"application/ld+json\">[{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}},{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-orchestra/\",\"name\":\"Roncalli und Symphonie-Orchester Test\",\"description\":\"Synthetic orchestra event\",\"startDate\":\"2027-02-02T16:20:00\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}]</script><div class=\"event-list-program\"><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-series/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><h3>Roncalli Weihnachtscircus Test</h3></a></div><div class=\"event-item\" data-href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><a class=\"stretched-link\" href=\"https://www.tempodrom.de/event/synthetic-orchestra/\"><h3>Roncalli und Symphonie-Orchester Test</h3></a><span class=\"event-info-times\">Beginn: 16:20 Uhr</span></div></div>",
+          "status": 200,
+          "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+          "contentType": "text/html",
+          "representation": "html"
+        },
+        {
+          "url": "https://www.tempodrom.de/event/synthetic-series/",
+          "body": "<link rel=\"canonical\" href=\"https://www.tempodrom.de/event/synthetic-series/\"><script type=\"application/ld+json\">{\"@type\":\"Event\",\"url\":\"https://www.tempodrom.de/event/synthetic-series/\",\"name\":\"Roncalli Weihnachtscircus Test\",\"description\":\"Synthetic series\",\"startDate\":\"2027-02-01\",\"endDate\":\"2027-02-02\",\"eventStatus\":\"EventScheduled\",\"location\":{\"name\":\"Tempodrom Berlin\",\"address\":{\"streetAddress\":\"Möckernstr. 10\",\"postalCode\":\"10963\",\"addressLocality\":\"Berlin\",\"addressCountry\":\"DE\"}}}</script><div class=\"side-teaser-menu\"><h1>Roncalli Weihnachtscircus Test</h1><h2>Synthetic series</h2><div class=\"date txt\">01. Feb. 2027 bis 02. Feb. 2027</div><dl><dt>Ort</dt><dd>Große Arena</dd></dl></div><div id=\"event-txt-1\"><table><thead><tr><th>03.02.2027 21:10 Uhr</th></tr></thead><tbody><tr><td><table><tbody><tr><th>Datum</th><th>Beginn</th></tr><tr><td>01.02.2027</td><td>9:05, 19:40 Uhr</td></tr><tr><td>02.02.2027</td><td>16:20*, 20:45 Uhr</td></tr></tbody></table><p></p><p>Shows mit Symphonie-Orchester (*). Tickets für diese Shows separat.</p></td></tr></tbody></table></div>",
+          "status": 200,
+          "captureHash": "3a916616c7b09bf3cd1ced00f2f9c80902bfc77e46ef9a246042be4d9e419ca1",
+          "contentType": "text/html",
+          "representation": "html"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:tempodrom-programme",
+      "adapterVersion": "tempodrom-programme-v5",
+      "runId": "run:tempodrom-outer-table-hides-clock",
+      "startedAt": "2027-01-26T09:00:00.000Z",
+      "finishedAt": "2027-01-26T09:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:tempodrom-grosse-arena",
+            "location:tempodrom-kleine-arena",
+            "location:tempodrom-building"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-outer-table-hides-clock",
+              "url": "https://www.tempodrom.de/programm-und-tickets/",
+              "captureHash": "be3981202a10a82c318239eddc5a173cfbcbcfeeea86add9a83c6e74d59d55b0",
+              "locator": ".event-list-program",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.tempodrom.de/programm-und-tickets/",
+            "https://www.tempodrom.de/event/synthetic-series/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unsupported-performance-table",
+              "message": "unsupported-performance-table",
+              "evidence": [
+                {
+                  "sourceId": "source:tempodrom-programme",
+                  "runId": "run:tempodrom-outer-table-hides-clock",
+                  "url": "https://www.tempodrom.de/event/synthetic-series/",
+                  "captureHash": "3a916616c7b09bf3cd1ced00f2f9c80902bfc77e46ef9a246042be4d9e419ca1",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "required-graph-incomplete",
+              "message": "required-graph-incomplete",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "unsupported-performance-table",
+          "message": "unsupported-performance-table",
+          "evidence": [
+            {
+              "sourceId": "source:tempodrom-programme",
+              "runId": "run:tempodrom-outer-table-hides-clock",
+              "url": "https://www.tempodrom.de/event/synthetic-series/",
+              "captureHash": "3a916616c7b09bf3cd1ced00f2f9c80902bfc77e46ef9a246042be4d9e419ca1",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "required-graph-incomplete",
+          "message": "required-graph-incomplete",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]

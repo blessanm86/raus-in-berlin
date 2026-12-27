@@ -214,6 +214,20 @@
           "replacesPromotionHash": "6991fc2b71e09311085749aa00bfe75327c8864bf5182d28f1a3f11ec23a73c0"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/tempodrom/nested-performance-replay.json",
+      "packages": [
+        {
+          "slug": "tempodrom",
+          "version": "tempodrom-programme-v5",
+          "bundleHash": "4a0d698cf67daaa20577ccede1ac401d158e89a5bc2173de56276c2526ea96d0",
+          "promotionHash": "385a97f11451f6dad6761648aaee90bc34c482434f411c4596ffb9bbd0b55a83",
+          "replayEvidenceHash": "0483af92a074e781be2c44763363c233f89c804a0fcc154cf44118afc777e2be",
+          "replacesPromotionHash": "6d231880f604ab357bb9a7d4f62202647aaf869f4b099fcc013429a0a5bf4bac"
+        }
+      ]
     }
   ]
 }
