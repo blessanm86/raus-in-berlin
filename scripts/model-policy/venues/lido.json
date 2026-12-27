@@ -131,6 +131,24 @@
       ],
       "replayTest": "tests/lido-adapter.test.ts",
       "replayFixture": "tests/fixtures/lido-audit/directional-relocation.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "lido"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/lido/adapter.ts",
+          "sourceHash": "48cf0b92349b924b610faaed4817b475d76f3424ffc7295142c2d89b26ea7d32"
+        },
+        {
+          "path": "apps/event-collector/src/venues/lido/normalize.ts",
+          "sourceHash": "1d443a62cefaaddf182212f547ea4333ecbe86179abb3b0410a7a522f4f8e4d8"
+        }
+      ],
+      "replayTest": "tests/lido-adapter.test.ts",
+      "replayFixture": "tests/fixtures/lido-audit/paired-date-change.json"
     }
   ]
 }

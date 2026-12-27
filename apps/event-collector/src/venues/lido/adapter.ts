@@ -25,6 +25,7 @@ import {
   type Card,
   type Inventory,
   type Detail,
+  type Reschedule,
 } from './normalize.js';
 import { fail } from './html.js';
 export interface LidoServices {
@@ -45,6 +46,9 @@ const same = (a: string, b: string) =>
   b.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
 const strictPublisherPerformance =
   /^https:\/\/loveyourartist\.com\/de\/profiles\/[A-Za-z0-9_-]+\/events\/[A-Za-z0-9_-]+$/;
+const promoterPerformance =
+  /^https:\/\/landstreicher-konzerte\.de\/konzerte\/[a-z0-9]+(?:-[a-z0-9]+)+\/?$/;
+const tourTitle = (s: string) => s.replace(/^[„“”"']|[„“”"']$/g, '').trim();
 export function createLidoParser(
   source: SourceDefinition,
   runId: RunId,
@@ -136,7 +140,7 @@ export function createLidoParser(
     }
     return [...bySlot.values()];
   }
-  function compute(final: boolean) {
+  function compute(final: boolean, paired: Map<string, Reschedule>, retired: Set<string>) {
     const rows = mergedRows(),
       teasers = roots.get(HOME)?.teasers ?? [];
     if (final)
@@ -228,6 +232,7 @@ export function createLidoParser(
       if (group.length === 1) {
         const row = group[0]!,
           detail = details.get(row.url);
+        if (retired.has(row.url)) continue;
         if (row.unresolved) {
           if (final) fail('relocation-destination-unresolved');
           continue;
@@ -236,6 +241,7 @@ export function createLidoParser(
         values.push(
           normalize(row, timestamp, proofs, {
             ...(detail ? { tickets: detail.tickets, detail: true } : {}),
+            ...(paired.has(row.url) ? { reschedule: paired.get(row.url)! } : {}),
           }),
         );
         continue;
@@ -396,16 +402,93 @@ export function createLidoParser(
         if (group.length > 1) for (const row of group) required.add(row.url);
       for (const row of rows.values())
         if (row.date === null || (row.unresolved && inScope(row, scope))) required.add(row.url);
+      const selectorsClosed = roots.size === expected.size;
+      const paired = new Map<string, Reschedule>();
+      const retired = new Set<string>();
+      if (selectorsClosed) {
+        for (const before of rows.values()) {
+          const old = details.get(before.url),
+            change = old?.dateChange;
+          if (
+            !before.unresolved ||
+            !before.date ||
+            before.status !== 'new venue' ||
+            !inScope(before, scope) ||
+            !before.title ||
+            !before.subtitle ||
+            !old ||
+            !change ||
+            cardFacts(before) !== cardFacts(old.card) ||
+            !old.card.subtitle ||
+            !same(tourTitle(before.subtitle), tourTitle(old.card.subtitle)) ||
+            old.tickets.length !== 1 ||
+            !promoterPerformance.test(old.tickets[0]!)
+          )
+            continue;
+          const siblings = [...rows.values()].filter(
+            (r) => r.url !== before.url && same(r.title, before.title),
+          );
+          if (siblings.some((r) => !r.date || r.date === before.date)) continue;
+          const targets = siblings.filter((r) => r.date?.slice(5) === change.monthDay);
+          if (targets.length !== 1) continue;
+          const after = targets[0]!;
+          // The notice omits the year. Do not extrapolate a cross-year move or pick a competing date.
+          if (
+            !after.date ||
+            after.date <= before.date ||
+            after.date.slice(0, 4) !== before.date.slice(0, 4) ||
+            !inScope(after, scope) ||
+            after.unresolved ||
+            after.location !== LOCATION ||
+            after.statusText ||
+            after.notice ||
+            !after.subtitle ||
+            !same(tourTitle(before.subtitle), tourTitle(after.subtitle)) ||
+            [...roots.values()].some((view) =>
+              view.cards.some((copy) => copy.url === after.url && (copy.statusText || copy.notice)),
+            )
+          )
+            continue;
+          const next = details.get(after.url);
+          if (!next) {
+            required.add(after.url);
+            continue;
+          }
+          if (
+            next.card.unresolved ||
+            next.card.statusText ||
+            next.card.notice ||
+            next.bodyHasChange ||
+            // This is recorded only when the selected detail proves its own date and show clock.
+            !detailTimes.has(after.url) ||
+            cardFacts(after) !== cardFacts(next.card) ||
+            !next.card.subtitle ||
+            !same(tourTitle(after.subtitle), tourTitle(next.card.subtitle)) ||
+            next.tickets.length !== 1 ||
+            next.tickets[0] !== old.tickets[0]
+          )
+            continue;
+          if (paired.has(after.url)) fail('competing-reschedule-pairs');
+          paired.set(after.url, {
+            before,
+            text: change.text,
+            evidence: [
+              ...before.evidence,
+              change.evidence,
+              ...after.evidence,
+              ...next.card.evidence,
+            ],
+          });
+          retired.add(before.url);
+        }
+      }
       for (const url of required)
         if (!scheduledDetails.has(url)) {
           scheduledDetails.add(url);
           links.push({ url, kind: 'page' });
         }
-      const ready =
-        roots.size === expected.size &&
-        [...expected].every((url) => roots.has(url)) &&
-        [...scheduledDetails.keys()].every((url) => details.has(url));
-      compute(ready);
+      const ready = selectorsClosed && [...scheduledDetails].every((url) => details.has(url));
+      compute(ready, ready ? paired : new Map(), ready ? retired : new Set());
       complete = ready;
       const rawRows = mergedRows();
       for (const teaser of roots.get(HOME)?.teasers ?? []) {
@@ -416,7 +499,12 @@ export function createLidoParser(
       const selectedDetail = details.get(page.url);
       const raw = complete
         ? [...rawRows.values()]
-            .filter((card) => (details.get(card.url)?.card.title ?? card.title) && card.date)
+            .filter(
+              (card) =>
+                !retired.has(card.url) &&
+                (details.get(card.url)?.card.title ?? card.title) &&
+                card.date,
+            )
             .map((card) => {
               const detail = details.get(card.url);
               return normalize(
