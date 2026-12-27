@@ -77,6 +77,20 @@
           "replacesPromotionHash": "ae27a995ab7973cde54a95ae849a377900a25c6d29fd10e133d5dfdab31ae04b"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/buehnenrausch/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "buehnenrausch",
+          "version": "buehnenrausch-programme-v10",
+          "bundleHash": "8932f5491fa96c4ca76519061966d3b736b10977855607f01e669efaf9e4192a",
+          "replayEvidenceHash": "55e900af4dbc69de409785aceba4112920d9e6aaee505e999731b6a1179beab9",
+          "replacesPromotionHash": "656dff23dab90e0844fe53da649e55637d9e90a78e54910171d84811b3970297",
+          "promotionHash": "66bc7f8a83b713c58fa532dba769318b54035eca370900f826d09ca887b1d6ce"
+        }
+      ]
     }
   ]
 }
