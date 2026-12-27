@@ -171,6 +171,16 @@ The four-occurrence fixture uses seven GETs, including three roots. An out-of-sc
 
 Other venues still need their own saved graph and failure controls. The Kesselhaus archive contract allows 12,000 requests and two hours. Any archive run that needs over 128 GETs would hit this profile's bridge ceiling; archive sizing and qualification remain separate. This change widens no limits.
 
+## Reviewed Columbia guest bundle (BLE-644)
+
+Run `node scripts/collection/columbia-guest.mjs build|verify CHECKOUT REVISION OUTPUT` from the trusted tooling checkout. Use a clean, independently admitted Linux x64 checkout at the full requested Git revision, with the frozen workspace dependencies already installed. The tool neither installs packages nor executes the guest. The build creates a new output directory; verify treats everything in it as untrusted.
+
+Keep `columbia-guest-pin.json` with the trusted tool, outside the supplied artifact and independent of the source checkout being checked. The pin binds the build recipe, compiler bytes, build configuration, legacy runtime sources, resolved graph and emitted bytes. Graph fingerprints hash sorted `[checkout-relative path, file SHA-256]` pairs as compact JSON; configuration and runtime use the explicit order in the tool. A change in any pinned input needs separate review even when the emitted bytes stay the same. Validate a proposed new pin in independent clean builds, inspect the input changes and compare the output with replay evidence before accepting it. Unrelated commits need no repin.
+
+The receipt must name the requested revision, but does not attest which machine or build produced the bytes. A relabeled copy of the same approved bytes is indistinguishable from a new build; the verifier independently checks that the requested checkout still produces those bytes from the pinned inputs. For a caller of `verifyColumbiaGuest`, only its returned in-memory bytes are eligible for the existing legacy launcher. This prerequisite does not establish host runtime readiness: the launch path still needs the exact local legacy image and its runtime checks, a same-UID Docker socket, and the existing container inspection. No collection path calls this tool.
+
+To run the opt-in offline regression, set `COLUMBIA_CHECKOUT_A`, `COLUMBIA_CHECKOUT_B`, `COLUMBIA_REV_A` and `COLUMBIA_REV_B` to two clean main checkouts and their full revisions, then run `node --test scripts/collection/columbia-guest.test.mjs`. The BLE-644 qualification used main revisions `b3e138570b249094ba44900a80f13c6535b7f96c` and `cf376bcce91622eb8cf05fbd1cb3fa5aaaf58d2c`.
+
 ## Offline replay of installed providers
 
 Build the collector, then run `node apps/event-collector/acceptance/provider-replay.mjs EVIDENCE_DIR graph GRAPH_SHA256 PROVIDER_ID` or replace `graph GRAPH_SHA256 PROVIDER_ID` with `suite SUITE_SHA256`. Use only an authorized local `.local/event-collector/maintenance/<case>/` evidence store. The replay never retrieves evidence or contacts a source; it supplies ordered saved responses to the native transport for the installed adapter. It does not execute candidate code or grant repair, retry, or installation eligibility.
