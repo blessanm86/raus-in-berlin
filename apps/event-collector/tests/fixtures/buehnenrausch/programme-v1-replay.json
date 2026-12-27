@@ -1093,5 +1093,469 @@
         }
       ]
     }
+  },
+  {
+    "id": "page-bound-organiser",
+    "input": {
+      "sourceId": "source:buehnenrausch-programme",
+      "runId": "run:buehnenrausch-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T06:21:37.000Z",
+      "responses": [
+        {
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<html><body><script>\n  const events = [{\"event_id\":31258,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Inbal Lori‘s Masterclass: \\\"Acting for Improvisers\\\" - a showcase\",\"event_datetime\":\"2026-12-20 15:00:00\",\"event_datetime_end\":\"2026-12-20 17:00:00\",\"event_urlsafename\":\"inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26\"},{\"event_id\":27338,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"RAUSCHEN  Pause  LAUSCHEN  -  Die Weihnachtslesung\",\"event_datetime\":\"2026-12-20 19:00:00\",\"event_datetime_end\":\"2026-12-20 21:00:00\",\"event_urlsafename\":\"rauschen-pause-lauschen-die-weihnachtslesung-20-12-26\"}];\n</script>\n<ul class=\"list-group list-view\"><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26/\">Details</a></li></ul><form id=\"newsletterForm\" action=\"https://www.yesticket.org/framework/controller.frontend.php\"><input type=\"hidden\" name=\"organizer_id\" value=\"466\"></form><form id=\"waitlistForm\" action=\"https://www.yesticket.org/framework/controller.frontend.php\"><input type=\"hidden\" name=\"organizer_id\" value=\"466\"></form></body></html>",
+          "captureHash": "017752f0e0cd73e7d7742526fc8b8dcd125c38a5f4df17205fed00c59afa7a8c",
+          "representation": "html"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:buehnenrausch-programme",
+      "adapterVersion": "buehnenrausch-programme-v1",
+      "runId": "run:buehnenrausch-training",
+      "startedAt": "2026-12-08T06:21:37.000Z",
+      "finishedAt": "2026-12-08T06:21:37.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:buehnenrausch-programme",
+          "runId": "run:buehnenrausch-training",
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "captureHash": "017752f0e0cd73e7d7742526fc8b8dcd125c38a5f4df17205fed00c59afa7a8c",
+          "locator": "YesTicket calendar and programme lists",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [
+            "location:buehnenrausch"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "017752f0e0cd73e7d7742526fc8b8dcd125c38a5f4df17205fed00c59afa7a8c",
+              "locator": "YesTicket calendar and programme lists",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.yesticket.org/events/de/buehnenrausch/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0bd1674fb4eec9c9633ed0ac1b590fc613e531ab8ea18c87b4fbb2d5ffc579d1",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:27338",
+            "nativePerformanceId": "27338",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "RAUSCHEN Pause LAUSCHEN - Die Weihnachtslesung",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-20",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-20",
+                "localTime": "21:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T20:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "017752f0e0cd73e7d7742526fc8b8dcd125c38a5f4df17205fed00c59afa7a8c",
+              "locator": "calendar event 27338",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "25d75003ad81cb00356f0a6fa0c5ae82dc24c8340b1a11952d85162a8d5d55fd",
+          "firstSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:80899230c5b32c9c6789c352835e55232d9801fdafc1a76ab4eb3a218c372472",
+          "identity": {
+            "sourceId": "source:buehnenrausch-programme",
+            "occurrenceKey": "native:31258",
+            "nativePerformanceId": "31258",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Inbal Lori‘s Masterclass: \"Acting for Improvisers\" - a showcase",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-20",
+                "localTime": "15:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": {
+                "localDate": "2026-12-20",
+                "localTime": "17:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2026-12-20T16:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "rawDateText": null
+            },
+            "locationIds": [
+              "location:buehnenrausch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "017752f0e0cd73e7d7742526fc8b8dcd125c38a5f4df17205fed00c59afa7a8c",
+              "locator": "calendar event 31258",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "34d668620bd062fed625f95468c7705301f44d0c6adc86fc3b54e95e445e581f",
+          "firstSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastSeenAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedAt": "2026-12-08T06:21:37.000Z",
+          "lastConfirmedRunId": "run:buehnenrausch-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "explicit-foreign-organiser",
+    "input": {
+      "sourceId": "source:buehnenrausch-programme",
+      "runId": "run:buehnenrausch-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T06:21:37.000Z",
+      "responses": [
+        {
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<html><body><script>\n  const events = [{\"event_id\":31258,\"event_organizer_id\":467,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Inbal Lori‘s Masterclass: \\\"Acting for Improvisers\\\" - a showcase\",\"event_datetime\":\"2026-12-20 15:00:00\",\"event_datetime_end\":\"2026-12-20 17:00:00\",\"event_urlsafename\":\"inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26\"},{\"event_id\":27338,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"RAUSCHEN  Pause  LAUSCHEN  -  Die Weihnachtslesung\",\"event_datetime\":\"2026-12-20 19:00:00\",\"event_datetime_end\":\"2026-12-20 21:00:00\",\"event_urlsafename\":\"rauschen-pause-lauschen-die-weihnachtslesung-20-12-26\"}];\n</script>\n<ul class=\"list-group list-view\"><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26/\">Details</a></li></ul><form id=\"newsletterForm\" action=\"https://www.yesticket.org/framework/controller.frontend.php\"><input type=\"hidden\" name=\"organizer_id\" value=\"466\"></form><form id=\"waitlistForm\" action=\"https://www.yesticket.org/framework/controller.frontend.php\"><input type=\"hidden\" name=\"organizer_id\" value=\"466\"></form></body></html>",
+          "captureHash": "60b3e97f47f8d5589cbc3c15be8a9ecd9843b267259be5dbb12721379281eef8",
+          "representation": "html"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:buehnenrausch-programme",
+      "adapterVersion": "buehnenrausch-programme-v1",
+      "runId": "run:buehnenrausch-training",
+      "startedAt": "2026-12-08T06:21:37.000Z",
+      "finishedAt": "2026-12-08T06:21:37.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.yesticket.org/events/de/buehnenrausch/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "buehnenrausch-programme-inventory",
+              "message": "buehnenrausch-programme-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:buehnenrausch-programme",
+                  "runId": "run:buehnenrausch-training",
+                  "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+                  "captureHash": "60b3e97f47f8d5589cbc3c15be8a9ecd9843b267259be5dbb12721379281eef8",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "buehnenrausch-programme-inventory",
+          "message": "buehnenrausch-programme-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "60b3e97f47f8d5589cbc3c15be8a9ecd9843b267259be5dbb12721379281eef8",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "foreign-page-organiser",
+    "input": {
+      "sourceId": "source:buehnenrausch-programme",
+      "runId": "run:buehnenrausch-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "referenceTime": "2026-12-08T06:21:37.000Z",
+      "responses": [
+        {
+          "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "body": "<html><body><script>\n  const events = [{\"event_id\":31258,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"Inbal Lori‘s Masterclass: \\\"Acting for Improvisers\\\" - a showcase\",\"event_datetime\":\"2026-12-20 15:00:00\",\"event_datetime_end\":\"2026-12-20 17:00:00\",\"event_urlsafename\":\"inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26\"},{\"event_id\":27338,\"event_location_id\":579,\"location_name\":\"BühnenRausch\",\"location_city\":\"Berlin\",\"event_name\":\"RAUSCHEN  Pause  LAUSCHEN  -  Die Weihnachtslesung\",\"event_datetime\":\"2026-12-20 19:00:00\",\"event_datetime_end\":\"2026-12-20 21:00:00\",\"event_urlsafename\":\"rauschen-pause-lauschen-die-weihnachtslesung-20-12-26\"}];\n</script>\n<ul class=\"list-group list-view\"><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/rauschen-pause-lauschen-die-weihnachtslesung-20-12-26/\">Details</a></li><li class=\"list-group-item\"><a href=\"https://www.yesticket.org/event/de/inbal-loris-masterclass-acting-for-improvisers-a-showc-20-12-26/\">Details</a></li></ul><form id=\"newsletterForm\" action=\"https://www.yesticket.org/framework/controller.frontend.php\"><input type=\"hidden\" name=\"organizer_id\" value=\"467\"></form><form id=\"waitlistForm\" action=\"https://www.yesticket.org/framework/controller.frontend.php\"><input type=\"hidden\" name=\"organizer_id\" value=\"466\"></form></body></html>",
+          "captureHash": "89dfdad9fa5ed10d7efc679e0e63d33ebda2d4ac9880e4a523dc885b45f765f9",
+          "representation": "html"
+        }
+      ],
+      "previous": null
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:buehnenrausch-programme",
+      "adapterVersion": "buehnenrausch-programme-v1",
+      "runId": "run:buehnenrausch-training",
+      "startedAt": "2026-12-08T06:21:37.000Z",
+      "finishedAt": "2026-12-08T06:21:37.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-08",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-08",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.yesticket.org/events/de/buehnenrausch/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "buehnenrausch-organiser-binding",
+              "message": "buehnenrausch-organiser-binding",
+              "evidence": [
+                {
+                  "sourceId": "source:buehnenrausch-programme",
+                  "runId": "run:buehnenrausch-training",
+                  "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+                  "captureHash": "89dfdad9fa5ed10d7efc679e0e63d33ebda2d4ac9880e4a523dc885b45f765f9",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "buehnenrausch-organiser-binding",
+          "message": "buehnenrausch-organiser-binding",
+          "evidence": [
+            {
+              "sourceId": "source:buehnenrausch-programme",
+              "runId": "run:buehnenrausch-training",
+              "url": "https://www.yesticket.org/events/de/buehnenrausch/",
+              "captureHash": "89dfdad9fa5ed10d7efc679e0e63d33ebda2d4ac9880e4a523dc885b45f765f9",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
   }
 ]
