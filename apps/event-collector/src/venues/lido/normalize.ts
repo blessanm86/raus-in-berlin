@@ -376,7 +376,8 @@ export function parseDetail(body: Uint8Array, evidence: EvidenceRef, listingMove
     /\b(?:hochverlegt|verlegt|relocated|verschoben|abgesagt|cancell?ed|postponed|rescheduled)\b/i;
   const bodyHasChange = descriptions.some(
     (text) =>
-      changeWords.test(text) || /\b(?:new venue|venue change|umgezogen|verlegung)\b/i.test(text),
+      changeWords.test(text) ||
+      /\b(?:new venue|venue change|umgezogen|verlegung|entfällt|findet nicht statt)\b/i.test(text),
   );
   let dateChange: Detail['dateChange'] = null;
   // A badge without a destination can only use a directional claim in this event's detail.

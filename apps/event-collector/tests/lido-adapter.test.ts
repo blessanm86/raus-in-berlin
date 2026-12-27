@@ -571,6 +571,8 @@ describe('Lido paired date changes', async () => {
   it.each([
     'different ticket',
     'moved replacement',
+    'Das Konzert entfällt.',
+    'Das Konzert findet nicht statt.',
     'wrong prior date',
     'ambiguous target',
     'generic link',
@@ -584,6 +586,8 @@ describe('Lido paired date changes', async () => {
           g.set(next.url, detail(nextCard, '', ticketUrl + '-other'));
         if (fault === 'moved replacement')
           g.set(next.url, detail(nextCard, relocation.announcement, ticketUrl));
+        if (fault === 'Das Konzert entfällt.' || fault === 'Das Konzert findet nicht statt.')
+          g.set(next.url, detail(nextCard, fault, ticketUrl));
         if (fault === 'wrong prior date')
           g.set(old.url, detail(oldCard, notice.replace('05.03.', '06.03.'), ticketUrl));
         if (fault === 'replacement date missing in detail')
