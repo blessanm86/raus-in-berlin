@@ -40,7 +40,12 @@ import {
   sourceRuntimePolicy,
   type SourceRuntimePolicy,
 } from '../sources/runtime-policy.js';
-import { SourceTransport, SourceError, type RedirectCounts } from '../sources/transport.js';
+import {
+  SourceTransport,
+  SourceError,
+  type Capture,
+  type RedirectCounts,
+} from '../sources/transport.js';
 import {
   createSonnetClassificationService,
   SONNET_CLASSIFICATION_VERSION,
@@ -143,6 +148,8 @@ export interface CollectServices {
   clock: () => string;
   allocateRunId?: () => string;
   signal?: AbortSignal;
+  /** Offline callers only. Capture ownership in memory, never in the report. */
+  captureReplayInputs?: boolean;
   /** Trusted runtime factory must enforce the frozen configured sourceRuntime policy across this invocation. */
   createRuntime?: (context: {
     runId: string;
@@ -174,9 +181,24 @@ const defaultSettings: ModelSettings = {
   maxResponseBytes: 100000,
   timeoutMs: 60000,
 };
+export const maxReplayRequestSlots = 32;
+type ReplayRequest = {
+  slot: number;
+  providerId: string;
+  sourceId: string | undefined;
+  capture?: Capture;
+};
+// The adapter receives a mutable capture; its edits must not change slot ownership.
+const snapshotCapture = ({ sha256, bodyPath, provenancePath }: Capture): Capture => ({
+  sha256,
+  bodyPath,
+  provenancePath,
+});
 export interface CollectResult {
   /** Validated configured ceilings; honoring them is the trusted injected runtime's responsibility. */
   sourceRuntime: SourceRuntimePolicy | null;
+  /** Null means the opt-in recorder overflowed. Missing captures stay in their slots. */
+  replayRequests?: ReplayRequest[] | null;
   sourceRedirects?: SourceRedirectObservation[];
   failedRequests?: Map<
     string,
@@ -260,6 +282,7 @@ export async function collect(
     const request = CollectRequestSchema.parse(rawRequest);
     const sourceRuntime = sourceRuntimePolicy(request);
     result.sourceRuntime = sourceRuntime;
+    if (!request.dryRun && services.captureReplayInputs) result.replayRequests = [];
     // Snapshot caller-owned configuration before the first await. Runtime objects/functions remain explicit injected services.
     services = {
       ...services,
@@ -544,6 +567,19 @@ export async function collect(
                   get: async (url, signal, budget, representation) =>
                     inStage(services.telemetry, { ...info, stage: 'fetch' }, async () => {
                       const sourceId = budget?.sourceId ?? sourceContext?.id;
+                      let replay: ReplayRequest | undefined;
+                      if (result.replayRequests) {
+                        if (result.replayRequests.length === maxReplayRequestSlots)
+                          result.replayRequests = null;
+                        else {
+                          replay = {
+                            slot: result.replayRequests.length,
+                            providerId: provider.id,
+                            sourceId,
+                          };
+                          result.replayRequests.push(replay);
+                        }
+                      }
                       let counts =
                         sourceId === undefined ? undefined : redirectCounts.get(sourceId);
                       if (sourceId !== undefined && !counts)
@@ -556,6 +592,7 @@ export async function collect(
                           representation,
                           counts,
                         );
+                        if (replay) replay.capture = snapshotCapture(fetched.capture);
                         responseStatuses.set(
                           `${sourceId}:${fetched.url}:${fetched.capture.sha256}`,
                           fetched.status,
@@ -567,6 +604,13 @@ export async function collect(
                         );
                         return fetched;
                       } catch (error) {
+                        if (
+                          replay &&
+                          error instanceof SourceError &&
+                          error.code === 'http' &&
+                          error.capture
+                        )
+                          replay.capture = snapshotCapture(error.capture);
                         if (
                           sourceId &&
                           provider.sourceIds.some((id) => id === sourceId) &&

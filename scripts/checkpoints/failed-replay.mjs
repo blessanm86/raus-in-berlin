@@ -1,0 +1,577 @@
+import { constants } from 'node:fs';
+import { cp, mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { maxReplayRequestSlots } from '../../apps/event-collector/dist/collector/collect.js';
+import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/report.js';
+import { reportPath } from '../collection/object-paths.mjs';
+import {
+  objectLatestKey,
+  objectPointerReadLimit,
+  objectPolicy,
+  prepareObjectCheckpoint,
+  readLatestObjects,
+  restoreObjectPaths,
+  saveObjectCheckpoint,
+  TransferBudget,
+} from './objects.mjs';
+import { captureRoot, nativeFields, requireFact } from './retained-evidence.mjs';
+import { inventory, limits, sha256 } from './store.mjs';
+
+const MiB = 1024 ** 2;
+const ttl = 14 * 86400000;
+const maxGraphs = 8;
+const maxGraphBytes = MiB;
+const maxRetainedBytes = 4 * MiB;
+const maxBindingBytes = 64 * 1024;
+const maxReportBytes = 4 * MiB;
+const maxReadBytes = 32 * MiB;
+const maxPackBytes = 8 * MiB;
+const hash = (v) => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
+const run = (v) => typeof v === 'string' && /^run:[A-Za-z0-9_-]{1,128}$/.test(v);
+const natural = (v) => Number.isSafeInteger(v) && v >= 0;
+const instant = (v) =>
+  typeof v === 'string' && Number.isFinite(Date.parse(v)) && new Date(v).toISOString() === v;
+const bodyPath = (digest) => `${captureRoot}/sha256/${digest}`;
+const bindingPath = (runId) => reportPath(`collector:failed-replay:v1:${runId}`);
+const sidecarDir = (runId) => `${captureRoot}/runs/${runId.slice(4)}/`;
+const own = (v, keys) =>
+  v &&
+  typeof v === 'object' &&
+  Object.keys(v).length === keys.length &&
+  keys.every((key) => Object.hasOwn(v, key));
+
+async function readBounded(path, max) {
+  const fd = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const stat = await fd.stat();
+    const { size } = stat;
+    requireFact(stat.isFile() && size <= max, 'Replay file exceeds bound');
+    const bytes = Buffer.alloc(size + 1);
+    let length = 0;
+    while (length < bytes.length) {
+      const { bytesRead } = await fd.read(bytes, length, bytes.length - length, length);
+      if (bytesRead === 0) break;
+      length += bytesRead;
+    }
+    requireFact(length === size, 'Replay file size changed');
+    return bytes.subarray(0, length);
+  } finally {
+    await fd.close();
+  }
+}
+
+function checkBinding(binding) {
+  requireFact(
+    own(binding, ['schemaVersion', 'runId', 'finishedAt', 'reportSha256', 'graphs']) &&
+      binding.schemaVersion === 1 &&
+      run(binding.runId) &&
+      instant(binding.finishedAt) &&
+      hash(binding.reportSha256) &&
+      Array.isArray(binding.graphs) &&
+      binding.graphs.length > 0 &&
+      binding.graphs.length <= maxGraphs,
+    'Invalid replay binding',
+  );
+  const slots = new Set(),
+    sidecars = new Set(),
+    sources = new Set(),
+    entries = new Map();
+  let total = 0;
+  for (const graph of binding.graphs) {
+    requireFact(
+      own(graph, ['providerId', 'sourceId', 'adapterVersion', 'requests']) &&
+        typeof graph.providerId === 'string' &&
+        /^provider:[a-z0-9-]+$/.test(graph.providerId) &&
+        typeof graph.sourceId === 'string' &&
+        /^source:[a-z0-9-]+$/.test(graph.sourceId) &&
+        typeof graph.adapterVersion === 'string' &&
+        graph.adapterVersion.length > 0 &&
+        Array.isArray(graph.requests) &&
+        graph.requests.length > 0 &&
+        graph.requests.length <= maxReplayRequestSlots,
+      'Invalid replay graph',
+    );
+    const source = `${graph.providerId}/${graph.sourceId}`;
+    requireFact(!sources.has(source), 'Ambiguous replay source');
+    sources.add(source);
+    let prev = -1,
+      graphBytes = 0;
+    for (const r of graph.requests) {
+      const prefix = sidecarDir(binding.runId);
+      requireFact(
+        own(r, ['slot', 'sidecar', 'sidecarSha256', 'sidecarBytes', 'bodySha256', 'bodyBytes']) &&
+          natural(r.slot) &&
+          r.slot > prev &&
+          r.slot < maxReplayRequestSlots &&
+          !slots.has(r.slot) &&
+          typeof r.sidecar === 'string' &&
+          r.sidecar.startsWith(prefix) &&
+          /^[a-zA-Z0-9_-]+\.json$/.test(r.sidecar.slice(prefix.length)) &&
+          !sidecars.has(r.sidecar) &&
+          hash(r.sidecarSha256) &&
+          natural(r.sidecarBytes) &&
+          r.sidecarBytes > 0 &&
+          r.sidecarBytes <= maxBindingBytes &&
+          hash(r.bodySha256) &&
+          natural(r.bodyBytes) &&
+          r.bodyBytes <= maxGraphBytes,
+        'Invalid or ambiguous replay slot',
+      );
+      slots.add(r.slot);
+      sidecars.add(r.sidecar);
+      prev = r.slot;
+      graphBytes += r.sidecarBytes + r.bodyBytes;
+      entries.set(r.sidecar, { sha256: r.sidecarSha256, size: r.sidecarBytes });
+      const body = bodyPath(r.bodySha256);
+      requireFact(
+        !entries.has(body) || entries.get(body).size === r.bodyBytes,
+        'Ambiguous replay body',
+      );
+      entries.set(body, { sha256: r.bodySha256, size: r.bodyBytes });
+    }
+    requireFact(graphBytes <= maxGraphBytes, 'Replay graph exceeds decoded bound');
+    total += graphBytes;
+  }
+  requireFact(total <= maxRetainedBytes, 'Replay closure exceeds decoded bound');
+  return { entries, total };
+}
+
+function reportSources(binding, bytes) {
+  requireFact(sha256(bytes) === binding.reportSha256, 'Replay report does not match binding');
+  const report = DetailedReportSchema.parse(JSON.parse(bytes));
+  requireFact(
+    report.committed &&
+      report.commitOutcome === 'committed' &&
+      report.collection.runId === binding.runId &&
+      Date.parse(report.collection.finishedAt) === Date.parse(binding.finishedAt),
+    'Replay requires the committed report',
+  );
+  return binding.graphs.map((graph) => {
+    const provider = report.collection.results.find((p) => p.providerId === graph.providerId);
+    const source = provider?.sources.find((s) => s.sourceId === graph.sourceId);
+    requireFact(
+      provider?.disposition === 'quarantined' &&
+        source?.status === 'failed' &&
+        source.adapterVersion === graph.adapterVersion &&
+        source.requestCount === graph.requests.length,
+      'Replay does not cover the failed source',
+    );
+    return source;
+  });
+}
+
+function checkNative(bytes, binding, request, source) {
+  const p = JSON.parse(bytes);
+  requireFact(
+    own(p, nativeFields) &&
+      p.runId === binding.runId &&
+      p.attempts === 1 &&
+      typeof p.requestedUrl === 'string' &&
+      p.requestedUrl === p.finalUrl &&
+      p.sha256 === request.bodySha256 &&
+      p.bytes === request.bodyBytes &&
+      Number.isInteger(p.status) &&
+      p.status >= 200 &&
+      p.status <= 599 &&
+      instant(p.capturedAt) &&
+      Date.parse(p.capturedAt) >= Date.parse(source.startedAt) &&
+      Date.parse(p.capturedAt) <= Date.parse(source.finishedAt),
+    'Replay requires a complete direct single-attempt response',
+  );
+}
+
+/** Before ordinary retention: seal capture-time slots without changing the report or staging tree. */
+export async function sealFailedReplayInputs(result, captureDirectory) {
+  if (
+    !result.committed ||
+    !result.reportPath ||
+    !result.replayRequests?.length ||
+    !run(result.runId)
+  )
+    return null;
+  try {
+    const report = await readBounded(result.reportPath, maxReportBytes);
+    const binding = {
+      schemaVersion: 1,
+      runId: result.runId,
+      finishedAt: new Date(result.collection.finishedAt).toISOString(),
+      reportSha256: sha256(report),
+      graphs: [],
+    };
+    const contents = new Map();
+    let graphBytesTotal = 0;
+    for (const provider of result.collection.results.filter(
+      (p) => p.disposition === 'quarantined',
+    )) {
+      const rows = result.replayRequests.filter((r) => r.providerId === provider.providerId);
+      requireFact(
+        rows.every((r) => provider.sources.some((s) => s.sourceId === r.sourceId)),
+        'Unowned replay request',
+      );
+      for (const source of provider.sources.filter(
+        (s) => s.status === 'failed' && s.requestCount > 0,
+      )) {
+        const requests = [];
+        let graphBytes = 0;
+        const slots = rows.filter((r) => r.sourceId === source.sourceId);
+        requireFact(
+          binding.graphs.length < maxGraphs &&
+            slots.length === source.requestCount &&
+            slots.length <= maxReplayRequestSlots,
+          'Incomplete replay requests',
+        );
+        for (const { slot, capture } of slots) {
+          const name = basename(capture?.provenancePath ?? '');
+          requireFact(
+            hash(capture?.sha256) &&
+              /^[a-zA-Z0-9_-]+\.json$/.test(name) &&
+              resolve(capture.provenancePath) ===
+                resolve(captureDirectory, 'runs', binding.runId.slice(4), name) &&
+              resolve(capture.bodyPath) === resolve(captureDirectory, 'sha256', capture.sha256),
+            'Missing native capture',
+          );
+          const sidecar = sidecarDir(binding.runId) + name;
+          const bytes = await readBounded(capture.provenancePath, maxBindingBytes);
+          const body = bodyPath(capture.sha256);
+          const maxBody =
+            Math.min(maxGraphBytes - graphBytes, maxRetainedBytes - graphBytesTotal) - bytes.length;
+          requireFact(maxBody >= 0, 'Replay exceeds decoded bound');
+          const payload = contents.get(body) ?? (await readBounded(capture.bodyPath, maxBody));
+          requireFact(
+            payload.length <= maxBody && sha256(payload) === capture.sha256,
+            'Replay body differs',
+          );
+          const r = {
+            slot,
+            sidecar,
+            sidecarSha256: sha256(bytes),
+            sidecarBytes: bytes.length,
+            bodySha256: capture.sha256,
+            bodyBytes: payload.length,
+          };
+          checkNative(bytes, binding, r, source);
+          graphBytes += bytes.length + payload.length;
+          graphBytesTotal += bytes.length + payload.length;
+          contents.set(sidecar, bytes);
+          contents.set(body, payload);
+          requests.push(r);
+        }
+        binding.graphs.push({
+          providerId: provider.providerId,
+          sourceId: source.sourceId,
+          adapterVersion: source.adapterVersion,
+          requests,
+        });
+      }
+    }
+    checkBinding(binding);
+    reportSources(binding, report);
+    return { binding, contents };
+  } catch {
+    return null;
+  }
+}
+
+const filesByPath = (checkpoint) => new Map(checkpoint.manifest.files.map((f) => [f.path, f]));
+const matches = (actual, expected) =>
+  actual?.sha256 === expected.sha256 && actual.size === expected.size;
+const active = (finishedAt, now) => now >= finishedAt && now - finishedAt <= ttl;
+const metadataDescriptor = (entry, max) =>
+  entry && entry.size <= max && entry.object.decodedSize <= max;
+
+function payloadWireBytes(files, entries) {
+  const packs = new Map();
+  for (const [p, entry] of entries) {
+    const file = files.get(p);
+    requireFact(matches(file, entry), 'Replay file descriptor differs');
+    packs.set(file.object.key, file.object);
+  }
+  requireFact(
+    packs.size <= maxGraphs &&
+      [...packs.values()].reduce((n, p) => n + p.decodedSize, 0) <= maxPackBytes,
+    'Replay decoded pack bound exceeded',
+  );
+  return [...packs.values()].reduce((n, p) => n + p.size, 0);
+}
+
+/** Restore current committed inputs only. The caller supplies a local store and private scratch. */
+export async function readFailedReplayInputs({
+  store,
+  scratch,
+  runId,
+  now,
+  manifestSha256,
+  budget,
+}) {
+  requireFact(
+    run(runId) &&
+      instant(now) &&
+      hash(manifestSha256) &&
+      budget instanceof TransferBudget &&
+      budget.attempts === 0 &&
+      budget.maxBytes <= maxReadBytes,
+    'Exact replay authority and fresh bounded budget required',
+  );
+  const reader = { get: store.get.bind(store) };
+  const latest = await readLatestObjects(reader, { budget });
+  requireFact(latest?.pointer.manifest.sha256 === manifestSha256, 'Replay authority changed');
+  const files = filesByPath(latest);
+  const path = bindingPath(runId),
+    report = reportPath(runId);
+  if (!files.has(path)) return null;
+  requireFact(
+    metadataDescriptor(files.get(path), maxBindingBytes) &&
+      metadataDescriptor(files.get(report), maxReportBytes),
+    'Replay metadata exceeds read bounds',
+  );
+  const temp = await mkdtemp(join(scratch, 'failed-replay-read-'));
+  try {
+    const restore = (root, paths) =>
+      restoreObjectPaths({
+        store: reader,
+        root,
+        latest,
+        paths,
+        budget,
+        validateMaster: () => {
+          throw Error('Replay cannot restore a master');
+        },
+      });
+    await restore(join(temp, 'binding'), [path]);
+    const binding = JSON.parse(await readFile(join(temp, 'binding', path)));
+    const { entries } = checkBinding(binding);
+    requireFact(
+      binding.runId === runId && files.get(report).sha256 === binding.reportSha256,
+      'Replay report pin differs',
+    );
+    await restore(join(temp, 'report'), [report]);
+    const sources = reportSources(binding, await readFile(join(temp, 'report', report)));
+    if (!active(Date.parse(binding.finishedAt), Date.parse(now))) return null;
+    // Reserve space for the final pointer check before reading the bodies.
+    budget.preflight(objectPointerReadLimit + payloadWireBytes(files, entries));
+    const payloadRoot = join(temp, 'payload');
+    await restore(payloadRoot, [...entries.keys()]);
+    const contents = new Map();
+    for (const p of entries.keys()) contents.set(p, await readFile(join(payloadRoot, p)));
+    for (const [i, graph] of binding.graphs.entries())
+      for (const r of graph.requests) checkNative(contents.get(r.sidecar), binding, r, sources[i]);
+    const final = await readLatestObjects(reader, { budget });
+    requireFact(
+      final?.etag === latest.etag && final.pointer.manifest.sha256 === manifestSha256,
+      'Replay authority changed',
+    );
+    return { binding, contents };
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+}
+
+/**
+ * Offline-only stock save. The caller first applies stock retention to its isolated root
+ * and supplies those removals. Optional staging never modifies that root. Do not retry
+ * after a PUT attempt; a failed pointer response can mean the new authority committed.
+ */
+export async function saveOfflineReplayCheckpoint({
+  store,
+  root,
+  base,
+  sourceCommit,
+  validateMaster,
+  removePaths = [],
+  now,
+  budget,
+  bootstrap = false,
+  compressManifest = false,
+  maxNewObjects = objectPolicy.maxNewObjects,
+  scratch,
+  sealed,
+}) {
+  const args = {
+    root,
+    base,
+    sourceCommit,
+    validateMaster,
+    removePaths,
+    now,
+    budget,
+    bootstrap,
+    compressManifest,
+    maxNewObjects,
+    checkpointId: randomUUID(),
+  };
+  const ordinary = await prepareObjectCheckpoint(args);
+  const assertOrdinaryUnchanged = async () =>
+    requireFact(
+      JSON.stringify(await inventory(root)) === JSON.stringify(ordinary.local),
+      'Ordinary staging changed during replay preparation',
+    );
+  const original = filesByPath(ordinary);
+  const prior = base ? filesByPath(base) : new Map();
+  // A bundle can only be introduced alongside its original report, never backfilled
+  // after a stock-only save (including fallback and rollback).
+  const runId = sealed?.binding?.runId;
+  const freshRunId = run(runId) && !prior.has(reportPath(runId)) ? runId : null;
+  // The stock save always gets first claim on enough budget for its authority checks,
+  // including a failed optional pre-PUT attempt followed by an ordinary attempt.
+  const reserve = 2 * (objectPointerReadLimit + (base?.pointer.manifest.size ?? 4096));
+  let temp,
+    saved,
+    attempted = false,
+    replayFallback = false,
+    replayCleanupFailed = false;
+  try {
+    temp = await mkdtemp(join(scratch, 'failed-replay-write-'));
+    const master = JSON.parse(await readFile(join(root, 'data/master.json')));
+    const eligible = master.runs
+      .filter(
+        (r) =>
+          run(r.runId) &&
+          active(Date.parse(r.finishedAt), Date.parse(now)) &&
+          original.has(reportPath(r.runId)) &&
+          r.results.some((p) => p.disposition === 'quarantined') &&
+          (r.runId === freshRunId || prior.has(bindingPath(r.runId))),
+      )
+      .reverse()
+      .slice(0, maxGraphs);
+    const additions = new Map(),
+      keep = new Set();
+    const selected = [];
+    let graphs = 0,
+      decoded = 0;
+    for (const r of eligible) {
+      const path = bindingPath(r.runId),
+        fresh = freshRunId === r.runId;
+      let binding;
+      if (fresh) binding = sealed.binding;
+      else {
+        const descriptor = prior.get(path);
+        requireFact(
+          metadataDescriptor(descriptor, maxBindingBytes),
+          'Replay binding exceeds carry bound',
+        );
+        budget.preflight(reserve + descriptor.object.size);
+        const staged = join(temp, basename(path));
+        await restoreObjectPaths({
+          store,
+          root: staged,
+          latest: base,
+          paths: [path],
+          budget,
+          validateMaster,
+          diskCache: false,
+        });
+        binding = JSON.parse(await readFile(join(staged, path)));
+      }
+      const closure = checkBinding(binding);
+      requireFact(
+        binding.runId === r.runId &&
+          Date.parse(binding.finishedAt) === Date.parse(r.finishedAt) &&
+          original.get(reportPath(r.runId)).sha256 === binding.reportSha256,
+        'Replay carry report pin differs',
+      );
+      if (graphs + binding.graphs.length > maxGraphs || decoded + closure.total > maxRetainedBytes)
+        continue;
+      if (fresh) {
+        const bytes = Buffer.from(JSON.stringify(binding));
+        requireFact(
+          bytes.length <= maxBindingBytes && !original.has(path),
+          'Replay binding exceeds write bound',
+        );
+        const sources = reportSources(
+          binding,
+          await readBounded(join(root, reportPath(r.runId)), maxReportBytes),
+        );
+        for (const [i, graph] of binding.graphs.entries())
+          for (const request of graph.requests) {
+            const native = sealed.contents.get(request.sidecar);
+            requireFact(
+              Buffer.isBuffer(native) &&
+                native.length === request.sidecarBytes &&
+                sha256(native) === request.sidecarSha256,
+              'Replay sidecar differs from sealed slot',
+            );
+            checkNative(native, binding, request, sources[i]);
+          }
+        additions.set(path, bytes);
+      }
+      for (const [p, pin] of closure.entries) {
+        if (original.has(p))
+          requireFact(matches(original.get(p), pin), 'Replay conflicts with ordinary evidence');
+        else if (matches(prior.get(p), pin)) keep.add(p);
+        else {
+          const content = fresh && sealed.contents.get(p);
+          requireFact(
+            Buffer.isBuffer(content) &&
+              content.length === pin.size &&
+              sha256(content) === pin.sha256,
+            'Replay closure is unavailable',
+          );
+          additions.set(p, content);
+        }
+      }
+      if (!fresh) keep.add(path);
+      selected.push(closure.entries);
+      graphs += binding.graphs.length;
+      decoded += closure.total;
+    }
+    if (graphs) {
+      const overlay = join(temp, 'overlay');
+      await cp(root, overlay, {
+        recursive: true,
+        mode: constants.COPYFILE_FICLONE,
+        verbatimSymlinks: true,
+      });
+      for (const [p, bytes] of additions) {
+        await mkdir(dirname(join(overlay, p)), { recursive: true, mode: 0o700 });
+        await writeFile(join(overlay, p), bytes, { flag: 'wx', mode: 0o600 });
+      }
+      const enhanced = {
+        ...args,
+        root: overlay,
+        removePaths: removePaths.filter((p) => !keep.has(p) && !additions.has(p)),
+      };
+      const plan = await prepareObjectCheckpoint(enhanced);
+      const proposed = filesByPath(plan);
+      for (const [p, f] of original)
+        requireFact(matches(proposed.get(p), f), 'Optional replay changed ordinary evidence');
+      for (const entries of selected) payloadWireBytes(proposed, entries);
+      requireFact(
+        (await store.usedBytes()) +
+          plan.uploadBytes +
+          plan.body.length +
+          plan.pointerBytes.length <=
+          limits.store,
+        'Optional replay has insufficient storage headroom',
+      );
+      budget.preflight(reserve);
+      const guarded = {
+        get: store.get.bind(store),
+        usedBytes: store.usedBytes.bind(store),
+        async put(key, ...args) {
+          // Stock save rechecks the overlay, not the original ordinary staging tree.
+          if (!attempted || key === objectLatestKey) await assertOrdinaryUnchanged();
+          attempted = true;
+          return store.put(key, ...args);
+        },
+      };
+      saved = {
+        ...(await saveObjectCheckpoint({ ...enhanced, store: guarded })),
+        replayGraphs: graphs,
+      };
+    }
+  } catch (error) {
+    if (attempted) throw error;
+    replayFallback = true;
+  } finally {
+    if (temp)
+      await rm(temp, { recursive: true, force: true }).catch(() => {
+        replayCleanupFailed = true;
+      });
+  }
+  if (!saved) {
+    await assertOrdinaryUnchanged();
+    saved = { ...(await saveObjectCheckpoint({ ...args, store })), replayGraphs: 0 };
+  }
+  return { ...saved, replayFallback, replayCleanupFailed };
+}

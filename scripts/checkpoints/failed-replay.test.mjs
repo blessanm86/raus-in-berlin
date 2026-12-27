@@ -1,0 +1,646 @@
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
+import { test } from 'node:test';
+import { collect } from '../../apps/event-collector/dist/collector/collect.js';
+import { SourceTransport } from '../../apps/event-collector/dist/sources/transport.js';
+import { MasterSchema } from '../../apps/event-collector/dist/storage/master.js';
+import { reportPath } from '../collection/object-paths.mjs';
+import { retainOperationalState } from '../collection/retention-state.mjs';
+import { captureRoot } from './retained-evidence.mjs';
+import {
+  sealFailedReplayInputs,
+  readFailedReplayInputs,
+  saveOfflineReplayCheckpoint,
+} from './failed-replay.mjs';
+import {
+  objectLatestKey,
+  objectPointerReadLimit,
+  objectPolicy,
+  readLatestObjects,
+  restoreObjectPaths,
+  saveObjectCheckpoint,
+  TransferBudget,
+} from './objects.mjs';
+import { limits, reportCaptureIndexPath, sha256 } from './store.mjs';
+
+const fixture = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url)));
+const {
+  master: { registry: fixtureRegistry },
+} = await fixture('../../apps/event-collector/acceptance/fixtures/recovery-drill.json');
+const responses = (
+  await fixture('../../apps/event-collector/tests/fixtures/so36/programme-v1-replay.json')
+).find((row) => row.id === 'unexpected-continuation').input.responses;
+const urls = ['https://example.invalid/menu', 'https://example.invalid/feed'];
+const day = 86400000,
+  start = Date.parse('2026-10-19T18:00:00.000Z');
+const at = (ms) => new Date(start + ms).toISOString();
+const bodyPath = (bytes) => `${captureRoot}/sha256/${sha256(bytes)}`;
+const budget = () => new TransferBudget(32 * 1024 ** 2);
+const validateMaster = (bytes) => MasterSchema.parse(JSON.parse(bytes));
+const files = (s) => s.manifest.files.map((f) => [f.path, f.sha256]);
+const latest = (store) => readLatestObjects(store, { budget: budget() });
+const context = (store, root, base, now, removePaths = [], extra = {}) => ({
+  store,
+  root,
+  base,
+  now,
+  removePaths,
+  validateMaster,
+  sourceCommit: 'a'.repeat(40),
+  budget: budget(),
+  bootstrap: !base,
+  compressManifest: true,
+  ...extra,
+});
+
+async function temp(t) {
+  const parent = await mkdtemp(join(tmpdir(), 'failed-replay-test-'));
+  t.after(() => rm(parent, { recursive: true, force: true }));
+  return parent;
+}
+
+function memory() {
+  let version = 0;
+  const blobs = new Map(),
+    gets = [],
+    puts = [];
+  return {
+    blobs,
+    gets,
+    puts,
+    reserved: 0,
+    failGet: null,
+    failPut: null,
+    changeAfterGet: null,
+    async get(key, max) {
+      gets.push(key);
+      if (key === this.failGet) throw Error('optional GET failed');
+      const value = blobs.get(key);
+      assert((value?.bytes.length ?? 0) <= max);
+      if (key === this.changeAfterGet) {
+        this.changeAfterGet = null;
+        const pointer = blobs.get(objectLatestKey);
+        blobs.set(objectLatestKey, { ...pointer, etag: String(++version) });
+      }
+      return value ?? null;
+    },
+    async put(key, bytes, etag) {
+      puts.push(key);
+      assert.equal(blobs.get(key)?.etag ?? null, etag);
+      if (key === this.failPut) throw Error('PUT failed');
+      blobs.set(key, { bytes: Buffer.from(bytes), etag: String(++version) });
+    },
+    async usedBytes() {
+      return (
+        this.reserved + [...blobs.values()].reduce((total, value) => total + value.bytes.length, 0)
+      );
+    },
+  };
+}
+
+async function restore(store, root, base, paths, createRoot = true) {
+  await restoreObjectPaths({
+    store,
+    root,
+    latest: base,
+    paths,
+    createRoot,
+    budget: budget(),
+    validateMaster,
+  });
+}
+
+async function retention(store, root, base, now) {
+  const priorFiles = new Map(base ? files(base) : []);
+  if (priorFiles.has(reportCaptureIndexPath))
+    await restore(store, root, base, [reportCaptureIndexPath], false);
+  return retainOperationalState({
+    root,
+    now,
+    master: JSON.parse(await readFile(join(root, 'data/master.json'))),
+    priorPaths: [...priorFiles.keys()],
+    priorFiles,
+    restoreMissing: (paths) => restore(store, root, base, paths, false),
+  });
+}
+
+async function collectFixture({
+  root,
+  ms = 0,
+  mode,
+  bodies = responses.map((r) => Buffer.from(r.body)),
+}) {
+  const registry = structuredClone(fixtureRegistry);
+  const definition = registry.providers[0];
+  if (['interleaved', 'unowned', 'foreign', 'swap'].includes(mode)) {
+    registry.sources.push({ ...registry.sources[0], id: 'source:second', adapterVersion: '2' });
+    definition.sourceIds.push('source:second');
+  }
+  const { sourceIds } = definition;
+  const paths = {
+    masterPath: join(root, 'data/master.json'),
+    reportDirectory: join(root, 'data/runs'),
+    captureDirectory: join(root, captureRoot),
+    ledgerDirectory: join(root, '.local/event-collector/budget-ledgers'),
+  };
+  for (const path of [dirname(paths.masterPath), ...Object.values(paths).slice(1)])
+    await mkdir(path, { recursive: true });
+  const clock = () => at(ms);
+  let calls = 0;
+  const originalSidecars = [];
+  const result = await collect(
+    { allPublished: true },
+    {
+      paths,
+      registry,
+      clock,
+      allocateRunId: () => `run:failed-replay-${ms}`,
+      captureReplayInputs: mode !== 'disabled',
+      createRuntime({ runId, sourceRuntime }) {
+        const transport = new SourceTransport({
+          ...sourceRuntime,
+          runId,
+          captureRoot: paths.captureDirectory,
+          allowedHosts: ['example.invalid'],
+          now: () => start + ms,
+          sleep: async () => {},
+          async fetch(url) {
+            const n = ++calls,
+              i = urls.indexOf(url);
+            assert(i >= 0, 'fixture never uses a live route');
+            if (mode === 'retry' && n === 1) return new Response(null, { status: 503 });
+            if (mode === 'redirect' && n === 1)
+              return new Response(null, { status: 302, headers: { location: urls[1] } });
+            if (mode === 'missing' && i === 0) throw Error('fixture response unavailable');
+            return new Response(bodies[i], {
+              status: ['terminal', 'swap'].includes(mode) && i === 1 ? 404 : 200,
+              headers: {
+                'content-type': responses[i].contentType,
+                ...responses[i].safePaginationHeaders,
+              },
+            });
+          },
+        });
+        return { clock, transport };
+      },
+      adapters: {
+        [definition.id]: {
+          definition,
+          async collect({ runId, scope }, runtime) {
+            const last = new Map();
+            const returned = [];
+            for (const [i, url] of urls.entries())
+              for (const [s, id] of sourceIds.entries()) {
+                const sourceId =
+                  i === 0 && s === 0 && mode === 'unowned'
+                    ? undefined
+                    : i === 0 && s === 0 && mode === 'foreign'
+                      ? 'source:foreign'
+                      : id;
+                const sourceBudget =
+                  sourceIds.length > 1
+                    ? { sourceId, remainingRequests: 10, deadline: start + ms + 60000 }
+                    : undefined;
+                try {
+                  const res = await runtime.transport.get(
+                    url,
+                    undefined,
+                    sourceBudget,
+                    i ? 'json' : 'html',
+                  );
+                  if (mode === 'swap') returned.push(res.capture);
+                  if (i === 1) last.set(id, res.capture.sha256);
+                } catch (error) {
+                  if (mode === 'swap') returned.push(error.capture);
+                  if (i === 1 && error.capture) last.set(id, error.capture.sha256);
+                }
+              }
+            if (mode === 'swap') {
+              originalSidecars.push(...returned.map((capture) => basename(capture.provenancePath)));
+              for (const [a, b] of [
+                [returned[0], returned[1]],
+                [returned[2], returned[3]],
+              ]) {
+                const original = { ...a };
+                Object.assign(a, b);
+                Object.assign(b, original);
+              }
+            }
+            const sources = sourceIds.map((sourceId) => {
+              const evidence = last.has(sourceId)
+                ? [
+                    {
+                      sourceId,
+                      runId,
+                      url: urls[1],
+                      captureHash: last.get(sourceId),
+                      locator: 'Link',
+                      excerpt: null,
+                    },
+                  ]
+                : [];
+              return {
+                schemaVersion: 1,
+                sourceId,
+                adapterVersion: registry.sources.find((s) => s.id === sourceId).adapterVersion,
+                runId,
+                startedAt: clock(),
+                finishedAt: clock(),
+                requestedScope: scope,
+                status: 'failed',
+                scopeComplete: false,
+                scopeEvidence: [],
+                requestCount: ['retry', 'redirect', 'count'].includes(mode) ? 3 : 2,
+                partitions: [],
+                observations: [],
+                diagnostics: [
+                  {
+                    code: 'unexpected-continuation',
+                    message: 'Fixture continuation failure',
+                    evidence,
+                  },
+                ],
+              };
+            });
+            return {
+              schemaVersion: 1,
+              providerId: definition.id,
+              runId,
+              requestedScope: scope,
+              startedAt: clock(),
+              finishedAt: clock(),
+              disposition: 'quarantined',
+              health: 'failed',
+              sources,
+              acceptedPartitions: [],
+              reasons: sources[0].diagnostics,
+            };
+          },
+        },
+      },
+    },
+  );
+  assert.equal(result.committed, true, JSON.stringify(result.diagnostics));
+  assert.equal(result.collection.results[0].sources.length, sourceIds.length);
+  return {
+    result,
+    paths,
+    sealed: await sealFailedReplayInputs(result, paths.captureDirectory),
+    bodies,
+    originalSidecars,
+  };
+}
+
+const recover = (store, scratch, saved, runId, ms, b = budget()) =>
+  readFailedReplayInputs({
+    store,
+    scratch,
+    runId,
+    now: at(ms),
+    manifestSha256: saved.pointer.manifest.sha256,
+    budget: b,
+  });
+
+test('real capture slots bind identical responses to their source; unsafe or incomplete graphs stay optional', async (t) => {
+  const parent = await temp(t);
+  const interleaved = await collectFixture({
+    root: join(parent, 'interleaved'),
+    mode: 'interleaved',
+  });
+  const gs = interleaved.sealed.binding.graphs;
+  assert.deepEqual(
+    gs.map((g) => [g.sourceId, g.adapterVersion, g.requests.map((r) => r.slot)]),
+    [
+      ['source:programme', '1', [0, 2]],
+      ['source:second', '2', [1, 3]],
+    ],
+  );
+  assert.deepEqual(...gs.map((g) => g.requests.map((r) => r.bodySha256)));
+  assert.notEqual(gs[0].requests[0].sidecar, gs[1].requests[0].sidecar);
+  const terminal = await collectFixture({ root: join(parent, 'terminal'), mode: 'terminal' });
+  assert.equal(
+    JSON.parse(terminal.sealed.contents.get(terminal.sealed.binding.graphs[0].requests[1].sidecar))
+      .status,
+    404,
+  );
+  for (const mode of ['disabled', 'missing', 'unowned', 'foreign', 'retry', 'redirect', 'count']) {
+    const { result, sealed } = await collectFixture({ root: join(parent, mode), mode });
+    assert.equal(sealed, null, mode);
+    assert.equal(result.summary.rejected, 1, mode);
+    assert.equal(result.summary.accepted, 0, mode);
+    if (mode === 'disabled') assert(!Object.hasOwn(result, 'replayRequests'));
+  }
+  await rm(terminal.result.replayRequests[0].capture.bodyPath);
+  assert.equal(
+    await sealFailedReplayInputs(terminal.result, terminal.paths.captureDirectory),
+    null,
+  );
+});
+
+test('adapter mutations cannot swap the original success or HTTP-error captures across sources', async (t) => {
+  const parent = await temp(t);
+  const { sealed, originalSidecars } = await collectFixture({
+    root: join(parent, 'swap'),
+    mode: 'swap',
+  });
+  assert.equal(new Set(originalSidecars).size, 4);
+  assert.deepEqual(
+    sealed.binding.graphs.map((g) => [
+      g.sourceId,
+      g.requests.map((r) => [
+        r.slot,
+        basename(r.sidecar),
+        JSON.parse(sealed.contents.get(r.sidecar)).status,
+      ]),
+    ]),
+    [
+      [
+        'source:programme',
+        [
+          [0, originalSidecars[0], 200],
+          [2, originalSidecars[2], 404],
+        ],
+      ],
+      [
+        'source:second',
+        [
+          [1, originalSidecars[1], 200],
+          [3, originalSidecars[3], 404],
+        ],
+      ],
+    ],
+  );
+});
+
+test('cold restore checks exact report, bytes, expiry, authority and pack budget; stock rollback matches ordinary control', async (t) => {
+  const p = await temp(t),
+    root = join(p, 'source'),
+    ordinary = memory(),
+    store = memory();
+  const { result, sealed, bodies } = await collectFixture({ root });
+  await retention(store, root, null, at(0));
+  await assert.rejects(readFile(join(root, bodyPath(bodies[0]))), { code: 'ENOENT' });
+  const reference = await saveObjectCheckpoint(context(ordinary, root, null, at(0)));
+  const saved = await saveOfflineReplayCheckpoint({
+    ...context(store, root, null, at(0)),
+    scratch: p,
+    sealed,
+  });
+  assert.equal(saved.replayGraphs, 1);
+  assert.equal(saved.newObjectCount, reference.newObjectCount + 1);
+  const payloadBudget = budget();
+  const restored = await recover(store, p, saved, result.runId, 14 * day, payloadBudget);
+  for (const body of bodies) assert.deepEqual(restored.contents.get(bodyPath(body)), body);
+  for (const r of restored.binding.graphs[0].requests)
+    assert.deepEqual(restored.contents.get(r.sidecar), await readFile(join(root, r.sidecar)));
+  const pack = saved.manifest.files.find((f) => f.path === bodyPath(bodies[0])).object.key;
+  t.diagnostic(
+    `Fixture write: +${saved.writtenBytes - reference.writtenBytes} B, +1 object; cold read: ${payloadBudget.attempts} GETs / ${payloadBudget.receivedBytes} B`,
+  );
+  const reads = store.gets.length;
+  assert.equal(await recover(store, p, saved, result.runId, 14 * day + 1), null);
+  assert(!store.gets.slice(reads).includes(pack));
+  const shortStart = store.gets.length;
+  const exact =
+    payloadBudget.receivedBytes -
+    store.blobs.get(objectLatestKey).bytes.length +
+    objectPointerReadLimit;
+  await assert.rejects(
+    recover(store, p, saved, result.runId, 0, new TransferBudget(exact - 1)),
+    /Transfer budget exhausted/,
+  );
+  assert(!store.gets.slice(shortStart).includes(pack));
+  assert(await recover(store, p, saved, result.runId, 0, new TransferBudget(exact)));
+  const good = store.blobs.get(pack);
+  const broken = Buffer.from(good.bytes);
+  broken[0] ^= 1;
+  store.blobs.set(pack, { ...good, bytes: broken });
+  await assert.rejects(recover(store, p, saved, result.runId, 0), /hash mismatch/);
+  store.blobs.set(pack, good);
+  store.changeAfterGet = pack;
+  await assert.rejects(recover(store, p, saved, result.runId, 0), /authority changed/);
+
+  for (const [s, name] of [
+    [store, 'rollback'],
+    [ordinary, 'control'],
+  ]) {
+    const base = await latest(s),
+      dest = join(p, name);
+    await restore(s, dest, base, ['data/master.json']);
+    const retained = await retention(s, dest, base, at(day));
+    await saveObjectCheckpoint(context(s, dest, base, at(day), retained.removePaths));
+  }
+  const rollback = await latest(store);
+  assert.deepEqual(files(rollback), files(await latest(ordinary)));
+  assert.equal(await recover(store, p, rollback, result.runId, day), null);
+  assert.equal(rollback.manifest.retained[0].manifest.sha256, saved.pointer.manifest.sha256);
+  const cold = join(p, 'rollback-cold');
+  await restore(
+    store,
+    cold,
+    rollback,
+    rollback.manifest.files.map((f) => f.path),
+  );
+  assert.deepEqual(
+    await readFile(join(cold, reportPath(result.runId))),
+    await readFile(result.reportPath),
+  );
+  assert.deepEqual(await readFile(join(cold, bodyPath(bodies[1]))), bodies[1]);
+  const resumedRoot = join(p, 'resumed');
+  await restore(store, resumedRoot, rollback, ['data/master.json']);
+  const retained = await retention(store, resumedRoot, rollback, at(2 * day));
+  const resumed = await saveOfflineReplayCheckpoint({
+    ...context(store, resumedRoot, rollback, at(2 * day), retained.removePaths),
+    scratch: p,
+    sealed,
+  });
+  assert.equal(await recover(store, p, resumed, result.runId, 2 * day), null);
+});
+
+test('object and store pressure, broken staging and corrupt optional carry commit ordinary state only', async (t) => {
+  const p = await temp(t),
+    root = join(p, 'source');
+  const { sealed, result } = await collectFixture({ root });
+  await retention(null, root, null, at(0));
+  const expected = memory();
+  const reference = await saveObjectCheckpoint(context(expected, root, null, at(0)));
+  for (const mode of ['byte', 'object', 'scratch', 'broken']) {
+    const store = memory();
+    if (mode === 'byte') store.reserved = limits.store - reference.writtenBytes - 64;
+    const saved = await saveOfflineReplayCheckpoint({
+      ...context(
+        store,
+        root,
+        null,
+        at(0),
+        [],
+        mode === 'object' ? { maxNewObjects: reference.newObjectCount } : {},
+      ),
+      scratch: mode === 'scratch' ? join(p, 'does-not-exist') : p,
+      sealed: mode === 'broken' ? { ...sealed, contents: new Map() } : sealed,
+    });
+    assert(saved.replayFallback, mode);
+    assert.equal(saved.replayGraphs, 0, mode);
+    assert.equal(store.puts.length, expected.puts.length, mode);
+    assert.equal(store.puts.filter((k) => k === objectLatestKey).length, 1, mode);
+    assert.deepEqual(files(saved), files(reference), mode);
+  }
+
+  const store = memory();
+  const initial = await saveOfflineReplayCheckpoint({
+    ...context(store, root, null, at(0)),
+    scratch: p,
+    sealed,
+  });
+  const base = await latest(store),
+    nextRoot = join(p, 'next');
+  await restore(store, nextRoot, base, ['data/master.json']);
+  const retained = await retention(store, nextRoot, base, at(day));
+  const extra = initial.manifest.files.find(
+    (f) => f.path.startsWith('data/runs/') && !new Map(files(reference)).has(f.path),
+  );
+  store.failGet = extra.object.key;
+  const next = await saveOfflineReplayCheckpoint({
+    ...context(store, nextRoot, base, at(day), retained.removePaths),
+    scratch: p,
+  });
+  assert(next.replayFallback);
+  assert.equal(await recover(store, p, next, result.runId, day), null);
+  assert.equal(
+    next.manifest.files.find((f) => f.path === reportPath(result.runId)).sha256,
+    sha256(await readFile(result.reportPath)),
+  );
+
+  const secondBase = await latest(store),
+    secondRoot = join(p, 'second');
+  await restore(store, secondRoot, secondBase, ['data/master.json']);
+  const { sealed: secondSeal } = await collectFixture({ root: secondRoot, ms: 2 * day });
+  const secondRetention = await retention(store, secondRoot, secondBase, at(2 * day));
+  const beforePut = store.puts.length;
+  store.failPut = objectLatestKey;
+  await assert.rejects(
+    saveOfflineReplayCheckpoint({
+      ...context(store, secondRoot, secondBase, at(2 * day), secondRetention.removePaths),
+      scratch: p,
+      sealed: secondSeal,
+    }),
+    /PUT failed/,
+  );
+  assert.equal(store.puts.slice(beforePut).filter((k) => k === objectLatestKey).length, 1);
+  assert.equal((await latest(store)).pointer.manifest.sha256, secondBase.pointer.manifest.sha256);
+
+  // Each additional unshared report object consumes exactly one ordinary object slot.
+  for (let i = reference.newObjectCount; i < objectPolicy.maxNewObjects; i++) {
+    await writeFile(join(root, reportPath(`pressure:${i}`)), JSON.stringify({ fixture: i }));
+  }
+  const atCap = memory();
+  const capped = await saveOfflineReplayCheckpoint({
+    ...context(atCap, root, null, at(0)),
+    scratch: p,
+    sealed,
+  });
+  assert(capped.replayFallback);
+  assert.equal(capped.newObjectCount, 100);
+  assert.equal(atCap.puts.length, 102);
+  assert.equal(await recover(atCap, p, capped, result.runId, 0), null);
+  await writeFile(join(root, reportPath('pressure:ordinary-overflow')), '{}');
+  const over = memory();
+  await assert.rejects(
+    saveOfflineReplayCheckpoint({ ...context(over, root, null, at(0)), scratch: p, sealed }),
+    /New-object operation budget exhausted/,
+  );
+  assert.equal(over.puts.length, 0);
+});
+
+test('an ordinary report changed during an immutable PUT stops the enhanced save before the pointer PUT', async (t) => {
+  const p = await temp(t),
+    store = memory(),
+    initial = join(p, 'initial'),
+    root = join(p, 'next');
+  await collectFixture({ root: initial });
+  await retention(store, initial, null, at(0));
+  await saveObjectCheckpoint(context(store, initial, null, at(0)));
+  const base = await latest(store);
+  await restore(store, root, base, ['data/master.json']);
+  const { sealed, result } = await collectFixture({ root, ms: day });
+  const retained = await retention(store, root, base, at(day));
+  const put = store.put.bind(store),
+    startPut = store.puts.length;
+  let changed = false;
+  store.put = async (key, bytes, etag) => {
+    await put(key, bytes, etag);
+    if (!changed && key !== objectLatestKey) {
+      const before = await readFile(result.reportPath);
+      await writeFile(result.reportPath, Buffer.concat([before, Buffer.from('\n')]));
+      changed = true;
+    }
+  };
+  const outcome = await saveOfflineReplayCheckpoint({
+    ...context(store, root, base, at(day), retained.removePaths),
+    scratch: p,
+    sealed,
+  }).then(
+    () => 'save committed',
+    (error) => error.message,
+  );
+  assert(changed, 'ordinary root changed after a real immutable PUT');
+  assert.equal((await latest(store)).etag, base.etag, outcome);
+  assert.match(outcome, /Ordinary staging changed during replay preparation/);
+  const attempts = store.puts.slice(startPut);
+  assert(!attempts.includes(objectLatestKey));
+  assert.equal(attempts.length, new Set(attempts).size, 'no PUT retries');
+});
+
+test('dense rolling checkpoints retain newest complete graphs within the aggregate cap and expire without replay-only writes', async (t) => {
+  const p = await temp(t),
+    store = memory(),
+    runs = [];
+  for (let i = 0; i < 9; i++) {
+    const base = await latest(store),
+      root = join(p, `stage-${i}`),
+      ms = i * day;
+    if (base) await restore(store, root, base, ['data/master.json']);
+    const { result, sealed, bodies } = await collectFixture({
+      root,
+      ms,
+      bodies: [randomBytes(580000), randomBytes(7200)],
+    });
+    // Fill the same pack with ordinary evidence independently of the replay bundle.
+    const large = randomBytes(3_600_000);
+    const ordinary = bodyPath(large);
+    const retained = await retention(store, root, base, at(ms));
+    await writeFile(join(root, ordinary), large);
+    const saved = await saveOfflineReplayCheckpoint({
+      ...context(store, root, base, at(ms), retained.removePaths),
+      scratch: p,
+      sealed,
+    });
+    assert.equal(saved.replayGraphs, Math.min(i + 1, 7)); // Eight graphs exceed 4 MiB before the count cap.
+    assert(saved.newObjectCount <= objectPolicy.maxNewObjects);
+    const cold = await recover(store, p, saved, result.runId, ms);
+    assert.deepEqual(cold.contents.get(bodyPath(bodies[0])), bodies[0]);
+    const packed = saved.manifest.files.find((f) => f.path === bodyPath(bodies[0])).object;
+    assert.equal(packed.key, saved.manifest.files.find((f) => f.path === ordinary).object.key);
+    assert(packed.size > 4_000_000);
+    runs.push(result.runId);
+    if (i >= 7) assert.equal(await recover(store, p, saved, runs[i - 7], ms), null);
+  }
+  const base = await latest(store),
+    dest = join(p, 'expired');
+  await restore(store, dest, base, ['data/master.json']);
+  const now = 22 * day + 1,
+    retained = await retention(store, dest, base, at(now));
+  const saved = await saveOfflineReplayCheckpoint({
+    ...context(store, dest, base, at(now), retained.removePaths),
+    scratch: p,
+  });
+  assert.equal(saved.replayGraphs, 0);
+  assert.equal(await recover(store, p, saved, runs.at(-1), now), null);
+  assert(
+    saved.manifest.files.some((f) => f.path === reportPath(runs.at(-1))),
+    'ordinary latest report survives optional expiry',
+  );
+});
