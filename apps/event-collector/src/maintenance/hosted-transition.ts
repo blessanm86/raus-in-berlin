@@ -32,7 +32,17 @@ type IsolationReason =
   | 'input-size'
   | 'output-size';
 
+type TimingStage = 'setup' | 'ready' | 'host' | 'transport' | 'guestRoundTrip' | 'close';
+type SourceTiming = {
+  sourceId: string;
+  interruptedStage: TimingStage;
+  transportAttempts: number;
+  elapsedMs: Record<TimingStage | 'cleanup', number>;
+};
+
 export class GeneratedTransitionIsolationError extends Error {
+  sourceTiming?: SourceTiming;
+
   constructor(
     readonly phase: IsolationPhase,
     readonly reason: IsolationReason = 'lifecycle',
@@ -81,11 +91,36 @@ export async function hostedTransitionUnavailable() {
 export async function withHostedTransition<T>(
   code: string,
   signal: AbortSignal,
-  run: (transition: (input: unknown) => Promise<unknown>) => Promise<T>,
+  run: (
+    transition: (input: unknown) => Promise<unknown>,
+    markTransport: (waiting: boolean) => void,
+  ) => Promise<T>,
   helperHash?: string,
   sourceDeadline?: AbortSignal,
+  source?: { id: string; transportAttempts: () => number },
 ): Promise<T> {
   if (!supportedHost() || signal.aborted) throw new GeneratedTransitionIsolationError('create');
+  let timingStage: TimingStage = 'setup';
+  let stageStarted = performance.now();
+  const elapsedMs = {
+    setup: 0,
+    ready: 0,
+    host: 0,
+    transport: 0,
+    guestRoundTrip: 0,
+    close: 0,
+    cleanup: 0,
+  };
+  let failure: GeneratedTransitionIsolationError | undefined;
+  let sourceTiming: SourceTiming | undefined;
+  let cleanupStarted: number | undefined;
+  function enter(next: TimingStage) {
+    if (!source || failure) return;
+    const now = performance.now();
+    elapsedMs[timingStage] += now - stageStarted;
+    timingStage = next;
+    stageStarted = now;
+  }
   const prefix = join(tmpdir(), 'ble-transition-');
   if (/[,=\r\n]/.test(prefix)) throw new GeneratedTransitionIsolationError('create');
   const root = await mkdtemp(prefix).catch(() => {
@@ -158,6 +193,7 @@ export async function withHostedTransition<T>(
     created = true;
     // Docker can warn rather than error if a kernel resource controller is unavailable.
     if (launch.stderr || signal.aborted) throw new GeneratedTransitionIsolationError('create');
+    enter('ready');
     phase = 'start';
     const child = spawn(docker, [...endpoint, 'start', '--attach', '--interactive', name], {
       env,
@@ -168,13 +204,23 @@ export async function withHostedTransition<T>(
       phase = 'ready';
     });
     let pending: { resolve: (frame: unknown) => void; reject: (error: Error) => void } | undefined;
-    let failure: GeneratedTransitionIsolationError | undefined;
     let ending = false,
       stderrBytes = 0,
       length = 0;
     const chunks: Buffer[] = [];
     const fail = (reason: IsolationReason) => {
-      failure ??= new GeneratedTransitionIsolationError(phase, reason);
+      if (!failure) {
+        enter(timingStage);
+        cleanupStarted = stageStarted;
+        failure = new GeneratedTransitionIsolationError(phase, reason);
+        if (source)
+          sourceTiming = {
+            sourceId: source.id,
+            interruptedStage: timingStage,
+            transportAttempts: source.transportAttempts(),
+            elapsedMs,
+          };
+      }
       pending?.reject(failure);
       pending = undefined;
       child.kill('SIGKILL');
@@ -229,6 +275,7 @@ export async function withHostedTransition<T>(
           .replace(/\u2029/g, '\\u2029') + '\n';
       if (Buffer.byteLength(frame) > inputBytes) throw fail('input-size');
       const timer = setTimeout(() => fail('timeout'), timeout);
+      if (phase === 'frame') enter('guestRoundTrip');
       try {
         return await new Promise<unknown>((resolve, reject) => {
           pending = { resolve, reject };
@@ -236,6 +283,7 @@ export async function withHostedTransition<T>(
         });
       } finally {
         clearTimeout(timer);
+        if (phase === 'frame') enter('host');
       }
     };
     signal.addEventListener('abort', abort, { once: true });
@@ -243,19 +291,24 @@ export async function withHostedTransition<T>(
       const ready = await exchange(code, startupMs);
       if (JSON.stringify(ready) !== '{"ready":true}') throw fail('protocol');
       if (failure) throw failure;
+      enter('host');
       phase = 'frame';
-      const result = await run(async (input) => {
-        const reply = await exchange(input);
-        if (!reply || typeof reply !== 'object' || Object.keys(reply).length !== 1)
+      const result = await run(
+        async (input) => {
+          const reply = await exchange(input);
+          if (!reply || typeof reply !== 'object' || Object.keys(reply).length !== 1)
+            throw fail('protocol');
+          if ('outputLimit' in reply && reply.outputLimit === true) throw fail('output-size');
+          if ('value' in reply) return reply.value;
+          // Candidate-level rejection is distinct from failure to run the boundary.
+          if ('error' in reply && typeof reply.error === 'string') throw Error(reply.error);
           throw fail('protocol');
-        if ('outputLimit' in reply && reply.outputLimit === true) throw fail('output-size');
-        if ('value' in reply) return reply.value;
-        // Candidate-level rejection is distinct from failure to run the boundary.
-        if ('error' in reply && typeof reply.error === 'string') throw Error(reply.error);
-        throw fail('protocol');
-      });
+        },
+        (waiting) => enter(waiting ? 'transport' : 'host'),
+      );
       if (failure) throw failure;
       if (signal.aborted) throw abort();
+      enter('close');
       phase = 'close';
       ending = true;
       if (JSON.stringify(await exchange(null)) !== '{"closed":true}') throw fail('protocol');
@@ -292,6 +345,13 @@ export async function withHostedTransition<T>(
       await rm(root, { recursive: true, force: true }).catch(() => {
         throw new GeneratedTransitionIsolationError('close');
       });
+    }
+    // Never attach observations if teardown replaced the error with a fatal isolation failure.
+    if (failure && sourceTiming && cleanupStarted !== undefined) {
+      elapsedMs.cleanup = performance.now() - cleanupStarted;
+      for (const key of Object.keys(elapsedMs) as (keyof typeof elapsedMs)[])
+        elapsedMs[key] = Math.round(elapsedMs[key]);
+      failure.sourceTiming = sourceTiming;
     }
   }
 }

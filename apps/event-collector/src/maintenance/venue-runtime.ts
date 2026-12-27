@@ -78,7 +78,11 @@ export function createVenueAdapter(
         };
         const sourceContract = bundle.contract.sources.find((c) => c.sourceId === source.id)!;
         const previous = services.previousSources?.get(source.id);
-        const run = (transition: VenueTransition, signal = services.signal) =>
+        const run = (
+          transition: VenueTransition,
+          signal = services.signal,
+          markTransport?: (waiting: boolean) => void,
+        ) =>
           runVenueMachine(
             {
               source,
@@ -117,12 +121,17 @@ export function createVenueAdapter(
               const before = budget.remainingRequests;
               let page: SourceResult | undefined;
               try {
-                page = await services.transport.get(
-                  wire.url,
-                  signal,
-                  budget,
-                  wire.representation ?? undefined,
-                );
+                markTransport?.(true);
+                try {
+                  page = await services.transport.get(
+                    wire.url,
+                    signal,
+                    budget,
+                    wire.representation ?? undefined,
+                  );
+                } finally {
+                  markTransport?.(false);
+                }
                 receivedBytes += page.body.byteLength;
                 if (receivedBytes > MAX_VENUE_GRAPH_BYTES)
                   return {
@@ -196,9 +205,13 @@ export function createVenueAdapter(
             : await withHostedTransition(
                 bundle.parser.code,
                 signal,
-                (transition) => run(transition, signal),
+                (transition, markTransport) => run(transition, signal, markTransport),
                 helperHash,
                 deadline,
+                {
+                  id: source.id,
+                  transportAttempts: () => source.maxRequests - budget.remainingRequests,
+                },
               )
         ) as { source: unknown };
         // The transition and archived graph fixtures retain the authored source version.
@@ -331,7 +344,7 @@ export const generatedRuntimeCoreHash = () =>
       format: 'state-machine-v1',
       node: process.versions.node,
       engine: venueEngineHash(),
-      adapter: 'generated-adapter-v1',
+      adapter: 'generated-adapter-v2',
       evidence: 'native-source-transport-v1',
       dependencies: generatedRuntimeBindings(),
     }),
