@@ -114,6 +114,73 @@ it('commits initial complete master at storage revision 1 with grounded classifi
   ).toHaveLength(1);
   expect(f.runtimeCount()).toBe(2);
 });
+it.each([false, true])(
+  'accepts a fallback-to-native alias upgrade only with the same show time (changed=%s)',
+  async (changed) => {
+    const f = await fixture();
+    const original = f.adapter.collect.getMockImplementation()!;
+    f.adapter.collect.mockImplementation(async (request, runtime) => {
+      const result = await original(request, runtime);
+      const observation = result.sources[0]!.observations[0]!;
+      const priorKey = 'fallback:programme-listing';
+      const aliases = ['fallback:canonical-detail'];
+      observation.identity = {
+        ...observation.identity,
+        occurrenceKey: priorKey,
+        keyStrength: 'fallback',
+        nativePerformanceId: null,
+        aliases,
+      };
+      const upgrade = request.runId === 'run:collect-2';
+      observation.facts.schedule.show = {
+        ...observation.facts.schedule.show!,
+        localTime: upgrade && changed ? '21:30' : '19:30',
+        resolution: 'unresolved',
+      };
+      if (upgrade) {
+        observation.id = SourceOccurrenceIdSchema.parse('observation:native-listing');
+        observation.identity = {
+          ...observation.identity,
+          occurrenceKey: 'native:live-42',
+          keyStrength: 'native_performance_id',
+          nativePerformanceId: 'live-42',
+          aliases: [...aliases, priorKey],
+        };
+      }
+      return result;
+    });
+
+    const first = await collect({}, f.services);
+    expect(first.exitCode).toBe(0);
+    const prior = first.master!.sourceOccurrences[0]!;
+    const next = await collect({}, f.services);
+    const detailed = DetailedReportSchema.parse(
+      JSON.parse(await readFile(next.reportPath!, 'utf8')),
+    );
+    expect(next.master?.occurrences.map((o) => o.id)).toEqual([first.master!.occurrences[0]!.id]);
+    if (changed) {
+      expect(next.exitCode).toBe(2);
+      expect(detailed.rejectedCandidates).toMatchObject([
+        { observation: { identity: { occurrenceKey: 'native:live-42' } } },
+      ]);
+      expect(next.master?.sourceOccurrences).toEqual([prior]);
+    } else {
+      expect(next.exitCode).toBe(0);
+      expect(detailed.rejectedCandidates).toEqual([]);
+      expect(next.master?.sourceOccurrences).toMatchObject([
+        {
+          id: prior.id,
+          firstSeenAt: prior.firstSeenAt,
+          lastConfirmedRunId: next.runId,
+          identity: {
+            occurrenceKey: 'native:live-42',
+            aliases: ['fallback:canonical-detail', 'fallback:programme-listing'],
+          },
+        },
+      ]);
+    }
+  },
+);
 it('quarantines only the venue that reuses another venue’s observation ID', async () => {
   const f = await fixture();
   const otherRegistry = ProviderRegistrySchema.parse(
