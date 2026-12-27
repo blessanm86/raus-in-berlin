@@ -82,6 +82,20 @@
       ],
       "replayTest": "tests/badehaus-adapter.test.ts",
       "replayFixture": "tests/fixtures/badehaus/unresolved-relocation.html"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "badehaus"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/badehaus/normalize.ts",
+          "sourceHash": "d52fa762bc1eb5a4b529ca2b6d77fb48afb977bd3f2a27b2d1f4617011f34072"
+        }
+      ],
+      "replayTest": "tests/badehaus-adapter.test.ts",
+      "replayFixture": "tests/fixtures/badehaus/minimum-age-admission.html"
     }
   ]
 }

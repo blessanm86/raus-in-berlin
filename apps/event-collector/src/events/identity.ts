@@ -277,12 +277,7 @@ export function reconcileIdentities(input: {
       );
       index(record);
     }
-  // A weak-change review concerns a missing prior accepted observation, never two positively co-observed dates.
-  // Match the entire batch before mutation so a repeated programme is independent of input order.
-  const priorCatalogIds = new Set(catalog.sourceOccurrences.map((o) => o.id as string));
-  const positivelyMatchedPrior = new Set<string>();
-  for (const raw of input.incoming) {
-    const incoming = SourceOccurrenceSchema.parse(raw);
+  function directMatch(incoming: SourceOccurrence) {
     const byNative =
       incoming.identity.keyStrength === 'native_performance_id' &&
       incoming.identity.nativePerformanceId
@@ -307,43 +302,84 @@ export function reconcileIdentities(input: {
           incoming.facts.schedule.show?.localTime,
           [...incoming.facts.locationIds].sort(),
         ]);
-    if (id && !changedWeak) positivelyMatchedPrior.add(id);
+    return { prior, matchedId: changedWeak ? undefined : id };
+  }
+  // A weak-change review concerns a missing prior accepted observation, never two positively co-observed dates.
+  // Match the entire batch before mutation so a repeated programme is independent of input order.
+  const priorCatalogIds = new Set(catalog.sourceOccurrences.map((o) => o.id as string));
+  const positivelyMatchedPrior = new Set<string>();
+  const batch = input.incoming.map((raw) => SourceOccurrenceSchema.parse(raw));
+  const keyClaims = new Map<string, number>();
+  const nativeClaims = new Map<string, number>();
+  for (const { identity } of batch) {
+    for (const key of [identity.occurrenceKey, ...identity.aliases]) {
+      const claim = scoped(identity.sourceId, key);
+      keyClaims.set(claim, (keyClaims.get(claim) ?? 0) + 1);
+    }
+    if (identity.keyStrength === 'native_performance_id' && identity.nativePerformanceId) {
+      const claim = scoped(identity.sourceId, identity.nativePerformanceId);
+      nativeClaims.set(claim, (nativeClaims.get(claim) ?? 0) + 1);
+    }
+  }
+  const upgrades = new Map<SourceOccurrence, string>();
+  for (const incoming of batch) {
+    const { prior, matchedId } = directMatch(incoming);
+    if (matchedId) positivelyMatchedPrior.add(matchedId);
+    const { sourceId, occurrenceKey, keyStrength, nativePerformanceId, aliases, productionId } =
+      incoming.identity;
+    if (prior || keyStrength !== 'native_performance_id' || !nativePerformanceId || !aliases.length)
+      continue;
+    // An incoming alias can corroborate a promotion, but cannot choose among prior owners.
+    const owners = new Set(
+      aliases.map((key) => keys.get(scoped(sourceId, key))).filter((id) => id !== undefined),
+    );
+    const [owner] = owners;
+    if (!owner || owners.size !== 1) continue;
+    const old = records.get(owner)!;
+    const show = incoming.facts.schedule.show;
+    const oldShow = old.facts.schedule.show;
+    if (
+      old.identity.keyStrength !== 'fallback' ||
+      old.identity.nativePerformanceId !== null ||
+      !aliases.includes(old.identity.occurrenceKey) ||
+      (productionId && old.identity.productionId && productionId !== old.identity.productionId) ||
+      incoming.eventUrl !== old.eventUrl ||
+      incoming.facts.kind !== 'performance' ||
+      old.facts.kind !== 'performance' ||
+      incoming.facts.title !== old.facts.title ||
+      !show?.localTime ||
+      show.localDate !== oldShow?.localDate ||
+      show.localTime !== oldShow.localTime ||
+      (show.instant &&
+        oldShow.instant &&
+        Date.parse(show.instant) !== Date.parse(oldShow.instant)) ||
+      !incoming.facts.locationIds.length ||
+      stable([...incoming.facts.locationIds].sort()) !== stable([...old.facts.locationIds].sort())
+    )
+      continue;
+    // Include keys the promotion would inherit as well as those the new row already claims.
+    const claimed = new Set([occurrenceKey, ...aliases]);
+    if (
+      nativeClaims.get(scoped(sourceId, nativePerformanceId)) !== 1 ||
+      [...claimed, ...old.identity.aliases].some(
+        (key) => (keyClaims.get(scoped(sourceId, key)) ?? 0) > (claimed.has(key) ? 1 : 0),
+      )
+    )
+      continue;
+    upgrades.set(incoming, old.id);
+    positivelyMatchedPrior.add(old.id);
   }
   const rawIds = new Map<string, string>();
   const seen = new Set<string>();
   const remapped = new Map<string, string>();
-  for (const raw of input.incoming) {
-    let incoming = SourceOccurrenceSchema.parse(raw);
+  for (const raw of batch) {
+    let incoming = raw;
     const rawKey = scoped(incoming.identity.sourceId, incoming.identity.occurrenceKey);
     if (rawIds.has(incoming.id) && rawIds.get(incoming.id) !== rawKey)
       throw new IdentityConflict('Candidate observation ID reused for distinct occurrences');
     rawIds.set(incoming.id, rawKey);
-    const byNative =
-      incoming.identity.keyStrength === 'native_performance_id' &&
-      incoming.identity.nativePerformanceId
-        ? natives.get(scoped(incoming.identity.sourceId, incoming.identity.nativePerformanceId))
-        : undefined;
-    const byKey = keys.get(scoped(incoming.identity.sourceId, incoming.identity.occurrenceKey));
-    if (byNative && byKey && byNative !== byKey)
-      throw new IdentityConflict('Native and alias identity disagree');
-    let matchedId = byNative ?? byKey;
-    const prior = matchedId && records.get(matchedId);
-    if (
-      prior &&
-      prior.identity.keyStrength === 'fallback' &&
-      incoming.identity.keyStrength === 'fallback' &&
-      stable([
-        prior.facts.schedule.show?.localDate,
-        prior.facts.schedule.show?.localTime,
-        [...prior.facts.locationIds].sort(),
-      ]) !==
-        stable([
-          incoming.facts.schedule.show?.localDate,
-          incoming.facts.schedule.show?.localTime,
-          [...incoming.facts.locationIds].sort(),
-        ])
-    )
-      matchedId = undefined;
+    const { prior, matchedId: directId } = directMatch(incoming);
+    const matchedId = upgrades.get(raw) ?? directId;
     if (matchedId) {
       const old = records.get(matchedId)!;
       if (
