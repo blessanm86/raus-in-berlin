@@ -47,6 +47,20 @@ if (available)
     (body) => body.replace(/<h1>[^<]+<\/h1>/, '<h1></h1>'),
   );
 
+it.skipIf(!available)(
+  'assigns starred starts to independently required orchestra details',
+  async () => {
+    const cases: unknown = JSON.parse(
+      readFileSync(
+        new URL('./fixtures/tempodrom/nested-performance-replay.json', import.meta.url),
+        'utf8',
+      ),
+    );
+    await replayCases(installed, cases);
+  },
+  180_000,
+);
+
 const url = (part: string) => manifest.entries.find((e) => e.url.includes(part))!.url;
 const result = (u: string, body: string): SourceResult => ({
   url: u,
