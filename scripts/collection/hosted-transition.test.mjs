@@ -60,6 +60,42 @@ test('all admitted active installations match the actual CI host and prepared is
     assert.equal(services.adapters[row.providerId]?.definition.id, row.providerId);
 });
 
+test('offline Columbia selection preserves scheduled registry without loading the host adapter', () => {
+  const config = new URL('../../apps/event-collector/dist/cli/config.js', import.meta.url);
+  execFileSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '--eval',
+      `
+        import assert from 'node:assert/strict';
+        import { registerHooks } from 'node:module';
+        const hooks = registerHooks({ load(url, context, nextLoad) {
+          if (url.includes('/venues/columbia-theater/'))
+            assert.ok(url.endsWith('/definition.js'), 'Columbia executable loaded on the host');
+          return nextLoad(url, context);
+        } });
+        const { defaultServices } = await import(${JSON.stringify(config.href)});
+        const offline = await defaultServices({
+          bundle: new Uint8Array(), paths: {},
+          createRuntime: () => assert.fail('Service construction must not create a source runtime'),
+        });
+        hooks.deregister();
+        const normal = await defaultServices();
+        assert.deepEqual(offline.registry, normal.registry);
+        assert.deepEqual(Object.keys(offline.adapters).sort(), Object.keys(normal.adapters).sort());
+        for (const [id, adapter] of Object.entries(normal.adapters)) {
+          if (id === 'provider:columbia-theater') {
+            assert.deepEqual(offline.adapters[id].definition, adapter.definition);
+            assert.notEqual(offline.adapters[id], adapter);
+          } else assert.equal(offline.adapters[id], adapter);
+        }
+      `,
+    ],
+    { timeout: 15_000, stdio: 'pipe' },
+  );
+});
+
 test('isolated worker cannot see synthetic credentials, read/write files, connect, or spawn', async (t) => {
   assert.equal(
     await hostedTransitionUnavailable(),

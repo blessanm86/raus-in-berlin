@@ -140,7 +140,11 @@ export async function defaultRegistry() {
 }
 
 /** Git common-dir resolves to the main checkout even when invoked in an Orca worktree. No credentials are discovered. */
-export async function defaultServices(): Promise<CollectServices> {
+export async function defaultServices(offlineColumbia?: {
+  bundle: Uint8Array;
+  paths: CollectServices['paths'];
+  createRuntime: NonNullable<CollectServices['createRuntime']>;
+}): Promise<CollectServices> {
   const { stdout } = await promisify(execFile)('git', [
     'rev-parse',
     '--path-format=absolute',
@@ -148,8 +152,50 @@ export async function defaultServices(): Promise<CollectServices> {
   ]);
   const root = dirname(stdout.trim());
   const local = join(root, '.local', 'event-collector');
-  const { productionAdapters } = await import('../venues/adapters.js');
-  const adapters: Record<string, CollectServices['adapters'][string]> = { ...productionAdapters };
+  const adapters: Record<string, CollectServices['adapters'][string]> = {};
+  if (offlineColumbia) {
+    // The eager adapter map would execute Columbia code before we could replace it.
+    // Use only the checked-in registry to locate the other legacy defaults.
+    const venue = 'columbia-theater';
+    const definition = productionRegistry.providers.find((row) => row.venueId === `venue:${venue}`);
+    if (!definition) throw Error('Columbia Theater legacy provider is not registered');
+    const { createOfflineLegacyProviderRunner } = await import('../maintenance/legacy-provider.js');
+    const run = createOfflineLegacyProviderRunner();
+    for (const provider of productionRegistry.providers) {
+      if (provider.id === definition.id) {
+        adapters[provider.id] = {
+          definition,
+          async collect({ runId, scope }, runtime) {
+            const { result } = await run({
+              venue,
+              bundle: offlineColumbia.bundle,
+              runId,
+              scope,
+              referenceTime: runtime.referenceTime ?? runtime.clock(),
+              ...(runtime.previous && { previous: runtime.previous }),
+              transport: runtime.transport,
+              ...(runtime.signal && { signal: runtime.signal }),
+            });
+            return result;
+          },
+        };
+      } else {
+        const slug = provider.venueId.slice('venue:'.length);
+        const exports = (await import(`../venues/${slug}/adapter.js`)) as Record<
+          string,
+          CollectServices['adapters'][string]
+        >;
+        const adapter = Object.values(exports).find(
+          (value) => value.definition?.id === provider.id,
+        );
+        if (!adapter) throw Error(`Missing legacy adapter for ${provider.id}`);
+        adapters[provider.id] = adapter;
+      }
+    }
+  } else {
+    const { productionAdapters } = await import('../venues/adapters.js');
+    Object.assign(adapters, productionAdapters);
+  }
   const providerRuntimeFailures: NonNullable<CollectServices['providerRuntimeFailures']> = {};
   const { installations, registry } = await generatedInstallations();
   const unavailable = installations.length ? await hostedTransitionUnavailable() : null;
@@ -176,7 +222,8 @@ export async function defaultServices(): Promise<CollectServices> {
     adapters,
     providerRuntimeFailures,
     clock: () => new Date().toISOString(),
-    paths: {
+    ...(offlineColumbia && { createRuntime: offlineColumbia.createRuntime }),
+    paths: offlineColumbia?.paths ?? {
       masterPath: join(root, 'data', 'master.json'),
       reportDirectory: join(root, 'data', 'runs'),
       captureDirectory: join(local, 'captures'),
