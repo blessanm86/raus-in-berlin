@@ -1980,5 +1980,497 @@
         }
       ]
     }
+  },
+  {
+    "id": "concert-schedule-and-ambiguity",
+    "input": {
+      "sourceId": "source:ausland-programme",
+      "runId": "run:ausland-concert-schedule",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-16",
+        "to": null
+      },
+      "referenceTime": "2026-12-16T07:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ausland.berlin/program/all?no_cache=1",
+          "body": "<!doctype html><html><body><div class=\"gridwrapper\"><span id=\"events\">9001,9002,9003,9004,</span><section class=\"event listitem\"><a itemprop=\"url\" href=\"/event/schedule-example-9001\"></a></section><section class=\"event listitem\"><a itemprop=\"url\" href=\"/event/schedule-example-9002\"></a></section><section class=\"event listitem\"><a itemprop=\"url\" href=\"/event/schedule-example-9003\"></a></section><section class=\"event listitem\"><a itemprop=\"url\" href=\"/event/schedule-example-9004\"></a></section></div></body></html>",
+          "captureHash": "61d60945252b2da0d2e493a1d435d6c2869d02d3237e57e7fd4b8851bfe797b3",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T07:00:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/program/archive?no_cache=1",
+          "body": "<!doctype html><html lang=\"en\"><body><div class=\"contentwrapper gridwrapper\"><div class=\"grid\"><span class=\"invisible\" id=\"events\">4698,</span><section class=\"event grid-item listitem\"><a itemprop=\"url\" href=\"/event/echo-an-old-room\"><p class=\"date\">Friday, 04 December, 2026 - 20:00</p><h2>Echo an Old Room</h2></a></section></div></div><!-- training --></body></html>",
+          "captureHash": "8ddd73bd2e33319000d7dd80150f1d3dd04f9edc57b74a79289ef8031a5e6254",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T07:00:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9001",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 18 December, 2026 - 20:30</p><h2>Explicit schedule</h2><p><strong>Doors: 20:30</strong></p><p><strong>Concert: 21:00</strong></p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/schedule-example-9001</span></div></div></article><span class=\"invisible\" id=\"currentevent\">9001</span></body></html>",
+          "captureHash": "4305157b9bde9cef1854531e2462abe7b7746c42c904f49ad051f4e6e99c9ee4",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T07:00:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9002",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 18 December, 2026 - 20:30</p><h2>Competing concert clocks</h2><p>Concert: 21:00</p><p>Concert: 22:00</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/schedule-example-9002</span></div></div></article><span class=\"invisible\" id=\"currentevent\">9002</span></body></html>",
+          "captureHash": "669005af32076274e633e2a37f8c93fbf21a90744648b1219bd96a42e6b4f17c",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T07:00:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9003",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 18 December, 2026 - 20:30</p><h2>Concert prose</h2><p>Concert: 21:00 is only the time of a previous performance.</p><p>Read about our concert: 18:00 is mentioned in the archive.</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/schedule-example-9003</span></div></div></article><span class=\"invisible\" id=\"currentevent\">9003</span></body></html>",
+          "captureHash": "4aac2d8e0b10c26dc4f24bf51c482ed8d2d6dfce8535f6768df2c8a7a195d417",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T07:00:00.000Z"
+        },
+        {
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9004",
+          "body": "<!doctype html><html lang=\"en\"><body><article class=\"contentwrapper event series twocols\"><div class=\"col50 right\"><p class=\"date\">Friday, 18 December, 2026 - 20:30</p><h2>Existing start</h2><p>Concert: 22:00</p><p>Start : 20:30</p><div class=\"sharebuttons\"><span id=\"urlcopy\" class=\"invisible\">https://ausland.berlin/event/schedule-example-9004</span></div></div></article><span class=\"invisible\" id=\"currentevent\">9004</span></body></html>",
+          "captureHash": "e30cb15017ec95987ec97ff7e81dbb0507003ccd7e14fc5aa6861406196d6801",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-16T07:00:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ausland-programme",
+      "adapterVersion": "ausland-programme-v1",
+      "runId": "run:ausland-concert-schedule",
+      "startedAt": "2026-12-16T07:00:00.000Z",
+      "finishedAt": "2026-12-16T07:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-16",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ausland-programme",
+          "runId": "run:ausland-concert-schedule",
+          "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9004",
+          "captureHash": "e30cb15017ec95987ec97ff7e81dbb0507003ccd7e14fc5aa6861406196d6801",
+          "locator": "#currentevent=9004",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 6,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-16",
+            "to": null
+          },
+          "locationIds": [
+            "location:ausland"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9004",
+              "captureHash": "e30cb15017ec95987ec97ff7e81dbb0507003ccd7e14fc5aa6861406196d6801",
+              "locator": "#currentevent=9004",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ausland.berlin/program/all?no_cache=1",
+            "https://ausland.berlin/program/archive?no_cache=1",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9001",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9002",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9003",
+            "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9004"
+          ],
+          "publishedDateExtrema": {
+            "to": null,
+            "from": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-concert-schedule",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9001",
+                  "captureHash": "4305157b9bde9cef1854531e2462abe7b7746c42c904f49ad051f4e6e99c9ee4",
+                  "locator": "#currentevent=9001;date=2026-12-18",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-concert-schedule",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9002",
+                  "captureHash": "669005af32076274e633e2a37f8c93fbf21a90744648b1219bd96a42e6b4f17c",
+                  "locator": "#currentevent=9002;date=2026-12-18",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-concert-schedule",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9003",
+                  "captureHash": "4aac2d8e0b10c26dc4f24bf51c482ed8d2d6dfce8535f6768df2c8a7a195d417",
+                  "locator": "#currentevent=9003;date=2026-12-18",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:ausland-programme",
+                  "runId": "run:ausland-concert-schedule",
+                  "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9004",
+                  "captureHash": "e30cb15017ec95987ec97ff7e81dbb0507003ccd7e14fc5aa6861406196d6801",
+                  "locator": "#currentevent=9004;date=2026-12-18",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:bd7a7409653330c5ebefa757e021db4674b231186b0935f9332b6e2d4882c0ca",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:9001-2026-12-18",
+            "nativePerformanceId": "9001-2026-12-18",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/schedule-example-9001",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Explicit schedule",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "21:00",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-18T20:00:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Concert: 21:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2026-12-18",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-18T19:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Doors: 20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "Friday, 18 December, 2026 - 20:30"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9001",
+              "captureHash": "4305157b9bde9cef1854531e2462abe7b7746c42c904f49ad051f4e6e99c9ee4",
+              "locator": "#currentevent=9001;date=2026-12-18",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3a605a5ae0ada9b18de59d52340d6d164e1f96aebd278c727df3edab762e84d8",
+          "firstSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedRunId": "run:ausland-concert-schedule"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7f53b4b7d71d20aca706235725a958132c040214af5cabf70b1e7b4c1717abde",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:9002-2026-12-18",
+            "nativePerformanceId": "9002-2026-12-18",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/schedule-example-9002",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Competing concert clocks",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Friday, 18 December, 2026 - 20:30"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9002",
+              "captureHash": "669005af32076274e633e2a37f8c93fbf21a90744648b1219bd96a42e6b4f17c",
+              "locator": "#currentevent=9002;date=2026-12-18",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e86f8e395e19fe9726641f69f9bc8b8c6dff2cadd5dfd2f87da96416779b0ec2",
+          "firstSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedRunId": "run:ausland-concert-schedule"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a5c0450659b695e2856fc2abe0fd3f5dbe032875456bceeb8d33c00c6e9955ea",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:9003-2026-12-18",
+            "nativePerformanceId": "9003-2026-12-18",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/schedule-example-9003",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Concert prose",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": null,
+                "timezone": "Europe/Berlin",
+                "instant": null,
+                "offset": null,
+                "resolution": "date_only",
+                "rawText": null,
+                "interpretation": "source-date-only"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Friday, 18 December, 2026 - 20:30"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9003",
+              "captureHash": "4aac2d8e0b10c26dc4f24bf51c482ed8d2d6dfce8535f6768df2c8a7a195d417",
+              "locator": "#currentevent=9003;date=2026-12-18",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "f448ae96e37a7e112db22d170d2364de014d6e5125a3bb415297c144ca3d8171",
+          "firstSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedRunId": "run:ausland-concert-schedule"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:423aebfd583944b13e53c5dbca894b16a7936eaeed353e262dd508bc859a778f",
+          "identity": {
+            "sourceId": "source:ausland-programme",
+            "occurrenceKey": "native:9004-2026-12-18",
+            "nativePerformanceId": "9004-2026-12-18",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ausland.berlin/event/schedule-example-9004",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Existing start",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2026-12-18",
+                "localTime": "20:30",
+                "timezone": "Europe/Berlin",
+                "instant": "2026-12-18T19:30:00.000Z",
+                "offset": "+01:00",
+                "resolution": "resolved",
+                "rawText": "Start : 20:30",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Friday, 18 December, 2026 - 20:30"
+            },
+            "locationIds": [
+              "location:ausland"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9004",
+              "captureHash": "e30cb15017ec95987ec97ff7e81dbb0507003ccd7e14fc5aa6861406196d6801",
+              "locator": "#currentevent=9004;date=2026-12-18",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1fcd78131625ed08688a5d482a72c44fad1fa450381138812ada71167de200b6",
+          "firstSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastSeenAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedAt": "2026-12-16T07:00:00.000Z",
+          "lastConfirmedRunId": "run:ausland-concert-schedule"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9001",
+              "captureHash": "4305157b9bde9cef1854531e2462abe7b7746c42c904f49ad051f4e6e99c9ee4",
+              "locator": "#currentevent=9001;date=2026-12-18",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9002",
+              "captureHash": "669005af32076274e633e2a37f8c93fbf21a90744648b1219bd96a42e6b4f17c",
+              "locator": "#currentevent=9002;date=2026-12-18",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9003",
+              "captureHash": "4aac2d8e0b10c26dc4f24bf51c482ed8d2d6dfce8535f6768df2c8a7a195d417",
+              "locator": "#currentevent=9003;date=2026-12-18",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:ausland-programme",
+              "runId": "run:ausland-concert-schedule",
+              "url": "https://ausland.berlin/event?no_cache=1&tx_news_pi1%5Bnews%5D=9004",
+              "captureHash": "e30cb15017ec95987ec97ff7e81dbb0507003ccd7e14fc5aa6861406196d6801",
+              "locator": "#currentevent=9004;date=2026-12-18",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
   }
 ]

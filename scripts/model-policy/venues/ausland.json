@@ -116,6 +116,20 @@
           "replacesPromotionHash": "66e83e50ded04502beffc14cd9ad7bd4c013353d1a3ff4a0945049cddc5d0c2c"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "ausland",
+          "version": "ausland-programme-v13",
+          "bundleHash": "f1749ccc1a6830a2581c01098ca71bbfd8fe9efbf8f07ed579cfc498827ce7d2",
+          "promotionHash": "dcdadac71ef629aa59959f4cfd325fe71622e79c6a54fa37001cffb354d1c200",
+          "replayEvidenceHash": "86d6174a9cbf485acc23e9294f5e95e057c5b0a00b35a8f452cdab69f7acfdfc",
+          "replacesPromotionHash": "96316262f0a202c114780ca20b1351af07a9f4203daeee15ebfba60c231c6c96"
+        }
+      ],
+      "replayFixture": "tests/fixtures/ausland/programme-v1-replay.json"
     }
   ]
 }
