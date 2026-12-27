@@ -137,6 +137,8 @@ function checkBinding(binding) {
   return { entries, total };
 }
 
+const replaySourceStatus = (status) => status === 'failed' || status === 'partial';
+
 function reportSources(binding, bytes) {
   requireFact(sha256(bytes) === binding.reportSha256, 'Replay report does not match binding');
   const report = DetailedReportSchema.parse(JSON.parse(bytes));
@@ -152,10 +154,10 @@ function reportSources(binding, bytes) {
     const source = provider?.sources.find((s) => s.sourceId === graph.sourceId);
     requireFact(
       provider?.disposition === 'quarantined' &&
-        source?.status === 'failed' &&
+        replaySourceStatus(source?.status) &&
         source.adapterVersion === graph.adapterVersion &&
         source.requestCount === graph.requests.length,
-      'Replay does not cover the failed source',
+      'Replay does not cover the rejected source',
     );
     return source;
   });
@@ -210,7 +212,7 @@ export async function sealFailedReplayInputs(result, captureDirectory) {
         'Unowned replay request',
       );
       for (const source of provider.sources.filter(
-        (s) => s.status === 'failed' && s.requestCount > 0,
+        (s) => replaySourceStatus(s.status) && s.requestCount > 0,
       )) {
         const requests = [];
         let graphBytes = 0;

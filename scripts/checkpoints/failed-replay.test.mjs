@@ -131,6 +131,7 @@ async function collectFixture({
   root,
   ms = 0,
   mode,
+  sourceStatus = 'failed',
   bodies = responses.map((r) => Buffer.from(r.body)),
 }) {
   const registry = structuredClone(fixtureRegistry);
@@ -250,7 +251,7 @@ async function collectFixture({
                 startedAt: clock(),
                 finishedAt: clock(),
                 requestedScope: scope,
-                status: 'failed',
+                status: sourceStatus,
                 scopeComplete: false,
                 scopeEvidence: [],
                 requestCount: ['retry', 'redirect', 'count'].includes(mode) ? 3 : 2,
@@ -303,6 +304,44 @@ const recover = (store, scratch, saved, runId, ms, b = budget()) =>
     manifestSha256: saved.pointer.manifest.sha256,
     budget: b,
   });
+
+test('cold replay retains a quarantined partial source only with complete direct responses', async (t) => {
+  const scratch = await temp(t);
+  for (const mode of ['missing', 'redirect']) {
+    const { result, sealed } = await collectFixture({
+      root: join(scratch, mode),
+      sourceStatus: 'partial',
+      mode,
+    });
+    assert.equal(result.collection.results[0].sources[0].status, 'partial');
+    assert.equal(sealed, null, mode);
+  }
+
+  const root = join(scratch, 'direct');
+  const store = memory();
+  const { result, sealed, bodies } = await collectFixture({ root, sourceStatus: 'partial' });
+  const report = await readFile(result.reportPath);
+  assert.equal(result.collection.results[0].disposition, 'quarantined');
+  assert.equal(result.collection.results[0].sources[0].status, 'partial');
+  await retention(store, root, null, at(0));
+  await assert.rejects(readFile(join(root, bodyPath(bodies[0]))), { code: 'ENOENT' });
+  const saved = await saveOfflineReplayCheckpoint({
+    ...context(store, root, null, at(0)),
+    scratch,
+    sealed,
+  });
+  assert.equal(saved.replayGraphs, 1);
+  await rm(root, { recursive: true });
+  const restored = await recover(store, scratch, saved, result.runId, 0);
+  assert.deepEqual(
+    restored.binding.graphs[0].requests.map((r) => r.slot),
+    [0, 1],
+  );
+  for (const body of bodies) assert.deepEqual(restored.contents.get(bodyPath(body)), body);
+  const cold = join(scratch, 'cold');
+  await restore(store, cold, await latest(store), [reportPath(result.runId)]);
+  assert.deepEqual(await readFile(join(cold, reportPath(result.runId))), report);
+});
 
 test('real capture slots bind identical responses to their source; unsafe or incomplete graphs stay optional', async (t) => {
   const parent = await temp(t);
