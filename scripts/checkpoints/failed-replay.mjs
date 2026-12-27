@@ -203,62 +203,82 @@ export async function sealFailedReplayInputs(result, captureDirectory) {
     };
     const contents = new Map();
     let graphBytesTotal = 0;
+    let requestCount = 0;
     for (const provider of result.collection.results.filter(
       (p) => p.disposition === 'quarantined',
     )) {
       const rows = result.replayRequests.filter((r) => r.providerId === provider.providerId);
-      requireFact(
-        rows.every((r) => provider.sources.some((s) => s.sourceId === r.sourceId)),
-        'Unowned replay request',
-      );
+      if (
+        rows.length > maxReplayRequestSlots ||
+        rows.some(
+          (r, i) => r.slot !== i || !provider.sources.some((s) => s.sourceId === r.sourceId),
+        )
+      )
+        continue;
+      const providerRequests = [];
+      let nextSlot = requestCount;
       for (const source of provider.sources.filter(
         (s) => replaySourceStatus(s.status) && s.requestCount > 0,
       )) {
-        const requests = [];
-        let graphBytes = 0;
         const slots = rows.filter((r) => r.sourceId === source.sourceId);
-        requireFact(
-          binding.graphs.length < maxGraphs &&
-            slots.length === source.requestCount &&
-            slots.length <= maxReplayRequestSlots,
-          'Incomplete replay requests',
-        );
-        for (const { slot, capture } of slots) {
-          const name = basename(capture?.provenancePath ?? '');
-          requireFact(
-            hash(capture?.sha256) &&
-              /^[a-zA-Z0-9_-]+\.json$/.test(name) &&
-              resolve(capture.provenancePath) ===
-                resolve(captureDirectory, 'runs', binding.runId.slice(4), name) &&
-              resolve(capture.bodyPath) === resolve(captureDirectory, 'sha256', capture.sha256),
-            'Missing native capture',
-          );
-          const sidecar = sidecarDir(binding.runId) + name;
-          const bytes = await readBounded(capture.provenancePath, maxBindingBytes);
-          const body = bodyPath(capture.sha256);
-          const maxBody =
-            Math.min(maxGraphBytes - graphBytes, maxRetainedBytes - graphBytesTotal) - bytes.length;
-          requireFact(maxBody >= 0, 'Replay exceeds decoded bound');
-          const payload = contents.get(body) ?? (await readBounded(capture.bodyPath, maxBody));
-          requireFact(
-            payload.length <= maxBody && sha256(payload) === capture.sha256,
-            'Replay body differs',
-          );
-          const r = {
-            slot,
-            sidecar,
-            sidecarSha256: sha256(bytes),
-            sidecarBytes: bytes.length,
-            bodySha256: capture.sha256,
-            bodyBytes: payload.length,
-          };
-          checkNative(bytes, binding, r, source);
-          graphBytes += bytes.length + payload.length;
-          graphBytesTotal += bytes.length + payload.length;
-          contents.set(sidecar, bytes);
-          contents.set(body, payload);
-          requests.push(r);
+        if (
+          binding.graphs.length === maxGraphs ||
+          slots.length !== source.requestCount ||
+          requestCount + slots.length > maxReplayRequestSlots
+        )
+          continue;
+        const requests = [];
+        const graphContents = new Map();
+        let graphBytes = 0;
+        try {
+          for (const { slot, capture } of slots) {
+            const name = basename(capture?.provenancePath ?? '');
+            requireFact(
+              hash(capture?.sha256) &&
+                /^[a-zA-Z0-9_-]+\.json$/.test(name) &&
+                resolve(capture.provenancePath) ===
+                  resolve(captureDirectory, 'runs', binding.runId.slice(4), name) &&
+                resolve(capture.bodyPath) === resolve(captureDirectory, 'sha256', capture.sha256),
+              'Missing native capture',
+            );
+            const sidecar = sidecarDir(binding.runId) + name;
+            const room = Math.min(maxGraphBytes, maxRetainedBytes - graphBytesTotal) - graphBytes;
+            const bytes = await readBounded(
+              capture.provenancePath,
+              Math.min(maxBindingBytes, room),
+            );
+            const body = bodyPath(capture.sha256);
+            const maxBody = room - bytes.length;
+            const payload =
+              contents.get(body) ??
+              graphContents.get(body) ??
+              (await readBounded(capture.bodyPath, maxBody));
+            requireFact(
+              payload.length <= maxBody && sha256(payload) === capture.sha256,
+              'Replay body differs',
+            );
+            const r = {
+              slot,
+              sidecar,
+              sidecarSha256: sha256(bytes),
+              sidecarBytes: bytes.length,
+              bodySha256: capture.sha256,
+              bodyBytes: payload.length,
+            };
+            checkNative(bytes, binding, r, source);
+            graphBytes += bytes.length + payload.length;
+            graphContents.set(sidecar, bytes);
+            graphContents.set(body, payload);
+            requests.push(r);
+          }
+        } catch {
+          // Invalid or oversized graphs consume none of the retained budget.
+          continue;
         }
+        for (const [path, bytes] of graphContents) contents.set(path, bytes);
+        graphBytesTotal += graphBytes;
+        requestCount += requests.length;
+        providerRequests.push(...requests);
         binding.graphs.push({
           providerId: provider.providerId,
           sourceId: source.sourceId,
@@ -266,6 +286,9 @@ export async function sealFailedReplayInputs(result, captureDirectory) {
           requests,
         });
       }
+      // Keep interleaving within the provider, but retain the original run-wide slot namespace.
+      for (const request of providerRequests.sort((a, b) => a.slot - b.slot))
+        request.slot = nextSlot++;
     }
     checkBinding(binding);
     reportSources(binding, report);
