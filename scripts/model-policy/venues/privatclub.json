@@ -10,11 +10,15 @@
       "attemptReceiptHash": "4d9f664bb5229cfaa86c31c5779d0e4bd9758b84ef3a2e2d66a793844f6e1de2",
       "replayEvidenceHash": "ebe36781da4e0771e01dfc5fedda6324ee8968cd9b632df214f1c62e57639024",
       "reviewHash": "73661582c912501b20b5c4e5d8d5170a840760481ea7c634ea05ace9d792f86f",
-      "providerDirectories": ["privatclub"]
+      "providerDirectories": [
+        "privatclub"
+      ]
     },
     {
       "origin": "agent",
-      "providerDirectories": ["privatclub"],
+      "providerDirectories": [
+        "privatclub"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/privatclub/adapter.ts",
@@ -30,7 +34,9 @@
     },
     {
       "origin": "agent",
-      "providerDirectories": ["privatclub"],
+      "providerDirectories": [
+        "privatclub"
+      ],
       "replacements": [
         {
           "path": "apps/event-collector/src/venues/privatclub/adapter.ts",
@@ -43,6 +49,20 @@
       ],
       "replayTest": "tests/privatclub-adapter.test.ts",
       "replayFixture": "tests/fixtures/privatclub/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "privatclub"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/privatclub/normalize.ts",
+          "sourceHash": "82a580c38a4c6345bd8220b4e1ed623a6f56591a3e65e084d33ccfe3d2b01355"
+        }
+      ],
+      "replayTest": "tests/privatclub-adapter.test.ts",
+      "replayFixture": "tests/fixtures/privatclub/ticket-history.json"
     }
   ]
 }

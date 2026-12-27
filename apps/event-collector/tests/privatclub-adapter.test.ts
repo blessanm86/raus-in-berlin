@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
@@ -112,6 +113,31 @@ describe('Privatclub original-field projections in synthetic inventory envelopes
     const r = parse(get('21831'));
     expect(r.notices[0]?.text).toContain('Ticketbestellungen per Mail');
     expect(r.availability).toBe('unknown');
+  });
+  const { notice: history } = JSON.parse(
+    readFileSync(new URL('./fixtures/privatclub/ticket-history.json', import.meta.url), 'utf8'),
+  ) as { notice: string };
+  const ticketHistory = (german: string, english: string) =>
+    history.replace('08.11.2026', german).replace('8 November 2026', english);
+  it('keeps tickets from an older cancellation valid without changing the selected show', () => {
+    const row = get();
+    const text = history;
+    row.detail += `<div class="officetext">${text}</div>`;
+    expect(normalize(parse(row), stamp).facts).toMatchObject({
+      lifecycle: 'unknown',
+      schedule: { show: { localDate: '2026-11-18', localTime: '20:00' } },
+      notices: [{ kind: 'other', text, priorSchedule: null, replacementOccurrenceId: null }],
+    });
+  });
+  it.each([
+    ticketHistory('18.11.2026', '18 November 2026'),
+    ticketHistory('08.11.2026', '9 November 2026'),
+    ticketHistory('31.10.2027', '31 October 2027'),
+    `${history} Dieses Konzert wurde abgesagt.`,
+  ])('rejects ambiguous ticket history: %s', (text) => {
+    const row = get();
+    row.detail += `<div class="officetext">${text}</div>`;
+    expect(() => parse(row)).toThrow('unsupported-change-notice');
   });
   it('omits only recognized expiring checkout format without changing native identity', () => {
     const r = parse(get('21520'));
