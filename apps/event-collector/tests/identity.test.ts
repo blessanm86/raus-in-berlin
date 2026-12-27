@@ -420,3 +420,107 @@ it('does not treat a reused weak key with changed date as a positive old observa
   expect(plan.groups).toHaveLength(2);
   expect(plan.reviews.some((r) => r.reason === 'weak-change')).toBe(true);
 });
+
+describe('fallback-to-native upgrades through an incoming alias', () => {
+  function upgrade() {
+    const before = catalog();
+    const prior = before.sourceOccurrences[0]!;
+    prior.identity = incoming('prior', { strength: 'fallback' }).identity;
+    prior.identity.aliases = ['historical-alias'];
+    prior.facts.schedule.show = {
+      ...prior.facts.schedule.show!,
+      localTime: '19:30',
+      resolution: 'unresolved',
+    };
+    const native = incoming('native');
+    native.facts = structuredClone(prior.facts);
+    native.identity.aliases = ['unowned-alias', prior.identity.occurrenceKey];
+    return { before, prior, native };
+  }
+
+  it('keeps a co-observed repeat date separate in either input order', () => {
+    const { before, native } = upgrade();
+    const repeat = incoming('repeat', { strength: 'fallback', date: '2026-10-26' });
+    for (const batch of [
+      [repeat, native],
+      [native, repeat],
+    ]) {
+      const plan = reconcileIdentities({
+        catalog: before,
+        incoming: batch,
+        allocateCanonicalId: allocator(),
+      });
+      expect(plan.groups).toEqual([
+        { canonicalId: 'event:stable-42', observationIds: ['observation:performance-42'] },
+        { canonicalId: 'event:new-1', observationIds: ['observation:repeat'] },
+      ]);
+      expect(plan.reviews).toEqual([]);
+    }
+  });
+
+  it.each(['primary', 'historical alias', 'native ID'])(
+    'rejects a second incoming claim through the %s in either input order',
+    (claim) => {
+      const { before, prior, native } = upgrade();
+      const rival = incoming('rival', { native: native.identity.nativePerformanceId });
+      rival.identity.occurrenceKey = 'native:rival-key';
+      rival.facts = structuredClone(prior.facts);
+      if (claim !== 'native ID') {
+        rival.identity.nativePerformanceId = 'rival';
+        rival.identity.aliases = [
+          claim === 'primary' ? prior.identity.occurrenceKey : prior.identity.aliases[0]!,
+        ];
+      }
+      for (const batch of [
+        [rival, native],
+        [native, rival],
+      ])
+        expect(() => reconcileIdentities({ catalog: before, incoming: batch })).toThrow(
+          'Source alias collides with another occurrence',
+        );
+    },
+  );
+
+  it('rejects an alias pointing to a second accepted fallback, even when its facts differ', () => {
+    const { before, native } = upgrade();
+    const other = incoming('other', {
+      strength: 'fallback',
+      date: '2026-10-26',
+      title: 'Other show',
+    });
+    const both = accepted(
+      reconcileIdentities({ catalog: before, incoming: [other], allocateCanonicalId: allocator() }),
+    );
+    native.identity.aliases.push(other.identity.occurrenceKey);
+    expect(() => reconcileIdentities({ catalog: both, incoming: [native] })).toThrow(
+      'Source alias collides with another occurrence',
+    );
+  });
+
+  it('rejects continuity based only on a prior historical alias', () => {
+    const { before, prior, native } = upgrade();
+    native.identity.aliases = [...prior.identity.aliases];
+    expect(() => reconcileIdentities({ catalog: before, incoming: [native] })).toThrow(
+      'Source alias collides with another occurrence',
+    );
+  });
+
+  it.each(['URL', 'title', 'date', 'locations', 'date-only schedules'])(
+    'does not promote on alias overlap with noncorroborating %s',
+    (fact) => {
+      const { before, prior, native } = upgrade();
+      if (fact === 'URL') native.eventUrl = 'https://example.invalid/other-event';
+      if (fact === 'title') native.facts.title = 'Another programme';
+      if (fact === 'date') native.facts.schedule.show!.localDate = '2026-10-26';
+      if (fact === 'locations') native.facts.locationIds = prior.facts.locationIds.slice(0, 1);
+      if (fact === 'date-only schedules') {
+        prior.facts.schedule.show!.localTime = native.facts.schedule.show!.localTime = null;
+        prior.facts.schedule.show!.resolution = native.facts.schedule.show!.resolution =
+          'date_only';
+      }
+      expect(() => reconcileIdentities({ catalog: before, incoming: [native] })).toThrow(
+        'Source alias collides with another occurrence',
+      );
+    },
+  );
+});
