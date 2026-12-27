@@ -181,8 +181,11 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
   let loads = 0,
     requests = [],
     sourceDeadline,
-    timeoutPhase,
-    failRemoval;
+    interruptedStage,
+    failRemoval,
+    monotonicMs = 0;
+  const privateSentinel = 'synthetic-private-timeout-reason';
+  const abortSource = () => sourceDeadline.abort(new DOMException(privateSentinel, 'TimeoutError'));
   generatedProviders.push({
     ...entry,
     async load() {
@@ -234,14 +237,31 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
         capture: { sha256: digest(body), bodyPath: 'unused', provenancePath: 'unused' },
       };
     }
-    if (timeoutPhase === 'frame') {
+    if (interruptedStage === 'transport') {
       // Expire the host-owned source deadline during the first fetch, with no frame in flight.
       assert.equal(url, scenario.responses[0].url);
-      sourceDeadline.abort(new DOMException('test source deadline', 'TimeoutError'));
+      budget.remainingRequests -= 2; // Two physical attempts, one broker call.
+      monotonicMs += 23;
+      abortSource();
       assert.equal(signal.reason, sourceDeadline.signal.reason);
+      await Promise.resolve();
+      monotonicMs += 41; // The broker is still unwinding after the worker was killed.
       throw signal.reason;
     }
-    return fixtureTransport(scenario).get(url, signal, budget, representation);
+    const page = await fixtureTransport(scenario).get(url, signal, budget, representation);
+    if (sourceDeadline) {
+      monotonicMs += 23;
+      const { body } = page;
+      Object.defineProperty(page, 'body', {
+        configurable: true,
+        get() {
+          monotonicMs += 19;
+          Object.defineProperty(page, 'body', { value: body });
+          return body;
+        },
+      });
+    }
+    return page;
   });
   t.mock.method(console, 'log', () => {});
   const env = { GITHUB_EVENT_NAME: 'schedule', GITHUB_REF: 'refs/heads/main' };
@@ -257,6 +277,8 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
     if (file !== '/usr/bin/docker') return execute(file, args, options);
     if (sourceDeadline && args[2] !== 'image') {
       const result = await execute(file, args, options);
+      if (args[2] === 'create') monotonicMs += 11;
+      if (args[2] === 'rm') monotonicMs += 47;
       // Report a removal failure without leaking a real test container.
       if (failRemoval && args[2] === 'rm') throw Error('synthetic container removal failure');
       return result;
@@ -352,39 +374,49 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
     ['generated-engine-mismatch', { runtimeCoreHash: olderCore, engineHash: olderEngine }],
     ['generated-runtime-image-unavailable', {}],
     ['generated-runtime-host-unsupported', {}],
-    [timeoutCode, {}, 'frame'],
+    [timeoutCode, {}, 'transport'],
+    [timeoutCode, {}, 'guestRoundTrip'],
     [timeoutCode, {}, 'close'],
     [timeoutCode, {}, 'close', true],
   ];
-  for (const [code, overrides, phase, removalFailure] of startupCases) {
+  for (const [code, overrides, stage, removalFailure] of startupCases) {
     const name = removalFailure
       ? 'container removal failure stops the run'
-      : phase
-        ? `${code} during ${phase}`
+      : stage
+        ? `${code} during ${stage}`
         : (code ?? 'matching runtime');
     await t.test(name, async (st) => {
-      if (phase) {
-        timeoutPhase = phase;
+      if (stage) {
+        interruptedStage = stage;
         failRemoval = removalFailure;
         sourceDeadline = new AbortController();
+        monotonicMs = 0;
+        st.mock.method(performance, 'now', () => monotonicMs);
         st.after(() => {
-          sourceDeadline = timeoutPhase = failRemoval = undefined;
+          sourceDeadline = interruptedStage = failRemoval = undefined;
         });
         const timeout = AbortSignal.timeout;
         st.mock.method(AbortSignal, 'timeout', (ms) =>
           ms === bundle.registry.sources[0].maxDurationMs ? sourceDeadline.signal : timeout(ms),
         );
-      }
-      if (phase === 'close') {
         const spawn = childProcess.spawn;
         const spawnMock = st.mock.method(childProcess, 'spawn', (file, args, options) => {
           const child = spawn(file, args, options);
           if (file === '/usr/bin/docker' && args[2] === 'start') {
             const write = child.stdin.write.bind(child.stdin);
+            let ready = false;
             child.stdin.write = (frame) => {
               const result = write(frame);
-              if (frame === 'null\n')
-                sourceDeadline.abort(new DOMException('test source deadline', 'TimeoutError'));
+              if (!ready) {
+                ready = true;
+                monotonicMs += 13;
+              } else if (frame === 'null\n') {
+                monotonicMs += 37;
+                if (stage === 'close') abortSource();
+              } else {
+                monotonicMs += 31;
+                if (stage === 'guestRoundTrip') abortSource();
+              }
               return result;
             };
           }
@@ -447,13 +479,17 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
         return;
       }
       assert.equal(await runCollection({ loadServices, createStore: () => store }), undefined);
-      const summary = JSON.parse(
-        await readFile(join(env.RUNNER_TEMP, 'publication/summary.json'), 'utf8'),
-      );
+      const summaryText = await readFile(join(env.RUNNER_TEMP, 'publication/summary.json'), 'utf8');
+      assert.ok(!summaryText.includes(privateSentinel));
+      assert.ok(!summaryText.includes(scenario.responses[0].url));
+      const summary = JSON.parse(summaryText);
       const pointer = await readPublicationPointer(store);
       assert.equal(pointer.previous, previous);
       assert.equal(pointer.current, summary.publicationKey);
-      const { snapshot } = await readSnapshotPublication(store, pointer);
+      const { snapshot, provenanceBytes: publishedProvenance } = await readSnapshotPublication(
+        store,
+        pointer,
+      );
       assert.ok(snapshot.events.some((event) => event.title === 'Legacy replay show'));
       assert.equal(summary.checkpointSequence, 2);
       assert.equal(summary.collection.accepted, code === null ? 2 : 1);
@@ -461,17 +497,73 @@ test('scheduled collection quarantines unavailable or source-timed-out generated
         summary.failedProviders,
         code ? [{ providerId: bundle.providerId, codes: [code] }] : [],
       );
+      // Different controlled waits produce different buckets; transport wait is not a guest exchange.
+      const sourceId = 'source:synthetic';
+      const timing = {
+        transport: [2, 0, 23, 0, 0],
+        guestRoundTrip: [1, 19, 23, 31, 0],
+        close: [2, 38, 46, 62, 37],
+      }[stage];
       assert.deepEqual(
         summary.isolationRejections,
-        phase ? [{ providerId: bundle.providerId, phase, reason: 'source-timeout' }] : [],
+        timing
+          ? [
+              {
+                providerId: bundle.providerId,
+                phase: stage === 'close' ? 'close' : 'frame',
+                reason: 'source-timeout',
+                sourceTiming: {
+                  sourceId,
+                  interruptedStage: stage,
+                  transportAttempts: timing[0],
+                  elapsedMs: {
+                    setup: 11,
+                    ready: 13,
+                    host: timing[1],
+                    transport: timing[2],
+                    guestRoundTrip: timing[3],
+                    close: timing[4],
+                    cleanup: stage === 'transport' ? 88 : 47,
+                  },
+                },
+              },
+            ]
+          : [],
       );
-      assert.equal(loads, code === null || phase ? 1 : 0);
+      assert.deepEqual(
+        JSON.parse(publishedProvenance).isolationRejections,
+        timing
+          ? [
+              {
+                providerId: bundle.providerId,
+                phase: stage === 'close' ? 'close' : 'frame',
+                reason: 'source-timeout',
+              },
+            ]
+          : [],
+      );
+      const detailedReport = await readFile(
+        join(env.RUNNER_TEMP, 'collector-state/data/runs', digest(summary.runId) + '.json'),
+        'utf8',
+      );
+      const incident = await readFile(
+        join(env.RUNNER_TEMP, 'collection-incidents/summary.json'),
+        'utf8',
+      );
+      for (const privateReport of [detailedReport, incident]) {
+        assert.doesNotMatch(
+          privateReport,
+          /"(?:isolationSourceTimings|sourceTiming|interruptedStage)"\s*:/,
+        );
+        assert.ok(!privateReport.includes(privateSentinel));
+      }
+      assert.equal(loads, code === null || stage ? 1 : 0);
       assert.equal(inspections, code === 'generated-runtime-host-unsupported' ? 0 : 1);
       assert.deepEqual(requests, [
         ...legacyPages.keys(),
-        ...(code === null || phase === 'close'
+        ...(code === null || stage === 'close'
           ? scenario.responses.map((page) => page.url)
-          : phase === 'frame'
+          : stage
             ? [scenario.responses[0].url]
             : []),
       ]);

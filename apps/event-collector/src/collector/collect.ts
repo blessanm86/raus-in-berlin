@@ -182,6 +182,11 @@ export interface CollectResult {
     string,
     Map<string, { url: string; httpStatus?: number; captureHash?: string }>
   >;
+  /** Runner-only timings, kept separate from diagnostics that reports and the CLI serialize. */
+  isolationSourceTimings?: Map<
+    string,
+    NonNullable<GeneratedTransitionIsolationError['sourceTiming']>
+  >;
   telemetry?: { traceId: string; spanId: string };
   exitCode: 0 | 1 | 2;
   commitOutcome: 'not-attempted' | 'committed' | 'not-committed' | 'unknown';
@@ -703,6 +708,11 @@ export async function collect(
                     isolationReason: error.reason,
                   });
                   if (!venueScoped) throw error;
+                  if (error.sourceTiming)
+                    (result.isolationSourceTimings ??= new Map()).set(
+                      provider.id,
+                      error.sourceTiming,
+                    );
                   return rejected(provider.id, code);
                 }
                 // Retain well-shaped candidates separately; raw exception strings/invalid opaque payloads may contain secrets.
