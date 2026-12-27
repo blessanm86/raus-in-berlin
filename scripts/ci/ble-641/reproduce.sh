@@ -48,6 +48,16 @@ printf 'Offline proof: exact head %s, host UID %s\n' "$QUALIFICATION_HEAD" "$(id
 cmp "$out/a/venue.cjs" "$out/b/venue.cjs"
 cmp "$out/a/receipt.json" "$out/b/receipt.json"
 anchor=$(jq -er .receiptHash "$out/bundle-a.log")
+
+sudo -n chown "$(id -u)" /var/run/docker.sock
+test -z "$("${docker[@]}" ps -aq --filter label=ble-legacy-provider)"
+guest_owned=true
+# The unchanged generated adapters must be available for the registry identity control.
+generated=$("${offline[@]}" node --input-type=module -e 'import {HOSTED_TRANSITION_IMAGE as image} from "./apps/event-collector/dist/maintenance/hosted-transition.js"; console.log(image)')
+if ! "${docker[@]}" image inspect "$generated" >/dev/null 2>&1; then
+  printf 'Preparing generated adapter prerequisite (separate from legacy pull)\n'
+  time "${docker[@]}" pull --platform linux/amd64 "$generated"
+fi
 replay() {
   "${offline[@]}" env TMPDIR="$out/guest-tmp" NODE_V8_COVERAGE="$out/coverage-$1" \
     node "$proof/replay.mjs" "$1" "$repo" "$out/b" "$anchor" "$out/replay"
@@ -55,9 +65,6 @@ replay() {
 replay identity
 replay direct
 
-sudo -n chown "$(id -u)" /var/run/docker.sock
-test -z "$("${docker[@]}" ps -aq --filter label=ble-legacy-provider)"
-guest_owned=true
 image=$("${offline[@]}" node --input-type=module -e 'import {HOSTED_LEGACY_REPLAY_IMAGE as image} from "./apps/event-collector/dist/maintenance/isolation.js"; console.log(image)')
 if "${docker[@]}" image inspect "$image" >/dev/null 2>&1; then
   printf 'Image already present: warm-only evidence; no absent-image control or pull timed\n'
