@@ -60,6 +60,37 @@ test('all admitted active installations match the actual CI host and prepared is
     assert.equal(services.adapters[row.providerId]?.definition.id, row.providerId);
 });
 
+test('the scheduled service factory accepts a legacy loader without importing the eager map', () => {
+  const config = new URL('../../apps/event-collector/dist/cli/config.js', import.meta.url);
+  execFileSync(
+    process.execPath,
+    [
+      '--input-type=module',
+      '--eval',
+      `
+        import assert from 'node:assert/strict';
+        import { registerHooks } from 'node:module';
+        registerHooks({ load(url, context, nextLoad) {
+          assert.ok(!url.endsWith('/venues/adapters.js'), 'Eager legacy adapter map loaded');
+          if (url.includes('/venues/columbia-theater/')) {
+            assert.ok(url.endsWith('/definition.js'), 'Columbia executable loaded on the host');
+          }
+          return nextLoad(url, context);
+        } });
+        const config = new URL(${JSON.stringify(config.href)});
+        const { defaultRegistry, defaultServices } = await import(config);
+        const { columbiaTheaterRegistry } = await import(new URL('../venues/columbia-theater/definition.js', config));
+        const definition = columbiaTheaterRegistry.providers[0];
+        const replacement = { definition, collect: () => assert.fail('Unexpected collection during service construction') };
+        const services = await defaultServices(async () => Object.freeze({ [definition.id]: replacement }));
+        assert.equal(services.adapters[definition.id], replacement);
+        assert.deepEqual(services.registry, await defaultRegistry());
+      `,
+    ],
+    { timeout: 15_000, stdio: 'pipe' },
+  );
+});
+
 test('isolated worker cannot see synthetic credentials, read/write files, connect, or spawn', async (t) => {
   assert.equal(
     await hostedTransitionUnavailable(),

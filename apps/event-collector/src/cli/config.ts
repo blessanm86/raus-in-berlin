@@ -140,7 +140,10 @@ export async function defaultRegistry() {
 }
 
 /** Git common-dir resolves to the main checkout even when invoked in an Orca worktree. No credentials are discovered. */
-export async function defaultServices(): Promise<CollectServices> {
+export async function defaultServices(
+  loadLegacyAdapters: () => Promise<CollectServices['adapters']> = async () =>
+    (await import('../venues/adapters.js')).productionAdapters,
+): Promise<CollectServices> {
   const { stdout } = await promisify(execFile)('git', [
     'rev-parse',
     '--path-format=absolute',
@@ -148,8 +151,7 @@ export async function defaultServices(): Promise<CollectServices> {
   ]);
   const root = dirname(stdout.trim());
   const local = join(root, '.local', 'event-collector');
-  const { productionAdapters } = await import('../venues/adapters.js');
-  const adapters: Record<string, CollectServices['adapters'][string]> = { ...productionAdapters };
+  const adapters = { ...(await loadLegacyAdapters()) };
   const providerRuntimeFailures: NonNullable<CollectServices['providerRuntimeFailures']> = {};
   const { installations, registry } = await generatedInstallations();
   const unavailable = installations.length ? await hostedTransitionUnavailable() : null;
