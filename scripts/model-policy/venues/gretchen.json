@@ -83,6 +83,18 @@
       ],
       "replayTest": "tests/gretchen-adapter.test.ts",
       "replayFixture": "tests/fixtures/gretchen/row-validation.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["gretchen"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/gretchen/normalize.ts",
+          "sourceHash": "fa4eb16a0b8db41974617016dfd476d2b95f9001d908c9449f99626828b7ab31"
+        }
+      ],
+      "replayTest": "tests/gretchen-adapter.test.ts",
+      "replayFixture": "tests/fixtures/gretchen/dec23-notices.json"
     }
   ]
 }
