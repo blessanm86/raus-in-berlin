@@ -309,17 +309,27 @@ export function parseProgramme(
       const badge =
         classification && 'recognized' in classification ? classification.recognized : null;
       const postponedTitle =
-        badge === 'Verschoben' ? / \/\/ (Postponed to \d{2}\.\d{2}\.\d{4})$/.exec(title) : null;
+        badge === 'Verschoben' ? / \/\/ (Postponed to (\d{2}\.\d{2}\.\d{4}))$/.exec(title) : null;
+      const datedPostponement = postponedTitle
+        ? `Das Konzert wird auf den ${postponedTitle[2]} verschoben. Tickets behalten Gültigkeit oder können da zurückgegeben werden, wo sie gekauft wurden.`
+        : null;
       const postponements =
         badge === 'Verschoben'
-          ? lineups.filter((s) =>
-              /^Leider muss .+ die bevorstehenden Termine aus gesundheitlichen Gründen verschieben\. Wir entschuldigen uns für etwaige Unannehmlichkeiten\. Der neue Termin in Berlin ist der \d{1,2}\. \p{L}+ \d{4}\. Tickets behalten ihre Gültigkeit oder können zurückgegeben werden, wo sie gekauft wurden\.$/u.test(
-                s,
-              ),
+          ? lineups.filter(
+              (s) =>
+                s === datedPostponement ||
+                /^Leider muss .+ die bevorstehenden Termine aus gesundheitlichen Gründen verschieben\. Wir entschuldigen uns für etwaige Unannehmlichkeiten\. Der neue Termin in Berlin ist der \d{1,2}\. \p{L}+ \d{4}\. Tickets behalten ihre Gültigkeit oder können zurückgegeben werden, wo sie gekauft wurden\.$/u.test(
+                  s,
+                ),
             )
           : [];
       if (badge === 'Verschoben') {
         if (postponements.length > 1) fail('unsupported-combined-notice');
+        if (postponedTitle && postponements[0] === datedPostponement) {
+          const target = postponedTitle[2]!.split('.').reverse().join('-');
+          civilTime(target, null, postponements[0]);
+          if (date && target <= date) fail('reschedule-date-conflict');
+        }
         // This card still describes the old slot. Only the separately published replacement card supplies its schedule and ID.
         lifecycle = 'postponed';
         notices.push({
@@ -338,15 +348,17 @@ export function parseProgramme(
           evidence: [selected],
         });
       }
+      const refund = 'Tickets können da zurückgegeben werden, wo sie gekauft wurden.';
       const cancellation = lineupLines.filter(
         (s) =>
-          s ===
-            'Das Konzert wurde leider abgesagt. Tickets können da zurückgegeben werden, wo sie gekauft wurden.' ||
-          s ===
-            'Leider entfällt das Konzert. Tickets können da zurückgegeben werden, wo sie gekauft wurden.',
+          s === refund ||
+          s === `Das Konzert wurde leider abgesagt. ${refund}` ||
+          s === `Leider entfällt das Konzert. ${refund}`,
       );
+      // Refund copy alone does not name the change; bind it to the badged native occurrence.
+      const refundOnly = cancellation[0] === refund;
       if (cancellation.length) {
-        if (cancellation.length !== 1 || badge !== 'Abgesagt')
+        if (cancellation.length !== 1 || badge !== 'Abgesagt' || (refundOnly && !identity))
           fail('cancellation-context-conflict');
         lifecycle = 'cancelled';
         notices.push({
@@ -406,7 +418,7 @@ export function parseProgramme(
       } else if (/huxleys|@|verlegt/i.test(promoter) || /@ HUXLEYS/i.test(title))
         fail('offsite-context-conflict');
       if (
-        (moved.length || replacements.length || badge === 'Verschoben') &&
+        (moved.length || replacements.length || badge === 'Verschoben' || refundOnly) &&
         lineupLines.some((s) =>
           /^(?:nicht|nein|kein(?:e[rmns]?)?|doch nicht|not|never|false|falsch)\b|\b(?:ist falsch|nicht korrekt|does not|is not|not taking place)\b/i.test(
             s,

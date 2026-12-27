@@ -410,6 +410,88 @@ describe('Gretchen original selected-field regressions', () => {
   });
 });
 describe('Gretchen callable source closure', () => {
+  const incident = JSON.parse(
+    readFileSync(new URL('./fixtures/gretchen/dec23-notices.json', import.meta.url), 'utf8'),
+  ) as Record<'cancellation' | 'postponed' | 'replacement', Case>;
+
+  it('keeps an identified cancellation with refund-only copy and rejects contradictory context', async () => {
+    const card = incident.cancellation;
+    const replay = (selected: Case) => {
+      const html = envelope([originals[1]!, selected]);
+      return gretchenAdapter.collect(
+        { runId, scope },
+        {
+          clock: () => stamp,
+          transport: { get: async () => result(html) },
+        },
+      );
+    };
+
+    const venue = await replay(card);
+    expect(venue.disposition).toBe('accepted');
+    const [source] = venue.sources;
+    expect(source?.observations.map((row) => row.identity.nativePerformanceId)).toEqual([
+      '3622',
+      '3594',
+    ]);
+    expect(source?.observations[1]?.facts).toMatchObject({
+      title: 'Trinity presents: YAEL NAIM',
+      lifecycle: 'cancelled',
+      locationIds: [LOCATION],
+      schedule: { show: { localDate: '2027-01-22' } },
+      notices: [
+        {
+          kind: 'cancellation',
+          text: 'Tickets können da zurückgegeben werden, wo sie gekauft wurden.',
+          evidence: [expect.objectContaining({ locator: expect.stringContaining('id=3594') })],
+        },
+      ],
+    });
+
+    for (const [change, code] of [
+      [{ badge: [] }, 'cancellation-context-conflict'],
+      [{ title: card.title.replace(/<\/?a\b[^>]*>/g, '') }, 'cancellation-context-conflict'],
+      [
+        { lineups: [...card.lineups, '<span class="lineup">Nicht korrekt.</span>'] },
+        'contradictory-selected-notice',
+      ],
+    ] satisfies [Partial<Case>, string][]) {
+      const rejected = await replay({ ...card, ...change });
+      expect(rejected.disposition).toBe('quarantined');
+      expect(rejected.sources[0]?.observations).toEqual([]);
+      expect(rejected.sources[0]?.diagnostics.map((d) => d.code)).toContain(code);
+    }
+  });
+
+  it('retains the December capture’s postponed slot and separately dated replacement', () => {
+    const rows = parse([incident.postponed, incident.replacement]);
+    expect(rows).toMatchObject([
+      {
+        id: '3650',
+        date: '2027-04-16',
+        lifecycle: 'postponed',
+        notices: [
+          {
+            kind: 'postponement',
+            text: 'Das Konzert wird auf den 20.05.2027 verschoben. Tickets behalten Gültigkeit oder können da zurückgegeben werden, wo sie gekauft wurden.',
+            replacementOccurrenceId: null,
+          },
+        ],
+      },
+      {
+        id: '3689',
+        date: '2027-05-20',
+        lifecycle: 'rescheduled',
+        notices: [{ kind: 'reschedule', priorSchedule: { show: { localDate: '2027-04-16' } } }],
+      },
+    ]);
+    const mismatch = {
+      ...incident.postponed,
+      lineups: incident.postponed.lineups.map((s) => s.replace('20.05.2027', '21.05.2027')),
+    };
+    expect(() => parse([mismatch, incident.replacement])).toThrow('unsupported-selected-change');
+  });
+
   it('drops a date gap while a missing own link and unlabelled doors keep a dated card', async () => {
     const fixture = JSON.parse(
       readFileSync(new URL('./fixtures/gretchen/row-validation.json', import.meta.url), 'utf8'),
