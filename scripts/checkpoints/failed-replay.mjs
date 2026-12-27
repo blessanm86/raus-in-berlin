@@ -6,6 +6,7 @@ import { maxReplayRequestSlots } from '../../apps/event-collector/dist/collector
 import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/report.js';
 import { reportPath } from '../collection/object-paths.mjs';
 import {
+  objectLatestKey,
   objectPointerReadLimit,
   objectPolicy,
   prepareObjectCheckpoint,
@@ -547,10 +548,11 @@ export async function saveOfflineReplayCheckpoint({
       const guarded = {
         get: store.get.bind(store),
         usedBytes: store.usedBytes.bind(store),
-        async put(...params) {
-          if (!attempted) await assertOrdinaryUnchanged();
+        async put(key, ...args) {
+          // Stock save rechecks the overlay, not the original ordinary staging tree.
+          if (!attempted || key === objectLatestKey) await assertOrdinaryUnchanged();
           attempted = true;
-          return store.put(...params);
+          return store.put(key, ...args);
         },
       };
       saved = {

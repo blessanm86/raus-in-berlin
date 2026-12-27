@@ -188,6 +188,12 @@ type ReplayRequest = {
   sourceId: string | undefined;
   capture?: Capture;
 };
+// The adapter receives a mutable capture; its edits must not change slot ownership.
+const snapshotCapture = ({ sha256, bodyPath, provenancePath }: Capture): Capture => ({
+  sha256,
+  bodyPath,
+  provenancePath,
+});
 export interface CollectResult {
   /** Validated configured ceilings; honoring them is the trusted injected runtime's responsibility. */
   sourceRuntime: SourceRuntimePolicy | null;
@@ -586,7 +592,7 @@ export async function collect(
                           representation,
                           counts,
                         );
-                        if (replay) replay.capture = fetched.capture;
+                        if (replay) replay.capture = snapshotCapture(fetched.capture);
                         responseStatuses.set(
                           `${sourceId}:${fetched.url}:${fetched.capture.sha256}`,
                           fetched.status,
@@ -604,7 +610,7 @@ export async function collect(
                           error.code === 'http' &&
                           error.capture
                         )
-                          replay.capture = error.capture;
+                          replay.capture = snapshotCapture(error.capture);
                         if (
                           sourceId &&
                           provider.sourceIds.some((id) => id === sourceId) &&

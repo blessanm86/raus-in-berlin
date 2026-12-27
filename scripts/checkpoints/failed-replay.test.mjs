@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { collect } from '../../apps/event-collector/dist/collector/collect.js';
 import { SourceTransport } from '../../apps/event-collector/dist/sources/transport.js';
@@ -135,7 +135,7 @@ async function collectFixture({
 }) {
   const registry = structuredClone(fixtureRegistry);
   const definition = registry.providers[0];
-  if (['interleaved', 'unowned', 'foreign'].includes(mode)) {
+  if (['interleaved', 'unowned', 'foreign', 'swap'].includes(mode)) {
     registry.sources.push({ ...registry.sources[0], id: 'source:second', adapterVersion: '2' });
     definition.sourceIds.push('source:second');
   }
@@ -150,6 +150,7 @@ async function collectFixture({
     await mkdir(path, { recursive: true });
   const clock = () => at(ms);
   let calls = 0;
+  const originalSidecars = [];
   const result = await collect(
     { allPublished: true },
     {
@@ -175,7 +176,7 @@ async function collectFixture({
               return new Response(null, { status: 302, headers: { location: urls[1] } });
             if (mode === 'missing' && i === 0) throw Error('fixture response unavailable');
             return new Response(bodies[i], {
-              status: mode === 'terminal' && i === 1 ? 404 : 200,
+              status: ['terminal', 'swap'].includes(mode) && i === 1 ? 404 : 200,
               headers: {
                 'content-type': responses[i].contentType,
                 ...responses[i].safePaginationHeaders,
@@ -190,6 +191,7 @@ async function collectFixture({
           definition,
           async collect({ runId, scope }, runtime) {
             const last = new Map();
+            const returned = [];
             for (const [i, url] of urls.entries())
               for (const [s, id] of sourceIds.entries()) {
                 const sourceId =
@@ -209,11 +211,24 @@ async function collectFixture({
                     sourceBudget,
                     i ? 'json' : 'html',
                   );
+                  if (mode === 'swap') returned.push(res.capture);
                   if (i === 1) last.set(id, res.capture.sha256);
                 } catch (error) {
+                  if (mode === 'swap') returned.push(error.capture);
                   if (i === 1 && error.capture) last.set(id, error.capture.sha256);
                 }
               }
+            if (mode === 'swap') {
+              originalSidecars.push(...returned.map((capture) => basename(capture.provenancePath)));
+              for (const [a, b] of [
+                [returned[0], returned[1]],
+                [returned[2], returned[3]],
+              ]) {
+                const original = { ...a };
+                Object.assign(a, b);
+                Object.assign(b, original);
+              }
+            }
             const sources = sourceIds.map((sourceId) => {
               const evidence = last.has(sourceId)
                 ? [
@@ -275,6 +290,7 @@ async function collectFixture({
     paths,
     sealed: await sealFailedReplayInputs(result, paths.captureDirectory),
     bodies,
+    originalSidecars,
   };
 }
 
@@ -321,6 +337,41 @@ test('real capture slots bind identical responses to their source; unsafe or inc
   assert.equal(
     await sealFailedReplayInputs(terminal.result, terminal.paths.captureDirectory),
     null,
+  );
+});
+
+test('adapter mutations cannot swap the original success or HTTP-error captures across sources', async (t) => {
+  const parent = await temp(t);
+  const { sealed, originalSidecars } = await collectFixture({
+    root: join(parent, 'swap'),
+    mode: 'swap',
+  });
+  assert.equal(new Set(originalSidecars).size, 4);
+  assert.deepEqual(
+    sealed.binding.graphs.map((g) => [
+      g.sourceId,
+      g.requests.map((r) => [
+        r.slot,
+        basename(r.sidecar),
+        JSON.parse(sealed.contents.get(r.sidecar)).status,
+      ]),
+    ]),
+    [
+      [
+        'source:programme',
+        [
+          [0, originalSidecars[0], 200],
+          [2, originalSidecars[2], 404],
+        ],
+      ],
+      [
+        'source:second',
+        [
+          [1, originalSidecars[1], 200],
+          [3, originalSidecars[3], 404],
+        ],
+      ],
+    ],
   );
 });
 
@@ -502,6 +553,45 @@ test('object and store pressure, broken staging and corrupt optional carry commi
     /New-object operation budget exhausted/,
   );
   assert.equal(over.puts.length, 0);
+});
+
+test('an ordinary report changed during an immutable PUT stops the enhanced save before the pointer PUT', async (t) => {
+  const p = await temp(t),
+    store = memory(),
+    initial = join(p, 'initial'),
+    root = join(p, 'next');
+  await collectFixture({ root: initial });
+  await retention(store, initial, null, at(0));
+  await saveObjectCheckpoint(context(store, initial, null, at(0)));
+  const base = await latest(store);
+  await restore(store, root, base, ['data/master.json']);
+  const { sealed, result } = await collectFixture({ root, ms: day });
+  const retained = await retention(store, root, base, at(day));
+  const put = store.put.bind(store),
+    startPut = store.puts.length;
+  let changed = false;
+  store.put = async (key, bytes, etag) => {
+    await put(key, bytes, etag);
+    if (!changed && key !== objectLatestKey) {
+      const before = await readFile(result.reportPath);
+      await writeFile(result.reportPath, Buffer.concat([before, Buffer.from('\n')]));
+      changed = true;
+    }
+  };
+  const outcome = await saveOfflineReplayCheckpoint({
+    ...context(store, root, base, at(day), retained.removePaths),
+    scratch: p,
+    sealed,
+  }).then(
+    () => 'save committed',
+    (error) => error.message,
+  );
+  assert(changed, 'ordinary root changed after a real immutable PUT');
+  assert.equal((await latest(store)).etag, base.etag, outcome);
+  assert.match(outcome, /Ordinary staging changed during replay preparation/);
+  const attempts = store.puts.slice(startPut);
+  assert(!attempts.includes(objectLatestKey));
+  assert.equal(attempts.length, new Set(attempts).size, 'no PUT retries');
 });
 
 test('dense rolling checkpoints retain newest complete graphs within the aggregate cap and expire without replay-only writes', async (t) => {
