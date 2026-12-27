@@ -143,6 +143,20 @@
           "replacesPromotionHash": "2fa93e909aa890b9dc1bf2e040cf9fe96823f86fb2d56b920a5d8064b1c14862"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "slug": "hole44",
+          "version": "hole44-programme-v15",
+          "bundleHash": "d064682428acc04eca04a9a78759c1c9f3784e157be04a14c334439fce395680",
+          "promotionHash": "a0726ece4e87b6f6a39618f656acb6973eafbb9afe2606d445164a322cf7b453",
+          "replayEvidenceHash": "c9d7f8b6fdba8532cab8b0f658052b44bbdb28328f15470ac58f32e77fe32cb7",
+          "replacesPromotionHash": "0afc15f94f2c54001153c7d953161b564f500b3eb395c30f6f7c8b0e42b94e8c"
+        }
+      ],
+      "replayFixture": "tests/fixtures/hole44/programme-v1-replay.json"
     }
   ]
 }

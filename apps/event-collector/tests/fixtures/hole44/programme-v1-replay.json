@@ -479,5 +479,227 @@
     "diagnosticCodes": [
       "unrecognized-status-notice"
     ]
+  },
+  {
+    "id": "retire-only-confirmed-away-slot",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-retire-only-confirmed-away-slot",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": null
+      },
+      "referenceTime": "2026-12-23T13:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "4456c007e0015ab7bdf89747eb7e4e2616847677954873d23ca92126134262a3",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\">\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">29</div><div class=\"event_month\">Jan. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Ortswechsel! Neuer Ort: Huxleys Neue Welt statt Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-example-1/\">Example Alpha</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">02</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verlegt! Neuer Ort: Hole⁴⁴ statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-example-2/\">Example Bravo</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">17</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 17.03.27 und verlegt. Neuer Ort: Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-17-example-3/\">Example Charlie</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">03</div><div class=\"event_month\">Apr. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird vom Huxleys ins Hole verlegt. Alle Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-03-example-4/\">Example Delta</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">24</div><div class=\"event_month\">Okt. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data\"><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-example-5/\">Example Echo</a></div></li>\n</ul></div></div></p></div></div></div></article></main>"
+        }
+      ]
+    },
+    "expectedSourceHash": "f005b7d7363a9c3da306170b622a7c99c4463ccabb68ade4bcde20ca078b7869",
+    "accepted": true,
+    "recordCount": 4,
+    "diagnosticCodes": [
+      "unrecognized-status-notice"
+    ]
+  },
+  {
+    "id": "conflicting-destinations",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-conflicting-destinations",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": null
+      },
+      "referenceTime": "2026-12-23T13:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "46c6e1ac6c26af2a5cab10bbc8e391d00ae9f5bd467c9e1628f20376ef99b159",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\">\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">29</div><div class=\"event_month\">Jan. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Ortswechsel! Neuer Ort: Huxleys Neue Welt statt Hole⁴⁴. Tickets bleiben gültig. Neuer Ort: Hole⁴⁴.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-example-1/\">Example Alpha</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">02</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verlegt! Neuer Ort: Hole⁴⁴ statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-example-2/\">Example Bravo</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">17</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 17.03.27 und verlegt. Neuer Ort: Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-17-example-3/\">Example Charlie</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">03</div><div class=\"event_month\">Apr. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird vom Huxleys ins Hole verlegt. Alle Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-03-example-4/\">Example Delta</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">24</div><div class=\"event_month\">Okt. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data\"><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-example-5/\">Example Echo</a></div></li>\n</ul></div></div></p></div></div></div></article></main>"
+        }
+      ]
+    },
+    "expectedSourceHash": "0f2a1c91a4f967b3aebf0b8b1b877f6fb1588c6f3f4d254bae67538213faa04c",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unresolved-relocation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "contradicted-huxleys-move",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-contradicted-huxleys-move",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": null
+      },
+      "referenceTime": "2026-12-23T13:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "7798f1a278a697209c29c8adc997503662e52b7b90c730a30aafc86212d9ef76",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\">\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">29</div><div class=\"event_month\">Jan. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Ortswechsel! Neuer Ort: Huxleys Neue Welt statt Hole⁴⁴. Tickets bleiben gültig. Die Show wird in das Huxleys nicht hochverlegt.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-example-1/\">Example Alpha</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">02</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verlegt! Neuer Ort: Hole⁴⁴ statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-example-2/\">Example Bravo</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">17</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 17.03.27 und verlegt. Neuer Ort: Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-17-example-3/\">Example Charlie</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">03</div><div class=\"event_month\">Apr. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird vom Huxleys ins Hole verlegt. Alle Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-03-example-4/\">Example Delta</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">24</div><div class=\"event_month\">Okt. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data\"><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-example-5/\">Example Echo</a></div></li>\n</ul></div></div></p></div></div></div></article></main>"
+        }
+      ]
+    },
+    "expectedSourceHash": "d0dbaf5bc58e5e9eaa3f19d56d55da77d671b5289d48a8b26d18b8578c1b9dbf",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unresolved-relocation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "bare-hole-without-bound-origin",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-bare-hole-without-bound-origin",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": null
+      },
+      "referenceTime": "2026-12-23T13:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "4aba548f521ec91d4593aa7cf1809929747c2bb0901771eb6cc64117e6e66b73",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\">\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">29</div><div class=\"event_month\">Jan. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird ins Hole verlegt.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-example-1/\">Example Alpha</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">02</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verlegt! Neuer Ort: Hole⁴⁴ statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-example-2/\">Example Bravo</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">17</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 17.03.27 und verlegt. Neuer Ort: Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-17-example-3/\">Example Charlie</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">03</div><div class=\"event_month\">Apr. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird vom Huxleys ins Hole verlegt. Alle Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-03-example-4/\">Example Delta</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">24</div><div class=\"event_month\">Okt. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data\"><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-example-5/\">Example Echo</a></div></li>\n</ul></div></div></p></div></div></div></article></main>"
+        }
+      ]
+    },
+    "expectedSourceHash": "98d6a8bef7c5873112bcb80d306f6cd0f5590d327eaf19c6eb9ac0ccbbb10d80",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unresolved-relocation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "huxleys-marker-replaces-another-venue",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-huxleys-marker-replaces-another-venue",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": null
+      },
+      "referenceTime": "2026-12-23T13:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "a2ceda3a3e1a9d8cc0431f734d9ef057f2de9be36fc69e906777241255ab84bb",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\">\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">29</div><div class=\"event_month\">Jan. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Ortswechsel! Neuer Ort: Huxleys Neue Welt statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-example-1/\">Example Alpha</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">02</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verlegt! Neuer Ort: Hole⁴⁴ statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-example-2/\">Example Bravo</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">17</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 17.03.27 und verlegt. Neuer Ort: Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-17-example-3/\">Example Charlie</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">03</div><div class=\"event_month\">Apr. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird vom Huxleys ins Hole verlegt. Alle Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-03-example-4/\">Example Delta</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">24</div><div class=\"event_month\">Okt. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data\"><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-example-5/\">Example Echo</a></div></li>\n</ul></div></div></p></div></div></div></article></main>"
+        }
+      ]
+    },
+    "expectedSourceHash": "6b5b37ffad73e38b3381f7b7d825eeee46c2d57b140b62aa545c0f29b87cf07b",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unresolved-relocation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "huxleys-marker-in-warning",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-huxleys-marker-in-warning",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": null
+      },
+      "referenceTime": "2026-12-23T13:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "817b4e3c70762cc2d2364f221b9b877b6828472faa09823e218624782550bca1",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\">\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">29</div><div class=\"event_month\">Jan. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"warning\">Ortswechsel! Neuer Ort: Huxleys Neue Welt statt Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-example-1/\">Example Alpha</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">02</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verlegt! Neuer Ort: Hole⁴⁴ statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-example-2/\">Example Bravo</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">17</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 17.03.27 und verlegt. Neuer Ort: Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-17-example-3/\">Example Charlie</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">03</div><div class=\"event_month\">Apr. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird vom Huxleys ins Hole verlegt. Alle Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-03-example-4/\">Example Delta</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">24</div><div class=\"event_month\">Okt. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data\"><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-example-5/\">Example Echo</a></div></li>\n</ul></div></div></p></div></div></div></article></main>"
+        }
+      ]
+    },
+    "expectedSourceHash": "ad67dd5c9f612a48db69fca05062daa8987e8015fa7bb0d1e82ce5adfadced12",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-unresolved-relocation",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
+  },
+  {
+    "id": "offsite-notice-date-conflict",
+    "input": {
+      "sourceId": "source:hole44-programme",
+      "runId": "run:hole44-offsite-notice-date-conflict",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-23",
+        "to": null
+      },
+      "referenceTime": "2026-12-23T13:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://hole-berlin.de/events/",
+          "status": 200,
+          "representation": "html",
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "45f19a1c28c5c88cfa7c6dd27ff431cb95672c70e672bfe6fc9812958b842ccd",
+          "body": "<main><article id=\"post-10\"><div><div><div id=\"em-wrapper\"><p><div data-view=\"list\"><div><ul class=\"eventlisting\">\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">29</div><div class=\"event_month\">Jan. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 30.01.27 und verlegt. Ortswechsel! Neuer Ort: Huxleys Neue Welt statt Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-01-29-example-1/\">Example Alpha</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">02</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verlegt! Neuer Ort: Hole⁴⁴ statt Beispielhalle. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-02-example-2/\">Example Bravo</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">17</div><div class=\"event_month\">März 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Verschoben auf den 17.03.27 und verlegt. Neuer Ort: Hole⁴⁴. Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-03-17-example-3/\">Example Charlie</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">03</div><div class=\"event_month\">Apr. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data changes\"><span class=\"changes\">Das Konzert wird vom Huxleys ins Hole verlegt. Alle Tickets bleiben gültig.</span><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-04-03-example-4/\">Example Delta</a></div></li>\n<li class=\"event-item\">\n<div class=\"event_date\"><div class=\"event_day\">24</div><div class=\"event_month\">Okt. 2027</div><div class=\"event_start\">20:00</div></div>\n<div class=\"event-data\"><a class=\"artist\" href=\"https://hole-berlin.de/event/2027-10-24-example-5/\">Example Echo</a></div></li>\n</ul></div></div></p></div></div></div></article></main>"
+        }
+      ]
+    },
+    "expectedSourceHash": "7527da71f06747fea51153c92403f61a96131eaadca177b50bc60230d9aabf68",
+    "accepted": false,
+    "recordCount": 0,
+    "diagnosticCodes": [
+      "hole44-notice-date-conflict",
+      "termination-proof-required",
+      "unexplained-empty"
+    ]
   }
 ]
