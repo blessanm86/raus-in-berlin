@@ -165,6 +165,8 @@ successful sandbox exchange reporting an ordinary source/parser rejection still
 uses the normal provider coverage rules. An installed registry must still match
 the reviewed checkpoint exactly; this path never migrates it.
 
+For a contained isolation rejection, the trusted runner summary can include one `sourceTiming` record for the interrupted source. `elapsedMs` separates staging and container creation (`setup`), startup through the ready reply (`ready`), host graph work (`host`), native request wait including retries (`transport`), frame round trips (`guestRoundTrip`), the normal shutdown handshake and exit wait (`close`), and forced cleanup (`cleanup`). Round-trip time includes IPC and reply handling; it does not measure guest CPU. The host records `interruptedStage` and `transportAttempts` at failure, then counts any remaining graph unwind and removal in `cleanup`. The attempt count covers native dispatches, including redirects, even when no source result survives. The timings contain no URLs, bodies, or error text and stay out of checkpoint reports, the incident artifact, and public provenance.
+
 The credential-free **Qualify generated transition isolation on hosted Linux**
 step in **Node checks** runs `node --test scripts/collection/hosted-transition.test.mjs`
 after a pinned image pull. It uses only synthetic source data, sentinel values

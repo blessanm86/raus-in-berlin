@@ -812,6 +812,12 @@ async function runCheckpointedCollection({
         budget.receivedBytes - Object.values(checkpointReadBytes).reduce((sum, n) => sum + n, 0),
     };
     if (storageUsage) summary.r2 = storageUsage;
+    // Only enrich the runner summary after all public provenance has been built.
+    if (summary.isolationRejections && result?.isolationSourceTimings)
+      summary.isolationRejections = summary.isolationRejections.map((rejection) => {
+        const sourceTiming = result.isolationSourceTimings.get(rejection.providerId);
+        return sourceTiming ? { ...rejection, sourceTiming } : rejection;
+      });
     await writeFile(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', {
       mode: 0o600,
     });
