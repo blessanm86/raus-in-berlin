@@ -130,6 +130,20 @@
         }
       ],
       "replayFixture": "tests/fixtures/supamolly/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/supamolly/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "supamolly",
+          "version": "supamolly-programme-v14",
+          "bundleHash": "93493174ede730f7e118646f76a2baca8254d68edd55103fd1eb0a4d7abc38c4",
+          "promotionHash": "94d834969bd9d357951d4e119757c096b47943421f3e80423a0f6a39f5d4768f",
+          "replayEvidenceHash": "ff4da388cfb31606c1ab58a7ceeb82b823807457789254274114bc285be0b412",
+          "replacesPromotionHash": "60cced33ad9fe2ffcc789a26b4e899b6eac2439b4510c51701c473e9c9329f3e"
+        }
+      ]
     }
   ]
 }
