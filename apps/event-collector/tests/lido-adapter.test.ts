@@ -524,6 +524,123 @@ describe('Lido same-slot relocation using a selected detail', () => {
     expect(r.outcome.scopeComplete).toBe(false);
   });
 });
+describe('Lido paired date changes', async () => {
+  const { notice, ticketUrl } = JSON.parse(
+    await readFile(
+      new URL('./fixtures/lido-audit/paired-date-change.json', import.meta.url),
+      'utf8',
+    ),
+  ) as { notice: string; ticketUrl: string };
+  const old = fixture.cards.find((c) => c.url.endsWith('/2027-03-05-south-arcade'))!;
+  const next = fixture.cards.find((c) => c.url.endsWith('/2027-11-13-laura-cox'))!;
+  const oldCard = old.html.replace(/(__subtitle">)[\s\S]*?<\/div>/, '$1Live 2027</div>');
+  const nextCard = next.html.replace('>LAURA COX</a>', '>SOUTH ARCADE</a>');
+  const detail = (card: string, body: string, ticket: string) =>
+    `<html><body>${card.replace('<article ', '<header ').replace('</article>', '</header>')}${body ? `<div class="event-description__text">${body}</div>` : ''}<div class="event-purchase"><a class="purchase-option__button" href="${ticket}">Tickets</a></div></body></html>`;
+  const paired = (g: Map<string, string>) => {
+    for (const [url, body] of g)
+      g.set(url, body.replace(old.html, oldCard).replace(next.html, nextCard));
+    g.set(old.url, detail(oldCard, notice, ticketUrl));
+    g.set(next.url, detail(nextCard, '', ticketUrl));
+  };
+  it('retires only the proved old slot and retains the literal notice on the distinct replacement', async () => {
+    const r = await source({ mutate: paired });
+    expect(r.outcome.status, r.outcome.diagnostics.map((d) => d.code).join(', ')).toBe('success');
+    expect(r.requested).toContain(next.url);
+    expect(r.outcome.observations.some((o) => o.eventUrl === old.url)).toBe(false);
+    const changed = r.outcome.observations.find((o) => o.eventUrl === next.url)!;
+    expect(changed.identity.occurrenceKey).toBe(next.url);
+    expect(changed.identity.aliases).toEqual([]);
+    expect(changed.facts).toMatchObject({
+      lifecycle: 'rescheduled',
+      schedule: { show: { localDate: '2027-11-13' } },
+      locationIds: [LOCATION],
+      notices: [
+        {
+          kind: 'reschedule',
+          text: notice,
+          priorSchedule: { show: { localDate: '2027-03-05' } },
+          priorLocationIds: [],
+        },
+      ],
+    });
+    expect(changed.facts.notices[0]!.evidence.map((e) => e.url)).toEqual(
+      expect.arrayContaining([old.url, next.url]),
+    );
+  });
+  it.each([
+    'different ticket',
+    'moved replacement',
+    'Das Konzert entfällt.',
+    'Das Konzert findet nicht statt.',
+    'wrong prior date',
+    'ambiguous target',
+    'generic link',
+    'replacement date missing in detail',
+    'replacement cancellation in tail selector',
+  ])('keeps the graph incomplete with %s', async (fault) => {
+    const r = await source({
+      mutate(g) {
+        paired(g);
+        if (fault === 'different ticket')
+          g.set(next.url, detail(nextCard, '', ticketUrl + '-other'));
+        if (fault === 'moved replacement')
+          g.set(next.url, detail(nextCard, relocation.announcement, ticketUrl));
+        if (fault === 'Das Konzert entfällt.' || fault === 'Das Konzert findet nicht statt.')
+          g.set(next.url, detail(nextCard, fault, ticketUrl));
+        if (fault === 'wrong prior date')
+          g.set(old.url, detail(oldCard, notice.replace('05.03.', '06.03.'), ticketUrl));
+        if (fault === 'replacement date missing in detail')
+          g.set(
+            next.url,
+            detail(
+              nextCard.replace(/ data-realdate="[^"]*"/, '').replace('>2027</div>', '></div>'),
+              '',
+              ticketUrl,
+            ),
+          );
+        if (fault === 'replacement cancellation in tail selector') {
+          const tail = HOME + '?coming=2027-05-01';
+          g.set(
+            tail,
+            g
+              .get(tail)!
+              .replace(
+                nextCard,
+                nextCard.replace(
+                  '</article>',
+                  '<div class="event-ticket__content__status__label">Abgesagt</div></article>',
+                ),
+              ),
+          );
+        }
+        if (fault === 'ambiguous target')
+          for (const [url, page] of g)
+            g.set(
+              url,
+              page.replace(
+                nextCard,
+                nextCard + nextCard.replace('2027-11-13-laura-cox', '2027-11-13-second-show'),
+              ),
+            );
+        if (fault === 'generic link')
+          for (const url of [old.url, next.url])
+            g.set(
+              url,
+              g.get(url)!.replace(ticketUrl, 'https://landstreicher-konzerte.de/konzerte/'),
+            );
+      },
+    });
+    if (fault === 'replacement date missing in detail') expect(r.requested).toContain(next.url);
+    expect(r.outcome.scopeComplete).toBe(false);
+    expect(r.outcome.status).not.toBe('success');
+  });
+  it('requires the replacement detail response', async () => {
+    const r = await source({ mutate: paired, fail: next.url });
+    expect(r.requested).toContain(next.url);
+    expect(r.outcome.scopeComplete).toBe(false);
+  });
+});
 describe('Lido incomplete source boundaries', () => {
   it.each([
     ['desktop/mobile disagreement', '>20:00</div>', '>20:15</div>'],

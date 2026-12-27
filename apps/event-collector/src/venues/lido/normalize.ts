@@ -361,6 +361,8 @@ export interface Detail {
   card: Card;
   tickets: string[];
   eventim: string | null;
+  dateChange: { monthDay: string; text: string; evidence: EvidenceRef } | null;
+  bodyHasChange: boolean;
 }
 export function parseDetail(body: Uint8Array, evidence: EvidenceRef, listingMove = false): Detail {
   const doc = document(body),
@@ -369,6 +371,15 @@ export function parseDetail(body: Uint8Array, evidence: EvidenceRef, listingMove
       evidence,
     );
   if (card.url !== evidence.url) fail('detail-selected-identity-mismatch');
+  const descriptions = find(doc, (n) => cls(n, 'event-description__text')).map(clean);
+  const changeWords =
+    /\b(?:hochverlegt|verlegt|relocated|verschoben|abgesagt|cancell?ed|postponed|rescheduled)\b/i;
+  const bodyHasChange = descriptions.some(
+    (text) =>
+      changeWords.test(text) ||
+      /\b(?:new venue|venue change|umgezogen|verlegung|entfällt|findet nicht statt)\b/i.test(text),
+  );
+  let dateChange: Detail['dateChange'] = null;
   // A badge without a destination can only use a directional claim in this event's detail.
   if (card.unresolved || listingMove) {
     const hasDestination = card.location !== LOCATION;
@@ -379,17 +390,9 @@ export function parseDetail(body: Uint8Array, evidence: EvidenceRef, listingMove
     )
       fail('unsupported-relocation-notice');
     card.unresolved = !hasDestination;
-    const blocks = find(doc, (n) => cls(n, 'event-description__text')).map((n) =>
-      clean(n).split(/(?<=[.!?])\s+/),
-    );
+    const blocks = descriptions.map((text) => text.split(/(?<=[.!?])\s+/));
     const changes = blocks.flatMap((block) =>
-      block
-        .filter((line) =>
-          /\b(?:hochverlegt|verlegt|relocated|verschoben|abgesagt|cancell?ed|postponed|rescheduled)\b/i.test(
-            line,
-          ),
-        )
-        .map((line) => ({ line, block })),
+      block.filter((line) => changeWords.test(line)).map((line) => ({ line, block })),
     );
     if (
       (hasDestination && changes.length) ||
@@ -419,6 +422,19 @@ export function parseDetail(body: Uint8Array, evidence: EvidenceRef, listingMove
         ...card.evidence,
         { ...evidence, locator: 'event-description relocation sentence: ' + card.url },
       ];
+    } else if (card.unresolved && descriptions.length === 1) {
+      const text = descriptions[0]!;
+      const dates =
+        /^(?:Hinweis: )?Das Konzert wurde vom (\d{2})\.(\d{2})\. auf den (\d{2})\.(\d{2})\. verschoben! Alle bisher erworbenen Tickets behalten ihre Gültigkeit oder können dort zurückgegeben werden, wo sie gekauft wurden\.$/.exec(
+          text,
+        );
+      if (dates && card.date?.slice(5) === `${dates[2]}-${dates[1]}`) {
+        dateChange = {
+          monthDay: `${dates[4]}-${dates[3]}`,
+          text,
+          evidence: { ...evidence, locator: 'event-description date-change notice: ' + card.url },
+        };
+      }
     }
   }
   const purchases = find(doc, (n) => cls(n, 'event-purchase'));
@@ -432,13 +448,20 @@ export function parseDetail(body: Uint8Array, evidence: EvidenceRef, listingMove
   ];
   const ids = [...new Set(tickets.map(eventimPerformance).filter((v): v is string => v !== null))];
   if (ids.length > 1) fail('ambiguous-ticket-performance');
-  return { card, tickets, eventim: ids[0] ?? null };
+  return { card, tickets, eventim: ids[0] ?? null, dateChange, bodyHasChange };
 }
+export type Reschedule = { before: Card; text: string; evidence: EvidenceRef[] };
 export function normalize(
   card: Card,
   timestamp: string,
   proofs: EvidenceRef[],
-  options: { key?: string; aliases?: string[]; tickets?: string[]; detail?: boolean } = {},
+  options: {
+    key?: string;
+    aliases?: string[];
+    tickets?: string[];
+    detail?: boolean;
+    reschedule?: Reschedule;
+  } = {},
 ): SourceOccurrence {
   if (card.unresolved) fail('relocation-destination-unresolved');
   const date = card.date;
@@ -509,6 +532,25 @@ export function normalize(
           ]
         : [],
   };
+  if (options.reschedule) {
+    const { before, text, evidence } = options.reschedule;
+    facts.lifecycle = 'rescheduled';
+    facts.notices.push({
+      kind: 'reschedule',
+      text,
+      priorSchedule: {
+        show: berlinTime(before.date!, before.show, before.showRaw ?? before.rawDate),
+        doors: before.doors
+          ? berlinTime(before.date!, before.doors, before.doorsRaw ?? before.rawDate)
+          : null,
+        end: null,
+        rawDateText: before.rawDate,
+      },
+      priorLocationIds: [],
+      replacementOccurrenceId: null,
+      evidence,
+    });
+  }
   const ticketUrls = [...(options.tickets ?? [])].sort(),
     evidence = [
       ...new Map([...card.evidence, ...proofs].map((e) => [JSON.stringify(e), e])).values(),
