@@ -167,6 +167,8 @@ export function scheduleFields(paragraphs: Node[], date: string): ScheduleFields
     let labelled = false;
     for (const line of parts) {
       const fieldLine = line.replace(/^(?:\d{1,2}\.\d{1,2}\.\d{2,4})\s*\|\s*/, '');
+      // A standalone minimum age belongs to the description, not the doors clock.
+      if (/^Einlass ab \d{1,2} Jahren[.!]?$/i.test(fieldLine)) continue;
       if (!/^(?:Einlass|Doors|Beginn|Start|Quiz starts)\b/i.test(fieldLine)) continue;
       const regex =
         /(?:^|\s*(?:\/\/|\/|\|)\s*|(?<=\bUhr)\s+|(?<=\d)\s+)(Einlass|Doors|Beginn|Start|Quiz starts)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*(Uhr|[ap]m)?(?=\s|$|\/|\|)/gi;
