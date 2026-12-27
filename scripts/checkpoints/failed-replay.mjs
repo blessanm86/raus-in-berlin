@@ -4,6 +4,7 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { maxReplayRequestSlots } from '../../apps/event-collector/dist/collector/collect.js';
 import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/report.js';
+import { MAX_FAILURE_REPORT_BYTES } from '../../apps/event-collector/dist/maintenance/replay-report.js';
 import { reportPath } from '../collection/object-paths.mjs';
 import {
   objectLatestKey,
@@ -24,7 +25,6 @@ const maxGraphs = 8;
 const maxGraphBytes = MiB;
 const maxRetainedBytes = 4 * MiB;
 const maxBindingBytes = 64 * 1024;
-const maxReportBytes = 4 * MiB;
 const maxReadBytes = 32 * MiB;
 const maxPackBytes = 8 * MiB;
 const hash = (v) => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
@@ -193,7 +193,7 @@ export async function sealFailedReplayInputs(result, captureDirectory) {
   )
     return null;
   try {
-    const report = await readBounded(result.reportPath, maxReportBytes);
+    const report = await readBounded(result.reportPath, MAX_FAILURE_REPORT_BYTES);
     const binding = {
       schemaVersion: 1,
       runId: result.runId,
@@ -347,7 +347,7 @@ export async function readFailedReplayInputs({
   if (!files.has(path)) return null;
   requireFact(
     metadataDescriptor(files.get(path), maxBindingBytes) &&
-      metadataDescriptor(files.get(report), maxReportBytes),
+      metadataDescriptor(files.get(report), MAX_FAILURE_REPORT_BYTES),
     'Replay metadata exceeds read bounds',
   );
   const temp = await mkdtemp(join(scratch, 'failed-replay-read-'));
@@ -505,7 +505,7 @@ export async function saveOfflineReplayCheckpoint({
         );
         const sources = reportSources(
           binding,
-          await readBounded(join(root, reportPath(r.runId)), maxReportBytes),
+          await readBounded(join(root, reportPath(r.runId)), MAX_FAILURE_REPORT_BYTES),
         );
         for (const [i, graph] of binding.graphs.entries())
           for (const request of graph.requests) {

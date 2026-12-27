@@ -389,8 +389,15 @@ test('cold replay retains a quarantined partial source only with complete direct
 
   const root = join(scratch, 'direct');
   const store = memory();
-  const { result, sealed, bodies } = await collectFixture({ root, sourceStatus: 'partial' });
-  const report = await readFile(result.reportPath);
+  const { result, paths, bodies } = await collectFixture({ root, sourceStatus: 'partial' });
+  // Keep the same valid report while crossing the former 4 MiB decoded limit.
+  const report = Buffer.concat([
+    await readFile(result.reportPath),
+    Buffer.alloc(4 * 1024 ** 2, 32),
+  ]);
+  await writeFile(result.reportPath, report);
+  const sealed = await sealFailedReplayInputs(result, paths.captureDirectory);
+  assert(sealed, 'the valid detailed report fits the maintenance replay limit');
   assert.equal(result.collection.results[0].disposition, 'quarantined');
   assert.equal(result.collection.results[0].sources[0].status, 'partial');
   await retention(store, root, null, at(0));
