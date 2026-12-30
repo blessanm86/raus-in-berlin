@@ -154,12 +154,15 @@ export async function stageSnapshotPublication(store, directory) {
   await mkdir(directory, { mode: 0o700 });
   await writeFile(join(directory, snapshotFile), current.bytes);
   await writeFile(join(directory, provenanceFile), current.provenanceBytes);
-  return current.bytes.length + current.provenanceBytes.length;
+  return {
+    bytes: current.bytes.length + current.provenanceBytes.length,
+    publicationFingerprint: digest(current.key),
+  };
 }
 
 export async function stageR2Release(store, directory) {
-  const bytes = await stageSnapshotPublication(store, directory);
-  return { bytes, weeklyStatus: await stageWeeklyStatus(store, directory) };
+  const staged = await stageSnapshotPublication(store, directory);
+  return { ...staged, weeklyStatus: await stageWeeklyStatus(store, directory) };
 }
 
 export async function committedPublication() {
@@ -176,7 +179,13 @@ if (import.meta.main) {
     const [operation, dir] = process.argv.slice(2);
     if (operation === 'stage' && dir) {
       store = privateStorage({ readOnly: true });
-      const { bytes, weeklyStatus } = await stageR2Release(store, dir);
+      const { bytes, weeklyStatus, publicationFingerprint } = await stageR2Release(store, dir);
+      if (process.env.GITHUB_OUTPUT)
+        await writeFile(
+          process.env.GITHUB_OUTPUT,
+          `publication-fingerprint=${publicationFingerprint}\n`,
+          { flag: 'a' },
+        );
       console.log(
         `Staged publication bytes: ${bytes}; weekly status: ${weeklyStatus ? 'available' : 'unavailable'}`,
       );
