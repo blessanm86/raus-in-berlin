@@ -192,10 +192,9 @@ export async function runCollection({
     (loadServices === defaultServices ||
       createStore === privateStorage ||
       mode !== 'collect-and-publish' ||
-      venueId ||
-      process.env.STORAGE_RETENTION_ACTIVE === 'true')
+      venueId)
   )
-    throw Error('Offline replay requires injected services and store, full collection and no GC');
+    throw Error('Offline replay requires injected services and store and full collection');
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const temp = process.env.RUNNER_TEMP;
   if (!temp) throw Error('Expected isolated Actions runner');
@@ -669,6 +668,8 @@ async function runCheckpointedCollection({
       validateMaster,
       removePaths: retained.removePaths,
       budget,
+      reclaimHeadroom,
+      indexRecovery: Boolean(reclaimHeadroom),
     };
     const saved = offlineReplay
       ? await offlineReplay.saveOfflineReplayCheckpoint({
@@ -679,8 +680,6 @@ async function runCheckpointedCollection({
         })
       : await saveObjectCheckpoint({
           ...save,
-          reclaimHeadroom,
-          indexRecovery: Boolean(reclaimHeadroom),
           provesNoChange: maySkip
             ? (local) =>
                 provesRecollectNoChange({

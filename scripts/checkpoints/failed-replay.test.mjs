@@ -44,6 +44,7 @@ import {
   objectLatestKey,
   objectPointerReadLimit,
   objectPolicy,
+  objectPrefix,
   readLatestObjects,
   restoreObjectPaths,
   saveObjectCheckpoint,
@@ -96,6 +97,8 @@ function memory() {
     blobs,
     gets,
     puts,
+    pointerWrites: [],
+    deletes: [],
     reserved: 0,
     failGet: null,
     failPut: null,
@@ -116,12 +119,32 @@ function memory() {
       puts.push(key);
       assert.equal(blobs.get(key)?.etag ?? null, etag);
       if (key === this.failPut) throw Error('PUT failed');
-      blobs.set(key, { bytes: Buffer.from(bytes), etag: String(++version) });
+      if (key === objectLatestKey) this.pointerWrites.push(JSON.parse(bytes));
+      blobs.set(key, {
+        bytes: Buffer.from(bytes),
+        etag: `${++version}:${sha256(bytes)}`,
+        uploadedAt: new Date().toISOString(),
+      });
     },
     async usedBytes() {
       return (
         this.reserved + [...blobs.values()].reduce((total, value) => total + value.bytes.length, 0)
       );
+    },
+    async inventory() {
+      return [...blobs].map(([key, item]) => ({
+        key,
+        size: item.bytes.length,
+        uploadedAt: item.uploadedAt,
+      }));
+    },
+    async deleteReviewedObject(key) {
+      assert(
+        JSON.parse(blobs.get(objectLatestKey).bytes).maintenance,
+        'delete must hold the real writer fence',
+      );
+      assert(blobs.delete(key));
+      this.deletes.push(key);
     },
   };
 }
@@ -873,8 +896,38 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
     lifecycle: emptyLifecycleState(),
   });
   await writeFile(join(seed, 'data/master.json'), JSON.stringify(seedMaster));
+  // Match the documented ~2.5 MB recovery-manifest scale with real hashed rows.
+  // Only manifests and the few rooted object packs need to reside in the store.
+  await mkdir(join(seed, captureRoot, 'sha256'), { recursive: true });
+  for (let i = 0; i < 6_000; i++) {
+    const bytes = Buffer.from(`historical-capture-${i}`);
+    await writeFile(join(seed, bodyPath(bytes)), bytes);
+  }
   const seedStore = memory();
-  const seeded = await saveObjectCheckpoint(context(seedStore, seed, null, now));
+  for (let i = 5; i > 0; i--) {
+    const written = await saveObjectCheckpoint(
+      context(
+        seedStore,
+        seed,
+        await latest(seedStore),
+        new Date(Date.parse(now) - i * day).toISOString(),
+        [],
+        { compressManifest: false },
+      ),
+    );
+    assert(written.pointer.manifest.size > 2_400_000 && written.pointer.manifest.size < 3_000_000);
+    if (i === 5) await rm(join(seed, captureRoot), { recursive: true });
+  }
+  const seeded = await latest(seedStore);
+  const oldest = seeded.manifest.retained.at(-1).manifest.key;
+  const protectedPack = seeded.manifest.files.find(({ path }) => path.startsWith(captureRoot))
+    .object.key;
+  const orphan = Buffer.alloc(4096, 42);
+  const orphanKey = `${objectPrefix}objects/${sha256(orphan)}.gz`;
+  for (const [key, value] of seedStore.blobs)
+    seedStore.blobs.set(key, { ...value, uploadedAt: seeded.manifest.createdAt });
+  await seedStore.put(orphanKey, orphan, null);
+  seedStore.blobs.get(orphanKey).uploadedAt = seeded.manifest.createdAt;
   const empty = Buffer.from(JSON.stringify(exportPublicSnapshot(seedMaster, { now })));
   const provenance = Buffer.from(
     JSON.stringify({ sha256: sha256(empty), eventCount: 0, notices: 0 }),
@@ -887,7 +940,7 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
   const originalCheckpoint = seedStore.blobs.get(objectLatestKey).bytes;
 
   const env = process.env;
-  process.env = { PATH: env.PATH, HOME: env.HOME };
+  process.env = { PATH: env.PATH, HOME: env.HOME, STORAGE_RETENTION_ACTIVE: 'true' };
   t.after(() => {
     process.env = env;
   });
@@ -921,9 +974,9 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
   });
   t.mock.method(console, 'log', () => {});
 
-  async function run(mode, reserved = 0) {
+  async function run(mode, reserved = 0, prior = seedStore) {
     const store = memory();
-    for (const [key, value] of seedStore.blobs) store.blobs.set(key, value);
+    for (const [key, value] of prior.blobs) store.blobs.set(key, value);
     store.reserved = reserved;
     if (mode === 'stale') {
       store.changeAfterGet = seeded.manifest.files.find(
@@ -938,9 +991,17 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
         throw Error('Ambiguous checkpoint pointer response');
       };
     }
+    if (mode === 'gc-stale') {
+      const list = store.inventory.bind(store);
+      store.inventory = async () => {
+        const pointer = store.blobs.get(objectLatestKey);
+        store.blobs.set(objectLatestKey, { ...pointer, etag: `${pointer.etag}:competing-fence` });
+        return list();
+      };
+    }
     process.env.RUNNER_TEMP = await mkdtemp(join(scratch, `${mode}-`));
     const root = join(process.env.RUNNER_TEMP, 'collector-state');
-    id = 0;
+    id = prior === seedStore ? 0 : 100;
     requests.length = 0;
     const before = performance.now();
     const execute = runCollection({
@@ -959,20 +1020,24 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
     if (mode === 'authority')
       await assert.rejects(execute, /Ambiguous checkpoint pointer response/);
     else if (mode === 'stale') await assert.rejects(execute, /Stale object checkpoint writer/);
+    else if (mode === 'gc-stale')
+      await assert.rejects(execute, /Authority changed during garbage collection plan/);
+    else if (mode === 'exhausted')
+      await assert.rejects(execute, /Private storage headroom exhausted; no objects deleted/);
     else await execute;
     const ms = performance.now() - before;
     assert.deepEqual(requests.toSorted(), pages.map((p) => p.url).toSorted());
-    assert.equal(
-      store.puts.filter((key) => key === objectLatestKey).length,
-      mode === 'stale' ? 0 : 1,
-    );
-    if (mode === 'stale') {
+    const refused = ['stale', 'gc-stale', 'exhausted'].includes(mode);
+    if (refused) {
       assert.deepEqual(store.blobs.get(objectLatestKey).bytes, originalCheckpoint);
       assert.deepEqual(store.puts, []);
+      assert.deepEqual(store.deletes, []);
     } else if (mode === 'authority') {
       assert.notDeepEqual(store.blobs.get(objectLatestKey).bytes, originalCheckpoint);
+      assert.equal(store.pointerWrites.length, 1);
+      assert.deepEqual(store.deletes, []);
     }
-    if (mode === 'authority' || mode === 'stale') {
+    if (refused || mode === 'authority') {
       assert(!store.puts.some((key) => key.startsWith('public-programme/')));
       assert.deepEqual(await readPublicationPointer(store), originalPublication);
       return;
@@ -984,7 +1049,16 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
     assert.equal(summary.collection.accepted, 1);
     assert.equal(summary.collection.rejected, 1);
     assert.equal(summary.paidModelCalls, 0);
+    assert(summary.transfer.reservedBytes <= objectPolicy.collectionReadBytes);
     const checkpoint = await latest(store);
+    assert(checkpoint.manifest.retained.every(({ objects }) => objects?.captures && objects.other));
+    assert(!checkpoint.pointer.maintenance);
+    assert(store.blobs.has(protectedPack));
+    assert(
+      store.puts.filter((key) => key.startsWith(`${objectPrefix}objects/`)).length <=
+        objectPolicy.maxNewObjects,
+    );
+    assert((await store.usedBytes()) <= limits.store);
     const publication = await readSnapshotPublication(store, await readPublicationPointer(store));
     assert.deepEqual(
       publication.snapshot.events.map((event) => event.title),
@@ -1003,23 +1077,40 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
 
   const stock = await run('stock');
   const enhanced = await run('replay');
-  const compareOrdinary = (candidate, permitReplayFiles = false) => {
-    const baseline = new Map(files(stock.checkpoint));
+  const compareOrdinary = (candidate, permitReplayFiles = false, control = stock) => {
+    const baseline = new Map(files(control.checkpoint));
     assert.deepEqual(
       files(candidate.checkpoint).filter(([p]) => !permitReplayFiles || baseline.has(p)),
       [...baseline],
     );
-    assert.deepEqual(candidate.report, stock.report);
-    assert.deepEqual(candidate.publication.bytes, stock.publication.bytes);
+    assert.deepEqual(candidate.report, control.report);
+    assert.deepEqual(candidate.publication.bytes, control.publication.bytes);
     const publicFacts = ({ provenanceBytes }) => {
       // Provenance still truthfully pins the actual physical checkpoint and transfer counts.
-      const { checkpoint, checkpointId, checkpointAddedBytes, checkpointWrittenBytes, ...facts } =
-        JSON.parse(provenanceBytes);
+      const {
+        checkpoint,
+        checkpointId,
+        checkpointAddedBytes,
+        checkpointWrittenBytes,
+        garbageCollection,
+        ...facts
+      } = JSON.parse(provenanceBytes);
       return facts;
     };
-    assert.deepEqual(publicFacts(candidate.publication), publicFacts(stock.publication));
+    assert.deepEqual(publicFacts(candidate.publication), publicFacts(control.publication));
   };
   compareOrdinary(enhanced, true);
+  for (const trial of [stock, enhanced]) {
+    assert.deepEqual(trial.summary.garbageCollection, {
+      deletedObjects: 2,
+      deletedBytes: seedStore.blobs.get(oldest).bytes.length + orphan.length,
+    });
+    assert.deepEqual(trial.store.deletes.toSorted(), [oldest, orphanKey].toSorted());
+    assert.deepEqual(
+      trial.store.pointerWrites.map((p) => !!p.maintenance),
+      [false, true, false],
+    );
+  }
   assert(!stock.checkpoint.manifest.files.some((f) => f.path === html));
   assert.equal(
     await recover(
@@ -1095,10 +1186,63 @@ test('hosted orchestration preserves ordinary publication and cold-replays a pru
   );
   compareOrdinary(pressure);
   assert.equal(pressure.summary.checkpointWrittenBytes, stock.summary.checkpointWrittenBytes);
+  assert.deepEqual(pressure.store.deletes.toSorted(), stock.store.deletes.toSorted());
+  const needsReclaim = pressure.store.reserved + 1024;
+  const reclaimed = await run('reclaim', needsReclaim);
+  compareOrdinary(reclaimed);
+  assert.deepEqual(
+    reclaimed.store.pointerWrites.map((p) => !!p.maintenance),
+    [true, false, false, true, false],
+  );
+  assert.deepEqual(
+    reclaimed.store.pointerWrites.slice(0, 2).map((p) => p.manifest.sha256),
+    Array(2).fill(seeded.pointer.manifest.sha256),
+  );
+  assert.deepEqual(reclaimed.store.deletes, [orphanKey, oldest]);
+  await run('gc-stale', needsReclaim);
+  // Before the save the oldest root is still retained, so only the 4 KiB orphan
+  // qualifies. A shortfall of one more byte cannot take a fence or delete it.
+  await run('exhausted', pressure.store.reserved + orphan.length + 1);
   compareOrdinary(await run('missing'));
   await run('stale');
   await run('authority');
+  const rollback = await run('stock', 0, enhanced.store);
+  const control = await run('stock', 0, stock.store);
+  compareOrdinary(rollback, false, control);
+  assert(rollback.store.blobs.has(pack), 'indexed recovery root protects the prior replay pack');
+  assert.equal(
+    await recover(
+      rollback.store,
+      scratch,
+      rollback.checkpoint,
+      enhanced.summary.runId,
+      Date.parse(now) - start,
+    ),
+    null,
+  );
+  const ordinaryPaths = new Set(stock.checkpoint.manifest.files.map(({ path }) => path));
+  const optionalPlainBytes = enhanced.checkpoint.manifest.files
+    .filter(({ path }) => !ordinaryPaths.has(path))
+    .reduce((size, f) => size + f.size, 0);
   t.diagnostic(
-    `Hosted offline fixture: ${stock.ms.toFixed(1)} ms stock, ${enhanced.ms.toFixed(1)} ms replay; +${enhanced.summary.checkpointWrittenBytes - stock.summary.checkpointWrittenBytes} checkpoint B / +${enhanced.store.puts.length - stock.store.puts.length} PUTs; cold ${coldBudget.attempts} GETs / ${coldBudget.receivedBytes} B`,
+    JSON.stringify({
+      scenario: 'hosted-offline-gc',
+      seedManifestBytes: [seeded.pointer, ...seeded.manifest.retained].map((r) => r.manifest.size),
+      stockMs: stock.ms,
+      replayMs: enhanced.ms,
+      checkpoints: [stock, enhanced, reclaimed].map(({ summary, store }) => ({
+        readBytes: summary.transfer.receivedBytes,
+        readAttempts: summary.transfer.attempts,
+        writtenBytes: summary.checkpointWrittenBytes,
+        immutableObjectPuts: store.puts.filter((key) => key.startsWith(`${objectPrefix}objects/`))
+          .length,
+        puts: store.puts.length,
+        pointerWrites: store.pointerWrites.length,
+        gc: summary.garbageCollection,
+      })),
+      optionalPlainBytes,
+      coldReads: coldBudget.attempts,
+      coldReadBytes: coldBudget.receivedBytes,
+    }),
   );
 });
