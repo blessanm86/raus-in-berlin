@@ -1,0 +1,377 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, realpath, rename, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, relative, resolve } from 'node:path';
+import { replayCases } from '../../apps/event-collector/acceptance/venue-acceptance.ts';
+import { verifyVenueRepair } from '../../apps/event-collector/acceptance/venue-repair-verification.ts';
+import { matchesVenueCompiler } from '../../apps/event-collector/dist/maintenance/isolation.js';
+import {
+  ReplayGraphManifestSchema,
+  ReplayInputSchema,
+  VenueBundleResponseSchema,
+  VenueReplaySuiteSchema,
+} from '../../apps/event-collector/dist/maintenance/venue-contract.js';
+import {
+  canonical,
+  digest,
+  gitBlobSha,
+} from '../../apps/event-collector/dist/maintenance/venue-data.js';
+import {
+  GeneratedCatalogSchema,
+  installationFiles,
+} from '../../apps/event-collector/dist/maintenance/venue-install.js';
+import {
+  freezeVenueReplaySuite,
+  replayVenueBundle,
+  VenueReplayReportSchema,
+} from '../../apps/event-collector/dist/maintenance/venue-replay.js';
+import {
+  createGeneratedAdapter,
+  generatedVenueRegistry,
+} from '../../apps/event-collector/dist/maintenance/venue-runtime.js';
+import { assessVenueTree } from '../model-policy/admission.mjs';
+import { localTree } from '../model-policy/check.mjs';
+import { git } from '../model-policy/verify-repair-merge.mjs';
+import {
+  generated,
+  policyLimit,
+  validatePolicy,
+  venueCatalogPath,
+  venuePolicyPath,
+} from '../model-policy/layout.mjs';
+
+// Wall times and probe timings are execution metadata, not evidence of a different result.
+function passedReplay(report, parserHash) {
+  const { compilation, isolation, ...evidence } = report;
+  assert(
+    report.outcome === 'passed' &&
+      report.parserHash === parserHash &&
+      compilation?.status === 'passed' &&
+      compilation.candidateHash === parserHash &&
+      compilation.exitCode === 0 &&
+      compilation.signal === null &&
+      compilation.error === null &&
+      isolation?.verified &&
+      isolation.probes?.length &&
+      isolation.probes.every((p) => p.cleanupConfirmed) &&
+      matchesVenueCompiler(isolation.image, isolation.architecture, compilation.compilerFilesHash),
+    'Passed pinned replay receipt required',
+  );
+  return { ...evidence, compiler: compilation.compilerFilesHash, image: isolation.image };
+}
+
+/** Host-only: `cold` is the verifier output of a fresh readIncidentHandoff. The private CAS
+ * and proof stay local. `publicFixture` is independently approved publishable bytes, never
+ * a projection of the private suite. This prepares files for review; it does not install. */
+export async function stageAgentSuccessor({
+  store,
+  cold,
+  proof,
+  compilerDirectory,
+  approvedParserHash,
+  candidateParser,
+  repository,
+  baseCommit,
+  predecessorPromotionHash,
+  version,
+  publicFixture,
+  outputDirectory,
+}) {
+  const collector = 'apps/event-collector/';
+  const output = resolve(outputDirectory);
+  const parent = await realpath(dirname(output));
+  const root = await realpath(git(repository, 'rev-parse', '--show-toplevel'));
+  const fromRoot = relative(root, join(parent, basename(output)));
+  assert(fromRoot.startsWith('../'), 'Stage outside the trusted base checkout');
+  assert.equal(digest(candidateParser), approvedParserHash, 'Candidate bytes differ from approval');
+  const baseline = await store.load(proof.baselineBundleHash, VenueBundleResponseSchema);
+  const { slug, providerId } = baseline;
+  const fixtureBytes = Buffer.from(publicFixture.bytes);
+  assert.equal(
+    digest(fixtureBytes),
+    publicFixture.sha256,
+    'Public fixture bytes differ from approval',
+  );
+  const fixturePath = publicFixture.path;
+  assert(
+    new RegExp(`^tests/fixtures/${slug}/[\\w.-]+\\.json$`).test(fixturePath) &&
+      baseline.registry.providers[0].fixturePaths.includes(fixturePath),
+    'Use an existing venue-local public fixture path',
+  );
+  const publicText = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(
+    fixtureBytes,
+  );
+  const publicCases = JSON.parse(publicText);
+  assert(Object.hasOwn(cold.input, 'previous'), 'Cold graph must explicitly record its prior');
+  const input = ReplayGraphManifestSchema.parse(cold.input);
+  assert.equal(input.responses.length, 1, 'Expected one cold incident response');
+  const { previous } = input;
+  if (previous !== null) {
+    assert(
+      previous.status === 'success' &&
+        previous.adapterVersion === generatedVenueRegistry(baseline).sources[0].adapterVersion &&
+        previous.runId !== input.runId &&
+        Date.parse(previous.finishedAt) <= Date.parse(input.referenceTime) &&
+        canonical(previous.requestedScope) === canonical(input.scope),
+      'Cold prior must be an earlier exact-scope accepted outcome',
+    );
+  }
+  assert.equal(
+    await store.put(cold.body),
+    input.responses[0].captureHash,
+    'Cold response bytes differ',
+  );
+  const suite = await store.load(proof.suiteHash, VenueReplaySuiteSchema);
+  const incident = suite.cases.find(({ id }) => id === proof.incidentId);
+  assert(
+    suite.bundleHash === proof.baselineBundleHash &&
+      incident &&
+      incident.inputHash === digest(canonical(input)),
+    'Cold graph or prior differs from the frozen verifier incident',
+  );
+  assert(Array.isArray(publicCases) && publicCases.length, 'Public replay needs approved cases');
+  for (const row of publicCases) {
+    const publicInput = ReplayInputSchema.parse(row.input);
+    assert(
+      publicInput.previous === null &&
+        publicInput.runId !== input.runId &&
+        publicInput.runId !== previous?.runId &&
+        publicInput.responses.every(
+          ({ captureHash }) => captureHash !== input.responses[0].captureHash,
+        ),
+      'Public fixture must be separate from the cold incident and prior',
+    );
+  }
+
+  const before = localTree(baseCommit, repository);
+  const tree = new Map(before.tree.map((entry) => [entry.path, entry]));
+  const blob = (sha, maxBuffer) =>
+    execFileSync('git', ['--no-replace-objects', 'cat-file', 'blob', sha], {
+      cwd: repository,
+      maxBuffer,
+      timeout: 10_000,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+  const read = (path, max = 256 * 1024) => {
+    assert.equal(tree.get(path)?.mode, '100644', `Expected tracked regular file: ${path}`);
+    return blob(tree.get(path).sha, max).toString('utf8');
+  };
+  const catalogPath = venueCatalogPath(slug),
+    policyPath = venuePolicyPath(slug);
+  const catalog = JSON.parse(read(catalogPath));
+  const rows = GeneratedCatalogSchema.parse(catalog.rows);
+  const prior = rows.find((row) => row.active && row.providerId === providerId);
+  assert(
+    prior?.slug === slug &&
+      prior.version === baseline.version &&
+      prior.promotionHash === predecessorPromotionHash,
+    'Active trusted predecessor differs from receipt',
+  );
+  assert(!rows.some((row) => row.version === version), 'Successor version already exists');
+  const prefix = `${generated}${slug}/${prior.version}/`;
+  assert.equal(
+    digest(canonical(JSON.parse(read(prefix + 'bundle.json')))),
+    proof.baselineBundleHash,
+  );
+  assert.equal(read(prefix + 'parser.mjs'), baseline.parser.code);
+  const predecessor = JSON.parse(read(prefix + 'installation.json'));
+  assert.equal(predecessor.promotionHash, prior.promotionHash);
+  assert.equal(predecessor.bundleHash, proof.baselineBundleHash);
+  assert.equal(tree.get(collector + fixturePath)?.mode, '100644');
+  assert.notEqual(
+    gitBlobSha(publicText),
+    tree.get(collector + fixturePath).sha,
+    'Public fixture must change in the successor diff',
+  );
+  const replayPath = `tests/${slug}-generated-replay.test.ts`;
+  const replayTest = read(collector + replayPath);
+  assert(
+    replayTest.includes(`new URL('./${fixturePath.slice('tests/'.length)}', import.meta.url)`) &&
+      replayTest.includes('await replayCases('),
+    'Existing installed replay must load the approved fixture through replayCases',
+  );
+
+  const { registryVersion: _engineOnly, ...base } = baseline;
+  const successor = VenueBundleResponseSchema.parse({
+    ...base,
+    version,
+    parser: { ...base.parser, code: candidateParser },
+    registry: {
+      ...base.registry,
+      providers: base.registry.providers.map((p) => ({ ...p, coverageContractVersion: version })),
+      sources: base.registry.sources.map((s) => ({ ...s, adapterVersion: version })),
+    },
+  });
+  const original = await store.load(proof.replayHash, VenueReplayReportSchema);
+  assert.equal(
+    original.suiteHash,
+    proof.candidateSuiteHash,
+    'Replay receipt names a different suite',
+  );
+  assert.equal(
+    original.bundleHash,
+    proof.candidateBundleHash,
+    'Replay receipt names a different bundle',
+  );
+  const evidence = passedReplay(original, approvedParserHash);
+  const fresh = await verifyVenueRepair(store, {
+    suiteHash: proof.suiteHash,
+    incidentId: proof.incidentId,
+    expectedFailure: cold.expectedFailure,
+    candidateParser,
+    compilerDirectory,
+  });
+  const withoutReplayHash = ({ replayHash: _, ...pins }) => pins;
+  assert.equal(
+    canonical(withoutReplayHash(proof)),
+    canonical(withoutReplayHash(fresh)),
+    'Fresh verifier proof differs from receipt',
+  );
+  const verified = await store.load(fresh.replayHash, VenueReplayReportSchema);
+  assert.deepEqual(
+    passedReplay(verified, approvedParserHash),
+    evidence,
+    'Fresh replay differs from receipt',
+  );
+
+  // Start from the isolated suite, where the verifier already translated the cold prior.
+  // Rebind that version label, without serializing any private bytes to the staging output.
+  const candidateSuite = await store.load(fresh.candidateSuiteHash, VenueReplaySuiteSchema);
+  const cases = [];
+  for (const item of candidateSuite.cases) {
+    const raw = JSON.parse((await store.blob(item.inputHash)).toString('utf8'));
+    const inputHash =
+      raw.previous?.adapterVersion === baseline.registry.sources[0].adapterVersion
+        ? await store.put(
+            canonical({ ...raw, previous: { ...raw.previous, adapterVersion: version } }),
+          )
+        : item.inputHash;
+    const { expectation } = item;
+    cases.push({
+      ...item,
+      inputHash,
+      expectation: {
+        ...expectation,
+        value: {
+          ...expectation.value,
+          source: { ...expectation.value.source, adapterVersion: version },
+        },
+      },
+    });
+  }
+  const bundleHash = await store.save(VenueBundleResponseSchema, successor);
+  const suiteHash = await freezeVenueReplaySuite(store, { ...candidateSuite, bundleHash, cases });
+  const replayHash = await replayVenueBundle(store, {
+    bundleHash,
+    suiteHash,
+    compilerDirectory,
+    hosted: true,
+  });
+  const rebound = passedReplay(
+    await store.load(replayHash, VenueReplayReportSchema),
+    approvedParserHash,
+  );
+  const publicCount = await replayCases(
+    { adapter: createGeneratedAdapter(successor), registry: generatedVenueRegistry(successor) },
+    publicCases,
+  );
+
+  const replayEvidenceHash = await store.put(
+    canonical({
+      baseCommit,
+      proof,
+      fresh,
+      bundleHash,
+      suiteHash,
+      replayHash,
+      fixturePath,
+      fixtureHash: publicFixture.sha256,
+      publicCount,
+    }),
+  );
+  const promotionHash = await store.put(
+    canonical({
+      kind: 'agent-successor-staging',
+      bundleHash,
+      replayEvidenceHash,
+      replacesPromotionHash: prior.promotionHash,
+    }),
+  );
+  const files = installationFiles(successor, promotionHash);
+  const installation = JSON.parse(files[`${generated}${slug}/${version}/installation.json`]);
+  for (const key of ['engineHash', 'runtimeContractHash', 'helperClosureHash'])
+    assert.equal(installation[key], rebound[key], 'Installer runtime differs from rebound replay');
+  const policy = validatePolicy(JSON.parse(read(policyPath, policyLimit)));
+  policy.transitions.push({
+    origin: 'agent',
+    replayFixture: fixturePath,
+    packages: [
+      {
+        slug,
+        version,
+        bundleHash,
+        promotionHash,
+        replayEvidenceHash,
+        replacesPromotionHash: prior.promotionHash,
+      },
+    ],
+  });
+  files[policyPath] = JSON.stringify(validatePolicy(policy), null, 2) + '\n';
+  assert(Buffer.byteLength(files[policyPath]) <= policyLimit);
+  files[catalogPath] =
+    canonical({
+      ...catalog,
+      rows: GeneratedCatalogSchema.parse([
+        ...rows.map((row) => (row === prior ? { ...row, active: false } : row)),
+        { slug, providerId, version, promotionHash, active: true },
+      ]),
+    }) + '\n';
+  files[collector + fixturePath] = publicText;
+
+  // Use trusted admission on the same regular blobs the writer will emit. No Git writes.
+  const blobs = new Map();
+  for (const [path, bytes] of Object.entries(files)) {
+    assert(
+      !tree.has(path) || [catalogPath, policyPath, collector + fixturePath].includes(path),
+      'Immutable package path already exists',
+    );
+    const sha = gitBlobSha(bytes);
+    blobs.set(sha, Buffer.from(bytes));
+    tree.set(path, { path, sha, mode: '100644', type: 'blob' });
+  }
+  const replayTests = new Set();
+  const outcome = await assessVenueTree(
+    { truncated: false, tree: [...tree.values()] },
+    before,
+    (sha, max) => blobs.get(sha) ?? blob(sha, max),
+    replayTests,
+  );
+  assert.equal(outcome, 'reviewed-generated-transition');
+  assert.deepEqual([...replayTests], [replayPath]);
+
+  const staged = await mkdtemp(join(parent, '.agent-successor-'));
+  try {
+    for (const [path, bytes] of Object.entries(files)) {
+      const file = join(staged, path);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, bytes, { flag: 'wx' });
+    }
+    // Reserve a fresh name before publishing the staged tree; never replace an existing path.
+    await mkdir(output);
+    await rename(staged, output);
+  } finally {
+    await rm(staged, { recursive: true, force: true });
+  }
+  return {
+    baseCommit,
+    bundleHash,
+    promotionHash,
+    replayEvidenceHash,
+    replayHash,
+    privateCases: cases.length,
+    publicCases: publicCount,
+    outcome,
+    replayTests: [...replayTests],
+    files: Object.keys(files),
+  };
+}

@@ -158,6 +158,7 @@ export async function verifyVenueRepair(
     baselineDiagnostic: diagnostic.code,
     expectedFailureHash: digest(canonical(failure)),
     candidateBundleHash,
+    candidateSuiteHash,
     replayHash,
     installedCases: suite.cases.length,
   };
