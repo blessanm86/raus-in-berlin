@@ -34,6 +34,8 @@ const instant = (v) =>
 const bodyPath = (digest) => `${captureRoot}/sha256/${digest}`;
 const bindingPath = (runId) => reportPath(`collector:failed-replay:v1:${runId}`);
 const sidecarDir = (runId) => `${captureRoot}/runs/${runId.slice(4)}/`;
+// Reserved namespace outside native run IDs. Use the existing bounded capture packs.
+const priorPath = (digest) => `${captureRoot}/runs/:replay-prior/${digest}.json`;
 const own = (v, keys) =>
   v &&
   typeof v === 'object' &&
@@ -92,9 +94,8 @@ function checkBinding(binding) {
         'sourceId',
         'adapterVersion',
         'requests',
-        ...(contextual ? ['previous'] : []),
+        ...(contextual && Object.hasOwn(graph, 'prior') ? ['prior'] : []),
       ]) &&
-        (!contextual || graph.previous !== undefined) &&
         typeof graph.providerId === 'string' &&
         /^provider:[a-z0-9-]+$/.test(graph.providerId) &&
         typeof graph.sourceId === 'string' &&
@@ -111,6 +112,20 @@ function checkBinding(binding) {
     sources.add(source);
     let prev = -1,
       graphBytes = 0;
+    if (Object.hasOwn(graph, 'prior') && graph.prior !== null) {
+      const pin = graph.prior;
+      requireFact(
+        own(pin, ['sha256', 'size']) &&
+          hash(pin.sha256) &&
+          natural(pin.size) &&
+          pin.size > 0 &&
+          (!entries.has(priorPath(pin.sha256)) ||
+            entries.get(priorPath(pin.sha256)).size === pin.size),
+        'Invalid or ambiguous replay prior pin',
+      );
+      entries.set(priorPath(pin.sha256), pin);
+      graphBytes += pin.size;
+    }
     for (const r of graph.requests) {
       const prefix = sidecarDir(binding.runId);
       requireFact(
@@ -218,6 +233,7 @@ export async function sealFailedReplayInputs(result, captureDirectory, sourceCom
       graphs: [],
     };
     const contents = new Map();
+    const priors = [];
     let graphBytesTotal = 0;
     let requestCount = 0;
     for (const provider of result.collection.results.filter(
@@ -295,17 +311,33 @@ export async function sealFailedReplayInputs(result, captureDirectory, sourceCom
         graphBytesTotal += graphBytes;
         requestCount += requests.length;
         providerRequests.push(...requests);
-        binding.graphs.push({
+        const graph = {
           providerId: provider.providerId,
           sourceId: source.sourceId,
           adapterVersion: source.adapterVersion,
-          ...(binding.schemaVersion === 2 ? { previous: slots[0].previous } : {}),
           requests,
-        });
+        };
+        binding.graphs.push(graph);
+        if (binding.schemaVersion === 2)
+          priors.push({ graph, graphBytes, previous: slots[0].previous });
       }
       // Keep interleaving within the provider, but retain the original run-wide slot namespace.
       for (const request of providerRequests.sort((a, b) => a.slot - b.slot))
         request.slot = nextSlot++;
+    }
+    // Admit every eligible native graph first. A prior that does not fit leaves
+    // just its own handoff unavailable and cannot spend another graph's budget.
+    for (const { graph, graphBytes, previous } of priors) {
+      if (previous === null) graph.prior = null;
+      else if (previous !== undefined) {
+        const bytes = Buffer.from(JSON.stringify(previous));
+        if (bytes.length > Math.min(maxGraphBytes - graphBytes, maxRetainedBytes - graphBytesTotal))
+          continue;
+        const digest = sha256(bytes);
+        graph.prior = { sha256: digest, size: bytes.length };
+        contents.set(priorPath(digest), bytes);
+        graphBytesTotal += bytes.length;
+      }
     }
     checkBinding(binding);
     boundReport(binding, report);
@@ -396,15 +428,26 @@ export async function readFailedReplayInputs({
     await restore(payloadRoot, [...entries.keys()]);
     const contents = new Map();
     for (const p of entries.keys()) contents.set(p, await readFile(join(payloadRoot, p)));
-    for (const [i, graph] of binding.graphs.entries())
+    const previousBySource = new Map();
+    for (const [i, graph] of binding.graphs.entries()) {
       for (const r of graph.requests)
         checkNative(contents.get(r.sidecar), binding, r, evidence.sources[i]);
+      if (Object.hasOwn(graph, 'prior')) {
+        const prior =
+          graph.prior === null ? null : JSON.parse(contents.get(priorPath(graph.prior.sha256)));
+        requireFact(
+          graph.prior === null || (prior && typeof prior === 'object' && !Array.isArray(prior)),
+          'Invalid replay prior payload',
+        );
+        previousBySource.set(`${graph.providerId}/${graph.sourceId}`, prior);
+      }
+    }
     const final = await readLatestObjects(reader, { budget });
     requireFact(
       final?.etag === latest.etag && final.pointer.manifest.sha256 === manifestSha256,
       'Replay authority changed',
     );
-    return { binding, contents, report: evidence.report };
+    return { binding, contents, report: evidence.report, previousBySource };
   } finally {
     await rm(temp, { recursive: true, force: true });
   }

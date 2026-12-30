@@ -44,6 +44,7 @@ export async function readIncidentHandoff({
       route.routeAtRun === 'investigate-isolated' &&
       route.requests === 1 &&
       route.current?.issueState === 'open' &&
+      route.current.latestObservationVerified === true &&
       Number.isSafeInteger(route.current.issue) &&
       route.current.issue > 0 &&
       !Object.hasOwn(route.current, 'supersededByAcceptedRun'),
@@ -94,7 +95,7 @@ export async function readIncidentHandoff({
     'Route does not identify the exact reported source failure',
   );
 
-  const { previous } = graph;
+  const previous = recovered.previousBySource.get(`${providerId}/${graph.sourceId}`);
   requireFact(
     previous === null ||
       (previous?.sourceId === graph.sourceId &&
