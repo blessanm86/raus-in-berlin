@@ -7,6 +7,7 @@ import {
   emptyGeneratedRepairJournal,
   generatedRepairJournalKey,
   type GeneratedRepairJournalStore,
+  liveGeneratedRepairJournalKey,
 } from '../../src/maintenance/generated-repair-budget.js';
 import type { BudgetLedger } from '../../src/models/budget.js';
 
@@ -31,7 +32,12 @@ export const syntheticRepairPricing = {
   outputCapIncludesReasoning: true as const,
 };
 
-export function fakeRepairJournal(initial: string | null = emptyGeneratedRepairJournal) {
+export function fakeRepairJournal(
+  initial: string | null = emptyGeneratedRepairJournal,
+  expectedKey:
+    | typeof generatedRepairJournalKey
+    | typeof liveGeneratedRepairJournalKey = generatedRepairJournalKey,
+) {
   type Journal = { incidents: { ledger: BudgetLedger }[] };
   const { privateR2Store } = createRequire(import.meta.url)(
     '../../../../scripts/checkpoints/r2.mjs',
@@ -63,7 +69,7 @@ export function fakeRepairJournal(initial: string | null = emptyGeneratedRepairJ
             constructor: { name: string };
             input: { Key: string; IfMatch?: string; Body: Buffer };
           }) {
-            assert.equal(input.Key, generatedRepairJournalKey);
+            assert.equal(input.Key, expectedKey);
             if (constructor.name === 'GetObjectCommand') {
               const snapshot = state.bytes;
               state.reads++;
@@ -95,6 +101,7 @@ export function fakeRepairJournal(initial: string | null = emptyGeneratedRepairJ
 
 export function fakeRepairTransport(
   options: {
+    expectedKey?: string;
     parser?: string;
     cost?: number | null;
     account?: number | null;
@@ -113,7 +120,10 @@ export function fakeRepairTransport(
     assert(input instanceof Request);
     const url = new URL(input.url);
     assert.equal(url.origin, 'https://openrouter.ai');
-    assert.equal(input.headers.get('authorization'), 'Bearer dummy-generated-repair-simulation');
+    assert.equal(
+      input.headers.get('authorization'),
+      `Bearer ${options.expectedKey ?? 'dummy-generated-repair-simulation'}`,
+    );
     calls.push(url.pathname);
     switch (url.pathname) {
       case '/api/v1/credits':

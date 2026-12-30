@@ -18,6 +18,7 @@ const monthCap = 40_000_000_000n;
 const maxBytes = 2 * 1024 * 1024;
 const maxAttempts = 5;
 export const generatedRepairJournalKey = 'generated-repair-simulation/v1/journal.json';
+export const liveGeneratedRepairJournalKey = 'generated-repair/v1/journal.json';
 // Provision separately with create-if-absent. The author must never bootstrap a missing journal.
 export const emptyGeneratedRepairJournal = canonical({ schemaVersion: 1, incidents: [] });
 
@@ -58,6 +59,7 @@ const journalSchema = z
 
 export function createGeneratedRepairBudget(options: {
   store: GeneratedRepairJournalStore;
+  journalKey: typeof generatedRepairJournalKey | typeof liveGeneratedRepairJournalKey;
   runId: string;
   suiteHash: string;
   pricing: PricingPolicy;
@@ -73,7 +75,7 @@ export function createGeneratedRepairBudget(options: {
     action: (ledger: BudgetLedger, incidents: BudgetLedger[]) => T | Promise<T>,
   ): Promise<T> {
     for (let retry = 0; retry < 8; retry++) {
-      const previous = await options.store.get(generatedRepairJournalKey, maxBytes);
+      const previous = await options.store.get(options.journalKey, maxBytes);
       if (!previous) throw new BudgetDenied('Shared repair journal is missing');
       if (!/^"[^"\r\n]+"$/.test(previous.etag) || previous.bytes.length > maxBytes)
         throw new BudgetDenied('Shared repair journal read is invalid');
@@ -107,11 +109,7 @@ export function createGeneratedRepairBudget(options: {
       const bytes = Buffer.from(canonical(journalSchema.parse(journal)));
       if (bytes.length > maxBytes) throw new BudgetDenied('Shared repair journal is full');
       // Ambiguous errors propagate. Never retry an unacknowledged reservation or dispatch from it.
-      const applied = await options.store.compareAndSwap(
-        generatedRepairJournalKey,
-        bytes,
-        previous.etag,
-      );
+      const applied = await options.store.compareAndSwap(options.journalKey, bytes, previous.etag);
       if (applied === true) {
         committed = canonical(ledger);
         return result;
