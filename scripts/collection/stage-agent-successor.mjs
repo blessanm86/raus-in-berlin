@@ -102,16 +102,20 @@ export async function stageAgentSuccessor({
     fixtureBytes,
   );
   const publicCases = JSON.parse(publicText);
+  assert(Object.hasOwn(cold.input, 'previous'), 'Cold graph must explicitly record its prior');
   const input = ReplayGraphManifestSchema.parse(cold.input);
   assert.equal(input.responses.length, 1, 'Expected one cold incident response');
-  assert(input.previous?.status === 'success', 'Returning venue needs a cold accepted prior');
-  assert.equal(
-    input.previous.adapterVersion,
-    generatedVenueRegistry(baseline).sources[0].adapterVersion,
-  );
-  assert.notEqual(input.previous.runId, input.runId);
-  assert(Date.parse(input.previous.finishedAt) <= Date.parse(input.referenceTime));
-  assert.equal(canonical(input.previous.requestedScope), canonical(input.scope));
+  const { previous } = input;
+  if (previous !== null) {
+    assert(
+      previous.status === 'success' &&
+        previous.adapterVersion === generatedVenueRegistry(baseline).sources[0].adapterVersion &&
+        previous.runId !== input.runId &&
+        Date.parse(previous.finishedAt) <= Date.parse(input.referenceTime) &&
+        canonical(previous.requestedScope) === canonical(input.scope),
+      'Cold prior must be an earlier exact-scope accepted outcome',
+    );
+  }
   assert.equal(
     await store.put(cold.body),
     input.responses[0].captureHash,
@@ -131,7 +135,7 @@ export async function stageAgentSuccessor({
     assert(
       publicInput.previous === null &&
         publicInput.runId !== input.runId &&
-        publicInput.runId !== input.previous.runId &&
+        publicInput.runId !== previous?.runId &&
         publicInput.responses.every(
           ({ captureHash }) => captureHash !== input.responses[0].captureHash,
         ),

@@ -15,6 +15,12 @@ import {
 import { collect } from '../../apps/event-collector/dist/collector/collect.js';
 import { emptyIdentityState } from '../../apps/event-collector/dist/events/identity.js';
 import { emptyLifecycleState } from '../../apps/event-collector/dist/events/lifecycle-state.js';
+import { createMaintenanceStore } from '../../apps/event-collector/dist/maintenance/candidates.js';
+import {
+  VenueBundleResponseSchema,
+  VenueReplaySuiteSchema,
+} from '../../apps/event-collector/dist/maintenance/venue-contract.js';
+import { canonical, digest } from '../../apps/event-collector/dist/maintenance/venue-data.js';
 import {
   adapter as so36,
   bundle,
@@ -36,6 +42,7 @@ import {
   readPublicationPointer,
   readSnapshotPublication,
 } from '../collection/snapshot-publication.mjs';
+import { stageAgentSuccessor } from '../collection/stage-agent-successor.mjs';
 import { captureRoot } from './retained-evidence.mjs';
 import {
   sealFailedReplayInputs,
@@ -649,6 +656,77 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
   const peerHandoff = await handoff(peerInput);
   assert.equal(peerHandoff.verifier.input.previous, null);
   assert.equal(sha256(peerHandoff.verifier.body), sha256(JSON.stringify(peerBody)));
+  await t.test(
+    'staging binds explicit null and accepted priors to their frozen graphs',
+    async () => {
+      const cas = createMaintenanceStore(join(scratch, '.local/event-collector/maintenance/stage'));
+      for (const [baseline, cold] of [
+        [bundle, verifier],
+        [peerBundle, peerHandoff.verifier],
+      ]) {
+        const path = `tests/fixtures/${baseline.slug}/public.json`;
+        const copy = structuredClone(baseline);
+        copy.registry.providers[0].fixturePaths = [path];
+        const bundleHash = await cas.save(VenueBundleResponseSchema, copy);
+        const inputHash = await cas.put(canonical(cold.input));
+        // Pin the incident at the staging boundary. These controls are never replayed:
+        // even a valid cold graph must stop at the public fixture guard below.
+        const cases = ['training', 'held-out', 'changed-layout', 'previous-good'].map((split) => ({
+          id: split,
+          split,
+          productionGroup: split,
+          inputHash: split === 'training' ? inputHash : '0'.repeat(64),
+          expectation: { kind: 'value', value: { source: accepted, requests: [] } },
+        }));
+        const suiteHash = await cas.save(VenueReplaySuiteSchema, {
+          schemaVersion: 1,
+          kind: 'venue-graph-suite',
+          bundleHash,
+          cases,
+        });
+        const { previous, ...withoutPrior } = cold.input;
+        const bytes = Buffer.from(
+          JSON.stringify([
+            {
+              input: {
+                ...withoutPrior,
+                runId: 'run:public-lookalike',
+                previous: null,
+                responses: [{ ...cold.input.responses[0], body: cold.body.toString() }],
+              },
+            },
+          ]),
+        );
+        const outputDirectory = join(scratch, `staged-${baseline.slug}`);
+        const stage = (input) =>
+          stageAgentSuccessor({
+            store: cas,
+            cold: { ...cold, input },
+            proof: { baselineBundleHash: bundleHash, suiteHash, incidentId: 'training' },
+            candidateParser: copy.parser.code,
+            approvedParserHash: digest(copy.parser.code),
+            publicFixture: { path, bytes, sha256: digest(bytes) },
+            repository: process.cwd(),
+            outputDirectory,
+          });
+        await assert.rejects(stage(cold.input), /Public fixture must be separate/);
+        await assert.rejects(stage(withoutPrior), /Cold graph must explicitly record its prior/);
+        if (previous !== null) {
+          await assert.rejects(
+            stage({ ...withoutPrior, previous: null }),
+            /Cold graph or prior differs/,
+          );
+          await assert.rejects(
+            stage(
+              JSON.parse(canonical(cold.input).replaceAll(previous.runId, 'run:different-prior')),
+            ),
+            /Cold graph or prior differs/,
+          );
+        }
+        await assert.rejects(readFile(outputDirectory), { code: 'ENOENT' });
+      }
+    },
+  );
   const oversizedInput = {
     store: oversize,
     origin: { ...origin, manifestSha256: oversized.pointer.manifest.sha256 },
