@@ -1,9 +1,14 @@
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { canonical, createMaintenanceStore, digest } from '../src/maintenance/candidates.js';
 import { simulateGeneratedRepairAuthor } from '../src/maintenance/generated-repair-author.js';
+import {
+  liveGeneratedRepairJournalKey,
+  type GeneratedRepairJournalStore,
+} from '../src/maintenance/generated-repair-budget.js';
 import { exposureNanoUsd } from '../src/models/budget.js';
 import {
   fakeRepairJournal,
@@ -17,6 +22,23 @@ beforeEach(async () => {
 });
 afterEach(async () => {
   await rm(root, { recursive: true, force: true });
+});
+
+it('preserves a coordinator reservation across restarts and refuses a stale writer', async () => {
+  const { coordinatorJournal } = createRequire(import.meta.url)(
+    '../../../scripts/collection/coordinator-journal.mjs',
+  ) as { coordinatorJournal(file: string): GeneratedRepairJournalStore };
+  const file = join(root, 'journal.json');
+  const first = coordinatorJournal(file);
+  const key = liveGeneratedRepairJournalKey;
+  await expect(first.get(key, 100)).rejects.toMatchObject({ code: 'ENOENT' });
+  await writeFile(file, 'initial', { mode: 0o600 });
+  const original = await first.get(key, 100);
+  const reserved = Buffer.from('reserved');
+  expect(await first.compareAndSwap(key, reserved, original!.etag)).toBe(true);
+  const restarted = coordinatorJournal(file);
+  expect(await restarted.compareAndSwap(key, Buffer.from('stale'), original!.etag)).toBe(false);
+  expect((await restarted.get(key, 100))?.bytes).toEqual(reserved);
 });
 
 const approval = (incident: string, attempt = 1, fixedNanoUsd = '1250000000') => ({
