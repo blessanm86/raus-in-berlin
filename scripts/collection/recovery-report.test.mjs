@@ -70,7 +70,13 @@ function fixture(collections, { issues = [], releases = [] } = {}) {
         return {
           total_count: collections.length,
           workflow_runs: collections
-            .map((row) => ({ id: row.id, run_attempt: row.attempt ?? 1 }))
+            .map((row) => ({
+              id: row.id,
+              run_attempt: row.attempt ?? 1,
+              status: 'completed',
+              created_at: timestamp(row.hour),
+              updated_at: timestamp(row.hour + 2),
+            }))
             .reverse(),
         };
       if (path === 'actions/artifacts?name=live-programme-1&per_page=100')
@@ -196,6 +202,72 @@ test('acceptance and release are attributed separately to the matching provider,
   assert.equal(result.recovered[0].release, 'observed-live');
   assert.equal(result.recovered[0].releaseRun, 63);
   assert.equal(result.recovered[1].release, 'not-established');
+});
+
+test('a scoped acceptance keeps its own run when a later weekly publication reaches the site', async () => {
+  const accepted = { ...provider('a', true), adapterVersion: 'v2' };
+  const result = await readRecoveryReport(
+    fixture(
+      [
+        { ...collect(30, 5, 'weekly', [layout('a')]), artifactSha: 'c'.repeat(40) },
+        collect(31, 9, 'weekly', [layout('a')]),
+        collect(32, 12, 'scoped', [accepted]),
+        collect(33, 16, 'weekly', [accepted], { publicationFingerprint: 'e'.repeat(64) }),
+        collect(34, 28, 'weekly', [accepted], { publicationFingerprint: fingerprint }),
+      ],
+      { releases: [release(60, 30, fingerprint)] },
+    ),
+  );
+  assert.deepEqual(result.recovered, [
+    {
+      providerId: 'provider:a',
+      venueId: 'venue:a',
+      firstRejectedRun: 31,
+      lastRejectedRun: 31,
+      acceptedRun: 32,
+      scope: 'scoped',
+      attribution: 'unattributed',
+      release: 'observed-live',
+      publishingRun: 34,
+      releaseRun: 60,
+    },
+  ]);
+});
+
+test('rejection, adapter change or ambiguous observations break the scoped-to-weekly join', async () => {
+  const accepted = { ...provider('a', true), adapterVersion: 'v2' };
+  for (const [reason, intervening] of [
+    ['rejected', collect(53, 16, 'scoped', [layout('a')])],
+    [
+      'changed adapter then reverted',
+      collect(53, 16, 'scoped', [{ ...accepted, adapterVersion: 'v3' }]),
+    ],
+    ['missing provider', collect(53, 16, 'weekly', [provider('b', true)])],
+    ['unbound evidence', { ...collect(53, 16, 'weekly', [accepted]), artifactSha: 'c'.repeat(40) }],
+    ['simultaneous observations', collect(59, 20, 'scoped', [layout('a')])],
+  ]) {
+    const result = await readRecoveryReport(
+      fixture(
+        [
+          collect(51, 10, 'weekly', [layout('a')]),
+          collect(52, 12, 'scoped', [accepted]),
+          intervening,
+          collect(54, 20, 'weekly', [accepted], { publicationFingerprint: fingerprint }),
+        ],
+        { releases: [release(69, 23, fingerprint)] },
+      ),
+    );
+    const original = result.recovered.find((row) => row.acceptedRun === 52);
+    assert.equal(original?.release, 'not-established', reason);
+    assert.equal(original.publishingRun, undefined, reason);
+    assert.equal(original.releaseRun, undefined, reason);
+    if (reason === 'rejected')
+      assert.equal(
+        result.recovered.find((row) => row.acceptedRun === 54)?.releaseRun,
+        69,
+        'Only the new episode earns the live receipt',
+      );
+  }
 });
 
 test('a healthy weekly report determines no work without consulting publication or issue history', async () => {

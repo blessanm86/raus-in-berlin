@@ -43,9 +43,16 @@ export async function readRecoveryReport({ request, download, now = Date.now() }
     return summaries.get(token);
   };
   const collections = [];
+  const unknownCollections = [];
   for (const run of runs) {
     if (['Collection retry sweep', 'Collector state operation'].includes(run.display_title))
       continue;
+    // An unknown or later attempt may have changed the checkpoint. Bound it
+    // conservatively by its Actions lifetime, or leave that side unbounded.
+    const uncertain = [
+      Date.parse(run.created_at) || -Infinity,
+      (run.status === 'completed' && Date.parse(run.updated_at)) || Infinity,
+    ];
     try {
       const summary = await summaryFor(run.id, 1);
       if (!summary.providers?.length) {
@@ -73,16 +80,30 @@ export async function readRecoveryReport({ request, download, now = Date.now() }
         rerun: run.run_attempt !== 1,
         scope: summary.scope ?? (historicalWeeklyTrigger(summary.meta) ? 'weekly' : 'unknown'),
       });
+      if (run.run_attempt !== 1) unknownCollections.push(uncertain);
     } catch {
+      unknownCollections.push(uncertain);
       gaps.push({ kind: 'collection', run: run.id });
     }
   }
   collections.sort((a, b) => a.at - b.at || a.id - b.id);
+  for (let i = 1; i < collections.length; i++) {
+    const { at } = collections[i];
+    if (at === collections[i - 1].at) unknownCollections.push([at, at]);
+  }
 
   const weekly = [];
   const pending = new Map();
   const recovered = [];
+  const scopedRecoveries = new Map();
   const acceptedSnapshots = new Map();
+  function stagedBy(recovery, run) {
+    recovery.release = 'snapshot-staged';
+    recovery.publishingRun ??= run.id;
+    const rows = acceptedSnapshots.get(run.publicationFingerprint) ?? [];
+    rows.push({ recovery, at: run.at, publishingRun: run.id });
+    acceptedSnapshots.set(run.publicationFingerprint, rows);
+  }
   for (const run of collections) {
     const routes = new Map(
       reportIncidentRoutes(run.providers, 1).map((row) => [row.providerId, row]),
@@ -93,9 +114,32 @@ export async function readRecoveryReport({ request, download, now = Date.now() }
         accepted: run.providers.length - routes.size,
         rejected: routes.size,
       });
+    if (['weekly', 'full', 'unknown'].includes(run.scope)) {
+      const reported = new Set(run.providers.map((p) => p.providerId));
+      for (const providerId of scopedRecoveries.keys())
+        if (!reported.has(providerId)) scopedRecoveries.delete(providerId);
+    }
     for (const p of run.providers) {
       const id = key(p);
       const previous = pending.get(id);
+      const adapter = identity(p);
+      const scoped = scopedRecoveries.get(p.providerId);
+      if (scoped) {
+        if (
+          !p.accepted ||
+          run.rerun ||
+          !adapter ||
+          adapter !== scoped.adapter ||
+          p.venueId !== scoped.recovery.venueId ||
+          run.at <= scoped.at ||
+          unknownCollections.some(([start, end]) => start <= run.at && end >= scoped.at)
+        )
+          scopedRecoveries.delete(p.providerId);
+        else {
+          scoped.at = run.at;
+          if (run.scope === 'weekly' && run.publicationFingerprint) stagedBy(scoped.recovery, run);
+        }
+      }
       if (!p.accepted) {
         pending.set(id, {
           p,
@@ -105,7 +149,7 @@ export async function readRecoveryReport({ request, download, now = Date.now() }
         });
       } else if (previous && previous.run.at < run.at) {
         pending.delete(id);
-        const sameAdapter = identity(p) !== null && identity(p) === identity(previous.p);
+        const sameAdapter = adapter !== null && adapter === identity(previous.p);
         const attribution = p.codes.includes('baseline-review-auto-accepted')
           ? 'automatic-baseline'
           : sameAdapter &&
@@ -123,14 +167,12 @@ export async function readRecoveryReport({ request, download, now = Date.now() }
           acceptedRun: run.id,
           scope: run.scope,
           attribution,
-          release: run.publicationFingerprint ? 'snapshot-staged' : 'not-established',
+          release: 'not-established',
         };
         recovered.push(recovery);
-        if (run.publicationFingerprint) {
-          const rows = acceptedSnapshots.get(run.publicationFingerprint) ?? [];
-          rows.push({ recovery, at: run.at });
-          acceptedSnapshots.set(run.publicationFingerprint, rows);
-        }
+        if (run.publicationFingerprint) stagedBy(recovery, run);
+        if (run.scope === 'scoped' && adapter && !run.rerun)
+          scopedRecoveries.set(p.providerId, { recovery, adapter, at: run.at });
       }
     }
   }
@@ -165,10 +207,12 @@ export async function readRecoveryReport({ request, download, now = Date.now() }
               typeof report.publicationFingerprint === 'string' &&
               sha256.test(report.publicationFingerprint),
           );
-          for (const { recovery, at } of acceptedSnapshots.get(report.publicationFingerprint) ??
-            []) {
+          for (const { recovery, at, publishingRun } of acceptedSnapshots.get(
+            report.publicationFingerprint,
+          ) ?? []) {
             if (time < at || recovery.release === 'observed-live') continue;
             recovery.release = 'observed-live';
+            recovery.publishingRun = publishingRun;
             recovery.releaseRun = run;
           }
         } catch {
@@ -276,11 +320,11 @@ export function formatRecoveryReport({ since, until, weekly, queue, recovered, g
       : ['No queue entries in the available evidence.', '']),
     ...(recovered.length
       ? [
-          '| Provider | Last rejection | Accepted | Scope / attribution | Release |',
-          '| --- | --- | --- | --- | --- |',
+          '| Provider | Last rejection | Accepted | Scope / attribution | Publishing collection | Release |',
+          '| --- | --- | --- | --- | --- | --- |',
           ...recovered.map(
             (row) =>
-              `| ${row.providerId} | ${runLink(row.lastRejectedRun)} | ${runLink(row.acceptedRun)} | ${row.scope} / ${row.attribution} | ${row.release}${row.releaseRun ? ` ${runLink(row.releaseRun)}` : ''} |`,
+              `| ${row.providerId} | ${runLink(row.lastRejectedRun)} | ${runLink(row.acceptedRun)} | ${row.scope} / ${row.attribution} | ${runLink(row.publishingRun)} | ${row.release}${row.releaseRun ? ` ${runLink(row.releaseRun)}` : ''} |`,
           ),
           '',
         ]
