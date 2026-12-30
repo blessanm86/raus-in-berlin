@@ -674,6 +674,16 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
   assert.deepEqual(verifier.input.previous, accepted);
   assert.equal(verifier.input.responses[0].representation, 'json');
   assert.equal(verifier.expectedFailure.diagnostics[0].code, 'invalid-calendar-layout');
+  assert.equal(
+    verifier.coldEvidenceHash,
+    digest(
+      canonical({
+        input: verifier.input,
+        expectedFailure: failed.collection.results.find((p) => p.providerId === providerId)
+          .sources[0],
+      }),
+    ),
+  );
   assert.equal(sha256(verifier.body), sha256(JSON.stringify(changedBody)));
   const peerInput = { providerId: peer.definition.id };
   const peerHandoff = await handoff(peerInput);
@@ -725,7 +735,12 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
           stageAgentSuccessor({
             store: cas,
             cold: { ...cold, input },
-            proof: { baselineBundleHash: bundleHash, suiteHash, incidentId: 'training' },
+            proof: {
+              baselineBundleHash: bundleHash,
+              suiteHash,
+              incidentId: 'training',
+              coldEvidenceHash: cold.coldEvidenceHash,
+            },
             candidateParser: copy.parser.code,
             approvedParserHash: digest(copy.parser.code),
             publicFixture: { path, bytes, sha256: digest(bytes) },

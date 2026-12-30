@@ -2,6 +2,7 @@ import {
   ReplayGraphManifestSchema,
   ReplayInputSchema,
 } from '../../apps/event-collector/dist/maintenance/venue-contract.js';
+import { canonical, digest } from '../../apps/event-collector/dist/maintenance/venue-data.js';
 import { stableJson } from '../../apps/event-collector/dist/storage/master.js';
 import { incidentRequestUrl } from '../collection/incident-evidence.mjs';
 import { readFailedReplayInputs } from './failed-replay.mjs';
@@ -152,6 +153,7 @@ export async function readIncidentHandoff({
     ],
   });
   const [{ body: _body, ...response }] = input.responses;
+  const manifest = ReplayGraphManifestSchema.parse({ ...input, responses: [response] });
   return {
     authorInput: {
       sourceId: input.sourceId,
@@ -161,8 +163,9 @@ export async function readIncidentHandoff({
       response: { url: authorUrl, contentType: response.contentType, body },
     },
     verifier: {
-      input: ReplayGraphManifestSchema.parse({ ...input, responses: [response] }),
+      input: manifest,
       expectedFailure: failure,
+      coldEvidenceHash: digest(canonical({ input: manifest, expectedFailure: failure })),
       body: Buffer.from(bytes),
     },
   };

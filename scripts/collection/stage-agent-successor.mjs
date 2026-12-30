@@ -239,6 +239,11 @@ async function stageSuccessor(
       incident.inputHash === digest(canonical(input)),
     'Cold graph or prior differs from the frozen verifier incident',
   );
+  assert(
+    cold.coldEvidenceHash === proof.coldEvidenceHash &&
+      cold.coldEvidenceHash === digest(canonical({ input, expectedFailure: cold.expectedFailure })),
+    'Cold evidence differs from the verifier receipt',
+  );
   assert(Array.isArray(publicCases) && publicCases.length, 'Public replay needs approved cases');
   for (const row of publicCases) {
     const publicInput = ReplayInputSchema.parse(row.input);
@@ -328,6 +333,7 @@ async function stageSuccessor(
     suiteHash: proof.suiteHash,
     incidentId: proof.incidentId,
     expectedFailure: cold.expectedFailure,
+    coldEvidenceHash: cold.coldEvidenceHash,
     candidateParser,
     compilerDirectory,
   });

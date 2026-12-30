@@ -91,7 +91,17 @@ it.skipIf(
           ),
         ),
         adapterVersion: registry.sources[0]!.adapterVersion,
+        finishedAt: new Date(Date.parse(incident.input.referenceTime) + 2000).toISOString(),
       });
+      const { body: coldBody, ...pageMetadata } = page!;
+      const coldInput = {
+        ...incident.input,
+        previous,
+        responses: [{ ...pageMetadata, fetchedAt: incident.input.referenceTime }],
+      };
+      const pinCold = (input: unknown, expectedFailure: unknown) =>
+        digest(canonical({ input, expectedFailure }));
+      const coldEvidenceHash = pinCold(coldInput, expectedFailure);
       const cases = await Promise.all(
         rows.map(async ({ id, input, expected }) => {
           const response = input.responses[0]!;
@@ -99,7 +109,7 @@ it.skipIf(
           let frozen: unknown = input;
           if (id === incident.id) {
             expect(await store.put(body)).toBe(metadata.captureHash);
-            frozen = { ...input, previous, responses: [metadata] };
+            frozen = coldInput;
             expected = {
               ...expected,
               observations: expected.observations.map((o) => ({ ...o, firstSeenAt: earlier })),
@@ -131,6 +141,7 @@ it.skipIf(
         suiteHash,
         incidentId: incident.id,
         expectedFailure,
+        coldEvidenceHash,
         compilerDirectory: join(
           dirname(
             createRequire(import.meta.resolve('typescript/package.json')).resolve(
@@ -216,6 +227,8 @@ it.skipIf(
         suiteHash,
         baselineBundleHash: bundleHash,
         baselineDiagnostic: 'bka-programme-card-layout',
+        coldEvidenceHash,
+        expectedFailureHash: digest(canonical(expectedFailure)),
         installedCases: 6,
       });
       const report = await store.load(proof.replayHash, VenueReplayReportSchema);
@@ -290,7 +303,7 @@ it.skipIf(
       const publicBytes = canonical(
         rows.filter(({ input }) => input.runId !== incident.input.runId),
       );
-      const { body: coldBody, ...coldPage } = page!;
+      const cold = { input: coldInput, body: coldBody, expectedFailure, coldEvidenceHash };
       const stage = (modelReceiptHash: string, override: Record<string, unknown> = {}) =>
         stageModelSuccessor({
           ...context,
@@ -305,11 +318,7 @@ it.skipIf(
           version: 'offline-repair-v1',
           publicFixture: { path: fixturePath, bytes: publicBytes, sha256: digest(publicBytes) },
           outputDirectory: join(root, 'staged'),
-          cold: {
-            input: { ...incident.input, previous, responses: [coldPage] },
-            body: coldBody,
-            expectedFailure,
-          },
+          cold,
           ...override,
         });
       const pin = (value: unknown) => store.put(canonical(value));
@@ -345,6 +354,20 @@ it.skipIf(
       await expect(
         stage(await pin(settled), { proof: { ...proof, replayHash: wrongReplayHash } }),
       ).rejects.toThrow('receipt names a different suite');
+      await expect(
+        stage(await pin(settled), {
+          cold: {
+            ...cold,
+            expectedFailure: { ...expectedFailure, finishedAt: expectedFailure.startedAt },
+          },
+        }),
+      ).rejects.toThrow('Cold evidence differs from the verifier receipt');
+      await expect(
+        stage(await pin(settled), {
+          cold: { ...cold, coldEvidenceHash: undefined },
+          proof: { ...proof, coldEvidenceHash: undefined },
+        }),
+      ).rejects.toThrow('Cold evidence differs from the verifier receipt');
       await expect(readFile(join(root, 'staged', collector, fixturePath))).rejects.toMatchObject({
         code: 'ENOENT',
       });
@@ -400,8 +423,39 @@ it.skipIf(
       const wrongFailure = structuredClone(expectedFailure);
       wrongFailure.diagnostics[0]!.code = 'different-layout-failure';
       await expect(
-        verifyVenueRepair(store, { ...context, candidateParser, expectedFailure: wrongFailure }),
+        verifyVenueRepair(store, {
+          ...context,
+          candidateParser,
+          expectedFailure: wrongFailure,
+          coldEvidenceHash: pinCold(coldInput, wrongFailure),
+        }),
       ).rejects.toThrow('Baseline did not reproduce the expected failure');
+      const { coldEvidenceHash: _pin, ...ordinaryContext } = context;
+      await expect(
+        verifyVenueRepair(store, { ...ordinaryContext, candidateParser }),
+      ).rejects.toThrow('Baseline did not reproduce the expected failure');
+      const equalClock = { ...expectedFailure, finishedAt: expectedFailure.startedAt };
+      await expect(
+        verifyVenueRepair(store, { ...context, candidateParser, expectedFailure: equalClock }),
+      ).rejects.toThrow('Recorded clock must be bound to the cold graph and failure');
+      const afterFinish = structuredClone(coldInput);
+      afterFinish.responses[0]!.fetchedAt = new Date(
+        Date.parse(expectedFailure.finishedAt) + 1,
+      ).toISOString();
+      const afterFinishHash = await store.put(canonical(afterFinish));
+      await expect(
+        verifyVenueRepair(store, {
+          ...context,
+          candidateParser,
+          suiteHash: await freezeVenueReplaySuite(store, {
+            ...suite,
+            cases: cases.map((row) =>
+              row.id === incident.id ? { ...row, inputHash: afterFinishHash } : row,
+            ),
+          }),
+          coldEvidenceHash: pinCold(afterFinish, expectedFailure),
+        }),
+      ).rejects.toThrow('Recorded cold capture falls outside the source clock');
       const badGraph = structuredClone(incident.input);
       badGraph.responses[0]!.representation = 'json';
       const inputHash = await store.put(canonical(badGraph));
@@ -410,12 +464,18 @@ it.skipIf(
         cases: cases.map((row) => (row.id === incident.id ? { ...row, inputHash } : row)),
       });
       await expect(
-        verifyVenueRepair(store, { ...context, candidateParser, suiteHash: badSuiteHash }),
+        verifyVenueRepair(store, {
+          ...ordinaryContext,
+          candidateParser,
+          suiteHash: badSuiteHash,
+        }),
       ).rejects.toThrow('Baseline replay could not run against the frozen graph');
       await expect(
         verifyVenueRepair(store, {
           ...context,
           candidateParser,
+          expectedFailure: equalClock,
+          coldEvidenceHash: pinCold(coldInput, equalClock),
           compilerDirectory: join(root, 'missing-compiler'),
         }),
       ).rejects.toThrow(
