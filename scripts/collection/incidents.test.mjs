@@ -20,6 +20,8 @@ import {
   syncProductionReleaseIncident,
 } from './incidents.mjs';
 import { collectionRequest, runCollection } from './run.mjs';
+import { previewScopedRecovery } from './recovery-preflight.mjs';
+import { weeklyStatusKey } from './weekly-status.mjs';
 import { collect } from '../../apps/event-collector/dist/collector/collect.js';
 import catalog from '../../apps/event-collector/dist/generated-venues/catalog.json' with { type: 'json' };
 import { ProviderRegistrySchema } from '../../packages/events/dist/index.js';
@@ -1839,6 +1841,282 @@ test('a successful single-venue retry updates the Blob pointer with the guarded 
   const summary = JSON.parse(await readFile(join(fullRoot, 'publication/summary.json')));
   assert.equal(summary.coverageTotal, 3);
   assert.match(summary.checkpoint.key, /\.json\.gz$/);
+});
+
+test('offline recovery previews only the target and never writes checkpoint or public objects', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'recovery-preview-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  t.mock.method(globalThis, 'fetch', () => assert.fail('offline fixture attempted HTTP'));
+  t.mock.method(console, 'log', () => {});
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-10-24T12:00:00Z') });
+  const clock = () => new Date().toISOString();
+  const [target, other] = ['venue:fixture-a', 'venue:fixture-b'];
+  const providerId = 'provider:fixture-a';
+  const descriptions = new Map([
+    [target, 'original target'],
+    [other, 'original neighbor'],
+  ]);
+  const fixtures = ['a', 'b'].map((suffix) =>
+    JSON.parse(
+      JSON.stringify(approvalFixture).replace(
+        /((?:venue|location|provider|source|observation):[a-z0-9-]+)/g,
+        `$1-${suffix}`,
+      ),
+    ),
+  );
+  const registry = ProviderRegistrySchema.parse({
+    schemaVersion: 1,
+    ...Object.fromEntries(
+      ['venues', 'locations', 'providers', 'sources'].map((key) => [
+        key,
+        fixtures.flatMap((item) => item.registry[key]),
+      ]),
+    ),
+  });
+  const services = {
+    registry,
+    clock,
+    adapters: Object.fromEntries(
+      fixtures.map((item) => {
+        const [definition] = item.registry.providers;
+        return [
+          definition.id,
+          {
+            definition,
+            async collect({ runId, scope }) {
+              const result = JSON.parse(
+                JSON.stringify(item.results[0]).replaceAll(item.runId, runId),
+              );
+              const [source] = result.sources;
+              for (const row of [result, source])
+                Object.assign(row, {
+                  requestedScope: scope,
+                  startedAt: clock(),
+                  finishedAt: clock(),
+                });
+              source.partitions[0].scope = scope;
+              source.observations[0].facts.description = descriptions.get(definition.venueId);
+              return result;
+            },
+          },
+        ];
+      }),
+    ),
+  };
+  const seedRoot = join(root, 'seed');
+  const seed = await collect(
+    {},
+    {
+      ...services,
+      paths: {
+        masterPath: join(seedRoot, 'data/master.json'),
+        reportDirectory: join(seedRoot, 'data/runs'),
+        ledgerDirectory: join(seedRoot, 'ledgers'),
+        captureDirectory: join(seedRoot, 'captures'),
+      },
+    },
+  );
+  assert.equal(seed.summary.accepted, 2, JSON.stringify(seed.diagnostics));
+  const objects = new Map();
+  let revision = 0;
+  const store = {
+    get: (key) => objects.get(key) ?? null,
+    put(key, bytes, etag) {
+      assert.equal(objects.get(key)?.etag ?? null, etag);
+      objects.set(key, { bytes: Buffer.from(bytes), etag: String(++revision) });
+    },
+    usedBytes: () => 0,
+  };
+  await saveObjectCheckpoint({
+    store,
+    root: seedRoot,
+    base: null,
+    bootstrap: true,
+    sourceCommit: 'a'.repeat(40),
+    now: clock(),
+    budget: new TransferBudget(32 * 1024 ** 2),
+    validateMaster: (bytes, opts) => validateMaster(bytes, { ...opts, registry }),
+  });
+  const previous = exportPublicSnapshot(seed.master, { now: clock() });
+  assert.equal(previous.events.length, 2);
+  const publishBase = async (snapshot) => {
+    const bytes = Buffer.from(JSON.stringify(snapshot));
+    const provenanceBytes = Buffer.from(
+      JSON.stringify({
+        sha256: sha256(bytes),
+        eventCount: snapshot.events.length,
+        notices: snapshot.notices.length,
+      }),
+    );
+    return publishSnapshot(store, await readPublicationPointer(store), bytes, provenanceBytes, {
+      bytes,
+      provenanceBytes,
+    });
+  };
+  const publicationKey = await publishBase(previous);
+  await store.put(weeklyStatusKey, Buffer.from('{"schemaVersion":1,"runs":[]}'), null);
+  const env = {};
+  t.mock.property(process, 'env', env);
+  const checkpointOnly = async (venue) => {
+    t.mock.timers.tick(60_000);
+    const temp = await mkdtemp(join(root, 'collect-'));
+    const event = join(temp, 'event.json');
+    await writeFile(event, JSON.stringify({ inputs: { mode: 'collect-and-publish', venue } }));
+    Object.assign(env, {
+      RUNNER_TEMP: temp,
+      GITHUB_EVENT_NAME: 'workflow_dispatch',
+      GITHUB_EVENT_PATH: event,
+      GITHUB_OUTPUT: join(temp, 'output'),
+      GITHUB_REF: 'refs/heads/main',
+      COLLECTION_VENUE: venue,
+    });
+    await runCollection({ loadServices: () => services, createStore: () => store });
+    assert.equal(await readFile(env.GITHUB_OUTPUT, 'utf8'), 'publish=false\n');
+    const { runId } = JSON.parse(await readFile(join(temp, 'publication/summary.json')));
+    const { pointer, manifest } = await readLatestObjects(store, {
+      budget: new TransferBudget(32 * 1024 ** 2),
+    });
+    return {
+      publicationKey,
+      checkpointSha256: pointer.manifest.sha256,
+      sourceCommit: manifest.sourceCommit,
+      runId,
+      providerId,
+    };
+  };
+  const scratch = join(root, 'scratch');
+  await mkdir(scratch);
+  const inventory = () => [...objects].map(([key, { etag, bytes }]) => [key, etag, sha256(bytes)]);
+  const preview = async (pins, get = store.get) => {
+    const before = inventory();
+    const beforeRevision = revision;
+    try {
+      return await previewScopedRecovery({ store: { get }, pins, scratch });
+    } finally {
+      assert.deepEqual(inventory(), before);
+      assert.equal(revision, beforeRevision);
+      assert.deepEqual(await readdir(scratch), []);
+    }
+  };
+
+  descriptions.set(target, 'repaired target');
+  const clean = await checkpointOnly(target);
+  const { snapshot: candidate, kind, reportSha256 } = await preview(clean);
+  assert.equal(kind, 'offline-preview');
+  assert.match(reportSha256, /^[a-f0-9]{64}$/);
+  const b = previous.events.find((e) => e.description === 'original neighbor');
+  const a = previous.events.find((e) => e.description === 'original target');
+  assert.equal(candidate.events.length, 2);
+  assert.deepEqual(
+    candidate.events.find((e) => e.id === b.id),
+    b,
+  );
+  const repaired = candidate.events.find((e) => e.id === a.id);
+  assert.deepEqual(repaired.aliases, a.aliases);
+  assert.equal(repaired.description, 'repaired target');
+  assert.deepEqual(
+    candidate.coverage.find((p) => p.venueId === other),
+    previous.coverage.find((p) => p.venueId === other),
+  );
+  assert.deepEqual(candidate.venues, previous.venues);
+  assert.deepEqual(candidate.locations, previous.locations);
+  assert.deepEqual(candidate.notices, previous.notices);
+  assert.equal(candidate.generatedAt, clock());
+  const collectedAt = Date.now();
+  t.mock.timers.setTime(Date.parse('2026-10-28T12:00:00Z'));
+  assert.deepEqual((await preview(clean)).snapshot, candidate, 'preview uses the pinned run time');
+  t.mock.timers.setTime(collectedAt);
+
+  await assert.rejects(preview(undefined), /missing or invalid pins/);
+  await assert.rejects(preview({ ...clean, publicationKey: '0'.repeat(64) }), /stale public base/);
+  await assert.rejects(preview({ ...clean, checkpointSha256: '0'.repeat(64) }), /stale checkpoint/);
+  await assert.rejects(preview({ ...clean, sourceCommit: '0'.repeat(40) }), /stale checkpoint/);
+  await assert.rejects(
+    preview({ ...clean, providerId: 'provider:fixture-b' }),
+    /not an accepted target-only repair/,
+  );
+  let reads = 0;
+  await assert.rejects(
+    preview(clean, (key) => {
+      const object = store.get(key);
+      return key === objectLatestKey && ++reads === 2 ? { ...object, etag: 'changed' } : object;
+    }),
+    /base changed during preview/,
+  );
+
+  // The new row can be target-only while its previous version was shared.
+  const shared = structuredClone(previous);
+  shared.events.find((e) => e.id === a.id).locationIds.push(b.locationIds[0]);
+  await assert.rejects(
+    preview({ ...clean, publicationKey: await publishBase(shared) }),
+    /non-target or shared/,
+  );
+  const sharedCoverage = structuredClone(previous);
+  sharedCoverage.coverage
+    .find((p) => p.providerId === providerId)
+    .sources[0].partitions[0].locationIds.push(b.locationIds[0]);
+  await assert.rejects(
+    preview({ ...clean, publicationKey: await publishBase(sharedCoverage) }),
+    /target coverage is shared/,
+  );
+  const aliased = structuredClone(previous);
+  aliased.events.find((e) => e.id === a.id).aliases.push('event:unreviewed-alias');
+  await assert.rejects(
+    preview({ ...clean, publicationKey: await publishBase(aliased) }),
+    /public identity changed/,
+  );
+  const withExpired = structuredClone(previous);
+  withExpired.events.push({
+    ...structuredClone(a),
+    id: 'event:matinee',
+    aliases: [],
+    schedule: {
+      ...a.schedule,
+      show: {
+        ...a.schedule.show,
+        localDate: '2026-10-24',
+        localTime: '10:00',
+        resolution: 'resolved',
+        instant: '2026-10-24T08:00:00Z',
+        offset: '+02:00',
+      },
+    },
+  });
+  withExpired.generatedAt = '2026-10-24T07:59:59Z';
+  await assert.rejects(
+    preview({ ...clean, publicationKey: await publishBase(withExpired) }),
+    /public record removed or expired/,
+  );
+
+  await publishBase(previous);
+  descriptions.set(other, 'pending neighbor');
+  await checkpointOnly(other);
+  descriptions.set(target, 'second target correction');
+  const mixed = await checkpointOnly(target);
+  await assert.rejects(preview(mixed), /non-target coverage changed/);
+
+  // Even if coverage was already public, a pending field change alone must still hold.
+  const currentSummary = await readLatestObjects(store, {
+    budget: new TransferBudget(32 * 1024 ** 2),
+  });
+  const state = join(root, 'mixed-master');
+  await restoreObjectPaths({
+    store,
+    root: state,
+    latest: currentSummary,
+    paths: ['data/master.json'],
+    validateMaster: (bytes) => validateMaster(bytes, { registry }),
+    budget: new TransferBudget(32 * 1024 ** 2),
+  });
+  const mixedMaster = JSON.parse(await readFile(join(state, 'data/master.json')));
+  const coverageOnly = {
+    ...previous,
+    coverage: exportPublicSnapshot(mixedMaster, { now: clock() }).coverage,
+  };
+  await assert.rejects(
+    preview({ ...mixed, publicationKey: await publishBase(coverageOnly) }),
+    /non-target or shared/,
+  );
 });
 
 for (const changed of [false, true]) {
