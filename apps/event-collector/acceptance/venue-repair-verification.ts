@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { SourceOutcomeSchema } from '@raus-in-berlin/events';
 import { canonical, digest, type MaintenanceStore } from '../dist/maintenance/candidates.js';
 import {
+  dispatchGeneratedRepairAuthor,
   GeneratedRepairApprovalSchema,
   simulateGeneratedRepairAuthor,
 } from '../dist/maintenance/generated-repair-author.js';
@@ -23,25 +24,19 @@ import {
 } from '../dist/maintenance/venue-runtime.js';
 import { replayCases, ReplayOutcomeMismatch } from './venue-acceptance.ts';
 
-/** The host supplies the frozen suite bound to the trusted installed bundle and an independent
- * failed outcome for its incident. Only candidateParser comes from the author. */
-export async function verifyVenueRepair(
+async function reproduceVenueFailure(
   store: MaintenanceStore,
   {
     suiteHash,
     incidentId,
     expectedFailure,
     coldEvidenceHash,
-    candidateParser,
-    compilerDirectory,
   }: {
     suiteHash: string;
     incidentId: string;
     expectedFailure: unknown;
     /** From the trusted cold handoff, never from the author or the suite expectation. */
     coldEvidenceHash?: string;
-    candidateParser: string;
-    compilerDirectory: string;
   },
 ) {
   const suite = await store.load(suiteHash, VenueReplaySuiteSchema);
@@ -135,7 +130,41 @@ export async function verifyVenueRepair(
       { cause: error },
     );
   }
+  return { suite, baseline, incident, input, failure, diagnostic, installed, loadInput };
+}
 
+/** The host supplies the frozen suite bound to the trusted installed bundle and an independent
+ * failed outcome for its incident. Only candidateParser comes from the author. */
+export async function verifyVenueRepair(
+  store: MaintenanceStore,
+  options: Parameters<typeof reproduceVenueFailure>[1] & {
+    candidateParser: string;
+    compilerDirectory: string;
+  },
+) {
+  return verifyRepairCandidate(store, options, await reproduceVenueFailure(store, options));
+}
+
+async function verifyRepairCandidate(
+  store: MaintenanceStore,
+  {
+    suiteHash,
+    incidentId,
+    coldEvidenceHash,
+    candidateParser,
+    compilerDirectory,
+  }: Parameters<typeof verifyVenueRepair>[1],
+  {
+    suite,
+    baseline,
+    incident,
+    input,
+    failure,
+    diagnostic,
+    installed,
+    loadInput,
+  }: Awaited<ReturnType<typeof reproduceVenueFailure>>,
+) {
   const candidate = VenueBundleResponseSchema.parse({
     ...baseline,
     parser: { ...baseline.parser, code: candidateParser },
@@ -195,6 +224,89 @@ export async function verifyVenueRepair(
     replayHash,
     installedCases: suite.cases.length,
   };
+}
+
+/** Operator only. Supply `cold` from a fresh, authenticated readIncidentHandoff, an
+ * independently frozen suite, and a separately pinned approval of only the public evidence.
+ * This issues an opaque private receipt after verification. It has no staging or install path. */
+export async function runVerifiedGeneratedRepair(
+  options: Omit<Parameters<typeof dispatchGeneratedRepairAuthor>[0], 'format'> &
+    (
+      | { decision: 'healthy' }
+      | {
+          decision: 'parser-layout';
+          incidentId: string;
+          cold: {
+            input: unknown;
+            expectedFailure: unknown;
+            coldEvidenceHash: string;
+            body: Uint8Array;
+          };
+        }
+    ),
+) {
+  if (options.decision === 'healthy') return { status: 'skipped' } as const;
+  assert(
+    options.decision === 'parser-layout',
+    'Only a parser-layout incident qualifies for repair',
+  );
+  const { store, cold, incidentId, compilerDirectory } = options;
+  const approval = GeneratedRepairApprovalSchema.parse(options.approval);
+  assert.equal(digest(canonical(approval)), options.approvedHash, 'Repair approval mismatch');
+  const input = ReplayGraphManifestSchema.parse(cold.input);
+  const failure = SourceOutcomeSchema.parse(cold.expectedFailure);
+  const { coldEvidenceHash } = cold;
+  assert(
+    coldEvidenceHash === digest(canonical({ input, expectedFailure: failure })) &&
+      approval.incidentKey === coldEvidenceHash,
+    'Repair approval must bind the authenticated cold evidence',
+  );
+  const { suiteHash } = approval;
+  const suite = await store.load(suiteHash, VenueReplaySuiteSchema);
+  assert.equal(
+    suite.cases.find(({ id }) => id === incidentId)?.inputHash,
+    digest(canonical(input)),
+    'Frozen incident differs from the authenticated graph',
+  );
+  assert(
+    input.responses.length === 1 && input.responses[0]!.captureHash === digest(cold.body),
+    'Cold response bytes differ from the authenticated graph',
+  );
+  await store.put(cold.body);
+  const context = {
+    suiteHash,
+    incidentId,
+    expectedFailure: failure,
+    coldEvidenceHash,
+    compilerDirectory,
+  };
+  const reproduced = await reproduceVenueFailure(store, context);
+  assert(
+    approval.publicEvidence.incumbentParser === reproduced.baseline.parser.code &&
+      approval.publicEvidence.diagnostic === reproduced.diagnostic.code,
+    'Public evidence must describe the installed parser and recorded failure',
+  );
+  const author = await dispatchGeneratedRepairAuthor({
+    ...options,
+    approval,
+    format: reproduced.baseline.format,
+  });
+  if (author.status !== 'candidate') return author;
+  const { parser, evidence } = author;
+  let proof;
+  try {
+    proof = await verifyRepairCandidate(store, { ...context, candidateParser: parser }, reproduced);
+  } catch (error) {
+    return { status: 'verification-failed', evidence, error } as const;
+  }
+  const modelReceiptHash = await store.put(
+    canonical({
+      ...evidence,
+      origin: 'model-output',
+      productionEligible: true,
+    }),
+  );
+  return { status: 'verified-model-output', parser, proof, modelReceiptHash } as const;
 }
 
 /** Compose the synthetic author with independent saved-input verification. Neither

@@ -83,6 +83,14 @@ After building the collector, call [`deriveIndependentRepairExpectation`](../../
 
 Supply two separately authenticated `{ report, input }` pairs: an earlier accepted provider result with its native programme response, and the quarantined provider result with its original cold graph (`previous: null`). The function checks their bindings; it does not authenticate storage or select the prior for the caller. The recipe establishes closure and native identity coverage and restores only the redundant attribute in memory. The incumbent must match the complete expectation projected from the accepted report, including notices and diagnostics. Keep the returned graph, recorded failure and training expectation private. A derived result supplies one case for the existing verifier and does not replace the other replay splits, authorize repair, or alter staging or collection.
 
+## Operator-only generated repair
+
+After building the collector, call [`runVerifiedGeneratedRepair`](../../acceptance/venue-repair-verification.ts) from a trusted operator process. Pass `decision: 'parser-layout'`, `cold` from a fresh authenticated `readIncidentHandoff(...).verifier`, the frozen suite's `incidentId`, the pinned compiler directory, a private maintenance store, and the dedicated non-resetting repair key and durable CAS journal store. Provision `liveGeneratedRepairJournalKey` with `emptyGeneratedRepairJournal` by create-if-absent before use. Never initialize it from the dispatcher or copy the simulator's journal into it. A `healthy` decision skips generation and accounting.
+
+Pass `approval` and its separately reviewed `approvedHash`. Set `approval.incidentKey` to `cold.coldEvidenceHash` and `approval.suiteHash` to the private suite containing that exact graph. Include only the approved public excerpt, incumbent parser and diagnostic in `publicEvidence`. The live author pins Sonnet 5.6 to Anthropic with medium reasoning, `max_tokens: 8192`, and a 120-second completion timeout. Pricing must cover at least $4/$10 per million input/output tokens and 8192 input overhead tokens. Each invocation allows one completion, after the installed parser reproduces the failure and Docker isolation and the pinned compiler pass preflight.
+
+Only `verified-model-output` returns `{ parser, proof, modelReceiptHash }` for separate staging review. `accounting-hold`, `rejected`, and `verification-failed` can carry private attempt evidence, never a staging receipt. Keep all of this material private. This entry point neither stages nor activates a collector. The simulation still uses its dummy key and separate journal and never emits an eligible receipt.
+
 ## Legacy replacement preflight
 
 `planLegacyReplacement` is an offline, read-only preflight for reviewed

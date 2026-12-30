@@ -7,11 +7,13 @@ import { SourceOutcomeSchema } from '@raus-in-berlin/events';
 import { expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import {
+  runVerifiedGeneratedRepair,
   simulateVerifiedGeneratedRepair,
   verifyVenueRepair,
 } from '../acceptance/venue-repair-verification.js';
 import { generatedProviders } from '../dist/generated-venues/index.js';
 import { canonical, createMaintenanceStore, digest } from '../dist/maintenance/candidates.js';
+import { liveGeneratedRepairJournalKey } from '../dist/maintenance/generated-repair-budget.js';
 import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
 import {
   ReplayInputSchema,
@@ -237,8 +239,140 @@ it.skipIf(
       expect(proof.candidateSuiteHash).not.toBe(suiteHash);
       expect(report.results.map(({ id }) => id)).toEqual(rows.map(({ id }) => id));
 
-      // Recreate a disposable trusted Git base with v11 active. Only this sandbox models a
-      // live-origin receipt; the actual simulator and its ledger remain ineligible.
+      const liveApproval = {
+        ...approval,
+        incidentKey: coldEvidenceHash,
+        pricing: {
+          ...syntheticRepairPricing,
+          id: 'live-path-offline-fixture',
+          fixedNanoUsd: '0',
+          inputNanoUsdPerToken: '4000',
+          outputNanoUsdPerToken: '10000',
+          inputProtocolOverheadTokens: 8192,
+        },
+      };
+      const cold = {
+        input: coldInput,
+        body: Buffer.from(coldBody),
+        expectedFailure,
+        coldEvidenceHash,
+      };
+      const paidJournal = fakeRepairJournal(undefined, liveGeneratedRepairJournalKey);
+      const apiKey = 'fake-dedicated-key-for-offline-test';
+      const good = fakeRepairTransport({
+        expectedKey: apiKey,
+        parser: candidateParser,
+        cost: 0.045506,
+        onCompletion(body) {
+          expect(body).toMatchObject({ max_tokens: 8192, reasoning: { effort: 'medium' } });
+          expect(body).not.toHaveProperty('max_completion_tokens');
+          const messages = body.messages as { role: string; content: string }[];
+          expect(messages.find(({ role }) => role === 'user')?.content).toBe(
+            canonical(liveApproval.publicEvidence),
+          );
+          expect(paidJournal.ledgers()[0]?.attempts).toMatchObject([
+            { state: 'reserved', identity: { settings: { timeoutMs: 120_000 } } },
+          ]);
+        },
+      });
+      const options = {
+        decision: 'parser-layout' as const,
+        store,
+        journalStore: paidJournal.runner(),
+        apiKey,
+        cold,
+        incidentId: context.incidentId,
+        compilerDirectory: context.compilerDirectory,
+        approval: liveApproval,
+        approvedHash: digest(canonical(liveApproval)),
+      };
+      const offlineFetch = globalThis.fetch;
+      vi.stubGlobal('fetch', good.fetcher);
+      let verified;
+      try {
+        await expect(
+          runVerifiedGeneratedRepair({ ...options, decision: 'healthy' }),
+        ).resolves.toEqual({ status: 'skipped' });
+        await expect(
+          runVerifiedGeneratedRepair({
+            ...options,
+            cold: { ...cold, body: Buffer.from('other bytes') },
+          }),
+        ).rejects.toThrow('Cold response bytes differ');
+        const underpriced = {
+          ...liveApproval,
+          pricing: { ...liveApproval.pricing, outputNanoUsdPerToken: '9999' },
+        };
+        await expect(
+          runVerifiedGeneratedRepair({
+            ...options,
+            approval: underpriced,
+            approvedHash: digest(canonical(underpriced)),
+          }),
+        ).rejects.toThrow('Live repair requires current conservative Anthropic pricing');
+        await expect(
+          runVerifiedGeneratedRepair({
+            ...options,
+            compilerDirectory: join(root, 'missing-compiler'),
+          }),
+        ).rejects.toThrow('Pinned repair compiler preflight failed');
+        expect(good.calls).toEqual([]);
+        expect(paidJournal.state.writes).toBe(0);
+        verified = await runVerifiedGeneratedRepair(options);
+        expect(verified.status).toBe('verified-model-output');
+        if (verified.status !== 'verified-model-output')
+          throw new Error('Live path did not issue a verified receipt');
+        expect(verified.parser).toBe(candidateParser);
+        expect(verified.proof).toMatchObject({ suiteHash, coldEvidenceHash, installedCases: 6 });
+        expect(paidJournal.ledgers()[0]?.attempts).toMatchObject([
+          { state: 'settled', knownNanoUsd: '45506000' },
+        ]);
+        expect(good.calls).toEqual(['/api/v1/credits', '/api/v1/key', '/api/v1/chat/completions']);
+
+        const overlyBroad = fakeRepairTransport({
+          expectedKey: apiKey,
+          parser: baseline.replace(guard, ''),
+          cost: 0.045506,
+        });
+        vi.stubGlobal('fetch', overlyBroad.fetcher);
+        const second = { ...liveApproval, attempt: 2 };
+        const bad = await runVerifiedGeneratedRepair({
+          ...options,
+          approval: second,
+          approvedHash: digest(canonical(second)),
+        });
+        expect(bad).toMatchObject({
+          status: 'verification-failed',
+          evidence: { charge: 'known' },
+          error: { cause: { failed: [{ id: 'contradictory-card-month' }] } },
+        });
+        expect(bad).not.toHaveProperty('modelReceiptHash');
+        expect(overlyBroad.calls).toEqual(good.calls);
+
+        const ambiguous = fakeRepairTransport({
+          expectedKey: apiKey,
+          parser: candidateParser,
+          cost: null,
+        });
+        vi.stubGlobal('fetch', ambiguous.fetcher);
+        const third = { ...liveApproval, attempt: 3 };
+        const held = await runVerifiedGeneratedRepair({
+          ...options,
+          approval: third,
+          approvedHash: digest(canonical(third)),
+        });
+        expect(held).toMatchObject({ status: 'accounting-hold', evidence: { charge: 'unknown' } });
+        expect(held).not.toHaveProperty('modelReceiptHash');
+        expect(paidJournal.ledgers()[0]?.attempts[2]).toMatchObject({
+          state: 'unknown',
+          knownNanoUsd: null,
+        });
+      } finally {
+        vi.stubGlobal('fetch', offlineFetch);
+      }
+
+      // Exercise the unchanged staging consumer on the private receipt from the live path.
+      const { modelReceiptHash, proof: liveProof } = verified;
       const repository = join(root, 'base');
       const collector = 'apps/event-collector/';
       const generated = collector + 'src/generated-venues/bka-theater/';
@@ -303,12 +437,11 @@ it.skipIf(
       const publicBytes = canonical(
         rows.filter(({ input }) => input.runId !== incident.input.runId),
       );
-      const cold = { input: coldInput, body: coldBody, expectedFailure, coldEvidenceHash };
       const stage = (modelReceiptHash: string, override: Record<string, unknown> = {}) =>
         stageModelSuccessor({
           ...context,
           store,
-          proof,
+          proof: liveProof,
           modelReceiptHash,
           repository,
           candidateParser,
@@ -327,14 +460,13 @@ it.skipIf(
       await expect(stage(await pin(liveShape))).rejects.toThrow(
         'differs from the approved request',
       );
-      ledger.attempts[0].identity.promptVersion = 'generated-repair-v1';
-      const settled = { ...liveShape, ledgerHash: await pin(ledger) };
+      const settled = JSON.parse((await store.blob(modelReceiptHash)).toString());
       const response = JSON.parse((await store.blob(settled.responseHash!)).toString());
       const wrongResponse = { ...response, id: 'different-generation' };
       await expect(
         stage(await pin({ ...settled, responseHash: await pin(wrongResponse) })),
       ).rejects.toThrow('differs from the settled generation');
-      const unknown = structuredClone(ledger);
+      const unknown = JSON.parse((await store.blob(settled.ledgerHash)).toString());
       Object.assign(unknown.attempts[0], { state: 'unknown', knownNanoUsd: null });
       Object.assign(unknown.attempts[0].settlement, { charge: 'unknown' });
       unknown.attempts[0].settlement.metadata.costUsd = null;
@@ -352,7 +484,7 @@ it.skipIf(
         suiteHash,
       });
       await expect(
-        stage(await pin(settled), { proof: { ...proof, replayHash: wrongReplayHash } }),
+        stage(await pin(settled), { proof: { ...liveProof, replayHash: wrongReplayHash } }),
       ).rejects.toThrow('receipt names a different suite');
       await expect(
         stage(await pin(settled), {
@@ -365,14 +497,14 @@ it.skipIf(
       await expect(
         stage(await pin(settled), {
           cold: { ...cold, coldEvidenceHash: undefined },
-          proof: { ...proof, coldEvidenceHash: undefined },
+          proof: { ...liveProof, coldEvidenceHash: undefined },
         }),
       ).rejects.toThrow('Cold evidence differs from the verifier receipt');
       await expect(readFile(join(root, 'staged', collector, fixturePath))).rejects.toMatchObject({
         code: 'ENOENT',
       });
 
-      const staged = await stage(await pin(settled));
+      const staged = await stage(modelReceiptHash);
       expect(staged).toMatchObject({
         outcome: 'reviewed-generated-transition',
         replayTests: [replayPath],
