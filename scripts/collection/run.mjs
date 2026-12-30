@@ -85,10 +85,42 @@ import {
 
 const unknownMetadata = 'master-unknown-metadata';
 const isolationFailure = 'generated-transition-isolation-failed';
-// One native GitHub weekly slot, 09:00–12:00 Europe/Berlin on 6 January.
-// Vercel dispatches and manual dispatches with its marker are indistinguishable here.
-const replaySlotStart = Date.parse('2027-01-06T08:00:00Z');
+// One weekly gate winner, 08:00–12:00 Europe/Berlin on 6 January.
+const replaySlotStart = Date.parse('2027-01-06T07:00:00Z');
 const replaySlotEnd = Date.parse('2027-01-06T11:00:00Z');
+
+async function pilotWeeklyTrigger(env) {
+  if (env.GITHUB_EVENT_NAME === 'schedule') return env.COLLECTION_SCHEDULE === weeklyCron;
+  // Pin the established scheduler's GitHub principal. An owner dispatch with
+  // the same inputs is indistinguishable from a dispatch by the scheduler.
+  if (
+    env.GITHUB_EVENT_NAME !== 'workflow_dispatch' ||
+    env.GITHUB_ACTOR !== 'blessanm86' ||
+    env.GITHUB_ACTOR_ID !== '937065'
+  )
+    return false;
+  try {
+    const { inputs } = JSON.parse(await readFile(env.GITHUB_EVENT_PATH, 'utf8'));
+    if (inputs?.mode !== 'collect-and-publish' || inputs.vercel_weekly !== 'true') return false;
+    // GitHub can materialize defaults omitted by the existing schedule sender.
+    const defaults = {
+      venue: '',
+      baseline_fingerprint: '',
+      baseline_note: '',
+      transient_retry_for: '',
+      expected_publication_key: '',
+      defer_publication: 'false',
+    };
+    return Object.entries(inputs).every(
+      ([key, value]) =>
+        key === 'mode' ||
+        key === 'vercel_weekly' ||
+        (Object.hasOwn(defaults, key) && defaults[key] === value),
+    );
+  } catch {
+    return false;
+  }
+}
 
 export async function collectionRequest(env, registry, readEvent = readFile) {
   const mode = env.COLLECTION_MODE || 'collect-and-publish';
@@ -538,8 +570,6 @@ async function runCheckpointedCollection({
       env.GITHUB_JOB === 'collect' &&
       env.GITHUB_REF === 'refs/heads/main' &&
       env.GITHUB_SHA === sourceCommit &&
-      env.GITHUB_EVENT_NAME === 'schedule' &&
-      env.COLLECTION_SCHEDULE === weeklyCron &&
       env.COLLECTION_WEEKLY === 'true' &&
       env.GITHUB_RUN_ATTEMPT === '1' &&
       !env.COLLECTION_TRANSIENT_RETRY_FOR &&
@@ -547,7 +577,8 @@ async function runCheckpointedCollection({
       /^[1-9]\d*$/.test(env.GITHUB_RUN_ID ?? '') &&
       Number.isSafeInteger(workflowRun) &&
       Date.now() >= replaySlotStart &&
-      Date.now() < replaySlotEnd
+      Date.now() < replaySlotEnd &&
+      (await pilotWeeklyTrigger(env))
         ? {
             workflowRun,
             installed: new Set(catalog.filter(({ active }) => active).map((p) => p.providerId)),

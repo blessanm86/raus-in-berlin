@@ -42,6 +42,7 @@ import {
   publishSnapshot,
   readPublicationPointer,
   readSnapshotPublication,
+  stageR2Release,
 } from '../collection/snapshot-publication.mjs';
 import { stageAgentSuccessor } from '../collection/stage-agent-successor.mjs';
 import { captureRoot } from './retained-evidence.mjs';
@@ -1259,9 +1260,11 @@ test('dense rolling checkpoints retain newest complete graphs within the aggrega
   );
 });
 
-test('only the opted-in native weekly slot captures a generated parser failure', async (t) => {
+test('only the opted-in weekly gate winner captures a generated parser failure', async (t) => {
   const scratch = await temp(t);
-  const now = '2027-01-06T08:00:00.000Z';
+  // Replay the shape of Actions run 52699227531: first main dispatch by
+  // blessanm86 (937065), weekly gate admitted, 08:00:20 Berlin one week earlier.
+  const now = '2027-01-06T07:00:20.000Z';
   const healthy = syntheticBundle();
   // Use an active catalog ID with a disposable registry and synthetic parser/body.
   const providerId = 'provider:kulturhaus-insel-berlin';
@@ -1327,13 +1330,19 @@ test('only the opted-in native weekly slot captures a generated parser failure',
     },
   });
   for (const variant of [
-    'pilot',
+    'weekly-dispatch',
+    'owner-dispatch',
+    'native-fallback',
     'unset',
+    'early',
     'expired',
     'other-week',
     'rerun',
     'sweep',
-    'dispatch',
+    'manual',
+    'other-actor',
+    'gate-loser',
+    'wrong-input',
     'scoped',
     'retry',
   ]) {
@@ -1342,6 +1351,8 @@ test('only the opted-in native weekly slot captures a generated parser failure',
     const root = await mkdtemp(join(scratch, `${variant}-`));
     const event = join(root, 'event.json');
     const scoped = ['scoped', 'retry'].includes(variant);
+    const schedule = ['native-fallback', 'sweep'].includes(variant);
+    const capture = ['weekly-dispatch', 'owner-dispatch', 'native-fallback'].includes(variant);
     const retry = variant === 'retry' ? healthy.providerId : '';
     const venue = scoped ? healthy.registry.providers[0].venueId : '';
     await writeFile(
@@ -1349,10 +1360,15 @@ test('only the opted-in native weekly slot captures a generated parser failure',
       JSON.stringify({
         inputs: {
           mode: 'collect-and-publish',
-          venue,
-          defer_publication: 'false',
-          transient_retry_for: retry,
-          vercel_weekly: 'true',
+          vercel_weekly: ['manual', 'scoped', 'retry'].includes(variant) ? 'false' : 'true',
+          ...(variant !== 'weekly-dispatch' && {
+            venue,
+            defer_publication: 'false',
+            transient_retry_for: retry,
+            baseline_fingerprint: '',
+            baseline_note: '',
+            expected_publication_key: variant === 'wrong-input' ? 'unexpected' : '',
+          }),
         },
       }),
     );
@@ -1366,22 +1382,29 @@ test('only the opted-in native weekly slot captures a generated parser failure',
       GITHUB_REF: 'refs/heads/main',
       GITHUB_SHA: head,
       GITHUB_RUN_ATTEMPT: variant === 'rerun' ? '2' : '1',
-      GITHUB_RUN_ID: '501',
-      GITHUB_EVENT_NAME: variant === 'dispatch' || scoped ? 'workflow_dispatch' : 'schedule',
+      GITHUB_RUN_ID: '52699227531',
+      GITHUB_EVENT_NAME: schedule ? 'schedule' : 'workflow_dispatch',
       GITHUB_EVENT_PATH: event,
-      GITHUB_ACTOR: 'github-actions[bot]',
-      COLLECTION_WEEKLY: 'true',
-      COLLECTION_SCHEDULE: variant === 'sweep' ? '30 14-22/2 * * 3' : '0 9 * * 3',
+      GITHUB_ACTOR:
+        variant === 'retry'
+          ? 'github-actions[bot]'
+          : variant === 'other-actor'
+            ? 'other-user'
+            : 'blessanm86',
+      GITHUB_ACTOR_ID: variant === 'other-actor' ? '12345' : '937065',
+      COLLECTION_WEEKLY: variant === 'gate-loser' || variant === 'manual' || scoped ? '' : 'true',
+      COLLECTION_SCHEDULE: schedule ? (variant === 'sweep' ? '30 14-22/2 * * 3' : '0 9 * * 3') : '',
       COLLECTION_VENUE: venue,
       COLLECTION_TRANSIENT_RETRY_FOR: retry,
       ...(variant !== 'unset' && { COLLECTION_FAILED_REPLAY_SLOT: '2027-01-06' }),
     };
     const clock =
-      variant === 'expired'
-        ? '2027-01-06T11:00:00.000Z'
-        : variant === 'other-week'
-          ? '2027-01-13T08:00:00.000Z'
-          : now;
+      {
+        early: '2027-01-06T06:59:59.999Z',
+        expired: '2027-01-06T11:00:00.000Z',
+        'other-week': '2027-01-13T07:00:20.000Z',
+        'native-fallback': '2027-01-06T08:00:20.000Z',
+      }[variant] ?? now;
     t.mock.timers.setTime(Date.parse(clock));
     requests.length = 0;
     log.mock.resetCalls();
@@ -1411,13 +1434,14 @@ test('only the opted-in native weekly slot captures a generated parser failure',
     const counts = log.mock.calls.find(
       ({ arguments: [label] }) => label === 'Failed replay pilot:',
     );
-    if (variant === 'pilot') {
+    if (capture) {
+      assert(counts, `${variant} must enter the pilot`);
       assert.deepEqual(JSON.parse(counts.arguments[1]), {
         sealed: 1,
         retained: 1,
         fallback: false,
       });
-      assert.equal(cold.binding.workflowRun, 501);
+      assert.equal(cold.binding.workflowRun, 52699227531);
       assert.equal(cold.binding.sourceCommit, head);
       assert.deepEqual(
         cold.binding.graphs.map((g) => g.providerId),
@@ -1425,9 +1449,17 @@ test('only the opted-in native weekly slot captures a generated parser failure',
       );
       const incident = await readFile(join(root, 'collection-incidents/summary.json'), 'utf8');
       assert.equal(JSON.parse(incident).collectorRunId, cold.binding.runId);
+      const release = join(root, 'release');
+      await stageR2Release(store, release);
+      const stagedProvenance = await readFile(
+        join(release, 'events.public.provenance.json'),
+        'utf8',
+      );
+      assert.equal(stagedProvenance, published.provenanceBytes.toString());
+      assert(!Object.hasOwn(JSON.parse(stagedProvenance), 'checkpoint'));
       for (const output of [
         incident,
-        published.provenanceBytes.toString(),
+        stagedProvenance,
         JSON.stringify(log.mock.calls.map((call) => call.arguments)),
       ]) {
         assert(!output.includes(manifestSha256));
