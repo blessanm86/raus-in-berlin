@@ -29,6 +29,42 @@ jobs:
       actions: read
       id-token: write
 
+  recovery-report:
+    name: 14-day collector recovery
+    if: github.ref == 'refs/heads/main' && github.event.schedule == '37 0,6,12,18 * * *' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      issues: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            /scripts/collection/incident-brief.mjs
+            /scripts/collection/incident-evidence.mjs
+            /scripts/collection/incident-triage.mjs
+            /scripts/collection/recovery-report.mjs
+            /scripts/collection/weekly-collection.mjs
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.15.1'
+      - name: Summarize the authenticated queue and outcomes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/recovery"
+          node scripts/collection/incident-brief.mjs --recovery > "$RUNNER_TEMP/recovery/summary.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: collector-recovery
+          path: ${{ runner.temp }}/recovery/summary.json
+          retention-days: 21
+
   production-watch:
     name: Scheduled production release watch
     if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'

@@ -96,7 +96,10 @@ test('R2 release staging and the web loader preserve the programme when status i
     if (env === undefined) delete process.env.PUBLIC_SNAPSHOT_DIR;
     else process.env.PUBLIC_SNAPSHOT_DIR = env;
   });
-  assert.equal((await stageR2Release(store, validDir)).weeklyStatus, true);
+  const staged = await stageR2Release(store, validDir);
+  assert.equal(staged.weeklyStatus, true);
+  const nextContentKey = sha256(sha256(next.bytes) + sha256(next.provenanceBytes));
+  assert.equal(staged.publicationFingerprint, sha256(nextContentKey));
   assert.deepEqual(
     (await import('../../apps/web/src/lib/weekly-status.ts?available')).weeklyStatus,
     status,
