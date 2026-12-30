@@ -21,8 +21,11 @@ import {
   freezeVenueReplaySuite,
   VenueReplayReportSchema,
 } from '../dist/maintenance/venue-replay.js';
-import { budgetLedgerPath, readBudgetLedger } from '../dist/models/budget.js';
-import { fakeRepairTransport, syntheticRepairPricing } from './helpers/generated-repair.js';
+import {
+  fakeRepairJournal,
+  fakeRepairTransport,
+  syntheticRepairPricing,
+} from './helpers/generated-repair.js';
 
 // The graph compiler image is only pre-pulled for generated qualification, not ordinary CI.
 it.skipIf(
@@ -172,7 +175,7 @@ it.skipIf(
         },
         pricing: syntheticRepairPricing,
       };
-      const ledgerDirectory = join(root, 'ledgers');
+      const journal = fakeRepairJournal();
       const fake = fakeRepairTransport({
         parser: candidateParser,
         async onCompletion(body) {
@@ -180,14 +183,7 @@ it.skipIf(
           expect(messages.find(({ role }) => role === 'user')?.content).toBe(
             canonical(approval.publicEvidence),
           );
-          const journal = await readBudgetLedger(
-            budgetLedgerPath(
-              join(ledgerDirectory, 'generated-repair-simulation'),
-              `generated-repair:${approval.incidentKey}`,
-              'parser-repair',
-            ),
-          );
-          expect(journal?.attempts).toMatchObject([
+          expect(journal.ledgers()[0]?.attempts).toMatchObject([
             { state: 'reserved', reservedNanoUsd: '1250000000' },
           ]);
         },
@@ -195,7 +191,7 @@ it.skipIf(
       const result = await simulateVerifiedGeneratedRepair({
         decision: 'parser-layout',
         store,
-        ledgerDirectory,
+        journalStore: journal.runner(),
         fakeTransport: fake.fetcher,
         approval,
         approvedHash: digest(canonical(approval)),

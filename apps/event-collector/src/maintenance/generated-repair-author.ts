@@ -1,35 +1,27 @@
-import { readdir, readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
-import { setTimeout as delay } from 'node:timers/promises';
 import { OpenRouter } from '@openrouter/sdk';
 import { HTTPClient, type Fetcher } from '@openrouter/sdk/lib/http.js';
 import { z } from 'zod';
-import {
-  BudgetDenied,
-  budgetLedgerPath,
-  createDurableAttemptGate,
-  exposureNanoUsd,
-  PricingPolicySchema,
-  readBudgetLedger,
-  reservationBound,
-  usdToNanoCeil,
-} from '../models/budget.js';
+import { BudgetDenied, PricingPolicySchema, usdToNanoCeil } from '../models/budget.js';
 import { createOpenRouterAdapter } from '../models/openrouter.js';
-import { StorageLocked, withMasterWriter } from '../storage/master.js';
 import {
   canonical,
   digest,
   type MaintenanceStore,
   ModelParserResponseSchema,
 } from './candidates.js';
+import {
+  createGeneratedRepairBudget,
+  type GeneratedRepairJournalStore,
+} from './generated-repair-budget.js';
 
 const model = 'anthropic/claude-sonnet-5.6';
 const provider = 'Anthropic';
 const purpose = 'parser-repair';
-const incidentCap = '5000000000';
-const monthCap = 40_000_000_000n;
 const key = 'dummy-generated-repair-simulation';
 const sha = z.string().regex(/^[a-f0-9]{64}$/);
+const rejection = z.strictObject({
+  error: z.strictObject({ code: z.number().int(), message: z.string() }),
+});
 const settings = {
   model,
   allowedProviders: [provider],
@@ -41,7 +33,7 @@ const settings = {
 } as const;
 export const GeneratedRepairApprovalSchema = z.strictObject({
   incidentKey: sha,
-  attempt: z.number().int().min(1).max(5),
+  attempt: z.number().int().positive(),
   suiteHash: sha,
   reviewedBy: z.string().trim().min(1).max(128),
   validUntil: z.iso.datetime(),
@@ -67,7 +59,7 @@ export async function simulateGeneratedRepairAuthor(options: {
   approval?: unknown;
   approvedHash?: string;
   store: MaintenanceStore;
-  ledgerDirectory: string;
+  journalStore: GeneratedRepairJournalStore;
   fakeTransport: Fetcher;
   clock?: () => Date;
 }) {
@@ -87,39 +79,8 @@ export async function simulateGeneratedRepairAuthor(options: {
   const expires = Date.parse(approval.validUntil);
   if (now().getTime() >= expires) throw new Error('Repair approval expired');
   await options.store.put(canonical(approval));
-  const directory = resolve(options.ledgerDirectory, 'generated-repair-simulation');
   const runId = `generated-repair:${approval.incidentKey}`;
   const attemptId = `${runId}:${approval.attempt}`;
-  const pricing = [approval.pricing];
-  let reservedAt: Date | undefined;
-  const journal = createDurableAttemptGate({
-    ledgerDirectory: directory,
-    runId,
-    purpose,
-    parserCapNanoUsd: incidentCap,
-    pricing,
-    clock: () => reservedAt ?? now(),
-  });
-
-  // Every authorization AND settlement takes the same outer writer lock. The
-  // incident journal is still the sole persisted authority (no dual-write crash window).
-  async function shared<T>(action: () => Promise<T>) {
-    const until = Date.now() + 3_000;
-    while (true) {
-      let entered = false;
-      try {
-        return await withMasterWriter(join(directory, 'monthly'), async (writer) => {
-          entered = true;
-          await writer.assertOwnership();
-          return action();
-        });
-      } catch (error) {
-        if (entered || !(error instanceof StorageLocked) || Date.now() >= until) throw error;
-        await delay(20);
-      }
-    }
-  }
-
   const sdk = new OpenRouter({
     apiKey: key,
     serverURL: 'https://openrouter.ai/api/v1',
@@ -127,91 +88,65 @@ export async function simulateGeneratedRepairAuthor(options: {
     timeoutMs: 1_000,
     httpClient: new HTTPClient({ fetcher: options.fakeTransport }),
   });
+  const journal = createGeneratedRepairBudget({
+    store: options.journalStore,
+    runId,
+    suiteHash: approval.suiteHash,
+    pricing: approval.pricing,
+    expires,
+    now,
+    async availableFunds() {
+      const { data: account } = await sdk.credits.getCredits();
+      const { data: repairKey } = await sdk.apiKeys.getCurrentKeyMetadata();
+      if (
+        repairKey.isManagementKey ||
+        repairKey.isProvisioningKey ||
+        repairKey.limitReset !== null ||
+        repairKey.limit === null ||
+        repairKey.limitRemaining === null ||
+        repairKey.limitRemaining > repairKey.limit
+      )
+        throw new BudgetDenied('A capped non-resetting repair key is required');
+      return {
+        account: usdToNanoFloor(account.totalCredits) - usdToNanoCeil(account.totalUsage),
+        repairKey: usdToNanoFloor(repairKey.limitRemaining),
+        expires: repairKey.expiresAt?.getTime() ?? Infinity,
+      };
+    },
+  });
   let responseHash: string | undefined;
+  let confirmedRejection = false;
+  let settledAsFree = false;
   const worker = createOpenRouterAdapter({
     apiKey: key,
     fetcher: options.fakeTransport,
     maxConcurrent: 1,
     gateTimeoutMs: 8_000,
     observerTimeoutMs: 2_000,
-    async captureResponse(body) {
+    async captureResponse(body, status) {
       responseHash = await options.store.put(body);
+      // Only a complete, recognized pre-generation rejection proves zero cost.
+      // An ambiguous 5xx, bad envelope, or a response with generation data still holds the bound.
+      if ([400, 401, 402, 403, 404, 413, 422, 429].includes(status)) {
+        try {
+          confirmedRejection = rejection.safeParse(JSON.parse(body)).data?.error.code === status;
+        } catch {
+          // A truncated or invalid body is not grounds to release a reservation.
+        }
+      }
     },
     gate: {
-      authorize: (identity) =>
-        shared(async () => {
-          const observedAt = now();
-          const month = observedAt.toISOString().slice(0, 7);
-          const nextMonth = Date.UTC(observedAt.getUTCFullYear(), observedAt.getUTCMonth() + 1, 1);
-          const bound = reservationBound(identity, pricing, observedAt);
-          let localFunds = 0n;
-          let monthExposure = 0n;
-          let incidentExposure = 0n;
-          for (const filename of await readdir(directory)) {
-            if (!/^[a-f0-9]{64}\.json$/.test(filename)) continue;
-            const path = join(directory, filename);
-            const ledger = await readBudgetLedger(path);
-            if (
-              !ledger ||
-              ledger.purpose !== purpose ||
-              !/^generated-repair:[a-f0-9]{64}$/.test(ledger.runId) ||
-              ledger.capNanoUsd !== incidentCap ||
-              budgetLedgerPath(directory, ledger.runId, purpose) !== path ||
-              ledger.blockedReason
-            )
-              throw new BudgetDenied('Shared repair journal needs attention');
-            for (const row of ledger.attempts) {
-              if (row.identity.attemptId === attemptId)
-                throw new BudgetDenied('Duplicate repair delivery');
-              const exposure = exposureNanoUsd({ attempts: [row] });
-              if (ledger.runId === runId) incidentExposure += exposure;
-              if (row.createdAt.slice(0, 7) === month) monthExposure += exposure;
-              // A remote snapshot does not prove which charges it includes. Debit
-              // all local exposure conservatively, including old unresolved holds.
-              localFunds += exposure;
-            }
-          }
-          if (incidentExposure + bound.reserved > BigInt(incidentCap))
-            throw new BudgetDenied('Incident budget exhausted');
-          if (monthExposure + bound.reserved > monthCap)
-            throw new BudgetDenied('UTC month budget exhausted');
-
-          const { data: account } = await sdk.credits.getCredits();
-          const { data: repairKey } = await sdk.apiKeys.getCurrentKeyMetadata();
-          if (
-            repairKey.isManagementKey ||
-            repairKey.isProvisioningKey ||
-            repairKey.limitReset !== null ||
-            repairKey.limit === null ||
-            repairKey.limitRemaining === null ||
-            repairKey.limitRemaining > repairKey.limit
-          )
-            throw new BudgetDenied('A capped non-resetting repair key is required');
-          const funds = {
-            account: usdToNanoFloor(account.totalCredits) - usdToNanoCeil(account.totalUsage),
-            repairKey: usdToNanoFloor(repairKey.limitRemaining),
-          };
-          if (localFunds + bound.reserved > funds.account)
-            throw new BudgetDenied('Account credit unavailable');
-          if (localFunds + bound.reserved > funds.repairKey)
-            throw new BudgetDenied('Repair key headroom unavailable');
-          const notAfter = Math.min(
-            expires,
-            nextMonth,
-            Date.parse(bound.policy.validUntil),
-            repairKey.expiresAt?.getTime() ?? Infinity,
-          );
-          reservedAt = now();
-          if (reservedAt.getTime() >= notAfter || reservedAt.getTime() < observedAt.getTime())
-            throw new BudgetDenied('Repair authorization expired or clock moved backwards');
-          try {
-            const receipt = await journal.authorize(identity);
-            return { ...receipt, dispatchNotAfter: new Date(notAfter).toISOString() };
-          } finally {
-            reservedAt = undefined;
-          }
-        }),
-      settle: (result) => shared(() => journal.settle(result)),
+      authorize: journal.authorize,
+      async settle(result) {
+        const free =
+          confirmedRejection && result.responseEvidenceRecorded && result.charge === 'unknown';
+        await journal.settle(
+          free
+            ? { ...result, charge: 'known', metadata: { ...result.metadata, costUsd: 0 } }
+            : result,
+        );
+        settledAsFree = Boolean(free);
+      },
     },
   });
   const result = await worker.attempt({
@@ -224,8 +159,7 @@ export async function simulateGeneratedRepairAuthor(options: {
     input: canonical(approval.publicEvidence),
     output: { kind: 'json', name: 'generated_parser', schema: ModelParserResponseSchema },
   });
-  const ledgerBytes = await readFile(journal.ledgerPath);
-  const ledgerHash = await options.store.put(ledgerBytes);
+  const ledgerHash = await options.store.put(journal.snapshot());
   const receipt = {
     origin: 'synthetic',
     productionEligible: false,
@@ -233,9 +167,9 @@ export async function simulateGeneratedRepairAuthor(options: {
     ledgerHash,
     reservationId: result.reservationId,
     responseHash: responseHash ?? null,
-    charge: result.charge,
+    charge: settledAsFree ? 'known' : result.charge,
   } as const;
-  if (!result.settlementRecorded || result.charge === 'unknown')
+  if (!result.settlementRecorded || receipt.charge === 'unknown')
     return { status: 'accounting-hold', receipt } as const;
   if (
     result.charge !== 'known' ||
