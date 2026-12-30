@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import { SourceOutcomeSchema } from '@raus-in-berlin/events';
 import { canonical, digest, type MaintenanceStore } from '../dist/maintenance/candidates.js';
 import {
+  GeneratedRepairApprovalSchema,
+  simulateGeneratedRepairAuthor,
+} from '../dist/maintenance/generated-repair-author.js';
+import {
   ReplayGraphManifestSchema,
   ReplayInputSchema,
   VenueBundleResponseSchema,
@@ -162,4 +166,43 @@ export async function verifyVenueRepair(
     replayHash,
     installedCases: suite.cases.length,
   };
+}
+
+/** Compose the synthetic author with independent saved-input verification. Neither
+ * verifier input nor private expectations are model input, and nothing is staged. */
+export async function simulateVerifiedGeneratedRepair(
+  options: Parameters<typeof simulateGeneratedRepairAuthor>[0] & {
+    verifier?: Omit<Parameters<typeof verifyVenueRepair>[1], 'candidateParser'>;
+  },
+) {
+  if (options.decision === 'healthy') return { status: 'skipped' } as const;
+  const approval = GeneratedRepairApprovalSchema.parse(options.approval);
+  const verifier = options.verifier;
+  assert(
+    verifier && approval.suiteHash === verifier.suiteHash,
+    'Approval must bind the verifier suite',
+  );
+  const suite = await options.store.load(verifier.suiteHash, VenueReplaySuiteSchema);
+  const baseline = await options.store.load(suite.bundleHash, VenueBundleResponseSchema);
+  const failure = SourceOutcomeSchema.parse(verifier.expectedFailure);
+  assert(
+    baseline.registry.sources.length === 1 &&
+      failure.status !== 'success' &&
+      approval.publicEvidence.incumbentParser === baseline.parser.code &&
+      approval.publicEvidence.diagnostic === failure.diagnostics[0]?.code,
+    'Public evidence must describe the installed parser and recorded failure',
+  );
+  const author = await simulateGeneratedRepairAuthor({ ...options, approval });
+  if (author.status !== 'candidate') return author;
+  const proof = await verifyVenueRepair(options.store, {
+    ...verifier,
+    expectedFailure: failure,
+    candidateParser: author.parser,
+  });
+  return {
+    status: 'verified-synthetic',
+    parser: author.parser,
+    receipt: author.receipt,
+    proof,
+  } as const;
 }

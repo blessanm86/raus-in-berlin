@@ -6,9 +6,12 @@ import { dirname, join } from 'node:path';
 import { SourceOutcomeSchema } from '@raus-in-berlin/events';
 import { expect, it } from 'vitest';
 import { z } from 'zod';
-import { verifyVenueRepair } from '../acceptance/venue-repair-verification.js';
+import {
+  simulateVerifiedGeneratedRepair,
+  verifyVenueRepair,
+} from '../acceptance/venue-repair-verification.js';
 import { generatedProviders } from '../dist/generated-venues/index.js';
-import { canonical, createMaintenanceStore } from '../dist/maintenance/candidates.js';
+import { canonical, createMaintenanceStore, digest } from '../dist/maintenance/candidates.js';
 import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
 import {
   ReplayInputSchema,
@@ -18,6 +21,8 @@ import {
   freezeVenueReplaySuite,
   VenueReplayReportSchema,
 } from '../dist/maintenance/venue-replay.js';
+import { budgetLedgerPath, readBudgetLedger } from '../dist/models/budget.js';
+import { fakeRepairTransport, syntheticRepairPricing } from './helpers/generated-repair.js';
 
 // The graph compiler image is only pre-pulled for generated qualification, not ordinary CI.
 it.skipIf(
@@ -153,7 +158,64 @@ it.skipIf(
         'Expected baseline failure must match the effective installed adapter version',
       );
 
-      const proof = await verifyVenueRepair(store, { ...context, candidateParser });
+      const approval = {
+        incidentKey: digest('synthetic-bka-repair'),
+        attempt: 1,
+        suiteHash,
+        reviewedBy: 'offline-test',
+        validUntil: '2099-01-01T00:00:00Z',
+        publicEvidence: {
+          disclosure: 'reviewed-public-only',
+          diagnostic: 'bka-programme-card-layout',
+          incumbentParser: baseline,
+          excerpt: '<article>Public fixture excerpt without a month attribute</article>',
+        },
+        pricing: syntheticRepairPricing,
+      };
+      const ledgerDirectory = join(root, 'ledgers');
+      const fake = fakeRepairTransport({
+        parser: candidateParser,
+        async onCompletion(body) {
+          const messages = body.messages as { role: string; content: string }[];
+          expect(messages.find(({ role }) => role === 'user')?.content).toBe(
+            canonical(approval.publicEvidence),
+          );
+          const journal = await readBudgetLedger(
+            budgetLedgerPath(
+              join(ledgerDirectory, 'generated-repair-simulation'),
+              `generated-repair:${approval.incidentKey}`,
+              'parser-repair',
+            ),
+          );
+          expect(journal?.attempts).toMatchObject([
+            { state: 'reserved', reservedNanoUsd: '1250000000' },
+          ]);
+        },
+      });
+      const result = await simulateVerifiedGeneratedRepair({
+        decision: 'parser-layout',
+        store,
+        ledgerDirectory,
+        fakeTransport: fake.fetcher,
+        approval,
+        approvedHash: digest(canonical(approval)),
+        verifier: context,
+      });
+      expect(result.status).toBe('verified-synthetic');
+      if (result.status !== 'verified-synthetic')
+        throw new Error('Expected verified synthetic repair');
+      expect(result.parser).toBe(candidateParser);
+      expect(result.receipt).toMatchObject({
+        origin: 'synthetic',
+        productionEligible: false,
+        charge: 'known',
+      });
+      const ledger = JSON.parse((await store.blob(result.receipt.ledgerHash)).toString());
+      expect(ledger.attempts).toMatchObject([
+        { id: result.receipt.reservationId, state: 'settled', knownNanoUsd: '250000000' },
+      ]);
+      expect(fake.calls).toEqual(['/api/v1/credits', '/api/v1/key', '/api/v1/chat/completions']);
+      const proof = result.proof;
       expect(proof).toMatchObject({
         suiteHash,
         baselineBundleHash: bundleHash,
