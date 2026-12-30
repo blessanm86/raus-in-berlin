@@ -196,6 +196,7 @@ export async function readIncidentHandoff({
       expectedFailure: failure,
       coldEvidenceHash: digest(canonical({ input: manifest, expectedFailure: failure })),
       body: Buffer.from(bytes),
+      ...(checkpointKind === 'ordinary' && { report: provider }),
       ...(corroboration && { corroboration }),
     },
   };

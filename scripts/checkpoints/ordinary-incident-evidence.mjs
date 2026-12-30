@@ -97,7 +97,7 @@ async function nativeGraph(files, read, report, ids, optional = false) {
     'Native sidecar does not identify the direct successful response',
   );
   checkNativeResponse(native, bodyEntry, source, report);
-  return { native, body: Buffer.from(await read(bodyEntry)), outcome: source };
+  return { native, body: Buffer.from(await read(bodyEntry)), outcome: source, report: provider };
 }
 
 /** Historical evidence only. Use readIncidentHandoff to check current routing before author access. */
