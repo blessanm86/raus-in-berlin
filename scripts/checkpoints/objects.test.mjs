@@ -14,6 +14,7 @@ import {
 } from './object-gc.mjs';
 import {
   TransferBudget,
+  prepareObjectCheckpoint,
   prepareObjectUploads,
   objectLatestKey,
   objectPolicy,
@@ -472,6 +473,54 @@ test('stale writer, interrupted pointer write and retry preserve exact authority
   await assert.rejects(f.save(old), /Stale/);
   assert.equal((await latest(f.store)).etag, head.etag);
 });
+
+test('review-bound saves refuse optional checkpoint substitution before writing', async (t) => {
+  const f = await fixture(t);
+  const now = at(0);
+  const migrationPlanSha256 = 'd'.repeat(64);
+  f.store.blobs.set('collector/v1/latest.json', {
+    bytes: Buffer.from(
+      JSON.stringify({ schemaVersion: 1, retiredByV2: migrationPlanSha256, retiredAt: now }),
+    ),
+    etag: 'legacy-fenced',
+  });
+  const overlay = join(f.parent, 'unreviewed');
+  await mkdir(join(overlay, 'data'), { recursive: true });
+  await writeFile(join(overlay, 'data/master.json'), '{"schemaVersion":1,"revision":2}');
+  let base = null;
+  const prepareOptional = async (stock) => ({
+    root: overlay,
+    plan: await prepareObjectCheckpoint({
+      root: overlay,
+      base,
+      sourceCommit,
+      validateMaster,
+      now,
+      checkpointId: stock.manifest.checkpointId,
+    }),
+  });
+  await assert.rejects(
+    f.save(null, { migrationPlanSha256, prepareOptional }),
+    /Optional checkpoint evidence cannot be combined with an approved save/,
+  );
+  assert.deepEqual(f.store.writes, []);
+
+  await f.save(null, { migrationPlanSha256 });
+  base = await latest(f.store);
+  f.store.writes.length = 0;
+  await assert.rejects(
+    f.save(base, {
+      prepareOptional,
+      preflight({ manifest }) {
+        assert.equal(manifest.files[0].sha256, base.manifest.files[0].sha256);
+      },
+    }),
+    /Optional checkpoint evidence cannot be combined with an approved save/,
+  );
+  assert.deepEqual(f.store.writes, []);
+  assert.equal((await latest(f.store)).etag, base.etag);
+});
+
 test('quota fails before writes and invalid immutable overwrite cannot be committed', async (t) => {
   const f = await fixture(t);
   const report = `data/runs/${'b'.repeat(64)}.json`;

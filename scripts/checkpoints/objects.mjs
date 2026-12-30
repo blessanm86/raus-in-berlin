@@ -496,7 +496,7 @@ export async function prepareObjectUploads({
   };
 }
 
-function encodeManifest(manifest, compressed) {
+function encodeManifest(manifest, compressed, { keepRecoveryIndex = false } = {}) {
   let canonical = json(manifest);
   const wire = () =>
     !compressed
@@ -505,7 +505,11 @@ function encodeManifest(manifest, compressed) {
         ? gzipSync(canonical)
         : null;
   let body = wire();
-  if ((!body || body.length > limits.metadata) && manifest.retained.some((r) => r.objects)) {
+  if (
+    !keepRecoveryIndex &&
+    (!body || body.length > limits.metadata) &&
+    manifest.retained.some((r) => r.objects)
+  ) {
     manifest.retained = manifest.retained.map(({ objects, ...r }) => r);
     canonical = json(manifest);
     body = wire();
@@ -626,6 +630,9 @@ export async function saveObjectCheckpoint({
   provesNoChange,
   prepareOptional,
 }) {
+  // The reviewed plan must describe the bytes we write, with no optional substitute.
+  if (prepareOptional && (preflight || migrationPlanSha256 !== null))
+    fail('Optional checkpoint evidence cannot be combined with an approved save');
   requireBudget(budget);
   if (!base && !bootstrap) fail('Explicit v2 bootstrap/migration is required');
   if (!base) {
@@ -719,8 +726,11 @@ export async function saveObjectCheckpoint({
     if (optional) {
       const candidate = { ...optional.plan.manifest, retained: manifest.retained };
       try {
-        const plan = { ...optional.plan, ...encodeManifest(candidate, compressed) };
-        if (wireBytes(plan) <= available && candidate.retained === manifest.retained) {
+        const plan = {
+          ...optional.plan,
+          ...encodeManifest(candidate, compressed, { keepRecoveryIndex: true }),
+        };
+        if (wireBytes(plan) <= available) {
           selected = plan;
           selectedRoot = optional.root;
         }
