@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { Readable } from 'node:stream';
 import type { Fetcher } from '@openrouter/sdk/lib/http.js';
+import { digest } from '../../src/maintenance/candidates.js';
+import {
+  emptyGeneratedRepairJournal,
+  generatedRepairJournalKey,
+  type GeneratedRepairJournalStore,
+} from '../../src/maintenance/generated-repair-budget.js';
+import type { BudgetLedger } from '../../src/models/budget.js';
 
 const model = 'anthropic/claude-sonnet-5.6';
 export const syntheticRepairPricing = {
@@ -22,6 +31,68 @@ export const syntheticRepairPricing = {
   outputCapIncludesReasoning: true as const,
 };
 
+export function fakeRepairJournal(initial: string | null = emptyGeneratedRepairJournal) {
+  type Journal = { incidents: { ledger: BudgetLedger }[] };
+  const { privateR2Store } = createRequire(import.meta.url)(
+    '../../../../scripts/checkpoints/r2.mjs',
+  );
+  const state = {
+    bytes: initial === null ? null : Buffer.from(initial),
+    reads: 0,
+    writes: 0,
+    conflicts: 0,
+    beforeRead: undefined as undefined | (() => Promise<void>),
+    beforeWrite: undefined as undefined | ((journal: Journal) => void),
+    afterWrite: undefined as undefined | ((journal: Journal) => void),
+  };
+  const tag = (bytes: Buffer) => `"${digest(bytes)}"`;
+  const error = (httpStatusCode: number) =>
+    Object.assign(new Error('Synthetic R2 error'), { $metadata: { httpStatusCode } });
+  return {
+    state,
+    ledgers: (): BudgetLedger[] =>
+      (JSON.parse(state.bytes!.toString()) as Journal).incidents.map(({ ledger }) => ledger),
+    runner: (): GeneratedRepairJournalStore =>
+      privateR2Store({
+        bucket: 'synthetic',
+        client: {
+          async send({
+            constructor,
+            input,
+          }: {
+            constructor: { name: string };
+            input: { Key: string; IfMatch?: string; Body: Buffer };
+          }) {
+            assert.equal(input.Key, generatedRepairJournalKey);
+            if (constructor.name === 'GetObjectCommand') {
+              const snapshot = state.bytes;
+              state.reads++;
+              await state.beforeRead?.();
+              if (snapshot === null) throw error(404);
+              return {
+                ETag: tag(snapshot),
+                ContentLength: snapshot.length,
+                Body: Readable.from([snapshot]),
+              };
+            }
+            assert.equal(constructor.name, 'PutObjectCommand');
+            assert(input.IfMatch);
+            if (state.bytes === null || input.IfMatch !== tag(state.bytes)) {
+              state.conflicts++;
+              throw error(412);
+            }
+            const journal = JSON.parse(input.Body.toString()) as Journal;
+            state.beforeWrite?.(journal);
+            state.bytes = Buffer.from(input.Body);
+            state.writes++;
+            state.afterWrite?.(journal);
+            return { ETag: tag(state.bytes) };
+          },
+        },
+      }),
+  };
+}
+
 export function fakeRepairTransport(
   options: {
     parser?: string;
@@ -33,6 +104,7 @@ export function fakeRepairTransport(
     managementKey?: boolean;
     provider?: string;
     responseModel?: string;
+    complete?: () => Response;
     onCompletion?: (body: Record<string, unknown>) => Promise<void> | void;
   } = {},
 ) {
@@ -96,6 +168,7 @@ export function fakeRepairTransport(
           require_parameters: true,
         });
         await options.onCompletion?.(body);
+        if (options.complete) return options.complete();
         return Response.json({
           id: 'gen-synthetic-repair',
           model: options.responseModel ?? model,

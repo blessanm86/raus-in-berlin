@@ -1,13 +1,15 @@
-import { execFile } from 'node:child_process';
-import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { promisify } from 'node:util';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { canonical, createMaintenanceStore, digest } from '../src/maintenance/candidates.js';
 import { simulateGeneratedRepairAuthor } from '../src/maintenance/generated-repair-author.js';
-import { exposureNanoUsd, readBudgetLedger } from '../src/models/budget.js';
-import { fakeRepairTransport, syntheticRepairPricing } from './helpers/generated-repair.js';
+import { exposureNanoUsd } from '../src/models/budget.js';
+import {
+  fakeRepairJournal,
+  fakeRepairTransport,
+  syntheticRepairPricing,
+} from './helpers/generated-repair.js';
 
 let root: string;
 beforeEach(async () => {
@@ -31,32 +33,29 @@ const approval = (incident: string, attempt = 1, fixedNanoUsd = '1250000000') =>
   },
   pricing: { ...syntheticRepairPricing, fixedNanoUsd },
 });
-function setup(fake = fakeRepairTransport()) {
-  const storeDirectory = join(root, '.local/event-collector/maintenance/objects');
-  const common = {
-    ledgerDirectory: join(root, 'ledgers'),
-    store: createMaintenanceStore(storeDirectory),
-    fakeTransport: fake.fetcher,
-  };
-  const launch = (
+function setup(fake = fakeRepairTransport(), journal = fakeRepairJournal()) {
+  const launch = async (
     review = approval('fixture'),
     extra: Partial<Parameters<typeof simulateGeneratedRepairAuthor>[0]> = {},
   ) =>
     simulateGeneratedRepairAuthor({
-      ...common,
+      store: createMaintenanceStore(
+        join(await mkdtemp(join(root, 'runner-')), '.local/event-collector/maintenance/objects'),
+      ),
+      journalStore: journal.runner(),
+      fakeTransport: fake.fetcher,
       decision: 'parser-layout',
       approval: review,
       approvedHash: digest(canonical(review)),
       ...extra,
     });
-  const directory = join(common.ledgerDirectory, 'generated-repair-simulation');
-  return { ...fake, launch, directory, storeDirectory, ...common };
+  return { ...fake, launch, journal };
 }
 const completions = (calls: string[]) =>
   calls.filter((call) => call === '/api/v1/chat/completions');
 
 it('skips healthy runs and refuses private fields or unreviewed edits before any SDK call', async () => {
-  const { calls, directory, launch } = setup();
+  const { calls, journal, launch } = setup();
   const review = approval('fixture');
   await expect(launch(review, { decision: 'healthy', approval: undefined })).resolves.toEqual({
     status: 'skipped',
@@ -71,7 +70,16 @@ it('skips healthy runs and refuses private fields or unreviewed edits before any
     /approval/,
   );
   expect(calls).toEqual([]);
-  await expect(readdir(directory)).rejects.toMatchObject({ code: 'ENOENT' });
+  expect(journal.state.reads).toBe(0);
+});
+
+it('refuses to initialize a missing or invalid journal from a runner', async () => {
+  for (const initial of [null, '{}']) {
+    const { journal, calls, launch } = setup(fakeRepairTransport(), fakeRepairJournal(initial));
+    await expect(launch()).rejects.toThrow();
+    expect(calls).toEqual([]);
+    expect(journal.state.writes).toBe(0);
+  }
 });
 
 it('requires independent account and non-resetting repair-key headroom before completion', async () => {
@@ -127,89 +135,195 @@ it('retains charges but does not return a candidate when the actual model or pro
   });
 });
 
-it('aggregates real journal reservations across contending callers for both caps', async () => {
-  const { directory, calls, launch } = setup(fakeRepairTransport({ cost: null }));
+it('keeps the incident cap across months and the month cap across contending incidents', async () => {
+  const { journal, calls, launch } = setup(fakeRepairTransport({ cost: null }));
   let clock = () => new Date('2098-01-31T23:59:59Z');
-  const race = (reviews: ReturnType<typeof approval>[]) =>
-    Promise.allSettled(reviews.map((r) => launch(r, { clock })));
-  function assertRace(results: Awaited<ReturnType<typeof race>>, held: number, reason: string) {
-    expect(results.filter((r) => r.status === 'fulfilled').map((r) => r.value.status)).toEqual(
-      Array(held).fill('accounting-hold'),
-    );
-    for (const rejection of results.filter((r) => r.status === 'rejected'))
-      expect(rejection.reason.message).toBe(reason);
-  }
-  const sameIncident = await race(
-    Array.from({ length: 5 }, (_, i) => approval('same incident', i + 1)),
+  for (let attempt = 1; attempt <= 4; attempt++)
+    await expect(launch(approval('same incident', attempt), { clock })).resolves.toMatchObject({
+      status: 'accounting-hold',
+    });
+  for (let n = 0; n < 6; n++) await launch(approval(`other:${n}`, 1, '5000000000'), { clock });
+  readSameRevision(journal);
+  const results = await Promise.allSettled(
+    [7, 8].map((n) => launch(approval(`other:${n}`, 1, '5000000000'), { clock })),
   );
-  assertRace(sameIncident, 4, 'Incident budget exhausted');
-  const differentIncidents = await race(
-    Array.from({ length: 8 }, (_, i) => approval(`other:${i}`, 1, '5000000000')),
-  );
-  assertRace(differentIncidents, 7, 'UTC month budget exhausted');
+  expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1);
+  expect(results.filter((r) => r.status === 'rejected').map((r) => r.reason.message)).toEqual([
+    'UTC month budget exhausted',
+  ]);
+  expect(journal.state.conflicts).toBe(1);
   expect(completions(calls)).toHaveLength(11);
-  const names = (await readdir(directory)).filter((name) => /^[a-f0-9]{64}\.json$/.test(name));
-  const ledgers = await Promise.all(names.map((name) => readBudgetLedger(join(directory, name))));
-  const same = ledgers.find(
-    (ledger) => ledger?.runId === `generated-repair:${digest('same incident')}`,
-  )!;
-  expect(exposureNanoUsd(same)).toBe(5_000_000_000n);
-  expect(ledgers.reduce((total, ledger) => total + exposureNanoUsd(ledger!), 0n)).toBe(
+  expect(journal.ledgers().reduce((total, ledger) => total + exposureNanoUsd(ledger), 0n)).toBe(
     40_000_000_000n,
   );
   clock = () => new Date('2098-02-01T00:00:00Z');
   await expect(launch(approval('new month', 1, '5000000000'), { clock })).resolves.toMatchObject({
     status: 'accounting-hold',
   });
-  const unused = [1, 2, 3, 4, 5].find((n) =>
-    same.attempts.every((row) => row.identity.attemptId !== `${same.runId}:${n}`),
-  )!;
-  await expect(launch(approval('same incident', unused), { clock })).rejects.toThrow(
+  await expect(launch(approval('same incident', 5), { clock })).rejects.toThrow(
     'Incident budget exhausted',
   );
   expect(completions(calls)).toHaveLength(12);
 });
 
-it('does not dispatch a duplicate delivery when independent processes share storage', async () => {
-  const { ledgerDirectory, storeDirectory } = setup();
-  const review = approval('same delivery');
-  const script = `
-    import { simulateGeneratedRepairAuthor } from ${JSON.stringify(import.meta.resolve('../dist/maintenance/generated-repair-author.js'))};
-    import { createMaintenanceStore } from ${JSON.stringify(import.meta.resolve('../dist/maintenance/candidates.js'))};
-    import { fakeRepairTransport } from ${JSON.stringify(import.meta.resolve('./helpers/generated-repair.ts'))};
-    globalThis.fetch = () => { throw Error('Network forbidden'); };
-    const fake = fakeRepairTransport({ cost: null });
-    const [ledgerDirectory, storeDirectory, approval, approvedHash] = process.argv.slice(1);
-    try {
-      const result = await simulateGeneratedRepairAuthor({ decision: 'parser-layout', ledgerDirectory,
-        store: createMaintenanceStore(storeDirectory), approval: JSON.parse(approval), approvedHash, fakeTransport: fake.fetcher });
-      process.stdout.write(JSON.stringify({ status: result.status, calls: fake.calls }));
-    } catch (error) {
-      process.stdout.write(JSON.stringify({ status: error.message, calls: fake.calls }));
+function readSameRevision(journal: ReturnType<typeof fakeRepairJournal>) {
+  let readers = 0;
+  let release!: () => void;
+  const both = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  journal.state.beforeRead = async () => {
+    if (++readers === 2) {
+      journal.state.beforeRead = undefined;
+      release();
     }
-  `;
-  const run = () =>
-    promisify(execFile)(
-      process.execPath,
-      [
-        '--input-type=module',
-        '-e',
-        script,
-        ledgerDirectory,
-        storeDirectory,
-        JSON.stringify(review),
-        digest(canonical(review)),
-      ],
-      { env: {}, timeout: 15_000 },
-    );
-  const reports = (await Promise.all([run(), run()])).map(({ stdout }) => JSON.parse(stdout));
-  expect(reports).toEqual(
-    expect.arrayContaining([
-      { status: 'Duplicate repair delivery', calls: [] },
-      {
-        status: 'accounting-hold',
-        calls: ['/api/v1/credits', '/api/v1/key', '/api/v1/chat/completions'],
+    await both;
+  };
+}
+
+it('lets only one isolated runner dispatch a duplicate after both read the same revision', async () => {
+  const { calls, journal, launch } = setup();
+  const review = approval('same delivery');
+  readSameRevision(journal);
+  const results = await Promise.allSettled([launch(review), launch(review)]);
+  expect(results.filter((r) => r.status === 'fulfilled')).toEqual([
+    { status: 'fulfilled', value: expect.objectContaining({ status: 'candidate' }) },
+  ]);
+  expect(results.filter((r) => r.status === 'rejected').map((r) => r.reason.message)).toEqual([
+    'Duplicate repair delivery',
+  ]);
+  expect(journal.state.conflicts).toBe(1);
+  expect(journal.ledgers()[0]?.attempts).toMatchObject([
+    { state: 'settled', knownNanoUsd: '250000000' },
+  ]);
+  await expect(launch(review)).rejects.toThrow('Duplicate repair delivery');
+  expect(completions(calls)).toHaveLength(1);
+});
+
+it('does not lose another incident when independent settlements race', async () => {
+  const journal = fakeRepairJournal();
+  let completions = 0;
+  let release!: () => void;
+  const both = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const { launch } = setup(
+    fakeRepairTransport({
+      async onCompletion() {
+        if (++completions === 2) {
+          readSameRevision(journal);
+          release();
+        }
+        await both;
       },
-    ]),
+    }),
+    journal,
   );
+  const results = await Promise.all([launch(approval('first')), launch(approval('second'))]);
+  expect(results.map((r) => r.status)).toEqual(['candidate', 'candidate']);
+  expect(journal.state.conflicts).toBeGreaterThanOrEqual(1);
+  expect(journal.ledgers().map((l) => l.attempts[0]?.knownNanoUsd)).toEqual([
+    '250000000',
+    '250000000',
+  ]);
+});
+
+it.each(['reserve-ack-lost', 'settlement-not-written', 'settlement-ack-lost'] as const)(
+  'fails closed across runner restarts after %s',
+  async (fault) => {
+    const journal = fakeRepairJournal();
+    const { launch, calls } = setup(fakeRepairTransport(), journal);
+    const review = approval('interrupted');
+    if (fault === 'settlement-not-written') {
+      journal.state.beforeWrite = ({ incidents }) => {
+        if (incidents[0]?.ledger.attempts[0]?.state === 'settled') throw Error('Lost write');
+      };
+    } else {
+      journal.state.afterWrite = ({ incidents }) => {
+        const expected = fault === 'reserve-ack-lost' ? 'reserved' : 'settled';
+        if (incidents[0]?.ledger.attempts[0]?.state === expected)
+          throw Error('Lost acknowledgement');
+      };
+    }
+    if (fault === 'reserve-ack-lost')
+      await expect(launch(review)).rejects.toThrow('Private R2 write failed');
+    else await expect(launch(review)).resolves.toMatchObject({ status: 'accounting-hold' });
+    expect(journal.ledgers()[0]?.attempts[0]?.state).toBe(
+      fault === 'settlement-ack-lost' ? 'settled' : 'reserved',
+    );
+    expect(journal.state.writes).toBe(fault === 'settlement-ack-lost' ? 2 : 1);
+    journal.state.beforeWrite = journal.state.afterWrite = undefined;
+    await expect(launch(review)).rejects.toThrow('Duplicate repair delivery');
+    if (fault !== 'settlement-ack-lost') {
+      await expect(launch(approval('interrupted', 2))).rejects.toThrow(
+        'Prior repair settlement is unconfirmed',
+      );
+      const other = setup(fakeRepairTransport({ keyRemaining: 2 }), journal);
+      await expect(other.launch(approval('different incident'))).rejects.toThrow(
+        'Repair key headroom unavailable',
+      );
+      expect(completions(other.calls)).toHaveLength(0);
+    }
+    expect(completions(calls)).toHaveLength(fault === 'reserve-ack-lost' ? 0 : 1);
+  },
+);
+
+it('counts free HTTP rejections but excludes a confirmed stop before dispatch', async () => {
+  let status = 400;
+  const { launch, calls, journal } = setup(
+    fakeRepairTransport({
+      complete: () =>
+        Response.json({ error: { code: status, message: 'fixture rejection' } }, { status }),
+    }),
+  );
+  const review = approval('attempt count');
+  await expect(
+    launch(
+      { ...review, validUntil: '2026-01-03T00:00:00Z' },
+      { clock: () => new Date('2026-01-02T00:00:00Z') },
+    ),
+  ).resolves.toMatchObject({ status: 'rejected', receipt: { charge: 'not-dispatched' } });
+  for (const attempt of [2, 3, 4, 5, 6]) {
+    status = attempt % 2 === 0 ? 400 : 429;
+    await expect(launch({ ...review, attempt })).resolves.toMatchObject({
+      status: 'rejected',
+      receipt: { charge: 'known' },
+    });
+  }
+  await expect(launch({ ...review, attempt: 7 })).rejects.toThrow(
+    'Incident attempt limit exhausted',
+  );
+  expect(exposureNanoUsd(journal.ledgers()[0]!)).toBe(0n);
+  expect(completions(calls)).toHaveLength(5);
+});
+
+it('blocks a fourth identical failure, retaining ambiguous error responses as unknown', async () => {
+  const { launch, calls, journal } = setup(
+    fakeRepairTransport({
+      complete: () =>
+        Response.json(
+          { error: { code: 429, message: 'rejected' }, id: 'gen-ambiguous' },
+          { status: 429 },
+        ),
+    }),
+  );
+  for (const attempt of [1, 2, 3])
+    await expect(launch(approval('same failure', attempt))).resolves.toMatchObject({
+      status: 'accounting-hold',
+    });
+  await expect(launch(approval('same failure', 4))).rejects.toThrow(
+    'Identical repair failure limit exhausted',
+  );
+  expect(exposureNanoUsd(journal.ledgers()[0]!)).toBe(3_750_000_000n);
+  expect(completions(calls)).toHaveLength(3);
+});
+
+it('records a charge overrun and blocks new authorizations across incidents', async () => {
+  const { launch, journal, calls } = setup(fakeRepairTransport({ cost: 1.5 }));
+  await expect(launch(approval('overrun'))).resolves.toMatchObject({ status: 'accounting-hold' });
+  expect(exposureNanoUsd(journal.ledgers()[0]!)).toBe(1_500_000_000n);
+  await expect(launch(approval('unrelated'))).rejects.toThrow(
+    'Shared repair journal needs attention',
+  );
+  expect(completions(calls)).toHaveLength(1);
 });

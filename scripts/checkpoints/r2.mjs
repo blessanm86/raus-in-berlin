@@ -203,7 +203,7 @@ export function privateR2Store({
     },
   };
   if (readOnly) return Object.freeze(reader);
-  return {
+  const writer = {
     ...reader,
     inventory,
     async put(key, bytes, etag, { signal } = {}) {
@@ -236,6 +236,15 @@ export function privateR2Store({
         throw Error(budgetExceeded ?? 'Private R2 write failed');
       }
     },
+    async compareAndSwap(key, bytes, etag) {
+      try {
+        await writer.put(key, bytes, etag);
+        return true;
+      } catch (error) {
+        if (error instanceof PrivateStoreCompareAndSwapConflict) return false;
+        throw error;
+      }
+    },
     async deleteReviewedObject(key) {
       if (!isImmutableCheckpointKey(key))
         throw Error('Only reviewed immutable checkpoint garbage may be deleted');
@@ -248,4 +257,5 @@ export function privateR2Store({
       }
     },
   };
+  return writer;
 }
