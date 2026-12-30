@@ -52,7 +52,7 @@ import {
   venueHealthMarkdown,
   venueHealthRun,
 } from '../../apps/event-collector/dist/storage/venue-health.js';
-import { composePublication, complete } from './publication.mjs';
+import { composePublication, complete, retiredVenueIds } from './publication.mjs';
 import {
   committedPublication,
   guardPublication,
@@ -81,8 +81,6 @@ import {
 
 const unknownMetadata = 'master-unknown-metadata';
 const isolationFailure = 'generated-transition-isolation-failed';
-// BLE-490: stop live use without migrating the stored registry or deleting history.
-const retiredVenueIds = new Set(['venue:comedy-cafe-berlin']);
 
 export async function collectionRequest(env, registry, readEvent = readFile) {
   const mode = env.COLLECTION_MODE || 'collect-and-publish';

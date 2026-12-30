@@ -1,4 +1,8 @@
 import { PublicSnapshotSchema } from '../../packages/events/dist/index.js';
+
+// BLE-490: suppress the retired venue without migrating registry or history.
+export const retiredVenueIds = new Set(['venue:comedy-cafe-berlin']);
+
 export const complete = (p) =>
   p.state === 'enabled' &&
   p.health === 'healthy' &&

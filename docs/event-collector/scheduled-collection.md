@@ -288,11 +288,30 @@ evidence, the check cannot report a miss.
 An authenticated first-attempt bot retry can publish only after its exact
 scoped provider is accepted and its checkpoint is durable. It exports the full
 programme and checks the same publication guards. For the provider threshold, it uses
-each provider's most recent checkpointed result. Unrelated providers keep their
-facts and attempt/confirmation times. Provider recovery closes that incident
+each provider's most recent checkpointed result. The retry does not recollect
+unrelated providers, but its full export can include their unpublished checkpoint
+changes. Provider recovery closes that incident
 even if deployment dispatch fails; a proven failed retry dispatch opens or
 updates `run-failed` without clearing it on any scoped outcome. Rejected,
 uncommitted or unauthorized retries never publish.
+
+### Offline preview for a scoped repair (BLE-661)
+
+Do not repurpose transient retry to publish a repair. `previewScopedRecovery` in
+`scripts/collection/recovery-preflight.mjs` takes a disposable store reader, a local
+scratch parent, and independent pins: `publicationKey` (the public pair's content
+key), `checkpointSha256` (the current manifest's decoded hash), `sourceCommit`
+(the manifest's writer commit), `runId`, and `providerId`. It verifies the public
+pair and checkpoint objects, checks the accepted target-only report against the
+latest run, and composes the full snapshot at that run's finish time.
+
+The preview stops on unrelated coverage or record changes, venue/location/scope
+changes, existing identity changes, removals (including expiry at the pinned time),
+or ambiguous ownership of changed records. It rechecks both pointers before returning
+an in-memory preview. It never writes store objects or weekly history and deletes
+its local restore files. A preview is not a fresh or atomic release check, proof of
+exact-head replay, durable deduplication, authorization, or deployable provenance.
+No live workflow calls it.
 
 ## Run now and recovery
 
