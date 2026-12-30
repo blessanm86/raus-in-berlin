@@ -29,6 +29,12 @@ The verified runtime is a real user-owned Docker engine with the exact reviewed 
 
 [Recorded isolation/compiler evidence](../../apps/event-collector/src/maintenance/README.md) is explicitly dated 24 October; this runbook does not claim a new Docker verification. Reverify for the intended operation with the actual pinned config. Do not copy example pins into an unreviewed runtime upgrade.
 
+## Verify a generated parser repair offline
+
+For a single-source generated venue, the verifier calls `verifyVenueRepair` in `apps/event-collector/acceptance/venue-repair-verification.ts`. In the local maintenance store, bind a `freezeVenueReplaySuite` suite to the trusted installed bundle. Put the author-visible incident in the training split, with independently expected recovered facts and request trace. Keep the expected baseline quarantine, all replay expectations, held-out source bodies and previous-good controls on the verifier side. Supply only the proposed transition code from the author, plus the verifier's pinned compiler directory.
+
+The verifier must first match the recorded failed outcome and its first diagnostic on the frozen incident graph. A wrong diagnosis, request mismatch, or unavailable Docker/compiler blocks verification. The candidate then has to match the entire isolated graph suite and pass installed-adapter replay. The result binds the incident, candidate and replay by hash for review. It does not install, merge, recollect or publish anything.
+
 ## Bounded inference and accounting
 
 For development generation or repair, prepare a deliberate bounded request under the [standing OpenRouter policy](model-policy.md#standing-openrouter-autonomy). Record purpose and cap, reviewed tariffs and token bounds, exact model route and settings, request expiry, suite and investigation hashes, and elapsed time and retry limits. Track production classification, the historical benchmark and current parser work in distinct ledgers.

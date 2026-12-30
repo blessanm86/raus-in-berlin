@@ -82,6 +82,8 @@ function frozenTransport(responses: Input['responses'], referenceTime: string, f
   };
 }
 
+export class ReplayOutcomeMismatch extends Error {}
+
 export async function replayCases(installed: Installation, cases: unknown) {
   const rows = suite.parse(cases);
   assert.equal(new Set(rows.map(({ id }) => id)).size, rows.length, 'Duplicate replay case ID');
@@ -91,10 +93,11 @@ export async function replayCases(installed: Installation, cases: unknown) {
     'This replay harness expects one required source graph',
   );
   for (const { id, input, expected } of rows) {
+    let outcome;
     try {
       assert.equal(input.sourceId, source.id, 'Case belongs to a different source');
       const replay = frozenTransport(input.responses, input.referenceTime);
-      const outcome = await installed.adapter.collect(
+      outcome = await installed.adapter.collect(
         { runId: RunIdSchema.parse(input.runId), scope: input.scope },
         {
           transport: replay.transport,
@@ -103,15 +106,19 @@ export async function replayCases(installed: Installation, cases: unknown) {
         },
       );
       replay.verify();
-      assert.equal(outcome.disposition, expected.status === 'success' ? 'accepted' : 'quarantined');
-      assert.equal(
-        canonical(outcome.sources),
-        canonical([{ ...expected, adapterVersion: source.adapterVersion }]),
-        'Source outcome differs from the independent expectation',
-      );
     } catch (error) {
-      throw Error(`Replay ${id}: ${error instanceof Error ? error.message : String(error)}`);
+      throw Error(`Replay ${id}: ${error instanceof Error ? error.message : String(error)}`, {
+        cause: error,
+      });
     }
+    if (
+      outcome.disposition !== (expected.status === 'success' ? 'accepted' : 'quarantined') ||
+      canonical(outcome.sources) !==
+        canonical([{ ...expected, adapterVersion: source.adapterVersion }])
+    )
+      throw new ReplayOutcomeMismatch(
+        `Replay ${id}: Outcome differs from the independent expectation`,
+      );
   }
   return rows.length;
 }
