@@ -8,7 +8,8 @@ import {
   bundle,
   adapter,
   registry,
-} from '../dist/generated-venues/bka-theater/bka-theater-programme-v11/adapter.js';
+} from '../../../dist/generated-venues/bka-theater/bka-theater-programme-v11/adapter.js';
+import { type RedundantAttributeRecipe } from '../../../acceptance/independent-repair-expectation.ts';
 
 // BLE-669 reviewed this exact incumbent and a loss of *all* redundant card months.
 // This inventory intentionally knows nothing about titles, URLs, times or notices.
@@ -22,7 +23,8 @@ export const monthLossRecipe = {
     if (locator === '.bka-spielplan-section') return null;
     return /^data-tid:(\d+)$/.exec(locator)?.[1];
   },
-};
+  corroborateInventory: corroborateMonthInventory,
+} satisfies RedundantAttributeRecipe;
 
 function requireInventory(condition: unknown): asserts condition {
   if (!condition) throw Error('Unsupported programme inventory');
@@ -129,8 +131,8 @@ function inventory(html: string, absent: boolean) {
   return { months, cards };
 }
 
-export function corroborateMonthInventory(
-  prior: { body: string; scope: CollectionScope; observations: SourceOccurrence[] },
+function corroborateMonthInventory(
+  prior: { body: string; scope: CollectionScope; observations: readonly SourceOccurrence[] },
   failed: { body: string; scope: CollectionScope },
 ) {
   const before = inventory(prior.body, false);
@@ -174,5 +176,8 @@ export function corroborateMonthInventory(
   parts.push(failed.body.slice(offset));
   // Interleave only fixed attributes and original slices; removing the odd parts is the inverse.
   requireInventory(parts.filter((_, i) => i % 2 === 0).join('') === failed.body);
-  return { normalized: parts.join(''), retained };
+  return {
+    normalized: parts.join(''),
+    retainedNativeIds: new Set(retained.map((o) => o.identity.nativePerformanceId!)),
+  };
 }

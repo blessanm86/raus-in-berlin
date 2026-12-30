@@ -1,22 +1,40 @@
 import {
+  type CollectionScope,
   EvidenceRefSchema,
   ProviderResultSchema,
   SourceOutcomeSchema,
   type Diagnostic,
+  type SourceOccurrence,
   type SourceOutcome,
 } from '@raus-in-berlin/events';
 import { type z } from 'zod';
 import {
   ReplayInputSchema,
+  type VenueBundle,
   type VenueReplaySuiteSchema,
 } from '../dist/maintenance/venue-contract.js';
 import { canonical, digest } from '../dist/maintenance/venue-data.js';
-import { corroborateMonthInventory, monthLossRecipe } from './bka-month-loss-recipe.ts';
 import { replayCases } from './venue-acceptance.ts';
 
 type Input = z.infer<typeof ReplayInputSchema>;
 type Expectation = z.infer<typeof VenueReplaySuiteSchema>['cases'][number]['expectation'];
 type ParkReason = 'input-binding' | 'inventory' | 'prior-facts' | 'incumbent-corroboration';
+
+/** Executable host code. Select and pin it independently of incident data and model output. */
+export type RedundantAttributeRecipe = Readonly<{
+  bundleHash: string;
+  installed: Parameters<typeof replayCases>[0] & { bundle: VenueBundle };
+  entry: string;
+  failure: string;
+  failureLocator: string;
+  /** A native ID, null for page-wide evidence, or undefined for an unsupported locator. */
+  nativeId(locator: string): string | null | undefined;
+  /** Prove closure and identity coverage, then return a reversible normalization and proven IDs. */
+  corroborateInventory(
+    prior: { body: string; scope: CollectionScope; observations: readonly SourceOccurrence[] },
+    failed: { body: string; scope: CollectionScope },
+  ): { normalized: string; retainedNativeIds: ReadonlySet<string> };
+}>;
 
 function requireMatch(condition: unknown): asserts condition {
   if (!condition) throw Error('Independent expectation could not be established');
@@ -25,19 +43,30 @@ function requireMatch(condition: unknown): asserts condition {
 /** Inputs must come from the trusted report/native-capture boundary, never from a
  * repair author. This checks their mutual binding, not their external authenticity.
  * Emits one training expectation, not authority to run repair or fill other splits. */
-export async function deriveIndependentRepairExpectation({
-  prior,
-  failed,
-}: {
-  prior: { report: unknown; input: unknown };
-  failed: { report: unknown; input: unknown };
-}): Promise<
+export async function deriveIndependentRepairExpectation(
+  recipe: RedundantAttributeRecipe,
+  {
+    prior,
+    failed,
+  }: {
+    prior: { report: unknown; input: unknown };
+    failed: { report: unknown; input: unknown };
+  },
+): Promise<
   | { status: 'derived'; input: Input; expectedFailure: SourceOutcome; expectation: Expectation }
   | { status: 'parked'; reason: ParkReason }
 > {
   let reason: ParkReason = 'input-binding';
   try {
-    const { bundleHash, entry, installed, failure, failureLocator, nativeId } = monthLossRecipe;
+    const {
+      bundleHash,
+      entry,
+      installed,
+      failure,
+      failureLocator,
+      nativeId,
+      corroborateInventory,
+    } = recipe;
     const { bundle, registry } = installed;
     const definition = registry.sources[0];
     requireMatch(
@@ -57,6 +86,7 @@ export async function deriveIndependentRepairExpectation({
           source.adapterVersion === definition!.adapterVersion &&
           source.sourceId === definition!.id &&
           input.sourceId === source.sourceId &&
+          report.runId === source.runId &&
           input.runId === source.runId &&
           canonical(report.requestedScope) === canonical(input.scope) &&
           canonical(source.requestedScope) === canonical(input.scope) &&
@@ -121,19 +151,27 @@ export async function deriveIndependentRepairExpectation({
     );
 
     reason = 'inventory';
-    const { normalized, retained } = corroborateMonthInventory(
+    const { normalized, retainedNativeIds: keptIds } = corroborateInventory(
       { body: before.response.body, scope: priorScope, observations: accepted.observations },
       { body: response.body, scope },
     );
 
     reason = 'prior-facts';
     const oldIds = new Set(accepted.observations.map((o) => o.identity.nativePerformanceId));
-    const keptIds = new Set(retained.map((o) => o.identity.nativePerformanceId));
+    const retained = accepted.observations.filter(
+      ({ identity: { nativePerformanceId: id } }) => id !== null && keptIds.has(id),
+    );
+    const normalizedHash = digest(normalized);
+    requireMatch(
+      retained.length &&
+        retained.length === keptIds.size &&
+        normalizedHash !== response.captureHash,
+    );
     function keepDiagnostic(d: Diagnostic) {
       const matches = d.evidence.map((ref) => {
         const id = nativeId(ref.locator);
         requireMatch(binding(ref, before) && (id === null || (id !== undefined && oldIds.has(id))));
-        return id === null || keptIds.has(id);
+        return id === null || (id !== undefined && keptIds.has(id));
       });
       // A diagnostic that spans both included and excluded rows has no reviewed projection.
       requireMatch(matches.length && matches.every((value) => value === matches[0]));
@@ -181,12 +219,11 @@ export async function deriveIndependentRepairExpectation({
     const source = rebind(response.captureHash);
 
     reason = 'incumbent-corroboration';
-    const normalizedHash = digest(normalized);
     // Exact comparison includes every fact, notice, diagnostic, and coverage proof.
     // The incumbent supplies a pass/fail only; its output never becomes expected data.
     await replayCases(installed, [
       {
-        id: 'redundant-month-corroboration',
+        id: 'redundant-attribute-corroboration',
         input: {
           ...input,
           responses: [{ ...response, captureHash: normalizedHash, body: normalized }],

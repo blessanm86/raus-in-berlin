@@ -6,9 +6,11 @@ import {
 } from '@raus-in-berlin/events';
 import { expect, it } from 'vitest';
 import { deriveIndependentRepairExpectation } from '../acceptance/independent-repair-expectation.js';
-import { registry } from '../dist/generated-venues/bka-theater/bka-theater-programme-v11/adapter.js';
 import { ReplayInputSchema } from '../dist/maintenance/venue-contract.js';
 import { digest } from '../dist/maintenance/venue-data.js';
+import { monthLossRecipe } from './fixtures/bka-theater/month-loss-recipe.js';
+
+const { registry } = monthLossRecipe.installed;
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/bka-theater/programme-v1-replay.json', import.meta.url), 'utf8'),
@@ -85,7 +87,7 @@ it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock'))(
   'corroborates the retained notice but emits the genuine cold graph and its evidence',
   async () => {
     const args = inputs();
-    const result = await deriveIndependentRepairExpectation(args);
+    const result = await deriveIndependentRepairExpectation(monthLossRecipe, args);
     if (result.status !== 'derived') throw Error(result.reason);
     expect(result.input).toEqual(args.failed.input);
     expect(result.expectedFailure).toEqual(args.failed.report.sources[0]);
@@ -114,7 +116,7 @@ it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock'))(
 
     // The same occurrence ID and scope survive; only full notice comparison rejects this.
     const changed = inputs(originalBody.replace('Warteliste möglich', 'Warteliste geschlossen'));
-    await expect(deriveIndependentRepairExpectation(changed)).resolves.toEqual({
+    await expect(deriveIndependentRepairExpectation(monthLossRecipe, changed)).resolves.toEqual({
       status: 'parked',
       reason: 'incumbent-corroboration',
     });
@@ -135,7 +137,7 @@ it.each([
   ],
   ['a new identity', originalBody.replace('data-tid="4402"', 'data-tid="9999"')],
 ])('parks %s before incumbent execution', async (_, body) => {
-  await expect(deriveIndependentRepairExpectation(inputs(body))).resolves.toEqual({
+  await expect(deriveIndependentRepairExpectation(monthLossRecipe, inputs(body))).resolves.toEqual({
     status: 'parked',
     reason: 'inventory',
   });
@@ -144,7 +146,7 @@ it.each([
 it('parks when a failed graph is not cold or no longer matches the recorded response', async () => {
   const args = inputs();
   await expect(
-    deriveIndependentRepairExpectation({
+    deriveIndependentRepairExpectation(monthLossRecipe, {
       ...args,
       failed: {
         ...args.failed,
@@ -153,8 +155,21 @@ it('parks when a failed graph is not cold or no longer matches the recorded resp
     }),
   ).resolves.toEqual({ status: 'parked', reason: 'input-binding' });
   args.failed.input.responses[0]!.body += ' ';
-  await expect(deriveIndependentRepairExpectation(args)).resolves.toEqual({
+  await expect(deriveIndependentRepairExpectation(monthLossRecipe, args)).resolves.toEqual({
     status: 'parked',
     reason: 'input-binding',
   });
+});
+
+it('parks mismatched provider run IDs and unpinned installed bundles', async () => {
+  const args = inputs();
+  await expect(
+    deriveIndependentRepairExpectation(monthLossRecipe, {
+      ...args,
+      prior: { ...args.prior, report: { ...args.prior.report, runId: args.failed.input.runId } },
+    }),
+  ).resolves.toEqual({ status: 'parked', reason: 'input-binding' });
+  await expect(
+    deriveIndependentRepairExpectation({ ...monthLossRecipe, bundleHash: '0'.repeat(64) }, args),
+  ).resolves.toEqual({ status: 'parked', reason: 'input-binding' });
 });
