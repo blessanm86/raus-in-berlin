@@ -1,14 +1,27 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import {
   ProviderResultSchema,
   SourceOutcomeSchema,
   type SourceOutcome,
 } from '@raus-in-berlin/events';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { deriveIndependentRepairExpectation } from '../acceptance/independent-repair-expectation.js';
+import { createMaintenanceStore } from '../dist/maintenance/candidates.js';
+import { liveGeneratedRepairJournalKey } from '../dist/maintenance/generated-repair-budget.js';
+import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
 import { ReplayInputSchema } from '../dist/maintenance/venue-contract.js';
-import { digest } from '../dist/maintenance/venue-data.js';
+import { canonical, digest } from '../dist/maintenance/venue-data.js';
 import { monthLossRecipe } from './fixtures/bka-theater/month-loss-recipe.js';
+import {
+  fakeRepairJournal,
+  fakeRepairTransport,
+  syntheticRepairPricing,
+} from './helpers/generated-repair.js';
 
 const { registry } = monthLossRecipe.installed;
 
@@ -122,6 +135,125 @@ it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock'))(
     });
   },
   60_000,
+);
+
+it.skipIf(
+  spawnSync('/usr/bin/docker', ['image', 'inspect', HOSTED_LEGACY_REPLAY_IMAGE], {
+    stdio: 'ignore',
+    timeout: 5000,
+  }).status !== 0,
+)(
+  'never pays for changed facts or stages a verified answer after the incident closes',
+  async () => {
+    const { repairIncident } = await vi.importActual<{
+      repairIncident(options: Record<string, unknown>): Promise<unknown>;
+    }>('../../../scripts/collection/repair-incident.mjs');
+    function handoff(html: string) {
+      const { prior, failed } = inputs(html);
+      const { body, ...metadata } = failed.input.responses[0]!;
+      const input = { ...failed.input, responses: [metadata] };
+      const expectedFailure = failed.report.sources[0];
+      const page = prior.input.responses[0]!;
+      return {
+        verifier: {
+          report: failed.report,
+          input,
+          expectedFailure,
+          body: Buffer.from(body),
+          coldEvidenceHash: digest(canonical({ input, expectedFailure })),
+          corroboration: {
+            report: prior.report,
+            outcome: prior.report.sources[0],
+            body: Buffer.from(page.body),
+            native: {
+              requestAccept: 'text/html',
+              requestedUrl: page.url,
+              finalUrl: page.url,
+              capturedAt: page.fetchedAt,
+              attempts: 1,
+              status: 200,
+              sha256: page.captureHash,
+              contentType: page.contentType,
+            },
+          },
+        },
+      };
+    }
+    const root = await mkdtemp(join(tmpdir(), 'repair-recheck-'));
+    const apiKey = 'offline-recheck';
+    const transport = fakeRepairTransport({
+      expectedKey: apiKey,
+      parser: monthLossRecipe.installed.bundle.parser.code.replace(
+        "attr(card, 'data-month') !== month",
+        "(attr(card, 'data-month') ?? month) !== month",
+      ),
+      cost: 0.05,
+    });
+    const journal = fakeRepairJournal(undefined, liveGeneratedRepairJournalKey);
+    const controls = fixture
+      .filter((r) => r.id !== 'held-out')
+      .map((r) => ({
+        ...r,
+        split:
+          r.id === 'no-event-link'
+            ? 'held-out'
+            : r.id === 'contradictory-card-month'
+              ? 'changed-layout'
+              : r.id,
+        productionGroup: ['no-event-link', 'previous-good'].includes(r.id)
+          ? 'previous-good-family'
+          : 'december',
+      }));
+    const run = (html: string) => {
+      let open = true;
+      return repairIncident({
+        readCurrent: async () => {
+          if (open) {
+            open = false;
+            return handoff(html);
+          }
+        },
+        plan: {
+          recipe: monthLossRecipe,
+          controls,
+          excerpt: 'Synthetic missing card month',
+          publicFixture: { bytes: '[]', sha256: digest('[]') },
+        },
+        store: createMaintenanceStore(join(root, '.local/event-collector/maintenance/repair')),
+        compilerDirectory: join(
+          dirname(
+            createRequire(import.meta.resolve('typescript/package.json')).resolve(
+              '@typescript/typescript-linux-x64/package.json',
+            ),
+          ),
+          'lib',
+        ),
+        journalStore: journal.runner(),
+        apiKey,
+        pricing: {
+          ...syntheticRepairPricing,
+          inputNanoUsdPerToken: '4000',
+          outputNanoUsdPerToken: '10000',
+          inputProtocolOverheadTokens: 8192,
+        },
+      });
+    };
+    vi.stubGlobal('fetch', transport.fetcher);
+    try {
+      await expect(
+        run(originalBody.replace('Warteliste möglich', 'Warteliste geschlossen')),
+      ).resolves.toEqual({ status: 'parked', reason: 'incumbent-corroboration' });
+      expect(transport.calls).toEqual([]);
+      await expect(run(originalBody)).resolves.toEqual({ status: 'parked', reason: 'superseded' });
+      expect(journal.ledgers()[0]?.attempts).toMatchObject([
+        { state: 'settled', knownNanoUsd: '50000000' },
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+      await rm(root, { recursive: true, force: true });
+    }
+  },
+  120_000,
 );
 
 it.each([
