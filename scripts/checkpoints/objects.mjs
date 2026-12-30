@@ -720,7 +720,8 @@ export async function saveObjectCheckpoint({
   // Optional evidence never triggers cleanup. Use the same observed inventory and
   // authenticated recovery index for both choices; only stock may reclaim headroom.
   let selected = ordinary,
-    selectedRoot = root;
+    selectedRoot = root,
+    optionalUploads;
   if (prepareOptional && shortfall <= 0) {
     const optional = await prepareOptional(ordinary);
     if (optional) {
@@ -730,9 +731,18 @@ export async function saveObjectCheckpoint({
           ...optional.plan,
           ...encodeManifest(candidate, compressed, { keepRecoveryIndex: true }),
         };
-        if (wireBytes(plan) <= available) {
+        const extra = [...plan.uploads].filter(([key]) => !ordinary.uploads.has(key));
+        // Reserve the full ordinary save even if every optional PUT lands and
+        // the last response is lost. The same object limit covers both paths.
+        const extraBytes = extra.reduce((sum, [, bytes]) => sum + bytes.length, 0);
+        if (
+          ordinary.uploads.size + extra.length <= maxNewObjects &&
+          requiredBytes + extraBytes + plan.body.length <= available &&
+          wireBytes(plan) <= available
+        ) {
           selected = plan;
           selectedRoot = optional.root;
+          optionalUploads = extra;
         }
       } catch {
         // The ordinary encoded plan passed its bounds before optional preparation.
@@ -741,7 +751,6 @@ export async function saveObjectCheckpoint({
     if (JSON.stringify(await inventory(root)) !== JSON.stringify(local))
       fail('Ordinary staging changed during replay preparation');
   }
-  const { pointer, body, pointerBytes, uploads } = selected;
   let current = await assertCurrent();
   if (shortfall > 0) {
     if (!(await reclaimHeadroom(current, shortfall))) fail(headroomError);
@@ -755,7 +764,29 @@ export async function saveObjectCheckpoint({
     assertKnownCheckpointFields(current.pointer, pointerFields);
   }
   let addedBytes = 0;
+  const staged = new Set();
+  if (optionalUploads) {
+    // These keys cannot change authority. Skip on any unconfirmed optional
+    // write, without conflict GETs that could consume the ordinary read budget.
+    const signal = AbortSignal.timeout(10_000);
+    try {
+      for (const [key, bytes] of [
+        ...optionalUploads,
+        [selected.pointer.manifest.key, selected.body],
+      ]) {
+        signal.throwIfAborted();
+        await store.put(key, bytes, null, { signal });
+        staged.add(key);
+        addedBytes += bytes.length;
+      }
+    } catch {
+      selected = ordinary;
+      selectedRoot = root;
+    }
+  }
+  const { pointer, body, pointerBytes, uploads } = selected;
   async function putImmutable(key, bytes, kind) {
+    if (staged.has(key)) return;
     try {
       await store.put(key, bytes, null);
     } catch {
@@ -773,7 +804,11 @@ export async function saveObjectCheckpoint({
   }
   for (const [key, bytes] of uploads) await putImmutable(key, bytes, 'objects');
   await putImmutable(pointer.manifest.key, body, 'manifests');
-  if (selectedRoot !== root && JSON.stringify(await inventory(root)) !== JSON.stringify(local))
+  if (
+    optionalUploads &&
+    selectedRoot !== root &&
+    JSON.stringify(await inventory(root)) !== JSON.stringify(local)
+  )
     fail('Ordinary staging changed during replay preparation');
   if (JSON.stringify(await inventory(selectedRoot)) !== JSON.stringify(selected.local))
     fail('Local state changed during upload');

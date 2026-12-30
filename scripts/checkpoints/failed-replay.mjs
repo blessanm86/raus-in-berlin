@@ -5,6 +5,9 @@ import { randomUUID } from 'node:crypto';
 import { maxReplayRequestSlots } from '../../apps/event-collector/dist/collector/collect.js';
 import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/report.js';
 import { MAX_FAILURE_REPORT_BYTES } from '../../apps/event-collector/dist/maintenance/replay-report.js';
+import { incidentSummary } from '../collection/diagnostics.mjs';
+import { incidentRequestUrl } from '../collection/incident-evidence.mjs';
+import { reportIncidentRoutes } from '../collection/incident-triage.mjs';
 import { reportPath } from '../collection/object-paths.mjs';
 import {
   objectPointerReadLimit,
@@ -72,8 +75,11 @@ function checkBinding(binding) {
       'reportSha256',
       'graphs',
       ...(contextual ? ['sourceCommit'] : []),
+      ...(contextual && Object.hasOwn(binding, 'workflowRun') ? ['workflowRun'] : []),
     ]) &&
       (contextual ? /^[a-f0-9]{40}$/.test(binding.sourceCommit) : binding.schemaVersion === 1) &&
+      (!Object.hasOwn(binding, 'workflowRun') ||
+        (natural(binding.workflowRun) && binding.workflowRun > 0)) &&
       run(binding.runId) &&
       instant(binding.finishedAt) &&
       hash(binding.reportSha256) &&
@@ -211,10 +217,11 @@ function checkNative(bytes, binding, request, source) {
       Date.parse(p.capturedAt) <= Date.parse(source.finishedAt),
     'Replay requires a complete direct single-attempt response',
   );
+  return p;
 }
 
 /** Before ordinary retention: seal capture-time slots without changing the report or staging tree. */
-export async function sealFailedReplayInputs(result, captureDirectory, sourceCommit) {
+export async function sealFailedReplayInputs(result, captureDirectory, sourceCommit, pilot) {
   if (
     !result.committed ||
     !result.reportPath ||
@@ -224,9 +231,28 @@ export async function sealFailedReplayInputs(result, captureDirectory, sourceCom
     return null;
   try {
     const report = await readBounded(result.reportPath, MAX_FAILURE_REPORT_BYTES);
+    const { collection } = result;
+    const routes =
+      pilot &&
+      new Map(
+        reportIncidentRoutes(
+          incidentSummary(
+            collection,
+            collection.registry,
+            undefined,
+            undefined,
+            undefined,
+            result.failedRequests,
+          ).providers,
+          1,
+        )
+          .filter((row) => row.routeAtRun === 'investigate-isolated')
+          .map((row) => [row.providerId, row]),
+      );
     const binding = {
       schemaVersion: sourceCommit === undefined ? 1 : 2,
       ...(sourceCommit === undefined ? {} : { sourceCommit }),
+      ...(pilot && { workflowRun: pilot.workflowRun }),
       runId: result.runId,
       finishedAt: new Date(result.collection.finishedAt).toISOString(),
       reportSha256: sha256(report),
@@ -239,6 +265,17 @@ export async function sealFailedReplayInputs(result, captureDirectory, sourceCom
     for (const provider of result.collection.results.filter(
       (p) => p.disposition === 'quarantined',
     )) {
+      const route = routes?.get(provider.providerId);
+      if (
+        pilot &&
+        (!route ||
+          !pilot.installed.has(provider.providerId) ||
+          provider.sources.length !== 1 ||
+          !collection.registry.providers.some(
+            (p) => p.id === provider.providerId && p.sourceIds.length === 1,
+          ))
+      )
+        continue;
       const rows = result.replayRequests.filter((r) => r.providerId === provider.providerId);
       if (
         rows.length > maxReplayRequestSlots ||
@@ -297,7 +334,21 @@ export async function sealFailedReplayInputs(result, captureDirectory, sourceCom
               bodySha256: capture.sha256,
               bodyBytes: payload.length,
             };
-            checkNative(bytes, binding, r, source);
+            const native = checkNative(bytes, binding, r, source);
+            if (pilot)
+              requireFact(
+                native.status === 200 &&
+                  native.sha256 === route.captureReference &&
+                  incidentRequestUrl(native.finalUrl) &&
+                  source.diagnostics[0]?.evidence.some(
+                    (e) =>
+                      e.captureHash === native.sha256 &&
+                      e.sourceId === source.sourceId &&
+                      e.runId === binding.runId &&
+                      e.url === native.finalUrl,
+                  ),
+                'Capture does not match the isolated parser failure',
+              );
             graphBytes += bytes.length + payload.length;
             graphContents.set(sidecar, bytes);
             graphContents.set(body, payload);
@@ -339,6 +390,7 @@ export async function sealFailedReplayInputs(result, captureDirectory, sourceCom
         graphBytesTotal += bytes.length;
       }
     }
+    if (pilot) binding.graphs = binding.graphs.filter((graph) => Object.hasOwn(graph, 'prior'));
     checkBinding(binding);
     boundReport(binding, report);
     return { binding, contents };
@@ -454,9 +506,9 @@ export async function readFailedReplayInputs({
 }
 
 /**
- * Offline-only stock save. The caller first applies stock retention to its isolated root
- * and supplies those removals. Optional staging never modifies that root. Do not retry
- * after a PUT attempt; a failed pointer response can mean the new authority committed.
+ * The caller first applies stock retention to its isolated root and supplies those
+ * removals. Optional staging never modifies that root. A pointer PUT failure stops
+ * the run; storage may already have committed the new authority.
  */
 export async function saveOfflineReplayCheckpoint({
   store,
