@@ -13,7 +13,8 @@ import { type RedundantAttributeRecipe } from './independent-repair-expectation.
 
 const entry = 'https://www.bka-theater.de/spielplan.php';
 const oldToken = 'event-wrapper';
-const newToken = 'event-wrapper-v2';
+const wrapperClass = (token: string) => token === oldToken || token.startsWith('event-wrapper-v');
+const versionedWrapper = /^event-wrapper-v[1-9][0-9]{0,3}$/;
 const path = 'tests/fixtures/bka-theater/programme-v1-replay.json';
 
 const recipe: RedundantAttributeRecipe = {
@@ -27,8 +28,8 @@ const recipe: RedundantAttributeRecipe = {
     return /^data-tid:(\d+)$/.exec(locator)?.[1];
   },
   corroborateInventory(prior, failed) {
-    const before = inventory(prior.body, oldToken);
-    const after = inventory(failed.body, newToken);
+    const before = inventory(prior.body, false);
+    const after = inventory(failed.body, true);
     const shape = (page: typeof before) => ({
       months: page.months,
       rows: page.rows.map(({ id, day, off }) => [id, day, off]),
@@ -59,6 +60,7 @@ const recipe: RedundantAttributeRecipe = {
     requireInventory(priorIds.size === 0 && retainedNativeIds.size > 0);
 
     // Replace only the proven raw spans. Every other character is copied verbatim.
+    const newToken = after.wrapper;
     const parts: string[] = [];
     let cursor = 0;
     for (const { offset } of after.rows) {
@@ -82,7 +84,7 @@ type Element = ReturnType<typeof DomUtils.findAll>[number];
 const words = (value: string | undefined) => value?.split(/[\t\n\f\r ]+/) ?? [];
 const hasClass = (node: Element, token: string) => words(node.attribs.class).includes(token);
 
-function inventory(body: string, token: string) {
+function inventory(body: string, renamed: boolean) {
   // Inspect structural attributes before the tolerant DOM drops duplicates, and
   // distinguish real end tags from the parser's implicit closure at truncation.
   const seen = new Set<string>();
@@ -147,6 +149,7 @@ function inventory(body: string, token: string) {
   const ids = new Set<string>();
   const dates = new Set<Element>();
   const cards = new Set<Element>();
+  let wrapper: string | undefined;
   const rows = sections.flatMap((section) => {
     // Walk ancestors rather than accepting nested programme sections or cards.
     let parent = section.parent;
@@ -164,12 +167,16 @@ function inventory(body: string, token: string) {
       );
       const raw = dateNode?.attribs['data-eventdate'];
       const classes = words(card.attribs.class);
+      const [token, extraToken] = classes.filter(wrapperClass);
       const cardMonth = card.attribs['data-month'];
       requireInventory(
         card.name === 'div' &&
           explicit(card) &&
           card.startIndex !== null &&
-          classes.filter((c) => c === oldToken || c === newToken).join(' ') === token &&
+          token &&
+          !extraToken &&
+          (renamed ? versionedWrapper.test(token) : token === oldToken) &&
+          (wrapper === undefined || wrapper === token) &&
           classes.filter((c) => c === 'bka-spielplan-row').length === 1 &&
           id &&
           /^\d+$/.test(id) &&
@@ -184,6 +191,7 @@ function inventory(body: string, token: string) {
           `month${raw.slice(0, 6)}` === month &&
           (cardMonth === undefined || cardMonth === month),
       );
+      wrapper = token;
       const day = LocalDateSchema.parse(`${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6)}`);
 
       const opening = /^<div\b(?:[^'"<>]|"[^"]*"|'[^']*')*>/i.exec(
@@ -215,15 +223,15 @@ function inventory(body: string, token: string) {
       (n) =>
         (!(
           hasClass(n, 'bka-spielplan-row') ||
-          hasClass(n, oldToken) ||
-          hasClass(n, newToken) ||
+          words(n.attribs.class).some(wrapperClass) ||
           Object.hasOwn(n.attribs, 'data-tid')
         ) ||
           cards.has(n)) &&
         (!Object.hasOwn(n.attribs, 'data-eventdate') || dates.has(n)),
     ),
   );
-  return { months, rows };
+  requireInventory(wrapper);
+  return { months, rows, wrapper };
 }
 
 const cases = z.array(
@@ -315,7 +323,7 @@ const bytes = Buffer.from(
 export const activeRepair = {
   recipe,
   excerpt:
-    'Synthetic layout example: <div class="bka-spielplan-row event-wrapper-v2" data-tid="900001">…</div>. The programme keeps the row marker and replaces the exact event-wrapper class token with event-wrapper-v2. Recognize both tokens on programme rows. Preserve inventory closure, identity, coverage, and fact checks.',
+    'Synthetic layout example: <div class="bka-spielplan-row event-wrapper-v2" data-tid="900001">…</div>. Keep the programme row marker and recognize either the original event-wrapper token or an exact event-wrapper-vN token, where N is a decimal integer from 1 to 9999 without leading zeros. Require one wrapper token per row and the same wrapper token on every row of the page. Preserve inventory closure, identity, coverage, and fact checks.',
   publicFixture: {
     path,
     bytes,

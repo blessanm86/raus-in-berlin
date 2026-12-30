@@ -50,8 +50,31 @@ it('reverses only class tokens, leaving matching text and other attribute values
   ).toEqual({ normalized: withDecoys(oldBody), retainedNativeIds: new Set(['900001']) });
 });
 
+it('normalizes an unseen version across rows but refuses mixed pages', () => {
+  const { input, expected } = controls.find(({ split }) => split === 'held-out')!;
+  const body = input.responses[0]!.body;
+  const prior = { body, scope: input.scope, observations: expected.observations };
+  const marker = 'class="bka-spielplan-row event-wrapper';
+  const v3 = body.replaceAll(marker + '"', marker + '-v3"');
+  expect(recipe.corroborateInventory(prior, { body: v3, scope: input.scope })).toEqual({
+    normalized: body,
+    retainedNativeIds: new Set(['4402']),
+  });
+  for (const mixed of [
+    v3.replace(marker + '-v3"', marker + '-v2"'),
+    v3.replace(marker + '-v3"', marker + '"'),
+  ]) {
+    expect(() => recipe.corroborateInventory(prior, { body: mixed, scope: input.scope })).toThrow(
+      'Unsupported programme inventory',
+    );
+  }
+});
+
 it.each([
-  ['unknown token', 'event-wrapper-v2', 'event-wrapper-v3'],
+  ['unrelated token', 'event-wrapper-v2', 'programme-wrapper'],
+  ['leading zero', 'event-wrapper-v2', 'event-wrapper-v02'],
+  ['zero version', 'event-wrapper-v2', 'event-wrapper-v0'],
+  ['version above the bound', 'event-wrapper-v2', 'event-wrapper-v10000'],
   ['mixed tokens', 'event-wrapper-v2', 'event-wrapper-v2 event-wrapper'],
   ['duplicate class attribute', 'data-tid=', 'class="event-wrapper" data-tid='],
   ['new identity', 'data-tid="900001"', 'data-tid="900002"'],
