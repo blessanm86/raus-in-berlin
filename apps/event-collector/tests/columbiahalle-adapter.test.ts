@@ -465,7 +465,12 @@ describe('Columbiahalle explicit relocation notices', () => {
       new URL('./fixtures/columbiahalle-audit/relocation.json', import.meta.url),
       'utf8',
     ),
-  ) as { de: string; en: string; unrecognised: string };
+  ) as {
+    de: string;
+    en: string;
+    unrecognised: string;
+    bhz: { de: string; en: string; notice: string };
+  };
   const german =
     'Das Konzert wurde vom Huxleys in die Columbiahalle verlegt! Alle bisher erworbenen Tickets behalten ihre Gültigkeit.';
   const english =
@@ -524,4 +529,59 @@ describe('Columbiahalle explicit relocation notices', () => {
     expect(outcome.status).not.toBe('success');
     expect(outcome.scopeComplete).toBe(false);
   });
+
+  it.each([
+    ['same move', pages.bhz.notice, null],
+    ['different previous venue', english, 'language-performance-conflict'],
+    [
+      'unresolved destination',
+      pages.bhz.notice.replace('in die Columbiahalle', 'in eine andere Halle'),
+      'unsupported-selected-change-notice',
+    ],
+  ])(
+    'handles the recorded BHZ notice with %s on the English programme',
+    async (_, notice, code) => {
+      const { outcome, requested } = await collect({
+        mutate: (g) => {
+          g.set(DE, pages.bhz.de.replace('{{notice}}', pages.bhz.notice));
+          g.set(EN, pages.bhz.en.replace('{{notice}}', notice));
+        },
+      });
+      expect(requested).toEqual([DE, EN]);
+      if (code) {
+        expect(outcome.diagnostics).toContainEqual(
+          expect.objectContaining({ code, evidence: [expect.objectContaining({ url: EN })] }),
+        );
+        expect(outcome.status).not.toBe('success');
+        expect(outcome.scopeComplete).toBe(false);
+        return;
+      }
+      expect(outcome.status).toBe('success');
+      expect(outcome.scopeComplete).toBe(true);
+      expect(outcome.observations).toHaveLength(1);
+      expect(row(outcome, '9833').facts).toMatchObject({
+        kind: 'performance',
+        title: 'BHZ',
+        lifecycle: 'unknown',
+        locationIds: [LOCATION],
+        schedule: {
+          show: { localDate: '2027-03-25', localTime: '20:00' },
+          doors: { localTime: '18:30' },
+        },
+        notices: [
+          {
+            kind: 'relocation',
+            text: pages.bhz.notice,
+            priorSchedule: null,
+            priorLocationIds: [],
+            replacementOccurrenceId: null,
+            evidence: expect.arrayContaining([
+              expect.objectContaining({ url: DE }),
+              expect.objectContaining({ url: EN }),
+            ]),
+          },
+        ],
+      });
+    },
+  );
 });
