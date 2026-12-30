@@ -179,12 +179,22 @@ export async function runCollection({
   loadServices = defaultServices,
   createStore = privateStorage,
   registryRoot,
+  offlineReplay,
 } = {}) {
   // Opt-in OTLP export (WGB_TELEMETRY_ENABLED=true); absent/false keeps telemetry off.
   // Snapshot before any other work, as the CLI does. Only fixed diagnostic codes reach stderr.
   const telemetryConfiguration = telemetryFromEnvironment(process.env);
   const mode = process.env.COLLECTION_MODE || 'collect-and-publish';
   const venueId = process.env.COLLECTION_VENUE || '';
+  // Disposable full-run qualification only. The CLI supplies neither capability.
+  if (
+    offlineReplay &&
+    (loadServices === defaultServices ||
+      createStore === privateStorage ||
+      mode !== 'collect-and-publish' ||
+      venueId)
+  )
+    throw Error('Offline replay requires injected services and store and full collection');
   const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const temp = process.env.RUNNER_TEMP;
   if (!temp) throw Error('Expected isolated Actions runner');
@@ -261,6 +271,7 @@ export async function runCollection({
           request,
           mode,
           venueId,
+          offlineReplay,
           sourceCommit,
           temp,
           root,
@@ -319,6 +330,7 @@ async function runCheckpointedCollection({
   request,
   mode,
   venueId,
+  offlineReplay,
   sourceCommit,
   temp,
   root,
@@ -516,6 +528,7 @@ async function runCheckpointedCollection({
       },
       {
         ...telemetryServices,
+        ...(offlineReplay && { captureReplayInputs: true }),
         async restoreReport(runId) {
           const path = reportPath(runId);
           if (!priorFiles.has(path) || restoredReports.has(path)) return;
@@ -612,6 +625,11 @@ async function runCheckpointedCollection({
     reportMasterSize('collected', result.master, (await stat(masterPath)).size);
     if (priorFiles.has(reportCaptureIndexPath))
       await restore([reportCaptureIndexPath], 'reportCaptureIndex');
+    // Retention may unlink native bodies that the ordinary report never references.
+    const sealed = await offlineReplay?.sealFailedReplayInputs(
+      result,
+      telemetryServices.paths.captureDirectory,
+    );
     const retained = await retainOperationalState({
       root,
       master: result.master,
@@ -642,7 +660,7 @@ async function runCheckpointedCollection({
       !process.env.COLLECTION_TRANSIENT_RETRY_FOR &&
       !result.summary.accountingPending &&
       !result.summary.identityReviews;
-    const saved = await saveObjectCheckpoint({
+    const save = {
       store,
       root,
       base,
@@ -652,19 +670,29 @@ async function runCheckpointedCollection({
       budget,
       reclaimHeadroom,
       indexRecovery: Boolean(reclaimHeadroom),
-      provesNoChange: maySkip
-        ? (local) =>
-            provesRecollectNoChange({
-              root,
-              base,
-              before: master,
-              after: retained.master,
-              retainedMasterSha256,
-              current: result.collection,
-              local,
-            })
-        : undefined,
-    });
+    };
+    const saved = offlineReplay
+      ? await offlineReplay.saveOfflineReplayCheckpoint({
+          ...save,
+          scratch: temp,
+          now: new Date().toISOString(),
+          sealed,
+        })
+      : await saveObjectCheckpoint({
+          ...save,
+          provesNoChange: maySkip
+            ? (local) =>
+                provesRecollectNoChange({
+                  root,
+                  base,
+                  before: master,
+                  after: retained.master,
+                  retainedMasterSha256,
+                  current: result.collection,
+                  local,
+                })
+            : undefined,
+        });
     checkpoint = { ...saved };
     if (!saved.skippedBytes) master = retained.master;
     const { drops, deltas } = compareFieldPresence(currentHealth, priorHistory.runs);

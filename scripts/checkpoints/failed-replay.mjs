@@ -1,5 +1,5 @@
 import { constants } from 'node:fs';
-import { cp, mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
+import { link, mkdir, mkdtemp, open, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { maxReplayRequestSlots } from '../../apps/event-collector/dist/collector/collect.js';
@@ -7,7 +7,6 @@ import { DetailedReportSchema } from '../../apps/event-collector/dist/collector/
 import { MAX_FAILURE_REPORT_BYTES } from '../../apps/event-collector/dist/maintenance/replay-report.js';
 import { reportPath } from '../collection/object-paths.mjs';
 import {
-  objectLatestKey,
   objectPointerReadLimit,
   objectPolicy,
   prepareObjectCheckpoint,
@@ -17,7 +16,7 @@ import {
   TransferBudget,
 } from './objects.mjs';
 import { captureRoot, nativeFields, requireFact } from './retained-evidence.mjs';
-import { inventory, limits, sha256 } from './store.mjs';
+import { sha256 } from './store.mjs';
 
 const MiB = 1024 ** 2;
 const ttl = 14 * 86400000;
@@ -409,10 +408,13 @@ export async function saveOfflineReplayCheckpoint({
   bootstrap = false,
   compressManifest = false,
   maxNewObjects = objectPolicy.maxNewObjects,
+  indexRecovery = false,
+  reclaimHeadroom,
   scratch,
   sealed,
 }) {
   const args = {
+    store,
     root,
     base,
     sourceCommit,
@@ -425,178 +427,173 @@ export async function saveOfflineReplayCheckpoint({
     maxNewObjects,
     checkpointId: randomUUID(),
   };
-  const ordinary = await prepareObjectCheckpoint(args);
-  const assertOrdinaryUnchanged = async () =>
-    requireFact(
-      JSON.stringify(await inventory(root)) === JSON.stringify(ordinary.local),
-      'Ordinary staging changed during replay preparation',
-    );
-  const original = filesByPath(ordinary);
   const prior = base ? filesByPath(base) : new Map();
   // A bundle can only be introduced alongside its original report, never backfilled
   // after a stock-only save (including fallback and rollback).
   const runId = sealed?.binding?.runId;
   const freshRunId = run(runId) && !prior.has(reportPath(runId)) ? runId : null;
-  // The stock save always gets first claim on enough budget for its authority checks,
-  // including a failed optional pre-PUT attempt followed by an ordinary attempt.
-  const reserve = 2 * (objectPointerReadLimit + (base?.pointer.manifest.size ?? 4096));
+  // Leave the routine GC path its full cold-maintenance allowance. GC-enabled
+  // qualification only seals fresh graphs: optional carry must not spend stock GETs.
+  const reserve = indexRecovery
+    ? 96 * MiB + objectPointerReadLimit
+    : objectPointerReadLimit + (base?.pointer.manifest.size ?? 4096);
   let temp,
     saved,
-    attempted = false,
+    graphs = 0,
+    triedOptional = false,
     replayFallback = false,
     replayCleanupFailed = false;
-  try {
-    temp = await mkdtemp(join(scratch, 'failed-replay-write-'));
-    const master = JSON.parse(await readFile(join(root, 'data/master.json')));
-    const eligible = master.runs
-      .filter(
-        (r) =>
-          run(r.runId) &&
-          active(Date.parse(r.finishedAt), Date.parse(now)) &&
-          original.has(reportPath(r.runId)) &&
-          r.results.some((p) => p.disposition === 'quarantined') &&
-          (r.runId === freshRunId || prior.has(bindingPath(r.runId))),
-      )
-      .reverse()
-      .slice(0, maxGraphs);
-    const additions = new Map(),
-      keep = new Set();
-    const selected = [];
-    let graphs = 0,
-      decoded = 0;
-    for (const r of eligible) {
-      const path = bindingPath(r.runId),
-        fresh = freshRunId === r.runId;
-      let binding;
-      if (fresh) binding = sealed.binding;
-      else {
-        const descriptor = prior.get(path);
-        requireFact(
-          metadataDescriptor(descriptor, maxBindingBytes),
-          'Replay binding exceeds carry bound',
-        );
-        budget.preflight(reserve + descriptor.object.size);
-        const staged = join(temp, basename(path));
-        await restoreObjectPaths({
-          store,
-          root: staged,
-          latest: base,
-          paths: [path],
-          budget,
-          validateMaster,
-          diskCache: false,
-        });
-        binding = JSON.parse(await readFile(join(staged, path)));
-      }
-      const closure = checkBinding(binding);
-      requireFact(
-        binding.runId === r.runId &&
-          Date.parse(binding.finishedAt) === Date.parse(r.finishedAt) &&
-          original.get(reportPath(r.runId)).sha256 === binding.reportSha256,
-        'Replay carry report pin differs',
-      );
-      if (graphs + binding.graphs.length > maxGraphs || decoded + closure.total > maxRetainedBytes)
-        continue;
-      if (fresh) {
-        const bytes = Buffer.from(JSON.stringify(binding));
-        requireFact(
-          bytes.length <= maxBindingBytes && !original.has(path),
-          'Replay binding exceeds write bound',
-        );
-        const sources = reportSources(
-          binding,
-          await readBounded(join(root, reportPath(r.runId)), MAX_FAILURE_REPORT_BYTES),
-        );
-        for (const [i, graph] of binding.graphs.entries())
-          for (const request of graph.requests) {
-            const native = sealed.contents.get(request.sidecar);
-            requireFact(
-              Buffer.isBuffer(native) &&
-                native.length === request.sidecarBytes &&
-                sha256(native) === request.sidecarSha256,
-              'Replay sidecar differs from sealed slot',
-            );
-            checkNative(native, binding, request, sources[i]);
-          }
-        additions.set(path, bytes);
-      }
-      for (const [p, pin] of closure.entries) {
-        if (original.has(p))
-          requireFact(matches(original.get(p), pin), 'Replay conflicts with ordinary evidence');
-        else if (matches(prior.get(p), pin)) keep.add(p);
-        else {
-          const content = fresh && sealed.contents.get(p);
-          requireFact(
-            Buffer.isBuffer(content) &&
-              content.length === pin.size &&
-              sha256(content) === pin.sha256,
-            'Replay closure is unavailable',
-          );
-          additions.set(p, content);
-        }
-      }
-      if (!fresh) keep.add(path);
-      selected.push(closure.entries);
-      graphs += binding.graphs.length;
-      decoded += closure.total;
-    }
-    if (graphs) {
-      const overlay = join(temp, 'overlay');
-      await cp(root, overlay, {
-        recursive: true,
-        mode: constants.COPYFILE_FICLONE,
-        verbatimSymlinks: true,
-      });
-      for (const [p, bytes] of additions) {
-        await mkdir(dirname(join(overlay, p)), { recursive: true, mode: 0o700 });
-        await writeFile(join(overlay, p), bytes, { flag: 'wx', mode: 0o600 });
-      }
-      const enhanced = {
-        ...args,
-        root: overlay,
-        removePaths: removePaths.filter((p) => !keep.has(p) && !additions.has(p)),
-      };
-      const plan = await prepareObjectCheckpoint(enhanced);
-      const proposed = filesByPath(plan);
-      for (const [p, f] of original)
-        requireFact(matches(proposed.get(p), f), 'Optional replay changed ordinary evidence');
-      for (const entries of selected) payloadWireBytes(proposed, entries);
-      requireFact(
-        (await store.usedBytes()) +
-          plan.uploadBytes +
-          plan.body.length +
-          plan.pointerBytes.length <=
-          limits.store,
-        'Optional replay has insufficient storage headroom',
-      );
+  async function prepareOptional(ordinary) {
+    triedOptional = true;
+    if (indexRecovery && !freshRunId) return null;
+    const original = filesByPath(ordinary);
+    try {
       budget.preflight(reserve);
-      const guarded = {
-        get: store.get.bind(store),
-        usedBytes: store.usedBytes.bind(store),
-        async put(key, ...args) {
-          // Stock save rechecks the overlay, not the original ordinary staging tree.
-          if (!attempted || key === objectLatestKey) await assertOrdinaryUnchanged();
-          attempted = true;
-          return store.put(key, ...args);
-        },
-      };
-      saved = {
-        ...(await saveObjectCheckpoint({ ...enhanced, store: guarded })),
-        replayGraphs: graphs,
-      };
+      temp = await mkdtemp(join(scratch, 'failed-replay-write-'));
+      const master = JSON.parse(await readFile(join(root, 'data/master.json')));
+      const eligible = master.runs
+        .filter(
+          (r) =>
+            run(r.runId) &&
+            active(Date.parse(r.finishedAt), Date.parse(now)) &&
+            original.has(reportPath(r.runId)) &&
+            r.results.some((p) => p.disposition === 'quarantined') &&
+            (r.runId === freshRunId || (!indexRecovery && prior.has(bindingPath(r.runId)))),
+        )
+        .reverse()
+        .slice(0, maxGraphs);
+      const additions = new Map(),
+        keep = new Set();
+      const selected = [];
+      let decoded = 0;
+      for (const r of eligible) {
+        const path = bindingPath(r.runId),
+          fresh = freshRunId === r.runId;
+        let binding;
+        if (fresh) binding = sealed.binding;
+        else {
+          const descriptor = prior.get(path);
+          requireFact(
+            metadataDescriptor(descriptor, maxBindingBytes),
+            'Replay binding exceeds carry bound',
+          );
+          budget.preflight(reserve + descriptor.object.size);
+          const staged = join(temp, basename(path));
+          await restoreObjectPaths({
+            store,
+            root: staged,
+            latest: base,
+            paths: [path],
+            budget,
+            validateMaster,
+            diskCache: false,
+          });
+          binding = JSON.parse(await readFile(join(staged, path)));
+        }
+        const closure = checkBinding(binding);
+        requireFact(
+          binding.runId === r.runId &&
+            Date.parse(binding.finishedAt) === Date.parse(r.finishedAt) &&
+            original.get(reportPath(r.runId)).sha256 === binding.reportSha256,
+          'Replay carry report pin differs',
+        );
+        if (
+          graphs + binding.graphs.length > maxGraphs ||
+          decoded + closure.total > maxRetainedBytes
+        )
+          continue;
+        if (fresh) {
+          const bytes = Buffer.from(JSON.stringify(binding));
+          requireFact(
+            bytes.length <= maxBindingBytes && !original.has(path),
+            'Replay binding exceeds write bound',
+          );
+          const sources = reportSources(
+            binding,
+            await readBounded(join(root, reportPath(r.runId)), MAX_FAILURE_REPORT_BYTES),
+          );
+          for (const [i, graph] of binding.graphs.entries())
+            for (const request of graph.requests) {
+              const native = sealed.contents.get(request.sidecar);
+              requireFact(
+                Buffer.isBuffer(native) &&
+                  native.length === request.sidecarBytes &&
+                  sha256(native) === request.sidecarSha256,
+                'Replay sidecar differs from sealed slot',
+              );
+              checkNative(native, binding, request, sources[i]);
+            }
+          additions.set(path, bytes);
+        }
+        for (const [p, pin] of closure.entries) {
+          if (original.has(p))
+            requireFact(matches(original.get(p), pin), 'Replay conflicts with ordinary evidence');
+          else if (matches(prior.get(p), pin)) keep.add(p);
+          else {
+            const content = fresh && sealed.contents.get(p);
+            requireFact(
+              Buffer.isBuffer(content) &&
+                content.length === pin.size &&
+                sha256(content) === pin.sha256,
+              'Replay closure is unavailable',
+            );
+            additions.set(p, content);
+          }
+        }
+        if (!fresh) keep.add(path);
+        selected.push(closure.entries);
+        graphs += binding.graphs.length;
+        decoded += closure.total;
+      }
+      if (graphs) {
+        const overlay = join(temp, 'overlay');
+        // Qualification scratch is on the same filesystem. A failed link falls
+        // back to stock instead of copying a weekly master into a second tree.
+        for (const { path } of ordinary.local) {
+          await mkdir(dirname(join(overlay, path)), { recursive: true, mode: 0o700 });
+          await link(join(root, path), join(overlay, path));
+        }
+        for (const [p, bytes] of additions) {
+          await mkdir(dirname(join(overlay, p)), { recursive: true, mode: 0o700 });
+          await writeFile(join(overlay, p), bytes, { flag: 'wx', mode: 0o600 });
+        }
+        const enhanced = {
+          ...args,
+          root: overlay,
+          removePaths: removePaths.filter((p) => !keep.has(p) && !additions.has(p)),
+        };
+        const plan = await prepareObjectCheckpoint(enhanced);
+        const proposed = filesByPath(plan);
+        for (const [p, f] of original)
+          requireFact(matches(proposed.get(p), f), 'Optional replay changed ordinary evidence');
+        for (const entries of selected) payloadWireBytes(proposed, entries);
+        budget.preflight(reserve);
+        return { plan, root: overlay };
+      }
+    } catch {
+      replayFallback = true;
     }
-  } catch (error) {
-    if (attempted) throw error;
-    replayFallback = true;
+    return null;
+  }
+  try {
+    saved = await saveObjectCheckpoint({
+      ...args,
+      indexRecovery,
+      reclaimHeadroom,
+      prepareOptional,
+    });
   } finally {
     if (temp)
       await rm(temp, { recursive: true, force: true }).catch(() => {
         replayCleanupFailed = true;
       });
   }
-  if (!saved) {
-    await assertOrdinaryUnchanged();
-    saved = { ...(await saveObjectCheckpoint({ ...args, store })), replayGraphs: 0 };
-  }
-  return { ...saved, replayFallback, replayCleanupFailed };
+  const { usedOptional, ...checkpoint } = saved;
+  return {
+    ...checkpoint,
+    replayGraphs: usedOptional ? graphs : 0,
+    replayFallback:
+      replayFallback || (!usedOptional && (graphs > 0 || (!triedOptional && !!sealed))),
+    replayCleanupFailed,
+  };
 }

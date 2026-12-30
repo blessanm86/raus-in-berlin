@@ -496,7 +496,7 @@ export async function prepareObjectUploads({
   };
 }
 
-function encodeManifest(manifest, compressed) {
+function encodeManifest(manifest, compressed, { keepRecoveryIndex = false } = {}) {
   let canonical = json(manifest);
   const wire = () =>
     !compressed
@@ -505,7 +505,11 @@ function encodeManifest(manifest, compressed) {
         ? gzipSync(canonical)
         : null;
   let body = wire();
-  if ((!body || body.length > limits.metadata) && manifest.retained.some((r) => r.objects)) {
+  if (
+    !keepRecoveryIndex &&
+    (!body || body.length > limits.metadata) &&
+    manifest.retained.some((r) => r.objects)
+  ) {
     manifest.retained = manifest.retained.map(({ objects, ...r }) => r);
     canonical = json(manifest);
     body = wire();
@@ -624,7 +628,11 @@ export async function saveObjectCheckpoint({
   compressManifest = false,
   checkpointId,
   provesNoChange,
+  prepareOptional,
 }) {
+  // The reviewed plan must describe the bytes we write, with no optional substitute.
+  if (prepareOptional && (preflight || migrationPlanSha256 !== null))
+    fail('Optional checkpoint evidence cannot be combined with an approved save');
   requireBudget(budget);
   if (!base && !bootstrap) fail('Explicit v2 bootstrap/migration is required');
   if (!base) {
@@ -656,7 +664,7 @@ export async function saveObjectCheckpoint({
     compressManifest,
     checkpointId,
   });
-  const { manifest, uploads, local, newObjectCount, uploadBytes } = prepared;
+  const { manifest, local, newObjectCount, uploadBytes } = prepared;
   const assertCurrent = async () => {
     const current = await readLatestObjects(store, { budget });
     if (
@@ -692,14 +700,48 @@ export async function saveObjectCheckpoint({
             i === 0 ? base.manifest : await readRecoveryManifest(store, r, budget),
           ),
         };
-  const { pointer, body, pointerBytes } = indexRecovery
-    ? encodeManifest(manifest, prepared.pointer.manifest.key.endsWith('.gz'))
+  const compressed = prepared.pointer.manifest.key.endsWith('.gz');
+  const ordinary = indexRecovery
+    ? { ...prepared, ...encodeManifest(manifest, compressed) }
     : prepared;
-  await preflight?.({ pointer, manifest, pointerBytes, newObjectCount, uploadBytes });
+  const wireBytes = (plan) => plan.uploadBytes + plan.body.length + plan.pointerBytes.length;
+  await preflight?.({
+    pointer: ordinary.pointer,
+    manifest,
+    pointerBytes: ordinary.pointerBytes,
+    newObjectCount,
+    uploadBytes,
+  });
   const headroomError = 'Private storage headroom exhausted; no objects deleted';
-  const requiredBytes = uploadBytes + body.length + pointerBytes.length;
-  const shortfall = (await store.usedBytes()) + requiredBytes - limits.store;
+  const available = limits.store - (await store.usedBytes());
+  const requiredBytes = wireBytes(ordinary);
+  const shortfall = requiredBytes - available;
   if (shortfall > 0 && (!base || !reclaimHeadroom)) fail(headroomError);
+  // Optional evidence never triggers cleanup. Use the same observed inventory and
+  // authenticated recovery index for both choices; only stock may reclaim headroom.
+  let selected = ordinary,
+    selectedRoot = root;
+  if (prepareOptional && shortfall <= 0) {
+    const optional = await prepareOptional(ordinary);
+    if (optional) {
+      const candidate = { ...optional.plan.manifest, retained: manifest.retained };
+      try {
+        const plan = {
+          ...optional.plan,
+          ...encodeManifest(candidate, compressed, { keepRecoveryIndex: true }),
+        };
+        if (wireBytes(plan) <= available) {
+          selected = plan;
+          selectedRoot = optional.root;
+        }
+      } catch {
+        // The ordinary encoded plan passed its bounds before optional preparation.
+      }
+    }
+    if (JSON.stringify(await inventory(root)) !== JSON.stringify(local))
+      fail('Ordinary staging changed during replay preparation');
+  }
+  const { pointer, body, pointerBytes, uploads } = selected;
   let current = await assertCurrent();
   if (shortfall > 0) {
     if (!(await reclaimHeadroom(current, shortfall))) fail(headroomError);
@@ -731,17 +773,20 @@ export async function saveObjectCheckpoint({
   }
   for (const [key, bytes] of uploads) await putImmutable(key, bytes, 'objects');
   await putImmutable(pointer.manifest.key, body, 'manifests');
-  if (JSON.stringify(await inventory(root)) !== JSON.stringify(local))
+  if (selectedRoot !== root && JSON.stringify(await inventory(root)) !== JSON.stringify(local))
+    fail('Ordinary staging changed during replay preparation');
+  if (JSON.stringify(await inventory(selectedRoot)) !== JSON.stringify(selected.local))
     fail('Local state changed during upload');
   await store.put(objectLatestKey, pointerBytes, current?.etag ?? null);
   return {
     pointer,
-    manifest,
-    newObjectCount,
-    uploadBytes,
+    manifest: selected.manifest,
+    newObjectCount: selected.newObjectCount,
+    uploadBytes: selected.uploadBytes,
     addedBytes,
     writtenBytes: addedBytes + pointerBytes.length,
     skippedBytes: 0,
+    ...(prepareOptional && { usedOptional: selectedRoot !== root }),
   };
 }
 
