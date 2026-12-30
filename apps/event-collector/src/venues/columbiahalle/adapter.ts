@@ -76,6 +76,9 @@ export function createColumbiahalleParser(
         if (
           before &&
           (comparison(before) !== comparison(row) ||
+            (before.relocation &&
+              row.relocation &&
+              before.relocation.priorLocationName !== row.relocation.priorLocationName) ||
             (before.title && row.title && before.title !== row.title) ||
             (before.date && row.date && before.date !== row.date) ||
             (before.id !== row.id &&
@@ -170,7 +173,7 @@ export function createColumbiahalleParser(
                 const literals = [
                   ...claim.history,
                   ...claim.changes.map((change) => change.text),
-                  claim.relocation,
+                  claim.relocation?.text,
                   claim.meaning?.startsWith('rescheduled:') ? claim.badge : null,
                 ];
                 for (const n of claim.unknownBadges)

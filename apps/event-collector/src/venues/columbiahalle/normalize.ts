@@ -36,6 +36,8 @@ const huxleysRelocation = [
   'Das Konzert wurde vom Huxleys in die Columbiahalle verlegt! Alle bisher erworbenen Tickets behalten ihre Gültigkeit.',
   'The concert has been moved from Huxleys to Columbiahalle! All previously purchased tickets remain valid.',
 ];
+const ufoRelocation =
+  'Hinweis: Das Konzert wurde vom UFO in die Columbiahalle verlegt! Alle bisher erworbenen Tickets behalten ihre Gültigkeit.';
 export interface Row {
   id: string;
   listingIndex: number;
@@ -49,7 +51,7 @@ export interface Row {
   meaning: string | null;
   history: string[];
   changes: { from: string; to: string; priorLocationName: string | null; text: string }[];
-  relocation: string | null;
+  relocation: { priorLocationName: string; text: string } | null;
   labels: SourceOccurrence['facts']['sourceLabels'];
   eventUrl: string;
   evidence: EvidenceRef;
@@ -189,7 +191,7 @@ export function parseProgramme(
     const history: string[] = [],
       changes: Row['changes'] = [],
       headerLabels: Row['labels'] = [];
-    let relocation: string | null = null;
+    let relocation: Row['relocation'] = null;
     for (const note of find(header, (x) => tag(x, 'p') && !cls(x, 'veranstalter'))
       .map(clean)
       .filter(Boolean)) {
@@ -212,8 +214,15 @@ export function parseProgramme(
         changes.push({ from, to, priorLocationName: changed[1] ?? null, text: note });
         continue;
       }
-      if (huxleysRelocation.includes(note)) {
-        relocation = note;
+      const priorLocationName = huxleysRelocation.includes(note)
+        ? 'Huxleys'
+        : note === ufoRelocation
+          ? 'UFO'
+          : null;
+      if (priorLocationName) {
+        if (relocation && relocation.priorLocationName !== priorLocationName)
+          fail('conflicting-relocation-notices');
+        relocation = { priorLocationName, text: note };
         continue;
       }
       if (
@@ -344,7 +353,7 @@ export function normalize(row: Row, evidence: EvidenceRef[], timestamp: string):
   if (row.relocation)
     notices.push({
       kind: 'relocation',
-      text: row.relocation,
+      text: row.relocation.text,
       priorSchedule: null,
       priorLocationIds: [],
       replacementOccurrenceId: null,

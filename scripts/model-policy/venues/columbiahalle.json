@@ -80,6 +80,22 @@
       ],
       "replayTest": "tests/columbiahalle-adapter.test.ts",
       "replayFixture": "tests/fixtures/columbiahalle-audit/missing-title.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": ["columbiahalle"],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/adapter.ts",
+          "sourceHash": "fdea5a7b2e0890de33d1023ba7d0c0e74b005b789ba43bc0eb04bb15ae1b1aca"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbiahalle/normalize.ts",
+          "sourceHash": "12b86147e40d852eabcbfc17c16f653eaf9464030021fce858a2cd1e006268fb"
+        }
+      ],
+      "replayTest": "tests/columbiahalle-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbiahalle-audit/relocation.json"
     }
   ]
 }
