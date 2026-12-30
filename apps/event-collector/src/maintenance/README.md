@@ -77,6 +77,12 @@ Paid invocation and reviewed promotion remain explicit. No actual model call or 
 
 The older parser workflow above does not certify discovery or bootstrap a venue. Use the [venue worker runbook](../../../../docs/event-collector/venue-worker.md) to develop, replay, review, plan and install a bundle. `venue-install` writes the exact active package and admission evidence for one PR. Generation never runs from ordinary collection or reads an ambient model credential. Synthetic qualification is not production eligibility or rollout approval.
 
+## Independent expectation for redundant month loss — BLE-671
+
+After building the collector, call [`deriveIndependentRepairExpectation`](../../acceptance/independent-repair-expectation.ts) in the trusted offline evidence process. Supply two separately authenticated `{ report, input }` pairs: an earlier accepted provider result with its native programme response, and the quarantined provider result with its original cold graph (`previous: null`). The function checks their bindings; it does not authenticate storage or select the prior for the caller. Only the pinned BKA v11 single-response recipe is supported.
+
+The recipe checks inline month closure, native IDs and dates, then adds only the missing redundant attributes to an in-memory copy. The pinned incumbent must match the complete expectation projected from the accepted report, including notices and diagnostics. Keep the returned original graph, recorded failure and training expectation private. A parked result supplies no expectation. A derived result supplies one case for the existing verifier and does not replace the other replay splits, authorize repair, or alter staging or collection.
+
 ## Legacy replacement preflight
 
 `planLegacyReplacement` is an offline, read-only preflight for reviewed
