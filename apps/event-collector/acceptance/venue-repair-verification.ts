@@ -31,12 +31,15 @@ export async function verifyVenueRepair(
     suiteHash,
     incidentId,
     expectedFailure,
+    coldEvidenceHash,
     candidateParser,
     compilerDirectory,
   }: {
     suiteHash: string;
     incidentId: string;
     expectedFailure: unknown;
+    /** From the trusted cold handoff, never from the author or the suite expectation. */
+    coldEvidenceHash?: string;
     candidateParser: string;
     compilerDirectory: string;
   },
@@ -97,8 +100,33 @@ export async function verifyVenueRepair(
       ),
     'Expected baseline failure must identify its first diagnostic on the frozen successful responses',
   );
+  if (coldEvidenceHash !== undefined) {
+    const manifest = ReplayGraphManifestSchema.parse(
+      JSON.parse((await store.blob(incident.inputHash)).toString()),
+    );
+    assert.equal(
+      digest(canonical({ input: manifest, expectedFailure: failure })),
+      coldEvidenceHash,
+      'Recorded clock must be bound to the cold graph and failure',
+    );
+    assert(
+      manifest.responses.length === 1 &&
+        manifest.referenceTime === failure.startedAt &&
+        manifest.responses.every(
+          ({ fetchedAt }) =>
+            fetchedAt &&
+            Date.parse(failure.startedAt) <= Date.parse(fetchedAt) &&
+            Date.parse(fetchedAt) <= Date.parse(failure.finishedAt),
+        ),
+      'Recorded cold capture falls outside the source clock',
+    );
+  }
   try {
-    await replayCases(installedBaseline, [{ id: incident.id, input, expected: failure }]);
+    await replayCases(
+      installedBaseline,
+      [{ id: incident.id, input, expected: failure }],
+      coldEvidenceHash === undefined ? undefined : failure.finishedAt,
+    );
   } catch (error) {
     throw Error(
       error instanceof ReplayOutcomeMismatch
@@ -161,6 +189,7 @@ export async function verifyVenueRepair(
     incidentId,
     baselineDiagnostic: diagnostic.code,
     expectedFailureHash: digest(canonical(failure)),
+    ...(coldEvidenceHash !== undefined && { coldEvidenceHash }),
     candidateBundleHash,
     candidateSuiteHash,
     replayHash,

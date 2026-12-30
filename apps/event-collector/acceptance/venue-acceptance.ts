@@ -84,8 +84,13 @@ function frozenTransport(responses: Input['responses'], referenceTime: string, f
 
 export class ReplayOutcomeMismatch extends Error {}
 
-export async function replayCases(installed: Installation, cases: unknown) {
+export async function replayCases(
+  installed: Installation,
+  cases: unknown,
+  recordedFinish?: string,
+) {
   const rows = suite.parse(cases);
+  assert(recordedFinish === undefined || rows.length === 1, 'Recorded clock requires one case');
   assert.equal(new Set(rows.map(({ id }) => id)).size, rows.length, 'Duplicate replay case ID');
   const [source] = installed.registry.sources;
   assert(
@@ -101,7 +106,8 @@ export async function replayCases(installed: Installation, cases: unknown) {
         { runId: RunIdSchema.parse(input.runId), scope: input.scope },
         {
           transport: replay.transport,
-          clock: () => input.referenceTime,
+          clock: () => recordedFinish ?? input.referenceTime,
+          ...(recordedFinish !== undefined && { referenceTime: input.referenceTime }),
           ...(input.previous && { previousSources: new Map([[input.sourceId, input.previous]]) }),
         },
       );
