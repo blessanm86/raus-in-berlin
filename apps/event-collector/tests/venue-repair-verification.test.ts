@@ -162,6 +162,8 @@ it.skipIf(
       });
       const report = await store.load(proof.replayHash, VenueReplayReportSchema);
       expect(report.outcome).toBe('passed');
+      expect(report.suiteHash).toBe(proof.candidateSuiteHash);
+      expect(proof.candidateSuiteHash).not.toBe(suiteHash);
       expect(report.results.map(({ id }) => id)).toEqual(rows.map(({ id }) => id));
 
       for (const [code, rejectedCase] of [
