@@ -89,7 +89,7 @@ const isolationFailure = 'generated-transition-isolation-failed';
 const replaySlotStart = Date.parse('2027-01-06T07:00:00Z');
 const replaySlotEnd = Date.parse('2027-01-06T11:00:00Z');
 
-async function pilotWeeklyTrigger(env) {
+async function weeklyTrigger(env) {
   if (env.GITHUB_EVENT_NAME === 'schedule') return env.COLLECTION_SCHEDULE === weeklyCron;
   // Pin the established scheduler's GitHub principal. An owner dispatch with
   // the same inputs is indistinguishable from a dispatch by the scheduler.
@@ -561,11 +561,9 @@ async function runCheckpointedCollection({
     let reportRestoreError;
     const env = process.env;
     const workflowRun = Number(env.GITHUB_RUN_ID);
-    const pilot =
+    const weeklyOrigin =
       !offlineReplay &&
       !venueId &&
-      reclaimHeadroom &&
-      env.COLLECTION_FAILED_REPLAY_SLOT === '2027-01-06' &&
       env.GITHUB_ACTIONS === 'true' &&
       env.GITHUB_JOB === 'collect' &&
       env.GITHUB_REF === 'refs/heads/main' &&
@@ -576,9 +574,13 @@ async function runCheckpointedCollection({
       env.COLLECTION_DEFER_PUBLICATION !== 'true' &&
       /^[1-9]\d*$/.test(env.GITHUB_RUN_ID ?? '') &&
       Number.isSafeInteger(workflowRun) &&
+      (await weeklyTrigger(env));
+    const pilot =
+      weeklyOrigin &&
+      reclaimHeadroom &&
+      env.COLLECTION_FAILED_REPLAY_SLOT === '2027-01-06' &&
       Date.now() >= replaySlotStart &&
-      Date.now() < replaySlotEnd &&
-      (await pilotWeeklyTrigger(env))
+      Date.now() < replaySlotEnd
         ? {
             workflowRun,
             installed: new Set(catalog.filter(({ active }) => active).map((p) => p.providerId)),
@@ -852,7 +854,7 @@ async function runCheckpointedCollection({
               undefined,
               result.failedRequests,
             ),
-            ...(saved.replayGraphs > 0 && { collectorRunId: result.runId }),
+            ...(weeklyOrigin && { collectorRunId: result.runId }),
           });
         } catch {
           console.error('incident-summary-write-failed');

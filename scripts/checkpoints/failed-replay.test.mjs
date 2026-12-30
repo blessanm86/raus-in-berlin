@@ -1548,6 +1548,13 @@ test('only the opted-in weekly gate winner captures a generated parser failure',
       assert.equal(counts, undefined, variant);
       assert.equal(cold, null, variant);
       assert.equal(summary.checkpoint.sha256, manifestSha256, variant);
+      const incident = JSON.parse(await readFile(join(root, 'collection-incidents/summary.json')));
+      if (['unset', 'early', 'expired', 'other-week'].includes(variant)) {
+        assert.match(summary.runId, /^run:/);
+        assert.equal(incident.collectorRunId, summary.runId, variant);
+      } else {
+        assert(!Object.hasOwn(incident, 'collectorRunId'), variant);
+      }
     }
   }
 });
