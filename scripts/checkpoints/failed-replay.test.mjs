@@ -40,6 +40,7 @@ import {
   readFailedReplayInputs,
   saveOfflineReplayCheckpoint,
 } from './failed-replay.mjs';
+import { readIncidentHandoff } from './incident-handoff.mjs';
 import {
   objectLatestKey,
   objectPointerReadLimit,
@@ -422,6 +423,149 @@ const recover = (store, scratch, saved, runId, ms, b = budget()) =>
     manifestSha256: saved.pointer.manifest.sha256,
     budget: b,
   });
+
+test('cold handoff preserves the selected private prior and refuses unrelated or incomplete evidence', async (t) => {
+  const scratch = await temp(t);
+  const root = join(scratch, 'writer');
+  const paths = {
+    masterPath: join(root, 'data/master.json'),
+    reportDirectory: join(root, 'data/runs'),
+    captureDirectory: join(root, captureRoot),
+    ledgerDirectory: join(root, '.local/event-collector/budget-ledgers'),
+  };
+  for (const path of [dirname(paths.masterPath), ...Object.values(paths).slice(1)])
+    await mkdir(path, { recursive: true });
+  const bundle = syntheticBundle();
+  const adapter = createVenueAdapter(bundle, syntheticTransition);
+  const registry = combineGeneratedRegistry(
+    { schemaVersion: 1, venues: [], locations: [], sources: [], providers: [] },
+    [bundle],
+  );
+  const providerId = adapter.definition.id;
+  const [{ id: sourceId, adapterVersion }] = registry.sources;
+  const priorBody = { rows: [row('prior', 'Prior result kept private')] };
+  const changedBody = { rows: null, layout: 'changed' };
+  const collectOne = (ms, body) =>
+    collect(
+      { allPublished: true },
+      {
+        paths,
+        registry,
+        clock: () => at(ms),
+        allocateRunId: () => `run:handoff-${ms}`,
+        adapters: { [providerId]: adapter },
+        captureReplayInputs: true,
+        createRuntime: ({ runId, sourceRuntime }) => ({
+          transport: new SourceTransport({
+            ...sourceRuntime,
+            runId,
+            captureRoot: paths.captureDirectory,
+            allowedHosts: ['official.example'],
+            now: () => start + ms,
+            fetch: async () => Response.json(body),
+          }),
+        }),
+      },
+    );
+  const prior = await collectOne(0, priorBody);
+  assert.equal(prior.collection.results[0].disposition, 'accepted');
+  const failed = await collectOne(1000, changedBody);
+  assert.equal(failed.collection.results[0].disposition, 'quarantined');
+  const { runId } = failed;
+  const proofTime = at(1000);
+  const store = memory();
+  const args = context(store, root, null, proofTime, [], { scratch });
+  const saved = await saveOfflineReplayCheckpoint({
+    ...args,
+    sealed: await sealFailedReplayInputs(failed, paths.captureDirectory, args.sourceCommit),
+  });
+  const legacyStore = memory();
+  const legacy = await saveOfflineReplayCheckpoint({
+    ...context(legacyStore, root, null, proofTime),
+    scratch,
+    sealed: await sealFailedReplayInputs(failed, paths.captureDirectory),
+  });
+  await rm(root, { recursive: true });
+  const origin = {
+    workflowRun: 1,
+    runId,
+    headSha: args.sourceCommit,
+    manifestSha256: saved.pointer.manifest.sha256,
+  };
+  const route = {
+    providerId,
+    sourceId,
+    adapterVersion,
+    requests: 1,
+    httpStatus: 200,
+    routeAtRun: 'investigate-isolated',
+    firstDiagnostic: 'synthetic-layout-changed',
+    current: { issue: 2, issueState: 'open' },
+    captureReference: sha256(JSON.stringify(changedBody)),
+  };
+  const routing = {
+    mode: 'report-only',
+    repairAuthorized: false,
+    originEvidence: 'verified-summary',
+    attempt: 1,
+    run: origin.workflowRun,
+    headSha: origin.headSha,
+    collectorRunId: runId,
+    routes: [route],
+  };
+  const handoff = (override) =>
+    readIncidentHandoff({
+      store,
+      origin,
+      routing,
+      providerId,
+      scratch,
+      now: proofTime,
+      budget: budget(),
+      ...override,
+    });
+  const writes = store.puts.length;
+  const { authorInput, verifier } = await handoff();
+  assert.deepEqual(authorInput, {
+    sourceId,
+    scope: { kind: 'all-published' },
+    referenceTime: proofTime,
+    diagnostic: 'synthetic-layout-changed',
+    response: { url: home, contentType: 'application/json', body: JSON.stringify(changedBody) },
+  });
+  assert.deepEqual(verifier.input.previous, prior.collection.results[0].sources[0]);
+  assert.equal(verifier.input.responses[0].representation, 'json');
+  assert.equal(verifier.expectedFailure.diagnostics[0].code, 'synthetic-layout-changed');
+  assert.equal(sha256(verifier.body), route.captureReference);
+  await assert.rejects(
+    handoff({ routing: { ...routing, collectorRunId: prior.runId } }),
+    /pinned first attempt/,
+  );
+  await assert.rejects(
+    handoff({
+      routing: {
+        ...routing,
+        routes: [{ ...route, current: { ...route.current, supersededByAcceptedRun: 3 } }],
+      },
+    }),
+    /no current isolated route/,
+  );
+  await assert.rejects(
+    handoff({ routing: { ...routing, routes: [{ ...route, adapterVersion: 'other' }] } }),
+    /exact reported source failure/,
+  );
+  await assert.rejects(
+    handoff({
+      store: legacyStore,
+      origin: {
+        ...origin,
+        manifestSha256: legacy.pointer.manifest.sha256,
+      },
+    }),
+    /no pinned replay with prior context/,
+  );
+  assert.equal(store.puts.length, writes);
+});
 
 test('cold replay retains a quarantined partial source only with complete direct responses', async (t) => {
   const scratch = await temp(t);

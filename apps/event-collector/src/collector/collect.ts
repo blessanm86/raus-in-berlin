@@ -186,6 +186,7 @@ type ReplayRequest = {
   slot: number;
   providerId: string;
   sourceId: string | undefined;
+  previous: SourceOutcome | null;
   capture?: Capture;
 };
 // The adapter receives a mutable capture; its edits must not change slot ownership.
@@ -565,6 +566,8 @@ export async function collect(
                   signal: (stage, outcome, counts, source) =>
                     emitSignal(services.telemetry, { ...info, stage, ...source }, outcome, counts),
                 };
+                // Preserve exactly what the adapter was given, including explicit absence.
+                const replayPrevious = providerReplay && structuredClone(previousSources);
                 const transport: ProviderRuntime['transport'] = {
                   get: async (url, signal, budget, representation) =>
                     inStage(services.telemetry, { ...info, stage: 'fetch' }, async () => {
@@ -578,6 +581,7 @@ export async function collect(
                             slot: providerReplay.length,
                             providerId: provider.id,
                             sourceId,
+                            previous: (sourceId && replayPrevious?.get(sourceId)) || null,
                           };
                           providerReplay.push(replay);
                         }

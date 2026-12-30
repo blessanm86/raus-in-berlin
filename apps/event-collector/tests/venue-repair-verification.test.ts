@@ -62,6 +62,17 @@ it.skipIf(
       const incident = rows.find(({ id }) => id === 'held-out')!;
       const contradictory = rows.find(({ id }) => id === 'contradictory-card-month')!;
       const [page] = incident.input.responses;
+      // A returning occurrence retains its earlier first-seen time. The captured prior
+      // carries the installed version, even though the isolated engine uses the authored one.
+      const earlier = new Date(Date.parse(incident.input.referenceTime) - 3600000).toISOString();
+      const previous = SourceOutcomeSchema.parse({
+        ...JSON.parse(
+          canonical(incident.expected)
+            .replaceAll(incident.input.runId, 'run:accepted-prior')
+            .replaceAll(incident.input.referenceTime, earlier),
+        ),
+        adapterVersion: registry.sources[0]!.adapterVersion,
+      });
       // Both fixtures establish the same failure at the first card check in the same
       // request, clock and scope. Bind that independently reviewed outcome to the incident bytes.
       const expectedFailure = SourceOutcomeSchema.parse({
@@ -80,7 +91,11 @@ it.skipIf(
           let frozen: unknown = input;
           if (id === incident.id) {
             expect(await store.put(body)).toBe(metadata.captureHash);
-            frozen = { ...input, responses: [metadata] };
+            frozen = { ...input, previous, responses: [metadata] };
+            expected = {
+              ...expected,
+              observations: expected.observations.map((o) => ({ ...o, firstSeenAt: earlier })),
+            };
           }
           return {
             id,

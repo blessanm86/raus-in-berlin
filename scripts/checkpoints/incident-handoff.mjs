@@ -1,0 +1,165 @@
+import {
+  ReplayGraphManifestSchema,
+  ReplayInputSchema,
+} from '../../apps/event-collector/dist/maintenance/venue-contract.js';
+import { stableJson } from '../../apps/event-collector/dist/storage/master.js';
+import { incidentRequestUrl } from '../collection/incident-evidence.mjs';
+import { readFailedReplayInputs } from './failed-replay.mjs';
+import { captureRoot, requireFact } from './retained-evidence.mjs';
+
+const representations = new Map([
+  ['text/html', 'html'],
+  ['application/json', 'json'],
+  ['application/json,text/html,text/plain;q=0.9', null],
+]);
+
+/** Offline only. Supply a fresh readIncidentRouting result and independently trusted
+ * origin/checkpoint pins. Keep both results private; only authorInput is for the
+ * author. The verifier must still supply its own suite, holdouts and candidate. */
+export async function readIncidentHandoff({
+  store,
+  scratch,
+  now,
+  budget,
+  origin,
+  routing,
+  providerId,
+}) {
+  requireFact(
+    Number.isSafeInteger(origin?.workflowRun) &&
+      origin.workflowRun > 0 &&
+      routing?.mode === 'report-only' &&
+      routing.repairAuthorized === false &&
+      routing.originEvidence === 'verified-summary' &&
+      routing.attempt === 1 &&
+      routing.run === origin.workflowRun &&
+      routing.headSha === origin.headSha &&
+      routing.collectorRunId === origin.runId,
+    'Incident routing does not match the pinned first attempt',
+  );
+  const rows = (routing.routes ?? []).filter((row) => row.providerId === providerId);
+  const [route] = rows;
+  requireFact(
+    rows.length === 1 &&
+      route.routeAtRun === 'investigate-isolated' &&
+      route.requests === 1 &&
+      route.current?.issueState === 'open' &&
+      Number.isSafeInteger(route.current.issue) &&
+      route.current.issue > 0 &&
+      !Object.hasOwn(route.current, 'supersededByAcceptedRun'),
+    'Incident has no current isolated route',
+  );
+
+  const recovered = await readFailedReplayInputs({
+    store,
+    scratch,
+    now,
+    budget,
+    runId: origin.runId,
+    manifestSha256: origin.manifestSha256,
+  });
+  requireFact(
+    recovered?.binding.schemaVersion === 2 && recovered.binding.sourceCommit === origin.headSha,
+    'Incident has no pinned replay with prior context',
+  );
+  const { binding, report, contents } = recovered;
+  const { startedAt, finishedAt, registry, results } = report.collection;
+  const graphs = binding.graphs.filter((graph) => graph.providerId === providerId);
+  const [graph] = graphs;
+  const provider = results.find((row) => row.providerId === providerId);
+  const definition = registry.providers.find((row) => row.id === providerId);
+  const [failure] = provider?.sources ?? [];
+  const [diagnostic] = failure?.diagnostics ?? [];
+  const firstEvidence = diagnostic?.evidence.find(
+    (row) => row.sourceId === route.sourceId && row.runId === origin.runId,
+  );
+  const source = registry.sources.find((row) => row.id === route.sourceId);
+  requireFact(
+    graphs.length === 1 &&
+      graph.requests.length === 1 &&
+      provider?.sources.length === 1 &&
+      definition?.sourceIds.length === 1 &&
+      definition.sourceIds[0] === route.sourceId &&
+      graph.sourceId === route.sourceId &&
+      source?.adapterVersion === graph.adapterVersion &&
+      route.adapterVersion === graph.adapterVersion &&
+      diagnostic &&
+      diagnostic.code === route.firstDiagnostic &&
+      firstEvidence &&
+      firstEvidence.captureHash === route.captureReference &&
+      failure.runId === origin.runId &&
+      failure.startedAt === startedAt &&
+      Date.parse(failure.finishedAt) <= Date.parse(finishedAt) &&
+      stableJson(failure.requestedScope) === stableJson(provider.requestedScope),
+    'Route does not identify the exact reported source failure',
+  );
+
+  const { previous } = graph;
+  requireFact(
+    previous === null ||
+      (previous?.sourceId === graph.sourceId &&
+        previous.status === 'success' &&
+        previous.adapterVersion === graph.adapterVersion &&
+        previous.runId !== origin.runId &&
+        Date.parse(previous.finishedAt) <= Date.parse(startedAt) &&
+        stableJson(previous.requestedScope) === stableJson(failure.requestedScope)),
+    'Incident prior is not an earlier exact-scope accepted outcome',
+  );
+
+  const [request] = graph.requests;
+  const native = JSON.parse(contents.get(request.sidecar));
+  const url = URL.parse(native.finalUrl);
+  const authorUrl = incidentRequestUrl(native.finalUrl);
+  requireFact(
+    native.sha256 === route.captureReference &&
+      native.finalUrl === firstEvidence.url &&
+      native.status === 200 &&
+      native.status === route.httpStatus &&
+      representations.has(native.requestAccept) &&
+      authorUrl &&
+      source.allowedHosts.includes(url.hostname) &&
+      stableJson(native.sourceRuntime) === stableJson(report.sourceRuntime) &&
+      Object.keys(native.safePaginationHeaders ?? {}).every((key) =>
+        ['link', 'x-wp-total', 'x-wp-totalpages'].includes(key),
+      ),
+    'Incident response does not match the captured successful request',
+  );
+  const bytes = contents.get(`${captureRoot}/sha256/${request.bodySha256}`);
+  const body = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+  const input = ReplayInputSchema.parse({
+    sourceId: graph.sourceId,
+    runId: origin.runId,
+    scope: failure.requestedScope,
+    referenceTime: startedAt,
+    previous,
+    responses: [
+      {
+        url: native.finalUrl,
+        requestedUrl: native.requestedUrl,
+        status: native.status,
+        representation: representations.get(native.requestAccept),
+        contentType: native.contentType,
+        captureHash: native.sha256,
+        attempts: native.attempts,
+        fetchedAt: native.capturedAt,
+        safePaginationHeaders: native.safePaginationHeaders,
+        body,
+      },
+    ],
+  });
+  const [{ body: _body, ...response }] = input.responses;
+  return {
+    authorInput: {
+      sourceId: input.sourceId,
+      scope: input.scope,
+      referenceTime: input.referenceTime,
+      diagnostic: diagnostic.code,
+      response: { url: authorUrl, contentType: response.contentType, body },
+    },
+    verifier: {
+      input: ReplayGraphManifestSchema.parse({ ...input, responses: [response] }),
+      expectedFailure: failure,
+      body: Buffer.from(bytes),
+    },
+  };
+}

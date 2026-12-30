@@ -629,6 +629,7 @@ async function runCheckpointedCollection({
     const sealed = await offlineReplay?.sealFailedReplayInputs(
       result,
       telemetryServices.paths.captureDirectory,
+      sourceCommit,
     );
     const retained = await retainOperationalState({
       root,
@@ -763,9 +764,8 @@ async function runCheckpointedCollection({
           }
         }
         try {
-          await writeIncidentSummary(
-            temp,
-            incidentSummary(
+          await writeIncidentSummary(temp, {
+            ...incidentSummary(
               result.collection,
               services.registry,
               dossierKeys,
@@ -773,7 +773,8 @@ async function runCheckpointedCollection({
               undefined,
               result.failedRequests,
             ),
-          );
+            ...(saved.replayGraphs > 0 && { collectorRunId: result.runId }),
+          });
         } catch {
           console.error('incident-summary-write-failed');
         }

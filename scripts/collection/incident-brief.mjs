@@ -261,9 +261,12 @@ export async function readIncidentRouting(run, attempt, request = api, download 
       'Missing, expired or unbound incident summary artifact',
     );
     const bytes = await download(id, name);
-    const { schemaVersion, providers } = JSON.parse(bytes);
+    const { schemaVersion, providers, collectorRunId } = JSON.parse(bytes);
     assert(
       schemaVersion === 1 &&
+        (collectorRunId === undefined ||
+          (typeof collectorRunId === 'string' &&
+            /^run:[A-Za-z0-9_-]{1,128}$/.test(collectorRunId))) &&
         Array.isArray(providers) &&
         providers.every(
           (p) =>
@@ -286,10 +289,10 @@ export async function readIncidentRouting(run, attempt, request = api, download 
         new Set(providers.map((p) => p.providerId)).size === providers.length,
       'Invalid or duplicate provider observations in incident summary',
     );
-    return { providers, meta };
+    return { providers, meta, collectorRunId };
   }
 
-  const { providers, meta } = await summaryFor(run, attempt);
+  const { providers, meta, collectorRunId } = await summaryFor(run, attempt);
   const rejected = new Map(
     providers?.filter((p) => !p.accepted).map((p) => [p.providerId, p.venueId]),
   );
@@ -362,6 +365,12 @@ export async function readIncidentRouting(run, attempt, request = api, download 
       }));
   const summaries = new Map();
   for (const row of routes) {
+    if (collectorRunId && row.routeAtRun === 'investigate-isolated') {
+      const observation = providers.find((p) => p.providerId === row.providerId);
+      row.sourceId = observation.firstFailure.sourceId;
+      row.httpStatus = observation.firstFailure.httpStatus;
+      row.adapterVersion = observation.adapterVersion;
+    }
     const found = matches.get(row.providerId);
     row.current = { issueState: 'unverified' };
     if (found?.length !== 1 || incomplete.has(row.providerId)) continue;
@@ -398,6 +407,7 @@ export async function readIncidentRouting(run, attempt, request = api, download 
     attempt,
     headSha: meta.head_sha,
     originEvidence: providers ? 'verified-summary' : 'summary-unavailable',
+    ...(collectorRunId && { collectorRunId }),
     routes,
   };
 }
