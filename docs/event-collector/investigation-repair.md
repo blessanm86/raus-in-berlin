@@ -8,6 +8,12 @@ Collection never repairs itself. Start from the run ID, provider/source IDs, san
 
 Classify the cause before spending: transient network, access block, source outage, discovery coverage, classification, storage and unknown causes route away from parser generation. Only an investigated parser-layout/source-schema diagnosis can prepare that path. Neither telemetry prose nor an alert is authorization to run generated code or spend money.
 
+## Replay routing without starting work
+
+Run `pnpm incident:brief --routing 52699227531 1` to replay the December 30 routing decisions. For another run, supply its GitHub Actions run ID and exact attempt. This command reads the main collector's sanitized incident artifact through authenticated GitHub access; it does not take local reports, issue bodies, or labels as evidence of a defect. It stops if the original artifact is absent, expired or unbound.
+
+`routeAtRun` reports the decision on the historical evidence. `current` separately shows the mapped issue state and any later accepted collector run the command could verify; `unverified` does not mean open. For December 30, [BLE-646/647](https://linear.app/blesscorp/issue/BLE-646) hold the two providers with the same empty calendar, [BLE-544](https://linear.app/blesscorp/issue/BLE-544#comment-b34009eb-32cf-499a-accb-30eb20c11ed6) holds SO36 for the missing menu bytes, and [BLE-648](https://linear.app/blesscorp/issue/BLE-648) and [BLE-649](https://linear.app/blesscorp/issue/BLE-649) qualify historically through exact replay and previous-good controls. A parser label alone never qualifies. Unreviewed runs can report the existing classification but cannot qualify for isolated investigation, and later attempts always hold. The command returns `repairAuthorized: false` even for an isolated investigation; repeated reads make no claim, dispatch or write.
+
 ## Explicit investigation
 
 The built maintenance CLI has `investigate` and `generate`; `--help` is safe and does not execute either:

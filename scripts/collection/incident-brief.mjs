@@ -6,6 +6,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validIncidentFailure } from './incident-evidence.mjs';
+import { reportIncidentRoutes } from './incident-triage.mjs';
+import dec30 from './fixtures/incident-routing-dec30.json' with { type: 'json' };
 
 const repository = 'blessanm86/raus-in-berlin';
 const gh = (...args) =>
@@ -14,7 +16,8 @@ const gh = (...args) =>
     timeout: 60_000,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-const api = (path) => JSON.parse(gh('api', `repos/${repository}/${path}`));
+const api = (path) =>
+  JSON.parse(gh('api', '--hostname', 'github.com', `repos/${repository}/${path}`));
 const text = (value, max = 1024) =>
   typeof value === 'string' && value.length
     ? JSON.stringify(value.slice(0, max))
@@ -132,6 +135,15 @@ async function readDossier(body, providerId) {
 }
 
 async function main(args) {
+  if (args[0] === '--routing') {
+    const [, run, attempt] = args;
+    assert(
+      args.length === 3 && [run, attempt].every((n) => /^[1-9]\d{0,14}$/.test(n)),
+      'Usage: pnpm incident:brief --routing <run id> <attempt>',
+    );
+    console.log(JSON.stringify(await readIncidentRouting(Number(run), Number(attempt)), null, 2));
+    return;
+  }
   const [input] = args;
   const number =
     /^(?:#|https:\/\/github\.com\/blessanm86\/raus-in-berlin\/issues\/)?([1-9]\d*)$/.exec(
@@ -153,6 +165,132 @@ async function main(args) {
     console.warn('Could not verify or read private dossier; showing only issue evidence.');
   }
   console.log(formatIncidentBrief(issue, dossier));
+}
+
+async function downloadSummary(run, name) {
+  const directory = await mkdtemp(join(tmpdir(), 'incident-routing-'));
+  try {
+    gh(
+      'run',
+      'download',
+      String(run),
+      '--repo',
+      `github.com/${repository}`,
+      '--name',
+      name,
+      '--dir',
+      directory,
+    );
+    const path = join(directory, 'summary.json');
+    const file = await lstat(path);
+    assert(file.isFile() && file.size <= 1024 * 1024, 'Invalid incident summary file');
+    return await readFile(path);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+// Only the Actions API can supply run and artifact provenance. Issue HTML,
+// comments, labels and local files cannot supply a routing observation.
+export async function readIncidentRouting(run, attempt, request = api, download = downloadSummary) {
+  async function summaryFor(id, exactAttempt) {
+    const meta = await request(`actions/runs/${id}/attempts/${exactAttempt}`);
+    assert(
+      meta.id === id &&
+        meta.run_attempt === exactAttempt &&
+        meta.path === '.github/workflows/collector.yml' &&
+        meta.head_branch === 'main' &&
+        meta.repository?.full_name === repository &&
+        meta.head_repository?.full_name === repository &&
+        Number.isSafeInteger(meta.repository.id) &&
+        meta.repository.id > 0 &&
+        meta.head_repository.id === meta.repository.id &&
+        /^[a-f0-9]{40}$/.test(meta.head_sha) &&
+        meta.conclusion === 'success',
+      'Unrecognized or unsuccessful collector attempt',
+    );
+    const name = `collection-incidents-${exactAttempt}`;
+    const { total_count, artifacts } = await request(`actions/runs/${id}/artifacts?name=${name}`);
+    const [artifact] = artifacts ?? [];
+    assert(
+      total_count === 1 &&
+        artifacts?.length === 1 &&
+        artifact?.name === name &&
+        artifact.expired === false &&
+        artifact.size_in_bytes > 0 &&
+        artifact.size_in_bytes <= 1024 * 1024 &&
+        artifact.workflow_run?.id === id &&
+        artifact.workflow_run.head_branch === 'main' &&
+        artifact.workflow_run.head_sha === meta.head_sha &&
+        artifact.workflow_run.repository_id === meta.repository.id &&
+        artifact.workflow_run.head_repository_id === meta.repository.id,
+      'Missing, expired or unbound incident summary artifact',
+    );
+    const bytes = await download(id, name);
+    const { schemaVersion, providers } = JSON.parse(bytes);
+    assert(
+      schemaVersion === 1 &&
+        Array.isArray(providers) &&
+        providers.every(
+          (p) =>
+            typeof p?.providerId === 'string' &&
+            /^provider:[a-z0-9][a-z0-9._-]{0,118}$/.test(p.providerId) &&
+            typeof p.accepted === 'boolean' &&
+            Number.isSafeInteger(p.requests) &&
+            p.requests >= 0 &&
+            Array.isArray(p.codes) &&
+            p.codes.length <= 32 &&
+            p.codes.every(
+              (c) =>
+                typeof c === 'string' && (c === '[redacted]' || /^[a-z][a-z0-9-]{0,95}$/.test(c)),
+            ),
+        ) &&
+        new Set(providers.map((p) => p.providerId)).size === providers.length,
+      'Invalid or duplicate provider observations in incident summary',
+    );
+    return { bytes, providers, headSha: meta.head_sha };
+  }
+
+  const { bytes, providers, headSha } = await summaryFor(run, attempt);
+  const evidence = run === dec30.runId && attempt === dec30.attempt ? dec30.providers : {};
+  if (evidence === dec30.providers) {
+    assert(
+      headSha === dec30.headSha &&
+        createHash('sha256').update(bytes).digest('hex') === dec30.summarySha256,
+      'Incident summary does not match the reviewed December 30 evidence',
+    );
+  }
+  const routes = await Promise.all(
+    reportIncidentRoutes(providers, attempt, evidence).map(async (row) => {
+      const review = evidence[row.providerId];
+      if (!review) return { ...row, current: { issueState: 'unverified' } };
+      const current = { issue: review.issue, issueState: 'unverified' };
+      try {
+        const issue = await request(`issues/${review.issue}`);
+        if (
+          issue.number === review.issue &&
+          !issue.pull_request &&
+          issue.user?.login === 'github-actions[bot]' &&
+          issue.body?.startsWith(`<!-- collector-incident:${row.providerId} -->\n`) &&
+          ['open', 'closed'].includes(issue.state)
+        )
+          current.issueState = issue.state;
+      } catch {
+        // Unavailable issue state does not rewrite the historical decision.
+      }
+      if (review.acceptedRun > run) {
+        try {
+          const later = await summaryFor(review.acceptedRun, 1);
+          if (later.providers.some((p) => p.providerId === row.providerId && p.accepted))
+            current.supersededByAcceptedRun = review.acceptedRun;
+        } catch {
+          // A closed issue alone does not prove recovery.
+        }
+      }
+      return { ...row, current };
+    }),
+  );
+  return { mode: 'report-only', repairAuthorized: false, run, attempt, headSha, routes };
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)

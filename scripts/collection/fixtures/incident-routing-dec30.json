@@ -1,0 +1,41 @@
+{
+  "runId": 52699227531,
+  "attempt": 1,
+  "headSha": "ec4b094c89552ad6cd1239fa9e2ce53ca17fa718",
+  "summarySha256": "76f72de6022baf977824983a97aaeb1360a17abc2e7b669cd69a89577df8290b",
+  "providers": {
+    "provider:kesselhaus": {
+      "issue": 210,
+      "retainedRequests": 1,
+      "sharedCapture": "81af9804f2b92031137015314094e4685f50b8ed7108b513352aed42f5828282",
+      "review": "BLE-646: exact replay reproduced quarantine. The shared HTTP 200 calendar had zero month links (38 on Dec 23); cached months could not establish coverage."
+    },
+    "provider:maschinenhaus": {
+      "issue": 212,
+      "retainedRequests": 1,
+      "sharedCapture": "81af9804f2b92031137015314094e4685f50b8ed7108b513352aed42f5828282",
+      "review": "BLE-647: same HTTP 200 bytes as #210. Exact replay quarantined; previous-good replay matched 46 observations. Wait for new native evidence."
+    },
+    "provider:so36": {
+      "issue": 173,
+      "retainedRequests": 1,
+      "review": "BLE-544 checkpoint 325: both sidecars record HTTP 200. The feed body is retained but the exact HTML menu body is absent from the manifest."
+    },
+    "provider:columbiahalle": {
+      "issue": 211,
+      "retainedRequests": 2,
+      "reproducedDefect": true,
+      "previousGood": true,
+      "acceptedRun": 52791392811,
+      "review": "BLE-648 / #214: both original HTTP 200 language bodies matched the native request graph. Exact replay rejected a documented BHZ relocation; the candidate accepted 67 observations and passed previous-good controls."
+    },
+    "provider:bka-theater": {
+      "issue": 213,
+      "retainedRequests": 1,
+      "reproducedDefect": true,
+      "previousGood": true,
+      "acceptedRun": 52792336454,
+      "review": "BLE-649 / #215: exact v11 replay rejected intact month sections because cards omitted redundant data-month. V12 accepted 270 observations; the prior accepted graph still yielded 273."
+    }
+  }
+}
