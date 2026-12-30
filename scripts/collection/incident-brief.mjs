@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validIncidentFailure } from './incident-evidence.mjs';
+import { reportIncidentRoutes } from './incident-triage.mjs';
 
 const repository = 'blessanm86/raus-in-berlin';
 const gh = (...args) =>
@@ -14,7 +15,8 @@ const gh = (...args) =>
     timeout: 60_000,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-const api = (path) => JSON.parse(gh('api', `repos/${repository}/${path}`));
+const api = (path) =>
+  JSON.parse(gh('api', '--hostname', 'github.com', `repos/${repository}/${path}`));
 const text = (value, max = 1024) =>
   typeof value === 'string' && value.length
     ? JSON.stringify(value.slice(0, max))
@@ -132,6 +134,15 @@ async function readDossier(body, providerId) {
 }
 
 async function main(args) {
+  if (args[0] === '--routing') {
+    const [, run, attempt] = args;
+    assert(
+      args.length === 3 && [run, attempt].every((n) => /^[1-9]\d{0,14}$/.test(n)),
+      'Usage: pnpm incident:brief --routing <run id> <attempt>',
+    );
+    console.log(JSON.stringify(await readIncidentRouting(Number(run), Number(attempt)), null, 2));
+    return;
+  }
   const [input] = args;
   const number =
     /^(?:#|https:\/\/github\.com\/blessanm86\/raus-in-berlin\/issues\/)?([1-9]\d*)$/.exec(
@@ -153,6 +164,242 @@ async function main(args) {
     console.warn('Could not verify or read private dossier; showing only issue evidence.');
   }
   console.log(formatIncidentBrief(issue, dossier));
+}
+
+async function downloadSummary(run, name) {
+  const directory = await mkdtemp(join(tmpdir(), 'incident-routing-'));
+  try {
+    gh(
+      'run',
+      'download',
+      String(run),
+      '--repo',
+      `github.com/${repository}`,
+      '--name',
+      name,
+      '--dir',
+      directory,
+    );
+    const path = join(directory, 'summary.json');
+    const file = await lstat(path);
+    assert(file.isFile() && file.size <= 1024 * 1024, 'Invalid incident summary file');
+    return await readFile(path);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
+const providerMarker = /^<!-- collector-incident:(provider:[a-z0-9][a-z0-9._-]{0,118}) -->\n/;
+const venueLabel = /^venue:[a-z0-9][a-z0-9._-]{0,43}$/;
+const actionsBot = (entry) => entry.user?.login === 'github-actions[bot]';
+const runLine =
+  /^Run: https:\/\/github\.com\/blessanm86\/raus-in-berlin\/actions\/runs\/([1-9]\d{0,14})$/gm;
+
+// The writer includes an exact-attempt marker on comments, but not on the
+// initial issue. Use its creation time to bind that initial observation.
+function issueObservation(entry, initial) {
+  if (!actionsBot(entry) || typeof entry.body !== 'string') return;
+  const matches = [...entry.body.matchAll(runLine)];
+  if (matches.length !== 1) return;
+  const run = Number(matches[0][1]);
+  const marker = /^<!-- collector-run:([1-9]\d{0,14}):([1-9]\d{0,14}) -->\n/.exec(entry.body);
+  if (!initial && (!marker || Number(marker[1]) !== run)) return;
+  const rejected = /^Codes: /m.test(entry.body);
+  const accepted =
+    !initial &&
+    /^(?:Provider accepted again\.|New baseline accepted automatically after two consecutive complete runs reported the same drift\.)\n\n/.test(
+      entry.body.slice(marker[0].length),
+    );
+  if (rejected === accepted) return;
+  return { run, attempt: Number(marker?.[2] ?? 0), time: Date.parse(entry.created_at), accepted };
+}
+
+// Issue records locate observations. Only Actions artifacts supply evidence
+// for routing or for claiming a later provider acceptance.
+export async function readIncidentRouting(run, attempt, request = api, download = downloadSummary) {
+  async function summaryFor(id, exactAttempt) {
+    const meta = await request(`actions/runs/${id}/attempts/${exactAttempt}`);
+    assert(
+      meta.id === id &&
+        meta.run_attempt === exactAttempt &&
+        meta.path === '.github/workflows/collector.yml' &&
+        meta.head_branch === 'main' &&
+        meta.repository?.full_name === repository &&
+        meta.head_repository?.full_name === repository &&
+        Number.isSafeInteger(meta.repository.id) &&
+        meta.repository.id > 0 &&
+        meta.head_repository.id === meta.repository.id &&
+        /^[a-f0-9]{40}$/.test(meta.head_sha) &&
+        meta.conclusion === 'success' &&
+        Number.isFinite(Date.parse(meta.run_started_at)) &&
+        Date.parse(meta.updated_at) >= Date.parse(meta.run_started_at),
+      'Unrecognized or unsuccessful collector attempt',
+    );
+    const name = `collection-incidents-${exactAttempt}`;
+    const { total_count, artifacts } = await request(`actions/runs/${id}/artifacts?name=${name}`);
+    const [artifact] = artifacts ?? [];
+    if (
+      (total_count === 0 && artifacts?.length === 0) ||
+      (total_count === 1 &&
+        artifacts?.length === 1 &&
+        artifact.name === name &&
+        artifact.expired === true)
+    )
+      return { meta };
+    assert(
+      total_count === 1 &&
+        artifacts?.length === 1 &&
+        artifact?.name === name &&
+        artifact.expired === false &&
+        artifact.size_in_bytes > 0 &&
+        artifact.size_in_bytes <= 1024 * 1024 &&
+        artifact.workflow_run?.id === id &&
+        artifact.workflow_run.head_branch === 'main' &&
+        artifact.workflow_run.head_sha === meta.head_sha &&
+        artifact.workflow_run.repository_id === meta.repository.id &&
+        artifact.workflow_run.head_repository_id === meta.repository.id,
+      'Missing, expired or unbound incident summary artifact',
+    );
+    const bytes = await download(id, name);
+    const { schemaVersion, providers } = JSON.parse(bytes);
+    assert(
+      schemaVersion === 1 &&
+        Array.isArray(providers) &&
+        providers.every(
+          (p) =>
+            typeof p?.providerId === 'string' &&
+            /^provider:[a-z0-9][a-z0-9._-]{0,118}$/.test(p.providerId) &&
+            typeof p.venueId === 'string' &&
+            venueLabel.test(p.venueId) &&
+            typeof p.accepted === 'boolean' &&
+            (p.firstFailure === undefined || validIncidentFailure(p.firstFailure)) &&
+            (p.completeGraph === undefined || p.completeGraph === true) &&
+            Number.isSafeInteger(p.requests) &&
+            p.requests >= 0 &&
+            Array.isArray(p.codes) &&
+            p.codes.length <= 32 &&
+            p.codes.every(
+              (c) =>
+                typeof c === 'string' && (c === '[redacted]' || /^[a-z][a-z0-9-]{0,95}$/.test(c)),
+            ),
+        ) &&
+        new Set(providers.map((p) => p.providerId)).size === providers.length,
+      'Invalid or duplicate provider observations in incident summary',
+    );
+    return { providers, meta };
+  }
+
+  const { providers, meta } = await summaryFor(run, attempt);
+  const rejected = new Map(
+    providers?.filter((p) => !p.accepted).map((p) => [p.providerId, p.venueId]),
+  );
+  const matches = new Map();
+  const incomplete = new Set();
+  const start = Date.parse(meta.run_started_at),
+    end = Date.parse(meta.updated_at);
+  const since = encodeURIComponent(new Date(start).toISOString());
+  const optional = async (path) => {
+    try {
+      return await request(path);
+    } catch {
+      return null;
+    }
+  };
+  // Refuse to draw completeness conclusions from a truncated list.
+  const recent = await optional(`issues?state=all&labels=incident&since=${since}&per_page=100`);
+  if (Array.isArray(recent) && recent.length < 100) {
+    for (const issue of recent) {
+      const providerId = providerMarker.exec(issue.body ?? '')?.[1];
+      const venues = issue.labels
+        ?.map((label) => label.name)
+        .filter((name) => venueLabel.test(name));
+      if (
+        !providerId ||
+        !actionsBot(issue) ||
+        issue.pull_request ||
+        !Number.isSafeInteger(issue.number) ||
+        issue.number < 1 ||
+        !['open', 'closed'].includes(issue.state) ||
+        !issue.labels?.some((label) => label.name === 'incident') ||
+        venues?.length !== 1 ||
+        (providers && rejected.get(providerId) !== venues[0]) ||
+        !(Date.parse(issue.created_at) <= end)
+      )
+        continue;
+      const first = issueObservation(issue, true);
+      const initialMatch =
+        attempt === 1 && first?.run === run && first.time >= start && first.time <= end;
+      const comments =
+        issue.comments === 0 ? [] : await optional(`issues/${issue.number}/comments?per_page=100`);
+      const complete = Array.isArray(comments) && comments.length < 100;
+      if (!complete) incomplete.add(providerId);
+      const observations = complete
+        ? comments.map((c) => issueObservation(c, false)).filter(Boolean)
+        : [];
+      if (
+        !initialMatch &&
+        !observations.some(
+          (o) =>
+            o.run === run &&
+            o.attempt === attempt &&
+            !o.accepted &&
+            o.time >= start &&
+            o.time <= end,
+        )
+      )
+        continue;
+      const found = matches.get(providerId) ?? [];
+      found.push({ issue, venueId: venues[0], observations });
+      matches.set(providerId, found);
+    }
+  }
+  const routes = providers
+    ? reportIncidentRoutes(providers, attempt)
+    : [...matches.keys()].map((providerId) => ({
+        providerId,
+        classification: 'unknown',
+        routeAtRun: attempt === 1 ? 'hold-unverified-origin' : 'hold-rerun',
+      }));
+  const summaries = new Map();
+  for (const row of routes) {
+    const found = matches.get(row.providerId);
+    row.current = { issueState: 'unverified' };
+    if (found?.length !== 1 || incomplete.has(row.providerId)) continue;
+    const [{ issue, venueId, observations }] = found;
+    row.current = { issue: issue.number, issueState: issue.state };
+    const [latest, prior] = observations
+      .filter((o) => o.time > end)
+      .sort((a, b) => b.time - a.time);
+    if (
+      !latest?.accepted ||
+      latest.time === prior?.time ||
+      latest.run <= run ||
+      latest.attempt !== 1 ||
+      issue.state !== 'closed'
+    )
+      continue;
+    if (!summaries.has(latest.run))
+      summaries.set(latest.run, await summaryFor(latest.run, 1).catch(() => null));
+    const accepted = summaries.get(latest.run);
+    if (
+      accepted?.providers?.some(
+        (p) => p.providerId === row.providerId && p.venueId === venueId && p.accepted,
+      ) &&
+      Date.parse(accepted.meta.run_started_at) >= start &&
+      latest.time >= Date.parse(accepted.meta.run_started_at) &&
+      latest.time <= Date.parse(accepted.meta.updated_at)
+    )
+      row.current.supersededByAcceptedRun = latest.run;
+  }
+  return {
+    mode: 'report-only',
+    repairAuthorized: false,
+    run,
+    attempt,
+    headSha: meta.head_sha,
+    originEvidence: providers ? 'verified-summary' : 'summary-unavailable',
+    routes,
+  };
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url)

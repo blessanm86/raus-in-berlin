@@ -95,3 +95,47 @@ export function classifyIncident({ codes, identity, completeGraph }, previous) {
     ? 'parser-or-layout'
     : 'unknown';
 }
+
+// A capture reference is a lead, not proof the body or full graph is retained.
+// Only the authenticated incident summary supplies routing inputs.
+export function reportIncidentRoutes(providers, attempt) {
+  const shared = new Map();
+  for (const { accepted, firstFailure } of providers) {
+    const hash = firstFailure?.captureHash;
+    if (!accepted && hash) shared.set(hash, (shared.get(hash) ?? 0) + 1);
+  }
+  return providers
+    .filter((p) => !p.accepted)
+    .map((p) => {
+      const { captureHash, httpStatus, code } = p.firstFailure ?? {};
+      const classification = classifyIncident({
+        ...p,
+        codes: code ? [...p.codes, code] : p.codes,
+      });
+      // Installed adapters can emit a source-specific layout code before the
+      // provider guard. Treat it only as a lead with a successful capture.
+      const layoutLead = classification === 'parser-or-layout' || code?.endsWith('-layout');
+      const route =
+        attempt !== 1
+          ? 'hold-rerun'
+          : !['unknown', 'parser-or-layout'].includes(classification)
+            ? classification
+            : shared.get(captureHash) > 1
+              ? 'hold-shared-source'
+              : layoutLead &&
+                  p.requests === 1 &&
+                  captureHash &&
+                  httpStatus >= 200 &&
+                  httpStatus < 300
+                ? 'investigate-isolated'
+                : 'request-native-evidence';
+      return {
+        providerId: p.providerId,
+        classification,
+        routeAtRun: route,
+        requests: p.requests,
+        ...(code ? { firstDiagnostic: code } : {}),
+        ...(captureHash ? { captureReference: captureHash } : {}),
+      };
+    });
+}

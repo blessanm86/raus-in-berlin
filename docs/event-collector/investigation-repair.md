@@ -8,6 +8,14 @@ Collection never repairs itself. Start from the run ID, provider/source IDs, san
 
 Classify the cause before spending: transient network, access block, source outage, discovery coverage, classification, storage and unknown causes route away from parser generation. Only an investigated parser-layout/source-schema diagnosis can prepare that path. Neither telemetry prose nor an alert is authorization to run generated code or spend money.
 
+## Replay routing without starting work
+
+Run `pnpm incident:brief --routing <run-id> <attempt>` to report the decision supported by an exact main collector attempt's authenticated GitHub Actions artifact. It never uses a local report or an issue label as evidence of a defect. When the original artifact is absent or expired, any linked bot reports stay on `hold-unverified-origin`; an unbound or malformed artifact fails the check.
+
+`routeAtRun` reports historical routing. A shared capture reference holds both rejections; when a capture is missing from the summary, request native evidence instead of inferring a shared response. A parser or layout lead with one successful referenced response can suggest isolated investigation. A capture reference does not establish that the bytes are retained, and a multi-request failure needs its exact graph. Later attempts always hold.
+
+`current` separately reports a linked incident's state. The check follows a later bot acceptance on a closed incident only when the exact collector attempt's artifact confirms acceptance for that provider and venue. A closed issue alone does not prove recovery. Unavailable, ambiguous or truncated issue evidence stays unverified. The command always returns `repairAuthorized: false`; repeated reads make no claim, dispatch or write.
+
 ## Explicit investigation
 
 The built maintenance CLI has `investigate` and `generate`; `--help` is safe and does not execute either:
