@@ -35,7 +35,7 @@ it.skipIf(
       const entry = generatedProviders.find(
         ({ version }) => version === 'bka-theater-programme-v11',
       );
-      const { bundle } = await entry!.load();
+      const { bundle, registry } = await entry!.load();
       const bundleHash = await store.save(VenueBundleResponseSchema, bundle);
       const rows = z
         .array(
@@ -64,14 +64,15 @@ it.skipIf(
       const [page] = incident.input.responses;
       // Both fixtures establish the same failure at the first card check in the same
       // request, clock and scope. Bind that independently reviewed outcome to the incident bytes.
-      const expectedFailure = SourceOutcomeSchema.parse(
-        JSON.parse(
+      const expectedFailure = SourceOutcomeSchema.parse({
+        ...JSON.parse(
           canonical(contradictory.expected).replaceAll(
             contradictory.input.responses[0]!.captureHash,
             page!.captureHash,
           ),
         ),
-      );
+        adapterVersion: registry.sources[0]!.adapterVersion,
+      });
       const cases = await Promise.all(
         rows.map(async ({ id, input, expected }) => {
           const response = input.responses[0]!;
@@ -122,6 +123,19 @@ it.skipIf(
       const candidateParser = baseline.replace(
         guard,
         "(attr(card, 'data-month') ?? month) !== month || ",
+      );
+
+      await expect(
+        verifyVenueRepair(store, {
+          ...context,
+          candidateParser,
+          expectedFailure: {
+            ...expectedFailure,
+            adapterVersion: bundle.registry.sources[0]!.adapterVersion,
+          },
+        }),
+      ).rejects.toThrow(
+        'Expected baseline failure must match the effective installed adapter version',
       );
 
       const proof = await verifyVenueRepair(store, { ...context, candidateParser });

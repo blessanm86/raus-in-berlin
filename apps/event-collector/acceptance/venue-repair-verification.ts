@@ -45,6 +45,11 @@ export async function verifyVenueRepair(
   );
   const baseline = await store.load(suite.bundleHash, VenueBundleResponseSchema);
   assert.equal(baseline.registry.sources.length, 1, 'Installed replay requires one source');
+  const installed = (bundle: VenueBundle) => ({
+    adapter: createGeneratedAdapter(bundle),
+    registry: generatedVenueRegistry(bundle),
+  });
+  const installedBaseline = installed(baseline);
   const incident = suite.cases.find(({ id }) => id === incidentId);
   assert(
     incident?.split === 'training' &&
@@ -53,6 +58,11 @@ export async function verifyVenueRepair(
     'The author-visible incident must be training with independently expected recovered facts',
   );
   const failure = SourceOutcomeSchema.parse(expectedFailure);
+  assert.equal(
+    failure.adapterVersion,
+    installedBaseline.registry.sources[0]!.adapterVersion,
+    'Expected baseline failure must match the effective installed adapter version',
+  );
   const diagnostic = failure.diagnostics[0];
   const loadInput = async (inputHash: string) => {
     const raw: unknown = JSON.parse((await store.blob(inputHash)).toString());
@@ -79,12 +89,8 @@ export async function verifyVenueRepair(
       ),
     'Expected baseline failure must identify its first diagnostic on the frozen successful responses',
   );
-  const installed = (bundle: VenueBundle) => ({
-    adapter: createGeneratedAdapter(bundle),
-    registry: generatedVenueRegistry(bundle),
-  });
   try {
-    await replayCases(installed(baseline), [{ id: incident.id, input, expected: failure }]);
+    await replayCases(installedBaseline, [{ id: incident.id, input, expected: failure }]);
   } catch (error) {
     throw Error(
       error instanceof ReplayOutcomeMismatch
