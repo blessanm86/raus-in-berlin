@@ -1,14 +1,39 @@
 import assert from 'node:assert/strict';
-import { randomBytes } from 'node:crypto';
+import crypto, { randomBytes, randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
+import {
+  home,
+  response,
+  row,
+  syntheticBundle,
+  syntheticTransition,
+} from '../../apps/event-collector/acceptance/fixtures/venue-machine.mjs';
 import { collect } from '../../apps/event-collector/dist/collector/collect.js';
+import { emptyIdentityState } from '../../apps/event-collector/dist/events/identity.js';
+import { emptyLifecycleState } from '../../apps/event-collector/dist/events/lifecycle-state.js';
+import {
+  adapter as so36,
+  bundle,
+} from '../../apps/event-collector/dist/generated-venues/so36/so36-programme-v15/adapter.js';
+import {
+  combineGeneratedRegistry,
+  createVenueAdapter,
+} from '../../apps/event-collector/dist/maintenance/venue-runtime.js';
+import { exportPublicSnapshot } from '../../apps/event-collector/dist/snapshot/export.js';
 import { SourceTransport } from '../../apps/event-collector/dist/sources/transport.js';
 import { MasterSchema } from '../../apps/event-collector/dist/storage/master.js';
 import { reportPath } from '../collection/object-paths.mjs';
 import { retainOperationalState } from '../collection/retention-state.mjs';
+import { runCollection } from '../collection/run.mjs';
+import {
+  publishSnapshot,
+  readPublicationPointer,
+  readSnapshotPublication,
+} from '../collection/snapshot-publication.mjs';
 import { captureRoot } from './retained-evidence.mjs';
 import {
   sealFailedReplayInputs,
@@ -812,5 +837,268 @@ test('dense rolling checkpoints retain newest complete graphs within the aggrega
   assert(
     saved.manifest.files.some((f) => f.path === reportPath(runs.at(-1))),
     'ordinary latest report survives optional expiry',
+  );
+});
+
+test('hosted orchestration preserves ordinary publication and cold-replays a pruned SO36 HTML response', async (t) => {
+  const scratch = await temp(t);
+  const healthy = syntheticBundle();
+  const registry = combineGeneratedRegistry(
+    { schemaVersion: 1, venues: [], locations: [], sources: [], providers: [] },
+    [bundle, healthy],
+  );
+  const survivor = createVenueAdapter(healthy, syntheticTransition);
+  const now = '2026-12-05T13:53:58.000Z';
+  const title = 'Unrelated accepted programme';
+  const pages = [...responses, response(home, { rows: [row('control', title, '2026-12-07')] })];
+  const html = bodyPath(responses[0].body);
+  const services = {
+    registry,
+    clock: () => now,
+    adapters: { [so36.definition.id]: so36, [survivor.definition.id]: survivor },
+  };
+  const seed = join(scratch, 'seed');
+  await mkdir(join(seed, 'data'), { recursive: true });
+  const seedMaster = MasterSchema.parse({
+    schemaVersion: 1,
+    revision: 1,
+    registry,
+    venues: registry.venues,
+    locations: registry.locations,
+    runs: [],
+    sourceOccurrences: [],
+    occurrences: [],
+    revisions: [],
+    identity: emptyIdentityState(),
+    lifecycle: emptyLifecycleState(),
+  });
+  await writeFile(join(seed, 'data/master.json'), JSON.stringify(seedMaster));
+  const seedStore = memory();
+  const seeded = await saveObjectCheckpoint(context(seedStore, seed, null, now));
+  const empty = Buffer.from(JSON.stringify(exportPublicSnapshot(seedMaster, { now })));
+  const provenance = Buffer.from(
+    JSON.stringify({ sha256: sha256(empty), eventCount: 0, notices: 0 }),
+  );
+  await publishSnapshot(seedStore, null, empty, provenance, {
+    bytes: empty,
+    provenanceBytes: provenance,
+  });
+  const originalPublication = await readPublicationPointer(seedStore);
+  const originalCheckpoint = seedStore.blobs.get(objectLatestKey).bytes;
+
+  const env = process.env;
+  process.env = { PATH: env.PATH, HOME: env.HOME };
+  t.after(() => {
+    process.env = env;
+  });
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(now) });
+  // Equal run and revision IDs let the oracle compare exact ordinary bytes.
+  // Namespace Docker isolate names so another test process can use the same fixture.
+  const uuidPrefix = randomUUID().slice(0, 24);
+  let id;
+  const uuid = t.mock.method(
+    crypto,
+    'randomUUID',
+    () => `${uuidPrefix}${String(++id).padStart(12, '0')}`,
+  );
+  syncBuiltinESMExports();
+  t.after(() => {
+    uuid.mock.restore();
+    syncBuiltinESMExports();
+  });
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    requests.push(url);
+    const page = pages.find((page) => page.url === url);
+    assert(page, `Unexpected offline fetch: ${url}`);
+    return new Response(page.body, {
+      status: page.status,
+      headers: {
+        'content-type': page.contentType,
+        ...page.safePaginationHeaders,
+      },
+    });
+  });
+  t.mock.method(console, 'log', () => {});
+
+  async function run(mode, reserved = 0) {
+    const store = memory();
+    for (const [key, value] of seedStore.blobs) store.blobs.set(key, value);
+    store.reserved = reserved;
+    if (mode === 'stale') {
+      store.changeAfterGet = seeded.manifest.files.find(
+        (f) => f.path === 'data/master.json',
+      ).object.key;
+    }
+    if (mode === 'authority') {
+      const put = store.put.bind(store);
+      store.put = async (key, bytes, etag) => {
+        if (key !== objectLatestKey) return put(key, bytes, etag);
+        await put(key, bytes, etag);
+        throw Error('Ambiguous checkpoint pointer response');
+      };
+    }
+    process.env.RUNNER_TEMP = await mkdtemp(join(scratch, `${mode}-`));
+    const root = join(process.env.RUNNER_TEMP, 'collector-state');
+    id = 0;
+    requests.length = 0;
+    const before = performance.now();
+    const execute = runCollection({
+      loadServices: () => services,
+      createStore: () => store,
+      ...(mode !== 'stock' && {
+        offlineReplay: {
+          async sealFailedReplayInputs(result, captureDirectory) {
+            if (mode === 'missing') await rm(join(root, html));
+            return sealFailedReplayInputs(result, captureDirectory);
+          },
+          saveOfflineReplayCheckpoint,
+        },
+      }),
+    });
+    if (mode === 'authority')
+      await assert.rejects(execute, /Ambiguous checkpoint pointer response/);
+    else if (mode === 'stale') await assert.rejects(execute, /Stale object checkpoint writer/);
+    else await execute;
+    const ms = performance.now() - before;
+    assert.deepEqual(requests.toSorted(), pages.map((p) => p.url).toSorted());
+    assert.equal(
+      store.puts.filter((key) => key === objectLatestKey).length,
+      mode === 'stale' ? 0 : 1,
+    );
+    if (mode === 'stale') {
+      assert.deepEqual(store.blobs.get(objectLatestKey).bytes, originalCheckpoint);
+      assert.deepEqual(store.puts, []);
+    } else if (mode === 'authority') {
+      assert.notDeepEqual(store.blobs.get(objectLatestKey).bytes, originalCheckpoint);
+    }
+    if (mode === 'authority' || mode === 'stale') {
+      assert(!store.puts.some((key) => key.startsWith('public-programme/')));
+      assert.deepEqual(await readPublicationPointer(store), originalPublication);
+      return;
+    }
+    const summary = JSON.parse(
+      await readFile(join(process.env.RUNNER_TEMP, 'publication/summary.json')),
+    );
+    assert.equal(summary.status, 'candidate');
+    assert.equal(summary.collection.accepted, 1);
+    assert.equal(summary.collection.rejected, 1);
+    assert.equal(summary.paidModelCalls, 0);
+    const checkpoint = await latest(store);
+    const publication = await readSnapshotPublication(store, await readPublicationPointer(store));
+    assert.deepEqual(
+      publication.snapshot.events.map((event) => event.title),
+      [title],
+    );
+    await assert.rejects(readFile(join(root, html)), { code: 'ENOENT' });
+    const report = await readFile(join(root, reportPath(summary.runId)));
+    const failed = JSON.parse(report).collection.results.find(
+      (p) => p.providerId === so36.definition.id,
+    );
+    assert.equal(failed.disposition, 'quarantined');
+    assert(failed.sources[0].diagnostics.some(({ code }) => code === 'so36-unexpected-pagination'));
+    await rm(root, { recursive: true }); // Cold replay cannot recover from local staging.
+    return { store, checkpoint, report, failed, publication, summary, ms };
+  }
+
+  const stock = await run('stock');
+  const enhanced = await run('replay');
+  const compareOrdinary = (candidate, permitReplayFiles = false) => {
+    const baseline = new Map(files(stock.checkpoint));
+    assert.deepEqual(
+      files(candidate.checkpoint).filter(([p]) => !permitReplayFiles || baseline.has(p)),
+      [...baseline],
+    );
+    assert.deepEqual(candidate.report, stock.report);
+    assert.deepEqual(candidate.publication.bytes, stock.publication.bytes);
+    const publicFacts = ({ provenanceBytes }) => {
+      // Provenance still truthfully pins the actual physical checkpoint and transfer counts.
+      const { checkpoint, checkpointId, checkpointAddedBytes, checkpointWrittenBytes, ...facts } =
+        JSON.parse(provenanceBytes);
+      return facts;
+    };
+    assert.deepEqual(publicFacts(candidate.publication), publicFacts(stock.publication));
+  };
+  compareOrdinary(enhanced, true);
+  assert(!stock.checkpoint.manifest.files.some((f) => f.path === html));
+  assert.equal(
+    await recover(
+      stock.store,
+      scratch,
+      stock.checkpoint,
+      stock.summary.runId,
+      Date.parse(now) - start,
+    ),
+    null,
+  );
+  const coldRead = (b) =>
+    readFailedReplayInputs({
+      store: enhanced.store,
+      scratch,
+      runId: enhanced.summary.runId,
+      now,
+      manifestSha256: enhanced.checkpoint.pointer.manifest.sha256,
+      budget: b,
+    });
+  const coldBudget = budget();
+  const cold = await coldRead(coldBudget);
+  assert(cold, 'the hosted run committed a replay binding before its source bytes were pruned');
+  assert.equal(cold.binding.reportSha256, sha256(enhanced.report));
+  assert.deepEqual(cold.contents.get(html), Buffer.from(responses[0].body));
+  assert.deepEqual(
+    cold.binding.graphs.map(({ providerId, requests }) => [
+      providerId,
+      requests.map(({ slot }) => slot),
+    ]),
+    [['provider:so36', [0, 1]]],
+  );
+  const graph = cold.binding.graphs[0];
+  let slot = 0;
+  const replayed = await so36.collect(
+    { runId: cold.binding.runId, scope: enhanced.failed.requestedScope },
+    {
+      clock: () => now,
+      transport: {
+        async get(url, _signal, sourceBudget, representation) {
+          const request = graph.requests[slot++];
+          const native = JSON.parse(cold.contents.get(request.sidecar));
+          assert.equal(url, native.requestedUrl);
+          assert.equal(representation, slot === 1 ? 'html' : 'json');
+          sourceBudget.remainingRequests--;
+          return {
+            ...native,
+            url: native.finalUrl,
+            body: cold.contents.get(`${captureRoot}/sha256/${request.bodySha256}`),
+            capture: { sha256: request.bodySha256 },
+          };
+        },
+      },
+    },
+  );
+  assert.equal(slot, 2);
+  assert.deepEqual(replayed, enhanced.failed);
+  assert.equal(requests.length, pages.length, 'cold replay did not fetch from any source');
+  const pack = enhanced.checkpoint.manifest.files.find((f) => f.path === html).object.key;
+  const shortStart = enhanced.store.gets.length;
+  const exact =
+    coldBudget.receivedBytes -
+    enhanced.store.blobs.get(objectLatestKey).bytes.length +
+    objectPointerReadLimit;
+  await assert.rejects(coldRead(new TransferBudget(exact - 1)), /Transfer budget exhausted/);
+  assert(!enhanced.store.gets.slice(shortStart).includes(pack));
+  enhanced.store.changeAfterGet = pack;
+  await assert.rejects(coldRead(budget()), /Replay authority changed/);
+
+  const pressure = await run(
+    'pressure',
+    limits.store - (await seedStore.usedBytes()) - stock.summary.checkpointWrittenBytes,
+  );
+  compareOrdinary(pressure);
+  assert.equal(pressure.summary.checkpointWrittenBytes, stock.summary.checkpointWrittenBytes);
+  compareOrdinary(await run('missing'));
+  await run('stale');
+  await run('authority');
+  t.diagnostic(
+    `Hosted offline fixture: ${stock.ms.toFixed(1)} ms stock, ${enhanced.ms.toFixed(1)} ms replay; +${enhanced.summary.checkpointWrittenBytes - stock.summary.checkpointWrittenBytes} checkpoint B / +${enhanced.store.puts.length - stock.store.puts.length} PUTs; cold ${coldBudget.attempts} GETs / ${coldBudget.receivedBytes} B`,
   );
 });
