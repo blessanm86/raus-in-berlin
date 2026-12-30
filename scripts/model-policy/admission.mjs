@@ -79,6 +79,12 @@ export const canonical = (value) =>
           .map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`)
           .join(',')}}`;
 const regular = (entry) => entry?.type === 'blob' && entry.mode === '100644' && sha.test(entry.sha);
+export const parserRepairRoute = Object.freeze({
+  model: 'anthropic/claude-sonnet-5.6',
+  provider: 'Anthropic',
+});
+export const parserRepairPromotion = (workerReportHash) =>
+  canonical({ kind: 'settled-parser-repair', workerReportHash });
 
 function files(metadata) {
   assert(
@@ -698,10 +704,13 @@ export async function assessVenueTree(
   }
   const packages = new Map();
   for (const entry of added) {
+    const parserRepair = entry?.kind === 'settled-parser-repair';
     assert(
       entry &&
         ['model-output', 'coordinator', 'agent'].includes(entry.origin) &&
-        (entry.kind === undefined || entry === group),
+        (entry.kind === undefined ||
+          entry === group ||
+          (parserRepair && entry.origin === 'model-output')),
       'Missing venue change origin',
     );
     assert(
@@ -720,6 +729,14 @@ export async function assessVenueTree(
         (installs.length || dirs?.length),
       'Empty or invalid venue transition',
     );
+    if (parserRepair)
+      assert(
+        dirs === undefined &&
+          added.length === 1 &&
+          installs.length === 1 &&
+          Object.keys(entry).length === 4,
+        'Settled parser repair must cover one generated successor',
+      );
     if (entry.origin === 'agent' && entry !== group)
       assert(
         (dirs === undefined ? installs.length === 1 : installs.length === 0) &&
@@ -843,6 +860,13 @@ export async function assessVenueTree(
         entry.change !== 'behavior-preserving' || dirs.includes(pkg.slug),
         'Generated change outside provider scope',
       );
+      if (parserRepair)
+        assert(
+          Object.keys(pkg).length === 7 &&
+            isHash(pkg.workerReportHash) &&
+            isHash(pkg.replacesPromotionHash),
+          'Invalid settled parser repair package evidence',
+        );
       const key = `${pkg.slug}/${pkg.version}`;
       assert(!packages.has(key), 'Duplicate generated package evidence');
       packages.set(key, {
@@ -850,6 +874,7 @@ export async function assessVenueTree(
         origin: entry.origin,
         change: entry.change,
         replayFixture: entry.replayFixture,
+        parserRepair,
       });
     }
   }
@@ -1007,8 +1032,10 @@ export async function assessVenueTree(
       !group || engineRequalification,
       'Grouped engine admission requires an active predecessor',
     );
-    if (pkg.origin === 'agent') {
-      assert(pkg.workerReportHash === undefined, 'Agent admission cannot claim a worker report');
+    let repairPredecessor;
+    if (pkg.origin === 'agent' || pkg.parserRepair) {
+      if (!pkg.parserRepair)
+        assert(pkg.workerReportHash === undefined, 'Agent admission cannot claim a worker report');
       assert(
         engineRequalification ||
           !changes.some((path) => path.startsWith(`${collector}src/maintenance/`)),
@@ -1017,6 +1044,13 @@ export async function assessVenueTree(
       const incumbents = priorRows.filter(
         (prior) => prior.slug === row.slug || prior.providerId === row.providerId,
       );
+      if (pkg.parserRepair) {
+        repairPredecessor = incumbents.find((prior) => prior.active);
+        assert(
+          repairPredecessor?.promotionHash === pkg.replacesPromotionHash,
+          'Settled parser repair requires the active predecessor',
+        );
+      }
       if (incumbents.length || pkg.replacesPromotionHash !== undefined) {
         const predecessor = incumbents.find(
           (prior) =>
@@ -1221,16 +1255,68 @@ export async function assessVenueTree(
     if (pkg.origin === 'model-output') {
       const receipt = await readAfter(prefix + 'worker-receipt.json');
       const report = JSON.parse(receipt);
-      assert(
-        isHash(pkg.workerReportHash) &&
-          digest(receipt) === pkg.workerReportHash &&
-          report.kind === 'venue-worker' &&
-          report.origin === 'model-output' &&
-          report.status === 'ready-for-validation' &&
-          report.accounting?.unknownHolds === 0 &&
-          report.bundleHash === pkg.bundleHash,
-        'Missing or mismatched settled worker receipt',
-      );
+      if (pkg.parserRepair) {
+        const priorBytes = await readBefore(
+          `${generated}${repairPredecessor.slug}/${repairPredecessor.version}/bundle.json`,
+          112 * 1024,
+        );
+        const { registryVersion: _, ...prior } = JSON.parse(priorBytes);
+        const contract = prior.registry;
+        assert(
+          contract?.providers?.length === 1 &&
+            contract?.sources?.length === 1 &&
+            prior.parser.code !== bundle.parser.code &&
+            canonical(bundle) ===
+              canonical({
+                ...prior,
+                version: row.version,
+                parser: { ...prior.parser, code: bundle.parser.code },
+                registry: {
+                  ...contract,
+                  providers: [{ ...contract.providers[0], coverageContractVersion: row.version }],
+                  sources: [{ ...contract.sources[0], adapterVersion: row.version }],
+                },
+              }),
+          'Settled parser repair must change only the single-source parser and version',
+        );
+        const fixtureHash = digest(await readAfter(collector + pkg.replayFixture));
+        const { authorReceiptHash, approvalHash, ledgerHash, responseHash } = report ?? {};
+        assert(
+          [authorReceiptHash, approvalHash, ledgerHash, responseHash].every(isHash) &&
+            digest(receipt) === pkg.workerReportHash &&
+            digest(parserRepairPromotion(pkg.workerReportHash)) === pkg.promotionHash &&
+            receipt ===
+              canonical({
+                schemaVersion: 1,
+                kind: 'settled-parser-repair',
+                origin: 'model-output',
+                charge: 'known',
+                ...parserRepairRoute,
+                authorReceiptHash,
+                approvalHash,
+                ledgerHash,
+                responseHash,
+                parserHash: digest(bundle.parser.code),
+                baselineBundleHash: digest(priorBytes.slice(0, -1)),
+                bundleHash: pkg.bundleHash,
+                replayEvidenceHash: pkg.replayEvidenceHash,
+                replacesPromotionHash: repairPredecessor.promotionHash,
+                fixtureHash,
+              }) +
+                '\n',
+          'Missing or mismatched settled parser repair receipt',
+        );
+      } else
+        assert(
+          isHash(pkg.workerReportHash) &&
+            digest(receipt) === pkg.workerReportHash &&
+            report.kind === 'venue-worker' &&
+            report.origin === 'model-output' &&
+            report.status === 'ready-for-validation' &&
+            report.accounting?.unknownHolds === 0 &&
+            report.bundleHash === pkg.bundleHash,
+          'Missing or mismatched settled worker receipt',
+        );
     }
     requireReplay(row);
   }

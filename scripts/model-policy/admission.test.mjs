@@ -831,6 +831,90 @@ function agentGeneratedReplacement(slug = 'monarch') {
   };
 }
 
+test('trusted admission binds the settled repair even when the proposed hashes are recomputed', async () => {
+  const { candidate, initial, fixture, replay, agentPackage } = agentGeneratedReplacement();
+  const prefix = `${generated}/${agentPackage.slug}/${agentPackage.version}/`;
+  const baseline = `${generated}/${agentPackage.slug}/v1/bundle.json`;
+  const code = 'export function transition() { return { repaired: true }; }\n';
+  const bundle = { ...JSON.parse(candidate[prefix + 'bundle.json']), parser: { code } };
+  const bundleBytes = canonical(bundle);
+  const report = {
+    schemaVersion: 1,
+    kind: 'settled-parser-repair',
+    origin: 'model-output',
+    charge: 'known',
+    model: 'anthropic/claude-sonnet-5.6',
+    provider: 'Anthropic',
+    authorReceiptHash: h('private receipt'),
+    approvalHash: h('approved request'),
+    ledgerHash: h('settled ledger'),
+    responseHash: h('OpenRouter envelope'),
+    parserHash: h(code),
+    baselineBundleHash: h(initial[baseline].trimEnd()),
+    bundleHash: h(bundleBytes),
+    replayEvidenceHash: agentPackage.replayEvidenceHash,
+    replacesPromotionHash: agentPackage.replacesPromotionHash,
+    fixtureHash: h(candidate[fixture]),
+  };
+  const catalog = `${generated}/catalog.json`;
+  const propose = (overrides, isRepair = true) => {
+    const receipt = canonical({ ...report, ...overrides }) + '\n';
+    const workerReportHash = h(receipt);
+    const promotionHash = h(canonical({ kind: report.kind, workerReportHash }));
+    return {
+      ...candidate,
+      [catalog]: candidate[catalog].replace(agentPackage.promotionHash, promotionHash),
+      [prefix + 'parser.mjs']: code,
+      [prefix + 'bundle.json']: bundleBytes + '\n',
+      [prefix + 'worker-receipt.json']: receipt,
+      [prefix + 'installation.json']: JSON.stringify({
+        ...JSON.parse(candidate[prefix + 'installation.json']),
+        bundleHash: report.bundleHash,
+        promotionHash,
+      }),
+      [policyPath]: policy(...JSON.parse(initial[policyPath]).transitions, {
+        ...(isRepair && { kind: report.kind }),
+        origin: 'model-output',
+        replayFixture: fixture.slice(collector.length + 1),
+        packages: [
+          {
+            slug: agentPackage.slug,
+            version: agentPackage.version,
+            bundleHash: report.bundleHash,
+            promotionHash,
+            workerReportHash,
+            replayEvidenceHash: report.replayEvidenceHash,
+            replacesPromotionHash: report.replacesPromotionHash,
+          },
+        ],
+      }),
+    };
+  };
+  const replays = new Set();
+  assert.equal(
+    await assessVenueTree(tree(propose({})), tree(initial), (sha) => records.get(sha), replays),
+    'reviewed-generated-transition',
+  );
+  assert.deepEqual([...replays], [replay.slice(collector.length + 1)]);
+  for (const wrong of [
+    { origin: 'synthetic' },
+    { charge: 'unknown' },
+    { model: 'anthropic/claude-sonnet-5.5' },
+    { provider: 'OpenRouter' },
+    { parserHash: h('different authored code') },
+    { fixtureHash: h('different fixture') },
+    { replayEvidenceHash: h('different replay') },
+    { baselineBundleHash: h('different predecessor') },
+    { rawResponse: 'private bytes' },
+  ])
+    await assert.rejects(compare(propose(wrong), initial), /mismatched settled parser repair/);
+  await assert.rejects(compare(propose({}, false), initial), /mismatched settled worker receipt/);
+  await assert.rejects(
+    compare(propose({ kind: 'venue-worker' }), initial),
+    /mismatched settled parser repair/,
+  );
+});
+
 test('split catalog admits a successor past 256 retained rows, up to 1024 total', async () => {
   const { initial, candidate } = agentGeneratedReplacement('synthetic');
   const split = (files, historyLength) => {

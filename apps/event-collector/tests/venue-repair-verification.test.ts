@@ -1,10 +1,10 @@
-import { spawnSync } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { SourceOutcomeSchema } from '@raus-in-berlin/events';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import {
   simulateVerifiedGeneratedRepair,
@@ -223,6 +223,157 @@ it.skipIf(
       expect(report.suiteHash).toBe(proof.candidateSuiteHash);
       expect(proof.candidateSuiteHash).not.toBe(suiteHash);
       expect(report.results.map(({ id }) => id)).toEqual(rows.map(({ id }) => id));
+
+      // Recreate a disposable trusted Git base with v11 active. Only this sandbox models a
+      // live-origin receipt; the actual simulator and its ledger remain ineligible.
+      const repository = join(root, 'base');
+      const collector = 'apps/event-collector/';
+      const generated = collector + 'src/generated-venues/bka-theater/';
+      const fixturePath = 'tests/fixtures/bka-theater/programme-v1-replay.json';
+      const replayPath = 'tests/bka-theater-generated-replay.test.ts';
+      const policyPath = 'scripts/model-policy/venues/bka-theater.json';
+      const readRepo = (path: string) => readFile(new URL(`../../../${path}`, import.meta.url));
+      const { promotionHash } = JSON.parse(
+        (await readRepo(`${generated}${entry!.version}/installation.json`)).toString(),
+      );
+      for (const path of [
+        ...['adapter.ts', 'bundle.json', 'installation.json', 'parser.mjs'].map(
+          (file) => `${generated}${entry!.version}/${file}`,
+        ),
+        collector + 'src/maintenance/generated-adapter-template.json',
+        collector + fixturePath,
+        collector + replayPath,
+        policyPath,
+      ]) {
+        const destination = join(repository, path);
+        await mkdir(dirname(destination), { recursive: true });
+        await writeFile(destination, await readRepo(path));
+      }
+      await mkdir(join(repository, collector, 'src/venues'));
+      await writeFile(join(repository, collector, 'src/venues/placeholder'), 'Fixture tree');
+      await writeFile(
+        join(repository, generated, 'catalog.json'),
+        canonical({
+          rows: [
+            {
+              slug: entry!.slug,
+              providerId: entry!.providerId,
+              version: entry!.version,
+              promotionHash,
+              active: true,
+            },
+          ],
+        }),
+      );
+      const git = (...args: string[]) =>
+        execFileSync('git', args, { cwd: repository, encoding: 'utf8' }).trim();
+      git('init', '--quiet');
+      git('add', '.');
+      git(
+        '-c',
+        'user.name=Offline Test',
+        '-c',
+        'user.email=offline@example.invalid',
+        'commit',
+        '--quiet',
+        '-m',
+        'Fixture baseline',
+      );
+      const { stageModelSuccessor } = await vi.importActual<{
+        stageModelSuccessor(input: Record<string, unknown>): Promise<{
+          workerReportHash: string;
+          outcome: string;
+          replayTests: string[];
+          files: string[];
+        }>;
+      }>('../../../scripts/collection/stage-agent-successor.mjs');
+      const publicBytes = canonical(
+        rows.filter(({ input }) => input.runId !== incident.input.runId),
+      );
+      const { body: coldBody, ...coldPage } = page!;
+      const stage = (modelReceiptHash: string, override: Record<string, unknown> = {}) =>
+        stageModelSuccessor({
+          ...context,
+          store,
+          proof,
+          modelReceiptHash,
+          repository,
+          candidateParser,
+          approvedParserHash: digest(candidateParser),
+          baseCommit: git('rev-parse', 'HEAD'),
+          predecessorPromotionHash: promotionHash,
+          version: 'offline-repair-v1',
+          publicFixture: { path: fixturePath, bytes: publicBytes, sha256: digest(publicBytes) },
+          outputDirectory: join(root, 'staged'),
+          cold: {
+            input: { ...incident.input, previous, responses: [coldPage] },
+            body: coldBody,
+            expectedFailure,
+          },
+          ...override,
+        });
+      const pin = (value: unknown) => store.put(canonical(value));
+      await expect(stage(await pin(result.receipt))).rejects.toThrow('settled model-output');
+      const liveShape = { ...result.receipt, origin: 'model-output', productionEligible: true };
+      await expect(stage(await pin(liveShape))).rejects.toThrow(
+        'differs from the approved request',
+      );
+      ledger.attempts[0].identity.promptVersion = 'generated-repair-v1';
+      const settled = { ...liveShape, ledgerHash: await pin(ledger) };
+      const response = JSON.parse((await store.blob(settled.responseHash!)).toString());
+      const wrongResponse = { ...response, id: 'different-generation' };
+      await expect(
+        stage(await pin({ ...settled, responseHash: await pin(wrongResponse) })),
+      ).rejects.toThrow('differs from the settled generation');
+      const unknown = structuredClone(ledger);
+      Object.assign(unknown.attempts[0], { state: 'unknown', knownNanoUsd: null });
+      Object.assign(unknown.attempts[0].settlement, { charge: 'unknown' });
+      unknown.attempts[0].settlement.metadata.costUsd = null;
+      await expect(
+        stage(await pin({ ...settled, ledgerHash: await pin(unknown) })),
+      ).rejects.toThrow('no accounting holds');
+      await expect(
+        stage(await pin(settled), {
+          candidateParser: candidateParser + '\n',
+          approvedParserHash: digest(candidateParser + '\n'),
+        }),
+      ).rejects.toThrow('differ from the authored repair');
+      const wrongReplayHash = await store.save(VenueReplayReportSchema, {
+        ...report,
+        suiteHash,
+      });
+      await expect(
+        stage(await pin(settled), { proof: { ...proof, replayHash: wrongReplayHash } }),
+      ).rejects.toThrow('receipt names a different suite');
+      await expect(readFile(join(root, 'staged', collector, fixturePath))).rejects.toMatchObject({
+        code: 'ENOENT',
+      });
+
+      const staged = await stage(await pin(settled));
+      expect(staged).toMatchObject({
+        outcome: 'reviewed-generated-transition',
+        replayTests: [replayPath],
+        privateCases: 6,
+        publicCases: 4,
+      });
+      const publicReport = await readFile(
+        join(root, 'staged', generated, 'offline-repair-v1/worker-receipt.json'),
+        'utf8',
+      );
+      expect(digest(publicReport)).toBe(staged.workerReportHash);
+      expect(JSON.parse(publicReport)).toMatchObject({
+        model: 'anthropic/claude-sonnet-5.6',
+        provider: 'Anthropic',
+        ledgerHash: settled.ledgerHash,
+        responseHash: settled.responseHash,
+        parserHash: digest(candidateParser),
+        fixtureHash: digest(publicBytes),
+      });
+      expect(publicReport).not.toContain(response.id);
+      expect(await readFile(join(root, 'staged', collector, fixturePath), 'utf8')).toBe(
+        publicBytes,
+      );
+      expect(git('status', '--porcelain')).toBe('');
 
       for (const [code, rejectedCase] of [
         [baseline.replace(guard, ''), 'contradictory-card-month'],
