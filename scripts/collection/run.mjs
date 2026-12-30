@@ -20,6 +20,10 @@ import { readDetailedCollection } from '../../apps/event-collector/dist/collecto
 import { PublicSnapshotSchema } from '../../packages/events/dist/index.js';
 import catalog from '../../apps/event-collector/dist/generated-venues/catalog.json' with { type: 'json' };
 import {
+  sealFailedReplayInputs,
+  saveOfflineReplayCheckpoint,
+} from '../checkpoints/failed-replay.mjs';
+import {
   parseCheckpointMaster,
   validateMaster as validateCheckpointMaster,
 } from '../checkpoints/master.mjs';
@@ -81,6 +85,42 @@ import {
 
 const unknownMetadata = 'master-unknown-metadata';
 const isolationFailure = 'generated-transition-isolation-failed';
+// One weekly gate winner, 08:00–12:00 Europe/Berlin on 6 January.
+const replaySlotStart = Date.parse('2027-01-06T07:00:00Z');
+const replaySlotEnd = Date.parse('2027-01-06T11:00:00Z');
+
+async function pilotWeeklyTrigger(env) {
+  if (env.GITHUB_EVENT_NAME === 'schedule') return env.COLLECTION_SCHEDULE === weeklyCron;
+  // Pin the established scheduler's GitHub principal. An owner dispatch with
+  // the same inputs is indistinguishable from a dispatch by the scheduler.
+  if (
+    env.GITHUB_EVENT_NAME !== 'workflow_dispatch' ||
+    env.GITHUB_ACTOR !== 'blessanm86' ||
+    env.GITHUB_ACTOR_ID !== '937065'
+  )
+    return false;
+  try {
+    const { inputs } = JSON.parse(await readFile(env.GITHUB_EVENT_PATH, 'utf8'));
+    if (inputs?.mode !== 'collect-and-publish' || inputs.vercel_weekly !== 'true') return false;
+    // GitHub can materialize defaults omitted by the existing schedule sender.
+    const defaults = {
+      venue: '',
+      baseline_fingerprint: '',
+      baseline_note: '',
+      transient_retry_for: '',
+      expected_publication_key: '',
+      defer_publication: 'false',
+    };
+    return Object.entries(inputs).every(
+      ([key, value]) =>
+        key === 'mode' ||
+        key === 'vercel_weekly' ||
+        (Object.hasOwn(defaults, key) && defaults[key] === value),
+    );
+  } catch {
+    return false;
+  }
+}
 
 export async function collectionRequest(env, registry, readEvent = readFile) {
   const mode = env.COLLECTION_MODE || 'collect-and-publish';
@@ -416,7 +456,9 @@ async function runCheckpointedCollection({
     if (unindexed.length) await restore(unindexed, 'retentionReports');
     for (const path of unindexed) restoredReports.add(path);
   }
-  let result, garbageCollection;
+  let result,
+    garbageCollection,
+    pilotGraphs = 0;
   let adoptionWrittenBytes = 0;
   function reportMasterSize(stage, value, fileBytes) {
     // Measure one row at a time to avoid a second full-master serialization.
@@ -517,6 +559,31 @@ async function runCheckpointedCollection({
     }
     failureContext.storageOrPublication = false;
     let reportRestoreError;
+    const env = process.env;
+    const workflowRun = Number(env.GITHUB_RUN_ID);
+    const pilot =
+      !offlineReplay &&
+      !venueId &&
+      reclaimHeadroom &&
+      env.COLLECTION_FAILED_REPLAY_SLOT === '2027-01-06' &&
+      env.GITHUB_ACTIONS === 'true' &&
+      env.GITHUB_JOB === 'collect' &&
+      env.GITHUB_REF === 'refs/heads/main' &&
+      env.GITHUB_SHA === sourceCommit &&
+      env.COLLECTION_WEEKLY === 'true' &&
+      env.GITHUB_RUN_ATTEMPT === '1' &&
+      !env.COLLECTION_TRANSIENT_RETRY_FOR &&
+      env.COLLECTION_DEFER_PUBLICATION !== 'true' &&
+      /^[1-9]\d*$/.test(env.GITHUB_RUN_ID ?? '') &&
+      Number.isSafeInteger(workflowRun) &&
+      Date.now() >= replaySlotStart &&
+      Date.now() < replaySlotEnd &&
+      (await pilotWeeklyTrigger(env))
+        ? {
+            workflowRun,
+            installed: new Set(catalog.filter(({ active }) => active).map((p) => p.providerId)),
+          }
+        : null;
     result = await collect(
       {
         ...request,
@@ -526,7 +593,7 @@ async function runCheckpointedCollection({
       },
       {
         ...telemetryServices,
-        ...(offlineReplay && { captureReplayInputs: true }),
+        ...((offlineReplay || pilot) && { captureReplayInputs: true }),
         async restoreReport(runId) {
           const path = reportPath(runId);
           if (!priorFiles.has(path) || restoredReports.has(path)) return;
@@ -624,11 +691,11 @@ async function runCheckpointedCollection({
     if (priorFiles.has(reportCaptureIndexPath))
       await restore([reportCaptureIndexPath], 'reportCaptureIndex');
     // Retention may unlink native bodies that the ordinary report never references.
-    const sealed = await offlineReplay?.sealFailedReplayInputs(
-      result,
-      telemetryServices.paths.captureDirectory,
-      sourceCommit,
-    );
+    const seal = offlineReplay?.sealFailedReplayInputs ?? (pilot && sealFailedReplayInputs);
+    const sealed =
+      seal && (!pilot || Date.now() < replaySlotEnd)
+        ? await seal(result, telemetryServices.paths.captureDirectory, sourceCommit, pilot)
+        : null;
     const retained = await retainOperationalState({
       root,
       master: result.master,
@@ -670,8 +737,11 @@ async function runCheckpointedCollection({
       reclaimHeadroom,
       indexRecovery: Boolean(reclaimHeadroom),
     };
-    const saved = offlineReplay
-      ? await offlineReplay.saveOfflineReplayCheckpoint({
+    const saveReplay =
+      offlineReplay?.saveOfflineReplayCheckpoint ??
+      (pilot && sealed && Date.now() < replaySlotEnd && saveOfflineReplayCheckpoint);
+    const saved = saveReplay
+      ? await saveReplay({
           ...save,
           scratch: temp,
           now: new Date().toISOString(),
@@ -693,6 +763,17 @@ async function runCheckpointedCollection({
             : undefined,
         });
     checkpoint = { ...saved };
+    if (pilot) {
+      pilotGraphs = saved.replayGraphs ?? 0;
+      console.log(
+        'Failed replay pilot:',
+        JSON.stringify({
+          sealed: sealed?.binding?.graphs.length ?? 0,
+          retained: pilotGraphs,
+          fallback: saved.replayFallback ?? false,
+        }),
+      );
+    }
     if (!saved.skippedBytes) master = retained.master;
     const { drops, deltas } = compareFieldPresence(currentHealth, priorHistory.runs);
     try {
@@ -786,7 +867,8 @@ async function runCheckpointedCollection({
     sourceCommit,
     checkpointId: checkpoint.manifest.checkpointId,
     checkpointSequence: checkpoint.manifest.sequence,
-    checkpoint: checkpoint.pointer.manifest,
+    // The pilot pin must come from authenticated private checkpoint state.
+    ...(!pilotGraphs && { checkpoint: checkpoint.pointer.manifest }),
     masterRevision: master.revision,
     masterSha256: checkpoint.skippedBytes
       ? checkpoint.manifest.files.find((f) => f.path === 'data/master.json').sha256

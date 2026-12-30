@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import crypto, { randomBytes, randomUUID } from 'node:crypto';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { syncBuiltinESMExports } from 'node:module';
@@ -41,6 +42,7 @@ import {
   publishSnapshot,
   readPublicationPointer,
   readSnapshotPublication,
+  stageR2Release,
 } from '../collection/snapshot-publication.mjs';
 import { stageAgentSuccessor } from '../collection/stage-agent-successor.mjs';
 import { captureRoot } from './retained-evidence.mjs';
@@ -521,11 +523,25 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
   const proofTime = at(1000);
   const store = memory();
   const args = context(store, root, null, proofTime, [], { scratch });
+  const pilot = { workflowRun: 1, installed: new Set([providerId, peer.definition.id]) };
   const saved = await saveOfflineReplayCheckpoint({
     ...args,
-    sealed: await sealFailedReplayInputs(failed, paths.captureDirectory, args.sourceCommit),
+    sealed: await sealFailedReplayInputs(failed, paths.captureDirectory, args.sourceCommit, pilot),
   });
   assert.equal(saved.replayGraphs, 2);
+  const restricted = await sealFailedReplayInputs(
+    failed,
+    paths.captureDirectory,
+    args.sourceCommit,
+    {
+      ...pilot,
+      installed: new Set([providerId]),
+    },
+  );
+  assert.deepEqual(
+    restricted.binding.graphs.map((g) => g.providerId),
+    [providerId],
+  );
   const oversize = memory();
   const oversizeContext = context(oversize, root, null, proofTime, [], { scratch });
   const huge = structuredClone(accepted);
@@ -641,6 +657,13 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
     });
   const writes = store.puts.length;
   const { authorInput, verifier } = await handoff();
+  await assert.rejects(
+    handoff({
+      origin: { ...origin, workflowRun: 19 },
+      routing: { ...routing, run: 19 },
+    }),
+    /no pinned replay/,
+  );
   assert.deepEqual(authorInput, {
     sourceId,
     scope: { kind: 'date-bounded', from, to: null },
@@ -1052,6 +1075,35 @@ test('object and store pressure, broken staging and corrupt optional carry commi
     assert.deepEqual(files(saved), files(reference), mode);
   }
 
+  // Both an unacknowledged optional object and a manifest that landed before
+  // its response was lost must leave the same ordinary checkpoint current.
+  for (const failAt of ['objects', 'manifests']) {
+    const store = memory();
+    const put = store.put.bind(store);
+    let failedKey;
+    store.put = async (key, bytes, etag, options) => {
+      if (options?.signal && key.startsWith(`${objectPrefix}${failAt}/`)) {
+        failedKey = key;
+        if (failAt === 'manifests') await put(key, bytes, etag);
+        throw Error('Unconfirmed optional immutable write');
+      }
+      await put(key, bytes, etag);
+    };
+    const saved = await saveOfflineReplayCheckpoint({
+      ...context(store, root, null, at(0)),
+      scratch: p,
+      sealed,
+    });
+    assert(failedKey, failAt);
+    assert(!store.gets.includes(failedKey), failAt);
+    assert.equal(store.pointerWrites.length, 1, failAt);
+    assert.deepEqual(files(await latest(store)), files(reference), failAt);
+    assert.equal(saved.replayGraphs, 0, failAt);
+    assert.equal(saved.replayFallback, true, failAt);
+    assert.equal(store.blobs.has(failedKey), failAt === 'manifests', failAt);
+    assert.equal(await recover(store, p, saved, result.runId, 0), null, failAt);
+  }
+
   const store = memory();
   const initial = await saveOfflineReplayCheckpoint({
     ...context(store, root, null, at(0)),
@@ -1206,6 +1258,219 @@ test('dense rolling checkpoints retain newest complete graphs within the aggrega
     saved.manifest.files.some((f) => f.path === reportPath(runs.at(-1))),
     'ordinary latest report survives optional expiry',
   );
+});
+
+test('only the opted-in weekly gate winner captures a generated parser failure', async (t) => {
+  const scratch = await temp(t);
+  // Replay the shape of Actions run 52699227531: first main dispatch by
+  // blessanm86 (937065), weekly gate admitted, 08:00:20 Berlin one week earlier.
+  const now = '2027-01-06T07:00:20.000Z';
+  const healthy = syntheticBundle();
+  // Use an active catalog ID with a disposable registry and synthetic parser/body.
+  const providerId = 'provider:kulturhaus-insel-berlin';
+  const rejected = JSON.parse(
+    JSON.stringify(healthy)
+      .replaceAll('synthetic', 'pilot-test')
+      .replaceAll('provider:pilot-test', providerId)
+      .replaceAll('/programme', '/pilot-test'),
+  );
+  const registry = combineGeneratedRegistry(
+    { schemaVersion: 1, venues: [], locations: [], sources: [], providers: [] },
+    [healthy, rejected],
+  );
+  const title = 'Accepted January concert';
+  const privateBody = { rows: null, marker: 'test-private-replay-body' };
+  const requests = [];
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    requests.push(url);
+    assert([home, 'https://official.example/pilot-test'].includes(url));
+    return Response.json(url === home ? { rows: [row('jan', title, '2027-01-15')] } : privateBody);
+  });
+  const log = t.mock.method(console, 'log', () => {});
+  const seed = join(scratch, 'seed');
+  await mkdir(join(seed, 'data'), { recursive: true });
+  const seedStore = memory();
+  const master = MasterSchema.parse({
+    schemaVersion: 1,
+    revision: 1,
+    registry,
+    venues: registry.venues,
+    locations: registry.locations,
+    runs: [],
+    sourceOccurrences: [],
+    occurrences: [],
+    revisions: [],
+    identity: emptyIdentityState(),
+    lifecycle: emptyLifecycleState(),
+  });
+  await writeFile(join(seed, 'data/master.json'), JSON.stringify(master));
+  await saveObjectCheckpoint(context(seedStore, seed, null, '2027-01-05T08:00:00.000Z'));
+  const empty = Buffer.from(JSON.stringify(exportPublicSnapshot(master, { now })));
+  const provenance = Buffer.from(
+    JSON.stringify({ sha256: sha256(empty), eventCount: 0, notices: 0 }),
+  );
+  await publishSnapshot(seedStore, null, empty, provenance, {
+    bytes: empty,
+    provenanceBytes: provenance,
+  });
+  const env = process.env;
+  t.after(() => {
+    process.env = env;
+  });
+  t.mock.timers.enable({ apis: ['Date'], now: new Date(now) });
+  const head = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  const loadServices = () => ({
+    registry,
+    clock: () => new Date().toISOString(),
+    adapters: {
+      [healthy.providerId]: createVenueAdapter(healthy, syntheticTransition),
+      [providerId]: createVenueAdapter(rejected, () => {
+        throw Error('invalid-calendar-layout');
+      }),
+    },
+  });
+  for (const variant of [
+    'weekly-dispatch',
+    'owner-dispatch',
+    'native-fallback',
+    'unset',
+    'early',
+    'expired',
+    'other-week',
+    'rerun',
+    'sweep',
+    'manual',
+    'other-actor',
+    'gate-loser',
+    'wrong-input',
+    'scoped',
+    'retry',
+  ]) {
+    const store = memory();
+    for (const entry of seedStore.blobs) store.blobs.set(...entry);
+    const root = await mkdtemp(join(scratch, `${variant}-`));
+    const event = join(root, 'event.json');
+    const scoped = ['scoped', 'retry'].includes(variant);
+    const schedule = ['native-fallback', 'sweep'].includes(variant);
+    const capture = ['weekly-dispatch', 'owner-dispatch', 'native-fallback'].includes(variant);
+    const retry = variant === 'retry' ? healthy.providerId : '';
+    const venue = scoped ? healthy.registry.providers[0].venueId : '';
+    await writeFile(
+      event,
+      JSON.stringify({
+        inputs: {
+          mode: 'collect-and-publish',
+          vercel_weekly: ['manual', 'scoped', 'retry'].includes(variant) ? 'false' : 'true',
+          ...(variant !== 'weekly-dispatch' && {
+            venue,
+            defer_publication: 'false',
+            transient_retry_for: retry,
+            baseline_fingerprint: '',
+            baseline_note: '',
+            expected_publication_key: variant === 'wrong-input' ? 'unexpected' : '',
+          }),
+        },
+      }),
+    );
+    process.env = {
+      PATH: env.PATH,
+      HOME: env.HOME,
+      RUNNER_TEMP: root,
+      STORAGE_RETENTION_ACTIVE: 'true',
+      GITHUB_ACTIONS: 'true',
+      GITHUB_JOB: 'collect',
+      GITHUB_REF: 'refs/heads/main',
+      GITHUB_SHA: head,
+      GITHUB_RUN_ATTEMPT: variant === 'rerun' ? '2' : '1',
+      GITHUB_RUN_ID: '52699227531',
+      GITHUB_EVENT_NAME: schedule ? 'schedule' : 'workflow_dispatch',
+      GITHUB_EVENT_PATH: event,
+      GITHUB_ACTOR:
+        variant === 'retry'
+          ? 'github-actions[bot]'
+          : variant === 'other-actor'
+            ? 'other-user'
+            : 'blessanm86',
+      GITHUB_ACTOR_ID: variant === 'other-actor' ? '12345' : '937065',
+      COLLECTION_WEEKLY: variant === 'gate-loser' || variant === 'manual' || scoped ? '' : 'true',
+      COLLECTION_SCHEDULE: schedule ? (variant === 'sweep' ? '30 14-22/2 * * 3' : '0 9 * * 3') : '',
+      COLLECTION_VENUE: venue,
+      COLLECTION_TRANSIENT_RETRY_FOR: retry,
+      ...(variant !== 'unset' && { COLLECTION_FAILED_REPLAY_SLOT: '2027-01-06' }),
+    };
+    const clock =
+      {
+        early: '2027-01-06T06:59:59.999Z',
+        expired: '2027-01-06T11:00:00.000Z',
+        'other-week': '2027-01-13T07:00:20.000Z',
+        'native-fallback': '2027-01-06T08:00:20.000Z',
+      }[variant] ?? now;
+    t.mock.timers.setTime(Date.parse(clock));
+    requests.length = 0;
+    log.mock.resetCalls();
+    await assert.doesNotReject(runCollection({ loadServices, createStore: () => store }), variant);
+    assert.deepEqual(
+      requests.toSorted(),
+      scoped ? [home] : ['https://official.example/pilot-test', home],
+    );
+    const summary = JSON.parse(await readFile(join(root, 'publication/summary.json')));
+    const status = variant === 'scoped' ? 'publication-not-required' : 'candidate';
+    assert.equal(summary.status, status, variant);
+    const published = await readSnapshotPublication(store, await readPublicationPointer(store));
+    assert.deepEqual(
+      published.snapshot.events.map((event) => event.title),
+      status === 'candidate' ? [title] : [],
+    );
+    const checkpoint = await latest(store);
+    const manifestSha256 = checkpoint.pointer.manifest.sha256;
+    const cold = await readFailedReplayInputs({
+      store,
+      scratch,
+      now: clock,
+      manifestSha256,
+      runId: summary.runId,
+      budget: budget(),
+    });
+    const counts = log.mock.calls.find(
+      ({ arguments: [label] }) => label === 'Failed replay pilot:',
+    );
+    if (capture) {
+      assert(counts, `${variant} must enter the pilot`);
+      assert.deepEqual(JSON.parse(counts.arguments[1]), {
+        sealed: 1,
+        retained: 1,
+        fallback: false,
+      });
+      assert.equal(cold.binding.workflowRun, 52699227531);
+      assert.equal(cold.binding.sourceCommit, head);
+      assert.deepEqual(
+        cold.binding.graphs.map((g) => g.providerId),
+        [providerId],
+      );
+      const incident = await readFile(join(root, 'collection-incidents/summary.json'), 'utf8');
+      assert.equal(JSON.parse(incident).collectorRunId, cold.binding.runId);
+      const release = join(root, 'release');
+      await stageR2Release(store, release);
+      const stagedProvenance = await readFile(
+        join(release, 'events.public.provenance.json'),
+        'utf8',
+      );
+      assert.equal(stagedProvenance, published.provenanceBytes.toString());
+      assert(!Object.hasOwn(JSON.parse(stagedProvenance), 'checkpoint'));
+      for (const output of [
+        incident,
+        stagedProvenance,
+        JSON.stringify(log.mock.calls.map((call) => call.arguments)),
+      ]) {
+        assert(!output.includes(manifestSha256));
+        assert(!output.includes(privateBody.marker));
+      }
+    } else {
+      assert.equal(counts, undefined, variant);
+      assert.equal(cold, null, variant);
+      assert.equal(summary.checkpoint.sha256, manifestSha256, variant);
+    }
+  }
 });
 
 test('hosted orchestration preserves ordinary publication and cold-replays a pruned SO36 HTML response', async (t) => {

@@ -180,7 +180,7 @@ jobs:
         uses: ./.github/actions/read-infisical
         with:
           path: /ci/flags
-          optional: COLLECTOR_STORAGE_RETENTION_ENABLED
+          optional: COLLECTOR_STORAGE_RETENTION_ENABLED COLLECTOR_FAILED_REPLAY_SLOT
       - name: Read the Dash0 ingest configuration
         id: telemetry
         uses: ./.github/actions/read-infisical
@@ -213,6 +213,7 @@ jobs:
           COLLECTION_DEFER_PUBLICATION: ${{ inputs.defer_publication }}
           COLLECTION_TRANSIENT_RETRY_FOR: ${{ inputs.transient_retry_for || '' }}
           STORAGE_RETENTION_ACTIVE: ${{ steps.flags.outcome == 'success' && fromJSON(steps.flags.outputs.values || '{}').COLLECTOR_STORAGE_RETENTION_ENABLED || 'false' }}
+          COLLECTION_FAILED_REPLAY_SLOT: ${{ steps.flags.outcome == 'success' && fromJSON(steps.flags.outputs.values || '{}').COLLECTOR_FAILED_REPLAY_SLOT || '' }}
           COLLECTION_SCHEDULE: ${{ github.event.schedule }}
           COLLECTION_WEEKLY: ${{ needs.weekly-trigger.outputs.proceed }}
           # Optional Dash0 OTLP export, enabled only when both Infisical ingest values are configured.

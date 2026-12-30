@@ -13,7 +13,7 @@ const representations = new Map([
   ['application/json,text/html,text/plain;q=0.9', null],
 ]);
 
-/** Offline only. Supply a fresh readIncidentRouting result and independently trusted
+/** Supply a fresh readIncidentRouting result and independently trusted
  * origin/checkpoint pins. Keep both results private; only authorInput is for the
  * author. The verifier must still supply its own suite, holdouts and candidate. */
 export async function readIncidentHandoff({
@@ -60,7 +60,10 @@ export async function readIncidentHandoff({
     manifestSha256: origin.manifestSha256,
   });
   requireFact(
-    recovered?.binding.schemaVersion === 2 && recovered.binding.sourceCommit === origin.headSha,
+    recovered?.binding.schemaVersion === 2 &&
+      recovered.binding.sourceCommit === origin.headSha &&
+      (recovered.binding.workflowRun === undefined ||
+        recovered.binding.workflowRun === origin.workflowRun),
     'Incident has no pinned replay with prior context',
   );
   const { binding, report, contents } = recovered;

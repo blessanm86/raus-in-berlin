@@ -75,7 +75,7 @@ export function privateR2Store({
   let readBytes = 0,
     writtenBytes = 0,
     budgetExceeded;
-  async function send(kind, Command, input) {
+  async function send(kind, Command, input, signal = AbortSignal.timeout(30000)) {
     if (budgetExceeded && ['put', 'list', 'delete'].includes(kind)) throw Error(budgetExceeded);
     if (operations[kind] >= (kind === 'list' ? listLimit : (limits[kind] ?? Infinity))) {
       budgetExceeded ??= `r2-${kind}-budget-exceeded`;
@@ -83,7 +83,7 @@ export function privateR2Store({
     }
     operations[kind]++;
     return client.send(new Command({ Bucket: bucket, ...input }), {
-      abortSignal: AbortSignal.timeout(30000),
+      abortSignal: signal,
     });
   }
   async function inventory() {
@@ -206,7 +206,7 @@ export function privateR2Store({
   return {
     ...reader,
     inventory,
-    async put(key, bytes, etag) {
+    async put(key, bytes, etag, { signal } = {}) {
       try {
         if (etag !== null && (typeof etag !== 'string' || !/^"[^"\r\n]+"$/.test(etag)))
           throw Error();
@@ -217,12 +217,17 @@ export function privateR2Store({
               (bytes.at(-1) === 10 ? '\n' : ''),
           );
         }
-        const result = await send('put', PutObjectCommand, {
-          Key: key,
-          Body: bytes,
-          ContentType: 'application/octet-stream',
-          ...(etag === null ? { IfNoneMatch: '*' } : { IfMatch: etag }),
-        });
+        const result = await send(
+          'put',
+          PutObjectCommand,
+          {
+            Key: key,
+            Body: bytes,
+            ContentType: 'application/octet-stream',
+            ...(etag === null ? { IfNoneMatch: '*' } : { IfMatch: etag }),
+          },
+          signal,
+        );
         writtenBytes += bytes.length;
         return result;
       } catch (error) {
