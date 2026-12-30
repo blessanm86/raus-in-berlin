@@ -91,6 +91,20 @@
         }
       ],
       "replayFixture": "tests/fixtures/bka-theater/programme-v1-replay.json"
+    },
+    {
+      "origin": "agent",
+      "packages": [
+        {
+          "version": "bka-theater-programme-v12",
+          "slug": "bka-theater",
+          "bundleHash": "1999c1f9acdbf9aeb004493f8f26469eecea2bae19b8f4dcdf5f42fb078eec9b",
+          "replayEvidenceHash": "eb3fcba0459f350a249a1d1025a48f856716e4b469a074fc19750b9db20b844d",
+          "replacesPromotionHash": "8b6a5abdb445f8d35b3b75e1347ee20d4fcc66ae33059069f9c25a5bb7f4e586",
+          "promotionHash": "d26829ae489eb1c1e0921c624a8de96b8e0ae9b069838b58c262b328a4b9957f"
+        }
+      ],
+      "replayFixture": "tests/fixtures/bka-theater/programme-v1-replay.json"
     }
   ]
 }
