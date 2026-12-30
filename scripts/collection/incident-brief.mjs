@@ -15,7 +15,7 @@ const gh = (...args) =>
     timeout: 60_000,
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-const api = (path) =>
+export const api = (path) =>
   JSON.parse(gh('api', '--hostname', 'github.com', `repos/${repository}/${path}`));
 const text = (value, max = 1024) =>
   typeof value === 'string' && value.length
