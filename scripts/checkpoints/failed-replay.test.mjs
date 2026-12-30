@@ -26,6 +26,8 @@ import {
 import { exportPublicSnapshot } from '../../apps/event-collector/dist/snapshot/export.js';
 import { SourceTransport } from '../../apps/event-collector/dist/sources/transport.js';
 import { MasterSchema } from '../../apps/event-collector/dist/storage/master.js';
+import { incidentSummary } from '../collection/diagnostics.mjs';
+import { readIncidentRouting } from '../collection/incident-brief.mjs';
 import { reportPath } from '../collection/object-paths.mjs';
 import { retainOperationalState } from '../collection/retention-state.mjs';
 import { runCollection } from '../collection/run.mjs';
@@ -40,6 +42,7 @@ import {
   readFailedReplayInputs,
   saveOfflineReplayCheckpoint,
 } from './failed-replay.mjs';
+import { readIncidentHandoff } from './incident-handoff.mjs';
 import {
   objectLatestKey,
   objectPointerReadLimit,
@@ -422,6 +425,270 @@ const recover = (store, scratch, saved, runId, ms, b = budget()) =>
     manifestSha256: saved.pointer.manifest.sha256,
     budget: b,
   });
+
+test('cold handoff preserves a large selected prior without displacing a peer graph and holds stale routes', async (t) => {
+  const scratch = await temp(t);
+  const root = join(scratch, 'writer');
+  const paths = {
+    masterPath: join(root, 'data/master.json'),
+    reportDirectory: join(root, 'data/runs'),
+    captureDirectory: join(root, captureRoot),
+    ledgerDirectory: join(root, '.local/event-collector/budget-ledgers'),
+  };
+  for (const path of [dirname(paths.masterPath), ...Object.values(paths).slice(1)])
+    await mkdir(path, { recursive: true });
+  const bundle = syntheticBundle();
+  const peerBundle = JSON.parse(
+    JSON.stringify(bundle)
+      .replaceAll('synthetic', 'neighbor')
+      .replaceAll('/programme', '/neighbor'),
+  );
+  const transition = (input, helpers) => {
+    if (!Array.isArray(JSON.parse(input.response.body).rows))
+      throw Error('invalid-calendar-layout');
+    const out = syntheticTransition(input, helpers);
+    for (const observation of out.page.observations) {
+      observation.facts.description =
+        'Berlin musicians perform a programme of contemporary chamber pieces in the main hall. ' +
+        'The evening includes a short introduction by the ensemble and a conversation after the performance. Seating is unreserved.';
+    }
+    return out;
+  };
+  const adapter = createVenueAdapter(bundle, transition);
+  const peer = createVenueAdapter(peerBundle, transition);
+  const registry = combineGeneratedRegistry(
+    { schemaVersion: 1, venues: [], locations: [], sources: [], providers: [] },
+    [bundle, peerBundle],
+  );
+  const providerId = adapter.definition.id;
+  const [sourceId] = adapter.definition.sourceIds;
+  const priorBody = {
+    rows: Array.from({ length: 270 }, (_, i) =>
+      row(
+        `concert-${i}`,
+        `Concert ${i + 1}: Berlin chamber music in the main hall, a Sunday programme of contemporary compositions`,
+      ),
+    ),
+  };
+  const changedBody = { rows: null, layout: 'changed' };
+  const peerBody = { rows: null, layout: 'neighbor changed' };
+  const from = '2026-10-19';
+  const collectOne = (ms, body) =>
+    collect(
+      { from, ...(ms === 0 && { venueIds: [adapter.definition.venueId] }) },
+      {
+        paths,
+        registry,
+        clock: () => at(ms),
+        allocateRunId: () => `run:handoff-${ms}`,
+        adapters: { [providerId]: adapter, [peer.definition.id]: peer },
+        captureReplayInputs: true,
+        createRuntime: ({ runId, sourceRuntime }) => ({
+          transport: new SourceTransport({
+            ...sourceRuntime,
+            runId,
+            captureRoot: paths.captureDirectory,
+            allowedHosts: ['official.example'],
+            now: () => start + ms,
+            fetch: async (url) => Response.json(url === home ? body : peerBody),
+          }),
+        }),
+      },
+    );
+  const prior = await collectOne(0, priorBody);
+  assert.equal(prior.collection.results[0].disposition, 'accepted');
+  const accepted = prior.collection.results[0].sources[0];
+  const priorBytes = Buffer.byteLength(JSON.stringify(accepted));
+  assert.equal(accepted.observations.length, 270);
+  assert(
+    priorBytes > 400_000 && priorBytes < 500_000,
+    `Expected production-scale prior, got ${priorBytes} bytes`,
+  );
+  t.diagnostic(`270-observation synthetic prior: ${priorBytes} bytes`);
+  const failed = await collectOne(1000, changedBody);
+  assert.deepEqual(
+    failed.collection.results.map((p) => p.disposition),
+    ['quarantined', 'quarantined'],
+  );
+  const { runId } = failed;
+  const proofTime = at(1000);
+  const store = memory();
+  const args = context(store, root, null, proofTime, [], { scratch });
+  const saved = await saveOfflineReplayCheckpoint({
+    ...args,
+    sealed: await sealFailedReplayInputs(failed, paths.captureDirectory, args.sourceCommit),
+  });
+  assert.equal(saved.replayGraphs, 2);
+  const oversize = memory();
+  const oversizeContext = context(oversize, root, null, proofTime, [], { scratch });
+  const huge = structuredClone(accepted);
+  for (const observation of huge.observations)
+    observation.facts.description = 'description '.repeat(300);
+  assert(Buffer.byteLength(JSON.stringify(huge)) > 1024 ** 2);
+  const oversized = await saveOfflineReplayCheckpoint({
+    ...oversizeContext,
+    sealed: await sealFailedReplayInputs(
+      {
+        ...failed,
+        replayRequests: failed.replayRequests.map((r) =>
+          r.providerId === providerId ? { ...r, previous: huge } : r,
+        ),
+      },
+      paths.captureDirectory,
+      args.sourceCommit,
+    ),
+  });
+  assert.equal(oversized.replayGraphs, 2);
+  const legacyStore = memory();
+  const legacy = await saveOfflineReplayCheckpoint({
+    ...context(legacyStore, root, null, proofTime),
+    scratch,
+    sealed: await sealFailedReplayInputs(failed, paths.captureDirectory),
+  });
+  await rm(root, { recursive: true });
+  const origin = {
+    workflowRun: 1,
+    runId,
+    headSha: args.sourceCommit,
+    manifestSha256: saved.pointer.manifest.sha256,
+  };
+  const repository = { id: 20, full_name: 'blessanm86/raus-in-berlin' };
+  const bot = { login: 'github-actions[bot]' };
+  const runLine = (workflowRun) =>
+    `Run: https://github.com/${repository.full_name}/actions/runs/${workflowRun}`;
+  const getRouting = (comments = [], commentCount = comments.length) =>
+    readIncidentRouting(
+      1,
+      1,
+      async (path) => {
+        if (path === 'actions/runs/1/attempts/1')
+          return {
+            id: 1,
+            run_attempt: 1,
+            path: '.github/workflows/collector.yml',
+            head_branch: 'main',
+            repository,
+            head_repository: repository,
+            head_sha: origin.headSha,
+            conclusion: 'success',
+            run_started_at: proofTime,
+            updated_at: at(2000),
+          };
+        if (path === 'actions/runs/1/artifacts?name=collection-incidents-1')
+          return {
+            total_count: 1,
+            artifacts: [
+              {
+                name: 'collection-incidents-1',
+                size_in_bytes: 1000,
+                expired: false,
+                workflow_run: {
+                  id: 1,
+                  head_branch: 'main',
+                  head_sha: origin.headSha,
+                  repository_id: repository.id,
+                  head_repository_id: repository.id,
+                },
+              },
+            ],
+          };
+        if (path.startsWith('issues?'))
+          return [adapter, peer].map(({ definition }, i) => ({
+            number: i + 2,
+            state: 'open',
+            user: bot,
+            comments: i === 0 ? commentCount : 0,
+            labels: [{ name: 'incident' }, { name: definition.venueId }],
+            created_at: at(1500),
+            body: `<!-- collector-incident:${definition.id} -->\n${runLine(1)}\n\nCodes: layout.`,
+          }));
+        assert.equal(path, 'issues/2/comments?per_page=100');
+        return comments;
+      },
+      async () =>
+        JSON.stringify({
+          ...incidentSummary(
+            failed.collection,
+            registry,
+            undefined,
+            undefined,
+            undefined,
+            failed.failedRequests,
+          ),
+          collectorRunId: runId,
+        }),
+    );
+  const routing = await getRouting();
+  const route = routing.routes.find((row) => row.providerId === providerId);
+  assert.equal(route.routeAtRun, 'investigate-isolated');
+  const handoff = (override) =>
+    readIncidentHandoff({
+      store,
+      origin,
+      routing,
+      providerId,
+      scratch,
+      now: proofTime,
+      budget: budget(),
+      ...override,
+    });
+  const writes = store.puts.length;
+  const { authorInput, verifier } = await handoff();
+  assert.deepEqual(authorInput, {
+    sourceId,
+    scope: { kind: 'date-bounded', from, to: null },
+    referenceTime: proofTime,
+    diagnostic: 'invalid-calendar-layout',
+    response: { url: home, contentType: 'application/json', body: JSON.stringify(changedBody) },
+  });
+  assert.deepEqual(verifier.input.previous, accepted);
+  assert.equal(verifier.input.responses[0].representation, 'json');
+  assert.equal(verifier.expectedFailure.diagnostics[0].code, 'invalid-calendar-layout');
+  assert.equal(sha256(verifier.body), sha256(JSON.stringify(changedBody)));
+  const peerInput = { providerId: peer.definition.id };
+  const peerHandoff = await handoff(peerInput);
+  assert.equal(peerHandoff.verifier.input.previous, null);
+  assert.equal(sha256(peerHandoff.verifier.body), sha256(JSON.stringify(peerBody)));
+  const oversizedInput = {
+    store: oversize,
+    origin: { ...origin, manifestSha256: oversized.pointer.manifest.sha256 },
+  };
+  await assert.rejects(handoff(oversizedInput), /prior is not an earlier exact-scope/);
+  assert.deepEqual(await handoff({ ...oversizedInput, ...peerInput }), peerHandoff);
+  await assert.rejects(
+    handoff({ routing: { ...routing, collectorRunId: prior.runId } }),
+    /pinned first attempt/,
+  );
+  for (const [body, time] of [
+    [`${runLine(2)}\n\nCodes: layout.`, at(3000)],
+    [`Provider accepted again.\n\n${runLine(2)}`, at(3000)],
+    [`${runLine(2)}\n\nCodes: layout.`, at(1500)],
+  ]) {
+    const stale = await getRouting([
+      { user: bot, created_at: time, body: `<!-- collector-run:2:1 -->\n${body}` },
+    ]);
+    const historical = stale.routes.find((row) => row.providerId === providerId);
+    assert.equal(historical.routeAtRun, route.routeAtRun);
+    assert.deepEqual(historical.current, { issue: 2, issueState: 'open' });
+    await assert.rejects(handoff({ routing: stale }), /no current isolated route/);
+  }
+  await assert.rejects(handoff({ routing: await getRouting([], 1) }), /no current isolated route/);
+  await assert.rejects(
+    handoff({ routing: { ...routing, routes: [{ ...route, adapterVersion: 'other' }] } }),
+    /exact reported source failure/,
+  );
+  await assert.rejects(
+    handoff({
+      store: legacyStore,
+      origin: {
+        ...origin,
+        manifestSha256: legacy.pointer.manifest.sha256,
+      },
+    }),
+    /no pinned replay with prior context/,
+  );
+  assert.equal(store.puts.length, writes);
+});
 
 test('cold replay retains a quarantined partial source only with complete direct responses', async (t) => {
   const scratch = await temp(t);

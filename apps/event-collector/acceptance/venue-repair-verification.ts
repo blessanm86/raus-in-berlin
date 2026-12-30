@@ -78,6 +78,10 @@ export async function verifyVenueRepair(
   };
   const input = await loadInput(incident.inputHash);
   assert(
+    input.previous === null || input.previous.adapterVersion === failure.adapterVersion,
+    'Incident prior must match the effective installed adapter version',
+  );
+  assert(
     failure.status !== 'success' &&
       failure.sourceId === input.sourceId &&
       failure.runId === input.runId &&
@@ -105,8 +109,26 @@ export async function verifyVenueRepair(
     parser: { ...baseline.parser, code: candidateParser },
   });
   const candidateBundleHash = await store.save(VenueBundleResponseSchema, candidate);
+  // The installed runtime translates its proven prior to the authored source version.
+  // Mirror that translation only for isolated replay, retaining the pinned incident input
+  // for the installed baseline and candidate comparisons.
+  let cases = suite.cases;
+  if (input.previous) {
+    const manifest = JSON.parse((await store.blob(incident.inputHash)).toString());
+    const inputHash = await store.put(
+      canonical({
+        ...manifest,
+        previous: {
+          ...input.previous,
+          adapterVersion: baseline.registry.sources[0]!.adapterVersion,
+        },
+      }),
+    );
+    cases = cases.map((row) => (row === incident ? { ...row, inputHash } : row));
+  }
   const candidateSuiteHash = await freezeVenueReplaySuite(store, {
     ...suite,
+    cases,
     bundleHash: candidateBundleHash,
   });
   const replayHash = await replayVenueBundle(store, {

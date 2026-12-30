@@ -34,6 +34,8 @@ const instant = (v) =>
 const bodyPath = (digest) => `${captureRoot}/sha256/${digest}`;
 const bindingPath = (runId) => reportPath(`collector:failed-replay:v1:${runId}`);
 const sidecarDir = (runId) => `${captureRoot}/runs/${runId.slice(4)}/`;
+// Reserved namespace outside native run IDs. Use the existing bounded capture packs.
+const priorPath = (digest) => `${captureRoot}/runs/:replay-prior/${digest}.json`;
 const own = (v, keys) =>
   v &&
   typeof v === 'object' &&
@@ -61,9 +63,17 @@ async function readBounded(path, max) {
 }
 
 function checkBinding(binding) {
+  const contextual = binding?.schemaVersion === 2;
   requireFact(
-    own(binding, ['schemaVersion', 'runId', 'finishedAt', 'reportSha256', 'graphs']) &&
-      binding.schemaVersion === 1 &&
+    own(binding, [
+      'schemaVersion',
+      'runId',
+      'finishedAt',
+      'reportSha256',
+      'graphs',
+      ...(contextual ? ['sourceCommit'] : []),
+    ]) &&
+      (contextual ? /^[a-f0-9]{40}$/.test(binding.sourceCommit) : binding.schemaVersion === 1) &&
       run(binding.runId) &&
       instant(binding.finishedAt) &&
       hash(binding.reportSha256) &&
@@ -79,7 +89,13 @@ function checkBinding(binding) {
   let total = 0;
   for (const graph of binding.graphs) {
     requireFact(
-      own(graph, ['providerId', 'sourceId', 'adapterVersion', 'requests']) &&
+      own(graph, [
+        'providerId',
+        'sourceId',
+        'adapterVersion',
+        'requests',
+        ...(contextual && Object.hasOwn(graph, 'prior') ? ['prior'] : []),
+      ]) &&
         typeof graph.providerId === 'string' &&
         /^provider:[a-z0-9-]+$/.test(graph.providerId) &&
         typeof graph.sourceId === 'string' &&
@@ -96,6 +112,20 @@ function checkBinding(binding) {
     sources.add(source);
     let prev = -1,
       graphBytes = 0;
+    if (Object.hasOwn(graph, 'prior') && graph.prior !== null) {
+      const pin = graph.prior;
+      requireFact(
+        own(pin, ['sha256', 'size']) &&
+          hash(pin.sha256) &&
+          natural(pin.size) &&
+          pin.size > 0 &&
+          (!entries.has(priorPath(pin.sha256)) ||
+            entries.get(priorPath(pin.sha256)).size === pin.size),
+        'Invalid or ambiguous replay prior pin',
+      );
+      entries.set(priorPath(pin.sha256), pin);
+      graphBytes += pin.size;
+    }
     for (const r of graph.requests) {
       const prefix = sidecarDir(binding.runId);
       requireFact(
@@ -138,7 +168,7 @@ function checkBinding(binding) {
 
 const replaySourceStatus = (status) => status === 'failed' || status === 'partial';
 
-function reportSources(binding, bytes) {
+function boundReport(binding, bytes) {
   requireFact(sha256(bytes) === binding.reportSha256, 'Replay report does not match binding');
   const report = DetailedReportSchema.parse(JSON.parse(bytes));
   requireFact(
@@ -148,7 +178,7 @@ function reportSources(binding, bytes) {
       Date.parse(report.collection.finishedAt) === Date.parse(binding.finishedAt),
     'Replay requires the committed report',
   );
-  return binding.graphs.map((graph) => {
+  const sources = binding.graphs.map((graph) => {
     const provider = report.collection.results.find((p) => p.providerId === graph.providerId);
     const source = provider?.sources.find((s) => s.sourceId === graph.sourceId);
     requireFact(
@@ -160,6 +190,7 @@ function reportSources(binding, bytes) {
     );
     return source;
   });
+  return { report, sources };
 }
 
 function checkNative(bytes, binding, request, source) {
@@ -183,7 +214,7 @@ function checkNative(bytes, binding, request, source) {
 }
 
 /** Before ordinary retention: seal capture-time slots without changing the report or staging tree. */
-export async function sealFailedReplayInputs(result, captureDirectory) {
+export async function sealFailedReplayInputs(result, captureDirectory, sourceCommit) {
   if (
     !result.committed ||
     !result.reportPath ||
@@ -194,13 +225,15 @@ export async function sealFailedReplayInputs(result, captureDirectory) {
   try {
     const report = await readBounded(result.reportPath, MAX_FAILURE_REPORT_BYTES);
     const binding = {
-      schemaVersion: 1,
+      schemaVersion: sourceCommit === undefined ? 1 : 2,
+      ...(sourceCommit === undefined ? {} : { sourceCommit }),
       runId: result.runId,
       finishedAt: new Date(result.collection.finishedAt).toISOString(),
       reportSha256: sha256(report),
       graphs: [],
     };
     const contents = new Map();
+    const priors = [];
     let graphBytesTotal = 0;
     let requestCount = 0;
     for (const provider of result.collection.results.filter(
@@ -278,19 +311,36 @@ export async function sealFailedReplayInputs(result, captureDirectory) {
         graphBytesTotal += graphBytes;
         requestCount += requests.length;
         providerRequests.push(...requests);
-        binding.graphs.push({
+        const graph = {
           providerId: provider.providerId,
           sourceId: source.sourceId,
           adapterVersion: source.adapterVersion,
           requests,
-        });
+        };
+        binding.graphs.push(graph);
+        if (binding.schemaVersion === 2)
+          priors.push({ graph, graphBytes, previous: slots[0].previous });
       }
       // Keep interleaving within the provider, but retain the original run-wide slot namespace.
       for (const request of providerRequests.sort((a, b) => a.slot - b.slot))
         request.slot = nextSlot++;
     }
+    // Admit every eligible native graph first. A prior that does not fit leaves
+    // just its own handoff unavailable and cannot spend another graph's budget.
+    for (const { graph, graphBytes, previous } of priors) {
+      if (previous === null) graph.prior = null;
+      else if (previous !== undefined) {
+        const bytes = Buffer.from(JSON.stringify(previous));
+        if (bytes.length > Math.min(maxGraphBytes - graphBytes, maxRetainedBytes - graphBytesTotal))
+          continue;
+        const digest = sha256(bytes);
+        graph.prior = { sha256: digest, size: bytes.length };
+        contents.set(priorPath(digest), bytes);
+        graphBytesTotal += bytes.length;
+      }
+    }
     checkBinding(binding);
-    reportSources(binding, report);
+    boundReport(binding, report);
     return { binding, contents };
   } catch {
     return null;
@@ -370,7 +420,7 @@ export async function readFailedReplayInputs({
       'Replay report pin differs',
     );
     await restore(join(temp, 'report'), [report]);
-    const sources = reportSources(binding, await readFile(join(temp, 'report', report)));
+    const evidence = boundReport(binding, await readFile(join(temp, 'report', report)));
     if (!active(Date.parse(binding.finishedAt), Date.parse(now))) return null;
     // Reserve space for the final pointer check before reading the bodies.
     budget.preflight(objectPointerReadLimit + payloadWireBytes(files, entries));
@@ -378,14 +428,26 @@ export async function readFailedReplayInputs({
     await restore(payloadRoot, [...entries.keys()]);
     const contents = new Map();
     for (const p of entries.keys()) contents.set(p, await readFile(join(payloadRoot, p)));
-    for (const [i, graph] of binding.graphs.entries())
-      for (const r of graph.requests) checkNative(contents.get(r.sidecar), binding, r, sources[i]);
+    const previousBySource = new Map();
+    for (const [i, graph] of binding.graphs.entries()) {
+      for (const r of graph.requests)
+        checkNative(contents.get(r.sidecar), binding, r, evidence.sources[i]);
+      if (Object.hasOwn(graph, 'prior')) {
+        const prior =
+          graph.prior === null ? null : JSON.parse(contents.get(priorPath(graph.prior.sha256)));
+        requireFact(
+          graph.prior === null || (prior && typeof prior === 'object' && !Array.isArray(prior)),
+          'Invalid replay prior payload',
+        );
+        previousBySource.set(`${graph.providerId}/${graph.sourceId}`, prior);
+      }
+    }
     const final = await readLatestObjects(reader, { budget });
     requireFact(
       final?.etag === latest.etag && final.pointer.manifest.sha256 === manifestSha256,
       'Replay authority changed',
     );
-    return { binding, contents };
+    return { binding, contents, report: evidence.report, previousBySource };
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
@@ -508,7 +570,11 @@ export async function saveOfflineReplayCheckpoint({
             bytes.length <= maxBindingBytes && !original.has(path),
             'Replay binding exceeds write bound',
           );
-          const sources = reportSources(
+          requireFact(
+            binding.schemaVersion === 1 || binding.sourceCommit === sourceCommit,
+            'Replay binding source commit differs',
+          );
+          const { sources } = boundReport(
             binding,
             await readBounded(join(root, reportPath(r.runId)), MAX_FAILURE_REPORT_BYTES),
           );

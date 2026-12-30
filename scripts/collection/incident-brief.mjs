@@ -261,9 +261,12 @@ export async function readIncidentRouting(run, attempt, request = api, download 
       'Missing, expired or unbound incident summary artifact',
     );
     const bytes = await download(id, name);
-    const { schemaVersion, providers } = JSON.parse(bytes);
+    const { schemaVersion, providers, collectorRunId } = JSON.parse(bytes);
     assert(
       schemaVersion === 1 &&
+        (collectorRunId === undefined ||
+          (typeof collectorRunId === 'string' &&
+            /^run:[A-Za-z0-9_-]{1,128}$/.test(collectorRunId))) &&
         Array.isArray(providers) &&
         providers.every(
           (p) =>
@@ -286,10 +289,10 @@ export async function readIncidentRouting(run, attempt, request = api, download 
         new Set(providers.map((p) => p.providerId)).size === providers.length,
       'Invalid or duplicate provider observations in incident summary',
     );
-    return { providers, meta };
+    return { providers, meta, collectorRunId };
   }
 
-  const { providers, meta } = await summaryFor(run, attempt);
+  const { providers, meta, collectorRunId } = await summaryFor(run, attempt);
   const rejected = new Map(
     providers?.filter((p) => !p.accepted).map((p) => [p.providerId, p.venueId]),
   );
@@ -349,7 +352,20 @@ export async function readIncidentRouting(run, attempt, request = api, download 
       )
         continue;
       const found = matches.get(providerId) ?? [];
-      found.push({ issue, venueId: venues[0], observations });
+      const ownComments = complete
+        ? comments.filter((c) => actionsBot(c) && c.body?.startsWith('<!-- collector-run:'))
+        : [];
+      // For a handoff, absence of a newer observation must be evidenced by the
+      // whole comment list. The historical route can still be reported without it.
+      const history =
+        complete &&
+        comments.length === issue.comments &&
+        first &&
+        ownComments.length === observations.length &&
+        [first, ...observations].every((o) => Number.isFinite(o.time))
+          ? [first, ...observations].sort((a, b) => b.time - a.time)
+          : [];
+      found.push({ issue, venueId: venues[0], observations, history });
       matches.set(providerId, found);
     }
   }
@@ -362,11 +378,30 @@ export async function readIncidentRouting(run, attempt, request = api, download 
       }));
   const summaries = new Map();
   for (const row of routes) {
+    if (collectorRunId && row.routeAtRun === 'investigate-isolated') {
+      const observation = providers.find((p) => p.providerId === row.providerId);
+      row.sourceId = observation.firstFailure.sourceId;
+      row.httpStatus = observation.firstFailure.httpStatus;
+      row.adapterVersion = observation.adapterVersion;
+    }
     const found = matches.get(row.providerId);
     row.current = { issueState: 'unverified' };
     if (found?.length !== 1 || incomplete.has(row.providerId)) continue;
-    const [{ issue, venueId, observations }] = found;
+    const [{ issue, venueId, observations, history }] = found;
     row.current = { issue: issue.number, issueState: issue.state };
+    if (collectorRunId && row.routeAtRun === 'investigate-isolated') {
+      const [latest, previous] = history;
+      if (
+        latest?.run === run &&
+        !latest.accepted &&
+        (latest.attempt === attempt || (attempt === 1 && latest.attempt === 0)) &&
+        latest.time >= start &&
+        latest.time <= end &&
+        latest.time !== previous?.time &&
+        !history.some((o) => o.run > run || (o.run === run && o.attempt > attempt))
+      )
+        row.current.latestObservationVerified = true;
+    }
     const [latest, prior] = observations
       .filter((o) => o.time > end)
       .sort((a, b) => b.time - a.time);
@@ -398,6 +433,7 @@ export async function readIncidentRouting(run, attempt, request = api, download 
     attempt,
     headSha: meta.head_sha,
     originEvidence: providers ? 'verified-summary' : 'summary-unavailable',
+    ...(collectorRunId && { collectorRunId }),
     routes,
   };
 }
