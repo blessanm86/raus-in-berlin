@@ -40,6 +40,35 @@ export function baselineScopeKey(scope: CollectionScope, startedAt: string): str
     : stableJson(scope);
 }
 
+/** The first compatible run in newest-first durable history supplies the review baseline.
+ * Collection supplies it to the adapter only when its scope is exact. */
+export function selectSourceBaselineRun(
+  history: readonly Master['runs'][number][],
+  providerId: string,
+  sourceId: string,
+  adapterVersion: string | undefined,
+  scope: CollectionScope,
+  startedAt: string,
+) {
+  const scopeKey = baselineScopeKey(scope, startedAt);
+  return history.find((r) =>
+    r.results.some(
+      (p) =>
+        p.providerId === providerId &&
+        p.disposition === 'accepted' &&
+        p.sources.some(
+          (s) =>
+            s.sourceId === sourceId &&
+            s.adapterVersion === adapterVersion &&
+            (stableJson(s.requestedScope) === stableJson(scope) ||
+              (scopeKey === 'upcoming' &&
+                baselineScopeKey(s.requestedScope, r.startedAt) === scopeKey &&
+                Date.parse(startedAt) - Date.parse(r.finishedAt) < baselineReviewWindowMs)),
+        ),
+    ),
+  );
+}
+
 const presence = {
   description: (o: SourceOccurrence) => o.facts.description !== null,
   location: (o: SourceOccurrence) => o.facts.locationIds.length > 0,
