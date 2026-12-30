@@ -146,7 +146,7 @@ function exactInstant(value) {
   );
 }
 
-function checkNativeResponse(p, body, source, report) {
+export function checkNativeResponse(p, body, source, report) {
   const runtime = p.sourceRuntime;
   requireFact(
     ownKeys(p, nativeFields) &&

@@ -75,10 +75,10 @@ import {
 } from './report.js';
 import {
   advanceUpcomingCountReference,
-  baselineReviewWindowMs,
   baselineScopeKey,
   recoverUpcomingCountReference,
   reviewBaseline,
+  selectSourceBaselineRun,
 } from './baseline-review.js';
 import { GeneratedTransitionIsolationError } from '../maintenance/hosted-transition.js';
 import { LegacyBrokerError } from '../maintenance/legacy-provider-wire.js';
@@ -511,22 +511,13 @@ export async function collect(
                     if (recovered) refs.set(sourceId, recovered);
                   }
                   const version = registry.sources.find((s) => s.id === sourceId)?.adapterVersion;
-                  const priorRun = history.find((r) =>
-                    r.results.some(
-                      (p) =>
-                        p.providerId === provider.id &&
-                        p.disposition === 'accepted' &&
-                        p.sources.some(
-                          (s) =>
-                            s.sourceId === sourceId &&
-                            s.adapterVersion === version &&
-                            (stableJson(s.requestedScope) === stableJson(scope) ||
-                              (scopeKey === 'upcoming' &&
-                                baselineScopeKey(s.requestedScope, r.startedAt) === scopeKey &&
-                                Date.parse(startedAt) - Date.parse(r.finishedAt) <
-                                  baselineReviewWindowMs)),
-                        ),
-                    ),
+                  const priorRun = selectSourceBaselineRun(
+                    history,
+                    provider.id,
+                    sourceId,
+                    version,
+                    scope,
+                    startedAt,
                   );
                   if (!priorRun) continue;
                   try {

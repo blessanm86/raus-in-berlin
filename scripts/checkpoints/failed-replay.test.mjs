@@ -514,6 +514,9 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
     `Expected production-scale prior, got ${priorBytes} bytes`,
   );
   t.diagnostic(`270-observation synthetic prior: ${priorBytes} bytes`);
+  const ordinaryStore = memory();
+  await saveObjectCheckpoint(context(ordinaryStore, root, null, at(0)));
+  const predecessor = await latest(ordinaryStore);
   const failed = await collectOne(1000, changedBody);
   assert.deepEqual(
     failed.collection.results.map((p) => p.disposition),
@@ -521,6 +524,9 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
   );
   const { runId } = failed;
   const proofTime = at(1000);
+  await saveObjectCheckpoint(context(ordinaryStore, root, predecessor, proofTime));
+  const ordinary = await latest(ordinaryStore);
+  const later = await saveObjectCheckpoint(context(ordinaryStore, root, ordinary, at(2000)));
   const store = memory();
   const args = context(store, root, null, proofTime, [], { scratch });
   const pilot = { workflowRun: 1, installed: new Set([providerId, peer.definition.id]) };
@@ -689,6 +695,51 @@ test('cold handoff preserves a large selected prior without displacing a peer gr
   const peerHandoff = await handoff(peerInput);
   assert.equal(peerHandoff.verifier.input.previous, null);
   assert.equal(sha256(peerHandoff.verifier.body), sha256(JSON.stringify(peerBody)));
+  // The workflow summary carries the same run ID and route fields without a sealed binding.
+  // A wrong reader would pick the current master's state or silently use null for both sources.
+  await t.test(
+    'ordinary checkpoint proves adapter previous and keeps accepted bytes separate',
+    async () => {
+      const ordinaryOrigin = { ...origin, manifestSha256: ordinary.pointer.manifest.sha256 };
+      const read = (overrides) =>
+        handoff({
+          origin: ordinaryOrigin,
+          store: ordinaryStore,
+          checkpointKind: 'ordinary',
+          now: at(2000),
+          ...overrides,
+        });
+      assert.equal(await recover(ordinaryStore, scratch, later, runId, 2000), null);
+      const ordinaryWrites = ordinaryStore.puts.length;
+      const exact = await read();
+      assert.deepEqual(exact.authorInput, authorInput);
+      assert.deepEqual(exact.verifier.input.previous, accepted);
+      assert.equal(exact.verifier.coldEvidenceHash, verifier.coldEvidenceHash);
+      assert.deepEqual(exact.verifier.corroboration.outcome, accepted);
+      assert.equal(exact.verifier.corroboration.body.toString(), JSON.stringify(priorBody));
+      assert.deepEqual(await read(peerInput), peerHandoff);
+      await assert.rejects(
+        read({ origin: { ...ordinaryOrigin, manifestSha256: later.pointer.manifest.sha256 } }),
+        /did not first commit/,
+      );
+
+      const reads = ordinaryStore.gets.length;
+      const superseded = { ...route, current: { ...route.current, supersededByAcceptedRun: 2 } };
+      await assert.rejects(
+        read({ routing: { ...routing, routes: [superseded] } }),
+        /no current isolated route/,
+      );
+      assert.equal(ordinaryStore.gets.length, reads);
+
+      const baseMaster = predecessor.manifest.files.find((f) => f.path === 'data/master.json');
+      ordinaryStore.failGet = baseMaster.object.key;
+      await assert.rejects(read(peerInput), /GET failed/);
+      ordinaryStore.failGet = null;
+      ordinaryStore.changeAfterGet = baseMaster.object.key;
+      await assert.rejects(read(), /authority changed/);
+      assert.equal(ordinaryStore.puts.length, ordinaryWrites);
+    },
+  );
   await t.test(
     'staging binds explicit null and accepted priors to their frozen graphs',
     async () => {

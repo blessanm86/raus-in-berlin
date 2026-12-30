@@ -6,6 +6,7 @@ import { canonical, digest } from '../../apps/event-collector/dist/maintenance/v
 import { stableJson } from '../../apps/event-collector/dist/storage/master.js';
 import { incidentRequestUrl } from '../collection/incident-evidence.mjs';
 import { readFailedReplayInputs } from './failed-replay.mjs';
+import { readOrdinaryIncidentEvidence } from './ordinary-incident-evidence.mjs';
 import { captureRoot, requireFact } from './retained-evidence.mjs';
 
 const representations = new Map([
@@ -25,6 +26,7 @@ export async function readIncidentHandoff({
   origin,
   routing,
   providerId,
+  checkpointKind = 'sealed-replay',
 }) {
   requireFact(
     Number.isSafeInteger(origin?.workflowRun) &&
@@ -52,25 +54,58 @@ export async function readIncidentHandoff({
     'Incident has no current isolated route',
   );
 
-  const recovered = await readFailedReplayInputs({
-    store,
-    scratch,
-    now,
-    budget,
-    runId: origin.runId,
-    manifestSha256: origin.manifestSha256,
-  });
   requireFact(
-    recovered?.binding.schemaVersion === 2 &&
-      recovered.binding.sourceCommit === origin.headSha &&
-      (recovered.binding.workflowRun === undefined ||
-        recovered.binding.workflowRun === origin.workflowRun),
-    'Incident has no pinned replay with prior context',
+    ['sealed-replay', 'ordinary'].includes(checkpointKind),
+    'Unknown incident checkpoint kind',
   );
-  const { binding, report, contents } = recovered;
+  let report, previous, native, bytes, corroboration;
+  if (checkpointKind === 'ordinary') {
+    ({
+      report,
+      previous,
+      native,
+      body: bytes,
+      corroboration,
+    } = await readOrdinaryIncidentEvidence({
+      store,
+      origin,
+      now,
+      budget,
+      providerId,
+      sourceId: route.sourceId,
+    }));
+  } else {
+    const recovered = await readFailedReplayInputs({
+      store,
+      scratch,
+      now,
+      budget,
+      runId: origin.runId,
+      manifestSha256: origin.manifestSha256,
+    });
+    requireFact(
+      recovered?.binding.schemaVersion === 2 &&
+        recovered.binding.sourceCommit === origin.headSha &&
+        (recovered.binding.workflowRun === undefined ||
+          recovered.binding.workflowRun === origin.workflowRun),
+      'Incident has no pinned replay with prior context',
+    );
+    const graphs = recovered.binding.graphs.filter((graph) => graph.providerId === providerId);
+    const [graph] = graphs;
+    requireFact(
+      graphs.length === 1 &&
+        graph.requests.length === 1 &&
+        graph.sourceId === route.sourceId &&
+        graph.adapterVersion === route.adapterVersion,
+      'Route does not identify the exact reported source failure',
+    );
+    const [request] = graph.requests;
+    report = recovered.report;
+    previous = recovered.previousBySource.get(`${providerId}/${graph.sourceId}`);
+    native = JSON.parse(recovered.contents.get(request.sidecar));
+    bytes = recovered.contents.get(`${captureRoot}/sha256/${request.bodySha256}`);
+  }
   const { startedAt, finishedAt, registry, results } = report.collection;
-  const graphs = binding.graphs.filter((graph) => graph.providerId === providerId);
-  const [graph] = graphs;
   const provider = results.find((row) => row.providerId === providerId);
   const definition = registry.providers.find((row) => row.id === providerId);
   const [failure] = provider?.sources ?? [];
@@ -80,14 +115,12 @@ export async function readIncidentHandoff({
   );
   const source = registry.sources.find((row) => row.id === route.sourceId);
   requireFact(
-    graphs.length === 1 &&
-      graph.requests.length === 1 &&
-      provider?.sources.length === 1 &&
+    provider?.sources.length === 1 &&
       definition?.sourceIds.length === 1 &&
       definition.sourceIds[0] === route.sourceId &&
-      graph.sourceId === route.sourceId &&
-      source?.adapterVersion === graph.adapterVersion &&
-      route.adapterVersion === graph.adapterVersion &&
+      failure.sourceId === route.sourceId &&
+      source?.adapterVersion === route.adapterVersion &&
+      failure.adapterVersion === route.adapterVersion &&
       diagnostic &&
       diagnostic.code === route.firstDiagnostic &&
       firstEvidence &&
@@ -99,20 +132,17 @@ export async function readIncidentHandoff({
     'Route does not identify the exact reported source failure',
   );
 
-  const previous = recovered.previousBySource.get(`${providerId}/${graph.sourceId}`);
   requireFact(
     previous === null ||
-      (previous?.sourceId === graph.sourceId &&
+      (previous?.sourceId === route.sourceId &&
         previous.status === 'success' &&
-        previous.adapterVersion === graph.adapterVersion &&
+        previous.adapterVersion === route.adapterVersion &&
         previous.runId !== origin.runId &&
         Date.parse(previous.finishedAt) <= Date.parse(startedAt) &&
         stableJson(previous.requestedScope) === stableJson(failure.requestedScope)),
     'Incident prior is not an earlier exact-scope accepted outcome',
   );
 
-  const [request] = graph.requests;
-  const native = JSON.parse(contents.get(request.sidecar));
   const url = URL.parse(native.finalUrl);
   const authorUrl = incidentRequestUrl(native.finalUrl);
   requireFact(
@@ -129,10 +159,9 @@ export async function readIncidentHandoff({
       ),
     'Incident response does not match the captured successful request',
   );
-  const bytes = contents.get(`${captureRoot}/sha256/${request.bodySha256}`);
   const body = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
   const input = ReplayInputSchema.parse({
-    sourceId: graph.sourceId,
+    sourceId: route.sourceId,
     runId: origin.runId,
     scope: failure.requestedScope,
     referenceTime: startedAt,
@@ -167,6 +196,7 @@ export async function readIncidentHandoff({
       expectedFailure: failure,
       coldEvidenceHash: digest(canonical({ input: manifest, expectedFailure: failure })),
       body: Buffer.from(bytes),
+      ...(corroboration && { corroboration }),
     },
   };
 }
