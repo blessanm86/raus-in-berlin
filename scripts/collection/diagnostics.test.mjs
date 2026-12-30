@@ -191,55 +191,57 @@ test('a proven parse failure routes on its first occurrence even without graph c
   assert.equal(classifyIncident(project()), 'unknown');
 });
 
-test('routing requires independent replay evidence, not parser codes, names, or repeated failures', () => {
-  const provider = (name, requests, codes = ['parse-rejected-card']) => ({
+test('December 30 response leads route by evidence, including when provider names change', () => {
+  const shared = '81af9804f2b92031137015314094e4685f50b8ed7108b513352aed42f5828282';
+  const capture = (code, captureHash) => ({ code, captureHash, httpStatus: 200 });
+  // Kesselhaus's matching capture was available only in BLE-646's native replay.
+  const providers = [
+    ['kesselhaus', 1, ['unexplained-empty'], capture('failed', shared)],
+    ['maschinenhaus', 1, ['unexplained-empty'], capture('maschinenhaus-year-navigation', shared)],
+    [
+      'so36',
+      2,
+      ['unexplained-empty'],
+      capture('so36-unsupported-multi-date-ticket', 'c'.repeat(64)),
+    ],
+    ['columbiahalle', 2, ['parse-unsupported-selected-change-notice']],
+    ['bka-theater', 1, ['unexplained-empty'], capture('bka-programme-card-layout', 'e'.repeat(64))],
+    ['unreviewed', 1, ['transport-http-403'], capture('new-adapter-layout', 'a'.repeat(64))],
+  ].map(([name, requests, codes, firstFailure]) => ({
     providerId: `provider:${name}`,
     accepted: false,
     requests,
     codes,
-    completeGraph: true,
-  });
-  const providers = [
-    provider('example', 2),
-    provider('so36', 1, ['unexplained-empty']),
-    provider('bka-theater', 2),
-    provider('calendar-a', 1),
-    provider('calendar-b', 1),
-    provider('columbiahalle', 2),
-    provider('blocked', 1, ['transport-http-403', 'parse-rejected-card']),
+    firstFailure,
+  }));
+  const expected = [
+    'hold-shared-source',
+    'hold-shared-source',
+    'request-native-evidence',
+    'request-native-evidence',
+    'investigate-isolated',
+    'access-blocked',
   ];
-  const reproduced = { reproducedDefect: true, previousGood: true };
-  const shared = { ...reproduced, retainedRequests: 1, sharedCapture: 'a'.repeat(64) };
-  const evidence = {
-    'provider:example': { ...reproduced, retainedRequests: 2 },
-    'provider:so36': { ...reproduced, retainedRequests: 1 },
-    'provider:bka-theater': { ...reproduced, retainedRequests: 1 },
-    'provider:calendar-a': shared,
-    'provider:calendar-b': shared,
-    'provider:columbiahalle': { ...reproduced, previousGood: false, retainedRequests: 2 },
-    'provider:blocked': { ...reproduced, retainedRequests: 1 },
-  };
   assert.deepEqual(
-    reportIncidentRoutes(providers, 1, evidence).map((p) => p.routeAtRun),
-    [
-      'investigate-isolated',
-      'investigate-isolated',
-      'hold-incomplete-evidence',
-      'hold-shared-source',
-      'hold-shared-source',
-      'hold-incomplete-evidence',
-      'access-blocked',
-    ],
+    reportIncidentRoutes(providers, 1).map((p) => p.routeAtRun),
+    expected,
   );
-  assert.ok(
-    reportIncidentRoutes(providers, 2, evidence).every((p) => p.routeAtRun === 'hold-rerun'),
+  assert.deepEqual(
+    reportIncidentRoutes(
+      providers.map((p, i) => ({ ...p, providerId: `provider:new-${i}` })),
+      1,
+    ).map((p) => p.routeAtRun),
+    expected,
   );
+  assert.ok(reportIncidentRoutes(providers, 2).every((p) => p.routeAtRun === 'hold-rerun'));
 });
 
-test('routing rejects unbound artifacts and spoofed reviews; repeating a read creates no work', async () => {
+test('only bound artifacts can route or supersede issue observations', async () => {
   const repo = { id: 20, full_name: 'blessanm86/raus-in-berlin' };
   const headSha = 'f'.repeat(40);
-  const run = 52699227531;
+  const run = 5100,
+    later = 5200;
+  const timestamp = (hour) => `2026-12-11T${hour}:00:00Z`;
   const meta = {
     id: run,
     run_attempt: 1,
@@ -249,6 +251,8 @@ test('routing rejects unbound artifacts and spoofed reviews; repeating a read cr
     repository: repo,
     head_repository: repo,
     conclusion: 'success',
+    run_started_at: timestamp('09'),
+    updated_at: timestamp('11'),
   };
   const artifact = {
     name: 'collection-incidents-1',
@@ -262,25 +266,53 @@ test('routing rejects unbound artifacts and spoofed reviews; repeating a read cr
       head_repository_id: 20,
     },
   };
-  const request = async (path) => {
-    if (path === `actions/runs/${meta.id}/attempts/1`) return meta;
-    assert.equal(path, `actions/runs/${meta.id}/artifacts?name=collection-incidents-1`);
-    return { total_count: 1, artifacts: [artifact] };
-  };
-  const forged = {
-    providerId: 'provider:bka-theater',
+  const p = {
+    providerId: 'provider:example',
+    venueId: 'venue:example',
     accepted: false,
-    requests: 1,
+    requests: 2,
     codes: ['parse-rejected-card'],
-    retainedRequests: 1,
-    reproducedDefect: true,
-    previousGood: true,
+  };
+  const bot = { login: 'github-actions[bot]' };
+  const runLine = (id) => `Run: https://github.com/blessanm86/raus-in-berlin/actions/runs/${id}`;
+  const issue = {
+    number: 51,
+    state: 'closed',
+    user: bot,
+    labels: [{ name: 'incident' }, { name: 'venue:example' }],
+    body: `<!-- collector-incident:provider:example -->\n${runLine(run)}\n\nCodes: \`parse-rejected-card\`.`,
+    created_at: timestamp('10'),
+  };
+  const recovery = {
+    user: bot,
+    created_at: timestamp('13'),
+    body: `<!-- collector-run:${later}:1 -->\nProvider accepted again.\n\n${runLine(later)}`,
+  };
+  let issues = [issue],
+    comments = [recovery],
+    missingOrigin = false;
+  const request = async (path) => {
+    if (path === `actions/runs/${run}/attempts/1`) return meta;
+    if (path === `actions/runs/${later}/attempts/1`)
+      return {
+        ...meta,
+        id: later,
+        run_started_at: timestamp('12'),
+        updated_at: timestamp('14'),
+      };
+    if (path === `actions/runs/${later}/artifacts?name=collection-incidents-1`)
+      return {
+        total_count: 1,
+        artifacts: [{ ...artifact, workflow_run: { ...artifact.workflow_run, id: later } }],
+      };
+    if (path.startsWith('issues?')) return issues;
+    if (/^issues\/\d+\/comments\?/.test(path)) return comments;
+    assert.equal(path, `actions/runs/${run}/artifacts?name=collection-incidents-1`);
+    return missingOrigin
+      ? { total_count: 0, artifacts: [] }
+      : { total_count: 1, artifacts: [artifact] };
   };
   const summary = (providers) => JSON.stringify({ schemaVersion: 1, providers });
-  await assert.rejects(
-    readIncidentRouting(run, 1, request, () => summary([forged])),
-    /does not match the reviewed/,
-  );
   artifact.workflow_run.id--;
   await assert.rejects(
     readIncidentRouting(run, 1, request, () => assert.fail('Unbound artifact downloaded')),
@@ -294,20 +326,44 @@ test('routing rejects unbound artifacts and spoofed reviews; repeating a read cr
   );
   meta.path = '.github/workflows/collector.yml';
   await assert.rejects(
-    readIncidentRouting(run, 1, request, () => summary([forged, forged])),
+    readIncidentRouting(run, 1, request, () => summary([p, p])),
     /duplicate provider/,
   );
 
-  // A later authentic summary may describe a new rejection, but its payload
-  // cannot promote itself into the code-reviewed Dec 30 evidence.
-  const laterRun = run + 2;
-  meta.id = artifact.workflow_run.id = laterRun;
-  const check = () => readIncidentRouting(laterRun, 1, request, () => summary([forged]));
+  let accepted = { ...p, accepted: true };
+  const check = () =>
+    readIncidentRouting(run, 1, request, (id) => summary(id === later ? [accepted] : [p]));
   const result = await check();
   assert.equal(result.mode, 'report-only');
   assert.equal(result.repairAuthorized, false);
-  assert.equal(result.routes[0].routeAtRun, 'hold-incomplete-evidence');
+  assert.equal(result.routes[0].routeAtRun, 'request-native-evidence');
+  assert.deepEqual(result.routes[0].current, {
+    issue: 51,
+    issueState: 'closed',
+    supersededByAcceptedRun: later,
+  });
   assert.deepEqual(await check(), result);
+  missingOrigin = true;
+  const unverified = await check();
+  assert.equal(unverified.routes[0].routeAtRun, 'hold-unverified-origin');
+  assert.deepEqual(unverified.routes[0].current, result.routes[0].current);
+  accepted = { ...accepted, providerId: 'provider:other' };
+  assert.equal((await check()).routes[0].current.supersededByAcceptedRun, undefined);
+  accepted = { ...p, accepted: true };
+  comments = [{ ...recovery, user: { login: 'spoof' } }];
+  assert.equal((await check()).routes[0].current.supersededByAcceptedRun, undefined);
+  comments = [recovery];
+  comments.push({
+    user: bot,
+    created_at: timestamp('15'),
+    body: `<!-- collector-run:${run}:2 -->\n${runLine(run)}\n\nCodes: \`parse-rejected-card\`.`,
+  });
+  assert.equal((await check()).routes[0].current.supersededByAcceptedRun, undefined);
+  comments = [recovery];
+  issues = [issue, { ...issue, number: 52 }];
+  assert.deepEqual((await check()).routes[0].current, { issueState: 'unverified' });
+  issues = [{ ...issue, user: { login: 'spoof' } }];
+  assert.deepEqual((await check()).routes, []);
 });
 
 test('incident brief leads with the failed source, not the provider guard or a successful source', () => {

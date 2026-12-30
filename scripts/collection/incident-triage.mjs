@@ -96,40 +96,46 @@ export function classifyIncident({ codes, identity, completeGraph }, previous) {
     : 'unknown';
 }
 
-// This is a report, not a work claim. The caller supplies reviewed replay facts
-// only after binding them to the exact Actions run and incident summary.
-export function reportIncidentRoutes(providers, attempt, evidence = {}) {
+// A capture reference is a lead, not proof the body or full graph is retained.
+// Only the authenticated incident summary supplies routing inputs.
+export function reportIncidentRoutes(providers, attempt) {
   const shared = new Map();
-  for (const { providerId, accepted } of providers) {
-    const { sharedCapture } = evidence[providerId] ?? {};
-    if (!accepted && sharedCapture) shared.set(sharedCapture, (shared.get(sharedCapture) ?? 0) + 1);
+  for (const { accepted, firstFailure } of providers) {
+    const hash = firstFailure?.captureHash;
+    if (!accepted && hash) shared.set(hash, (shared.get(hash) ?? 0) + 1);
   }
   return providers
     .filter((p) => !p.accepted)
     .map((p) => {
-      const { sharedCapture, retainedRequests, reproducedDefect, previousGood, review } =
-        evidence[p.providerId] ?? {};
-      const classification = classifyIncident(p);
+      const { captureHash, httpStatus, code } = p.firstFailure ?? {};
+      const classification = classifyIncident({
+        ...p,
+        codes: code ? [...p.codes, code] : p.codes,
+      });
+      // Installed adapters can emit a source-specific layout code before the
+      // provider guard. Treat it only as a lead with a successful capture.
+      const layoutLead = classification === 'parser-or-layout' || code?.endsWith('-layout');
       const route =
         attempt !== 1
           ? 'hold-rerun'
-          : (directClass(p.codes) ??
-            (shared.get(sharedCapture) > 1
+          : !['unknown', 'parser-or-layout'].includes(classification)
+            ? classification
+            : shared.get(captureHash) > 1
               ? 'hold-shared-source'
-              : p.requests > 0 &&
-                  p.requests === retainedRequests &&
-                  reproducedDefect === true &&
-                  previousGood === true
+              : layoutLead &&
+                  p.requests === 1 &&
+                  captureHash &&
+                  httpStatus >= 200 &&
+                  httpStatus < 300
                 ? 'investigate-isolated'
-                : 'hold-incomplete-evidence'));
+                : 'request-native-evidence';
       return {
         providerId: p.providerId,
         classification,
         routeAtRun: route,
         requests: p.requests,
-        ...(retainedRequests !== undefined ? { retainedRequests } : {}),
-        ...(sharedCapture ? { sharedCapture } : {}),
-        ...(review ? { review } : {}),
+        ...(code ? { firstDiagnostic: code } : {}),
+        ...(captureHash ? { captureReference: captureHash } : {}),
       };
     });
 }
