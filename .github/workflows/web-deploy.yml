@@ -208,6 +208,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    outputs:
+      publication-fingerprint: ${{ steps.snapshot.outputs.publication-fingerprint }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -229,6 +231,7 @@ jobs:
           path: /ci/storage
           required: R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_BUCKET
       - name: Fetch and validate the current production R2 snapshot
+        id: snapshot
         env:
           PRIVATE_STORAGE_BACKEND: r2
           PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
@@ -333,6 +336,8 @@ jobs:
           pnpm --filter @raus-in-berlin/event-collector exec vitest run --config ../../vitest.config.mts --exclude tests/evalite-compatibility.test.ts
       - name: Validate publication safeguards and lane selection
         run: node --test scripts/checkpoints/object-migration.test.mjs scripts/checkpoints/failed-replay.test.mjs scripts/collection/retention-state.test.mjs scripts/collection/object-paths.test.mjs scripts/collection/transfer-receipt.test.mjs scripts/collection/publication.test.mjs scripts/collection/snapshot-publication.test.mjs scripts/collection/weekly-status.test.mjs scripts/collection/diagnostics.test.mjs scripts/collection/incidents.test.mjs scripts/collection/recollect.test.mjs scripts/collection/identity-review.test.mjs scripts/collection/source-run.test.mjs scripts/checkpoints/registry-migration-v2.test.mjs scripts/ci/select-lanes.test.mjs
+      - name: Verify unattended recovery reporting
+        run: node --test scripts/collection/recovery-report.test.mjs
 
   # Reported on every PR and main push, but never a deploy prerequisite.
   tooling:
@@ -397,7 +402,7 @@ jobs:
 
   public-release:
     name: Production public release
-    needs: [changes, deploy]
+    needs: [changes, release, deploy]
     if: >-
       !cancelled() && github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
@@ -424,7 +429,18 @@ jobs:
         env:
           UPLOAD_OUTCOME: ${{ needs.deploy.outputs.upload-outcome }}
           HOMEPAGE_CHECKSUM: ${{ needs.deploy.outputs.homepage-checksum }}
+          PUBLICATION_FINGERPRINT: ${{ needs.release.outputs.publication-fingerprint }}
+          PUBLIC_RELEASE_RECEIPT: ${{ runner.temp }}/public-release/summary.json
         run: node scripts/ci/public-release.mjs
+      - name: Keep the public snapshot observation
+        if: github.run_attempt == '1' && needs.deploy.outputs.upload-outcome == 'success'
+        continue-on-error: true # Reporting never changes the release verdict.
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: live-programme-1
+          path: ${{ runner.temp }}/public-release/summary.json
+          retention-days: 21
+          if-no-files-found: ignore
 
   deploy:
     name: Vercel deployment

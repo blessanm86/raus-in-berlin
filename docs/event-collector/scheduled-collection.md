@@ -179,9 +179,11 @@ activated by BLE-368.
 ## Scheduled incident queue (BLE-327)
 
 On scheduled `main` runs, the collector records explicit provider outcomes after
-checkpointing. The seven-day `collection-incidents-<attempt>` artifact contains
+checkpointing. The 21-day `collection-incidents-<attempt>` artifact contains
 only sanitized provider outcomes: IDs, acceptance, reason codes, observation and
 request counts, adapter identity, graph proof flag and optional opaque hashes.
+The first attempt can also record collection scope and an opaque publication
+fingerprint for the [14-day recovery report](investigation-repair.md#read-the-unattended-recovery-report).
 It contains no publication summary, private failure dossier, raw request path or trace link.
 
 The final job uses only the workflow token with `issues: write`. It opens one

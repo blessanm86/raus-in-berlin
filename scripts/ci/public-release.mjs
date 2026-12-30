@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { selectLanes } from './select-lanes.mjs';
@@ -294,6 +294,8 @@ if (directlyInvoked && process.argv[2] === '--export-publication-gauge') {
     UPLOAD_OUTCOME,
     RELEASE_SHA,
     HOMEPAGE_CHECKSUM,
+    PUBLICATION_FINGERPRINT,
+    PUBLIC_RELEASE_RECEIPT,
     GITHUB_STEP_SUMMARY,
     GITHUB_OUTPUT,
     WATCH_BASE_SHA,
@@ -316,12 +318,27 @@ if (directlyInvoked && process.argv[2] === '--export-publication-gauge') {
     appendFileSync(GITHUB_STEP_SUMMARY, `## ${heading}\n\n${message}\n\n`);
   }
   if (uploaded) {
-    if (live === 'exact')
+    if (live === 'exact') {
       report(
         'UPLOADED, LIVE',
         `Public release ${observedSha}; homepage SHA-256 matches the uploaded artifact: ${HOMEPAGE_CHECKSUM}.`,
       );
-    else if (live === 'newer')
+      if (PUBLIC_RELEASE_RECEIPT && /^[a-f0-9]{64}$/.test(PUBLICATION_FINGERPRINT ?? '')) {
+        try {
+          mkdirSync(dirname(PUBLIC_RELEASE_RECEIPT), { recursive: true });
+          writeFileSync(
+            PUBLIC_RELEASE_RECEIPT,
+            JSON.stringify({
+              schemaVersion: 1,
+              publicationFingerprint: PUBLICATION_FINGERPRINT,
+            }),
+            { flag: 'wx' },
+          );
+        } catch {
+          console.warn('public-release-receipt-unavailable');
+        }
+      }
+    } else if (live === 'newer')
       report(
         'UPLOADED, NOT LIVE',
         `Upload ${RELEASE_SHA} is not public; strictly newer trusted main release ${observedSha} is live.`,

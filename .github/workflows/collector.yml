@@ -5,6 +5,7 @@ run-name: >-
       (inputs.mode == 'collect-and-publish' && inputs.venue == '' && !inputs.defer_publication &&
         inputs.transient_retry_for == '' && inputs.baseline_fingerprint == '' && inputs.baseline_note == '' &&
         (inputs.vercel_weekly && 'Weekly collection (Vercel)' || 'Full collection (manual)')) ||
+      (inputs.mode != 'collect-and-publish' && 'Collector state operation') ||
       'Other collector operation' }}
 
 on:
@@ -242,6 +243,26 @@ jobs:
         env:
           PRIVATE_STORAGE_R2: ${{ steps.storage.outputs.values }}
         run: node scripts/checkpoints/workflow-receipts.mjs collection
+      - name: Bind recovery scope and staged publication to the incident summary
+        if: steps.collect.outcome == 'success' && github.run_attempt == '1' && (inputs.mode || 'collect-and-publish') == 'collect-and-publish'
+        continue-on-error: true # Preserve the original summary if reporting fails.
+        env:
+          SCOPE: ${{ inputs.transient_retry_for && 'network-retry' || inputs.venue && 'scoped' || needs.weekly-trigger.outputs.proceed == 'true' && 'weekly' || 'full' }}
+          PUBLISHED: ${{ steps.collect.outputs.publish }}
+        run: |
+          summary="$RUNNER_TEMP/collection-incidents/summary.json"
+          [[ -f "$summary" ]] || exit 0
+          fingerprint=''
+          if [[ "$PUBLISHED" == true ]]; then
+            key=$(jq -er --arg sha "$GITHUB_SHA" \
+              'select(.status == "candidate" and .mode == "collect-and-publish" and .sourceCommit == $sha) | .publicationKey | select(test("^[a-f0-9]{64}$"))' \
+              "$RUNNER_TEMP/publication/summary.json")
+            fingerprint=$(printf '%s' "$key" | sha256sum | cut -d' ' -f1)
+          fi
+          jq --arg scope "$SCOPE" --arg fingerprint "$fingerprint" \
+            '. + {scope: $scope} + (if $fingerprint == "" then {} else {publicationFingerprint: $fingerprint} end)' \
+            "$summary" > "$summary.next"
+          mv -- "$summary.next" "$summary"
       - name: Transfer sanitized incident summary
         id: incident-summary
         if: always() && !cancelled() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'collect-and-publish'))
@@ -249,7 +270,7 @@ jobs:
         with:
           name: collection-incidents-${{ github.run_attempt }}
           path: ${{ runner.temp }}/collection-incidents/summary.json
-          retention-days: 7
+          retention-days: 21
           if-no-files-found: ignore
 
   rollback-blob:
