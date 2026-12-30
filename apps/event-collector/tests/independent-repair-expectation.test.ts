@@ -190,20 +190,26 @@ it.skipIf(
       cost: 0.05,
     });
     const journal = fakeRepairJournal(undefined, liveGeneratedRepairJournalKey);
-    const controls = fixture
-      .filter((r) => r.id !== 'held-out')
-      .map((r) => ({
-        ...r,
-        split:
-          r.id === 'no-event-link'
-            ? 'held-out'
-            : r.id === 'contradictory-card-month'
-              ? 'changed-layout'
-              : r.id,
-        productionGroup: ['no-event-link', 'previous-good'].includes(r.id)
+    // This loss-of-month rehearsal keeps its reviewed controls when a later
+    // successor adds independent cases to the installed fixture.
+    const splits = {
+      training: 'training',
+      'changed-layout': 'changed-layout',
+      'previous-good': 'previous-good',
+      'no-event-link': 'held-out',
+      'contradictory-card-month': 'changed-layout',
+    } as const;
+    const controls = Object.entries(splits).map(([id, split]) => {
+      const row = fixture.find((r) => r.id === id);
+      if (!row) throw Error(`Missing historical repair control: ${id}`);
+      return {
+        ...row,
+        split,
+        productionGroup: ['no-event-link', 'previous-good'].includes(id)
           ? 'previous-good-family'
           : 'december',
-      }));
+      };
+    });
     const run = (html: string) => {
       let open = true;
       return repairIncident({

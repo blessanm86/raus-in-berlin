@@ -47,7 +47,7 @@ it.skipIf(
       );
       const { bundle, registry } = await entry!.load();
       const bundleHash = await store.save(VenueBundleResponseSchema, bundle);
-      const rows = z
+      const publicRows = z
         .array(
           z.object({ id: z.string(), input: ReplayInputSchema, expected: SourceOutcomeSchema }),
         )
@@ -69,6 +69,10 @@ it.skipIf(
         'no-event-link': 'held-out',
         'contradictory-card-month': 'changed-layout',
       } as const;
+      // The active installed replay covers additions to the public fixture. This
+      // historical v11 repair compares the six cases reviewed for that repair.
+      const rows = publicRows.filter(({ id }) => Object.hasOwn(splits, id));
+      expect(rows.map(({ id }) => id).sort()).toEqual(Object.keys(splits).sort());
       const incident = rows.find(({ id }) => id === 'held-out')!;
       const contradictory = rows.find(({ id }) => id === 'contradictory-card-month')!;
       const [page] = incident.input.responses;
