@@ -1,0 +1,142 @@
+import assert from 'node:assert/strict';
+import { SourceOutcomeSchema } from '@raus-in-berlin/events';
+import { canonical, digest, type MaintenanceStore } from '../dist/maintenance/candidates.js';
+import {
+  ReplayGraphManifestSchema,
+  ReplayInputSchema,
+  VenueBundleResponseSchema,
+  VenueReplaySuiteSchema,
+  type VenueBundle,
+} from '../dist/maintenance/venue-contract.js';
+import {
+  freezeVenueReplaySuite,
+  replayVenueBundle,
+  VenueReplayReportSchema,
+} from '../dist/maintenance/venue-replay.js';
+import {
+  createGeneratedAdapter,
+  generatedVenueRegistry,
+} from '../dist/maintenance/venue-runtime.js';
+import { replayCases, ReplayOutcomeMismatch } from './venue-acceptance.ts';
+
+/** The host supplies the frozen suite bound to the trusted installed bundle and an independent
+ * failed outcome for its incident. Only candidateParser comes from the author. */
+export async function verifyVenueRepair(
+  store: MaintenanceStore,
+  {
+    suiteHash,
+    incidentId,
+    expectedFailure,
+    candidateParser,
+    compilerDirectory,
+  }: {
+    suiteHash: string;
+    incidentId: string;
+    expectedFailure: unknown;
+    candidateParser: string;
+    compilerDirectory: string;
+  },
+) {
+  const suite = await store.load(suiteHash, VenueReplaySuiteSchema);
+  assert.equal(
+    await freezeVenueReplaySuite(store, suite),
+    suiteHash,
+    'Suite reconstruction mismatch',
+  );
+  const baseline = await store.load(suite.bundleHash, VenueBundleResponseSchema);
+  assert.equal(baseline.registry.sources.length, 1, 'Installed replay requires one source');
+  const installed = (bundle: VenueBundle) => ({
+    adapter: createGeneratedAdapter(bundle),
+    registry: generatedVenueRegistry(bundle),
+  });
+  const installedBaseline = installed(baseline);
+  const incident = suite.cases.find(({ id }) => id === incidentId);
+  assert(
+    incident?.split === 'training' &&
+      incident.expectation.value.source.status === 'success' &&
+      incident.expectation.value.source.observations.length > 0,
+    'The author-visible incident must be training with independently expected recovered facts',
+  );
+  const failure = SourceOutcomeSchema.parse(expectedFailure);
+  assert.equal(
+    failure.adapterVersion,
+    installedBaseline.registry.sources[0]!.adapterVersion,
+    'Expected baseline failure must match the effective installed adapter version',
+  );
+  const diagnostic = failure.diagnostics[0];
+  const loadInput = async (inputHash: string) => {
+    const raw: unknown = JSON.parse((await store.blob(inputHash)).toString());
+    const manifest = ReplayGraphManifestSchema.safeParse(raw);
+    if (!manifest.success) return ReplayInputSchema.parse(raw);
+    const { responses, ...context } = manifest.data;
+    return ReplayInputSchema.parse({
+      ...context,
+      responses: await Promise.all(
+        responses.map(async (r) => ({ ...r, body: (await store.blob(r.captureHash)).toString() })),
+      ),
+    });
+  };
+  const input = await loadInput(incident.inputHash);
+  assert(
+    failure.status !== 'success' &&
+      failure.sourceId === input.sourceId &&
+      failure.runId === input.runId &&
+      canonical(failure.requestedScope) === canonical(input.scope) &&
+      input.responses.every(({ status }) => status === 200) &&
+      diagnostic &&
+      diagnostic.evidence.some((e) =>
+        input.responses.some((r) => r.captureHash === e.captureHash && r.url === e.url),
+      ),
+    'Expected baseline failure must identify its first diagnostic on the frozen successful responses',
+  );
+  try {
+    await replayCases(installedBaseline, [{ id: incident.id, input, expected: failure }]);
+  } catch (error) {
+    throw Error(
+      error instanceof ReplayOutcomeMismatch
+        ? 'Baseline did not reproduce the expected failure'
+        : 'Baseline replay could not run against the frozen graph',
+      { cause: error },
+    );
+  }
+
+  const candidate = VenueBundleResponseSchema.parse({
+    ...baseline,
+    parser: { ...baseline.parser, code: candidateParser },
+  });
+  const candidateBundleHash = await store.save(VenueBundleResponseSchema, candidate);
+  const candidateSuiteHash = await freezeVenueReplaySuite(store, {
+    ...suite,
+    bundleHash: candidateBundleHash,
+  });
+  const replayHash = await replayVenueBundle(store, {
+    bundleHash: candidateBundleHash,
+    suiteHash: candidateSuiteHash,
+    compilerDirectory,
+    hosted: true,
+  });
+  const report = await store.load(replayHash, VenueReplayReportSchema);
+  if (report.outcome !== 'passed') {
+    const failed = report.results.filter(({ passed }) => !passed);
+    throw Error(
+      `Candidate graph replay ${report.outcome}: ${failed.map(({ id }) => id).join(', ') || 'isolation or compilation did not pass'} (report ${replayHash})`,
+      { cause: { replayHash, outcome: report.outcome, failed } },
+    );
+  }
+  const adapter = installed(candidate);
+  for (const row of suite.cases)
+    await replayCases(adapter, [
+      { id: row.id, input: await loadInput(row.inputHash), expected: row.expectation.value.source },
+    ]);
+
+  return {
+    baselineBundleHash: suite.bundleHash,
+    suiteHash,
+    incidentId,
+    baselineDiagnostic: diagnostic.code,
+    expectedFailureHash: digest(canonical(failure)),
+    candidateBundleHash,
+    replayHash,
+    installedCases: suite.cases.length,
+  };
+}

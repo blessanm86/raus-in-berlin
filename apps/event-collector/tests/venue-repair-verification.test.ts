@@ -1,0 +1,203 @@
+import { spawnSync } from 'node:child_process';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { SourceOutcomeSchema } from '@raus-in-berlin/events';
+import { expect, it } from 'vitest';
+import { z } from 'zod';
+import { verifyVenueRepair } from '../acceptance/venue-repair-verification.js';
+import { generatedProviders } from '../dist/generated-venues/index.js';
+import { canonical, createMaintenanceStore } from '../dist/maintenance/candidates.js';
+import { HOSTED_LEGACY_REPLAY_IMAGE } from '../dist/maintenance/isolation.js';
+import {
+  ReplayInputSchema,
+  VenueBundleResponseSchema,
+} from '../dist/maintenance/venue-contract.js';
+import {
+  freezeVenueReplaySuite,
+  VenueReplayReportSchema,
+} from '../dist/maintenance/venue-replay.js';
+
+// The graph compiler image is only pre-pulled for generated qualification, not ordinary CI.
+it.skipIf(
+  spawnSync(
+    '/usr/bin/docker',
+    ['--host', 'unix:///var/run/docker.sock', 'image', 'inspect', HOSTED_LEGACY_REPLAY_IMAGE],
+    { stdio: 'ignore', timeout: 5000 },
+  ).status !== 0,
+)(
+  'reproduces the frozen quarantine, verifies the blind repair, and refuses false repairs',
+  async () => {
+    const root = await mkdtemp(join(tmpdir(), 'ble-656-'));
+    try {
+      const store = createMaintenanceStore(join(root, '.local/event-collector/maintenance/repair'));
+      const entry = generatedProviders.find(
+        ({ version }) => version === 'bka-theater-programme-v11',
+      );
+      const { bundle, registry } = await entry!.load();
+      const bundleHash = await store.save(VenueBundleResponseSchema, bundle);
+      const rows = z
+        .array(
+          z.object({ id: z.string(), input: ReplayInputSchema, expected: SourceOutcomeSchema }),
+        )
+        .parse(
+          JSON.parse(
+            await readFile(
+              new URL('./fixtures/bka-theater/programme-v1-replay.json', import.meta.url),
+              'utf8',
+            ),
+          ),
+        );
+      // The author saw only the case called held-out in the original suite. The no-link
+      // input has distinct source bytes and, along with the layout controls, stayed unseen.
+      const splits = {
+        training: 'training',
+        'held-out': 'training',
+        'changed-layout': 'changed-layout',
+        'previous-good': 'previous-good',
+        'no-event-link': 'held-out',
+        'contradictory-card-month': 'changed-layout',
+      } as const;
+      const incident = rows.find(({ id }) => id === 'held-out')!;
+      const contradictory = rows.find(({ id }) => id === 'contradictory-card-month')!;
+      const [page] = incident.input.responses;
+      // Both fixtures establish the same failure at the first card check in the same
+      // request, clock and scope. Bind that independently reviewed outcome to the incident bytes.
+      const expectedFailure = SourceOutcomeSchema.parse({
+        ...JSON.parse(
+          canonical(contradictory.expected).replaceAll(
+            contradictory.input.responses[0]!.captureHash,
+            page!.captureHash,
+          ),
+        ),
+        adapterVersion: registry.sources[0]!.adapterVersion,
+      });
+      const cases = await Promise.all(
+        rows.map(async ({ id, input, expected }) => {
+          const response = input.responses[0]!;
+          const { body, ...metadata } = response;
+          let frozen: unknown = input;
+          if (id === incident.id) {
+            expect(await store.put(body)).toBe(metadata.captureHash);
+            frozen = { ...input, responses: [metadata] };
+          }
+          return {
+            id,
+            split: splits[id as keyof typeof splits],
+            productionGroup:
+              id === 'no-event-link' || id === 'previous-good'
+                ? 'previous-good-family'
+                : 'december',
+            inputHash: await store.put(canonical(frozen)),
+            expectation: {
+              kind: 'value',
+              value: {
+                source: { ...expected, adapterVersion: bundle.registry.sources[0]!.adapterVersion },
+                requests: [
+                  { url: response.url, kind: 'page', representation: 'html', reason: null },
+                ],
+              },
+            },
+          };
+        }),
+      );
+      const suite = { schemaVersion: 1, kind: 'venue-graph-suite', bundleHash, cases };
+      const suiteHash = await freezeVenueReplaySuite(store, suite);
+      const context = {
+        suiteHash,
+        incidentId: incident.id,
+        expectedFailure,
+        compilerDirectory: join(
+          dirname(
+            createRequire(import.meta.resolve('typescript/package.json')).resolve(
+              '@typescript/typescript-linux-x64/package.json',
+            ),
+          ),
+          'lib',
+        ),
+      };
+      const baseline = bundle.parser.code;
+      const guard = "attr(card, 'data-month') !== month || ";
+      expect(baseline.split(guard)).toHaveLength(2);
+      const candidateParser = baseline.replace(
+        guard,
+        "(attr(card, 'data-month') ?? month) !== month || ",
+      );
+
+      await expect(
+        verifyVenueRepair(store, {
+          ...context,
+          candidateParser,
+          expectedFailure: {
+            ...expectedFailure,
+            adapterVersion: bundle.registry.sources[0]!.adapterVersion,
+          },
+        }),
+      ).rejects.toThrow(
+        'Expected baseline failure must match the effective installed adapter version',
+      );
+
+      const proof = await verifyVenueRepair(store, { ...context, candidateParser });
+      expect(proof).toMatchObject({
+        suiteHash,
+        baselineBundleHash: bundleHash,
+        baselineDiagnostic: 'bka-programme-card-layout',
+        installedCases: 6,
+      });
+      const report = await store.load(proof.replayHash, VenueReplayReportSchema);
+      expect(report.outcome).toBe('passed');
+      expect(report.results.map(({ id }) => id)).toEqual(rows.map(({ id }) => id));
+
+      for (const [code, rejectedCase] of [
+        [baseline.replace(guard, ''), 'contradictory-card-month'],
+        [baseline, incident.id],
+      ] as const) {
+        // The parser really ran. A compile failure, missing frozen response, or lost
+        // container must not stand in for a wrong result on the predicted case.
+        await expect(
+          verifyVenueRepair(store, { ...context, candidateParser: code }),
+        ).rejects.toMatchObject({
+          cause: {
+            outcome: 'rejected',
+            failed: [
+              {
+                id: rejectedCase,
+                status: 'accepted',
+                actualHash: expect.stringMatching(/^[a-f0-9]{64}$/),
+              },
+            ],
+          },
+        });
+      }
+
+      const wrongFailure = structuredClone(expectedFailure);
+      wrongFailure.diagnostics[0]!.code = 'different-layout-failure';
+      await expect(
+        verifyVenueRepair(store, { ...context, candidateParser, expectedFailure: wrongFailure }),
+      ).rejects.toThrow('Baseline did not reproduce the expected failure');
+      const badGraph = structuredClone(incident.input);
+      badGraph.responses[0]!.representation = 'json';
+      const inputHash = await store.put(canonical(badGraph));
+      const badSuiteHash = await freezeVenueReplaySuite(store, {
+        ...suite,
+        cases: cases.map((row) => (row.id === incident.id ? { ...row, inputHash } : row)),
+      });
+      await expect(
+        verifyVenueRepair(store, { ...context, candidateParser, suiteHash: badSuiteHash }),
+      ).rejects.toThrow('Baseline replay could not run against the frozen graph');
+      await expect(
+        verifyVenueRepair(store, {
+          ...context,
+          candidateParser,
+          compilerDirectory: join(root, 'missing-compiler'),
+        }),
+      ).rejects.toThrow(
+        /^Candidate graph replay unavailable: isolation or compilation did not pass/,
+      );
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  },
+  180_000,
+);
