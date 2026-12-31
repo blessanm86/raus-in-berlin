@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
+import { readPublicRelease } from './public-homepage.mjs';
 import {
   assessPublishedData,
   assessRelease,
@@ -13,7 +14,6 @@ import {
   mainReleaseHistory,
   productionWatchEvidence,
   publicationTimestamp,
-  readPublicRelease,
 } from './public-release.mjs';
 
 const [newest, target, firstOutstanding, older, outsideMain] = ['a', 'b', 'c', 'd', 'e'].map((x) =>
