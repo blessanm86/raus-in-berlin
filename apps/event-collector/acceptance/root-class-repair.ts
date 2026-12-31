@@ -8,7 +8,7 @@ import {
 import { DomHandler, DomUtils, Parser } from 'htmlparser2';
 import { z } from 'zod';
 import * as slaughterhouse from '../dist/generated-venues/slaughterhouse/slaughterhouse-programme-v13/adapter.js';
-import * as zosch from '../dist/generated-venues/zosch/zosch-programme-v11/adapter.js';
+import * as zosch from '../dist/generated-venues/zosch/zosch-programme-v12/adapter.js';
 import { ReplayInputSchema } from '../dist/maintenance/venue-contract.js';
 import { canonical, digest } from '../dist/maintenance/venue-data.js';
 import { type RedundantAttributeRecipe } from './independent-repair-expectation.ts';
@@ -97,6 +97,7 @@ function rootClassRepair(config: {
   root: Root;
   failure: string;
   continuation: string;
+  pauseCaseId?: string;
   pageLocator: string;
   nativeLocator: RegExp;
   synthetic: {
@@ -175,7 +176,6 @@ function rootClassRepair(config: {
   const adapterVersion = installed.bundle.registry.sources[0]!.adapterVersion;
   const successId = 'synthetic-root-class-rename';
   const failureId = 'synthetic-root-class-continuation';
-  const scope = { kind: 'date-bounded' as const, from: synthetic.date, to: synthetic.date };
   const sample = seed.expected.observations.find(
     (o) => o.identity.nativePerformanceId === synthetic.sampleId,
   )!;
@@ -195,7 +195,16 @@ function rootClassRepair(config: {
     },
   };
 
-  function control(id: string, body: string, expected: Case['expected']): Case {
+  function control(
+    id: string,
+    body: string,
+    expected: Case['expected'],
+    scope: Case['input']['scope'] = {
+      kind: 'date-bounded',
+      from: synthetic.date,
+      to: synthetic.date,
+    },
+  ): Case {
     const runId = `run:${slug}-${id}`;
     const referenceTime = '2027-02-01T09:00:00.000Z';
     const captureHash = digest(body);
@@ -255,6 +264,20 @@ function rootClassRepair(config: {
     failureSeed.expected,
   );
   const additions = [success, adverse];
+  if (config.pauseCaseId) {
+    const pause = publicCases.find(({ id }) => id === config.pauseCaseId);
+    assert(pause?.expected.status === 'partial', 'Missing reviewed partial pause case');
+    const { body } = pause.input.responses[0]!;
+    const { at, token } = rootToken(body, root, false);
+    additions.push(
+      control(
+        'synthetic-root-class-pause',
+        body.slice(0, at) + `${token}-v2` + body.slice(at + token.length),
+        pause.expected,
+        pause.input.scope,
+      ),
+    );
+  }
   // Slice to the reviewed prefix so a successor that adds public cases cannot
   // make imports of other plans depend on the successor's fixture bytes.
   const bytes = Buffer.from(JSON.stringify([...publicCases, ...additions], null, 2) + '\n');
@@ -282,14 +305,15 @@ function rootClassRepair(config: {
 export const rootClassRepairs = [
   rootClassRepair({
     installed: zosch,
-    bundleHash: 'ba433f8dfa13ca556ff159112b9b251e18fd0a0ef15426f0127297b9e89da8c8',
-    predecessorPromotionHash: '785fc9b702f1a4705e021e353c33256f47d5484bf93dfa1a815218bd02593390',
-    version: 'zosch-programme-v12',
-    fixtureCount: 6,
-    fixtureHash: 'd2a972c6e0e5de4e9876d81ce999d58e6bf1c966f6816daf33035f5ab3907e67',
+    bundleHash: 'b4a32465b84e7abdad38ad9faa69f07de5182144bf42d88586b5f101632da2aa',
+    predecessorPromotionHash: 'ba220ab0e5f2c24ac700908215050e594cc3f363ca14e570651e28ecd2e47044',
+    version: 'zosch-programme-v13',
+    fixtureCount: 10,
+    fixtureHash: '4ca620e02a512e95608b42dc88c0737c5bb90e80f7a9681b30e15f68648a0e83',
     root: { tag: 'div', id: 'eventAccordion', token: 'eventContainer' },
     failure: 'zosch-programme-missing',
     continuation: 'zosch-programme-continuation',
+    pauseCaseId: 'pause-only',
     pageLocator: '#eventAccordion',
     nativeLocator: /^#(e\d{8})$/,
     synthetic: {

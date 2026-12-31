@@ -62,6 +62,17 @@ it.each([
     expect(staged.slice(0, -changes.length)).toEqual(
       known.slice(0, staged.length - changes.length),
     );
+    const pause = changes.find(({ id }) => id === 'synthetic-root-class-pause');
+    if (slug === 'zosch') {
+      expect(staged.length - changes.length).toBe(10);
+      expect(pause?.expected).toMatchObject({
+        status: 'partial',
+        observations: [],
+        diagnostics: expect.arrayContaining([
+          expect.objectContaining({ code: 'zosch-programme-pause-unproven' }),
+        ]),
+      });
+    }
     expect(staged.slice(-changes.length)).toMatchObject(
       changes.map(({ id, input, expected }) => ({ id, input, expected })),
     );
@@ -229,11 +240,24 @@ it.each([
     // must fail the adverse control even though the new root token is recognized.
     const code = bundle.parser.code.replace(
       `cls(node, '${token}')`,
-      `(() => { const classes = (attr(node, 'class') ?? '').split(/\\s+/).filter((c) => c === '${token}' || c.startsWith('${token}-v')); return classes.length === 1 && (classes[0] === '${token}' || /^${token}-v[1-9][0-9]{0,3}$/.test(classes[0])); })()`,
+      `(() => { const classes = (attr(node, 'class') ?? '').split(/[\\t\\n\\f\\r ]+/).filter((c) => c === '${token}' || c.startsWith('${token}-v')); const [root = ''] = classes; return classes.length === 1 && (root === '${token}' || /^${token}-v[1-9][0-9]{0,3}$/.test(root)); })()`,
     );
     expect(code).not.toBe(bundle.parser.code);
     const successor = (parser: string) => {
-      const candidate = { ...bundle, version, parser: { ...bundle.parser, code: parser } };
+      const { registryVersion: _engineOnly, ...base } = bundle;
+      const candidate = {
+        ...base,
+        version,
+        parser: { ...base.parser, code: parser },
+        registry: {
+          ...base.registry,
+          providers: base.registry.providers.map((p) => ({
+            ...p,
+            coverageContractVersion: version,
+          })),
+          sources: base.registry.sources.map((s) => ({ ...s, adapterVersion: version })),
+        },
+      };
       return {
         adapter: createGeneratedAdapter(candidate),
         registry: generatedVenueRegistry(candidate),
@@ -253,6 +277,13 @@ it.each([
     await expect(replayCases(successor(weak), [replayControl(changes[1]!)])).rejects.toBeInstanceOf(
       ReplayOutcomeMismatch,
     );
+    if (pause) {
+      const noPauseGuard = code.replace("title === 'Programm pausiert' && !anchor", 'false');
+      expect(noPauseGuard).not.toBe(code);
+      await expect(
+        replayCases(successor(noPauseGuard), [replayControl(pause)]),
+      ).rejects.toBeInstanceOf(ReplayOutcomeMismatch);
+    }
   },
   120_000,
 );
