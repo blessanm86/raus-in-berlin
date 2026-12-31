@@ -418,6 +418,7 @@ jobs:
           ref: refs/heads/main
           fetch-depth: 0
           sparse-checkout: |
+            /scripts/ci/public-homepage.mjs
             /scripts/ci/public-release.mjs
             /scripts/ci/select-lanes.mjs
           sparse-checkout-cone-mode: false

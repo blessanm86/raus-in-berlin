@@ -115,25 +115,42 @@ test('push selection uses the whole pushed range, and a force push cannot look d
   };
   // Git is real. No Nx graph is needed to verify path ownership and ancestry.
   write('bin/pnpm', '#!/bin/sh\necho "[]"\n', 0o755);
-  const select = (base, head) =>
-    lanes(
-      JSON.parse(
-        execFileSync(
-          process.execPath,
-          [fileURLToPath(new URL('./select-lanes.mjs', import.meta.url))],
-          {
-            cwd,
-            env: {
-              PATH: `${join(cwd, 'bin')}:${process.env.PATH}`,
-              EVENT_NAME: 'push',
-              ...(base === undefined ? {} : { BASE_SHA: base }),
-              HEAD_SHA: head,
-            },
-            encoding: 'utf8',
+  write(
+    'public-homepage.mjs',
+    `const live = process.env.TEST_LIVE_SHA;
+     globalThis.fetch = async (url) => {
+       if (url !== 'https://rausinberlin.de/') throw new Error('Unexpected request');
+       const html = '<!doctype html><html><head><meta charset="utf-8">' +
+         '<meta name="release-sha" content="' + live + '"></head><body></body></html>';
+       return new Response(live ? html : '', {
+         status: live ? 200 : 503, headers: { 'content-type': 'text/html' },
+       });
+     };`,
+  );
+  const decide = (base, head, live) =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        [
+          '--import',
+          join(cwd, 'public-homepage.mjs'),
+          fileURLToPath(new URL('./select-lanes.mjs', import.meta.url)),
+        ],
+        {
+          cwd,
+          env: {
+            PATH: `${join(cwd, 'bin')}:${process.env.PATH}`,
+            EVENT_NAME: 'push',
+            GITHUB_REF: 'refs/heads/main',
+            TEST_LIVE_SHA: live ?? '',
+            ...(base === undefined ? {} : { BASE_SHA: base }),
+            HEAD_SHA: head,
           },
-        ),
+          encoding: 'utf8',
+        },
       ),
     );
+  const select = (base, head) => lanes(decide(base, head));
   const docs = commit('docs/ci/timing.md');
   const web = commit('apps/web/src/example.ts');
   const collector = commit('apps/event-collector/src/example.ts');
@@ -143,6 +160,21 @@ test('push selection uses the whole pushed range, and a force push cannot look d
   assert.deepEqual(select(root, web), ['browser'], 'web plus earlier docs');
   assert.deepEqual(select(web, collector), ['node', 'tooling'], 'collector only');
   assert.deepEqual(select(collector, workflow), ['browser', 'node', 'tooling'], 'workflow');
+  assert.equal(decide(docs, web, docs).release, true, 'web change selects a release');
+  const carried = decide(web, collector, docs);
+  assert.equal(carried.release, true, 'next collector push carries the superseded web release');
+  assert.deepEqual(lanes(carried), ['browser', 'node', 'tooling'], 'validate the current tree');
+  assert.equal(decide(web, collector, web).release, false, 'already-live web change');
+  assert.equal(decide(web, collector).release, false, 'public release unavailable');
+  assert.equal(decide(web, collector, workflow).release, false, 'public release is ahead');
+  git('checkout', '-q', '--detach', collector);
+  const laterCollector = commit('apps/event-collector/src/next.ts');
+  assert.equal(
+    decide(collector, laterCollector, docs).release,
+    true,
+    'carry survives later pushes',
+  );
+  assert.equal(decide(collector, laterCollector, web).release, false, 'only collector changes lag');
   assert.deepEqual(select('0'.repeat(40), docs), ['browser', 'node', 'tooling'], 'zero before');
   assert.deepEqual(select(undefined, docs), ['browser', 'node', 'tooling'], 'missing before');
   git('checkout', '-q', '--detach', root);

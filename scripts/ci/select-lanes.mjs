@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { appendFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { readPublicRelease } from './public-homepage.mjs';
 
 export const LANES = ['browser', 'node', 'tooling'];
 const all = (reason) => ({ browser: true, node: true, tooling: true, reasons: [reason] });
@@ -215,6 +216,32 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } else decision = selectLanes({ event });
   } catch (error) {
     decision = all(`selector failed (${error.message.split('\n')[0]}); running every lane`);
+  }
+  if (event === 'push' && ref === 'refs/heads/main' && compared && !decision.browser) {
+    // A newer collector or docs push can supersede an upload without itself
+    // changing the web tree. Use the live SHA only to add checks and a release.
+    const { sha: live, reason } = await readPublicRelease(8_000);
+    try {
+      if (!live) decision.reasons.push(`release carry-forward unavailable: ${reason}`);
+      else if (live !== base && live !== head) {
+        const history = execFileSync('git', ['rev-list', '--first-parent', base], {
+          encoding: 'utf8',
+          maxBuffer: 16 * 1024 * 1024,
+        }).split('\n');
+        if (history.includes(live)) {
+          const changes = changeSet(live, base, event);
+          const outstanding = changes.files.length ? selectLanes({ event, ...changes }) : {};
+          if (outstanding.browser) {
+            for (const lane of LANES) decision[lane] ||= outstanding[lane];
+            decision.reasons = [
+              `outstanding web changes after live release ${live}; validating current main ${head}`,
+            ];
+          }
+        } else decision.reasons.push('live release is not on the push base first-parent history');
+      }
+    } catch (error) {
+      decision.reasons.push(`release carry-forward unavailable (${error.message.split('\n')[0]})`);
+    }
   }
   if (
     event === 'push' &&

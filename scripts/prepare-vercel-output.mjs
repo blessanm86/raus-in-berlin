@@ -5,7 +5,7 @@ import {
   robotsText,
   sitemapXml,
 } from '../apps/web/src/lib/site-policy.ts';
-import { homepageReleaseSha } from './ci/public-release.mjs';
+import { homepageReleaseSha } from './ci/public-homepage.mjs';
 import { assertStaticProgramme } from './static-programme.mjs';
 import { createHash } from 'node:crypto';
 import { cp, lstat, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';

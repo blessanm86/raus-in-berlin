@@ -172,3 +172,7 @@ PR #341 passed native validation, venue policy and the exact-head replay status 
 A main push still selects by path. A matching successful native PR attempt can now satisfy the whole Browser lane as well as Node and Tooling, but only for jobs it actually passed. Different trees, unavailable evidence, or selected jobs skipped by the PR still run the applicable checks; trusted admission can independently force Node replays. Docs-only pushes still run selection only.
 
 Production packages and verifies the current publication pair in a separate release lane, even when Browser validation is reused. Nothing is taken from a PR run except check results. The deploy job still checks artifact source and checksums and refuses a superseded main SHA. Ordinary dispatch runs full validation. The collector requests `data-only=true` after publication or rollback, which runs release-only dispatch on main. No new CI service, paid runner, or cache is involved.
+
+## Release carry-forward on main — BLE-680
+
+Before a main push skips Browser and release, selection compares the observed public release with the push base. If that release is on first-parent main history and the intervening changes need Browser, the push adds the outstanding validation lanes and packages a fresh release for its own SHA. The pushed range still controls admission and secret scanning. If the site is unavailable, the live SHA is untrusted, or only non-web changes are outstanding, the normal push selection stands. The stale-SHA upload guard and the watch-only schedule are unchanged.
