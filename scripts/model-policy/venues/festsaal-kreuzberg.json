@@ -90,6 +90,20 @@
           "replacesPromotionHash": "ccc7e39fe5caec65d92766daaf0aff1e359e1f30f840025d8137f8668a77bbc8"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/festsaal-kreuzberg/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "festsaal-kreuzberg",
+          "version": "festsaal-kreuzberg-programme-v12",
+          "bundleHash": "9c718b28be5c049ec853a8d73967168b5270377703af35395ceafd78636a726c",
+          "promotionHash": "2ebe847567e75a07cfc3b20d9d8ababaa0fad5a13a43846d5a24052b70c3f75c",
+          "replayEvidenceHash": "52c12e133a844b9501aefbb501066119ff8eaacf635cc964af9321e7bab661b1",
+          "replacesPromotionHash": "4b9212c8186a481e71a9c1fc0ea65d4f862ec99519d90b1876034162966a0c0a"
+        }
+      ]
     }
   ]
 }
