@@ -1,0 +1,1483 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:max-schmeling-halle-programme",
+      "runId": "run:ble-691-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.max-schmeling-halle.de/events",
+          "body": "<main class=\"event-list\"><form class=\"filterForm\"><input id=\"location-5728\" type=\"checkbox\" checked><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-01\">2027-01</button></form><div class=\"eventList\">\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"Alba Berlin\" data-tag-uid=\"\" data-headline=\"Alba Berlin vs. FC Porto\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"Champions League | Play-Ins Game 1\" data-type=\"sport\" title=\"Alba Berlin vs. FC Porto Max-Schmeling-Halle 2027-01-06\" class=\"ticketWrap msh sport alba-berlin\" href=\"/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Mi.,</span> <span class=\"day\">06.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">20:00 Uhr</span> \n                    </div>\n                    \n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Alba Berlin vs. FC Porto</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Alba Berlin vs. FC Porto Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Nothing But Thieves\" data-subtitle=\"The Stray Dogs World Tour\" data-short-title=\"\" data-special-headline=\"\" data-type=\"concert\" title=\"Nothing But Thieves Max-Schmeling-Halle 2027-01-29\" class=\"ticketWrap msh concert \" href=\"/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">29.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">20:00 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Nothing But Thieves</span>  <span class=\"eventSubtitle\">The Stray Dogs World Tour</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal transfered msh\">verlegt</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Nothing But Thieves Tickets \"><span class=\"event-ticket transfered\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n</div></main>",
+          "captureHash": "c344bf1cc7717e35145635d8450bbf94965628f2907351e09621b8ac068d192a",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        },
+        {
+          "url": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+          "body": "<main>\n<div class=\"eventHeader\">\n                <meta itemprop=\"performer\" content=\"Nothing But Thieves\">\n                <h1 itemprop=\"name\">Nothing But Thieves</h1>\n                <p class=\"subheader h2\" itemprop=\"alternateName\">The Stray Dogs World Tour</p>\n              </div>\n<div class=\"eventPerformances \">\n                <div class=\"performanceItem\">\n                  <meta itemprop=\"eventStatus\" content=\"https://schema.org/EventRescheduled\">\n                  <div class=\"performance transfered item-1 \">\n                    <h3 class=\"date\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">29.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></h3>\n                    <h4 class=\"times\">\n                      <span class=\"begin\"><time itemprop=\"startDate\" datetime=\"2027-01-29 20:00:00\" title=\"Beginn\">20:00&nbsp;Uhr</time></span>\n                      <span class=\"entrance\">\n                        <label>Einlass:</label>\n                         <time itemprop=\"doorTime\" datetime=\"2027-01-29 18:00:00\" title=\"Einlass\">18:00&nbsp;Uhr</time> \n                      </span>\n                    </h4>\n                    <div class=\"ticket-link\">\n                      <a href=\"https://www.eventim.de/artist/nothing-but-thieves/\" class=\"event-ticket transfered\" target=\"_blank\" title=\"Eventim\"><span class=\"event-ticket transfered\">verlegt</span></a>\n                    </div>\n                  </div>\n                </div>\n              </div>\n<div class=\"event-content\">\n<p class=\"quote highlight\"><a href=\"https://www.eventim.de/event/nothing-but-thieves-the-stray-dogs-world-tour-uber-eats-music-hall-22339833/\" target=\"_blank\" class=\"link-external\" rel=\"noreferrer\">Achtung, die Show wurde aus der Max-Schmeling-Halle in die Uber Eats Music Hall verlegt</a>.</p>\n</div></main>",
+          "captureHash": "209017fba13886246796f5c0c94dbbcd0dc45fc869c3725e1585a03b16a34acc",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:max-schmeling-halle-programme",
+      "adapterVersion": "max-schmeling-halle-programme-v1",
+      "runId": "run:ble-691-training",
+      "startedAt": "2026-12-31T16:30:00.000Z",
+      "finishedAt": "2026-12-31T16:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:max-schmeling-halle-programme",
+          "runId": "run:ble-691-training",
+          "url": "https://www.max-schmeling-halle.de/events",
+          "captureHash": "c344bf1cc7717e35145635d8450bbf94965628f2907351e09621b8ac068d192a",
+          "locator": "main.event-list .eventList + advertised month filters",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1a7bc38a5b0cbc91ac99be243d2a80e0b81c7e0e38da6a736b8305c16551768a",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06|2027-01-06|20:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Alba Berlin vs. FC Porto",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-06",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-06T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi., 06. Januar '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-training",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "c344bf1cc7717e35145635d8450bbf94965628f2907351e09621b8ac068d192a",
+              "locator": ".eventList a.ticketWrap card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d962e5e54b82b2ec56cd5e60019b036965eedc62f50a1403e36cd9d688f1f553",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e390ca0e3a76da775ccd85da107038af18a77e5a2a4c39a9fe4327757cfd498a",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29|2027-01-29|20:00:relocation",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "notice",
+            "title": "Nothing But Thieves",
+            "description": null,
+            "schedule": {
+              "show": null,
+              "doors": null,
+              "end": null,
+              "rawDateText": null
+            },
+            "locationIds": [],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "verlegt"
+              }
+            ],
+            "notices": [
+              {
+                "kind": "relocation",
+                "text": "Achtung, die Show wurde aus der Max-Schmeling-Halle in die Uber Eats Music Hall verlegt.",
+                "priorSchedule": {
+                  "show": {
+                    "localDate": "2027-01-29",
+                    "localTime": "20:00",
+                    "timezone": "Europe/Berlin",
+                    "resolution": "resolved",
+                    "instant": "2027-01-29T19:00:00.000Z",
+                    "offset": "+01:00",
+                    "rawText": "20:00 Uhr",
+                    "interpretation": "source-berlin-clock"
+                  },
+                  "doors": null,
+                  "end": null,
+                  "rawDateText": "Fr., 29. Januar '27"
+                },
+                "priorLocationIds": [
+                  "location:max-schmeling-halle"
+                ],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:max-schmeling-halle-programme",
+                    "runId": "run:ble-691-training",
+                    "url": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+                    "captureHash": "209017fba13886246796f5c0c94dbbcd0dc45fc869c3725e1585a03b16a34acc",
+                    "locator": ".eventPerformances startDate 2027-01-29 20:00 + .event-content .quote.highlight",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-training",
+              "url": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+              "captureHash": "209017fba13886246796f5c0c94dbbcd0dc45fc869c3725e1585a03b16a34acc",
+              "locator": ".eventPerformances startDate 2027-01-29 20:00 + .event-content .quote.highlight",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-training",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "c344bf1cc7717e35145635d8450bbf94965628f2907351e09621b8ac068d192a",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e638208cef4403fbee8a6a8c8c237ccf70e9d9c97720c0ffd803621516799415",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-training"
+        }
+      ],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:max-schmeling-halle"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-training",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "c344bf1cc7717e35145635d8450bbf94965628f2907351e09621b8ac068d192a",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.max-schmeling-halle.de/events",
+            "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:max-schmeling-halle-programme",
+      "runId": "run:ble-691-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.max-schmeling-halle.de/events",
+          "body": "<main class=\"event-list\"><form class=\"filterForm\"><input id=\"location-5728\" type=\"checkbox\" checked><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-09\">2027-09</button><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-10\">2027-10</button></form><div class=\"eventList\">\n<a data-month=\"10\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"SIDO\" data-subtitle=\"Frieden Tour 2027 Zusatzshow\" data-short-title=\"\" data-special-headline=\"\" data-type=\"concert\" title=\"SIDO Max-Schmeling-Halle 2027-10-08\" class=\"ticketWrap msh concert \" href=\"/events/event/sido-max-schmeling-halle-2027-09-24\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">08.</span> <span class=\"month\">Oktober</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">20:00 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \">\n                     <span class=\"title\">SIDO</span> \n                    <span class=\"eventSubtitle\">\n                       Frieden Tour 2027\n                      <br />\n                       Zusatzshow \n                    </span>\n                  </div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"SIDO Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"09\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"SIDO\" data-subtitle=\"Frieden Tour 2027\" data-short-title=\"\" data-special-headline=\"\" data-type=\"concert\" title=\"SIDO Max-Schmeling-Halle 2027-09-24\" class=\"ticketWrap msh concert \" href=\"/events/event/sido-max-schmeling-halle-2027-09-24\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">24.</span> <span class=\"month\">September</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">20:00 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">SIDO</span>  <span class=\"eventSubtitle\">Frieden Tour 2027</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal sold-out msh\">ausverkauft</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"SIDO Infos \"><span class=\"event-ticket sold-out\">Infos</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n</div></main>",
+          "captureHash": "033f9ff496d14989b06df63a4cb2728fb485baccb561e2a8c5700797e1344cab",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:max-schmeling-halle-programme",
+      "adapterVersion": "max-schmeling-halle-programme-v1",
+      "runId": "run:ble-691-held-out",
+      "startedAt": "2026-12-31T16:30:00.000Z",
+      "finishedAt": "2026-12-31T16:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:max-schmeling-halle-programme",
+          "runId": "run:ble-691-held-out",
+          "url": "https://www.max-schmeling-halle.de/events",
+          "captureHash": "033f9ff496d14989b06df63a4cb2728fb485baccb561e2a8c5700797e1344cab",
+          "locator": "main.event-list .eventList + advertised month filters",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:483d5726f036510229323b798ce279851567d64599d9a6592655cc52914c6003",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/sido-max-schmeling-halle-2027-09-24|2027-09-24|20:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "SIDO",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-09-24",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-09-24T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 24. September '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "sold_out",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "ausverkauft"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/sido-max-schmeling-halle-2027-09-24",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/sido-max-schmeling-halle-2027-09-24",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-held-out",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "033f9ff496d14989b06df63a4cb2728fb485baccb561e2a8c5700797e1344cab",
+              "locator": ".eventList a.ticketWrap card 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "afd5b4993940edef5d9575f9b07102d6203189d37e531b720480621e9009b56e",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7fa420527fddb6e86db6b51c85440a1ea9baabeed7a60171969c1e6f4ad794b6",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/sido-max-schmeling-halle-2027-09-24|2027-10-08|20:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "SIDO",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-10-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-10-08T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 08. Oktober '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/sido-max-schmeling-halle-2027-09-24",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/sido-max-schmeling-halle-2027-09-24",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-held-out",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "033f9ff496d14989b06df63a4cb2728fb485baccb561e2a8c5700797e1344cab",
+              "locator": ".eventList a.ticketWrap card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "3c61bd86e306d4e37b42da1f24fb4fc9b938a7b8f2c03f5b4ece36e6710969cc",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-held-out"
+        }
+      ],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:max-schmeling-halle"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-held-out",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "033f9ff496d14989b06df63a4cb2728fb485baccb561e2a8c5700797e1344cab",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.max-schmeling-halle.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:max-schmeling-halle-programme",
+      "runId": "run:ble-691-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.max-schmeling-halle.de/events",
+          "body": "<main class=\"event-list\"><form class=\"filterForm\"><input id=\"location-5728\" type=\"checkbox\" checked><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-11\">2027-11</button></form><div class=\"eventList\">\n<section><a data-month=\"11\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Berlin Tattoo 2027\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"\" data-type=\"show\" title=\"Berlin Tattoo 2027 Max-Schmeling-Halle 2027-11-06\" class=\"ticketWrap msh show \" href=\"/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">06.</span> <span class=\"month\">November</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">19:00 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Berlin Tattoo 2027</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Berlin Tattoo 2027 Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a></section>\n<a data-month=\"11\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Berlin Tattoo 2027\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"\" data-type=\"show\" title=\"Berlin Tattoo 2027 Velodrom 2027-11-06\" class=\"ticketWrap velodrom show \" href=\"/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330\">\n                 <span class=\"location\">Velodrom</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">06.</span> <span class=\"month\">November</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">13:30 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Berlin Tattoo 2027</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Berlin Tattoo 2027 Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"11\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Berlin Tattoo 2027\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"\" data-type=\"show\" title=\"Berlin Tattoo 2027 UFO 2027-11-06\" class=\"ticketWrap ufo show \" href=\"/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330\">\n                 <span class=\"location\">UFO</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">06.</span> <span class=\"month\">November</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">13:30 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Berlin Tattoo 2027</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Berlin Tattoo 2027 Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"11\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Berlin Tattoo 2027\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"\" data-type=\"show\" title=\"Berlin Tattoo 2027 Max-Schmeling-Halle 2027-11-06\" class=\"ticketWrap msh show \" href=\"/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">06.</span> <span class=\"month\">November</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">13:30 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Berlin Tattoo 2027</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Berlin Tattoo 2027 Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n</div></main>",
+          "captureHash": "03fb5ae3b303ce7560cd9aad248c4b2645a4e51b8bb5fec9f0df0b59ac218cab",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:max-schmeling-halle-programme",
+      "adapterVersion": "max-schmeling-halle-programme-v1",
+      "runId": "run:ble-691-changed-layout",
+      "startedAt": "2026-12-31T16:30:00.000Z",
+      "finishedAt": "2026-12-31T16:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:max-schmeling-halle-programme",
+          "runId": "run:ble-691-changed-layout",
+          "url": "https://www.max-schmeling-halle.de/events",
+          "captureHash": "03fb5ae3b303ce7560cd9aad248c4b2645a4e51b8bb5fec9f0df0b59ac218cab",
+          "locator": "main.event-list .eventList + advertised month filters",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:0a31d0dc082dd4ebe53e83a196a361f579db80dcc063281ecb9b59163e26fdc6",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330|2027-11-06|13:30",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Berlin Tattoo 2027",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-11-06",
+                "localTime": "13:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-11-06T12:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "13:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 06. November '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-changed-layout",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "03fb5ae3b303ce7560cd9aad248c4b2645a4e51b8bb5fec9f0df0b59ac218cab",
+              "locator": ".eventList a.ticketWrap card 4",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "e9ba72558c38076d731f5a6d6693f519c25dd877aa756b76d5a688c36c7f6db6",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:9d693133a733b7d772e61ce5f0ad781421e5a78bb5af0742ba6c23db4b243d94",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330|2027-11-06|19:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Berlin Tattoo 2027",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-11-06",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-11-06T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 06. November '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/berlin-tattoo-2027-max-schmeling-halle-2027-11-06-1330",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-changed-layout",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "03fb5ae3b303ce7560cd9aad248c4b2645a4e51b8bb5fec9f0df0b59ac218cab",
+              "locator": ".eventList a.ticketWrap card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "60a849208710a39c81e76209ed980f975ce37110d56143b005dbe84c30ca8036",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-changed-layout"
+        }
+      ],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:max-schmeling-halle"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-changed-layout",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "03fb5ae3b303ce7560cd9aad248c4b2645a4e51b8bb5fec9f0df0b59ac218cab",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.max-schmeling-halle.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:max-schmeling-halle-programme",
+      "runId": "run:ble-691-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-24",
+        "to": "2028-03-31"
+      },
+      "referenceTime": "2026-12-31T16:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.max-schmeling-halle.de/events",
+          "body": "<main class=\"event-list\"><form class=\"filterForm\"><input id=\"location-5728\" type=\"checkbox\" checked><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-01\">2027-01</button><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2028-03\">2028-03</button></form><div class=\"eventList\">\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Pro Climbing League Finals\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"\" data-type=\"sport\" title=\"Pro Climbing League Finals Max-Schmeling-Halle 2027-01-23\" class=\"ticketWrap msh sport \" href=\"/events/event/pro-climbing-league-finals-max-schmeling-halle-2027-01-23\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">23.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">19:30 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \">\n                    <span class=\"title\">\n                       Pro Climbing League\n                      <br />\n                       Finals \n                    </span>\n                  </div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Pro Climbing League Finals Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"03\" data-year=\"2028\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Kerstin Ott\" data-subtitle=\"„Herzen sind dumm&quot;-Tour 2028\" data-short-title=\"\" data-special-headline=\"\" data-type=\"concert\" title=\"Kerstin Ott Max-Schmeling-Halle 2028-03-31\" class=\"ticketWrap msh concert \" href=\"/events/event/kerstin-ott-max-schmeling-halle-2028-03-31\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">31.</span> <span class=\"month\">März</span> <span class=\"year\">'28</span></span>\n                       <span class=\"begin\">20:00 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Kerstin Ott</span>  <span class=\"eventSubtitle\">„Herzen sind dumm\"-Tour 2028</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Kerstin Ott Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n</div></main>",
+          "captureHash": "38418a059850c99be54c5b99ec89d009633ef0e3e1094ad2eff0e469721da009",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:max-schmeling-halle-programme",
+      "adapterVersion": "max-schmeling-halle-programme-v1",
+      "runId": "run:ble-691-previous-good",
+      "startedAt": "2026-12-31T16:30:00.000Z",
+      "finishedAt": "2026-12-31T16:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-24",
+        "to": "2028-03-31"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:max-schmeling-halle-programme",
+          "runId": "run:ble-691-previous-good",
+          "url": "https://www.max-schmeling-halle.de/events",
+          "captureHash": "38418a059850c99be54c5b99ec89d009633ef0e3e1094ad2eff0e469721da009",
+          "locator": "main.event-list .eventList + advertised month filters",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:74da1daeed6a85729abd1e7e06c4d4bdee68e9d1e3e5838a733c9aa5acd2a70b",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/kerstin-ott-max-schmeling-halle-2028-03-31|2028-03-31|20:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Kerstin Ott",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2028-03-31",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-03-31T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 31. März '28"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/kerstin-ott-max-schmeling-halle-2028-03-31",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/kerstin-ott-max-schmeling-halle-2028-03-31",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-previous-good",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "38418a059850c99be54c5b99ec89d009633ef0e3e1094ad2eff0e469721da009",
+              "locator": ".eventList a.ticketWrap card 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "606ac7ee080f839dba223966658068d84e8577c26571b1d422c30b13e58ee8fd",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-previous-good"
+        }
+      ],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-24",
+            "to": "2028-03-31"
+          },
+          "locationIds": [
+            "location:max-schmeling-halle"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-previous-good",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "38418a059850c99be54c5b99ec89d009633ef0e3e1094ad2eff0e469721da009",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.max-schmeling-halle.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "different-detail-slot",
+    "input": {
+      "sourceId": "source:max-schmeling-halle-programme",
+      "runId": "run:ble-691-different-detail-slot",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.max-schmeling-halle.de/events",
+          "body": "<main class=\"event-list\"><form class=\"filterForm\"><input id=\"location-5728\" type=\"checkbox\" checked><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-01\">2027-01</button></form><div class=\"eventList\">\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"Alba Berlin\" data-tag-uid=\"\" data-headline=\"Alba Berlin vs. FC Porto\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"Champions League | Play-Ins Game 1\" data-type=\"sport\" title=\"Alba Berlin vs. FC Porto Max-Schmeling-Halle 2027-01-06\" class=\"ticketWrap msh sport alba-berlin\" href=\"/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Mi.,</span> <span class=\"day\">06.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">20:00 Uhr</span> \n                    </div>\n                    \n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Alba Berlin vs. FC Porto</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Alba Berlin vs. FC Porto Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"Alba Berlin\" data-tag-uid=\"\" data-headline=\"Alba Berlin vs. MHP Riesen Ludwigsburg\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"Basketball Bundesliga 2026/27\" data-type=\"sport\" title=\"Alba Berlin vs. MHP Riesen Ludwigsburg Max-Schmeling-Halle 2027-01-10\" class=\"ticketWrap msh sport alba-berlin\" href=\"/events/event/new6a70b412cadc5292625121/alba-berlin-vs-mhp-riesen-ludwigsburg\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">10.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">15:00 Uhr</span> \n                    </div>\n                    \n                  </div>\n                  <div class=\"event-title small\"><span class=\"title\">Alba Berlin vs. MHP Riesen Ludwigsburg</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Alba Berlin vs. MHP Riesen Ludwigsburg Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"BR Volleys\" data-tag-uid=\"\" data-headline=\"Doppelspieltag\" data-subtitle=\"BR Volleys vs. SVG Lüneburg Energiequelle Netzhoppers KW vs. VfB Friedrichshafen\" data-short-title=\"\" data-special-headline=\"Bundesliga 2026/2027\" data-type=\"sport\" title=\"Doppelspieltag Max-Schmeling-Halle 2027-01-16\" class=\"ticketWrap msh sport br-volleys\" href=\"/events/event/doppelspieltag-max-schmeling-halle-2027-01-16\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">16.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">16:30 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \">\n                     <span class=\"title\">Doppelspieltag</span> \n                    <span class=\"eventSubtitle\">\n                       BR Volleys vs. SVG Lüneburg\n                      <br />\n                       Energiequelle Netzhoppers KW vs. VfB Friedrichshafen \n                    </span>\n                  </div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Doppelspieltag Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Nothing But Thieves\" data-subtitle=\"The Stray Dogs World Tour\" data-short-title=\"\" data-special-headline=\"\" data-type=\"concert\" title=\"Nothing But Thieves Max-Schmeling-Halle 2027-01-29\" class=\"ticketWrap msh concert \" href=\"/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">29.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">20:00 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \"><span class=\"title\">Nothing But Thieves</span>  <span class=\"eventSubtitle\">The Stray Dogs World Tour</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal transfered msh\">verlegt</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Nothing But Thieves Tickets \"><span class=\"event-ticket transfered\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"BR Volleys\" data-tag-uid=\"\" data-headline=\"BR Volleys vs. SWD powervolleys Düren\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"Bundesliga 2026/2027\" data-type=\"sport\" title=\"BR Volleys vs. SWD powervolleys Düren Max-Schmeling-Halle 2027-01-30\" class=\"ticketWrap msh sport br-volleys\" href=\"/events/event/br-volleys-vs-swd-powervolleys-dueren-max-schmeling-halle-2027-01-30\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">30.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">18:00 Uhr</span> \n                    </div>\n                    \n                  </div>\n                  <div class=\"event-title small\"><span class=\"title\">BR Volleys vs. SWD powervolleys Düren</span></div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"BR Volleys vs. SWD powervolleys Düren Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n</div></main>",
+          "captureHash": "3dfe0154b809efe2e96f0ed84377fb407457613115431f248516a70e841c4500",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        },
+        {
+          "url": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+          "body": "<main>\n<div class=\"eventHeader\">\n                <meta itemprop=\"performer\" content=\"Nothing But Thieves\">\n                <h1 itemprop=\"name\">Nothing But Thieves</h1>\n                <p class=\"subheader h2\" itemprop=\"alternateName\">The Stray Dogs World Tour</p>\n              </div>\n<div class=\"eventPerformances \">\n                <div class=\"performanceItem\">\n                  <meta itemprop=\"eventStatus\" content=\"https://schema.org/EventRescheduled\">\n                  <div class=\"performance transfered item-1 \">\n                    <h3 class=\"date\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">29.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></h3>\n                    <h4 class=\"times\">\n                      <span class=\"begin\"><time itemprop=\"startDate\" datetime=\"2027-01-29 21:00:00\" title=\"Beginn\">20:00&nbsp;Uhr</time></span>\n                      <span class=\"entrance\">\n                        <label>Einlass:</label>\n                         <time itemprop=\"doorTime\" datetime=\"2027-01-29 18:00:00\" title=\"Einlass\">18:00&nbsp;Uhr</time> \n                      </span>\n                    </h4>\n                    <div class=\"ticket-link\">\n                      <a href=\"https://www.eventim.de/artist/nothing-but-thieves/\" class=\"event-ticket transfered\" target=\"_blank\" title=\"Eventim\"><span class=\"event-ticket transfered\">verlegt</span></a>\n                    </div>\n                  </div>\n                </div>\n              </div>\n<div class=\"event-content\">\n<p class=\"quote highlight\"><a href=\"https://www.eventim.de/event/nothing-but-thieves-the-stray-dogs-world-tour-uber-eats-music-hall-22339833/\" target=\"_blank\" class=\"link-external\" rel=\"noreferrer\">Achtung, die Show wurde aus der Max-Schmeling-Halle in die Uber Eats Music Hall verlegt</a>.</p>\n</div></main>",
+          "captureHash": "0a31d692166394fa00a991c1cb3b86d17efacb4a00473aae554f33fad3330690",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:max-schmeling-halle-programme",
+      "adapterVersion": "max-schmeling-halle-programme-v1",
+      "runId": "run:ble-691-different-detail-slot",
+      "startedAt": "2026-12-31T16:30:00.000Z",
+      "finishedAt": "2026-12-31T16:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:max-schmeling-halle-programme",
+          "runId": "run:ble-691-different-detail-slot",
+          "url": "https://www.max-schmeling-halle.de/events",
+          "captureHash": "3dfe0154b809efe2e96f0ed84377fb407457613115431f248516a70e841c4500",
+          "locator": "main.event-list .eventList + advertised month filters",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1a7bc38a5b0cbc91ac99be243d2a80e0b81c7e0e38da6a736b8305c16551768a",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06|2027-01-06|20:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Alba Berlin vs. FC Porto",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-06",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-06T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi., 06. Januar '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/alba-berlin-vs-fc-porto-max-schmeling-halle-2027-01-06",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-different-detail-slot",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "3dfe0154b809efe2e96f0ed84377fb407457613115431f248516a70e841c4500",
+              "locator": ".eventList a.ticketWrap card 1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d962e5e54b82b2ec56cd5e60019b036965eedc62f50a1403e36cd9d688f1f553",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-different-detail-slot"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:485b23fa2e7a6f1c987415c6ea9eb54ebcec33ce6309a870321a2f822ca0bbc9",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/br-volleys-vs-swd-powervolleys-dueren-max-schmeling-halle-2027-01-30|2027-01-30|18:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "BR Volleys vs. SWD powervolleys Düren",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-30",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-30T17:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "18:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 30. Januar '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/br-volleys-vs-swd-powervolleys-dueren-max-schmeling-halle-2027-01-30",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/br-volleys-vs-swd-powervolleys-dueren-max-schmeling-halle-2027-01-30",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-different-detail-slot",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "3dfe0154b809efe2e96f0ed84377fb407457613115431f248516a70e841c4500",
+              "locator": ".eventList a.ticketWrap card 5",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6a3f069b04f58a41d873d955ff37880968abdfe71a96784cb9fb2e7f79350246",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-different-detail-slot"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:be60ab302b4472b2c7584d3da2a5806718093f7e7ce84efb751466a85afe4a8c",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/doppelspieltag-max-schmeling-halle-2027-01-16|2027-01-16|16:30",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Doppelspieltag",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "16:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T15:30:00.000Z",
+                "offset": "+01:00",
+                "rawText": "16:30 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 16. Januar '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/doppelspieltag-max-schmeling-halle-2027-01-16",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/doppelspieltag-max-schmeling-halle-2027-01-16",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-different-detail-slot",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "3dfe0154b809efe2e96f0ed84377fb407457613115431f248516a70e841c4500",
+              "locator": ".eventList a.ticketWrap card 3",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "688427f13379db6c84f3f6f161237c39d63043c6bff3c163a71267c5203c4686",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-different-detail-slot"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bb44f30104318be2616330cd4330d90e51bfd493da95c5346e3454ce22e21445",
+          "identity": {
+            "sourceId": "source:max-schmeling-halle-programme",
+            "occurrenceKey": "/events/event/new6a70b412cadc5292625121/alba-berlin-vs-mhp-riesen-ludwigsburg|2027-01-10|15:00",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "fallback"
+          },
+          "facts": {
+            "kind": "performance",
+            "title": "Alba Berlin vs. MHP Riesen Ludwigsburg",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-10",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-10T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So., 10. Januar '27"
+            },
+            "locationIds": [
+              "location:max-schmeling-halle"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "eventUrl": "https://www.max-schmeling-halle.de/events/event/new6a70b412cadc5292625121/alba-berlin-vs-mhp-riesen-ludwigsburg",
+          "detailUrl": "https://www.max-schmeling-halle.de/events/event/new6a70b412cadc5292625121/alba-berlin-vs-mhp-riesen-ludwigsburg",
+          "ticketUrls": [],
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-different-detail-slot",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "3dfe0154b809efe2e96f0ed84377fb407457613115431f248516a70e841c4500",
+              "locator": ".eventList a.ticketWrap card 2",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "ca74fc95e8067755fae6c63ad3efce8c20a5ab931170e593dbf9c1454a4c0f2a",
+          "firstSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastSeenAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:30:00.000Z",
+          "lastConfirmedRunId": "run:ble-691-different-detail-slot"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "row-dropped-missing-date",
+          "message": "missing date",
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-different-detail-slot",
+              "url": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+              "captureHash": "0a31d692166394fa00a991c1cb3b86d17efacb4a00473aae554f33fad3330690",
+              "locator": "row:1",
+              "excerpt": null
+            }
+          ]
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:max-schmeling-halle"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-different-detail-slot",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "3dfe0154b809efe2e96f0ed84377fb407457613115431f248516a70e841c4500",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.max-schmeling-halle.de/events",
+            "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "row-dropped-missing-date",
+              "message": "missing date",
+              "evidence": [
+                {
+                  "sourceId": "source:max-schmeling-halle-programme",
+                  "runId": "run:ble-691-different-detail-slot",
+                  "url": "https://www.max-schmeling-halle.de/events/event/nothing-but-thieves-max-schmeling-halle-2027-01-29",
+                  "captureHash": "0a31d692166394fa00a991c1cb3b86d17efacb4a00473aae554f33fad3330690",
+                  "locator": "row:1",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "empty-date-window",
+    "input": {
+      "sourceId": "source:max-schmeling-halle-programme",
+      "runId": "run:ble-691-empty-date-window",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-08",
+        "to": "2027-01-22"
+      },
+      "referenceTime": "2026-12-31T16:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.max-schmeling-halle.de/events",
+          "body": "<main class=\"event-list\"><form class=\"filterForm\"><input id=\"location-5728\" type=\"checkbox\" checked><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-01\">2027-01</button></form><div class=\"eventList\">\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Pro Climbing League Finals\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"\" data-type=\"sport\" title=\"Pro Climbing League Finals Max-Schmeling-Halle 2027-01-23\" class=\"ticketWrap msh sport \" href=\"/events/event/pro-climbing-league-finals-max-schmeling-halle-2027-01-23\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">23.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">19:30 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \">\n                    <span class=\"title\">\n                       Pro Climbing League\n                      <br />\n                       Finals \n                    </span>\n                  </div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Pro Climbing League Finals Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n</div></main>",
+          "captureHash": "92cc0ccdf4c9b77fcb7c540ca6a7cb2fad82d30302ab447ef6799336bec4c4f8",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:max-schmeling-halle-programme",
+      "adapterVersion": "max-schmeling-halle-programme-v1",
+      "runId": "run:ble-691-empty-date-window",
+      "startedAt": "2026-12-31T16:30:00.000Z",
+      "finishedAt": "2026-12-31T16:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-08",
+        "to": "2027-01-22"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:max-schmeling-halle-programme",
+          "runId": "run:ble-691-empty-date-window",
+          "url": "https://www.max-schmeling-halle.de/events",
+          "captureHash": "92cc0ccdf4c9b77fcb7c540ca6a7cb2fad82d30302ab447ef6799336bec4c4f8",
+          "locator": "main.event-list .eventList + advertised month filters",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-08",
+            "to": "2027-01-22"
+          },
+          "locationIds": [
+            "location:max-schmeling-halle"
+          ],
+          "complete": true,
+          "termination": "explicit-empty",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-empty-date-window",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "92cc0ccdf4c9b77fcb7c540ca6a7cb2fad82d30302ab447ef6799336bec4c4f8",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.max-schmeling-halle.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-empty-date-window",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "92cc0ccdf4c9b77fcb7c540ca6a7cb2fad82d30302ab447ef6799336bec4c4f8",
+              "locator": "main.event-list .eventList + advertised month filters",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing-month",
+    "input": {
+      "sourceId": "source:max-schmeling-halle-programme",
+      "runId": "run:ble-691-missing-month",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:30:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.max-schmeling-halle.de/events",
+          "body": "<main class=\"event-list\"><form class=\"filterForm\"><input id=\"location-5728\" type=\"checkbox\" checked><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-01\">2027-01</button><button name=\"tx_t3events_eventlist[overwriteDemand][month]\" value=\"2027-02\">2027-02</button></form><div class=\"eventList\">\n<a data-month=\"01\" data-year=\"2027\" data-tag=\"\" data-tag-uid=\"0\" data-headline=\"Pro Climbing League Finals\" data-subtitle=\"\" data-short-title=\"\" data-special-headline=\"\" data-type=\"sport\" title=\"Pro Climbing League Finals Max-Schmeling-Halle 2027-01-23\" class=\"ticketWrap msh sport \" href=\"/events/event/pro-climbing-league-finals-max-schmeling-halle-2027-01-23\">\n                 <span class=\"location\">Max-Schmeling-Halle</span> \n                <div class=\"inner\">\n                  <div class=\"event-date-teaser-image\">\n                    <div class=\"event-date\">\n                      <span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">23.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span>\n                       <span class=\"begin\">19:30 Uhr</span> \n                    </div>\n                  </div>\n                  <div class=\"event-title \">\n                    <span class=\"title\">\n                       Pro Climbing League\n                      <br />\n                       Finals \n                    </span>\n                  </div>\n                  <div class=\"event-status-ticket-button\">\n                    <div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div>\n                    <div class=\"ticketOrder\">\n                      <button title=\"Pro Climbing League Finals Tickets \"><span class=\"event-ticket available\">Tickets</span></button>\n                    </div>\n                  </div>\n                </div>\n              </a>\n</div></main>",
+          "captureHash": "386666fff9070cc541b9600691dbbd45a051b1c08ca43424a07adc52f8a1bf3f",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:30:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:max-schmeling-halle-programme",
+      "adapterVersion": "max-schmeling-halle-programme-v1",
+      "runId": "run:ble-691-missing-month",
+      "startedAt": "2026-12-31T16:30:00.000Z",
+      "finishedAt": "2026-12-31T16:30:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "unproved-programme-inventory",
+          "message": "unproved-programme-inventory",
+          "evidence": [
+            {
+              "sourceId": "source:max-schmeling-halle-programme",
+              "runId": "run:ble-691-missing-month",
+              "url": "https://www.max-schmeling-halle.de/events",
+              "captureHash": "386666fff9070cc541b9600691dbbd45a051b1c08ca43424a07adc52f8a1bf3f",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ],
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.max-schmeling-halle.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "unproved-programme-inventory",
+              "message": "unproved-programme-inventory",
+              "evidence": [
+                {
+                  "sourceId": "source:max-schmeling-halle-programme",
+                  "runId": "run:ble-691-missing-month",
+                  "url": "https://www.max-schmeling-halle.de/events",
+                  "captureHash": "386666fff9070cc541b9600691dbbd45a051b1c08ca43424a07adc52f8a1bf3f",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
