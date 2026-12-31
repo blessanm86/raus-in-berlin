@@ -91,6 +91,20 @@
           "replacesPromotionHash": "007b4cf7a8605bf61a31dbd3c0ae35c463a91d2fe835e85b301367ce9fb60d44"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/zosch/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "zosch",
+          "version": "zosch-programme-v12",
+          "bundleHash": "b4a32465b84e7abdad38ad9faa69f07de5182144bf42d88586b5f101632da2aa",
+          "promotionHash": "ba220ab0e5f2c24ac700908215050e594cc3f363ca14e570651e28ecd2e47044",
+          "replayEvidenceHash": "725512fe8fbfd7a9a5dd9d6ce4cca5c5026a08074af6d40688714354085bd0ac",
+          "replacesPromotionHash": "785fc9b702f1a4705e021e353c33256f47d5484bf93dfa1a815218bd02593390"
+        }
+      ]
     }
   ]
 }

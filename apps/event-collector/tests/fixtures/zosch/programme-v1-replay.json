@@ -1722,5 +1722,521 @@
         }
       ]
     }
+  },
+  {
+    "id": "pause-only",
+    "input": {
+      "sourceId": "source:zosch-programme",
+      "runId": "run:ble685-pause-only",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2026-12-31T08:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zosch-berlin.de/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><div class=\"eventContainer accordion\" id=\"eventAccordion\"><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader\" data-bs-target=\"#e20270113\" aria-controls=\"e20270113\"><span>Mi.</span><span>13.01.2027</span><span>19:00:00 Uhr</span></div><div class=\"title\">Programm pausiert</div></div><div class=\"eventContent\" id=\"e20270113\" data-bs-parent=\"#eventAccordion\"></div></div></div></body></html>",
+          "captureHash": "b0fd2175909db5223294379eabdd1bfea293577106bae7289bf12f2cc8760722"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zosch-programme",
+      "adapterVersion": "zosch-programme-v3",
+      "runId": "run:ble685-pause-only",
+      "startedAt": "2026-12-31T08:00:00.000Z",
+      "finishedAt": "2026-12-31T08:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zosch-berlin.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zosch-programme-pause-unproven",
+              "message": "zosch-programme-pause-unproven",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:ble685-pause-only",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "b0fd2175909db5223294379eabdd1bfea293577106bae7289bf12f2cc8760722",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zosch-programme-pause-unproven",
+          "message": "zosch-programme-pause-unproven",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:ble685-pause-only",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "b0fd2175909db5223294379eabdd1bfea293577106bae7289bf12f2cc8760722",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "pause-mixed",
+    "input": {
+      "sourceId": "source:zosch-programme",
+      "runId": "run:ble685-pause-mixed",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2026-12-31T08:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zosch-berlin.de/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><div class=\"eventContainer accordion\" id=\"eventAccordion\"><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader\" data-bs-target=\"#e20270114\" aria-controls=\"e20270114\"><span>Do.</span><span>14.01.2027</span><span>19:00:00 Uhr</span></div><div class=\"title\">la foot creole</div></div><div class=\"eventContent\" id=\"e20270114\" data-bs-parent=\"#eventAccordion\"></div></div><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader\" data-bs-target=\"#e20270113\" aria-controls=\"e20270113\"><span>Mi.</span><span>13.01.2027</span><span>19:00:00 Uhr</span></div><div class=\"title\">Programm pausiert</div></div><div class=\"eventContent\" id=\"e20270113\" data-bs-parent=\"#eventAccordion\"><div class=\"text\">Weitere Informationen folgen.</div></div></div></div></body></html>",
+          "captureHash": "84d93e6f311b5ed1cd8be02ac7a900d74ed163c14ca6a09612a5c090a2bfede7"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zosch-programme",
+      "adapterVersion": "zosch-programme-v3",
+      "runId": "run:ble685-pause-mixed",
+      "startedAt": "2026-12-31T08:00:00.000Z",
+      "finishedAt": "2026-12-31T08:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zosch-berlin.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zosch-programme-pause-unproven",
+              "message": "zosch-programme-pause-unproven",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:ble685-pause-mixed",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "84d93e6f311b5ed1cd8be02ac7a900d74ed163c14ca6a09612a5c090a2bfede7",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zosch-programme-pause-unproven",
+          "message": "zosch-programme-pause-unproven",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:ble685-pause-mixed",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "84d93e6f311b5ed1cd8be02ac7a900d74ed163c14ca6a09612a5c090a2bfede7",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "pause-outside-window",
+    "input": {
+      "sourceId": "source:zosch-programme",
+      "runId": "run:ble685-pause-outside-window",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-14",
+        "to": "2027-02-14"
+      },
+      "referenceTime": "2026-12-31T08:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zosch-berlin.de/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><div class=\"eventContainer accordion\" id=\"eventAccordion\"><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader\" data-bs-target=\"#e20270113\" aria-controls=\"e20270113\"><span>Mi.</span><span>13.01.2027</span><span>19:00:00 Uhr</span></div><div class=\"title\">Programm pausiert</div></div><div class=\"eventContent\" id=\"e20270113\" data-bs-parent=\"#eventAccordion\"></div></div></div></body></html>",
+          "captureHash": "b0fd2175909db5223294379eabdd1bfea293577106bae7289bf12f2cc8760722"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zosch-programme",
+      "adapterVersion": "zosch-programme-v3",
+      "runId": "run:ble685-pause-outside-window",
+      "startedAt": "2026-12-31T08:00:00.000Z",
+      "finishedAt": "2026-12-31T08:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-14",
+        "to": "2027-02-14"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-14",
+            "to": "2027-02-14"
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.zosch-berlin.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "zosch-programme-pause-unproven",
+              "message": "zosch-programme-pause-unproven",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:ble685-pause-outside-window",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "b0fd2175909db5223294379eabdd1bfea293577106bae7289bf12f2cc8760722",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "zosch-programme-pause-unproven",
+          "message": "zosch-programme-pause-unproven",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:ble685-pause-outside-window",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "b0fd2175909db5223294379eabdd1bfea293577106bae7289bf12f2cc8760722",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "linked-title",
+    "input": {
+      "sourceId": "source:zosch-programme",
+      "runId": "run:ble685-linked-title",
+      "scope": {
+        "kind": "all-published"
+      },
+      "referenceTime": "2026-12-31T08:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.zosch-berlin.de/",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "body": "<html><body><div class=\"eventContainer accordion\" id=\"eventAccordion\"><div class=\"event accordion-item\"><div class=\"eventHeader\"><div class=\"subHeader\" data-bs-target=\"#e20270113\" aria-controls=\"e20270113\"><span>Mi.</span><span>13.01.2027</span><span>19:00:00 Uhr</span></div><div class=\"title\"><a href=\"/events\">Programm pausiert</a></div></div><div class=\"eventContent\" id=\"e20270113\" data-bs-parent=\"#eventAccordion\"></div></div></div></body></html>",
+          "captureHash": "c27466d70f226a73739bb030a39529e61dd0d291a933798b9245632bcb331b6e"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:zosch-programme",
+      "adapterVersion": "7c61574a034900f091f63657df53eb6650255ec11a9573bfe6723344c412ef3c",
+      "runId": "run:ble685-linked-title",
+      "startedAt": "2026-12-31T08:00:00.000Z",
+      "finishedAt": "2026-12-31T08:00:00.000Z",
+      "requestedScope": {
+        "kind": "all-published"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:zosch-programme",
+          "runId": "run:ble685-linked-title",
+          "url": "https://www.zosch-berlin.de/",
+          "captureHash": "c27466d70f226a73739bb030a39529e61dd0d291a933798b9245632bcb331b6e",
+          "locator": "#eventAccordion",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "all-published"
+          },
+          "locationIds": [
+            "location:zosch"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:ble685-linked-title",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "c27466d70f226a73739bb030a39529e61dd0d291a933798b9245632bcb331b6e",
+              "locator": "#eventAccordion",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.zosch-berlin.de/"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:zosch-programme",
+                  "runId": "run:ble685-linked-title",
+                  "url": "https://www.zosch-berlin.de/",
+                  "captureHash": "c27466d70f226a73739bb030a39529e61dd0d291a933798b9245632bcb331b6e",
+                  "locator": "#e20270113",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:1f7926c7f52c844306b7d7ab76743f19987361ee2f015b91556183c321b913d8",
+          "identity": {
+            "sourceId": "source:zosch-programme",
+            "occurrenceKey": "native:e20270113",
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "e20270113",
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://www.zosch-berlin.de/events",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Programm pausiert",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-13",
+                "localTime": "19:00:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-13T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi. 13.01.2027"
+            },
+            "locationIds": [
+              "location:zosch"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:ble685-linked-title",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "c27466d70f226a73739bb030a39529e61dd0d291a933798b9245632bcb331b6e",
+              "locator": "#e20270113",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "6e025ee08ab9a7047644cca2f0fe05a728f867900cfd3b6cc17fde8aa1c52908",
+          "firstSeenAt": "2026-12-31T08:00:00.000Z",
+          "lastSeenAt": "2026-12-31T08:00:00.000Z",
+          "lastConfirmedAt": "2026-12-31T08:00:00.000Z",
+          "lastConfirmedRunId": "run:ble685-linked-title"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:zosch-programme",
+              "runId": "run:ble685-linked-title",
+              "url": "https://www.zosch-berlin.de/",
+              "captureHash": "c27466d70f226a73739bb030a39529e61dd0d291a933798b9245632bcb331b6e",
+              "locator": "#e20270113",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
   }
 ]
