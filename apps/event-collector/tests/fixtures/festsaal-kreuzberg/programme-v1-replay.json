@@ -1066,7 +1066,7 @@
       "previous": {
         "schemaVersion": 1,
         "sourceId": "source:festsaal-kreuzberg-programme",
-        "adapterVersion": "festsaal-kreuzberg-programme-v1",
+        "adapterVersion": "festsaal-kreuzberg-programme-v12",
         "runId": "run:festsaal-training",
         "startedAt": "2026-12-06T23:20:00.000Z",
         "finishedAt": "2026-12-06T23:20:00.000Z",
@@ -1757,6 +1757,455 @@
       ],
       "observations": [],
       "diagnostics": []
+    }
+  },
+  {
+    "id": "921-explicit-offsite",
+    "input": {
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "runId": "run:festsaal-921-explicit-offsite",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-01",
+        "to": "2027-04-30"
+      },
+      "referenceTime": "2026-12-31T08:00:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:festsaal-kreuzberg-programme",
+        "adapterVersion": "festsaal-kreuzberg-programme-v12",
+        "runId": "run:festsaal-921-before",
+        "startedAt": "2026-12-30T08:00:00.000Z",
+        "finishedAt": "2026-12-30T08:00:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2027-04-01",
+          "to": "2027-04-30"
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "runId": "run:festsaal-921-before",
+            "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+            "captureHash": "61ac806ca94b8e7c2dcb95cad61e0492a81f60bfffa871e64df2021c204c5819",
+            "locator": "items:2027-04",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 2,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2027-04-01",
+              "to": "2027-04-30"
+            },
+            "locationIds": [
+              "location:festsaal-kreuzberg"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:festsaal-kreuzberg-programme",
+                "runId": "run:festsaal-921-before",
+                "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+                "captureHash": "61ac806ca94b8e7c2dcb95cad61e0492a81f60bfffa871e64df2021c204c5819",
+                "locator": "items:2027-04",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+              "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 1,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": []
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:4adcf5e332a19349e25462aa8af5ff2221944418a6911ec696d20cac3f88d301",
+            "identity": {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "occurrenceKey": "native:921",
+              "keyStrength": "native_performance_id",
+              "nativePerformanceId": "921",
+              "productionId": null,
+              "aliases": []
+            },
+            "eventUrl": "https://festsaal-kreuzberg.de/de/programm/nichtseattle/",
+            "detailUrl": null,
+            "ticketUrls": [
+              "https://www.tixforgigs.com/event/77315"
+            ],
+            "facts": {
+              "kind": "performance",
+              "title": "Nichtseattle",
+              "description": null,
+              "schedule": {
+                "show": {
+                  "localDate": "2027-04-30",
+                  "localTime": "19:30:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-04-30T17:30:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": null,
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": {
+                  "localDate": "2027-04-30",
+                  "localTime": "18:30:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-04-30T16:30:00.000Z",
+                  "offset": "+02:00",
+                  "rawText": null,
+                  "interpretation": "source-berlin-clock"
+                },
+                "end": null,
+                "rawDateText": "2027-04-30"
+              },
+              "locationIds": [
+                "location:festsaal-kreuzberg"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:festsaal-kreuzberg-programme",
+                "runId": "run:festsaal-921-before",
+                "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+                "captureHash": "61ac806ca94b8e7c2dcb95cad61e0492a81f60bfffa871e64df2021c204c5819",
+                "locator": "event:921",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "e2bbdf9762530c7e9b3262eaaa887d4d162368f565a9264dc9792faebfc9d34b",
+            "firstSeenAt": "2026-12-30T08:00:00.000Z",
+            "lastSeenAt": "2026-12-30T08:00:00.000Z",
+            "lastConfirmedAt": "2026-12-30T08:00:00.000Z",
+            "lastConfirmedRunId": "run:festsaal-921-before"
+          }
+        ],
+        "diagnostics": []
+      },
+      "responses": [
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "[{\"date\":\"04.2027\"}]",
+          "captureHash": "85702ae4aa0293435b00f2a5ce27ee2ef6a778c621695aee0aefe0918cad0664"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":1},\"items\":[{\"id\":921,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Nichtseattle\",\"url\":\"/de/programm/nichtseattle/\",\"date\":\"2027-04-30\",\"doors\":\"18:30:00\",\"start\":\"19:30:00\",\"changed_date\":null,\"changed_doors\":null,\"changed_start\":null,\"changed_text\":\"\",\"moved\":false,\"ticket\":\"https://www.tixforgigs.com/event/77315\",\"location\":{\"title\":\"Festsaal\"},\"new_location\":\"Huxleys\",\"status\":\"transferred\"}]}",
+          "captureHash": "6cbe85b8daca647346e1e215b63869437d3793ff5ffd4439441fb38dee221fcb"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "adapterVersion": "91c8be65e022d667b5793c914f3d4aff7f2764d0593ae537c390ecc9f2aca683",
+      "runId": "run:festsaal-921-explicit-offsite",
+      "startedAt": "2026-12-31T08:00:00.000Z",
+      "finishedAt": "2026-12-31T08:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-04-01",
+        "to": "2027-04-30"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:festsaal-kreuzberg-programme",
+          "runId": "run:festsaal-921-explicit-offsite",
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+          "captureHash": "6cbe85b8daca647346e1e215b63869437d3793ff5ffd4439441fb38dee221fcb",
+          "locator": "items:2027-04",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-04-01",
+            "to": "2027-04-30"
+          },
+          "locationIds": [
+            "location:festsaal-kreuzberg"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-921-explicit-offsite",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+              "captureHash": "6cbe85b8daca647346e1e215b63869437d3793ff5ffd4439441fb38dee221fcb",
+              "locator": "items:2027-04",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:4adcf5e332a19349e25462aa8af5ff2221944418a6911ec696d20cac3f88d301",
+          "identity": {
+            "sourceId": "source:festsaal-kreuzberg-programme",
+            "occurrenceKey": "native:921",
+            "keyStrength": "native_performance_id",
+            "nativePerformanceId": "921",
+            "productionId": null,
+            "aliases": []
+          },
+          "eventUrl": "https://festsaal-kreuzberg.de/de/programm/nichtseattle/",
+          "detailUrl": null,
+          "ticketUrls": [
+            "https://www.tixforgigs.com/event/77315"
+          ],
+          "facts": {
+            "kind": "performance",
+            "title": "Nichtseattle",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-30",
+                "localTime": "19:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-30T17:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": {
+                "localDate": "2027-04-30",
+                "localTime": "18:30:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-30T16:30:00.000Z",
+                "offset": "+02:00",
+                "rawText": null,
+                "interpretation": "source-berlin-clock"
+              },
+              "end": null,
+              "rawDateText": "2027-04-30"
+            },
+            "locationIds": [
+              "location:festsaal-offsite-huxleys"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": [
+              {
+                "kind": "relocation",
+                "text": "Verlegt: Huxleys",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:festsaal-kreuzberg-programme",
+                    "runId": "run:festsaal-921-explicit-offsite",
+                    "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+                    "captureHash": "6cbe85b8daca647346e1e215b63869437d3793ff5ffd4439441fb38dee221fcb",
+                    "locator": "event:921",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-921-explicit-offsite",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+              "captureHash": "6cbe85b8daca647346e1e215b63869437d3793ff5ffd4439441fb38dee221fcb",
+              "locator": "event:921",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "1d95c90ec0dea946fad6ed7c74755df4d7ca12a6ba43d5ca15d61441b622111e",
+          "firstSeenAt": "2026-12-30T08:00:00.000Z",
+          "lastSeenAt": "2026-12-31T08:00:00.000Z",
+          "lastConfirmedAt": "2026-12-31T08:00:00.000Z",
+          "lastConfirmedRunId": "run:festsaal-921-explicit-offsite"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "921-conflicting-destination",
+    "input": {
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "runId": "run:festsaal-921-conflicting-destination",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-04-01",
+        "to": "2027-04-30"
+      },
+      "referenceTime": "2026-12-31T08:00:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "[{\"date\":\"04.2027\"}]",
+          "captureHash": "85702ae4aa0293435b00f2a5ce27ee2ef6a778c621695aee0aefe0918cad0664"
+        },
+        {
+          "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+          "status": 200,
+          "contentType": "application/json",
+          "representation": "json",
+          "body": "{\"meta\":{\"total_count\":1},\"items\":[{\"id\":921,\"meta\":{\"type\":\"home.EventPage\"},\"title\":\"Nichtseattle\",\"url\":\"/de/programm/nichtseattle/\",\"date\":\"2027-04-30\",\"doors\":\"18:30:00\",\"start\":\"19:30:00\",\"changed_date\":null,\"changed_doors\":null,\"changed_start\":null,\"changed_text\":\"Diese Veranstaltung findet im Lido statt!\",\"moved\":false,\"ticket\":\"https://www.tixforgigs.com/event/77315\",\"location\":{\"title\":\"Festsaal\"},\"new_location\":\"Huxleys\",\"status\":\"transferred\"}]}",
+          "captureHash": "511ed486f3018939da398baf24cca0a203546ca121c59bdebe737880d5c0a551"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:festsaal-kreuzberg-programme",
+      "adapterVersion": "2c6d22c27fd49b14cb13486783f741864f8640eae0bf84213a540ce28c4a7d39",
+      "runId": "run:festsaal-921-conflicting-destination",
+      "startedAt": "2026-12-31T08:00:00.000Z",
+      "finishedAt": "2026-12-31T08:00:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-04-01",
+        "to": "2027-04-30"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-04-01",
+            "to": "2027-04-30"
+          },
+          "locationIds": [
+            "location:festsaal-kreuzberg"
+          ],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://admin.festsaal-kreuzberg.de/api/v2/programm-months/",
+            "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "festsaal-unresolved-transfer-921",
+              "message": "festsaal-unresolved-transfer-921",
+              "evidence": [
+                {
+                  "sourceId": "source:festsaal-kreuzberg-programme",
+                  "runId": "run:festsaal-921-conflicting-destination",
+                  "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+                  "captureHash": "511ed486f3018939da398baf24cca0a203546ca121c59bdebe737880d5c0a551",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "festsaal-unresolved-transfer-921",
+          "message": "festsaal-unresolved-transfer-921",
+          "evidence": [
+            {
+              "sourceId": "source:festsaal-kreuzberg-programme",
+              "runId": "run:festsaal-921-conflicting-destination",
+              "url": "https://admin.festsaal-kreuzberg.de/api/v2/pages/?type=home.EventPage&fields=status,date,changed_date,start,changed_start,doors,changed_doors,location,moved,ticket,new_location,changed_text&limit=999&locale=de&month=4&year=2027",
+              "captureHash": "511ed486f3018939da398baf24cca0a203546ca121c59bdebe737880d5c0a551",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
     }
   }
 ]
