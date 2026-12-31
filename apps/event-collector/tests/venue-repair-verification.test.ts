@@ -398,7 +398,19 @@ it.skipIf(
       ]) {
         const destination = join(repository, path);
         await mkdir(dirname(destination), { recursive: true });
-        await writeFile(destination, await readRepo(path));
+        const bytes = await readRepo(path);
+        if (path === collector + replayPath) {
+          // Installed replays such as Slaughterhouse wrap the URL arguments.
+          const source = bytes.toString();
+          const wrapped = source.replace(
+            `new URL('./${fixturePath.slice('tests/'.length)}', import.meta.url)`,
+            `new URL(\n './${fixturePath.slice('tests/'.length)}',\n import.meta.url,\n )`,
+          );
+          expect(wrapped).not.toBe(source);
+          await writeFile(destination, wrapped);
+        } else {
+          await writeFile(destination, bytes);
+        }
       }
       await mkdir(join(repository, collector, 'src/venues'));
       await writeFile(join(repository, collector, 'src/venues/placeholder'), 'Fixture tree');

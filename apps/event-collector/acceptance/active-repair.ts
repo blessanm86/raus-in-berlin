@@ -10,6 +10,7 @@ import {
 import { ReplayInputSchema } from '../dist/maintenance/venue-contract.js';
 import { canonical, digest } from '../dist/maintenance/venue-data.js';
 import { type RedundantAttributeRecipe } from './independent-repair-expectation.ts';
+import { rootClassRepairs } from './root-class-repair.ts';
 
 const entry = 'https://www.bka-theater.de/spielplan.php';
 const oldToken = 'event-wrapper';
@@ -344,3 +345,6 @@ export const activeRepair = {
   predecessorPromotionHash: 'd26829ae489eb1c1e0921c624a8de96b8e0ae9b069838b58c262b328a4b9957f',
   version: 'bka-theater-programme-v13',
 };
+
+// The caller selects a plan only if its pinned predecessor still matches the active installation.
+export const activeRepairs: readonly (typeof activeRepair)[] = [activeRepair, ...rootClassRepairs];
