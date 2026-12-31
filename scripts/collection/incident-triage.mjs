@@ -114,7 +114,11 @@ export function reportIncidentRoutes(providers, attempt) {
       });
       // Installed adapters can emit a source-specific layout code before the
       // provider guard. Treat it only as a lead with a successful capture.
-      const layoutLead = classification === 'parser-or-layout' || code?.endsWith('-layout');
+      const layoutLead =
+        classification === 'parser-or-layout' ||
+        code?.endsWith('-layout') ||
+        (p.providerId === 'provider:zosch' && code === 'zosch-programme-missing') ||
+        (p.providerId === 'provider:slaughterhouse' && code === 'slaughterhouse-category');
       const route =
         attempt !== 1
           ? 'hold-rerun'
