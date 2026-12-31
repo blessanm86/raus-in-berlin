@@ -19,6 +19,23 @@ const identity = (p) =>
       ? `definition:${p.providerDefinitionSha256}`
       : null;
 
+// A lead identifies one observation, never permission to spend. Ambiguity in
+// one provider must not hide another provider's independently verified lead.
+export function repairLeads({ queue, gaps, weekly }, reviewedProviders) {
+  const leads = [];
+  for (const { state, providerId, lastRejectedRun: run, issue } of queue) {
+    if (
+      state === 'parser-candidate' &&
+      reviewedProviders.filter((id) => id === providerId).length === 1 &&
+      queue.filter((row) => row.providerId === providerId).length === 1 &&
+      weekly.some((row) => row.run === run) &&
+      !gaps.some((gap) => gap.kind === 'collection' && gap.run >= run)
+    )
+      leads.push({ providerId, run, issue });
+  }
+  return leads;
+}
+
 export async function readRecoveryReport({ request, download, now = Date.now() }) {
   const since = new Date(now - windowMs).toISOString();
   const until = new Date(now).toISOString();
