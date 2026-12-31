@@ -156,26 +156,42 @@ test('the rebuilt queue parks duplicate, stale and unbound observations', async 
 });
 
 test('only unambiguous reviewed providers after the last evidence gap get weekly repair leads', async () => {
+  const zosch = layout('zosch');
+  const club = layout('slaughterhouse');
+  for (const [row, code, hash] of [
+    [zosch, 'zosch-programme-missing', 'b'],
+    [club, 'slaughterhouse-category', 'e'],
+  ]) {
+    row.codes = ['source-not-accepted'];
+    row.firstFailure.code = code;
+    row.firstFailure.captureHash = hash.repeat(64);
+  }
   const report = await readRecoveryReport(
     fixture(
       [
         collect(11, 10, 'weekly', [layout('a')], { collectorRunId: 'run:first' }),
         { ...collect(12, 24, 'weekly', [provider('z', true)]), artifactSha: 'c'.repeat(40) },
-        collect(13, 48, 'weekly', [layout('b'), layout('c'), layout('d'), layout('e')], {
+        collect(13, 48, 'weekly', [zosch, layout('c'), layout('d'), club], {
           collectorRunId: 'run:next',
         }),
       ],
       {
-        issues: ['a', 'b', 'c', 'd', 'e'].map((name, i) =>
+        issues: ['a', 'zosch', 'c', 'd', 'slaughterhouse'].map((name, i) =>
           incident(101 + i, name, i ? 13 : 11, i ? 49 : 11),
         ),
       },
     ),
   );
-  const reviewed = ['provider:e', 'provider:a', 'provider:c', 'provider:b', 'provider:c'];
+  const reviewed = [
+    'provider:zosch',
+    'provider:a',
+    'provider:c',
+    'provider:slaughterhouse',
+    'provider:c',
+  ];
   assert.deepEqual(repairLeads(report, reviewed), [
-    { providerId: 'provider:b', run: 13, issue: 102 },
-    { providerId: 'provider:e', run: 13, issue: 105 },
+    { providerId: 'provider:slaughterhouse', run: 13, issue: 105 },
+    { providerId: 'provider:zosch', run: 13, issue: 102 },
   ]);
 });
 
