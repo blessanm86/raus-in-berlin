@@ -300,9 +300,11 @@ async function stageSuccessor(
   );
   const replayPath = `tests/${slug}-generated-replay.test.ts`;
   const replayTest = read(collector + replayPath);
+  const fixtureArgument = RegExp.escape(`'./${fixturePath.slice('tests/'.length)}'`);
   assert(
-    replayTest.includes(`new URL('./${fixturePath.slice('tests/'.length)}', import.meta.url)`) &&
-      replayTest.includes('await replayCases('),
+    new RegExp(`new URL\\(\\s*${fixtureArgument}\\s*,\\s*import\\.meta\\.url\\s*,?\\s*\\)`).test(
+      replayTest,
+    ) && replayTest.includes('await replayCases('),
     'Existing installed replay must load the approved fixture through replayCases',
   );
 
