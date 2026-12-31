@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { formatRecoveryReport, readRecoveryReport } from './recovery-report.mjs';
+import { formatRecoveryReport, readRecoveryReport, repairLeads } from './recovery-report.mjs';
 
 const repo = { id: 10, full_name: 'blessanm86/raus-in-berlin' };
 const now = Date.parse('2027-01-14T00:00:00Z');
@@ -153,6 +153,46 @@ test('the rebuilt queue parks duplicate, stale and unbound observations', async 
   assert.equal(result.repairAuthorized, false);
   assert.equal(result.candidateVerification, 'not-observed');
   assert.doesNotMatch(formatRecoveryReport(result), /arbitrary issue text|run:cold/);
+});
+
+test('only unambiguous reviewed providers after the last evidence gap get weekly repair leads', async () => {
+  const zosch = layout('zosch');
+  const club = layout('slaughterhouse');
+  for (const [row, code, hash] of [
+    [zosch, 'zosch-programme-missing', 'b'],
+    [club, 'slaughterhouse-category', 'e'],
+  ]) {
+    row.codes = ['source-not-accepted'];
+    row.firstFailure.code = code;
+    row.firstFailure.captureHash = hash.repeat(64);
+  }
+  const report = await readRecoveryReport(
+    fixture(
+      [
+        collect(11, 10, 'weekly', [layout('a')], { collectorRunId: 'run:first' }),
+        { ...collect(12, 24, 'weekly', [provider('z', true)]), artifactSha: 'c'.repeat(40) },
+        collect(13, 48, 'weekly', [zosch, layout('c'), layout('d'), club], {
+          collectorRunId: 'run:next',
+        }),
+      ],
+      {
+        issues: ['a', 'zosch', 'c', 'd', 'slaughterhouse'].map((name, i) =>
+          incident(101 + i, name, i ? 13 : 11, i ? 49 : 11),
+        ),
+      },
+    ),
+  );
+  const reviewed = [
+    'provider:zosch',
+    'provider:a',
+    'provider:c',
+    'provider:slaughterhouse',
+    'provider:c',
+  ];
+  assert.deepEqual(repairLeads(report, reviewed), [
+    { providerId: 'provider:slaughterhouse', run: 13, issue: 105 },
+    { providerId: 'provider:zosch', run: 13, issue: 102 },
+  ]);
 });
 
 test('acceptance and release are attributed separately to the matching provider, scope and snapshot', async () => {

@@ -10,7 +10,7 @@ import { git } from '../model-policy/verify-repair-merge.mjs';
 import { coordinatorJournal } from './coordinator-journal.mjs';
 import { api, readIncidentRouting } from './incident-brief.mjs';
 import { reportPath } from './object-paths.mjs';
-import { readRecoveryReport } from './recovery-report.mjs';
+import { readRecoveryReport, repairLeads } from './recovery-report.mjs';
 import { repairIncident } from './repair-incident.mjs';
 
 // Discover a pin, never an alternate source of authority. The ordinary reader independently
@@ -32,23 +32,30 @@ async function introduction(store, routing, budget) {
 
 // Called from the single trusted coordinator. A report is only a lead; re-read the exact
 // first attempt, latest issue observation and private evidence before dispatch and staging.
-export async function consumeRepairQueue({ plan, pricing, directory, connect }) {
+export async function consumeRepairQueue({ plans, target, pricing, directory, connect }) {
   const repository = git(process.cwd(), 'rev-parse', '--show-toplevel');
   const baseCommit = git(repository, 'rev-parse', 'HEAD');
-  const { bundle, registry } = plan.recipe.installed;
-  const { providerId, slug, version } = bundle;
-  const { queue, gaps, weekly } = await readRecoveryReport({ request: api });
-  const candidates = queue.filter(
-    (row) => row.providerId === providerId && row.state === 'parser-candidate',
+  const report = await readRecoveryReport({ request: api });
+  const leads = repairLeads(
+    report,
+    plans.map((plan) => plan.recipe.installed.bundle.providerId),
   );
-  if (!candidates.length) return { status: 'idle', queued: queue.length, gaps: gaps.length };
-  const [{ lastRejectedRun: run, issue }] = candidates;
-  if (
-    candidates.length !== 1 ||
-    !weekly.some((row) => row.run === run) ||
-    gaps.some((gap) => gap.kind === 'collection' && gap.run >= run)
-  )
-    return { status: 'parked', reason: 'ambiguous-history' };
+  if (!target)
+    return {
+      status: leads.length ? 'review' : 'idle',
+      leads,
+      queued: report.queue.length,
+      gaps: report.gaps.length,
+    };
+  const lead = leads.find(
+    ({ providerId, run, issue }) =>
+      providerId === target.providerId && run === target.run && issue === target.issue,
+  );
+  if (!lead) return { status: 'parked', reason: 'not-current' };
+  const { providerId, run, issue } = lead;
+  const plan = plans.find((p) => p.recipe.installed.bundle.providerId === providerId);
+  const { bundle, registry } = plan.recipe.installed;
+  const { slug, version } = bundle;
   const catalog = JSON.parse(
     await readFile(
       join(repository, 'apps/event-collector/src/generated-venues', slug, 'catalog.json'),

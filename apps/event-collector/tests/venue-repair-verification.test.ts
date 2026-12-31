@@ -1,8 +1,9 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SourceOutcomeSchema } from '@raus-in-berlin/events';
 import { expect, it, vi } from 'vitest';
 import { z } from 'zod';
@@ -448,6 +449,7 @@ it.skipIf(
           outcome: string;
           replayTests: string[];
           files: string[];
+          reviewHandoff: { filesHash: string };
         }>;
       }>('../../../scripts/collection/stage-agent-successor.mjs');
       const publicBytes = canonical(
@@ -545,6 +547,121 @@ it.skipIf(
         publicBytes,
       );
       expect(git('status', '--porcelain')).toBe('');
+
+      const checkout = join(root, 'review');
+      const base = git('rev-parse', 'HEAD');
+      const main = 'refs/remotes/origin/main';
+      git('update-ref', main, base);
+      git('config', 'user.name', 'Offline Test');
+      git('config', 'user.email', 'offline@example.invalid');
+      git('worktree', 'add', '--quiet', '--detach', checkout, base);
+      const reviewGit = (...args: string[]) =>
+        execFileSync('git', args, { cwd: checkout, encoding: 'utf8' }).trim();
+      const trusted = join(root, 'trusted-stage.json');
+      const directory = join(root, 'staged');
+      await writeFile(trusted, JSON.stringify(staged));
+      const args = [
+        fileURLToPath(
+          new URL('../../../scripts/collection/prepare-repair-review.mjs', import.meta.url),
+        ),
+        directory,
+        trusted,
+        checkout,
+      ];
+      const review = () => spawnSync(process.execPath, args, { encoding: 'utf8', timeout: 10000 });
+      const refused = (reason: string) => {
+        const result = review();
+        expect(result.status, result.stderr).toBe(1);
+        expect(result.stdout).toBe('');
+        expect(result.stderr).toContain(reason);
+        expect(reviewGit('branch', '--list', 'repair-review/*')).toBe('');
+        expect(reviewGit('rev-parse', 'HEAD')).toBe(base);
+      };
+      const newer = git('commit-tree', `${base}^{tree}`, '-p', base, '-m', 'New trusted base');
+      git('update-ref', main, newer);
+      refused('stale against origin/main');
+      git('update-ref', main, base);
+      await writeFile(join(checkout, 'untracked'), 'synthetic local data');
+      refused('Review checkout is dirty');
+      await rm(join(checkout, 'untracked'));
+      await writeFile(join(directory, 'private-ledger.json'), 'synthetic excluded ledger');
+      refused('Stage has an unexpected entry');
+      await rm(join(directory, 'private-ledger.json'));
+      const fixture = join(directory, collector, fixturePath);
+      await rm(fixture);
+      refused('Stage has a missing entry');
+      // Matching bytes at a link target do not make the stage a regular file tree.
+      const outsideFixture = join(root, 'fixture-copy.json');
+      await writeFile(outsideFixture, publicBytes);
+      await symlink(outsideFixture, fixture);
+      refused('Expected a regular stage file');
+      await rm(fixture);
+      await writeFile(fixture, publicBytes + '\n');
+      refused('Stage bytes differ from trusted staging result');
+      // Even matching inventory pins cannot replace the policy's receipt binding.
+      const alteredPins = await Promise.all(
+        [...staged.files]
+          .sort()
+          .map(async (path) => [path, digest(await readFile(join(directory, path)))]),
+      );
+      await writeFile(
+        trusted,
+        JSON.stringify({
+          ...staged,
+          reviewHandoff: { ...staged.reviewHandoff, filesHash: digest(canonical(alteredPins)) },
+        }),
+      );
+      refused('Missing or mismatched settled parser repair receipt');
+      await writeFile(fixture, publicBytes);
+      await writeFile(trusted, JSON.stringify(staged));
+      const receipt = join(directory, generated, 'offline-repair-v1/worker-receipt.json');
+      await writeFile(receipt, publicReport.replace(settled.ledgerHash, '0'.repeat(64)));
+      refused('Stage bytes differ from trusted staging result');
+      await writeFile(receipt, publicReport);
+      await writeFile(trusted, JSON.stringify({ ...staged, workerReportHash: '0'.repeat(64) }));
+      refused('Stage worker receipt differs from trusted staging result');
+      await writeFile(trusted, JSON.stringify(staged));
+
+      const transfer = review();
+      expect(transfer.status, transfer.stderr).toBe(0);
+      const { branch, commit } = JSON.parse(transfer.stdout);
+      expect(JSON.parse(transfer.stdout)).toMatchObject({
+        baseCommit: base,
+        created: true,
+        outcome: 'reviewed-generated-transition',
+        replayTests: [replayPath],
+      });
+      expect(reviewGit('rev-parse', `refs/heads/${branch}`, `${commit}^`)).toBe(
+        `${commit}\n${base}`,
+      );
+      const expectedPaths = [
+        ...[
+          'adapter.ts',
+          'bundle.json',
+          'installation.json',
+          'parser.mjs',
+          'worker-receipt.json',
+        ].map((file) => `${generated}offline-repair-v1/${file}`),
+        `${generated}catalog.json`,
+        policyPath,
+        collector + fixturePath,
+      ].sort();
+      expect(reviewGit('diff', '--name-only', base, commit).split('\n')).toEqual(expectedPaths);
+      for (const path of expectedPaths) {
+        expect(
+          execFileSync('git', ['cat-file', 'blob', `${commit}:${path}`], { cwd: checkout }),
+        ).toEqual(await readFile(join(directory, path)));
+      }
+      expect(reviewGit('rev-parse', 'HEAD')).toBe(base);
+      expect(reviewGit('status', '--porcelain')).toBe('');
+      const retry = review();
+      expect(retry.status, retry.stderr).toBe(0);
+      expect(JSON.parse(retry.stdout)).toMatchObject({ branch, commit, created: false });
+      git('update-ref', `refs/heads/${branch}`, newer, commit);
+      const conflict = review();
+      expect(conflict.status).toBe(1);
+      expect(conflict.stderr).toContain('Review branch already exists with different contents');
+      expect(reviewGit('rev-parse', `refs/heads/${branch}`)).toBe(newer);
 
       for (const [code, rejectedCase] of [
         [baseline.replace(guard, ''), 'contradictory-card-month'],
