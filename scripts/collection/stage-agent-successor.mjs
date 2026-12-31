@@ -505,7 +505,21 @@ async function stageSuccessor(
     bundleHash,
     promotionHash,
     replayEvidenceHash,
-    ...(workerReportHash && { workerReportHash }),
+    ...(workerReportHash && {
+      workerReportHash,
+      reviewHandoff: {
+        slug,
+        version,
+        fixturePath,
+        filesHash: digest(
+          canonical(
+            Object.entries(files)
+              .map(([path, bytes]) => [path, digest(bytes)])
+              .sort(),
+          ),
+        ),
+      },
+    }),
     replayHash,
     privateCases: cases.length,
     publicCases: publicCount,

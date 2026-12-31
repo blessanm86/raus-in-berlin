@@ -81,6 +81,16 @@ Use `stageModelSuccessor` with the same independent proof and fixture inputs plu
 
 Staging reconstructs the approved request, settled reservation, actual Sonnet 5.6/Anthropic generation and exact parser bytes before rerunning the independent verifier. It stages a `model-output` / `settled-parser-repair` transition with a hash-only `worker-receipt.json` plus route and charge labels. The trusted base checks the public bindings and selects the installed replay without reading the private CAS. It cannot authenticate the provider or discover newer ledger state from a public hash, so keep the private evidence for review and never accept a receipt hash supplied by the author. Historical Sonnet 5.5 receipts keep their existing path.
 
+### Prepare a local review branch from a settled repair
+
+Keep the return value of `stageModelSuccessor` (`result.staged` from `repairIncident`) through a trusted channel, separate from the stage directory. Its `reviewHandoff` pins the names and exact bytes of the public files. Do not generate a replacement pin from a received directory. Fetch `origin/main` from the trusted remote and use a fresh, clean checkout at that commit, without ignored or untracked files. Run the handoff code from a trusted checkout, never from the staged files or the candidate branch:
+
+```sh
+node scripts/collection/prepare-repair-review.mjs STAGE_DIR TRUSTED_STAGE_RESULT_JSON REVIEW_CHECKOUT
+```
+
+The command checks the pinned package, catalog, policy, fixture and worker receipt, then runs trusted admission against the exact review commit. It creates only a local `repair-review/…` branch with that one commit. The review checkout stays on the base. An identical retry returns the existing commit; a stale base, altered or additional file, or conflicting branch stops the handoff. If main moved, stage again on the new accepted base. A successful result gives the branch, commit and selected replay test. Inspect that branch and require the [normal exact-head review and replay](model-policy.md#exact-head-replay-status) before any merge. The command does not run candidate code, read the private CAS, push, open a PR, or publish anything.
+
 ## Bounded inference and accounting
 
 For development generation or repair, prepare a deliberate bounded request under the [standing OpenRouter policy](model-policy.md#standing-openrouter-autonomy). Record purpose and cap, reviewed tariffs and token bounds, exact model route and settings, request expiry, suite and investigation hashes, and elapsed time and retry limits. Track production classification, the historical benchmark and current parser work in distinct ledgers.
