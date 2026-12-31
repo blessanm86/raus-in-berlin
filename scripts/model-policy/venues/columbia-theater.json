@@ -145,6 +145,29 @@
       ],
       "replayTest": "tests/columbia-theater-adapter.test.ts",
       "replayFixture": "tests/fixtures/columbia-theater/relocation-destination-conflict.json"
+    },
+    {
+      "origin": "agent",
+      "providerDirectories": [
+        "columbia-theater"
+      ],
+      "replacements": [
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/definition.ts",
+          "sourceHash": "74e072f3783a15329dcf16ebb024c69c6d33b31de85b089e7c386485f1c3a8a5"
+        },
+        {
+          "path": "apps/event-collector/src/venues/columbia-theater/normalize.ts",
+          "sourceHash": "6f2378093321c4bdb9be84b3e1d323ebfaed63d9a6a6c46c8caddb36f3bd4cf9"
+        }
+      ],
+      "registryChange": {
+        "beforeRegistrySha256": "f7d7fdf3a6aa3292ddf334d42a880f565335390a90627212c8c30d9406288c5d",
+        "afterRegistrySha256": "a2b6a4b7a30396788cc84295cac2f3e0ed788191a4e09ac1edf7c72ddcd9f9ba",
+        "deltaSha256": "de39053458bb2d6689c514ebe73f58824d88dfd48429f0700687cdf6add9a074"
+      },
+      "replayTest": "tests/columbia-theater-adapter.test.ts",
+      "replayFixture": "tests/fixtures/columbia-theater/lido-relocation.json"
     }
   ]
 }

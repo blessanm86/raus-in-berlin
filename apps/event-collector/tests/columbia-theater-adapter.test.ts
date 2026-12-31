@@ -20,6 +20,10 @@ import {
   METROPOL,
 } from '../src/venues/columbia-theater/definition.js';
 import { SourceError } from '../src/sources/transport.js';
+import { emptyIdentityState } from '../src/events/identity.js';
+import { emptyLifecycleState } from '../src/events/lifecycle-state.js';
+import { proposeReconciliation } from '../src/events/reconcile.js';
+import { exportPublicSnapshot } from '../src/snapshot/export.js';
 interface Case {
   id: string;
   url: string;
@@ -455,13 +459,114 @@ describe('Columbia Theater original selected field projections', () => {
 });
 
 describe('Columbia Theater callable source coverage', () => {
-  it('accepts the programme without publishing the card explicitly moved to Lido', async () => {
+  it('withdraws a previously published Lido move but keeps an ordinary missing listing', async () => {
     const moved = JSON.parse(
       readFileSync(
         new URL('./fixtures/columbia-theater/lido-relocation.json', import.meta.url),
         'utf8',
       ),
     ) as Case;
+    const before = {
+      ...moved,
+      card: moved.card
+        .replace('data-m="1"', 'data-m="0"')
+        .replace('<div class="item-status">Verlegt / Relocated</div>', ''),
+      selected: {
+        id: 28021,
+        status: { p: 0, pp: 0, m: 0, c: 0, s: 0, info: false },
+        headerDate: 'Mi. 20.01.',
+      },
+    };
+    const cards = (card: Case) => {
+      const values = copy();
+      values.splice(
+        values.findIndex(({ id }) => id === '27826'),
+        0,
+        card,
+      );
+      return values;
+    };
+    const registry = columbiaTheaterRegistry;
+    const initial = {
+      schemaVersion: 1 as const,
+      revision: 1,
+      registry,
+      venues: registry.venues,
+      locations: registry.locations,
+      sourceOccurrences: [],
+      occurrences: [],
+      revisions: [],
+      runs: [],
+      identity: emptyIdentityState(),
+      lifecycle: emptyLifecycleState(),
+    };
+    const apply = async (
+      master: typeof initial | ReturnType<typeof proposeReconciliation>['master'],
+      cases: Case[],
+      suffix: string,
+      now: string,
+    ) => {
+      const id = RunIdSchema.parse(`run:columbia-lido-${suffix}`);
+      const outcome = await columbiaTheaterAdapter.collect(
+        { runId: id, scope },
+        {
+          clock: () => now,
+          transport: { get: async () => result(envelope(cases)) },
+        },
+      );
+      expect(outcome.disposition).toBe('accepted');
+      return proposeReconciliation({
+        master,
+        report: {
+          schemaVersion: 1,
+          runId: id,
+          startedAt: now,
+          finishedAt: now,
+          registry,
+          results: [outcome],
+        },
+      }).master;
+    };
+    const previous = await apply(initial, cards(before), 'current', stamp);
+    const prior = exportPublicSnapshot(previous, { now: stamp });
+    const oldCard = prior.events.find((e) => e.title === 'Kauta');
+    expect(oldCard).toMatchObject({ locationIds: [LOCATION], freshness: { state: 'current' } });
+    const ordinary = previous.sourceOccurrences.find(
+      (o) => o.identity.nativePerformanceId === '28356',
+    )!;
+    const ordinaryId = previous.occurrences.find((o) =>
+      o.sourceOccurrenceIds.includes(ordinary.id),
+    )?.id;
+    expect(prior.events.some((e) => e.id === ordinaryId)).toBe(true);
+
+    const now = '2026-11-19T19:17:12.000Z';
+    const current = await apply(
+      previous,
+      cards(moved).filter((c) => c.id !== '28356'),
+      'moved',
+      now,
+    );
+    const publicAfter = exportPublicSnapshot(current, { now });
+    expect(publicAfter.events.some((e) => e.id === oldCard?.id || e.title === 'Kauta')).toBe(false);
+    expect(publicAfter.events.find((e) => e.id === ordinaryId)?.freshness.state).toBe('missing');
+    expect(current.occurrences.find((e) => e.id === oldCard?.id)).toMatchObject({
+      facts: {
+        locationIds: ['location:columbia-theater-offsite-lido'],
+        notices: [{ kind: 'relocation', text: 'Das Konzert wurde ins Lido verlegt.' }],
+      },
+      freshness: { state: 'current' },
+    });
+  });
+
+  it('accepts a proven Lido move as offsite and still drops conflicting destination evidence', async () => {
+    const moved = JSON.parse(
+      readFileSync(
+        new URL('./fixtures/columbia-theater/lido-relocation.json', import.meta.url),
+        'utf8',
+      ),
+    ) as Case & {
+      linkedMove: { cardUpdate: string; notice: string; venue: string; label: string };
+    };
     const cases = copy();
     cases.splice(
       cases.findIndex(({ id }) => id === '27826'),
@@ -476,17 +581,22 @@ describe('Columbia Theater callable source coverage', () => {
     const previous = await collect(copy());
     const current = await collect(cases);
     expect(current.disposition).toBe('accepted');
-    expect(current.sources[0]!.observations.map((row) => row.identity.nativePerformanceId)).toEqual(
-      previous.sources[0]!.observations.map((row) => row.identity.nativePerformanceId),
+    const offsite = current.sources[0]!.observations.find(
+      (row) => row.identity.nativePerformanceId === moved.id,
     );
-    expect(current.sources[0]!.diagnostics).toContainEqual({
-      code: 'dropped-row-status-notice',
-      message: 'Das Konzert wurde ins Lido verlegt.',
-      evidence: [expect.objectContaining({ locator: expect.stringContaining('28021') })],
+    expect(offsite?.facts).toMatchObject({
+      title: 'Kauta',
+      locationIds: ['location:columbia-theater-offsite-lido'],
+      notices: [{ kind: 'relocation', text: 'Das Konzert wurde ins Lido verlegt.' }],
     });
     expect(
+      current.sources[0]!.observations.filter((row) => row !== offsite).map(
+        (row) => row.identity.nativePerformanceId,
+      ),
+    ).toEqual(previous.sources[0]!.observations.map((row) => row.identity.nativePerformanceId));
+    expect(
       current.sources[0]!.diagnostics.filter((d) => d.code.startsWith('row-dropped-')),
-    ).toEqual([expect.objectContaining({ code: 'row-dropped-unresolved-relocation' })]);
+    ).toEqual([]);
 
     const { link, venue, label } = JSON.parse(
       readFileSync(
@@ -503,11 +613,32 @@ describe('Columbia Theater callable source coverage', () => {
     const conflicting = await collect(cases);
     expect(conflicting.disposition).toBe('accepted');
     expect(conflicting.sources[0]!.observations.map((row) => row.id)).toEqual(
-      current.sources[0]!.observations.map((row) => row.id),
+      previous.sources[0]!.observations.map((row) => row.id),
     );
+    expect(conflicting.sources[0]!.diagnostics).toContainEqual({
+      code: 'dropped-row-status-notice',
+      message: 'Das Konzert wurde ins Lido verlegt.',
+      evidence: [expect.objectContaining({ locator: expect.stringContaining('28021') })],
+    });
     expect(
       conflicting.sources[0]!.diagnostics.filter((d) => d.code.startsWith('row-dropped-')),
     ).toEqual([expect.objectContaining({ code: 'row-dropped-unresolved-relocation' })]);
+
+    const { linkedMove } = moved;
+    moved.card = moved.card.replace('</a>', `${linkedMove.cardUpdate}</a>`);
+    Object.assign(moved.selected, {
+      status: { p: 0, pp: 0, m: 1, c: 0, s: 0, info: linkedMove.notice },
+      new_venue: linkedMove.venue,
+      new_link: 'https://www.lido-berlin.de/events/2027-01-20-kauta',
+      new_link_label: linkedMove.label,
+    });
+    expect(get(parse(cases), moved.id).location).toBe('location:columbia-theater-offsite-lido');
+    const linked = moved.selected.new_link;
+    moved.selected.new_link = 'https://www.lido-berlin.de/events/2027-01-21-kauta';
+    expect(get(parse(cases), moved.id).location).toBeNull();
+    moved.selected.new_link = linked;
+    moved.card = moved.card.replace('>Lido</div>', '>Metropol</div>');
+    expect(get(parse(cases), moved.id).location).toBeNull();
   });
 
   it.each(['title', 'date', 'url'])(

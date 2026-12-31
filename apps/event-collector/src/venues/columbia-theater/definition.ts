@@ -6,6 +6,7 @@ export const LOCATION = LocationIdSchema.parse('location:columbia-theater');
 export const METROPOL = LocationIdSchema.parse('location:columbia-theater-offsite-metropol');
 export const HOLE44 = LocationIdSchema.parse('location:columbia-theater-offsite-hole44');
 export const FRANNZ = LocationIdSchema.parse('location:columbia-theater-offsite-frannz');
+export const LIDO = LocationIdSchema.parse('location:columbia-theater-offsite-lido');
 export const columbiaTheaterRegistry = ProviderRegistrySchema.parse({
   schemaVersion: 1,
   venues: [
@@ -61,6 +62,16 @@ export const columbiaTheaterRegistry = ProviderRegistrySchema.parse({
       address: null,
       sourceUrls: [HOME, 'https://frannz.eu/'],
     },
+    {
+      schemaVersion: 1,
+      id: LIDO,
+      aliases: [],
+      name: 'Lido',
+      venueId: null,
+      parentLocationId: null,
+      address: null,
+      sourceUrls: [HOME, 'https://www.lido-berlin.de/'],
+    },
   ],
   sources: [
     {
@@ -73,7 +84,7 @@ export const columbiaTheaterRegistry = ProviderRegistrySchema.parse({
       allowedHosts: ['columbia-theater.de'],
       entryUrls: [HOME],
       servedVenueIds: ['venue:columbia-theater'],
-      servedLocationIds: [LOCATION, METROPOL, HOLE44, FRANNZ],
+      servedLocationIds: [LOCATION, METROPOL, HOLE44, FRANNZ, LIDO],
       discovery: 'html',
       terminationRule:
         'Atomic unfiltered closed events section and native card/projection bijection, canonical URL/visible date agreement and explicit footer; no continuation or unexplained empty inventory.',

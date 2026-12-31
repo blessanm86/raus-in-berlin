@@ -25,7 +25,7 @@ import {
 } from '../../parsing/html.js';
 import { factsWithoutNoticeEvidence } from '../../events/facts-projection.js';
 import { SourceError } from '../../sources/transport.js';
-import { HOME, SOURCE, LOCATION, METROPOL, HOLE44, FRANNZ } from './definition.js';
+import { HOME, SOURCE, LOCATION, METROPOL, HOLE44, FRANNZ, LIDO } from './definition.js';
 export function fail(code: string): never {
   throw new SourceError('policy', code);
 }
@@ -408,6 +408,16 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
       if (metropol) location = METROPOL;
       else if (noDestinationLink && info === 'Das Konzert wurde in den Frannz Club verlegt.')
         location = FRANNZ;
+      else if (
+        (noDestinationLink && info === 'Das Konzert wurde ins Lido verlegt.') ||
+        (info === 'Das Konzert wurde verlegt.' &&
+          p.new_venue === 'Lido' &&
+          p.new_link_label === 'Lido Website' &&
+          /^https:\/\/www\.lido-berlin\.de\/events\/(\d{4}-\d{2}-\d{2})-[a-z0-9-]+\/?$/.exec(
+            p.new_link ?? '',
+          )?.[1] === date)
+      )
+        location = LIDO;
       else location = null;
       notices.push({
         kind: 'relocation',
@@ -507,6 +517,10 @@ export function parseProgramme(body: Uint8Array, url: string, evidence: Evidence
     } else if (p.status.m && !combined) {
       if (
         (location === FRANNZ && update.length !== 0) ||
+        (location === LIDO &&
+          (p.new_link
+            ? update.length !== 1 || clean(update[0]!) !== 'Lido'
+            : update.length !== 0)) ||
         (location === METROPOL &&
           (update.length !== 1 || clean(update[0]!) !== p.new_link_label?.replace(' Website', '')))
       )
