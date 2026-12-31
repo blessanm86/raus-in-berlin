@@ -1,0 +1,2241 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "referenceTime": "2026-12-31T16:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Pam Pengco\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1777982861404-ukld1wopjt8.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">08.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Pam Pengco</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Ich entschuldige mich im Voraus!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmosl380v000xacdlg5dqv420\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sandra Hunke - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1780490517622-i8xrdqtvy4s.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">14:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Entertainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sandra Hunke - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Baumädchen Live - Die Rakete der Träume</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"James McCann\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">James McCann</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Live And In The Flesh</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sami El Ayachi\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1790157035733-4be4b5e85b9.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">27.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Infotainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sami El Ayachi</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Der zugewandte Hund!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\r\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmucoyohq00051h2d4clowe54\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmosl380v000xacdlg5dqv420\\\",\\\"date\\\":\\\"08.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Pam Pengco\\\",\\\"title\\\":\\\"Ich entschuldige mich im Voraus!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmosl380v000xacdlg5dqv420\\\",\\\"fotoPath\\\":\\\"/uploads/1777982861404-ukld1wopjt8.jpg\\\"},{\\\"id\\\":\\\"cmpy22zy10004x3nm6p8onyuh\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"14:00 Uhr\\\",\\\"category\\\":\\\"Entertainment\\\",\\\"kuenstler\\\":\\\"Sandra Hunke - ABGESAGT\\\",\\\"title\\\":\\\"Baumädchen Live - Die Rakete der Träume\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\\\",\\\"fotoPath\\\":\\\"/uploads/1780490517622-i8xrdqtvy4s.jpg\\\"},{\\\"id\\\":\\\"cmxilv45h0000cwioyrr7d4ll\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"James McCann\\\",\\\"title\\\":\\\"Live And In The Flesh\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\\\",\\\"fotoPath\\\":\\\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\\\"},{\\\"id\\\":\\\"cmucoyohq00051h2d4clowe54\\\",\\\"date\\\":\\\"27.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Infotainment\\\",\\\"kuenstler\\\":\\\"Sami El Ayachi\\\",\\\"title\\\":\\\"Der zugewandte Hund!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\\\\r\\\\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmucoyohq00051h2d4clowe54\\\",\\\"fotoPath\\\":\\\"/uploads/1790157035733-4be4b5e85b9.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-training",
+      "startedAt": "2026-12-31T16:20:00.000Z",
+      "finishedAt": "2026-12-31T16:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:anna-spree-programme",
+          "runId": "run:anna-spree-training",
+          "url": "https://annaspree.de/veranstaltungen",
+          "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+          "locator": "#main-content links + events flight inventory",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-16",
+            "to": "2027-01-16"
+          },
+          "locationIds": [
+            "location:anna-spree"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-training",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+              "locator": "#main-content links + events flight inventory",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-training",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                  "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-training",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                  "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:4beab1993198d4bbdec1fd21be5f3b730f733feaeb81742cb16e57ef1a1ef682",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmpy22zy10004x3nm6p8onyuh",
+            "nativePerformanceId": "cmpy22zy10004x3nm6p8onyuh",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Sandra Hunke - ABGESAGT",
+            "description": "Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "14:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T13:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "14:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "16.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Entertainment"
+              }
+            ],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "ABGESAGT",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:anna-spree-programme",
+                    "runId": "run:anna-spree-training",
+                    "url": "https://annaspree.de/veranstaltungen",
+                    "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                    "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-training",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+              "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2685b2f2dafbf19718b4ba474fcbc7253082fdd8bbb62f50b7fbe4d59c43bd27",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bac596341b198ed4f8664884d28b9c80d454aebfb7da7ff1506fe2fc0c3fc17e",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmxilv45h0000cwioyrr7d4ll",
+            "nativePerformanceId": "cmxilv45h0000cwioyrr7d4ll",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "James McCann",
+            "description": "Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "16.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Comedy"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-training",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+              "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d0021ec84b9d74ff3b9069fa46b94157c5371762c016fa6745a2f91e5ecfed76",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-training"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-training",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+              "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-training",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+              "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "scheduled-seed",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-scheduled-seed",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-08",
+        "to": "2027-01-09"
+      },
+      "referenceTime": "2026-12-31T16:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Pam Pengco\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1777982861404-ukld1wopjt8.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">08.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Pam Pengco</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Ich entschuldige mich im Voraus!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmosl380v000xacdlg5dqv420\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Ralf Senkel\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1777983340634-kd7qpgrswm7.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">09.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Ralf Senkel</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Der hat gesessen!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Eine Type, beobachtet, sitzt und erzählt. Ein Alltagsphilosoph. Mal zum Prusten komisch, mal so punktgenau in seiner Beo…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmosldhss000zacdl2hb8q95z\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sandra Hunke - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1780490517622-i8xrdqtvy4s.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">14:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Entertainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sandra Hunke - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Baumädchen Live - Die Rakete der Träume</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmosl380v000xacdlg5dqv420\\\",\\\"date\\\":\\\"08.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Pam Pengco\\\",\\\"title\\\":\\\"Ich entschuldige mich im Voraus!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmosl380v000xacdlg5dqv420\\\",\\\"fotoPath\\\":\\\"/uploads/1777982861404-ukld1wopjt8.jpg\\\"},{\\\"id\\\":\\\"cmosldhss000zacdl2hb8q95z\\\",\\\"date\\\":\\\"09.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Ralf Senkel\\\",\\\"title\\\":\\\"Der hat gesessen!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Eine Type, beobachtet, sitzt und erzählt. Ein Alltagsphilosoph. Mal zum Prusten komisch, mal so punktgenau in seiner Beo…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmosldhss000zacdl2hb8q95z\\\",\\\"fotoPath\\\":\\\"/uploads/1777983340634-kd7qpgrswm7.jpg\\\"},{\\\"id\\\":\\\"cmpy22zy10004x3nm6p8onyuh\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"14:00 Uhr\\\",\\\"category\\\":\\\"Entertainment\\\",\\\"kuenstler\\\":\\\"Sandra Hunke - ABGESAGT\\\",\\\"title\\\":\\\"Baumädchen Live - Die Rakete der Träume\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\\\",\\\"fotoPath\\\":\\\"/uploads/1780490517622-i8xrdqtvy4s.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-scheduled-seed",
+      "startedAt": "2026-12-31T16:20:00.000Z",
+      "finishedAt": "2026-12-31T16:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-08",
+        "to": "2027-01-09"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:anna-spree-programme",
+          "runId": "run:anna-spree-scheduled-seed",
+          "url": "https://annaspree.de/veranstaltungen",
+          "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+          "locator": "#main-content links + events flight inventory",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-08",
+            "to": "2027-01-09"
+          },
+          "locationIds": [
+            "location:anna-spree"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-scheduled-seed",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+              "locator": "#main-content links + events flight inventory",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-scheduled-seed",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+                  "locator": "events/cmosl380v000xacdlg5dqv420",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-scheduled-seed",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+                  "locator": "events/cmosldhss000zacdl2hb8q95z",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:cec7695258eaadc6a548216bc3cb690ee05522154d355653e665e52bdc6b4914",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmosl380v000xacdlg5dqv420",
+            "nativePerformanceId": "cmosl380v000xacdlg5dqv420",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmosl380v000xacdlg5dqv420",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmosl380v000xacdlg5dqv420",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Pam Pengco",
+            "description": "Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-08T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "08.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Comedy"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-scheduled-seed",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+              "locator": "events/cmosl380v000xacdlg5dqv420",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2a069636515379e9287ca74e2bc846dd874cb35b365b40647bfd7bd9b436013f",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-scheduled-seed"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:3f8497d4a4939ca47217252fa9c4cb2a9a5c8c8daa884b22cffcda377e9477a6",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmosldhss000zacdl2hb8q95z",
+            "nativePerformanceId": "cmosldhss000zacdl2hb8q95z",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmosldhss000zacdl2hb8q95z",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmosldhss000zacdl2hb8q95z",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Ralf Senkel",
+            "description": "Eine Type, beobachtet, sitzt und erzählt. Ein Alltagsphilosoph. Mal zum Prusten komisch, mal so punktgenau in seiner Beo…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-09",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-09T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "09.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Comedy"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-scheduled-seed",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+              "locator": "events/cmosldhss000zacdl2hb8q95z",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "15923dd8e144ad9bf189bd1516c937203a6fc3fdc9912361309ebedb01d1e94b",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-scheduled-seed"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-scheduled-seed",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+              "locator": "events/cmosl380v000xacdlg5dqv420",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-scheduled-seed",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "2cbf87c73ff20299f1b81ba4fbb29ca1fd1ddd6dd71a9052a75350048f20e320",
+              "locator": "events/cmosldhss000zacdl2hb8q95z",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Amjad - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1776672470404-ep9cd1vaj1j.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">12.02.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Amjad - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Radikal witzig</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Bitte beachten Sie, dass die für den Fr., 12.02.2027 geplante Veranstaltung mit Amjad in Berlin aus produktionstechnisch…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmo6wwzut0003acdlwkdyuazo\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Jan Hofer - ABGESAGT!\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1781090503325-tgms18wqzw.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.04.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Infotainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Jan Hofer - ABGESAGT!</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Guten Abend meine Damen und Herren!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">In Zeiten von Fake News und Unsicherheiten ist Jan Hofer eine herausragende Instanz der verlässlichen Nachrichtenvermitt…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmq7zarvj000ax3nmi5ggmru4\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"dreißig.\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/697b1d2f-1348-43e3-abbd-184a0cbfa378.webp\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">07.01.2028</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">19:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Lesung / Podcast</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">dreißig.</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Die Live-Show zum Podcast</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">dreißig. live am 07.01.2028 in Berlin!\r\n\r\nWir sind Clare Devlin, Christina Calaminus und Katrin Feuerstein - Journalisti…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmxt2jbnp0000cwr1ssej6hvn\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Bora\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1792668572577-5e23k4ue8vb.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">25.03.2028</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Bora</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Auf nach Bora Bora - All Inclusive</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Das dritte Bühnenprogramm von Bora ist in Arbeit – worum es genau gehen wird, weiß er selbst noch nicht. Das Programm en…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmvjgkzac0004k3dpohbsettp\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmo6wwzut0003acdlwkdyuazo\\\",\\\"date\\\":\\\"12.02.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Amjad - ABGESAGT\\\",\\\"title\\\":\\\"Radikal witzig\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Bitte beachten Sie, dass die für den Fr., 12.02.2027 geplante Veranstaltung mit Amjad in Berlin aus produktionstechnisch…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmo6wwzut0003acdlwkdyuazo\\\",\\\"fotoPath\\\":\\\"/uploads/1776672470404-ep9cd1vaj1j.jpg\\\"},{\\\"id\\\":\\\"cmq7zarvj000ax3nmi5ggmru4\\\",\\\"date\\\":\\\"16.04.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Infotainment\\\",\\\"kuenstler\\\":\\\"Jan Hofer - ABGESAGT!\\\",\\\"title\\\":\\\"Guten Abend meine Damen und Herren!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"In Zeiten von Fake News und Unsicherheiten ist Jan Hofer eine herausragende Instanz der verlässlichen Nachrichtenvermitt…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmq7zarvj000ax3nmi5ggmru4\\\",\\\"fotoPath\\\":\\\"/uploads/1781090503325-tgms18wqzw.jpg\\\"},{\\\"id\\\":\\\"cmxt2jbnp0000cwr1ssej6hvn\\\",\\\"date\\\":\\\"07.01.2028\\\",\\\"time\\\":\\\"19:00 Uhr\\\",\\\"category\\\":\\\"Lesung / Podcast\\\",\\\"kuenstler\\\":\\\"dreißig.\\\",\\\"title\\\":\\\"Die Live-Show zum Podcast\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"dreißig. live am 07.01.2028 in Berlin!\\\\r\\\\n\\\\r\\\\nWir sind Clare Devlin, Christina Calaminus und Katrin Feuerstein - Journalisti…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmxt2jbnp0000cwr1ssej6hvn\\\",\\\"fotoPath\\\":\\\"/uploads/697b1d2f-1348-43e3-abbd-184a0cbfa378.webp\\\"},{\\\"id\\\":\\\"cmvjgkzac0004k3dpohbsettp\\\",\\\"date\\\":\\\"25.03.2028\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Bora\\\",\\\"title\\\":\\\"Auf nach Bora Bora - All Inclusive\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Das dritte Bühnenprogramm von Bora ist in Arbeit – worum es genau gehen wird, weiß er selbst noch nicht. Das Programm en…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmvjgkzac0004k3dpohbsettp\\\",\\\"fotoPath\\\":\\\"/uploads/1792668572577-5e23k4ue8vb.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-held-out",
+      "startedAt": "2026-12-31T16:20:00.000Z",
+      "finishedAt": "2026-12-31T16:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:anna-spree-programme",
+          "runId": "run:anna-spree-held-out",
+          "url": "https://annaspree.de/veranstaltungen",
+          "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+          "locator": "#main-content links + events flight inventory",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:anna-spree"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "#main-content links + events flight inventory",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-held-out",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+                  "locator": "events/cmo6wwzut0003acdlwkdyuazo",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-held-out",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+                  "locator": "events/cmq7zarvj000ax3nmi5ggmru4",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-held-out",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+                  "locator": "events/cmxt2jbnp0000cwr1ssej6hvn",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-held-out",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+                  "locator": "events/cmvjgkzac0004k3dpohbsettp",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:157c68befaddba9bae30fd62d3f33726a4f768e5742759d0336c7b8461ed9999",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmo6wwzut0003acdlwkdyuazo",
+            "nativePerformanceId": "cmo6wwzut0003acdlwkdyuazo",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmo6wwzut0003acdlwkdyuazo",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmo6wwzut0003acdlwkdyuazo",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Amjad - ABGESAGT",
+            "description": "Bitte beachten Sie, dass die für den Fr., 12.02.2027 geplante Veranstaltung mit Amjad in Berlin aus produktionstechnisch…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-12",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-12T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "12.02.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Comedy"
+              }
+            ],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "ABGESAGT",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:anna-spree-programme",
+                    "runId": "run:anna-spree-held-out",
+                    "url": "https://annaspree.de/veranstaltungen",
+                    "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+                    "locator": "events/cmo6wwzut0003acdlwkdyuazo",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmo6wwzut0003acdlwkdyuazo",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "73948041da387d7b23e697a142b3aea4a626b108dbd3ef038a705ce9bdcea1ab",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d70256131c1f8e79cb49af7d904fcf3a0583cc4dd5fb3ea1ca0b5958d8fa7d52",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmq7zarvj000ax3nmi5ggmru4",
+            "nativePerformanceId": "cmq7zarvj000ax3nmi5ggmru4",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmq7zarvj000ax3nmi5ggmru4",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmq7zarvj000ax3nmi5ggmru4",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jan Hofer - ABGESAGT!",
+            "description": "In Zeiten von Fake News und Unsicherheiten ist Jan Hofer eine herausragende Instanz der verlässlichen Nachrichtenvermitt…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-16",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-16T18:00:00.000Z",
+                "offset": "+02:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "16.04.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Infotainment"
+              }
+            ],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "ABGESAGT!",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:anna-spree-programme",
+                    "runId": "run:anna-spree-held-out",
+                    "url": "https://annaspree.de/veranstaltungen",
+                    "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+                    "locator": "events/cmq7zarvj000ax3nmi5ggmru4",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmq7zarvj000ax3nmi5ggmru4",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2fda37ce863fbd665735afd4b4bc67d096006640f699e949bf49101a050ccb79",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bcbeef1c15274c73a5d5db068d294398010fda19192a5431489b6ec91acaf2ab",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmvjgkzac0004k3dpohbsettp",
+            "nativePerformanceId": "cmvjgkzac0004k3dpohbsettp",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmvjgkzac0004k3dpohbsettp",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmvjgkzac0004k3dpohbsettp",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Bora",
+            "description": "Das dritte Bühnenprogramm von Bora ist in Arbeit – worum es genau gehen wird, weiß er selbst noch nicht. Das Programm en…",
+            "schedule": {
+              "show": {
+                "localDate": "2028-03-25",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-03-25T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "25.03.2028"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Comedy"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmvjgkzac0004k3dpohbsettp",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d32e15c404131e7a8149906f45770baae9cb0a8373885c81ffe0c3aafc248d84",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:fe2c8289caa34e9efcbb2d446280c751516b2e68a3a44c3b82dadf251ae798ae",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmxt2jbnp0000cwr1ssej6hvn",
+            "nativePerformanceId": "cmxt2jbnp0000cwr1ssej6hvn",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmxt2jbnp0000cwr1ssej6hvn",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmxt2jbnp0000cwr1ssej6hvn",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "dreißig.",
+            "description": "dreißig. live am 07.01.2028 in Berlin! Wir sind Clare Devlin, Christina Calaminus und Katrin Feuerstein - Journalisti…",
+            "schedule": {
+              "show": {
+                "localDate": "2028-01-07",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-01-07T18:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "19:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "07.01.2028"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Lesung / Podcast"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmxt2jbnp0000cwr1ssej6hvn",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "bbc536e0d115295801340e8ad1c42fdfc79236e2a96de5657cb1c08aced51309",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-held-out"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmo6wwzut0003acdlwkdyuazo",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmq7zarvj000ax3nmi5ggmru4",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmxt2jbnp0000cwr1ssej6hvn",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-held-out",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "675bba60c6f0901ba618fbe1bfc7a74fba307d6d2862b659c21b4e3d8ba85486",
+              "locator": "events/cmvjgkzac0004k3dpohbsettp",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "referenceTime": "2026-12-31T16:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sami El Ayachi\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1790157035733-4be4b5e85b9.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">27.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Infotainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sami El Ayachi</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Der zugewandte Hund!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\r\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmucoyohq00051h2d4clowe54\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sandra Hunke - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1780490517622-i8xrdqtvy4s.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">14:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Entertainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sandra Hunke - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Baumädchen Live - Die Rakete der Träume</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"James McCann\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">James McCann</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Live And In The Flesh</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmxilv45h0000cwioyrr7d4ll\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"James McCann\\\",\\\"title\\\":\\\"Live And In The Fl\"])</script><script>self.__next_f.push([1,\"esh\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\\\",\\\"fotoPath\\\":\\\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\\\"},{\\\"id\\\":\\\"cmpy22zy10004x3nm6p8onyuh\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"14:00 Uhr\\\",\\\"category\\\":\\\"Entertainment\\\",\\\"kuenstler\\\":\\\"Sandra Hunke - ABGESAGT\\\",\\\"title\\\":\\\"Baumädchen Live - Die Rakete der Träume\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\\\",\\\"fotoPath\\\":\\\"/uploads/1780490517622-i8xrdqtvy4s.jpg\\\"},{\\\"id\\\":\\\"cmucoyohq00051h2d4clowe54\\\",\\\"date\\\":\\\"27.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Infotainment\\\",\\\"kuenstler\\\":\\\"Sami El Ayachi\\\",\\\"title\\\":\\\"Der zugewandte Hund!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\\\\r\\\\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmucoyohq00051h2d4clowe54\\\",\\\"fotoPath\\\":\\\"/uploads/1790157035733-4be4b5e85b9.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-changed-layout",
+      "startedAt": "2026-12-31T16:20:00.000Z",
+      "finishedAt": "2026-12-31T16:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:anna-spree-programme",
+          "runId": "run:anna-spree-changed-layout",
+          "url": "https://annaspree.de/veranstaltungen",
+          "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+          "locator": "#main-content links + events flight inventory",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-16",
+            "to": "2027-01-16"
+          },
+          "locationIds": [
+            "location:anna-spree"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-changed-layout",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "#main-content links + events flight inventory",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-changed-layout",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+                  "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-changed-layout",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+                  "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:4beab1993198d4bbdec1fd21be5f3b730f733feaeb81742cb16e57ef1a1ef682",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmpy22zy10004x3nm6p8onyuh",
+            "nativePerformanceId": "cmpy22zy10004x3nm6p8onyuh",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Sandra Hunke - ABGESAGT",
+            "description": "Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "14:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T13:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "14:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "16.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Entertainment"
+              }
+            ],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "ABGESAGT",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:anna-spree-programme",
+                    "runId": "run:anna-spree-changed-layout",
+                    "url": "https://annaspree.de/veranstaltungen",
+                    "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+                    "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-changed-layout",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2685b2f2dafbf19718b4ba474fcbc7253082fdd8bbb62f50b7fbe4d59c43bd27",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-changed-layout"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bac596341b198ed4f8664884d28b9c80d454aebfb7da7ff1506fe2fc0c3fc17e",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmxilv45h0000cwioyrr7d4ll",
+            "nativePerformanceId": "cmxilv45h0000cwioyrr7d4ll",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "James McCann",
+            "description": "Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "16.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Comedy"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-changed-layout",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d0021ec84b9d74ff3b9069fa46b94157c5371762c016fa6745a2f91e5ecfed76",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-changed-layout"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-changed-layout",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-changed-layout",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "referenceTime": "2026-12-31T17:20:00.000Z",
+      "previous": {
+        "schemaVersion": 1,
+        "sourceId": "source:anna-spree-programme",
+        "adapterVersion": "anna-spree-programme-v1",
+        "runId": "run:anna-spree-training",
+        "startedAt": "2026-12-31T16:20:00.000Z",
+        "finishedAt": "2026-12-31T16:20:00.000Z",
+        "requestedScope": {
+          "kind": "date-bounded",
+          "from": "2027-01-16",
+          "to": "2027-01-16"
+        },
+        "status": "success",
+        "scopeComplete": true,
+        "scopeEvidence": [
+          {
+            "sourceId": "source:anna-spree-programme",
+            "runId": "run:anna-spree-training",
+            "url": "https://annaspree.de/veranstaltungen",
+            "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+            "locator": "#main-content links + events flight inventory",
+            "excerpt": null
+          }
+        ],
+        "requestCount": 1,
+        "partitions": [
+          {
+            "id": "source-programme",
+            "scope": {
+              "kind": "date-bounded",
+              "from": "2027-01-16",
+              "to": "2027-01-16"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "complete": true,
+            "termination": "source-end",
+            "terminationEvidence": [
+              {
+                "sourceId": "source:anna-spree-programme",
+                "runId": "run:anna-spree-training",
+                "url": "https://annaspree.de/veranstaltungen",
+                "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                "locator": "#main-content links + events flight inventory",
+                "excerpt": null
+              }
+            ],
+            "visitedUrls": [
+              "https://annaspree.de/veranstaltungen"
+            ],
+            "publishedDateExtrema": {
+              "from": null,
+              "to": null
+            },
+            "recordCount": 2,
+            "duplicateCount": 0,
+            "detailFailureCount": 0,
+            "emptyEvidence": [],
+            "warnings": [
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:anna-spree-programme",
+                    "runId": "run:anna-spree-training",
+                    "url": "https://annaspree.de/veranstaltungen",
+                    "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                    "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                    "excerpt": null
+                  }
+                ]
+              },
+              {
+                "code": "room-fallback",
+                "message": "No recognized room; using the main venue location",
+                "evidence": [
+                  {
+                    "sourceId": "source:anna-spree-programme",
+                    "runId": "run:anna-spree-training",
+                    "url": "https://annaspree.de/veranstaltungen",
+                    "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                    "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "schemaVersion": 1,
+            "id": "observation:4beab1993198d4bbdec1fd21be5f3b730f733feaeb81742cb16e57ef1a1ef682",
+            "identity": {
+              "sourceId": "source:anna-spree-programme",
+              "occurrenceKey": "native:cmpy22zy10004x3nm6p8onyuh",
+              "nativePerformanceId": "cmpy22zy10004x3nm6p8onyuh",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+            "detailUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "Sandra Hunke - ABGESAGT",
+              "description": "Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…",
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-16",
+                  "localTime": "14:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-16T13:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "14:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "16.01.2027"
+              },
+              "locationIds": [
+                "location:anna-spree"
+              ],
+              "lifecycle": "cancelled",
+              "availability": "unknown",
+              "sourceLabels": [
+                {
+                  "field": "category",
+                  "value": "Entertainment"
+                }
+              ],
+              "notices": [
+                {
+                  "kind": "cancellation",
+                  "text": "ABGESAGT",
+                  "priorSchedule": null,
+                  "priorLocationIds": [],
+                  "replacementOccurrenceId": null,
+                  "evidence": [
+                    {
+                      "sourceId": "source:anna-spree-programme",
+                      "runId": "run:anna-spree-training",
+                      "url": "https://annaspree.de/veranstaltungen",
+                      "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                      "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                      "excerpt": null
+                    }
+                  ]
+                }
+              ]
+            },
+            "evidence": [
+              {
+                "sourceId": "source:anna-spree-programme",
+                "runId": "run:anna-spree-training",
+                "url": "https://annaspree.de/veranstaltungen",
+                "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "2685b2f2dafbf19718b4ba474fcbc7253082fdd8bbb62f50b7fbe4d59c43bd27",
+            "firstSeenAt": "2026-12-31T16:20:00.000Z",
+            "lastSeenAt": "2026-12-31T16:20:00.000Z",
+            "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+            "lastConfirmedRunId": "run:anna-spree-training"
+          },
+          {
+            "schemaVersion": 1,
+            "id": "observation:bac596341b198ed4f8664884d28b9c80d454aebfb7da7ff1506fe2fc0c3fc17e",
+            "identity": {
+              "sourceId": "source:anna-spree-programme",
+              "occurrenceKey": "native:cmxilv45h0000cwioyrr7d4ll",
+              "nativePerformanceId": "cmxilv45h0000cwioyrr7d4ll",
+              "productionId": null,
+              "aliases": [],
+              "keyStrength": "native_performance_id"
+            },
+            "eventUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+            "detailUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+            "ticketUrls": [],
+            "facts": {
+              "kind": "performance",
+              "title": "James McCann",
+              "description": "Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…",
+              "schedule": {
+                "show": {
+                  "localDate": "2027-01-16",
+                  "localTime": "20:00",
+                  "timezone": "Europe/Berlin",
+                  "resolution": "resolved",
+                  "instant": "2027-01-16T19:00:00.000Z",
+                  "offset": "+01:00",
+                  "rawText": "20:00 Uhr",
+                  "interpretation": "source-berlin-clock"
+                },
+                "doors": null,
+                "end": null,
+                "rawDateText": "16.01.2027"
+              },
+              "locationIds": [
+                "location:anna-spree"
+              ],
+              "lifecycle": "unknown",
+              "availability": "unknown",
+              "sourceLabels": [
+                {
+                  "field": "category",
+                  "value": "Comedy"
+                }
+              ],
+              "notices": []
+            },
+            "evidence": [
+              {
+                "sourceId": "source:anna-spree-programme",
+                "runId": "run:anna-spree-training",
+                "url": "https://annaspree.de/veranstaltungen",
+                "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+                "excerpt": null
+              }
+            ],
+            "payloadHash": "d0021ec84b9d74ff3b9069fa46b94157c5371762c016fa6745a2f91e5ecfed76",
+            "firstSeenAt": "2026-12-31T16:20:00.000Z",
+            "lastSeenAt": "2026-12-31T16:20:00.000Z",
+            "lastConfirmedAt": "2026-12-31T16:20:00.000Z",
+            "lastConfirmedRunId": "run:anna-spree-training"
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:anna-spree-programme",
+                "runId": "run:anna-spree-training",
+                "url": "https://annaspree.de/veranstaltungen",
+                "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                "excerpt": null
+              }
+            ]
+          },
+          {
+            "code": "room-fallback",
+            "message": "No recognized room; using the main venue location",
+            "evidence": [
+              {
+                "sourceId": "source:anna-spree-programme",
+                "runId": "run:anna-spree-training",
+                "url": "https://annaspree.de/veranstaltungen",
+                "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+                "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+                "excerpt": null
+              }
+            ]
+          }
+        ]
+      },
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sami El Ayachi\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1790157035733-4be4b5e85b9.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">27.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Infotainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sami El Ayachi</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Der zugewandte Hund!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\r\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmucoyohq00051h2d4clowe54\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sandra Hunke - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1780490517622-i8xrdqtvy4s.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">14:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Entertainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sandra Hunke - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Baumädchen Live - Die Rakete der Träume</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"James McCann\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">James McCann</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Live And In The Flesh</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmxilv45h0000cwioyrr7d4ll\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"James McCann\\\",\\\"title\\\":\\\"Live And In The Fl\"])</script><script>self.__next_f.push([1,\"esh\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\\\",\\\"fotoPath\\\":\\\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\\\"},{\\\"id\\\":\\\"cmpy22zy10004x3nm6p8onyuh\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"14:00 Uhr\\\",\\\"category\\\":\\\"Entertainment\\\",\\\"kuenstler\\\":\\\"Sandra Hunke - ABGESAGT\\\",\\\"title\\\":\\\"Baumädchen Live - Die Rakete der Träume\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\\\",\\\"fotoPath\\\":\\\"/uploads/1780490517622-i8xrdqtvy4s.jpg\\\"},{\\\"id\\\":\\\"cmucoyohq00051h2d4clowe54\\\",\\\"date\\\":\\\"27.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Infotainment\\\",\\\"kuenstler\\\":\\\"Sami El Ayachi\\\",\\\"title\\\":\\\"Der zugewandte Hund!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\\\\r\\\\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmucoyohq00051h2d4clowe54\\\",\\\"fotoPath\\\":\\\"/uploads/1790157035733-4be4b5e85b9.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T17:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-previous-good",
+      "startedAt": "2026-12-31T17:20:00.000Z",
+      "finishedAt": "2026-12-31T17:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:anna-spree-programme",
+          "runId": "run:anna-spree-previous-good",
+          "url": "https://annaspree.de/veranstaltungen",
+          "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+          "locator": "#main-content links + events flight inventory",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-16",
+            "to": "2027-01-16"
+          },
+          "locationIds": [
+            "location:anna-spree"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-previous-good",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "#main-content links + events flight inventory",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-previous-good",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+                  "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "room-fallback",
+              "message": "No recognized room; using the main venue location",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-previous-good",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+                  "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                  "excerpt": null
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:4beab1993198d4bbdec1fd21be5f3b730f733feaeb81742cb16e57ef1a1ef682",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmpy22zy10004x3nm6p8onyuh",
+            "nativePerformanceId": "cmpy22zy10004x3nm6p8onyuh",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmpy22zy10004x3nm6p8onyuh",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Sandra Hunke - ABGESAGT",
+            "description": "Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "14:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T13:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "14:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "16.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "cancelled",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Entertainment"
+              }
+            ],
+            "notices": [
+              {
+                "kind": "cancellation",
+                "text": "ABGESAGT",
+                "priorSchedule": null,
+                "priorLocationIds": [],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:anna-spree-programme",
+                    "runId": "run:anna-spree-previous-good",
+                    "url": "https://annaspree.de/veranstaltungen",
+                    "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+                    "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-previous-good",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "2685b2f2dafbf19718b4ba474fcbc7253082fdd8bbb62f50b7fbe4d59c43bd27",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T17:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T17:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:bac596341b198ed4f8664884d28b9c80d454aebfb7da7ff1506fe2fc0c3fc17e",
+          "identity": {
+            "sourceId": "source:anna-spree-programme",
+            "occurrenceKey": "native:cmxilv45h0000cwioyrr7d4ll",
+            "nativePerformanceId": "cmxilv45h0000cwioyrr7d4ll",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+          "detailUrl": "https://annaspree.de/veranstaltungen/cmxilv45h0000cwioyrr7d4ll",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "James McCann",
+            "description": "Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…",
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T19:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "20:00 Uhr",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "16.01.2027"
+            },
+            "locationIds": [
+              "location:anna-spree"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "category",
+                "value": "Comedy"
+              }
+            ],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-previous-good",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "d0021ec84b9d74ff3b9069fa46b94157c5371762c016fa6745a2f91e5ecfed76",
+          "firstSeenAt": "2026-12-31T16:20:00.000Z",
+          "lastSeenAt": "2026-12-31T17:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T17:20:00.000Z",
+          "lastConfirmedRunId": "run:anna-spree-previous-good"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-previous-good",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmxilv45h0000cwioyrr7d4ll",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "room-fallback",
+          "message": "No recognized room; using the main venue location",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-previous-good",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "25fc535f1f1f03b04805a8e8fb1e871a3e3b423a0725c29cd067d721f57f2481",
+              "locator": "events/cmpy22zy10004x3nm6p8onyuh",
+              "excerpt": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "bounded-empty",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-bounded-empty",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-17",
+        "to": "2027-01-20"
+      },
+      "referenceTime": "2026-12-31T16:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Pam Pengco\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1777982861404-ukld1wopjt8.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">08.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Pam Pengco</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Ich entschuldige mich im Voraus!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmosl380v000xacdlg5dqv420\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sandra Hunke - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1780490517622-i8xrdqtvy4s.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">14:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Entertainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sandra Hunke - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Baumädchen Live - Die Rakete der Träume</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"James McCann\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">James McCann</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Live And In The Flesh</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sami El Ayachi\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1790157035733-4be4b5e85b9.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">27.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Infotainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sami El Ayachi</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Der zugewandte Hund!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\r\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmucoyohq00051h2d4clowe54\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmosl380v000xacdlg5dqv420\\\",\\\"date\\\":\\\"08.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Pam Pengco\\\",\\\"title\\\":\\\"Ich entschuldige mich im Voraus!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmosl380v000xacdlg5dqv420\\\",\\\"fotoPath\\\":\\\"/uploads/1777982861404-ukld1wopjt8.jpg\\\"},{\\\"id\\\":\\\"cmpy22zy10004x3nm6p8onyuh\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"14:00 Uhr\\\",\\\"category\\\":\\\"Entertainment\\\",\\\"kuenstler\\\":\\\"Sandra Hunke - ABGESAGT\\\",\\\"title\\\":\\\"Baumädchen Live - Die Rakete der Träume\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\\\",\\\"fotoPath\\\":\\\"/uploads/1780490517622-i8xrdqtvy4s.jpg\\\"},{\\\"id\\\":\\\"cmxilv45h0000cwioyrr7d4ll\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"James McCann\\\",\\\"title\\\":\\\"Live And In The Flesh\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\\\",\\\"fotoPath\\\":\\\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\\\"},{\\\"id\\\":\\\"cmucoyohq00051h2d4clowe54\\\",\\\"date\\\":\\\"27.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Infotainment\\\",\\\"kuenstler\\\":\\\"Sami El Ayachi\\\",\\\"title\\\":\\\"Der zugewandte Hund!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\\\\r\\\\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmucoyohq00051h2d4clowe54\\\",\\\"fotoPath\\\":\\\"/uploads/1790157035733-4be4b5e85b9.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-bounded-empty",
+      "startedAt": "2026-12-31T16:20:00.000Z",
+      "finishedAt": "2026-12-31T16:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-17",
+        "to": "2027-01-20"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:anna-spree-programme",
+          "runId": "run:anna-spree-bounded-empty",
+          "url": "https://annaspree.de/veranstaltungen",
+          "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+          "locator": "#main-content links + events flight inventory",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-17",
+            "to": "2027-01-20"
+          },
+          "locationIds": [
+            "location:anna-spree"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-bounded-empty",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+              "locator": "#main-content links + events flight inventory",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-bounded-empty",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "17559bc0e98a7dfbef29c7674c94bc1dfd27299d43c49d91e81331eab0ca8d0d",
+              "locator": "#main-content links + events flight inventory",
+              "excerpt": null
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "observations": [],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "missing-card",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-missing-card",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "referenceTime": "2026-12-31T16:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Pam Pengco\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1777982861404-ukld1wopjt8.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">08.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Pam Pengco</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Ich entschuldige mich im Voraus!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmosl380v000xacdlg5dqv420\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sandra Hunke - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1780490517622-i8xrdqtvy4s.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">14:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Entertainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sandra Hunke - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Baumädchen Live - Die Rakete der Träume</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"James McCann\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">James McCann</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Live And In The Flesh</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"#missing\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sami El Ayachi\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1790157035733-4be4b5e85b9.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">27.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Infotainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sami El Ayachi</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Der zugewandte Hund!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\r\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmucoyohq00051h2d4clowe54\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmosl380v000xacdlg5dqv420\\\",\\\"date\\\":\\\"08.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Pam Pengco\\\",\\\"title\\\":\\\"Ich entschuldige mich im Voraus!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmosl380v000xacdlg5dqv420\\\",\\\"fotoPath\\\":\\\"/uploads/1777982861404-ukld1wopjt8.jpg\\\"},{\\\"id\\\":\\\"cmpy22zy10004x3nm6p8onyuh\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"14:00 Uhr\\\",\\\"category\\\":\\\"Entertainment\\\",\\\"kuenstler\\\":\\\"Sandra Hunke - ABGESAGT\\\",\\\"title\\\":\\\"Baumädchen Live - Die Rakete der Träume\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\\\",\\\"fotoPath\\\":\\\"/uploads/1780490517622-i8xrdqtvy4s.jpg\\\"},{\\\"id\\\":\\\"cmxilv45h0000cwioyrr7d4ll\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"James McCann\\\",\\\"title\\\":\\\"Live And In The Flesh\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\\\",\\\"fotoPath\\\":\\\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\\\"},{\\\"id\\\":\\\"cmucoyohq00051h2d4clowe54\\\",\\\"date\\\":\\\"27.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Infotainment\\\",\\\"kuenstler\\\":\\\"Sami El Ayachi\\\",\\\"title\\\":\\\"Der zugewandte Hund!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\\\\r\\\\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmucoyohq00051h2d4clowe54\\\",\\\"fotoPath\\\":\\\"/uploads/1790157035733-4be4b5e85b9.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "e0d6ebb730dcac80544b5fb2a93c15aa18f32e4247cd9a450a9f09d72f5ca3fe",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-missing-card",
+      "startedAt": "2026-12-31T16:20:00.000Z",
+      "finishedAt": "2026-12-31T16:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-16",
+            "to": "2027-01-16"
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "anna-spree-inventory-mismatch",
+              "message": "anna-spree-inventory-mismatch",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-missing-card",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "e0d6ebb730dcac80544b5fb2a93c15aa18f32e4247cd9a450a9f09d72f5ca3fe",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "anna-spree-inventory-mismatch",
+          "message": "anna-spree-inventory-mismatch",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-missing-card",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "e0d6ebb730dcac80544b5fb2a93c15aa18f32e4247cd9a450a9f09d72f5ca3fe",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "continuation",
+    "input": {
+      "sourceId": "source:anna-spree-programme",
+      "runId": "run:anna-spree-continuation",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "referenceTime": "2026-12-31T16:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://annaspree.de/veranstaltungen",
+          "body": "<main id=\"main-content\"><button>Alle</button><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Pam Pengco\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1777982861404-ukld1wopjt8.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">08.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Pam Pengco</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Ich entschuldige mich im Voraus!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmosl380v000xacdlg5dqv420\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sandra Hunke - ABGESAGT\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1780490517622-i8xrdqtvy4s.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">14:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Entertainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sandra Hunke - ABGESAGT</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Baumädchen Live - Die Rakete der Träume</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"James McCann\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">16.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Comedy</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">James McCann</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Live And In The Flesh</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><div class=\"bg-[#141B2D] border-[1.5px] border-[#D4AF37]/60 px-6 md:px-8 py-6 md:py-7 flex flex-col md:flex-row md:items-center gap-6 transition-transform duration-200 hover:-translate-y-1\" style=\"box-shadow:8px 8px 0px #B8902A\"><div class=\"flex-shrink-0 flex flex-row md:flex-col gap-4 md:gap-3 items-center md:items-start\"><div class=\"relative w-[110px] h-[110px] md:w-[120px] md:h-[120px] border-[1.5px] border-[#D4AF37] overflow-hidden bg-[#0B0F1A] flex-shrink-0\"><img alt=\"Sami El Ayachi\" loading=\"lazy\" decoding=\"async\" data-nimg=\"fill\" class=\"object-cover\" style=\"position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;filter:brightness(0.85) saturate(0.9) contrast(1.05)\" src=\"/uploads/1790157035733-4be4b5e85b9.jpg\"/></div><div class=\"flex flex-row md:flex-col gap-1\"><p class=\"font-clash text-[16px] md:text-[18px] font-medium text-[#D4AF37] uppercase leading-none\">27.01.2027</p><p class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#E8D4A0]/70 leading-tight\">20:00 Uhr</p></div></div><div class=\"flex-1 flex flex-col gap-2 min-w-0\"><div class=\"inline-flex\"><span class=\"font-inter text-[13px] md:text-[14px] font-medium text-[#D4AF37] uppercase border-[1.5px] border-[#D4AF37] rounded-full px-3 py-1 leading-none\">Infotainment</span></div><h3 class=\"font-clash text-[24px] sm:text-[28px] md:text-[36px] lg:text-[40px] font-medium text-[#E8D4A0] leading-tight break-words\">Sami El Ayachi</h3><p class=\"font-clash text-[18px] md:text-[20px] lg:text-[22px] font-medium text-[#E8D4A0]/70 leading-tight\">Der zugewandte Hund!</p><p class=\"font-inter text-[15px] md:text-[16px] lg:text-[17px] font-normal text-[#E8D4A0]/75 leading-relaxed mt-1\">Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\r\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…</p></div><div class=\"flex-shrink-0 self-center md:self-auto\"><a href=\"/veranstaltungen/cmucoyohq00051h2d4clowe54\" class=\"inline-flex items-center gap-2 px-6 md:px-8 py-4 md:py-5 rounded-pill bg-[#D4AF37] border-[1.5px] border-[#E8C56A] font-clash text-[16px] md:text-[20px] font-medium text-[#0B0F1A] leading-none transition-transform hover:translate-x-[-2px] hover:translate-y-[-2px]\" style=\"box-shadow:5px 5px 0px #B8902A\"><span aria-hidden=\"true\">→</span>Details</a></div></div><a rel=\"next\" href=\"?page=2\">Weiter</a></main><script>self.__next_f.push([1,\"8:[\\\"$\\\",\\\"$L21\\\",null,{\\\"events\\\":[{\\\"id\\\":\\\"cmosl380v000xacdlg5dqv420\\\",\\\"date\\\":\\\"08.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"Pam Pengco\\\",\\\"title\\\":\\\"Ich entschuldige mich im Voraus!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Unauffällig, schüchtern, natürlich. Keine Ahnung wer gemeint ist, aber nicht Pam Pengco, denn bei ihr wird kein Blatt vo…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmosl380v000xacdlg5dqv420\\\",\\\"fotoPath\\\":\\\"/uploads/1777982861404-ukld1wopjt8.jpg\\\"},{\\\"id\\\":\\\"cmpy22zy10004x3nm6p8onyuh\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"14:00 Uhr\\\",\\\"category\\\":\\\"Entertainment\\\",\\\"kuenstler\\\":\\\"Sandra Hunke - ABGESAGT\\\",\\\"title\\\":\\\"Baumädchen Live - Die Rakete der Träume\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Leider müssen wir mitteilen, dass die für den Sa., 16.01.2027 geplante Show mit Sandra Hunke in Berlin aus produktionste…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmpy22zy10004x3nm6p8onyuh\\\",\\\"fotoPath\\\":\\\"/uploads/1780490517622-i8xrdqtvy4s.jpg\\\"},{\\\"id\\\":\\\"cmxilv45h0000cwioyrr7d4ll\\\",\\\"date\\\":\\\"16.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Comedy\\\",\\\"kuenstler\\\":\\\"James McCann\\\",\\\"title\\\":\\\"Live And In The Flesh\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Mit seinem kompromisslosen Humor, scharfen Pointen und einer ordentlichen Portion australischem Charme erobert James Don…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmxilv45h0000cwioyrr7d4ll\\\",\\\"fotoPath\\\":\\\"/uploads/1fc4dd1c-8227-4b58-9f6a-121d76982379.webp\\\"},{\\\"id\\\":\\\"cmucoyohq00051h2d4clowe54\\\",\\\"date\\\":\\\"27.01.2027\\\",\\\"time\\\":\\\"20:00 Uhr\\\",\\\"category\\\":\\\"Infotainment\\\",\\\"kuenstler\\\":\\\"Sami El Ayachi\\\",\\\"title\\\":\\\"Der zugewandte Hund!\\\",\\\"subtitle\\\":\\\"$undefined\\\",\\\"description\\\":\\\"Der zugewandte Hund! Und warum er den zugewandten Menschen braucht.\\\\r\\\\nUnsere Hunde hören uns zu – auch dann, wenn wir kei…\\\",\\\"isPrimary\\\":false,\\\"detailsHref\\\":\\\"/veranstaltungen/cmucoyohq00051h2d4clowe54\\\",\\\"fotoPath\\\":\\\"/uploads/1790157035733-4be4b5e85b9.jpg\\\"}],\\\"allCategories\\\":[\\\"Comedy\\\",\\\"Infotainment\\\",\\\"Konzert\\\",\\\"Entertainment\\\"]}]\\n\"])</script>",
+          "captureHash": "d3011cb360ed8c34c7f796c53662f725904be200c22d457f6a8a38ab1b1b37d6",
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "status": 200,
+          "fetchedAt": "2026-12-31T16:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:anna-spree-programme",
+      "adapterVersion": "anna-spree-programme-v1",
+      "runId": "run:anna-spree-continuation",
+      "startedAt": "2026-12-31T16:20:00.000Z",
+      "finishedAt": "2026-12-31T16:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-16",
+        "to": "2027-01-16"
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-16",
+            "to": "2027-01-16"
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://annaspree.de/veranstaltungen"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "anna-spree-unexpected-continuation",
+              "message": "anna-spree-unexpected-continuation",
+              "evidence": [
+                {
+                  "sourceId": "source:anna-spree-programme",
+                  "runId": "run:anna-spree-continuation",
+                  "url": "https://annaspree.de/veranstaltungen",
+                  "captureHash": "d3011cb360ed8c34c7f796c53662f725904be200c22d457f6a8a38ab1b1b37d6",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "anna-spree-unexpected-continuation",
+          "message": "anna-spree-unexpected-continuation",
+          "evidence": [
+            {
+              "sourceId": "source:anna-spree-programme",
+              "runId": "run:anna-spree-continuation",
+              "url": "https://annaspree.de/veranstaltungen",
+              "captureHash": "d3011cb360ed8c34c7f796c53662f725904be200c22d457f6a8a38ab1b1b37d6",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]
