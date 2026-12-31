@@ -1,0 +1,3748 @@
+[
+  {
+    "id": "training",
+    "input": {
+      "sourceId": "source:velodrom-programme",
+      "runId": "run:velodrom-training",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:22:18.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.velodrom.de/events",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "5d09d7c3f2bda2f0e29a61ea17503ce04e4823c9e0aa03acdb9f640d17c40ab1",
+          "fetchedAt": "2026-12-31T16:21:19.464Z",
+          "body": "<ul class=\"performance-months\"><button value=\"2027-01\">2027-01</button></ul><div class=\"eventList\"><div class=\"eventMonths\"><h3>Januar 2027</h3></div><a class=\"ticketWrap velodrom concert \" href=\"/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2028-01-15\" data-month=\"01\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">15.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:15 Uhr</span><div class=\"event-title\"><span class=\"title\">\n                       Schlager&shy;champions\n                      <br />\n                       Das große Fest der Besten \n                    </span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2027-01-16\" data-month=\"01\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">16.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:15 Uhr</span><div class=\"event-title\"><span class=\"title\">\n                       Schlager&shy;champions\n                      <br />\n                       Das große Fest der Besten \n                    </span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/sixdays-freitag-feierabendrunde-velodrom-2027-01-29\" data-month=\"01\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">29.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:40 Uhr</span><div class=\"event-title\"><span class=\"title\">Sixdays Weekend - Feierabendrunde</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/sixdays-weekend-goldene-nacht-velodrom-2027-01-30\" data-month=\"01\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">30.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:40 Uhr</span><div class=\"event-title\"><span class=\"title\">Sixdays Weekend - Goldene Nacht</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:velodrom-programme",
+      "adapterVersion": "velodrom-programme-v1",
+      "runId": "run:velodrom-training",
+      "startedAt": "2026-12-31T16:22:18.000Z",
+      "finishedAt": "2026-12-31T16:22:18.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:velodrom-programme",
+          "runId": "run:velodrom-training",
+          "url": "https://www.velodrom.de/events",
+          "captureHash": "5d09d7c3f2bda2f0e29a61ea17503ce04e4823c9e0aa03acdb9f640d17c40ab1",
+          "locator": ".eventList",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:velodrom",
+            "location:velodrom-ufo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-training",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "5d09d7c3f2bda2f0e29a61ea17503ce04e4823c9e0aa03acdb9f640d17c40ab1",
+              "locator": ".eventList",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.velodrom.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 4,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:a7b094744293c8cdffc25bd8b68640795aad8fe2e8fdab400c10cfeb7318585a",
+          "eventUrl": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2027-01-16",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Schlagerchampions Das große Fest der Besten",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "20:15",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T19:15:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 16. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "51208bd1d5ee6549e9af67443fa5f6d44189adfa8656ce85c5f5b507f9a9ce53",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2027-01-16",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-training",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "5d09d7c3f2bda2f0e29a61ea17503ce04e4823c9e0aa03acdb9f640d17c40ab1",
+              "locator": ".eventList .ticketWrap[2]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7853b49cb8a47e2b326918ecbb5fbcfd15c5ce68e7d46a935007fe98a8f6bffa",
+          "eventUrl": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2028-01-15",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Schlagerchampions Das große Fest der Besten",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-15",
+                "localTime": "20:15",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-15T19:15:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 15. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "174a670d0d9e59418dfb770c905b68c83f5844c5b90836c4c64c401daca9b742",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2028-01-15",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-training",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "5d09d7c3f2bda2f0e29a61ea17503ce04e4823c9e0aa03acdb9f640d17c40ab1",
+              "locator": ".eventList .ticketWrap[1]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e8b26a0b8bd3617663d62fd4c1eb6d31eeca25ae9c411baf28b55204dead93dc",
+          "eventUrl": "https://www.velodrom.de/events/event/sixdays-freitag-feierabendrunde-velodrom-2027-01-29",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Sixdays Weekend - Feierabendrunde",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-29",
+                "localTime": "18:40",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-29T17:40:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 29. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "5ad2edb5d48f3b349600e22094968267fb7bb74db70ca5f5f5136431de7feb11",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/sixdays-freitag-feierabendrunde-velodrom-2027-01-29",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-training",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "5d09d7c3f2bda2f0e29a61ea17503ce04e4823c9e0aa03acdb9f640d17c40ab1",
+              "locator": ".eventList .ticketWrap[3]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-training"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f023ade58e13338e32ae0b06d5f0eb2834efaa49a99edd6ed0192f79d7e7397a",
+          "eventUrl": "https://www.velodrom.de/events/event/sixdays-weekend-goldene-nacht-velodrom-2027-01-30",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Sixdays Weekend - Goldene Nacht",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-30",
+                "localTime": "18:40",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-30T17:40:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 30. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "54448233aa2b45c23d74d4e8dfc07f36bc892b1915b9ff87d253a3c13f539ff2",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/sixdays-weekend-goldene-nacht-velodrom-2027-01-30",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-training",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "5d09d7c3f2bda2f0e29a61ea17503ce04e4823c9e0aa03acdb9f640d17c40ab1",
+              "locator": ".eventList .ticketWrap[4]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-training"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "held-out",
+    "input": {
+      "sourceId": "source:velodrom-programme",
+      "runId": "run:velodrom-held-out",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:22:18.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.velodrom.de/events",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "135ac81e78c2a4ca40e373a0e715f105c23c817babc93f63558b005e5a0b8bb7",
+          "fetchedAt": "2026-12-31T16:21:19.464Z",
+          "body": "<ul class=\"performance-months\"><button value=\"2027-04\">2027-04</button></ul><div class=\"eventList\"><div class=\"eventMonths\"><h3>April 2027</h3></div><a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/megadeth-ufo-2027-04-01\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Do.,</span> <span class=\"day\">01.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Megadeth</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap msh concert \" href=\"https://www.max-schmeling-halle.de/events/event/samra-capital-bra-max-schmeling-halle-2027-04-02\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Max-Schmeling-Halle</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">02.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Samra & Capital Bra</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available msh\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/ak-ausserkontrolle-ufo-2027-04-03\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">03.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">AK Ausserkontrolle</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:velodrom-programme",
+      "adapterVersion": "velodrom-programme-v1",
+      "runId": "run:velodrom-held-out",
+      "startedAt": "2026-12-31T16:22:18.000Z",
+      "finishedAt": "2026-12-31T16:22:18.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:velodrom-programme",
+          "runId": "run:velodrom-held-out",
+          "url": "https://www.velodrom.de/events",
+          "captureHash": "135ac81e78c2a4ca40e373a0e715f105c23c817babc93f63558b005e5a0b8bb7",
+          "locator": ".eventList",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:velodrom",
+            "location:velodrom-ufo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-held-out",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "135ac81e78c2a4ca40e373a0e715f105c23c817babc93f63558b005e5a0b8bb7",
+              "locator": ".eventList",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.velodrom.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 2,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:b4819db3d58c7d67d719b369c8ec804605a4c1bbd4be64f94e8156a81527110f",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/ak-ausserkontrolle-ufo-2027-04-03",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "AK Ausserkontrolle",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-03",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-03T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 03. April '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "04805e40cd196c79f5b80838e5d2e1377c1a485f1b3b267b1adb4a325ce95409",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/ak-ausserkontrolle-ufo-2027-04-03",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-held-out",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "135ac81e78c2a4ca40e373a0e715f105c23c817babc93f63558b005e5a0b8bb7",
+              "locator": ".eventList .ticketWrap[3]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-held-out"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:087dcf339cda597b87801e1da050cb53910f6aaa5b77e7194ea7e05336eaa446",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/megadeth-ufo-2027-04-01",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Megadeth",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-01",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-01T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do., 01. April '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "cacf1717bd808f71ff622965ce0192f2384f1ee2a75a5bf1ae75e1a68b94049e",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/megadeth-ufo-2027-04-01",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-held-out",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "135ac81e78c2a4ca40e373a0e715f105c23c817babc93f63558b005e5a0b8bb7",
+              "locator": ".eventList .ticketWrap[1]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-held-out"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "changed-layout",
+    "input": {
+      "sourceId": "source:velodrom-programme",
+      "runId": "run:velodrom-changed-layout",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:22:18.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.velodrom.de/events",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "eac5259bb148b1ea26d37803f074329f1fd2ce78d4024cc069e8aa827a3a65ec",
+          "fetchedAt": "2026-12-31T16:21:19.464Z",
+          "body": "<ul class=\"performance-months\"><button value=\"2027-01\">2027-01</button><button value=\"2027-02\">Feb 2027</button></ul><div class=\"eventList\"><div class=\"eventMonths\"><h3>Januar 2027</h3></div><a class=\"ticketWrap velodrom concert \" href=\"/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2028-01-15\" data-month=\"01\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">15.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:15 Uhr</span><div class=\"event-title\"><span class=\"title\">\n                       Schlager&shy;champions\n                      <br />\n                       Das große Fest der Besten \n                    </span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2027-01-16\" data-month=\"01\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">16.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:15 Uhr</span><div class=\"event-title\"><span class=\"title\">\n                       Schlager&shy;champions\n                      <br />\n                       Das große Fest der Besten \n                    </span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/sixdays-freitag-feierabendrunde-velodrom-2027-01-29\" data-month=\"01\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">29.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:40 Uhr</span><div class=\"event-title\"><span class=\"title\">Sixdays Weekend - Feierabendrunde</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/sixdays-weekend-goldene-nacht-velodrom-2027-01-30\" data-month=\"01\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">30.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:40 Uhr</span><div class=\"event-title\"><span class=\"title\">Sixdays Weekend - Goldene Nacht</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:velodrom-programme",
+      "adapterVersion": "velodrom-programme-v1",
+      "runId": "run:velodrom-changed-layout",
+      "startedAt": "2026-12-31T16:22:18.000Z",
+      "finishedAt": "2026-12-31T16:22:18.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.velodrom.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "velodrom-programme-month-closure",
+              "message": "velodrom-programme-month-closure",
+              "evidence": [
+                {
+                  "sourceId": "source:velodrom-programme",
+                  "runId": "run:velodrom-changed-layout",
+                  "url": "https://www.velodrom.de/events",
+                  "captureHash": "eac5259bb148b1ea26d37803f074329f1fd2ce78d4024cc069e8aa827a3a65ec",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "velodrom-programme-month-closure",
+          "message": "velodrom-programme-month-closure",
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-changed-layout",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "eac5259bb148b1ea26d37803f074329f1fd2ce78d4024cc069e8aa827a3a65ec",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "previous-good",
+    "input": {
+      "sourceId": "source:velodrom-programme",
+      "runId": "run:velodrom-previous-good",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:22:18.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.velodrom.de/events",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+          "fetchedAt": "2026-12-31T16:21:19.464Z",
+          "body": "<ul class=\"performance-months\"><button value=\"2027-01\">2027-01</button><button value=\"2027-02\">2027-02</button><button value=\"2027-03\">2027-03</button><button value=\"2027-04\">2027-04</button><button value=\"2027-05\">2027-05</button><button value=\"2027-10\">2027-10</button><button value=\"2027-11\">2027-11</button><button value=\"2027-12\">2027-12</button><button value=\"2028-02\">2028-02</button><button value=\"2028-04\">2028-04</button></ul><div class=\"eventList\"><div class=\"eventMonths\"><h3>Januar 2027</h3></div><a class=\"ticketWrap velodrom concert \" href=\"/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2028-01-15\" data-month=\"01\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">15.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:15 Uhr</span><div class=\"event-title\"><span class=\"title\">\n                       Schlager&shy;champions\n                      <br />\n                       Das große Fest der Besten \n                    </span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2027-01-16\" data-month=\"01\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">16.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:15 Uhr</span><div class=\"event-title\"><span class=\"title\">\n                       Schlager&shy;champions\n                      <br />\n                       Das große Fest der Besten \n                    </span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/sixdays-freitag-feierabendrunde-velodrom-2027-01-29\" data-month=\"01\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">29.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:40 Uhr</span><div class=\"event-title\"><span class=\"title\">Sixdays Weekend - Feierabendrunde</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/sixdays-weekend-goldene-nacht-velodrom-2027-01-30\" data-month=\"01\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">30.</span> <span class=\"month\">Januar</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:40 Uhr</span><div class=\"event-title\"><span class=\"title\">Sixdays Weekend - Goldene Nacht</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a><div class=\"eventMonths\"><h3>Februar 2027</h3></div><a class=\"ticketWrap velodrom sport \" href=\"/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-10\" data-month=\"02\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Mi.,</span> <span class=\"day\">10.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">12:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Europameisterschaften Bahn 2027</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-11\" data-month=\"02\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Do.,</span> <span class=\"day\">11.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">11:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Europameisterschaften Bahn 2027</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-12\" data-month=\"02\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">12.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">11:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Europameisterschaften Bahn 2027</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-13\" data-month=\"02\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">13.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">12:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Europameisterschaften Bahn 2027</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom sport \" href=\"/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-14\" data-month=\"02\" data-year=\"2027\" data-type=\"sport\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">14.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">10:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Europameisterschaften Bahn 2027</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/bullet-for-my-valentine-velodrom-2027-02-17\" data-month=\"02\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Mi.,</span> <span class=\"day\">17.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">19:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Bullet For My Valentine</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/john-summit-ufo-2027-02-18\" data-month=\"02\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Do.,</span> <span class=\"day\">18.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">John Summit</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/chase-status-ufo-2027-02-20\" data-month=\"02\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">20.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Chase & Status</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/manowar\" data-month=\"02\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Mi.,</span> <span class=\"day\">24.</span> <span class=\"month\">Februar</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Manowar</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a><div class=\"eventMonths\"><h3>März 2027</h3></div><a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-12-1830\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">12.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1030\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">13.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">10:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1430\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">13.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">14:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1830\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">13.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1100\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">14.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">11:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1500\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">14.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">15:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/tash-sultana-velodrom-2027-03-19\" data-month=\"03\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">19.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">19:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Tash Sultana</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/bhz-ufo-2027-03-25\" data-month=\"03\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Do.,</span> <span class=\"day\">25.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">BHZ</span></div><div class=\"ticket-status\"><span class=\"ticketSignal transfered ufo\">verlegt</span></div></a><div class=\"eventMonths\"><h3>April 2027</h3></div><a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/megadeth-ufo-2027-04-01\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Do.,</span> <span class=\"day\">01.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Megadeth</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/ak-ausserkontrolle-ufo-2027-04-03\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">03.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">AK Ausserkontrolle</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/trettmann-ufo-2027-04-04\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">04.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Trettmann</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/pa69-velodrom-2027-04-10\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">10.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">PA69</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/in-flames-trivium-velodrom-2027-04-11\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">11.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:00 Uhr</span><div class=\"event-title\"><span class=\"title\">IN FLAMES + TRIVIUM</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/2hollis-ufo-2027-04-16\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">16.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">2HOLLIS</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/in-extremo-feuerschwanz-ufo-2027-04-17\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">17.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:30 Uhr</span><div class=\"event-title\"><span class=\"title\">\n                       In Extremo & \n                      <br />\n                       Feuerschwanz \n                    </span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/thirty-seconds-to-mars-velodrom-2027-04-18\" data-month=\"04\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">18.</span> <span class=\"month\">April</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Thirty Seconds To Mars</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a><div class=\"eventMonths\"><h3>Mai 2027</h3></div><a class=\"ticketWrap velodrom concert \" href=\"/events/event/jennifer-rostock-2027-velodrom-2027-05-08\" data-month=\"05\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">08.</span> <span class=\"month\">Mai</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Jennifer Rostock</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/hilary-duff-velodrom-2027-05-12\" data-month=\"05\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Mi.,</span> <span class=\"day\">12.</span> <span class=\"month\">Mai</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Hilary Duff</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/morad-velodrom-2027-05-21\" data-month=\"05\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">21.</span> <span class=\"month\">Mai</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Morad</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a><div class=\"eventMonths\"><h3>Oktober 2027</h3></div><a class=\"ticketWrap velodrom concert \" href=\"/events/event/roy-bianco-die-abbrunzati-boys-velodrom-2027-10-09\" data-month=\"10\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">09.</span> <span class=\"month\">Oktober</span> <span class=\"year\">'27</span></span><span class=\"begin\">19:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Roy Bianco & Die Abbrunzati Boys</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a><div class=\"eventMonths\"><h3>November 2027</h3></div><a class=\"ticketWrap velodrom concert \" href=\"/events/event/heilung-velodrom-2027-11-20\" data-month=\"11\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">20.</span> <span class=\"month\">November</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Heilung</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom concert \" href=\"/events/event/souly-velodrom-2027-11-27\" data-month=\"11\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">27.</span> <span class=\"month\">November</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Souly</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a><div class=\"eventMonths\"><h3>Dezember 2027</h3></div><a class=\"ticketWrap velodrom concert \" href=\"/events/event/finch-velodrom-2027-12-18\" data-month=\"12\" data-year=\"2027\" data-type=\"concert\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">18.</span> <span class=\"month\">Dezember</span> <span class=\"year\">'27</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Finch</span></div><div class=\"ticket-status\"><span class=\"ticketSignal sold-out velodrom\">ausverkauft</span></div></a><div class=\"eventMonths\"><h3>Februar 2028</h3></div><a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/disarstar-ufo-2028-02-17\" data-month=\"02\" data-year=\"2028\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Do.,</span> <span class=\"day\">17.</span> <span class=\"month\">Februar</span> <span class=\"year\">'28</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Disarstar</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a><div class=\"eventMonths\"><h3>April 2028</h3></div><a class=\"ticketWrap ufo concert \" href=\"https://www.ufo-velodrom.de/events/event/meute-ufo-2028-04-06\" data-month=\"04\" data-year=\"2028\" data-type=\"concert\"><span class=\"location\">UFO</span><span class=\"date-output\"><span class=\"weekday\">Do.,</span> <span class=\"day\">06.</span> <span class=\"month\">April</span> <span class=\"year\">'28</span></span><span class=\"begin\">20:00 Uhr</span><div class=\"event-title\"><span class=\"title\">MEUTE</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available ufo\">Im Vorverkauf erhältlich</span></div></a></div>"
+        },
+        {
+          "url": "https://www.ufo-velodrom.de/events/event/bhz-ufo-2027-03-25",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "441d978c0a6456c82fc8c4497d86ca5ce851c4ed453b43c24072d0280a2087a3",
+          "fetchedAt": "2026-12-31T16:22:10.220Z",
+          "body": "<div class=\"eventSingle\"><h1 itemprop=\"name\">BHZ</h1><div class=\"performance transfered item-1 \">\n                    <h3 class=\"date\"><span class=\"weekday\">Do.,</span> <span class=\"day\">25.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></h3>\n                    <h4 class=\"times\">\n                      <span class=\"begin\"><time itemprop=\"startDate\" datetime=\"2027-03-25 20:00:00\" title=\"Beginn\">20:00&nbsp;Uhr</time></span>\n                      <span class=\"entrance\">\n                        <label>Einlass:</label>\n                         <time itemprop=\"doorTime\" datetime=\"2027-03-25 18:30:00\" title=\"Einlass\">18:30&nbsp;Uhr</time> \n                      </span>\n                    </h4></div><div class=\"event-content\"><p class=\"highlight\">Hinweis: Das Konzert wurde vom UFO in die Columbiahalle verlegt! Alle bisher&nbsp;erworbenen Tickets behalten ihre Gültigkeit.</p></div></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:velodrom-programme",
+      "adapterVersion": "velodrom-programme-v1",
+      "runId": "run:velodrom-previous-good",
+      "startedAt": "2026-12-31T16:22:18.000Z",
+      "finishedAt": "2026-12-31T16:22:18.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:velodrom-programme",
+          "runId": "run:velodrom-previous-good",
+          "url": "https://www.velodrom.de/events",
+          "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+          "locator": ".eventList",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 2,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [
+            "location:velodrom",
+            "location:velodrom-ufo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.velodrom.de/events",
+            "https://www.ufo-velodrom.de/events/event/bhz-ufo-2027-03-25"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 38,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:63942e3a6db9cf009f6d38520470b6f490b37689ef2a1aca540b51662ff28e02",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/2hollis-ufo-2027-04-16",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "2HOLLIS",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-16",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-16T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 16. April '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "6a532cbeb7055cff9afa4b4bd0bbeffcc2278018c6ddd35fb85b4f18ff1095cb",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/2hollis-ufo-2027-04-16",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[27]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b4819db3d58c7d67d719b369c8ec804605a4c1bbd4be64f94e8156a81527110f",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/ak-ausserkontrolle-ufo-2027-04-03",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "AK Ausserkontrolle",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-03",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-03T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 03. April '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "04805e40cd196c79f5b80838e5d2e1377c1a485f1b3b267b1adb4a325ce95409",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/ak-ausserkontrolle-ufo-2027-04-03",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[23]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f1fd71a7309870c9bce0564c4a303fcf24399179321dfc4767ffdbb72f154484",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/bhz-ufo-2027-03-25",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "BHZ",
+            "kind": "notice",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-25",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-25T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do., 25. März '27"
+            },
+            "locationIds": [],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "verlegt"
+              }
+            ],
+            "notices": [
+              {
+                "kind": "relocation",
+                "text": "Hinweis: Das Konzert wurde vom UFO in die Columbiahalle verlegt! Alle bisher erworbenen Tickets behalten ihre Gültigkeit.",
+                "priorSchedule": null,
+                "priorLocationIds": [
+                  "location:velodrom-ufo"
+                ],
+                "replacementOccurrenceId": null,
+                "evidence": [
+                  {
+                    "sourceId": "source:velodrom-programme",
+                    "runId": "run:velodrom-previous-good",
+                    "url": "https://www.ufo-velodrom.de/events/event/bhz-ufo-2027-03-25",
+                    "captureHash": "441d978c0a6456c82fc8c4497d86ca5ce851c4ed453b43c24072d0280a2087a3",
+                    "locator": ".eventSingle .event-content",
+                    "excerpt": null
+                  }
+                ]
+              }
+            ]
+          },
+          "payloadHash": "b7a3b5d24844dcf6499b6250d9fab8e647b6be4cb0bdf1f36918a4fd4bdc5e40",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/bhz-ufo-2027-03-25",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.ufo-velodrom.de/events/event/bhz-ufo-2027-03-25",
+              "captureHash": "441d978c0a6456c82fc8c4497d86ca5ce851c4ed453b43c24072d0280a2087a3",
+              "locator": ".eventSingle .event-content",
+              "excerpt": null
+            },
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:484e13d3b56dd000b632c049a96e7428056ec9da4ff6125ca2d6f26fd8e39471",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/chase-status-ufo-2027-02-20",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Chase & Status",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-20",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-20T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 20. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "395fc9134f354962605527738f70d7f8c4340fdbf9c0f6c1fd6a746b66e6775f",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/chase-status-ufo-2027-02-20",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[12]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7376609636a5ff6b08c2ba128a11e73a11aa3f1149bb6c5295a7b322fb675f1b",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/disarstar-ufo-2028-02-17",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disarstar",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2028-02-17",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-02-17T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do., 17. Februar '28"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "66665a4e84b1c14eda0b5e720784224677750ca87bfae578c9585074ea012477",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/disarstar-ufo-2028-02-17",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[37]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b5c4cf8c4649599b3733396fb942ff5b4f71d92511acd0ae902664ff04f68589",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/in-extremo-feuerschwanz-ufo-2027-04-17",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "In Extremo & Feuerschwanz",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-17",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-17T16:30:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 17. April '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "e4b862007eeb232ee1c01377f6ab5c05a6a849f2a0ff7646bde6bc8730732ff1",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/in-extremo-feuerschwanz-ufo-2027-04-17",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[28]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:df821b8f60b3527311a6feb78067bc4a44b53907b1dd229a85ed1985644bb0f6",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/john-summit-ufo-2027-02-18",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "John Summit",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-18T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do., 18. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "9a7a5d9602d572eecc9f74c48e6d289dcaf5b5f24a2f30fb919d06c38d345d4e",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/john-summit-ufo-2027-02-18",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[11]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:d3d5c90c564498f9e05bdfcf4e026d60af139404df30bd951a321c059cf08117",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/manowar",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Manowar",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-24",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-24T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi., 24. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "2951130495e730cba04de384461f894cd670b2a8f1d7882a32bff226ecaee471",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/manowar",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[13]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:087dcf339cda597b87801e1da050cb53910f6aaa5b77e7194ea7e05336eaa446",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/megadeth-ufo-2027-04-01",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Megadeth",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-01",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-01T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do., 01. April '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "cacf1717bd808f71ff622965ce0192f2384f1ee2a75a5bf1ae75e1a68b94049e",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/megadeth-ufo-2027-04-01",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[22]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7d85e8ab5f063525e28d9d82797fe7d5d07481c94dcc36b943fba7cc79f2f870",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/meute-ufo-2028-04-06",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "MEUTE",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2028-04-06",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2028-04-06T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do., 06. April '28"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "456601a4a68150e1d5032fac5951b1ed03a5bab5da21c8101ddde1a9dbb29d8d",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/meute-ufo-2028-04-06",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[38]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:75e3c80f252aed495c3ae3c9b91c98b6b20a242af04921f631624ebcf9f741ac",
+          "eventUrl": "https://www.ufo-velodrom.de/events/event/trettmann-ufo-2027-04-04",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Trettmann",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-04",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-04T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So., 04. April '27"
+            },
+            "locationIds": [
+              "location:velodrom-ufo"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "862ed08a9bf86a9368e51211a3dd0166b659201cefdf807e31d8bf46f2f6a350",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.ufo-velodrom.de/events/event/trettmann-ufo-2027-04-04",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[24]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:67c25754a8cc452586e1d8f96aeda9e25192ca254d79fe90904965136a78c202",
+          "eventUrl": "https://www.velodrom.de/events/event/bullet-for-my-valentine-velodrom-2027-02-17",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Bullet For My Valentine",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-17",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-17T18:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi., 17. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "e0e4877bb81d58391b74f19c7b812887f0a0db694cfb9d9c7a7ba2dfc104680e",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/bullet-for-my-valentine-velodrom-2027-02-17",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[10]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0907053cccce8268c5c363c889939c0ce8b73c541589bbc0145d7bf1ab7066eb",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-12-1830",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-12",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-12T17:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 12. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "9e1d6910a969cbb6db420a165f2496a2867554387036ad2df3ef07bccffba09d",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-12-1830",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[14]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7bd1f927e75034b5b2110f82080a9522d26438ff5ccd30273af5942b475148cb",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1030",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-13",
+                "localTime": "10:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-13T09:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 13. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "ebd827a7d06de97b4fc8a9b4cd7fa6477b0bd5c7564bac980af51bc6f8bed9a2",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1030",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[15]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:205cc36d862f4a54ec38a41fe02db68479fdaafd40c05598f406978de64b4d39",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1430",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-13",
+                "localTime": "14:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-13T13:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 13. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "4db8908b87c4a43d78b3a035c28b420198998075d55b68fd91a7034bb3be56b0",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1430",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[16]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:250c4da824f092dc2dc387a7741e0fbd8b56c0962757b0a028413482b8d2c74c",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1830",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-13",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-13T17:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 13. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "de13b9261682451f294cd4c825e439ae53998b666546159e1d7b3414aca33d7c",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1830",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[17]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:62767873c566c22222ca84c85e75f5daf43e057874b22845b4e3a06ccedcb24e",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1100",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-14",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-14T10:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So., 14. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "515d1f848990b7d0ed59d9e34c99a777c2e88d146f9838ee8ab0e13511aa9a4d",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1100",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[18]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2e6a57ecd21a4df10eed9ef5f864218c00a3b2601f8b66e82672f0545611886c",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1500",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-14",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-14T14:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So., 14. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "da30a961f79e74628202b6bd419501e395850fc26bbf1ff80c3ba44e1b7dd759",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1500",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[19]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:8b36d270d89476c4fd76a86615cfd95c2841ebb8d82592221abd4608977a07c4",
+          "eventUrl": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-10",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Europameisterschaften Bahn 2027",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-10",
+                "localTime": "12:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-10T11:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi., 10. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "c2dda451f297e6f2857bd2ff39db6b7451abe8acad633294a430d127c3dc6eef",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-10",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[5]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:035ec3ba2ccbdb9c8c5ca9b1ee142874327a549db417076c39385cffded090dc",
+          "eventUrl": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-11",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Europameisterschaften Bahn 2027",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-11",
+                "localTime": "11:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-11T10:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Do., 11. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "6148b6de21ce0a45a20b2338c1ac1f61f7759ea3e9922faf28138d60653395fa",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-11",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[6]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:061383fce3f542b4a65196d45a6d9b704d0846e7587432901bee8eb5e5ad0e4f",
+          "eventUrl": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-12",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Europameisterschaften Bahn 2027",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-12",
+                "localTime": "11:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-12T10:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 12. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "0d9328eba81d6849fbb1e7c65c7164d791ceb7ffa140f012773dae6fe6ed49d7",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-12",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[7]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:8814952c704d49cb37c69d71cc82f9981d7e16f9b662b55d5d4ad4238acf630e",
+          "eventUrl": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-13",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Europameisterschaften Bahn 2027",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-13",
+                "localTime": "12:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-13T11:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 13. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "f94da1122ad63101d3e3e4250c504d5ce33c86bcda270bb22968c57fc115ae1d",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-13",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[8]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:385335769a17f6b11d5aa07285133f126d5baafe9a9753dd6f51bfa3c49aed26",
+          "eventUrl": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-14",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Europameisterschaften Bahn 2027",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-14",
+                "localTime": "10:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-14T09:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So., 14. Februar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "0cd33ac74cb88a5fd61178e7a4d49fe0a64b6bf1d77116d87665642cdc5de9d2",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/europameisterschaften-bahn-2027-velodrom-2027-02-14",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[9]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:ec3e2032750a3097570017daf516efb1f72ef120cbfd28bb54a394c046f6e941",
+          "eventUrl": "https://www.velodrom.de/events/event/finch-velodrom-2027-12-18",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Finch",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-12-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-12-18T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 18. Dezember '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "sold_out",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "ausverkauft"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "731e2b1234563702a300373399114d663d4a28f6bffe2c29e112bc6cb8cae327",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/finch-velodrom-2027-12-18",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[36]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:05d071e18788d5b666b6d1ad988f0f8292f1110456b5f3881cc69a94aa9dedf4",
+          "eventUrl": "https://www.velodrom.de/events/event/heilung-velodrom-2027-11-20",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Heilung",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-11-20",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-11-20T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 20. November '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "d9c571bb48f4a2b13fae3d2e0ccb16f928e5f300c21b7e2e8c245d8c304d4555",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/heilung-velodrom-2027-11-20",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[34]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c0bb1fe1dcbdda04b86ece3ea8eb38f69dcca9d662b5b55fcaa4a0ab4ac5c4cc",
+          "eventUrl": "https://www.velodrom.de/events/event/hilary-duff-velodrom-2027-05-12",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Hilary Duff",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-12",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-12T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Mi., 12. Mai '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "eb30d347e75970eb83adda7893cd23a23093eae25478bc4b790d8d224fb398fc",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/hilary-duff-velodrom-2027-05-12",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[31]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:995e4fb479da704c6b9ba170b7fa0b1d183475ab5253c50a4d5998b0f9c40637",
+          "eventUrl": "https://www.velodrom.de/events/event/in-flames-trivium-velodrom-2027-04-11",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "IN FLAMES + TRIVIUM",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-11",
+                "localTime": "18:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-11T16:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So., 11. April '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "66e778a1aef60daa4e01e9a27f0d8a43b66ea653c5408822e8144e651903301a",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/in-flames-trivium-velodrom-2027-04-11",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[26]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:70772cc264c8e8398f75594e7f47b2ea421841b3c20588a93a5b60fca362be5c",
+          "eventUrl": "https://www.velodrom.de/events/event/jennifer-rostock-2027-velodrom-2027-05-08",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Jennifer Rostock",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-08",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-08T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 08. Mai '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "c047204d6fbcda2c20eb056bb4015980386e6405e8119dab179a852e13dc5a5a",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/jennifer-rostock-2027-velodrom-2027-05-08",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[30]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:b37886f61f42b6a13f627859ea7c8bdee645589c5901e81856dd73df3b9b7a5f",
+          "eventUrl": "https://www.velodrom.de/events/event/morad-velodrom-2027-05-21",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Morad",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-05-21",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-05-21T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 21. Mai '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "91089f38406981b12f2039a97a7fd9e4ff9abd24e4ce596d94c96c4d826222a3",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/morad-velodrom-2027-05-21",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[32]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:2fa0931ad8892e3840ce3aa183d3b26cbc02ed426cbe0095a04cb838e4c9b74b",
+          "eventUrl": "https://www.velodrom.de/events/event/pa69-velodrom-2027-04-10",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "PA69",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-10",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-10T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 10. April '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "17fce8d0a59c7efde9d554b8f28f528da5dba5b1dcd705cf0c545fba71535970",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/pa69-velodrom-2027-04-10",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[25]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:437e0af33e261597fe6b43863c7869fc8cb7568d02ecf011de17a43aefa90dda",
+          "eventUrl": "https://www.velodrom.de/events/event/roy-bianco-die-abbrunzati-boys-velodrom-2027-10-09",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Roy Bianco & Die Abbrunzati Boys",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-10-09",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-10-09T17:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 09. Oktober '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "19cba57a218a306659bd29ce1d97f4e6580da56ae28eb25f0a84de0f742055d1",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/roy-bianco-die-abbrunzati-boys-velodrom-2027-10-09",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[33]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:a7b094744293c8cdffc25bd8b68640795aad8fe2e8fdab400c10cfeb7318585a",
+          "eventUrl": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2027-01-16",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Schlagerchampions Das große Fest der Besten",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-16",
+                "localTime": "20:15",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-16T19:15:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 16. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "51208bd1d5ee6549e9af67443fa5f6d44189adfa8656ce85c5f5b507f9a9ce53",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2027-01-16",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[2]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:7853b49cb8a47e2b326918ecbb5fbcfd15c5ce68e7d46a935007fe98a8f6bffa",
+          "eventUrl": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2028-01-15",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Schlagerchampions Das große Fest der Besten",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-15",
+                "localTime": "20:15",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-15T19:15:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 15. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "174a670d0d9e59418dfb770c905b68c83f5844c5b90836c4c64c401daca9b742",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/schlagerchampions-2027das-grosse-fest-der-besten-velodrom-2028-01-15",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[1]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:e8b26a0b8bd3617663d62fd4c1eb6d31eeca25ae9c411baf28b55204dead93dc",
+          "eventUrl": "https://www.velodrom.de/events/event/sixdays-freitag-feierabendrunde-velodrom-2027-01-29",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Sixdays Weekend - Feierabendrunde",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-29",
+                "localTime": "18:40",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-29T17:40:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 29. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "5ad2edb5d48f3b349600e22094968267fb7bb74db70ca5f5f5136431de7feb11",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/sixdays-freitag-feierabendrunde-velodrom-2027-01-29",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[3]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:f023ade58e13338e32ae0b06d5f0eb2834efaa49a99edd6ed0192f79d7e7397a",
+          "eventUrl": "https://www.velodrom.de/events/event/sixdays-weekend-goldene-nacht-velodrom-2027-01-30",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Sixdays Weekend - Goldene Nacht",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-01-30",
+                "localTime": "18:40",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-01-30T17:40:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 30. Januar '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "sport"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "54448233aa2b45c23d74d4e8dfc07f36bc892b1915b9ff87d253a3c13f539ff2",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/sixdays-weekend-goldene-nacht-velodrom-2027-01-30",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[4]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:c36579862bbfcf04b8ac859e7b5e2df961e847d6decdbe283d48a9dc5e29ecc9",
+          "eventUrl": "https://www.velodrom.de/events/event/souly-velodrom-2027-11-27",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Souly",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-11-27",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-11-27T19:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 27. November '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "84d3000e65b4e15f36750e840553e79c1c7181e82ad0ada1d31a4b0445b06d87",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/souly-velodrom-2027-11-27",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[35]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:df12cd2825f78f4ab731e79c7bcd3bc088f63f76f6e7b24c4a8d1927b8705916",
+          "eventUrl": "https://www.velodrom.de/events/event/tash-sultana-velodrom-2027-03-19",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Tash Sultana",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-19",
+                "localTime": "19:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-19T18:00:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Fr., 19. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "104680d7094a93e51b5766742ac0919aefed553c4ecb6ad0bce30ad240aee2f3",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/tash-sultana-velodrom-2027-03-19",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[20]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:0ba30e998787db29edaf61390b1c8e8b8bac218adc00c46ed6687878a952c517",
+          "eventUrl": "https://www.velodrom.de/events/event/thirty-seconds-to-mars-velodrom-2027-04-18",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Thirty Seconds To Mars",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-04-18",
+                "localTime": "20:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-04-18T18:00:00.000Z",
+                "offset": "+02:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "So., 18. April '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "concert"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "e95976a757d198e1dea012e1bfb0c2756ccc33069cca3e74f65caf9033299a85",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/thirty-seconds-to-mars-velodrom-2027-04-18",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-previous-good",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "6b0dc8e8dcd07ac786bb302d746b9d6136a40689aa72d67ec8babda140726ada",
+              "locator": ".eventList .ticketWrap[29]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-previous-good"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "same-day-scope",
+    "input": {
+      "sourceId": "source:velodrom-programme",
+      "runId": "run:velodrom-same-day-scope",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-03-13",
+        "to": "2027-03-13"
+      },
+      "referenceTime": "2026-12-31T16:22:18.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.velodrom.de/events",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "c44a57fe74948f14d024749a011346c06fde359f063d1901fa59756193fcb3fb",
+          "fetchedAt": "2026-12-31T16:21:19.464Z",
+          "body": "<ul class=\"performance-months\"><button value=\"2027-03\">2027-03</button></ul><div class=\"eventList\"><div class=\"eventMonths\"><h3>März 2027</h3></div><a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-12-1830\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Fr.,</span> <span class=\"day\">12.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1030\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">13.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">10:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1430\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">13.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">14:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1830\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">Sa.,</span> <span class=\"day\">13.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">18:30 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1100\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">14.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">11:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a>\n<a class=\"ticketWrap velodrom show \" href=\"/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-14-1500\" data-month=\"03\" data-year=\"2027\" data-type=\"show\"><span class=\"location\">Velodrom</span><span class=\"date-output\"><span class=\"weekday\">So.,</span> <span class=\"day\">14.</span> <span class=\"month\">März</span> <span class=\"year\">'27</span></span><span class=\"begin\">15:00 Uhr</span><div class=\"event-title\"><span class=\"title\">Disney On Ice präsentiert Mickys Magische Momente</span></div><div class=\"ticket-status\"><span class=\"ticketSignal available velodrom\">Im Vorverkauf erhältlich</span></div></a></div>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:velodrom-programme",
+      "adapterVersion": "velodrom-programme-v1",
+      "runId": "run:velodrom-same-day-scope",
+      "startedAt": "2026-12-31T16:22:18.000Z",
+      "finishedAt": "2026-12-31T16:22:18.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-03-13",
+        "to": "2027-03-13"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:velodrom-programme",
+          "runId": "run:velodrom-same-day-scope",
+          "url": "https://www.velodrom.de/events",
+          "captureHash": "c44a57fe74948f14d024749a011346c06fde359f063d1901fa59756193fcb3fb",
+          "locator": ".eventList",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-03-13",
+            "to": "2027-03-13"
+          },
+          "locationIds": [
+            "location:velodrom",
+            "location:velodrom-ufo"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-same-day-scope",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "c44a57fe74948f14d024749a011346c06fde359f063d1901fa59756193fcb3fb",
+              "locator": ".eventList",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://www.velodrom.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 3,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:7bd1f927e75034b5b2110f82080a9522d26438ff5ccd30273af5942b475148cb",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1030",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-13",
+                "localTime": "10:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-13T09:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 13. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "ebd827a7d06de97b4fc8a9b4cd7fa6477b0bd5c7564bac980af51bc6f8bed9a2",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1030",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-same-day-scope",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "c44a57fe74948f14d024749a011346c06fde359f063d1901fa59756193fcb3fb",
+              "locator": ".eventList .ticketWrap[2]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-same-day-scope"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:205cc36d862f4a54ec38a41fe02db68479fdaafd40c05598f406978de64b4d39",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1430",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-13",
+                "localTime": "14:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-13T13:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 13. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "4db8908b87c4a43d78b3a035c28b420198998075d55b68fd91a7034bb3be56b0",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1430",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-same-day-scope",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "c44a57fe74948f14d024749a011346c06fde359f063d1901fa59756193fcb3fb",
+              "locator": ".eventList .ticketWrap[3]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-same-day-scope"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "observation:250c4da824f092dc2dc387a7741e0fbd8b56c0962757b0a028413482b8d2c74c",
+          "eventUrl": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1830",
+          "detailUrl": null,
+          "ticketUrls": [],
+          "facts": {
+            "title": "Disney On Ice präsentiert Mickys Magische Momente",
+            "kind": "performance",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-03-13",
+                "localTime": "18:30",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-03-13T17:30:00.000Z",
+                "offset": "+01:00",
+                "interpretation": "source-berlin-clock",
+                "rawText": null
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "Sa., 13. März '27"
+            },
+            "locationIds": [
+              "location:velodrom"
+            ],
+            "lifecycle": "unknown",
+            "availability": "available",
+            "sourceLabels": [
+              {
+                "field": "event-type",
+                "value": "show"
+              },
+              {
+                "field": "ticket-status",
+                "value": "Im Vorverkauf erhältlich"
+              }
+            ],
+            "notices": []
+          },
+          "payloadHash": "de13b9261682451f294cd4c825e439ae53998b666546159e1d7b3414aca33d7c",
+          "identity": {
+            "sourceId": "source:velodrom-programme",
+            "occurrenceKey": "https://www.velodrom.de/events/event/disney-on-ice-praesentiert-mickys-magische-momente-velodrom-2027-03-13-1830",
+            "nativePerformanceId": null,
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "occurrence_url"
+          },
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-same-day-scope",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "c44a57fe74948f14d024749a011346c06fde359f063d1901fa59756193fcb3fb",
+              "locator": ".eventList .ticketWrap[4]",
+              "excerpt": null
+            }
+          ],
+          "firstSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastSeenAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedAt": "2026-12-31T16:22:18.000Z",
+          "lastConfirmedRunId": "run:velodrom-same-day-scope"
+        }
+      ],
+      "diagnostics": []
+    }
+  },
+  {
+    "id": "challenge",
+    "input": {
+      "sourceId": "source:velodrom-programme",
+      "runId": "run:velodrom-challenge",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "referenceTime": "2026-12-31T16:22:18.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.velodrom.de/events",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8",
+          "representation": "html",
+          "captureHash": "db0c3a9552fb0a6a843a78642589eab7d0a5e1554fb86e0f9c3e8d4aeb0f2bde",
+          "fetchedAt": "2026-12-31T16:21:19.464Z",
+          "body": "<html><title>One moment, please...</title></html>"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:velodrom-programme",
+      "adapterVersion": "velodrom-programme-v1",
+      "runId": "run:velodrom-challenge",
+      "startedAt": "2026-12-31T16:22:18.000Z",
+      "finishedAt": "2026-12-31T16:22:18.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2026-12-31",
+        "to": null
+      },
+      "status": "partial",
+      "scopeComplete": false,
+      "scopeEvidence": [],
+      "requestCount": 1,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2026-12-31",
+            "to": null
+          },
+          "locationIds": [],
+          "complete": false,
+          "termination": "failed",
+          "terminationEvidence": [],
+          "visitedUrls": [
+            "https://www.velodrom.de/events"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 0,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": [
+            {
+              "code": "velodrom-programme-layout",
+              "message": "velodrom-programme-layout",
+              "evidence": [
+                {
+                  "sourceId": "source:velodrom-programme",
+                  "runId": "run:velodrom-challenge",
+                  "url": "https://www.velodrom.de/events",
+                  "captureHash": "db0c3a9552fb0a6a843a78642589eab7d0a5e1554fb86e0f9c3e8d4aeb0f2bde",
+                  "locator": "response",
+                  "excerpt": null
+                }
+              ]
+            },
+            {
+              "code": "termination-proof-required",
+              "message": "termination-proof-required",
+              "evidence": []
+            },
+            {
+              "code": "unexplained-empty",
+              "message": "unexplained-empty",
+              "evidence": []
+            }
+          ]
+        }
+      ],
+      "observations": [],
+      "diagnostics": [
+        {
+          "code": "velodrom-programme-layout",
+          "message": "velodrom-programme-layout",
+          "evidence": [
+            {
+              "sourceId": "source:velodrom-programme",
+              "runId": "run:velodrom-challenge",
+              "url": "https://www.velodrom.de/events",
+              "captureHash": "db0c3a9552fb0a6a843a78642589eab7d0a5e1554fb86e0f9c3e8d4aeb0f2bde",
+              "locator": "response",
+              "excerpt": null
+            }
+          ]
+        },
+        {
+          "code": "termination-proof-required",
+          "message": "termination-proof-required",
+          "evidence": []
+        },
+        {
+          "code": "unexplained-empty",
+          "message": "unexplained-empty",
+          "evidence": []
+        }
+      ]
+    }
+  }
+]
