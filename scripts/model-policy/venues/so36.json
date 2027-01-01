@@ -143,6 +143,20 @@
           "replacesPromotionHash": "27226f21bc43778b173817d21329a698bd28dca26085d9dc55dedfe9e8f2ad49"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/so36/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "so36",
+          "version": "so36-programme-v16",
+          "bundleHash": "e9abe16aa9b9594050179a7f5ecdcefac7ba35affa6023c0115b7d2d91ed5812",
+          "promotionHash": "540c8758424874e63c65d4c9da0982086ce98d29633d943d50c261d62d47b1a4",
+          "replayEvidenceHash": "6b429b7588e3c1b3939ae478f1d8d219165c044da3ff1a20abc58e14929097be",
+          "replacesPromotionHash": "ccdb92957e4048bca2210d762496f1e3a95fe3257a7f773ad69bdc5907ce698e"
+        }
+      ]
     }
   ]
 }

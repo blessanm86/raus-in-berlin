@@ -61,6 +61,16 @@ const expected: Record<
     dropped: 'row-dropped-missing-date',
     dropCount: 5,
   },
+  'overlapping-ticket-ranges': {
+    ids: ['100410', '102571', '103291', '103403', '103405', '105160', '105394', '96641'],
+    dropped: 'row-dropped-missing-date',
+    dropCount: 2,
+  },
+  'ticket-ranges-at-end-boundary': {
+    ids: [],
+    dropped: 'row-dropped-missing-date',
+    dropCount: 2,
+  },
 };
 
 it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock')).each(cases)(
@@ -101,13 +111,14 @@ it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock')).ea
       },
     );
     const { ids, rejection, dropped, dropCount = 1 } = expected[id]!;
-    const overLimit = id === 'mostly-unresolved-relocations';
+    const overLimit =
+      id === 'mostly-unresolved-relocations' || id === 'ticket-ranges-at-end-boundary';
     expect(requests).toEqual(responses.map(({ url }) => url));
     expect(result.disposition).toBe(rejection || overLimit ? 'quarantined' : 'accepted');
     const [source] = result.sources;
     expect(source!.observations.map((row) => row.identity.nativePerformanceId)).toEqual(ids);
     const partition = source!.partitions[0]!;
-    expect(partition.complete).toBe(!rejection);
+    expect(partition.complete).toBe(!rejection && id !== 'ticket-ranges-at-end-boundary');
     if (rejection) expect(source!.diagnostics.map(({ code }) => code)).toContain(rejection);
     if (dropped) {
       const drops = source!.diagnostics.filter(({ code }) => code.startsWith('row-dropped-'));
@@ -116,6 +127,12 @@ it.skipIf(!process.env.GITHUB_ACTIONS && !existsSync('/var/run/docker.sock')).ea
         expect(drops[0]!.evidence).toEqual([
           expect.objectContaining({ locator: 'row:7', captureHash: responses[1]!.captureHash }),
         ]);
+      if (id === 'overlapping-ticket-ranges' || id === 'ticket-ranges-at-end-boundary') {
+        expect(drops.map(({ evidence }) => evidence[0]?.captureHash)).toEqual([
+          responses[1]!.captureHash,
+          responses[1]!.captureHash,
+        ]);
+      }
     }
     if (overLimit) {
       expect(result.acceptedPartitions).toEqual([]);
