@@ -74,6 +74,13 @@ import {
   expectedObservation,
   expectedValue,
 } from '../acceptance/fixtures/venue-machine.mjs';
+import { reportHostedIsolationOnFailure } from './helpers/hosted-isolation-diagnostics.js';
+
+vi.mock(import('../src/maintenance/isolation.js'), async (original) => {
+  const { observeHostedIsolation } = await import('./helpers/hosted-isolation-diagnostics.js');
+  return observeHostedIsolation(await original());
+});
+
 const dirs: string[] = [];
 afterEach(async () => {
   await Promise.all(dirs.splice(0).map((d) => rm(d, { recursive: true, force: true })));
@@ -932,6 +939,7 @@ it.skipIf(
 )(
   'replays a 145-page graph over 8 MiB inside the unchanged sandbox',
   async () => {
+    reportHostedIsolationOnFailure();
     const raw = syntheticBundle();
     raw.registry.sources[0]!.maxRequests = 200;
     const bundle = VenueBundleResponseSchema.parse({ ...raw, reviewedRequestBudget: 200 });

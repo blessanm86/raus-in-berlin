@@ -22,6 +22,12 @@ import {
   fakeRepairTransport,
   syntheticRepairPricing,
 } from './helpers/generated-repair.js';
+import { reportHostedIsolationOnFailure } from './helpers/hosted-isolation-diagnostics.js';
+
+vi.mock(import('../dist/maintenance/isolation.js'), async (original) => {
+  const { observeHostedIsolation } = await import('./helpers/hosted-isolation-diagnostics.js');
+  return observeHostedIsolation(await original());
+});
 
 const { registry } = monthLossRecipe.installed;
 
@@ -145,6 +151,7 @@ it.skipIf(
 )(
   'never pays for changed facts or stages a verified answer after the incident closes',
   async () => {
+    reportHostedIsolationOnFailure();
     const { repairIncident } = await vi.importActual<{
       repairIncident(options: Record<string, unknown>): Promise<unknown>;
     }>('../../../scripts/collection/repair-incident.mjs');
