@@ -118,6 +118,20 @@
           "replacesPromotionHash": "88a5bc0aa023517feaf48081e8b2dd4b08c82f828c1b232cb08e02868090a6e5"
         }
       ]
+    },
+    {
+      "origin": "agent",
+      "replayFixture": "tests/fixtures/ufafabrik/programme-v1-replay.json",
+      "packages": [
+        {
+          "slug": "ufafabrik",
+          "version": "ufafabrik-programme-v14",
+          "bundleHash": "b656fb105329e05b71b42641d5b8a84615db6276f1566cdb6e56cd6e19cce5f2",
+          "promotionHash": "ac65cc0469293a02d80a700a2eb74b97312d27dd6e7172bd2569eafed0ed3058",
+          "replayEvidenceHash": "116dbcbec0f2e09217b83706a48a2e5a64334db8750daf0aa9aef11ff77c73fb",
+          "replacesPromotionHash": "22407b11d8eac32db3991b082b86b1d3f9bb5fe53530b57783d4313912fd88ab"
+        }
+      ]
     }
   ]
 }
