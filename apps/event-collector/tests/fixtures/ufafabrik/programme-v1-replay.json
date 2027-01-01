@@ -1963,5 +1963,177 @@
         }
       ]
     }
+  },
+  {
+    "id": "stale-entry-rollover",
+    "input": {
+      "sourceId": "source:ufafabrik-programme",
+      "runId": "run:ufafabrik-stale-entry-rollover",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-01-01",
+        "to": "2027-02-21"
+      },
+      "referenceTime": "2026-12-31T23:20:00.000Z",
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://ufafabrik.de/spielplan.html",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "7b2949c274f5896e0b10e622e7f927d8cc565c06bf0d7e759c918bc311f76893",
+          "body": "<table data-calendar-view=\"calendar_events\" data-calendar-view-view-id=\"program\" data-calendar-view-year=\"2026\" data-calendar-view-month=\"12\"></table><nav id=\"block-ufafabrik-programlinksblock\"><a href=\"/program/202612\">December</a><a href=\"/program/202701\">January</a><a href=\"/program/202702\">February</a></nav>",
+          "representation": "html",
+          "fetchedAt": "2026-12-31T23:20:00.000Z"
+        },
+        {
+          "url": "https://ufafabrik.de/program/202701",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "66db1f2b9d0ab001771b7157c3506aaa07a7967911351f20c3fae31237de2e0d",
+          "body": "<table data-calendar-view=\"calendar_events\" data-calendar-view-view-id=\"program\" data-calendar-view-month=\"01\" data-calendar-view-year=\"2027\"><tbody><tr><td data-calendar-view-day=\"01\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"02\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"03\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"04\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"05\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"06\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"07\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"08\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"09\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"10\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"11\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"12\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"13\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"14\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"15\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"16\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"17\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"18\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"19\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"20\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"21\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"22\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"23\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"24\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"25\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"26\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"27\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"28\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"29\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"30\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"31\" data-calendar-view-month=\"01\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr></tbody></table><div id=\"block-ufafabrik-programlinksblock\"><a href=\"/program/202612\">2026-12</a><a href=\"/program/202701\">2027-01</a><a href=\"/program/202702\">2027-02</a><a href=\"/program/202703\">2027-03</a></div>",
+          "representation": "html",
+          "fetchedAt": "2026-12-31T23:20:00.000Z"
+        },
+        {
+          "url": "https://ufafabrik.de/program/202702",
+          "status": 200,
+          "contentType": "text/html; charset=UTF-8",
+          "captureHash": "bc2f33cd289a048e724cecd4b84927fa706d24ed71b4faff9e97588634266801",
+          "body": "<table data-calendar-view=\"calendar_events\" data-calendar-view-view-id=\"program\" data-calendar-view-month=\"02\" data-calendar-view-year=\"2027\"><tbody><tr><td data-calendar-view-day=\"01\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"02\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"03\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"04\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"05\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"06\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"07\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"08\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"09\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"10\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"11\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"12\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"13\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"14\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"15\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"16\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"17\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"18\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"19\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"20\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"21\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"sunday current-month\" data-calendar-view-results=\"1\"><time class=\"calendar-view-day__number\" datetime=\"2027-02-21CET00:00:00\" title=\"1 results for 2027-02-21\">21</time><ul class=\"calendar-view-day__rows\"><li class=\"calendar-view-day__row\"><div class=\"views-field-title\"><a href=\"/veranstaltung/41185/jochen-falck-die-bunte-bonbonshow\">Jochen Falck - Die bunte Bonbonshow</a></div><div class=\"views-field-field-venue\">Theatersaal</div><div class=\"views-field-field-time\">15:00</div></li></ul></td></tr><tr><td data-calendar-view-day=\"22\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"monday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"23\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"tuesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"24\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"wednesday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"25\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"thursday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"26\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"friday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"27\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"saturday current-month empty\" data-calendar-view-results=\"0\"></td></tr><tr><td data-calendar-view-day=\"28\" data-calendar-view-month=\"02\" data-calendar-view-year=\"27\" class=\"sunday current-month empty\" data-calendar-view-results=\"0\"></td></tr></tbody></table><div id=\"block-ufafabrik-programlinksblock\"><a href=\"/program/202612\">2026-12</a><a href=\"/program/202701\">2027-01</a><a href=\"/program/202702\">2027-02</a><a href=\"/program/202703\">2027-03</a></div>",
+          "representation": "html",
+          "fetchedAt": "2026-12-31T23:20:00.000Z"
+        }
+      ]
+    },
+    "expected": {
+      "schemaVersion": 1,
+      "sourceId": "source:ufafabrik-programme",
+      "adapterVersion": "ufafabrik-programme-v1",
+      "runId": "run:ufafabrik-stale-entry-rollover",
+      "startedAt": "2026-12-31T23:20:00.000Z",
+      "finishedAt": "2026-12-31T23:20:00.000Z",
+      "requestedScope": {
+        "kind": "date-bounded",
+        "from": "2027-01-01",
+        "to": "2027-02-21"
+      },
+      "status": "success",
+      "scopeComplete": true,
+      "scopeEvidence": [
+        {
+          "sourceId": "source:ufafabrik-programme",
+          "runId": "run:ufafabrik-stale-entry-rollover",
+          "url": "https://ufafabrik.de/program/202702",
+          "captureHash": "bc2f33cd289a048e724cecd4b84927fa706d24ed71b4faff9e97588634266801",
+          "locator": "calendar:2027-02",
+          "excerpt": null
+        }
+      ],
+      "requestCount": 3,
+      "partitions": [
+        {
+          "id": "source-programme",
+          "scope": {
+            "kind": "date-bounded",
+            "from": "2027-01-01",
+            "to": "2027-02-21"
+          },
+          "locationIds": [
+            "location:ufafabrik",
+            "location:ufafabrik-theatersaal",
+            "location:ufafabrik-variete-salon",
+            "location:ufafabrik-wolfgang-neuss-salon",
+            "location:ufafabrik-freiluftbuehne"
+          ],
+          "complete": true,
+          "termination": "source-end",
+          "terminationEvidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-stale-entry-rollover",
+              "url": "https://ufafabrik.de/program/202702",
+              "captureHash": "bc2f33cd289a048e724cecd4b84927fa706d24ed71b4faff9e97588634266801",
+              "locator": "calendar:2027-02",
+              "excerpt": null
+            }
+          ],
+          "visitedUrls": [
+            "https://ufafabrik.de/spielplan.html",
+            "https://ufafabrik.de/program/202701",
+            "https://ufafabrik.de/program/202702"
+          ],
+          "publishedDateExtrema": {
+            "from": null,
+            "to": null
+          },
+          "recordCount": 1,
+          "duplicateCount": 0,
+          "detailFailureCount": 0,
+          "emptyEvidence": [],
+          "warnings": []
+        }
+      ],
+      "observations": [
+        {
+          "schemaVersion": 1,
+          "id": "observation:16c7e663864962c8d3286eaa97e9364dda31338db84a000c13ed87e0358c3f16",
+          "identity": {
+            "sourceId": "source:ufafabrik-programme",
+            "occurrenceKey": "native:41185:2027-02-21:15:00",
+            "nativePerformanceId": "41185:2027-02-21:15:00",
+            "productionId": null,
+            "aliases": [],
+            "keyStrength": "native_performance_id"
+          },
+          "eventUrl": "https://ufafabrik.de/veranstaltung/41185/jochen-falck-die-bunte-bonbonshow",
+          "detailUrl": "https://ufafabrik.de/veranstaltung/41185/jochen-falck-die-bunte-bonbonshow",
+          "ticketUrls": [],
+          "facts": {
+            "kind": "performance",
+            "title": "Jochen Falck - Die bunte Bonbonshow",
+            "description": null,
+            "schedule": {
+              "show": {
+                "localDate": "2027-02-21",
+                "localTime": "15:00",
+                "timezone": "Europe/Berlin",
+                "resolution": "resolved",
+                "instant": "2027-02-21T14:00:00.000Z",
+                "offset": "+01:00",
+                "rawText": "15:00",
+                "interpretation": "source-berlin-clock"
+              },
+              "doors": null,
+              "end": null,
+              "rawDateText": "2027-02-21CET00:00:00"
+            },
+            "locationIds": [
+              "location:ufafabrik-theatersaal"
+            ],
+            "lifecycle": "unknown",
+            "availability": "unknown",
+            "sourceLabels": [],
+            "notices": []
+          },
+          "evidence": [
+            {
+              "sourceId": "source:ufafabrik-programme",
+              "runId": "run:ufafabrik-stale-entry-rollover",
+              "url": "https://ufafabrik.de/program/202702",
+              "captureHash": "bc2f33cd289a048e724cecd4b84927fa706d24ed71b4faff9e97588634266801",
+              "locator": "calendar:2027-02-21:card-1",
+              "excerpt": null
+            }
+          ],
+          "payloadHash": "c45cffea894e1f345917f301ea725a27c5763be903579a448b2cc9c90db97473",
+          "firstSeenAt": "2026-12-31T23:20:00.000Z",
+          "lastSeenAt": "2026-12-31T23:20:00.000Z",
+          "lastConfirmedAt": "2026-12-31T23:20:00.000Z",
+          "lastConfirmedRunId": "run:ufafabrik-stale-entry-rollover"
+        }
+      ],
+      "diagnostics": []
+    }
   }
 ]
