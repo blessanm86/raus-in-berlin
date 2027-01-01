@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { assessVenueTree, canonical, policyPath } from './admission.mjs';
 import { localComparison } from './check.mjs';
 import { compareEngineReplays } from './engine-comparison.mjs';
+import { readPolicy } from './layout.mjs';
 import { reportReplayStatus } from './replay-status.mjs';
 
 const collector = 'apps/event-collector';
@@ -395,6 +396,18 @@ test('split metadata migration preserves accepted evidence and registrations wit
     compare({ ...withoutHistory, 'scripts/model-policy/venues/wrong.json': accepted }, migrated),
     /Invalid venue admission shard/,
   );
+});
+
+test('split history can grow beyond one shard but stays bounded across owners', async () => {
+  const shards = new Map();
+  const read = (path) => shards.get(path);
+  for (const owner of ['alpha', 'beta']) {
+    const entry = { providerDirectories: [owner] };
+    shards.set(`scripts/model-policy/venues/${owner}.json`, policy(...Array(512).fill(entry)));
+  }
+  assert.equal((await readPolicy(shards, read)).transitions.length, 1024);
+  shards.set('scripts/model-policy/venues/gamma.json', policy({ providerDirectories: ['gamma'] }));
+  await assert.rejects(readPolicy(shards, read), /Too many venue admission transitions/);
 });
 
 test('split generated admission still binds the exact parser and requires replay', async () => {
