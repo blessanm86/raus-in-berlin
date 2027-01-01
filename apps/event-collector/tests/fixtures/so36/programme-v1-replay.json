@@ -330,5 +330,71 @@
         }
       ]
     }
+  },
+  {
+    "id": "overlapping-ticket-ranges",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-one-bad-title",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2026-12-05",
+        "to": null
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li><li><a href=\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\" title=\"Tickets in Berlin am 07.12.2026\">Tickets</a></li><li><a href=\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\" title=\"Tickets in Berlin am 16.12.2026\">Tickets</a></li><li><a href=\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\" title=\"Tickets in Berlin am 21.12.2027\">Tickets</a></li><li><a href=\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\" title=\"Tickets in Berlin am 22.12.2027\">Tickets</a></li><li><a href=\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\" title=\"Tickets in Berlin am 14.12.2026\">Tickets</a></li><li><a href=\"/produkte/105394-tickets-it-s-all-greek-to-me-so36-berlin-am-02-01-2027\" title=\"Tickets in Berlin am 02.01.2027\">Tickets</a></li><li><a href=\"/produkte/105160-tickets-die-verlierer-zusatzshow-so36-berlin-am-07-01-2027\" title=\"Tickets in Berlin am 07.01.2027\">Tickets</a></li><li><a href=\"/produkte/105338-tickets-grossstadtwahnsinn-2027-festivalticket-so36-berlin-am-11-11-2027\" title=\"Tickets in Berlin am 11.11.2027\">Tickets</a></li><li><a href=\"/produkte/105339-tickets-grossstadtwahnsinn-2027-weekendticket-so36-berlin-am-12-11-2027\" title=\"Tickets in Berlin am 12.11.2027\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "e4077c5b84d049302d1bb772e610105c4dafce12ca19926b90a00f3b279122ad"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":96641,\"type\":\"Ticket\",\"title\":\"UDO BUTTER & DAS TEAM\",\"valid_start_on\":\"2026-12-05\",\"valid_end_on\":\"2026-12-05\",\"date_label\":\"05.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"+ Special Guests: K.A.O.S. - Kein Abend Ohne Schnaps\",\"url\":\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"},{\"id\":102571,\"type\":\"Ticket\",\"title\":\"THE STRING ARCHESTRA\",\"valid_start_on\":\"2026-12-07\",\"valid_end_on\":\"2026-12-07\",\"date_label\":\"07.12.26\",\"location_ids\":[33878],\"time_begin\":\"20:00\",\"time_open\":\"19:15\",\"sold_out_status\":\"rescheduled\",\"sold_out_status_text\":\"Verlegt\",\"subtitle\":\"ACHTUNG: VERLEGT!\",\"url\":\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\"},{\"id\":103291,\"type\":\"Ticket\",\"title\":\"NACHTFLOHMARKT\",\"valid_start_on\":\"2026-12-16\",\"valid_end_on\":\"2026-12-16\",\"date_label\":\"16.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"20:00\",\"sold_out_status\":\"other2\",\"sold_out_status_text\":\"Andere 2\",\"subtitle\":\"DJs, heiße Musik, Feilschen, Stände, Spaß und Sozialberatung.\",\"url\":\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\"},{\"id\":103403,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-21\",\"valid_end_on\":\"2027-12-21\",\"date_label\":\"21.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\"},{\"id\":103405,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-22\",\"valid_end_on\":\"2027-12-22\",\"date_label\":\"22.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\"},{\"id\":100410,\"type\":\"Ticket\",\"title\":\"LESEDÜNE\",\"valid_start_on\":\"2026-12-14\",\"valid_end_on\":\"2026-12-14\",\"date_label\":\"14.12.26\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"sold_out\",\"sold_out_status_text\":\"Ausverkauft\",\"subtitle\":\"Die Lesedüne ist eine Lesebühne.Systemrelevanter Humor\",\"url\":\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\"},{\"id\":105394,\"type\":\"Ticket\",\"title\":\"IT'S ALL GREEK TO ME\",\"url\":\"/produkte/105394-tickets-it-s-all-greek-to-me-so36-berlin-am-02-01-2027\",\"valid_start_on\":\"2027-01-02\",\"valid_end_on\":\"2027-01-02\",\"location_ids\":[4153],\"time_begin\":\"22:00\",\"time_open\":\"22:00\",\"date_label\":\"02.01.27\"},{\"id\":105160,\"type\":\"Ticket\",\"title\":\"DIE VERLIERER *ZUSATZSHOW*\",\"url\":\"/produkte/105160-tickets-die-verlierer-zusatzshow-so36-berlin-am-07-01-2027\",\"valid_start_on\":\"2027-01-07\",\"valid_end_on\":\"2027-01-07\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"date_label\":\"07.01.27\"},{\"id\":105338,\"type\":\"Ticket\",\"title\":\"GROSSSTADTWAHNSINN 2027 - FESTIVALTICKET\",\"url\":\"/produkte/105338-tickets-grossstadtwahnsinn-2027-festivalticket-so36-berlin-am-11-11-2027\",\"valid_start_on\":\"2027-11-11\",\"valid_end_on\":\"2027-11-13\",\"location_ids\":[4153],\"time_begin\":\"18:20\",\"time_open\":\"18:00\",\"date_label\":\"11.-13.11.27\"},{\"id\":105339,\"type\":\"Ticket\",\"title\":\"GROSSSTADTWAHNSINN 2027 - WEEKENDTICKET\",\"url\":\"/produkte/105339-tickets-grossstadtwahnsinn-2027-weekendticket-so36-berlin-am-12-11-2027\",\"valid_start_on\":\"2027-11-12\",\"valid_end_on\":\"2027-11-13\",\"location_ids\":[4153],\"time_begin\":\"18:20\",\"time_open\":\"18:00\",\"date_label\":\"12.-13.11.27\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "8e4de36c01d02d020f305b568bd37faa223e02795221d123eb29786326dd5a2d"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ticket-ranges-at-end-boundary",
+    "split": "changed-layout",
+    "input": {
+      "sourceId": "source:so36-programme",
+      "runId": "run:so36-one-bad-title",
+      "referenceTime": "2026-12-05T13:53:58.000Z",
+      "scope": {
+        "kind": "date-bounded",
+        "from": "2027-11-13",
+        "to": "2027-11-13"
+      },
+      "previous": null,
+      "responses": [
+        {
+          "url": "https://www.so36.com/tickets",
+          "body": "<div id=\"menu\"><ul class=\"hidden\"><li><a href=\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\" title=\"Tickets in Berlin am 05.12.2026\">Tickets</a></li><li><a href=\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\" title=\"Tickets in Berlin am 07.12.2026\">Tickets</a></li><li><a href=\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\" title=\"Tickets in Berlin am 16.12.2026\">Tickets</a></li><li><a href=\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\" title=\"Tickets in Berlin am 21.12.2027\">Tickets</a></li><li><a href=\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\" title=\"Tickets in Berlin am 22.12.2027\">Tickets</a></li><li><a href=\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\" title=\"Tickets in Berlin am 14.12.2026\">Tickets</a></li><li><a href=\"/produkte/105394-tickets-it-s-all-greek-to-me-so36-berlin-am-02-01-2027\" title=\"Tickets in Berlin am 02.01.2027\">Tickets</a></li><li><a href=\"/produkte/105160-tickets-die-verlierer-zusatzshow-so36-berlin-am-07-01-2027\" title=\"Tickets in Berlin am 07.01.2027\">Tickets</a></li><li><a href=\"/produkte/105338-tickets-grossstadtwahnsinn-2027-festivalticket-so36-berlin-am-11-11-2027\" title=\"Tickets in Berlin am 11.11.2027\">Tickets</a></li><li><a href=\"/produkte/105339-tickets-grossstadtwahnsinn-2027-weekendticket-so36-berlin-am-12-11-2027\" title=\"Tickets in Berlin am 12.11.2027\">Tickets</a></li></ul></div><div class=\"isotope-container\" data-bind=\"foreach: {data: list}\"></div><script src=\"/assets/toaster_frontend/shop/product_listing/application-c2c7d5ab90ccf27402d084a53b00021e43f0eeb933c19211328d82b6e8bfaca1.js\"></script>",
+          "representation": "html",
+          "status": 200,
+          "contentType": "text/html",
+          "captureHash": "e4077c5b84d049302d1bb772e610105c4dafce12ca19926b90a00f3b279122ad"
+        },
+        {
+          "url": "https://www.so36.com/tickets.json",
+          "body": "{\"brands\":[],\"categories\":[],\"cities\":[],\"locale\":\"de\",\"locations\":[],\"merchants\":[],\"tags\":[],\"products\":[{\"id\":96641,\"type\":\"Ticket\",\"title\":\"UDO BUTTER & DAS TEAM\",\"valid_start_on\":\"2026-12-05\",\"valid_end_on\":\"2026-12-05\",\"date_label\":\"05.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"+ Special Guests: K.A.O.S. - Kein Abend Ohne Schnaps\",\"url\":\"/produkte/96641-tickets-udo-butter-das-team-so36-berlin-am-05-12-2026\"},{\"id\":102571,\"type\":\"Ticket\",\"title\":\"THE STRING ARCHESTRA\",\"valid_start_on\":\"2026-12-07\",\"valid_end_on\":\"2026-12-07\",\"date_label\":\"07.12.26\",\"location_ids\":[33878],\"time_begin\":\"20:00\",\"time_open\":\"19:15\",\"sold_out_status\":\"rescheduled\",\"sold_out_status_text\":\"Verlegt\",\"subtitle\":\"ACHTUNG: VERLEGT!\",\"url\":\"/produkte/102571-tickets-the-string-archestra-each-one-teach-one-berlin-am-07-12-2026\"},{\"id\":103291,\"type\":\"Ticket\",\"title\":\"NACHTFLOHMARKT\",\"valid_start_on\":\"2026-12-16\",\"valid_end_on\":\"2026-12-16\",\"date_label\":\"16.12.26\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"20:00\",\"sold_out_status\":\"other2\",\"sold_out_status_text\":\"Andere 2\",\"subtitle\":\"DJs, heiße Musik, Feilschen, Stände, Spaß und Sozialberatung.\",\"url\":\"/produkte/103291-tickets-nachtflohmarkt-so36-berlin-am-16-12-2026\"},{\"id\":103403,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-21\",\"valid_end_on\":\"2027-12-21\",\"date_label\":\"21.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103403-tickets-ana-lucia-so36-berlin-am-21-12-2027\"},{\"id\":103405,\"type\":\"Ticket\",\"title\":\"ANA LUCÍA\",\"valid_start_on\":\"2027-12-22\",\"valid_end_on\":\"2027-12-22\",\"date_label\":\"22.12.27\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"\",\"sold_out_status_text\":null,\"subtitle\":\"Soloprogramm\",\"url\":\"/produkte/103405-tickets-ana-lucia-so36-berlin-am-22-12-2027\"},{\"id\":100410,\"type\":\"Ticket\",\"title\":\"LESEDÜNE\",\"valid_start_on\":\"2026-12-14\",\"valid_end_on\":\"2026-12-14\",\"date_label\":\"14.12.26\",\"location_ids\":[4153],\"time_begin\":\"19:30\",\"time_open\":\"18:30\",\"sold_out_status\":\"sold_out\",\"sold_out_status_text\":\"Ausverkauft\",\"subtitle\":\"Die Lesedüne ist eine Lesebühne.Systemrelevanter Humor\",\"url\":\"/produkte/100410-tickets-leseduene-so36-berlin-am-14-12-2026\"},{\"id\":105394,\"type\":\"Ticket\",\"title\":\"IT'S ALL GREEK TO ME\",\"url\":\"/produkte/105394-tickets-it-s-all-greek-to-me-so36-berlin-am-02-01-2027\",\"valid_start_on\":\"2027-01-02\",\"valid_end_on\":\"2027-01-02\",\"location_ids\":[4153],\"time_begin\":\"22:00\",\"time_open\":\"22:00\",\"date_label\":\"02.01.27\"},{\"id\":105160,\"type\":\"Ticket\",\"title\":\"DIE VERLIERER *ZUSATZSHOW*\",\"url\":\"/produkte/105160-tickets-die-verlierer-zusatzshow-so36-berlin-am-07-01-2027\",\"valid_start_on\":\"2027-01-07\",\"valid_end_on\":\"2027-01-07\",\"location_ids\":[4153],\"time_begin\":\"20:00\",\"time_open\":\"19:00\",\"date_label\":\"07.01.27\"},{\"id\":105338,\"type\":\"Ticket\",\"title\":\"GROSSSTADTWAHNSINN 2027 - FESTIVALTICKET\",\"url\":\"/produkte/105338-tickets-grossstadtwahnsinn-2027-festivalticket-so36-berlin-am-11-11-2027\",\"valid_start_on\":\"2027-11-11\",\"valid_end_on\":\"2027-11-13\",\"location_ids\":[4153],\"time_begin\":\"18:20\",\"time_open\":\"18:00\",\"date_label\":\"11.-13.11.27\"},{\"id\":105339,\"type\":\"Ticket\",\"title\":\"GROSSSTADTWAHNSINN 2027 - WEEKENDTICKET\",\"url\":\"/produkte/105339-tickets-grossstadtwahnsinn-2027-weekendticket-so36-berlin-am-12-11-2027\",\"valid_start_on\":\"2027-11-12\",\"valid_end_on\":\"2027-11-13\",\"location_ids\":[4153],\"time_begin\":\"18:20\",\"time_open\":\"18:00\",\"date_label\":\"12.-13.11.27\"}]}",
+          "representation": "json",
+          "status": 200,
+          "contentType": "application/json",
+          "captureHash": "8e4de36c01d02d020f305b568bd37faa223e02795221d123eb29786326dd5a2d"
+        }
+      ]
+    }
   }
 ]
