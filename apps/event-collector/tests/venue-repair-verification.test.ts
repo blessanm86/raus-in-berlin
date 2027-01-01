@@ -29,6 +29,12 @@ import {
   fakeRepairTransport,
   syntheticRepairPricing,
 } from './helpers/generated-repair.js';
+import { reportHostedIsolationOnFailure } from './helpers/hosted-isolation-diagnostics.js';
+
+vi.mock(import('../dist/maintenance/isolation.js'), async (original) => {
+  const { observeHostedIsolation } = await import('./helpers/hosted-isolation-diagnostics.js');
+  return observeHostedIsolation(await original());
+});
 
 // The graph compiler image is only pre-pulled for generated qualification, not ordinary CI.
 it.skipIf(
@@ -40,6 +46,7 @@ it.skipIf(
 )(
   'reproduces the frozen quarantine, verifies the blind repair, and refuses false repairs',
   async () => {
+    reportHostedIsolationOnFailure();
     const root = await mkdtemp(join(tmpdir(), 'ble-656-'));
     try {
       const store = createMaintenanceStore(join(root, '.local/event-collector/maintenance/repair'));
