@@ -69,10 +69,9 @@ export async function readPolicy(paths, read) {
     assert(bytes <= policyLimit, 'Bounded policy metadata capacity exceeded');
     const { transitions } = validatePolicy(JSON.parse(text));
     count += transitions.length;
+    assert(count <= 1024, 'Too many venue admission transitions');
     assert(
-      count <= 512 &&
-        transitions.length &&
-        transitions.every((entry) => policyOwner(entry) === match[1]),
+      transitions.length && transitions.every((entry) => policyOwner(entry) === match[1]),
       'Invalid venue admission shard',
     );
     groups.set(match[1], transitions);
